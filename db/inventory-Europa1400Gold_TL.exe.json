@@ -108284,7 +108284,7 @@
   },
   {
     "va": 6281915,
-    "size": 493,
+    "size": 494,
     "name": "fcn.005fdabb",
     "extent_history": [
       {
@@ -108293,6 +108293,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 493,
+        "new_size": 494,
+        "reason": "d3dx8.lib createmesh.obj #403 GenerateAdjacency<GXHalfEdgePMesh<G>> (28/28 fixed bytes at 0x5fdc8d) ends with ret 0xc at 0x5fdca6; the owner extent stopped before its last byte 0x5fdca8. The extent still holds object functions #385-#403",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:37.782068+00:00"
       }
     ]
   },
@@ -108303,7 +108310,7 @@
   },
   {
     "va": 6282497,
-    "size": 104,
+    "size": 117,
     "name": "fcn.005fdd01",
     "extent_history": [
       {
@@ -108312,66 +108319,109 @@
         "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-24T13:52:00.432532+00:00"
+      },
+      {
+        "old_size": 104,
+        "new_size": 117,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      },
+      {
+        "old_size": 117,
+        "new_size": 117,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:58.158540+00:00",
+        "retired": {
+          "va": 6282601,
+          "size": 181,
+          "name": "fcn.005fdd69"
+        }
       }
     ]
   },
   {
-    "va": 6282601,
-    "size": 181,
-    "name": "fcn.005fdd69",
+    "va": 6282614,
+    "size": 58,
+    "name": "fcn.005fdd76",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 58,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282672,
+    "size": 58,
+    "name": "fcn.005fddb0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 58,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282730,
+    "size": 13,
+    "name": "fcn.005fddea",
     "extent_history": [
       {
         "old_size": null,
         "new_size": 13,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.435306+00:00"
-      },
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282743,
+    "size": 13,
+    "name": "fcn.005fddf7",
+    "extent_history": [
       {
-        "old_size": 13,
-        "new_size": 71,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.691911+00:00",
-        "merged": {
-          "va": 6282614,
-          "size": 58,
-          "name": "fcn.005fdd76",
-          "extent_history": []
-        }
-      },
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282756,
+    "size": 13,
+    "name": "fcn.005fde04",
+    "extent_history": [
       {
-        "old_size": 71,
-        "new_size": 181,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.691972+00:00",
-        "merged": {
-          "va": 6282672,
-          "size": 110,
-          "name": "fcn.005fddb0",
-          "extent_history": []
-        }
-      },
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282769,
+    "size": 13,
+    "name": "fcn.005fde11",
+    "extent_history": [
       {
-        "old_size": 181,
-        "new_size": 1002,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib createmesh.obj in object order #405-#411 (GXHalfEdgePMesh<G> CloneMeshFVF 117/117 fixed bytes, CloneMesh, ClonePMesh, GetMax/MinFaces, GetMax/MinVertices): 0x5fdd69 is the jmp at CloneMeshFVF+0x68, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.692034+00:00",
-        "merged": {
-          "va": 6282782,
-          "size": 821,
-          "name": "fcn.005fde1e",
-          "extent_history": []
-        }
-      },
-      {
-        "old_size": 1002,
-        "new_size": 181,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
+        "changed_at": "2026-12-17T09:15:58.158540+00:00"
       }
     ]
   },
@@ -108435,13 +108485,27 @@
     ]
   },
   {
+    "va": 6284729,
+    "size": 41,
+    "name": "fcn.005fe5b9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 41,
+        "reason": "d3dx8.lib createmesh.obj #417 CloneMeshInternal<G> (494/494 fixed bytes) then #418 Release<G> (33/33) up to ~GXHalfEdgePMesh<G> at 0x5fe5e2",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:16.298380+00:00"
+      }
+    ]
+  },
+  {
     "va": 6284770,
     "size": 99,
     "name": "fcn.005fe5e2"
   },
   {
     "va": 6284869,
-    "size": 492,
+    "size": 493,
     "name": "fcn.005fe645",
     "extent_history": [
       {
@@ -108450,6 +108514,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 492,
+        "new_size": 493,
+        "reason": "d3dx8.lib createmesh.obj #438 GenerateAdjacency<GXHalfEdgePMesh<I>> (28/28 fixed bytes at 0x5fe816) ends with ret 0xc; the owner extent stopped before its last byte 0x5fe831. The extent still holds object functions #420-#438",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:38.518039+00:00"
       }
     ]
   },
@@ -108537,6 +108608,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6287669,
+    "size": 41,
+    "name": "fcn.005ff135",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 41,
+        "reason": "d3dx8.lib createmesh.obj #452 CloneMeshInternal<I> (487/487 fixed bytes) then #453 Release<I> (33/33) up to ~GXHalfEdgePMesh<I> at 0x5ff15e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:20.548181+00:00"
       }
     ]
   },
@@ -108672,7 +108757,7 @@
   },
   {
     "va": 6284215,
-    "size": 554,
+    "size": 514,
     "name": "fcn.005fe3b7",
     "extent_history": [
       {
@@ -108681,6 +108766,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 554,
+        "new_size": 514,
+        "reason": "d3dx8.lib createmesh.obj #417 CloneMeshInternal<G> (494/494 fixed bytes) then #418 Release<G> (33/33) up to ~GXHalfEdgePMesh<G> at 0x5fe5e2",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:16.298380+00:00"
       }
     ]
   },
@@ -108749,7 +108841,7 @@
   },
   {
     "va": 6287162,
-    "size": 547,
+    "size": 507,
     "name": "fcn.005fef3a",
     "extent_history": [
       {
@@ -108758,6 +108850,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 547,
+        "new_size": 507,
+        "reason": "d3dx8.lib createmesh.obj #452 CloneMeshInternal<I> (487/487 fixed bytes) then #453 Release<I> (33/33) up to ~GXHalfEdgePMesh<I> at 0x5ff15e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:20.548181+00:00"
       }
     ]
   },
@@ -108828,7 +108927,7 @@
   },
   {
     "va": 6300352,
-    "size": 591,
+    "size": 592,
     "name": "fcn.006022c0",
     "extent_history": [
       {
@@ -108837,6 +108936,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 591,
+        "new_size": 592,
+        "reason": "d3dx8.lib createmesh.obj #510 GXTri3Mesh<I>::CloneMeshFVF (417/417 fixed bytes at 0x602347, 457 bytes) ends at 0x602510; the owner extent stopped before its last byte 0x60250f (ret imm16 high byte). The extent still holds #509-#510",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:39.269452+00:00"
       }
     ]
   },
@@ -108991,7 +109097,7 @@
   },
   {
     "va": 6312633,
-    "size": 10,
+    "size": 65,
     "name": "fcn.006052b9",
     "extent_history": [
       {
@@ -109000,48 +109106,55 @@
         "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-24T13:52:00.452035+00:00"
-      }
-    ]
-  },
-  {
-    "va": 6312643,
-    "size": 55,
-    "name": "fcn.006052c3",
-    "extent_history": [
-      {
-        "old_size": null,
-        "new_size": 55,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.454845+00:00"
       },
       {
-        "old_size": 55,
-        "new_size": 275,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": 10,
+        "new_size": 65,
+        "reason": "d3dx8.lib createmesh.obj #532 RemapVSplitRecords<I> is one 65-byte body (65/65 fixed bytes); 0x6052c3 is its interior",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.692957+00:00",
+        "changed_at": "2026-12-17T09:16:25.328696+00:00",
         "merged": {
-          "va": 6312698,
-          "size": 220,
-          "name": "fcn.006052fa",
+          "va": 6312643,
+          "size": 55,
+          "name": "fcn.006052c3",
           "extent_history": [
             {
-              "old_size": 306,
-              "new_size": 220,
+              "old_size": null,
+              "new_size": 55,
               "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
               "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-24T13:52:00.454850+00:00"
+              "changed_at": "2026-10-24T13:52:00.454845+00:00"
+            },
+            {
+              "old_size": 55,
+              "new_size": 275,
+              "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+              "changed_at": "2026-10-24T13:52:40.692957+00:00",
+              "merged": {
+                "va": 6312698,
+                "size": 220,
+                "name": "fcn.006052fa",
+                "extent_history": [
+                  {
+                    "old_size": 306,
+                    "new_size": 220,
+                    "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
+                    "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+                    "changed_at": "2026-10-24T13:52:00.454850+00:00"
+                  }
+                ]
+              }
+            },
+            {
+              "old_size": 275,
+              "new_size": 55,
+              "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
+              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+              "changed_at": "2026-11-21T13:10:46.671204+00:00"
             }
           ]
         }
-      },
-      {
-        "old_size": 275,
-        "new_size": 55,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
       }
     ]
   },
@@ -109112,6 +109225,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6315150,
+    "size": 65,
+    "name": "fcn.00605c8e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 65,
+        "reason": "d3dx8.lib createmesh.obj #536 FixupVSplitRecords<G> (135/135 fixed bytes) then #537 RemapVSplitRecords<G> (65/65) up to RemapInternals<G> at 0x605ccf",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:27.374145+00:00"
       }
     ]
   },
@@ -109198,57 +109325,70 @@
     ]
   },
   {
-    "va": 6319190,
-    "size": 367,
-    "name": "fcn.00606c56",
+    "va": 6318763,
+    "size": 33,
+    "name": "fcn.00606aab",
     "extent_history": [
       {
         "old_size": null,
-        "new_size": 3,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
+        "new_size": 33,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.473921+00:00"
+        "changed_at": "2026-12-17T09:16:01.691843+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6318796,
+    "size": 364,
+    "name": "fcn.00606acc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 364,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:01.691843+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6319160,
+    "size": 33,
+    "name": "fcn.00606c38",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 33,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:01.691843+00:00"
       },
       {
-        "old_size": 3,
-        "new_size": 367,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": 33,
+        "new_size": 33,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.693573+00:00",
-        "merged": {
-          "va": 6319193,
-          "size": 364,
-          "name": "fcn.00606c59",
-          "extent_history": []
+        "changed_at": "2026-12-17T09:16:01.691843+00:00",
+        "retired": {
+          "va": 6319190,
+          "size": 367,
+          "name": "fcn.00606c56"
         }
-      },
+      }
+    ]
+  },
+  {
+    "va": 6319193,
+    "size": 364,
+    "name": "fcn.00606c59",
+    "extent_history": [
       {
-        "old_size": 367,
-        "new_size": 1720,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 364,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.693634+00:00",
-        "merged": {
-          "va": 6319557,
-          "size": 1353,
-          "name": "fcn.00606dc5",
-          "extent_history": [
-            {
-              "old_size": 1654,
-              "new_size": 1353,
-              "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-24T13:52:00.473928+00:00"
-            }
-          ]
-        }
-      },
-      {
-        "old_size": 1720,
-        "new_size": 367,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
+        "changed_at": "2026-12-17T09:16:01.691843+00:00"
       }
     ]
   },
@@ -109500,6 +109640,20 @@
     ]
   },
   {
+    "va": 6341422,
+    "size": 399,
+    "name": "fcn.0060c32e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 399,
+        "reason": "d3dx8.lib createmesh.obj #577 ConvertToIndexedBlendedMesh<G> (1763/1763 fixed bytes) then #578 TruncVertexSkinData<G> (379/379) up to ReduceFaces at 0x60c4bd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:30.904791+00:00"
+      }
+    ]
+  },
+  {
     "va": 6341821,
     "size": 200,
     "name": "fcn.0060c4bd"
@@ -109619,7 +109773,7 @@
   },
   {
     "va": 6315015,
-    "size": 199,
+    "size": 135,
     "name": "fcn.00605c07",
     "extent_history": [
       {
@@ -109628,6 +109782,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 199,
+        "new_size": 135,
+        "reason": "d3dx8.lib createmesh.obj #536 FixupVSplitRecords<G> (135/135 fixed bytes) then #537 RemapVSplitRecords<G> (65/65) up to RemapInternals<G> at 0x605ccf",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:27.374145+00:00"
       }
     ]
   },
@@ -109758,7 +109919,7 @@
   },
   {
     "va": 6318717,
-    "size": 473,
+    "size": 46,
     "name": "fcn.00606a7d",
     "extent_history": [
       {
@@ -109767,6 +109928,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 473,
+        "new_size": 46,
+        "reason": "d3dx8.lib createmesh.obj #545-#549 in object order: D3DXCreateMesh (38/38 fixed bytes), Release and ~GXSimplifyMesh for <I> then <G>; 0x606c56 is the ret 4 at Release<G>+0x1e, not a function start",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:01.691843+00:00"
       }
     ]
   },
@@ -109831,7 +109999,7 @@
   },
   {
     "va": 6322883,
-    "size": 1133,
+    "size": 1134,
     "name": "fcn.00607ac3",
     "extent_history": [
       {
@@ -109840,6 +110008,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 1133,
+        "new_size": 1134,
+        "reason": "d3dx8.lib createmesh.obj #556 GXTri3Mesh<G>::OptimizeInplace (113/113 fixed bytes at 0x607eb8, 121 bytes) ends at 0x607f31; the owner extent stopped before its last byte 0x607f30 (ret imm16 high byte). The extent still holds #552-#556",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:39.961398+00:00"
       }
     ]
   },
@@ -110054,7 +110229,7 @@
   },
   {
     "va": 6339487,
-    "size": 2333,
+    "size": 1935,
     "name": "fcn.0060bb9f",
     "extent_history": [
       {
@@ -110063,6 +110238,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 2333,
+        "new_size": 1935,
+        "reason": "d3dx8.lib createmesh.obj #577 ConvertToIndexedBlendedMesh<G> (1763/1763 fixed bytes) then #578 TruncVertexSkinData<G> (379/379) up to ReduceFaces at 0x60c4bd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:30.904791+00:00"
       }
     ]
   },
@@ -110399,6 +110581,174 @@
     ]
   },
   {
+    "va": 6369273,
+    "size": 37,
+    "name": "fcn.00612ff9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369310,
+    "size": 37,
+    "name": "fcn.0061301e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369347,
+    "size": 41,
+    "name": "fcn.00613043",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 41,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369388,
+    "size": 41,
+    "name": "fcn.0061306c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 41,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369429,
+    "size": 36,
+    "name": "fcn.00613095",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369465,
+    "size": 36,
+    "name": "fcn.006130b9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369501,
+    "size": 40,
+    "name": "fcn.006130dd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 40,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369541,
+    "size": 40,
+    "name": "fcn.00613105",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 40,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369581,
+    "size": 38,
+    "name": "fcn.0061312d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369619,
+    "size": 38,
+    "name": "fcn.00613153",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369657,
+    "size": 42,
+    "name": "fcn.00613179",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6369699,
+    "size": 42,
+    "name": "fcn.006131a3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
+      }
+    ]
+  },
+  {
     "va": 6370023,
     "size": 56,
     "name": "fcn.006132e7",
@@ -110714,7 +111064,7 @@
   },
   {
     "va": 6371165,
-    "size": 76,
+    "size": 77,
     "name": "fcn.0061375d",
     "extent_history": [
       {
@@ -110723,6 +111073,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 76,
+        "new_size": 77,
+        "reason": "d3dx8.lib cd3dxsprite.obj #2 CD3DXSprite::AddRef (13/13 fixed bytes at 0x61379d) ends with ret 4 at 0x6137a7; the owner extent stopped before its last byte 0x6137a9. The extent still holds #1-#2",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:40.641282+00:00"
       }
     ]
   },
@@ -110788,6 +111145,76 @@
     ]
   },
   {
+    "va": 6371516,
+    "size": 5,
+    "name": "fcn.006138bc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6371521,
+    "size": 3,
+    "name": "fcn.006138c1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6371524,
+    "size": 3,
+    "name": "fcn.006138c4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6371527,
+    "size": 68,
+    "name": "fcn.006138c7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 68,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6371595,
+    "size": 24,
+    "name": "fcn.0061390b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
+      }
+    ]
+  },
+  {
     "va": 6372703,
     "size": 215,
     "name": "fcn.00613d5f",
@@ -110808,7 +111235,7 @@
   },
   {
     "va": 6373927,
-    "size": 152,
+    "size": 153,
     "name": "fcn.00614227",
     "extent_history": [
       {
@@ -110824,6 +111251,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 152,
+        "new_size": 153,
+        "reason": "d3dx8.lib cd3dxrendertosurface.obj #5 CD3DXRenderToSurface::GetDevice (38/38 fixed bytes at 0x61429a) ends at 0x6142c0; the owner extent stopped before its last byte 0x6142bf (ret imm16 high byte). The extent still holds #1-#5",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:41.312812+00:00"
       }
     ]
   },
@@ -110981,8 +111415,22 @@
     ]
   },
   {
+    "va": 6376892,
+    "size": 5,
+    "name": "fcn.00614dbc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "d3dx8.lib cd3dxrendertoenvmap.obj #19 OnLostDevice (290/290 fixed bytes) then #20 OnResetDevice (5/5) up to D3DXVECTOR3::operator- at 0x614dc1",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:43.940150+00:00"
+      }
+    ]
+  },
+  {
     "va": 6381074,
-    "size": 134,
+    "size": 104,
     "name": "fcn.00615e12",
     "extent_history": [
       {
@@ -111005,6 +111453,27 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 134,
+        "new_size": 104,
+        "reason": "d3dx8.lib cd3dxrendertoenvmap.obj #33 CD3DXRenderToEnvMap ctor (100/100 fixed bytes) then #34 Release (27/27) up to Render at 0x615e99",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:48.262666+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6381178,
+    "size": 31,
+    "name": "fcn.00615e7a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 31,
+        "reason": "d3dx8.lib cd3dxrendertoenvmap.obj #33 CD3DXRenderToEnvMap ctor (100/100 fixed bytes) then #34 Release (27/27) up to Render at 0x615e99",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:48.262666+00:00"
       }
     ]
   },
@@ -111238,7 +111707,7 @@
   },
   {
     "va": 6369226,
-    "size": 514,
+    "size": 47,
     "name": "fcn.00612fca",
     "extent_history": [
       {
@@ -111247,6 +111716,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 514,
+        "new_size": 47,
+        "reason": "d3dx8.lib d3dx8tex.obj #74-#86 in object order: D3DXCreateVolumeTextureFromFileInMemory and the A/W wrappers of D3DXCreate{,Cube,Volume}TextureFrom{File,Resource}, every fixed byte matching, up to GetD3DRegValue at 0x6131cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:35.071087+00:00"
       }
     ]
   },
@@ -111555,7 +112031,7 @@
   },
   {
     "va": 6394403,
-    "size": 50,
+    "size": 51,
     "name": "fcn.00619223",
     "extent_history": [
       {
@@ -111571,6 +112047,55 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 50,
+        "new_size": 51,
+        "reason": "d3dx8.lib cd3dxbuffer.obj #3 CD3DXBuffer::AddRef (13/13 fixed bytes at 0x619249) ends with ret 4 at 0x619253; the owner extent stopped before its last byte 0x619255. The extent still holds #2-#3",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:42.675210+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6394486,
+    "size": 10,
+    "name": "fcn.00619276",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib cd3dxbuffer.obj in object order: #4 Release (32/32 fixed bytes), #5 GetBufferPointer, #7 GetBufferSize before Grow at 0x61928a; #10 ~CD3DXBufferA16 (19/19) and #11 its scalar deleting destructor before Init at 0x619316",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:53.046802+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6394496,
+    "size": 10,
+    "name": "fcn.00619280",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib cd3dxbuffer.obj in object order: #4 Release (32/32 fixed bytes), #5 GetBufferPointer, #7 GetBufferSize before Grow at 0x61928a; #10 ~CD3DXBufferA16 (19/19) and #11 its scalar deleting destructor before Init at 0x619316",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:53.046802+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6394618,
+    "size": 28,
+    "name": "fcn.006192fa",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "d3dx8.lib cd3dxbuffer.obj in object order: #4 Release (32/32 fixed bytes), #5 GetBufferPointer, #7 GetBufferSize before Grow at 0x61928a; #10 ~CD3DXBufferA16 (19/19) and #11 its scalar deleting destructor before Init at 0x619316",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:53.046802+00:00"
       }
     ]
   },
@@ -111595,7 +112120,7 @@
   },
   {
     "va": 6371453,
-    "size": 165,
+    "size": 63,
     "name": "fcn.0061387d",
     "extent_history": [
       {
@@ -111604,6 +112129,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 165,
+        "new_size": 63,
+        "reason": "d3dx8.lib cd3dxsprite.obj #19, #20, #23, #25, #26, #27 in object order: OnLostDevice (63/63 fixed bytes), OnResetDevice, D3DXMATRIX::operator float*, ID3DXSprite ctor, QueryInterface, Release, up to Begin at 0x613923",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:39.511339+00:00"
       }
     ]
   },
@@ -111759,7 +112291,7 @@
   },
   {
     "va": 6375101,
-    "size": 69,
+    "size": 70,
     "name": "fcn.006146bd",
     "extent_history": [
       {
@@ -111768,6 +112300,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 69,
+        "new_size": 70,
+        "reason": "d3dx8.lib cd3dxrendertosurface.obj #16 CD3DXRenderToSurface::Release (27/27 fixed bytes at 0x6146e4) ends at 0x614703; the owner extent stopped before its last byte 0x614702 (ret 4 high byte). The extent still holds #15-#16",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:41.997949+00:00"
       }
     ]
   },
@@ -111808,7 +112347,7 @@
   },
   {
     "va": 6396451,
-    "size": 273,
+    "size": 274,
     "name": "fcn.00619a23",
     "extent_history": [
       {
@@ -111817,6 +112356,27 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 273,
+        "new_size": 274,
+        "reason": "d3dx8.lib loadx.obj #13 D3DXCOLOR::D3DXCOLOR(float,float,float,float) (32/32 fixed bytes at 0x619b15) ends at 0x619b35; the owner extent stopped before its last byte 0x619b34 (ret 0x10 high byte). The extent still holds #11 and #13",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:43.368877+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6396986,
+    "size": 10,
+    "name": "fcn.00619c3a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib loadx.obj #14 D3DXCOLOR::operator DWORD (201/201 fixed bytes) then #19 DXCrackFVF::BTex1 (10/10) up to ~SStringList at 0x619c44",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:58.245550+00:00"
       }
     ]
   },
@@ -111866,7 +112426,7 @@
   },
   {
     "va": 6376602,
-    "size": 294,
+    "size": 290,
     "name": "fcn.00614c9a",
     "extent_history": [
       {
@@ -111875,6 +112435,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 294,
+        "new_size": 290,
+        "reason": "d3dx8.lib cd3dxrendertoenvmap.obj #19 OnLostDevice (290/290 fixed bytes) then #20 OnResetDevice (5/5) up to D3DXVECTOR3::operator- at 0x614dc1",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:43.940150+00:00"
       }
     ]
   },
@@ -112015,6 +112582,34 @@
     ]
   },
   {
+    "va": 6417661,
+    "size": 1,
+    "name": "fcn.0061ecfd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib cd3dximage.obj #6-#8 (d3dx_jpeg_error_exit 24/24 fixed bytes, d3dx_jpeg_ignore_message ret, d3dx_jpeg_output_message 29/29) before 0x61ed1b, #11 d3dx_jpeg_skip_input_data (17/17) and #12 d3dx_jpeg_term_source (ret) before LoadJPG at 0x61ed43",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:02.799407+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6417662,
+    "size": 29,
+    "name": "fcn.0061ecfe",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 29,
+        "reason": "d3dx8.lib cd3dximage.obj #6-#8 (d3dx_jpeg_error_exit 24/24 fixed bytes, d3dx_jpeg_ignore_message ret, d3dx_jpeg_output_message 29/29) before 0x61ed1b, #11 d3dx_jpeg_skip_input_data (17/17) and #12 d3dx_jpeg_term_source (ret) before LoadJPG at 0x61ed43",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:02.799407+00:00"
+      }
+    ]
+  },
+  {
     "va": 6417691,
     "size": 1,
     "name": "fcn.0061ed1b",
@@ -112032,6 +112627,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6417730,
+    "size": 1,
+    "name": "fcn.0061ed42",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib cd3dximage.obj #6-#8 (d3dx_jpeg_error_exit 24/24 fixed bytes, d3dx_jpeg_ignore_message ret, d3dx_jpeg_output_message 29/29) before 0x61ed1b, #11 d3dx_jpeg_skip_input_data (17/17) and #12 d3dx_jpeg_term_source (ret) before LoadJPG at 0x61ed43",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:02.799407+00:00"
       }
     ]
   },
@@ -112070,6 +112679,34 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6420259,
+    "size": 12,
+    "name": "fcn.0061f723",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 12,
+        "reason": "d3dx8.lib cd3dximage.obj #16 d3dx_png_read_fn (59/59 fixed bytes), #17 d3dx_png_error_fn (12 bytes with its int3), #18 d3dx_png_warning_fn (ret) up to LoadPNG at 0x61f730",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:07.527240+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6420271,
+    "size": 1,
+    "name": "fcn.0061f72f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib cd3dximage.obj #16 d3dx_png_read_fn (59/59 fixed bytes), #17 d3dx_png_error_fn (12 bytes with its int3), #18 d3dx_png_warning_fn (ret) up to LoadPNG at 0x61f730",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:07.527240+00:00"
       }
     ]
   },
@@ -112152,8 +112789,59 @@
   },
   {
     "va": 6424455,
-    "size": 69,
-    "name": "fcn.00620787"
+    "size": 30,
+    "name": "fcn.00620787",
+    "extent_history": [
+      {
+        "old_size": 69,
+        "new_size": 30,
+        "reason": "d3dx8.lib cd3dxblt.obj #1 ~CD3DXBlt (30/30 fixed bytes), #3 floorf, #5 TF_Row ctor, #6 TF_Row dtor up to TF_SetupTriangle at 0x6207cc",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:12.509855+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6424485,
+    "size": 17,
+    "name": "fcn.006207a5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "d3dx8.lib cd3dxblt.obj #1 ~CD3DXBlt (30/30 fixed bytes), #3 floorf, #5 TF_Row ctor, #6 TF_Row dtor up to TF_SetupTriangle at 0x6207cc",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:12.509855+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6424502,
+    "size": 13,
+    "name": "fcn.006207b6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib cd3dxblt.obj #1 ~CD3DXBlt (30/30 fixed bytes), #3 floorf, #5 TF_Row ctor, #6 TF_Row dtor up to TF_SetupTriangle at 0x6207cc",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:12.509855+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6424515,
+    "size": 9,
+    "name": "fcn.006207c3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "d3dx8.lib cd3dxblt.obj #1 ~CD3DXBlt (30/30 fixed bytes), #3 floorf, #5 TF_Row ctor, #6 TF_Row dtor up to TF_SetupTriangle at 0x6207cc",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:12.509855+00:00"
+      }
+    ]
   },
   {
     "va": 6424524,
@@ -112192,7 +112880,7 @@
   },
   {
     "va": 6427420,
-    "size": 321,
+    "size": 322,
     "name": "fcn.0062131c",
     "extent_history": [
       {
@@ -112201,6 +112889,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 321,
+        "new_size": 322,
+        "reason": "d3dx8.lib cd3dxblt.obj #17 D3DXCOLOR::operator+ (44/44 fixed bytes at 0x621432) ends at 0x62145e; the owner extent stopped before its last byte 0x62145d (ret 8 high byte). The extent still holds #16-#17",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:44.025079+00:00"
       }
     ]
   },
@@ -112231,7 +112926,7 @@
   },
   {
     "va": 6394454,
-    "size": 51,
+    "size": 32,
     "name": "fcn.00619256",
     "extent_history": [
       {
@@ -112240,6 +112935,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 51,
+        "new_size": 32,
+        "reason": "d3dx8.lib cd3dxbuffer.obj in object order: #4 Release (32/32 fixed bytes), #5 GetBufferPointer, #7 GetBufferSize before Grow at 0x61928a; #10 ~CD3DXBufferA16 (19/19) and #11 its scalar deleting destructor before Init at 0x619316",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:53.046802+00:00"
       }
     ]
   },
@@ -112264,7 +112966,7 @@
   },
   {
     "va": 6394591,
-    "size": 54,
+    "size": 27,
     "name": "fcn.006192df",
     "extent_history": [
       {
@@ -112273,6 +112975,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 54,
+        "new_size": 27,
+        "reason": "d3dx8.lib cd3dxbuffer.obj in object order: #4 Release (32/32 fixed bytes), #5 GetBufferPointer, #7 GetBufferSize before Grow at 0x61928a; #10 ~CD3DXBufferA16 (19/19) and #11 its scalar deleting destructor before Init at 0x619316",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:53.046802+00:00"
       }
     ]
   },
@@ -112450,7 +113159,7 @@
   },
   {
     "va": 6396725,
-    "size": 271,
+    "size": 261,
     "name": "fcn.00619b35",
     "extent_history": [
       {
@@ -112459,6 +113168,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 271,
+        "new_size": 261,
+        "reason": "d3dx8.lib loadx.obj #14 D3DXCOLOR::operator DWORD (201/201 fixed bytes) then #19 DXCrackFVF::BTex1 (10/10) up to ~SStringList at 0x619c44",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:58.245550+00:00"
       }
     ]
   },
@@ -112943,7 +113659,7 @@
   },
   {
     "va": 6417633,
-    "size": 58,
+    "size": 28,
     "name": "fcn.0061ece1",
     "extent_history": [
       {
@@ -112952,6 +113668,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 58,
+        "new_size": 28,
+        "reason": "d3dx8.lib cd3dximage.obj #6-#8 (d3dx_jpeg_error_exit 24/24 fixed bytes, d3dx_jpeg_ignore_message ret, d3dx_jpeg_output_message 29/29) before 0x61ed1b, #11 d3dx_jpeg_skip_input_data (17/17) and #12 d3dx_jpeg_term_source (ret) before LoadJPG at 0x61ed43",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:02.799407+00:00"
       }
     ]
   },
@@ -112976,7 +113699,7 @@
   },
   {
     "va": 6417713,
-    "size": 18,
+    "size": 17,
     "name": "fcn.0061ed31",
     "extent_history": [
       {
@@ -112985,6 +113708,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 18,
+        "new_size": 17,
+        "reason": "d3dx8.lib cd3dximage.obj #6-#8 (d3dx_jpeg_error_exit 24/24 fixed bytes, d3dx_jpeg_ignore_message ret, d3dx_jpeg_output_message 29/29) before 0x61ed1b, #11 d3dx_jpeg_skip_input_data (17/17) and #12 d3dx_jpeg_term_source (ret) before LoadJPG at 0x61ed43",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:02.799407+00:00"
       }
     ]
   },
@@ -112995,7 +113725,7 @@
   },
   {
     "va": 6441269,
-    "size": 802,
+    "size": 803,
     "name": "fcn.00624935",
     "extent_history": [
       {
@@ -113004,6 +113734,27 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 802,
+        "new_size": 803,
+        "reason": "d3dx8.lib cd3dxcodec.obj #8 D3DXCOLOR::operator- (44/44 fixed bytes at 0x624c2c) ends at 0x624c58; the owner extent stopped before its last byte 0x624c57 (ret 8 high byte). The extent still holds #4 and #8",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:44.728227+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6442136,
+    "size": 1,
+    "name": "fcn.00624c98",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib cd3dxcodec.obj #9 D3DXCOLOR::operator== (64/64 fixed bytes) then #10 CD3DXCodecYUV::QuantizeColorKey (ret) up to ~CD3DXCodecDXT at 0x624c99",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:16.782843+00:00"
       }
     ]
   },
@@ -113023,7 +113774,7 @@
   },
   {
     "va": 6420192,
-    "size": 80,
+    "size": 67,
     "name": "fcn.0061f6e0",
     "extent_history": [
       {
@@ -113032,6 +113783,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 80,
+        "new_size": 67,
+        "reason": "d3dx8.lib cd3dximage.obj #16 d3dx_png_read_fn (59/59 fixed bytes), #17 d3dx_png_error_fn (12 bytes with its int3), #18 d3dx_png_warning_fn (ret) up to LoadPNG at 0x61f730",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:07.527240+00:00"
       }
     ]
   },
@@ -113042,7 +113800,7 @@
   },
   {
     "va": 6443381,
-    "size": 615,
+    "size": 616,
     "name": "fcn.00625175",
     "extent_history": [
       {
@@ -113051,6 +113809,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 615,
+        "new_size": 616,
+        "reason": "d3dx8.lib cd3dxcodec.obj #17 CD3DXCodec scalar deleting destructor (20/20 fixed bytes at 0x6253c1) ends with ret 4 at 0x6253da; the owner extent stopped before its last byte 0x6253dc. The extent still holds #16-#17",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:45.389371+00:00"
       }
     ]
   },
@@ -113300,7 +114065,7 @@
   },
   {
     "va": 6442072,
-    "size": 65,
+    "size": 64,
     "name": "fcn.00624c58",
     "extent_history": [
       {
@@ -113309,6 +114074,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 65,
+        "new_size": 64,
+        "reason": "d3dx8.lib cd3dxcodec.obj #9 D3DXCOLOR::operator== (64/64 fixed bytes) then #10 CD3DXCodecYUV::QuantizeColorKey (ret) up to ~CD3DXCodecDXT at 0x624c99",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:16.782843+00:00"
       }
     ]
   },
@@ -113990,7 +114762,7 @@
   },
   {
     "va": 6462009,
-    "size": 1939,
+    "size": 1940,
     "name": "fcn.00629a39",
     "extent_history": [
       {
@@ -113999,6 +114771,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 1939,
+        "new_size": 1940,
+        "reason": "d3dx8.lib cd3dxcodec.obj #200 CD3DXCodec_UYVY scalar deleting destructor (20/20 fixed bytes at 0x62a1b1) ends with ret 4 at 0x62a1ca; the owner extent stopped before its last byte 0x62a1cc. The extent still holds #198-#200",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:46.056071+00:00"
       }
     ]
   },
@@ -114303,6 +115082,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6471051,
+    "size": 3,
+    "name": "fcn.0062bd8b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib loadutil.obj #41 SLoadedFace ctor (18/18 fixed bytes) then #42 SLoadVertex ctor (mov eax,ecx; ret) up to InitVertices at 0x62bd8e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:21.332444+00:00"
       }
     ]
   },
@@ -114808,7 +115601,7 @@
   },
   {
     "va": 6471033,
-    "size": 21,
+    "size": 18,
     "name": "fcn.0062bd79",
     "extent_history": [
       {
@@ -114817,6 +115610,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 21,
+        "new_size": 18,
+        "reason": "d3dx8.lib loadutil.obj #41 SLoadedFace ctor (18/18 fixed bytes) then #42 SLoadVertex ctor (mov eax,ecx; ret) up to InitVertices at 0x62bd8e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:21.332444+00:00"
       }
     ]
   },
@@ -114947,6 +115747,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6487576,
+    "size": 9,
+    "name": "fcn.0062fe18",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "d3dx8.lib pngrtran.obj #0 png_set_crc_action (119/119 fixed bytes) then #1 png_set_strip_16 (9/9) up to png_set_dither at 0x62fe21",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:25.514107+00:00"
       }
     ]
   },
@@ -115267,7 +116081,7 @@
   },
   {
     "va": 6495534,
-    "size": 86,
+    "size": 88,
     "name": "fcn.00631d2e",
     "extent_history": [
       {
@@ -115283,6 +116097,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 86,
+        "new_size": 88,
+        "reason": "d3dx8.lib png.obj #5 png_zfree (5-byte jmp rel32 at 0x631d81, after png_zalloc 79/79 fixed bytes) ends at 0x631d86; the owner extent stopped before its last two bytes 0x631d84-0x631d85. The extent still holds #4-#5",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:46.700720+00:00"
       }
     ]
   },
@@ -115297,6 +116118,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6495709,
+    "size": 14,
+    "name": "fcn.00631ddd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib png.obj #7 png_calculate_crc (59/59 fixed bytes) then #8 png_info_init (14/14) up to png_info_destroy at 0x631deb",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:29.746331+00:00"
       }
     ]
   },
@@ -115457,7 +116292,7 @@
   },
   {
     "va": 6503184,
-    "size": 3052,
+    "size": 3056,
     "name": "fcn.00633b10",
     "extent_history": [
       {
@@ -115466,12 +116301,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 3052,
+        "new_size": 3056,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #24 sse_D3DXVec4Cross$$1 (158/158 fixed bytes at 0x63465e, 162-byte object body) ends at 0x634700; the owner extent stopped 4 bytes short. The extent still holds #2-#24",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:47.354227+00:00"
       }
     ]
   },
   {
     "va": 6506240,
-    "size": 428,
+    "size": 432,
     "name": "fcn.00634700",
     "extent_history": [
       {
@@ -115480,6 +116322,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 428,
+        "new_size": 432,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #29 sse_D3DXMatrixRotationY$$1 (110/110 fixed bytes at 0x63482e, 130-byte object body) ends at 0x6348b0; the owner extent stopped 4 bytes short. The extent still holds #25-#29",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:47.981322+00:00"
       }
     ]
   },
@@ -115490,7 +116339,7 @@
   },
   {
     "va": 6487449,
-    "size": 136,
+    "size": 127,
     "name": "fcn.0062fd99",
     "extent_history": [
       {
@@ -115499,6 +116348,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 136,
+        "new_size": 127,
+        "reason": "d3dx8.lib pngrtran.obj #0 png_set_crc_action (119/119 fixed bytes) then #1 png_set_strip_16 (9/9) up to png_set_dither at 0x62fe21",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:25.514107+00:00"
       }
     ]
   },
@@ -115571,13 +116427,139 @@
     ]
   },
   {
+    "va": 6508158,
+    "size": 130,
+    "name": "fcn.00634e7e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 130,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508288,
+    "size": 14,
+    "name": "fcn.00634f00",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508302,
+    "size": 194,
+    "name": "fcn.00634f0e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508496,
+    "size": 14,
+    "name": "fcn.00634fd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508510,
+    "size": 226,
+    "name": "fcn.00634fde",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 226,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508736,
+    "size": 14,
+    "name": "fcn.006350c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6508750,
+    "size": 386,
+    "name": "fcn.006350ce",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 386,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6509136,
+    "size": 14,
+    "name": "fcn.00635250",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6509150,
+    "size": 210,
+    "name": "fcn.0063525e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 210,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
+      }
+    ]
+  },
+  {
     "va": 6509360,
     "size": 144,
     "name": "fcn.00635330"
   },
   {
     "va": 6509504,
-    "size": 5214,
+    "size": 5216,
     "name": "fcn.006353c0",
     "extent_history": [
       {
@@ -115586,6 +116568,69 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 5214,
+        "new_size": 5216,
+        "reason": "d3dx8.lib objf d3dxquatsse(2).obj QuaternionInverse$$1 (93/93 fixed bytes at 0x6367be, 98-byte object body ending in one 0x90 fill byte) ends with ret 8 at 0x63681c; the owner extent stopped before its last byte 0x63681e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:42:48.632970+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6514734,
+    "size": 322,
+    "name": "fcn.0063682e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 322,
+        "reason": "d3dx8.lib objf d3dxquatsse2.obj #2-#6: sse2_QuaternionSlerp stub and $$1 body (302/302 fixed bytes), sse2_D3DXQuaternionRotationMatrix (252/252), sse2_D3DXQuaternionRotationYawPitchRoll stub and $$1 (178/178), up to x3d_D3DXQuaternionMultiply at 0x636b60",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:38.354461+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6515056,
+    "size": 288,
+    "name": "fcn.00636970",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 288,
+        "reason": "d3dx8.lib objf d3dxquatsse2.obj #2-#6: sse2_QuaternionSlerp stub and $$1 body (302/302 fixed bytes), sse2_D3DXQuaternionRotationMatrix (252/252), sse2_D3DXQuaternionRotationYawPitchRoll stub and $$1 (178/178), up to x3d_D3DXQuaternionMultiply at 0x636b60",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:38.354461+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6515344,
+    "size": 14,
+    "name": "fcn.00636a90",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxquatsse2.obj #2-#6: sse2_QuaternionSlerp stub and $$1 body (302/302 fixed bytes), sse2_D3DXQuaternionRotationMatrix (252/252), sse2_D3DXQuaternionRotationYawPitchRoll stub and $$1 (178/178), up to x3d_D3DXQuaternionMultiply at 0x636b60",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:38.354461+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6515358,
+    "size": 194,
+    "name": "fcn.00636a9e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "d3dx8.lib objf d3dxquatsse2.obj #2-#6: sse2_QuaternionSlerp stub and $$1 body (302/302 fixed bytes), sse2_D3DXQuaternionRotationMatrix (252/252), sse2_D3DXQuaternionRotationYawPitchRoll stub and $$1 (178/178), up to x3d_D3DXQuaternionMultiply at 0x636b60",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:38.354461+00:00"
       }
     ]
   },
@@ -115803,7 +116848,7 @@
   },
   {
     "va": 6495646,
-    "size": 77,
+    "size": 63,
     "name": "fcn.00631d9e",
     "extent_history": [
       {
@@ -115812,6 +116857,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 77,
+        "new_size": 63,
+        "reason": "d3dx8.lib png.obj #7 png_calculate_crc (59/59 fixed bytes) then #8 png_info_init (14/14) up to png_info_destroy at 0x631deb",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:29.746331+00:00"
       }
     ]
   },
@@ -115880,6 +116932,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6544848,
+    "size": 17,
+    "name": "fcn.0063ddd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "d3dx8.lib jdinput.obj #5 reset_input_controller (51/51 fixed bytes) then #6 finish_input_pass (13/13) up to jinit_input_controller at 0x63dde1",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:42.670728+00:00"
       }
     ]
   },
@@ -116032,7 +117098,7 @@
   },
   {
     "va": 6508144,
-    "size": 1212,
+    "size": 14,
     "name": "fcn.00634e70",
     "extent_history": [
       {
@@ -116041,6 +117107,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 1212,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxmathsse.obj #40-#49: five 14-byte aligned-stack entry stubs, each jumping into the $$1 body after it (ColorAdjustSaturation, MatrixDeterminant, PlaneFromPoints, MatrixShadow, MatrixReflect), bodies matching every fixed byte, up to sse_D3DXQuaternionMultiply at 0x635330",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:34.016846+00:00"
       }
     ]
   },
@@ -116056,7 +117129,7 @@
   },
   {
     "va": 6514720,
-    "size": 828,
+    "size": 14,
     "name": "fcn.00636820",
     "extent_history": [
       {
@@ -116065,6 +117138,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 828,
+        "new_size": 14,
+        "reason": "d3dx8.lib objf d3dxquatsse2.obj #2-#6: sse2_QuaternionSlerp stub and $$1 body (302/302 fixed bytes), sse2_D3DXQuaternionRotationMatrix (252/252), sse2_D3DXQuaternionRotationYawPitchRoll stub and $$1 (178/178), up to x3d_D3DXQuaternionMultiply at 0x636b60",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:38.354461+00:00"
       }
     ]
   },
@@ -116997,7 +118077,7 @@
   },
   {
     "va": 6544793,
-    "size": 72,
+    "size": 55,
     "name": "fcn.0063dd99",
     "extent_history": [
       {
@@ -117006,6 +118086,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 72,
+        "new_size": 55,
+        "reason": "d3dx8.lib jdinput.obj #5 reset_input_controller (51/51 fixed bytes) then #6 finish_input_pass (13/13) up to jinit_input_controller at 0x63dde1",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:42.670728+00:00"
       }
     ]
   },
@@ -117732,6 +118819,20 @@
     ]
   },
   {
+    "va": 6583693,
+    "size": 1,
+    "name": "fcn.0064758d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib jquant2.obj #13 finish_pass1 (30/30 fixed bytes) then #14 finish_pass2 (ret) up to start_pass_2_quant at 0x64758e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:47.068452+00:00"
+      }
+    ]
+  },
+  {
     "va": 6583694,
     "size": 273,
     "name": "fcn.0064758e"
@@ -117811,6 +118912,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6586795,
+    "size": 1,
+    "name": "fcn.006481ab",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "d3dx8.lib jquant1.obj #13 start_pass_1_quant (166/166 fixed bytes) then #14 finish_pass_1_quant (ret) up to new_color_map_1_quant at 0x6481ac",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:51.355880+00:00"
       }
     ]
   },
@@ -118183,7 +119298,7 @@
   },
   {
     "va": 6583659,
-    "size": 35,
+    "size": 34,
     "name": "fcn.0064756b",
     "extent_history": [
       {
@@ -118192,6 +119307,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 35,
+        "new_size": 34,
+        "reason": "d3dx8.lib jquant2.obj #13 finish_pass1 (30/30 fixed bytes) then #14 finish_pass2 (ret) up to start_pass_2_quant at 0x64758e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:47.068452+00:00"
       }
     ]
   },
@@ -118338,7 +119460,7 @@
   },
   {
     "va": 6586593,
-    "size": 203,
+    "size": 202,
     "name": "fcn.006480e1",
     "extent_history": [
       {
@@ -118347,6 +119469,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 203,
+        "new_size": 202,
+        "reason": "d3dx8.lib jquant1.obj #13 start_pass_1_quant (166/166 fixed bytes) then #14 finish_pass_1_quant (ret) up to new_color_map_1_quant at 0x6481ac",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:17:51.355880+00:00"
       }
     ]
   },

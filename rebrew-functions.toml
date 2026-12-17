@@ -641283,29 +641283,11 @@ kind = "LIBRARY"
 ["GOLDTL.0x006214c2"]
 size = 47
 updated_by = "rehome"
-updated_at = "2026-11-21T20:05:49+00:00"
-
-["GOLDTL.0x006214c2".verification]
-source_hash = "05b148131e325e4238cec5c0e2ea4374d54bfa0ef40441ccae8d8afea5911e24"
-reference_hash = "21d893c43e238294a44180dcc895a201915d80403faba9b6ba5106ba9abba209"
-reference_size = "47"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x6214c2"
-context_hash = ""
-defines = "[]"
-input_hash = "d04623343d1fbd2904cbf50a271981ff7eff5f1901cd0b896fcac1eef5c6fc39"
-aligned_pairs = 13
-target_instructions = 13
-candidate_instructions = 13
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:35:41+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_BoxFilter2D_X8R8G8B8@@YAJPAI0IIII@Z"
+name = "init_BoxFilter2D_X8R8G8B8_YAJPAI0IIII_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006214c2".status_history]]
 old_status = "STUB"
@@ -641358,6 +641340,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x006214c2".binding_history.replacement]
+
+[["GOLDTL.0x006214c2".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #20 ?init_BoxFilter2D_X8R8G8B8@@YAJPAI0IIII@Z: 19 of 19 fixed bytes match at 0x6214c2 (47-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:35:41.087592+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006214c2".binding_history.previous]
+size = 47
+
+["GOLDTL.0x006214c2".binding_history.previous.verification]
+source_hash = "05b148131e325e4238cec5c0e2ea4374d54bfa0ef40441ccae8d8afea5911e24"
+reference_hash = "21d893c43e238294a44180dcc895a201915d80403faba9b6ba5106ba9abba209"
+reference_size = "47"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x6214c2"
+context_hash = ""
+defines = "[]"
+input_hash = "d04623343d1fbd2904cbf50a271981ff7eff5f1901cd0b896fcac1eef5c6fc39"
+aligned_pairs = 13
+target_instructions = 13
+candidate_instructions = 13
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x006214c2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_BoxFilter2D_X8R8G8B8@@YAJPAI0IIII@Z"
+name = "init_BoxFilter2D_X8R8G8B8_YAJPAI0IIII_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0041f9d0"]
 size = 34
 file = "src/Develop/Units/d2.v1/FindVideoByWindow.c"
@@ -641680,29 +641699,11 @@ symbol = "_fcn_006132e7"
 ["GOLDTL.0x0062145e"]
 size = 56
 updated_by = "rehome"
-updated_at = "2026-11-21T20:05:39+00:00"
-
-["GOLDTL.0x0062145e".verification]
-source_hash = "28206994c999a5ac056abf93368ceb57a202191b85320074454421fe8d182dbc"
-reference_hash = "7042e607d5c0adf4fbfbeb5c5e55562d3e53baf3777ac5d7c051b99e5d045e0a"
-reference_size = "56"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x62145e"
-context_hash = ""
-defines = "[]"
-input_hash = "a8842d35b9482621d4abf31921672dbb03e2b2b3362b8d74774412996fc8ea23"
-aligned_pairs = 13
-target_instructions = 13
-candidate_instructions = 13
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:35:20+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z"
+name = "init_BoxFilter2D_A8R8G8B8_YAJPAI0IIII_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0062145e".status_history]]
 old_status = "STUB"
@@ -641755,6 +641756,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x0062145e".binding_history.replacement]
+
+[["GOLDTL.0x0062145e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #18 ?init_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z: 20 of 20 fixed bytes match at 0x62145e (56-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:35:20.648763+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0062145e".binding_history.previous]
+size = 56
+
+["GOLDTL.0x0062145e".binding_history.previous.verification]
+source_hash = "28206994c999a5ac056abf93368ceb57a202191b85320074454421fe8d182dbc"
+reference_hash = "7042e607d5c0adf4fbfbeb5c5e55562d3e53baf3777ac5d7c051b99e5d045e0a"
+reference_size = "56"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x62145e"
+context_hash = ""
+defines = "[]"
+input_hash = "a8842d35b9482621d4abf31921672dbb03e2b2b3362b8d74774412996fc8ea23"
+aligned_pairs = 13
+target_instructions = 13
+candidate_instructions = 13
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x0062145e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z"
+name = "init_BoxFilter2D_A8R8G8B8_YAJPAI0IIII_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0042e0e0"]
 size = 59
 file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
@@ -641934,30 +641972,12 @@ updated_by = "test"
 ["GOLDTL.0x006052b9"]
 size = 65
 updated_by = "rehome"
-updated_at = "2026-11-21T20:05:07+00:00"
+updated_at = "2026-12-17T09:27:08+00:00"
 cflags = "/O1 /G6"
-
-["GOLDTL.0x006052b9".verification]
-source_hash = "0957d21a2344495b2c583a6aebfc85299a1d92e7a1d52fa19fa307c23204e3b9"
-reference_hash = "b2486b069f57ef8b5db30dee5585621b6e1e544f31d096ab061cc637846bd049"
-reference_size = "65"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O1 /G6"
-module = "GOLDTL"
-va = "0x6052b9"
-context_hash = ""
-defines = "[]"
-input_hash = "6e3e6090816d73507401527d5a1975a88669bf33f6474e8d02d4b75eab0b95c1"
-aligned_pairs = 22
-target_instructions = 22
-candidate_instructions = 22
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?RemapVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJPAI@Z"
+name = "RemapVSplitRecords_GXSimplifyMesh_I_0A_0_0_AAEJPAI_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006052b9".status_history]]
 old_status = "STUB"
@@ -642010,28 +642030,53 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x006052b9".binding_history.replacement]
-["GOLDTL.0x00605c8e"]
-size = 65
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:03+00:00"
-cflags = "/O2 /Gd /G6"
 
-["GOLDTL.0x00605c8e".verification]
-source_hash = "e935c148fb39881ab6c5be4afc26c2d218be9bdb62e22452ad0d7ebedf10ce79"
+[["GOLDTL.0x006052b9".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #532 ?RemapVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJPAI@Z: 65 of 65 fixed bytes match at 0x6052b9 (65-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #531 at 0x605233 and #533 at 0x6052fa"
+changed_at = "2026-12-17T09:27:08.388527+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006052b9".binding_history.previous]
+size = 65
+cflags = "/O1 /G6"
+
+["GOLDTL.0x006052b9".binding_history.previous.verification]
+source_hash = "0957d21a2344495b2c583a6aebfc85299a1d92e7a1d52fa19fa307c23204e3b9"
 reference_hash = "b2486b069f57ef8b5db30dee5585621b6e1e544f31d096ab061cc637846bd049"
 reference_size = "65"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
 toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
+cflags = "/O1 /G6"
 module = "GOLDTL"
-va = "0x605c8e"
+va = "0x6052b9"
 context_hash = ""
 defines = "[]"
-input_hash = "edc1f37223794601170eca2d49dc25d2daede82805826ec57a688c7ac18a4ca0"
+input_hash = "6e3e6090816d73507401527d5a1975a88669bf33f6474e8d02d4b75eab0b95c1"
+aligned_pairs = 22
+target_instructions = 22
+candidate_instructions = 22
+hunks = 0
+similarity = 100.0
 writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-10-25T06:09:26+00:00"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x006052b9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?RemapVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJPAI@Z"
+name = "RemapVSplitRecords_GXSimplifyMesh_I_0A_0_0_AAEJPAI_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00605c8e"]
+size = 65
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:25+00:00"
+cflags = "/O2 /Gd /G6"
+file = "src/library_d3dx8.h"
+symbol = "?RemapVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJPAI@Z"
+name = "RemapVSplitRecords_GXSimplifyMesh_G_00_0PPPP_AAEJPAI_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00605c8e".status_history]]
 old_status = "STUB"
@@ -642093,6 +642138,7 @@ measured_at = "2026-10-24T11:02:40+00:00"
 ["GOLDTL.0x00605c8e".binding_history.replacement]
 
 
+
 [["GOLDTL.0x00605c8e".binding_history]]
 action = "rebind"
 reason = "Rollback of an over-broad merged-row retirement: the VA was still a live inventory row or a live claim, so the previous identity is restored."
@@ -642125,6 +642171,7 @@ file = "src/GOLDTL.fcn_00605c8e.c"
 kind = "FUNCTION"
 name = "fcn_00605c8e"
 symbol = "@fcn_00605c8e@12"
+
 
 [["GOLDTL.0x00605c8e".binding_history]]
 action = "retire"
@@ -642159,27 +642206,47 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-10-25T06:09:26+00:00"
 
 ["GOLDTL.0x00605c8e".binding_history.replacement]
+
+[["GOLDTL.0x00605c8e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #537 ?RemapVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJPAI@Z: 65 of 65 fixed bytes match at 0x605c8e (65-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #536 at 0x605c07 and #538 at 0x605ccf"
+changed_at = "2026-12-17T09:27:25.112906+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00605c8e".binding_history.previous]
+size = 65
+cflags = "/O2 /Gd /G6"
+
+["GOLDTL.0x00605c8e".binding_history.previous.verification]
+source_hash = "e935c148fb39881ab6c5be4afc26c2d218be9bdb62e22452ad0d7ebedf10ce79"
+reference_hash = "b2486b069f57ef8b5db30dee5585621b6e1e544f31d096ab061cc637846bd049"
+reference_size = "65"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
+toolchain = "(default)"
+cflags = "/O2 /Gd /G6"
+module = "GOLDTL"
+va = "0x605c8e"
+context_hash = ""
+defines = "[]"
+input_hash = "edc1f37223794601170eca2d49dc25d2daede82805826ec57a688c7ac18a4ca0"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-25T06:09:26+00:00"
+
+["GOLDTL.0x00605c8e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?RemapVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJPAI@Z"
+name = "RemapVSplitRecords_GXSimplifyMesh_G_00_0PPPP_AAEJPAI_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005fc0c8"]
 size = 44
 updated_by = "rehome"
-updated_at = "2026-11-12T15:02:34+00:00"
-
-["GOLDTL.0x005fc0c8".verification]
-source_hash = "2b700d5e1c097a9047b69b23dce98b3950f6012b542e7bbd965214ad1239287a"
-reference_hash = "d3dfc56bf877d58318bd7aa46da9903c49cb3610124c4d9872b72888083c21ec"
-reference_size = "69"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ee2a7ba71128a7a5f141c89ff77ffafa305188730195a02693d575d0c24e4133"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5fc0c8"
-context_hash = ""
-defines = "[]"
-input_hash = "b2ec36b6da21c20a3ea52dd57ff462be7b33ff96b6bf39a61f4727d0c3f926cc"
-status = "STUB"
-writer = "test"
-measured_at = "2026-11-03T06:56:14+00:00"
+updated_at = "2026-12-17T09:23:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$CD3DXSkinMesh@I$0A@$0?0@@QAE@XZ"
+name = "_0_CD3DXSkinMesh_I_0A_0_0_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005fc0c8".status_history]]
 old_status = "STUB"
@@ -642238,6 +642305,38 @@ writer = "test"
 measured_at = "2026-11-03T06:56:14+00:00"
 
 ["GOLDTL.0x005fc0c8".binding_history.replacement]
+
+[["GOLDTL.0x005fc0c8".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #368 ??0?$CD3DXSkinMesh@I$0A@$0?0@@QAE@XZ: 40 of 40 fixed bytes match at 0x5fc0c8 (44-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #367 at 0x5fc0b0 and #369 at 0x5fc0f4"
+changed_at = "2026-12-17T09:23:24.497075+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fc0c8".binding_history.previous]
+size = 44
+
+["GOLDTL.0x005fc0c8".binding_history.previous.verification]
+source_hash = "2b700d5e1c097a9047b69b23dce98b3950f6012b542e7bbd965214ad1239287a"
+reference_hash = "d3dfc56bf877d58318bd7aa46da9903c49cb3610124c4d9872b72888083c21ec"
+reference_size = "69"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "ee2a7ba71128a7a5f141c89ff77ffafa305188730195a02693d575d0c24e4133"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5fc0c8"
+context_hash = ""
+defines = "[]"
+input_hash = "b2ec36b6da21c20a3ea52dd57ff462be7b33ff96b6bf39a61f4727d0c3f926cc"
+status = "STUB"
+writer = "test"
+measured_at = "2026-11-03T06:56:14+00:00"
+
+["GOLDTL.0x005fc0c8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CD3DXSkinMesh@I$0A@$0?0@@QAE@XZ"
+name = "_0_CD3DXSkinMesh_I_0A_0_0_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005f40ed"]
 size = 22
 updated_by = "rehome"
@@ -642303,31 +642402,13 @@ symbol = "?FVFSize@@YAKK@Z"
 name = "FVFSize_YAKK_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00620787"]
-size = 69
+size = 30
 updated_by = "rehome"
-updated_at = "2026-11-21T20:05:28+00:00"
-
-["GOLDTL.0x00620787".verification]
-source_hash = "1dbb59d3ab3ff2c6660f26835203260210e16a934937c3fe5b350a927ce40686"
-reference_hash = "b829168a55cbff88bd282cc91745d4c08d3c930450b6a8b60b8c6581ffff7023"
-reference_size = "69"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x620787"
-context_hash = ""
-defines = "[]"
-input_hash = "8b006248f3863d1bd99ae896c0b80bed028d62815155ee22fd949a6472717273"
-aligned_pairs = 34
-target_instructions = 34
-candidate_instructions = 34
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:34:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXBlt@@QAE@XZ"
+name = "_1CD3DXBlt_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00620787".status_history]]
 old_status = "STUB"
@@ -642380,28 +642461,52 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x00620787".binding_history.replacement]
+
+[["GOLDTL.0x00620787".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #1 ??1CD3DXBlt@@QAE@XZ: 30 of 30 fixed bytes match at 0x620787 (30-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:34:26.216147+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00620787".binding_history.previous]
+size = 30
+
+["GOLDTL.0x00620787".binding_history.previous.verification]
+source_hash = "1dbb59d3ab3ff2c6660f26835203260210e16a934937c3fe5b350a927ce40686"
+reference_hash = "b829168a55cbff88bd282cc91745d4c08d3c930450b6a8b60b8c6581ffff7023"
+reference_size = "69"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x620787"
+context_hash = ""
+defines = "[]"
+input_hash = "8b006248f3863d1bd99ae896c0b80bed028d62815155ee22fd949a6472717273"
+aligned_pairs = 34
+target_instructions = 34
+candidate_instructions = 34
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x00620787".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXBlt@@QAE@XZ"
+name = "_1CD3DXBlt_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0061ecfe"]
 size = 29
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:33:37+00:00"
 cflags = "/O2 /Gd /G6"
-
-["GOLDTL.0x0061ecfe".verification]
-source_hash = "07ad613fd52c1d026b727515620de0771a73805637b89b923ac2a3c3195cf249"
-reference_hash = "5ed10b8b951d4d9aaaa16fb6075fb935ea756aba7ccdd32e5ad7636e6d5d3d22"
-reference_size = "29"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
-toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
-module = "GOLDTL"
-va = "0x61ecfe"
-context_hash = ""
-defines = "[]"
-input_hash = "44945f5b572a11153b97863216198413a8ebfe9ca3c4b54b487e9ed22a44d0c1"
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-10-25T06:09:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_output_message@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_output_message_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0061ecfe".status_history]]
 old_status = "STUB"
@@ -642480,6 +642585,7 @@ measured_at = "2026-10-24T11:02:40+00:00"
 ["GOLDTL.0x0061ecfe".binding_history.replacement]
 
 
+
 [["GOLDTL.0x0061ecfe".binding_history]]
 action = "rebind"
 reason = "Rollback of an over-broad merged-row retirement: the VA was still a live inventory row or a live claim, so the previous identity is restored."
@@ -642512,6 +642618,7 @@ file = "src/GOLDTL.fcn_0061ecfe.c"
 kind = "FUNCTION"
 name = "fcn_0061ecfe"
 symbol = "_fcn_0061ecfe"
+
 
 [["GOLDTL.0x0061ecfe".binding_history]]
 action = "retire"
@@ -642546,6 +642653,39 @@ status = "EXACT"
 measured_at = "2026-10-25T06:09:26+00:00"
 
 ["GOLDTL.0x0061ecfe".binding_history.replacement]
+
+[["GOLDTL.0x0061ecfe".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #8 ?d3dx_jpeg_output_message@@YAXPAUjpeg_common_struct@D3DX@@@Z: 29 of 29 fixed bytes match at 0x61ecfe (29-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:33:37.626106+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061ecfe".binding_history.previous]
+size = 29
+cflags = "/O2 /Gd /G6"
+
+["GOLDTL.0x0061ecfe".binding_history.previous.verification]
+source_hash = "07ad613fd52c1d026b727515620de0771a73805637b89b923ac2a3c3195cf249"
+reference_hash = "5ed10b8b951d4d9aaaa16fb6075fb935ea756aba7ccdd32e5ad7636e6d5d3d22"
+reference_size = "29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
+toolchain = "(default)"
+cflags = "/O2 /Gd /G6"
+module = "GOLDTL"
+va = "0x61ecfe"
+context_hash = ""
+defines = "[]"
+input_hash = "44945f5b572a11153b97863216198413a8ebfe9ca3c4b54b487e9ed22a44d0c1"
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-10-25T06:09:26+00:00"
+
+["GOLDTL.0x0061ecfe".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_output_message@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_output_message_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f37c6"]
 size = 23
 updated_by = "rehome"
@@ -647545,26 +647685,13 @@ symbol = "_GetLcidFromLangCountry"
 name = "GetLcidFromLangCountry"
 kind = "LIBRARY"
 ["GOLDTL.0x00605c07"]
-size = 199
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:27:26+00:00"
-
-["GOLDTL.0x00605c07".verification]
-source_hash = "e60a15a43825a43d7cc5b39405b17f59662b5cdcd6e9eca84b781a3ebc21e9e9"
-reference_hash = "5477c5554fed63aadb797706dab2a827c668e96291ec72956de733e4f018ba5f"
-reference_size = "135"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x605c07"
-context_hash = ""
-defines = "[]"
-input_hash = "b23b308e666f85112aeafaedff64e742a5c49a65a1ba915acc14052845d8b3da"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 135
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?FixupVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ"
+name = "FixupVSplitRecords_GXSimplifyMesh_G_00_0PPPP_AAEJXZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00605c07".binding_history]]
 action = "retire"
@@ -647599,33 +647726,47 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x00605c07".binding_history.replacement]
-["GOLDTL.0x00615e12"]
-size = 134
-updated_by = "rehome"
-updated_at = "2026-11-21T20:05:18+00:00"
-cflags = "/O2 /Gd /G6"
 
-["GOLDTL.0x00615e12".verification]
-source_hash = "234a1de7afde3f06e87ffc375ebead87560354176d68bcbb01cf6cc485fc5b9a"
-reference_hash = "e1e25613a8114c1fa105efaf28937d35831db7973b0ca4c0f9fee579bafb6297"
-reference_size = "104"
+[["GOLDTL.0x00605c07".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #536 ?FixupVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ: 135 of 135 fixed bytes match at 0x605c07 (135-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:27:17.035997+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00605c07".binding_history.previous]
+size = 135
+
+["GOLDTL.0x00605c07".binding_history.previous.verification]
+source_hash = "e60a15a43825a43d7cc5b39405b17f59662b5cdcd6e9eca84b781a3ebc21e9e9"
+reference_hash = "5477c5554fed63aadb797706dab2a827c668e96291ec72956de733e4f018ba5f"
+reference_size = "135"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
 toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
+cflags = "/O2 /Gd"
 module = "GOLDTL"
-va = "0x615e12"
+va = "0x605c07"
 context_hash = ""
 defines = "[]"
-input_hash = "7e004097db08553f76c3ec8ab18f3f7218b887a4623ca478319629184997e238"
-aligned_pairs = 34
-target_instructions = 34
-candidate_instructions = 34
-hunks = 0
-similarity = 100.0
+input_hash = "b23b308e666f85112aeafaedff64e742a5c49a65a1ba915acc14052845d8b3da"
 writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x00605c07".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?FixupVSplitRecords@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ"
+name = "FixupVSplitRecords_GXSimplifyMesh_G_00_0PPPP_AAEJXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00615e12"]
+size = 104
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:27+00:00"
+cflags = "/O2 /Gd /G6"
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXRenderToEnvMap@@QAE@XZ"
+name = "_0CD3DXRenderToEnvMap_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00615e12".status_history]]
 old_status = "STUB"
@@ -647702,6 +647843,44 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x00615e12".binding_history.replacement]
+
+[["GOLDTL.0x00615e12".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxrendertoenvmap.obj member function #33 ??0CD3DXRenderToEnvMap@@QAE@XZ: 100 of 100 fixed bytes match at 0x615e12 (104-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:27.636336+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00615e12".binding_history.previous]
+size = 104
+cflags = "/O2 /Gd /G6"
+
+["GOLDTL.0x00615e12".binding_history.previous.verification]
+source_hash = "234a1de7afde3f06e87ffc375ebead87560354176d68bcbb01cf6cc485fc5b9a"
+reference_hash = "e1e25613a8114c1fa105efaf28937d35831db7973b0ca4c0f9fee579bafb6297"
+reference_size = "104"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd /G6"
+module = "GOLDTL"
+va = "0x615e12"
+context_hash = ""
+defines = "[]"
+input_hash = "7e004097db08553f76c3ec8ab18f3f7218b887a4623ca478319629184997e238"
+aligned_pairs = 34
+target_instructions = 34
+candidate_instructions = 34
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x00615e12".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXRenderToEnvMap@@QAE@XZ"
+name = "_0CD3DXRenderToEnvMap_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0050b840"]
 size = 136
 file = "src/Develop/DieGildeAddOn/game/gm_CalcGoodBaseValue.c"
@@ -647930,26 +648109,13 @@ symbol = "_D3DXAssembleShaderFromFileA@20"
 name = "D3DXAssembleShaderFromFileA"
 kind = "LIBRARY"
 ["GOLDTL.0x006192df"]
-size = 54
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:37:23+00:00"
-
-["GOLDTL.0x006192df".verification]
-source_hash = "a10ce2cf7bd07928a921defd9613a1a12d578da5d35c7080ba434986eec43a11"
-reference_hash = "e8307a72bafca4e823868c3833aef24305392ac5fe9273da9d2bc5360c2653b6"
-reference_size = "140"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x6192df"
-context_hash = ""
-defines = "[]"
-input_hash = "48d8295903d9dad887be71841e263eab3853f956f5b5894806d1ecbe0f459e1e"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 27
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXBufferA16@@UAE@XZ"
+name = "_1CD3DXBufferA16_UAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006192df".binding_history]]
 action = "retire"
@@ -647984,6 +648150,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x006192df".binding_history.replacement]
+
+[["GOLDTL.0x006192df".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #10 ??1CD3DXBufferA16@@UAE@XZ: 19 of 19 fixed bytes match at 0x6192df (27-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:32:17.884869+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006192df".binding_history.previous]
+size = 27
+
+["GOLDTL.0x006192df".binding_history.previous.verification]
+source_hash = "a10ce2cf7bd07928a921defd9613a1a12d578da5d35c7080ba434986eec43a11"
+reference_hash = "e8307a72bafca4e823868c3833aef24305392ac5fe9273da9d2bc5360c2653b6"
+reference_size = "140"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x6192df"
+context_hash = ""
+defines = "[]"
+input_hash = "48d8295903d9dad887be71841e263eab3853f956f5b5894806d1ecbe0f459e1e"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x006192df".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXBufferA16@@UAE@XZ"
+name = "_1CD3DXBufferA16_UAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0062ad5b"]
 size = 141
 updated_by = "rename"
@@ -659056,26 +659254,13 @@ symbol = "?UpdateErrorMeasurements@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJAAU?$SEdgeC
 name = "UpdateErrorMeasurements_GXSimplifyMesh_G_00_0PPPP_AAEJAAU_SEdgeCollapseContext_G_PAE_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00614c9a"]
-size = 294
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:35:34+00:00"
-
-["GOLDTL.0x00614c9a".verification]
-source_hash = "681a2f4d622a7a53e9b718d12762b4040d0a9e7118993e9090bf9d6e4f8e2c09"
-reference_hash = "9b75287ec1221754e272ba21dbaedf962ba92db1addaaf51609aafccce83032c"
-reference_size = "330"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x614c9a"
-context_hash = ""
-defines = "[]"
-input_hash = "9988531eae0dd9c0f5aa2e2401964356e9295f47efceeb93f477935c6d828d69"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-20T07:14:10+00:00"
+size = 290
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?OnLostDevice@CD3DXRenderToEnvMap@@UAGJXZ"
+name = "OnLostDevice_CD3DXRenderToEnvMap_UAGJXZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00614c9a".binding_history]]
 action = "retire"
@@ -659110,6 +659295,38 @@ status = "STUB"
 measured_at = "2026-10-20T07:14:10+00:00"
 
 ["GOLDTL.0x00614c9a".binding_history.replacement]
+
+[["GOLDTL.0x00614c9a".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxrendertoenvmap.obj member function #19 ?OnLostDevice@CD3DXRenderToEnvMap@@UAGJXZ: 290 of 290 fixed bytes match at 0x614c9a (290-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:06.874677+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00614c9a".binding_history.previous]
+size = 290
+
+["GOLDTL.0x00614c9a".binding_history.previous.verification]
+source_hash = "681a2f4d622a7a53e9b718d12762b4040d0a9e7118993e9090bf9d6e4f8e2c09"
+reference_hash = "9b75287ec1221754e272ba21dbaedf962ba92db1addaaf51609aafccce83032c"
+reference_size = "330"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x614c9a"
+context_hash = ""
+defines = "[]"
+input_hash = "9988531eae0dd9c0f5aa2e2401964356e9295f47efceeb93f477935c6d828d69"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-20T07:14:10+00:00"
+
+["GOLDTL.0x00614c9a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?OnLostDevice@CD3DXRenderToEnvMap@@UAGJXZ"
+name = "OnLostDevice_CD3DXRenderToEnvMap_UAGJXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x00558220"]
 size = 332
 file = "src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c"
@@ -660911,24 +661128,11 @@ updated_by = "test"
 ["GOLDTL.0x00606c59"]
 size = 364
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x00606c59".verification]
-source_hash = "0c0f0ad411b25a1c173c08fe219039afde5291d758786a13ba4db9c0c2a997dc"
-reference_hash = "bf5321c481aa22e6636f5b52ce73b22c00715772772ce904589bfa37d4d675eb"
-reference_size = "364"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x606c59"
-context_hash = ""
-defines = "[]"
-input_hash = "9797077cb2b2eb4a1edbb102f5e3ef1e0f945b0ecd26637d86e969ddee3833b9"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_at = "2026-12-17T09:27:56+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXSimplifyMesh@G$00$0PPPP@@@QAE@XZ"
+name = "_1_GXSimplifyMesh_G_00_0PPPP_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00606c59".binding_history]]
 action = "retire"
@@ -660963,6 +661167,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x00606c59".binding_history.replacement]
+
+[["GOLDTL.0x00606c59".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #549 ??1?$GXSimplifyMesh@G$00$0PPPP@@@QAE@XZ: 240 of 240 fixed bytes match at 0x606c59 (364-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #548 at 0x606c38 and #550 at 0x606dc5"
+changed_at = "2026-12-17T09:27:56.121077+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00606c59".binding_history.previous]
+size = 364
+
+["GOLDTL.0x00606c59".binding_history.previous.verification]
+source_hash = "0c0f0ad411b25a1c173c08fe219039afde5291d758786a13ba4db9c0c2a997dc"
+reference_hash = "bf5321c481aa22e6636f5b52ce73b22c00715772772ce904589bfa37d4d675eb"
+reference_size = "364"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x606c59"
+context_hash = ""
+defines = "[]"
+input_hash = "9797077cb2b2eb4a1edbb102f5e3ef1e0f945b0ecd26637d86e969ddee3833b9"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x00606c59".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXSimplifyMesh@G$00$0PPPP@@@QAE@XZ"
+name = "_1_GXSimplifyMesh_G_00_0PPPP_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x004382e0"]
 size = 355
 file = "src/Develop/Units/d3/d3_SelectObjectLod.c"
@@ -662582,26 +662818,13 @@ new_status = "RELOC"
 changed_at = "2026-10-29T14:36:37.671198+00:00"
 updated_by = "test"
 ["GOLDTL.0x00606acc"]
-size = 397
+size = 364
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x00606acc".verification]
-source_hash = "d9a5f6508f11057663f4a9754901cfed309504a2a2011a7d4ab4948b4bccaeb1"
-reference_hash = "8ab44eb9a147f6bb063691aa525bf82ebd2c6afc87620adeb847a6022002fa3d"
-reference_size = "397"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x606acc"
-context_hash = ""
-defines = "[]"
-input_hash = "db42812ef018394b68d72a163e42e56ff86e9f74952c263b4976f3958486bb9f"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_at = "2026-12-17T09:27:40+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXSimplifyMesh@I$0A@$0?0@@QAE@XZ"
+name = "_1_GXSimplifyMesh_I_0A_0_0_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00606acc".binding_history]]
 action = "retire"
@@ -662636,27 +662859,46 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x00606acc".binding_history.replacement]
-["GOLDTL.0x0060c32e"]
-size = 399
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
 
-["GOLDTL.0x0060c32e".verification]
-source_hash = "2cdcf1cbb17eb2f51c0e231161bc7327d38ca7502c00faedb4bf7e1264ed6a7e"
-reference_hash = "1ed1b1bae550b9b5304c57cc137b3731d5a686b3defbd29c77854ed7acba1e2e"
-reference_size = "399"
+[["GOLDTL.0x00606acc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #547 ??1?$GXSimplifyMesh@I$0A@$0?0@@QAE@XZ: 240 of 240 fixed bytes match at 0x606acc (364-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #546 at 0x606aab and #548 at 0x606c38"
+changed_at = "2026-12-17T09:27:40.518095+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00606acc".binding_history.previous]
+size = 364
+
+["GOLDTL.0x00606acc".binding_history.previous.verification]
+source_hash = "d9a5f6508f11057663f4a9754901cfed309504a2a2011a7d4ab4948b4bccaeb1"
+reference_hash = "8ab44eb9a147f6bb063691aa525bf82ebd2c6afc87620adeb847a6022002fa3d"
+reference_size = "397"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
-va = "0x60c32e"
+va = "0x606acc"
 context_hash = ""
 defines = "[]"
-input_hash = "681d0bb34f27fd57c2520cfffca5629905ce03e3b9c6063e8f25b744e089b243"
+input_hash = "db42812ef018394b68d72a163e42e56ff86e9f74952c263b4976f3958486bb9f"
 writer = "verify"
 status = "STUB"
-measured_at = "2026-10-20T07:14:10+00:00"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x00606acc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXSimplifyMesh@I$0A@$0?0@@QAE@XZ"
+name = "_1_GXSimplifyMesh_I_0A_0_0_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x0060c32e"]
+size = 399
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:11+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?TruncVertexSkinData@?$CD3DXSkinMesh@G$00$0PPPP@@@QAEJKPAK@Z"
+name = "TruncVertexSkinData_CD3DXSkinMesh_G_00_0PPPP_QAEJKPAK_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0060c32e".binding_history]]
 action = "retire"
@@ -662691,6 +662933,38 @@ status = "STUB"
 measured_at = "2026-10-20T07:14:10+00:00"
 
 ["GOLDTL.0x0060c32e".binding_history.replacement]
+
+[["GOLDTL.0x0060c32e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #578 ?TruncVertexSkinData@?$CD3DXSkinMesh@G$00$0PPPP@@@QAEJKPAK@Z: 379 of 379 fixed bytes match at 0x60c32e (399-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #577 at 0x60bb9f and #579 at 0x60c4bd"
+changed_at = "2026-12-17T09:28:11.251415+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0060c32e".binding_history.previous]
+size = 399
+
+["GOLDTL.0x0060c32e".binding_history.previous.verification]
+source_hash = "2cdcf1cbb17eb2f51c0e231161bc7327d38ca7502c00faedb4bf7e1264ed6a7e"
+reference_hash = "1ed1b1bae550b9b5304c57cc137b3731d5a686b3defbd29c77854ed7acba1e2e"
+reference_size = "399"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x60c32e"
+context_hash = ""
+defines = "[]"
+input_hash = "681d0bb34f27fd57c2520cfffca5629905ce03e3b9c6063e8f25b744e089b243"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-20T07:14:10+00:00"
+
+["GOLDTL.0x0060c32e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?TruncVertexSkinData@?$CD3DXSkinMesh@G$00$0PPPP@@@QAEJKPAK@Z"
+name = "TruncVertexSkinData_CD3DXSkinMesh_G_00_0PPPP_QAEJKPAK_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0060a93d"]
 size = 399
 updated_by = "rehome"
@@ -670633,26 +670907,13 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T02:57:37.911661+00:00"
 updated_by = "test"
 ["GOLDTL.0x005fef3a"]
-size = 547
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:25:48+00:00"
-
-["GOLDTL.0x005fef3a".verification]
-source_hash = "62883850644b48d34d1a065d27b17dfdbf30ca9843f82c47b7b407a0c0c3dc30"
-reference_hash = "b88b787ce2debc10cd46dedde848cbba6580e6ebbb6c60806accfdf5cfcbfaf4"
-reference_size = "548"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5fef3a"
-context_hash = ""
-defines = "[]"
-input_hash = "e43781e4bbdb00afae62836c4cca2c0aaaea62ded9e1282d98f9ba7bdd4bd082"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 507
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:52+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshInternal@?$GXHalfEdgePMesh@I$0A@$0?0@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshInternal_GXHalfEdgePMesh_I_0A_0_0_EAGJKKPAUIDirect3DDevice8_HKPAK1PAPAUID3DXBuffer_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005fef3a".binding_history]]
 action = "retire"
@@ -670687,6 +670948,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005fef3a".binding_history.replacement]
+
+[["GOLDTL.0x005fef3a".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #452 ?CloneMeshInternal@?$GXHalfEdgePMesh@I$0A@$0?0@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z: 487 of 487 fixed bytes match at 0x5fef3a (507-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:26:52.085312+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fef3a".binding_history.previous]
+size = 507
+
+["GOLDTL.0x005fef3a".binding_history.previous.verification]
+source_hash = "62883850644b48d34d1a065d27b17dfdbf30ca9843f82c47b7b407a0c0c3dc30"
+reference_hash = "b88b787ce2debc10cd46dedde848cbba6580e6ebbb6c60806accfdf5cfcbfaf4"
+reference_size = "548"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5fef3a"
+context_hash = ""
+defines = "[]"
+input_hash = "e43781e4bbdb00afae62836c4cca2c0aaaea62ded9e1282d98f9ba7bdd4bd082"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005fef3a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshInternal@?$GXHalfEdgePMesh@I$0A@$0?0@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshInternal_GXHalfEdgePMesh_I_0A_0_0_EAGJKKPAUIDirect3DDevice8_HKPAK1PAPAUID3DXBuffer_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0063ca3f"]
 size = 550
 updated_by = "rename"
@@ -670823,26 +671116,13 @@ new_status = "RELOC"
 changed_at = "2026-12-11T23:51:07.048655+00:00"
 updated_by = "test"
 ["GOLDTL.0x005fe3b7"]
-size = 554
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:25:20+00:00"
-
-["GOLDTL.0x005fe3b7".verification]
-source_hash = "9fbc6dea91eee78a634e0f601472443a08f2bbc76ac95fd900815903a0ae77da"
-reference_hash = "1c8f9877b58c0d903774ef43adc00089d982e5522a3a3785abd1c8c8e673e366"
-reference_size = "555"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5fe3b7"
-context_hash = ""
-defines = "[]"
-input_hash = "8482cc837b236fd71b6ab02af4a4a58f161a6a476a0b5e7987565676e727302f"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 514
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:36+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshInternal@?$GXHalfEdgePMesh@G$00$0PPPP@@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshInternal_GXHalfEdgePMesh_G_00_0PPPP_EAGJKKPAUIDirect3DDevice8_HKPAK1PAPAUID3DXBuffer_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005fe3b7".binding_history]]
 action = "retire"
@@ -670877,6 +671157,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005fe3b7".binding_history.replacement]
+
+[["GOLDTL.0x005fe3b7".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #417 ?CloneMeshInternal@?$GXHalfEdgePMesh@G$00$0PPPP@@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z: 494 of 494 fixed bytes match at 0x5fe3b7 (514-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:26:36.667534+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fe3b7".binding_history.previous]
+size = 514
+
+["GOLDTL.0x005fe3b7".binding_history.previous.verification]
+source_hash = "9fbc6dea91eee78a634e0f601472443a08f2bbc76ac95fd900815903a0ae77da"
+reference_hash = "1c8f9877b58c0d903774ef43adc00089d982e5522a3a3785abd1c8c8e673e366"
+reference_size = "555"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5fe3b7"
+context_hash = ""
+defines = "[]"
+input_hash = "8482cc837b236fd71b6ab02af4a4a58f161a6a476a0b5e7987565676e727302f"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005fe3b7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshInternal@?$GXHalfEdgePMesh@G$00$0PPPP@@@EAGJKKPAUIDirect3DDevice8@@HKPAK1PAPAUID3DXBuffer@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshInternal_GXHalfEdgePMesh_G_00_0PPPP_EAGJKKPAUIDirect3DDevice8_HKPAK1PAPAUID3DXBuffer_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f3ec2"]
 size = 555
 updated_by = "rehome"
@@ -933800,29 +934112,11 @@ kind = "LIBRARY"
 ["GOLDTL.0x006194f6"]
 size = 14
 updated_by = "rehome"
-updated_at = "2026-11-21T20:07:05+00:00"
-
-["GOLDTL.0x006194f6".verification]
-source_hash = "2102f337da70d51bdd17d55591729aa26021ae36e29ab6af9ca08064177826d6"
-reference_hash = "b4973812f2add3c664a3aa0bf108575abd6ea7b7d27eac1df2809aebb77d608f"
-reference_size = "14"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x6194f6"
-context_hash = ""
-defines = "[]"
-input_hash = "2e4f375ce4f2efbc125b3a4e3bbdb4cf66fdfb61305adae23e2b324fab915ade"
-aligned_pairs = 4
-target_instructions = 4
-candidate_instructions = 4
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:32:40+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXBufferA16@@QAE@XZ"
+name = "_0CD3DXBufferA16_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006194f6".status_history]]
 old_status = "STUB"
@@ -933874,6 +934168,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x006194f6".binding_history.replacement]
+
+[["GOLDTL.0x006194f6".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #19 ??0CD3DXBufferA16@@QAE@XZ: 6 of 6 fixed bytes match at 0x6194f6 (14-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:32:40.760990+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006194f6".binding_history.previous]
+size = 14
+
+["GOLDTL.0x006194f6".binding_history.previous.verification]
+source_hash = "2102f337da70d51bdd17d55591729aa26021ae36e29ab6af9ca08064177826d6"
+reference_hash = "b4973812f2add3c664a3aa0bf108575abd6ea7b7d27eac1df2809aebb77d608f"
+reference_size = "14"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x6194f6"
+context_hash = ""
+defines = "[]"
+input_hash = "2e4f375ce4f2efbc125b3a4e3bbdb4cf66fdfb61305adae23e2b324fab915ade"
+aligned_pairs = 4
+target_instructions = 4
+candidate_instructions = 4
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x006194f6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXBufferA16@@QAE@XZ"
+name = "_0CD3DXBufferA16_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0061951a"]
 size = 28
 updated_by = "rehome"
@@ -933947,29 +934278,11 @@ kind = "LIBRARY"
 ["GOLDTL.0x00619536"]
 size = 5
 updated_by = "rehome"
-updated_at = "2026-11-21T20:07:16+00:00"
-
-["GOLDTL.0x00619536".verification]
-source_hash = "74027f4c366d1dfda857d131dd71ac271df19fcca7d453187609e77181b178b1"
-reference_hash = "bacc6c125bedfba9931bf070f9b2023c9597bdaa1c3e638eb6159dfc28441b72"
-reference_size = "5"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x619536"
-context_hash = ""
-defines = "[]"
-input_hash = "a2db4124dee761db14e254e23f7ba345a5f0c7628bb8b0c060bbea27be41edf4"
-aligned_pairs = 1
-target_instructions = 1
-candidate_instructions = 1
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:32:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXStringBuffer@@UAE@XZ"
+name = "_1CD3DXStringBuffer_UAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00619536".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -934015,6 +934328,43 @@ status = "RELOC"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x00619536".binding_history.replacement]
+
+[["GOLDTL.0x00619536".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #22 ??1CD3DXStringBuffer@@UAE@XZ: 1 of 1 fixed bytes match at 0x619536 (5-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:32:51.623927+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619536".binding_history.previous]
+size = 5
+
+["GOLDTL.0x00619536".binding_history.previous.verification]
+source_hash = "74027f4c366d1dfda857d131dd71ac271df19fcca7d453187609e77181b178b1"
+reference_hash = "bacc6c125bedfba9931bf070f9b2023c9597bdaa1c3e638eb6159dfc28441b72"
+reference_size = "5"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x619536"
+context_hash = ""
+defines = "[]"
+input_hash = "a2db4124dee761db14e254e23f7ba345a5f0c7628bb8b0c060bbea27be41edf4"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x00619536".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXStringBuffer@@UAE@XZ"
+name = "_1CD3DXStringBuffer_UAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec915"]
 size = 35
 updated_by = "rehome"
@@ -938698,9 +939048,27 @@ updated_at = "2026-11-12T14:24:38+00:00"
 
 ["GOLDTL.0x005fc0f4"]
 size = 24
-updated_by = "fix-sizes"
-updated_at = "2026-11-12T14:25:17+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:25:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_CD3DXSkinMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005fc0f4".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #369 ?Release@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGKXZ: 20 of 20 fixed bytes match at 0x5fc0f4 (24-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #368 at 0x5fc0c8 and #370 at 0x5fc10c"
+changed_at = "2026-12-17T09:25:51.258056+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fc0f4".binding_history.previous]
+size = 24
+
+["GOLDTL.0x005fc0f4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_CD3DXSkinMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0064d217"]
 size = 16
 updated_by = "fix-sizes"
@@ -942274,10 +942642,28 @@ symbol = "?ConvertToBlendedMesh@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGJKQAKPAK1PAPAUID
 name = "ConvertToBlendedMesh_CD3DXSkinMesh_G_00_0PPPP_UAGJKQAKPAK1PAPAUID3DXBuffer_12PAPAUID3DXMesh_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0060bb9f"]
-size = 2333
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:29:23+00:00"
+size = 1935
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:04+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?ConvertToIndexedBlendedMesh@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGJKQAKKPAK1PAPAUID3DXBuffer@@12PAPAUID3DXMesh@@@Z"
+name = "ConvertToIndexedBlendedMesh_CD3DXSkinMesh_G_00_0PPPP_UAGJKQAKKPAK1PAPAUID3DXBuffer_12PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0060bb9f".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #577 ?ConvertToIndexedBlendedMesh@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGJKQAKKPAK1PAPAUID3DXBuffer@@12PAPAUID3DXMesh@@@Z: 1763 of 1763 fixed bytes match at 0x60bb9f (1935-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:28:04.022409+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0060bb9f".binding_history.previous]
+size = 1935
+
+["GOLDTL.0x0060bb9f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?ConvertToIndexedBlendedMesh@?$CD3DXSkinMesh@G$00$0PPPP@@@UAGJKQAKKPAK1PAPAUID3DXBuffer@@12PAPAUID3DXMesh@@@Z"
+name = "ConvertToIndexedBlendedMesh_CD3DXSkinMesh_G_00_0PPPP_UAGJKQAKKPAK1PAPAUID3DXBuffer_12PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x006101d9"]
 size = 1739
 updated_by = "rehome"
@@ -942463,10 +942849,28 @@ symbol = "_D3DXCreateCubeTextureFromFileInMemory@16"
 name = "D3DXCreateCubeTextureFromFileInMemory"
 kind = "LIBRARY"
 ["GOLDTL.0x00612fca"]
-size = 514
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:33:35+00:00"
+size = 47
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileInMemory@16"
+name = "D3DXCreateVolumeTextureFromFileInMemory"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00612fca".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #74 _D3DXCreateVolumeTextureFromFileInMemory@16: 43 of 43 fixed bytes match at 0x612fca (47-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:28:19.592412+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00612fca".binding_history.previous]
+size = 47
+
+["GOLDTL.0x00612fca".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileInMemory@16"
+name = "D3DXCreateVolumeTextureFromFileInMemory"
+kind = "LIBRARY"
 ["GOLDTL.0x00613852"]
 size = 43
 updated_by = "rehome"
@@ -942491,10 +942895,28 @@ symbol = "?End@CD3DXSprite@@UAGJXZ"
 name = "End_CD3DXSprite_UAGJXZ"
 kind = "LIBRARY"
 ["GOLDTL.0x0061387d"]
-size = 165
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:34:24+00:00"
+size = 63
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:11+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?OnLostDevice@CD3DXSprite@@UAGJXZ"
+name = "OnLostDevice_CD3DXSprite_UAGJXZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0061387d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #19 ?OnLostDevice@CD3DXSprite@@UAGJXZ: 63 of 63 fixed bytes match at 0x61387d (63-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:30:11.362019+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061387d".binding_history.previous]
+size = 63
+
+["GOLDTL.0x0061387d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?OnLostDevice@CD3DXSprite@@UAGJXZ"
+name = "OnLostDevice_CD3DXSprite_UAGJXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x00613e36"]
 size = 979
 updated_by = "rehome"
@@ -942611,10 +943033,28 @@ symbol = "?Close@CD3DXFile@@QAEJXZ"
 name = "Close_CD3DXFile_QAEJXZ"
 kind = "LIBRARY"
 ["GOLDTL.0x00619256"]
-size = 51
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:37:06+00:00"
+size = 32
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:50+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXBuffer@@UAGKXZ"
+name = "Release_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00619256".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #4 ?Release@CD3DXBuffer@@UAGKXZ: 32 of 32 fixed bytes match at 0x619256 (32-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:50.276768+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619256".binding_history.previous]
+size = 32
+
+["GOLDTL.0x00619256".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXBuffer@@UAGKXZ"
+name = "Release_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0061928a"]
 size = 85
 updated_by = "rehome"
@@ -942708,10 +943148,28 @@ symbol = "??4_D3DXMATRIXA16@@QAEAAU0@ABUD3DXMATRIX@@@Z"
 name = "_4_D3DXMATRIXA16_QAEAAU0_ABUD3DXMATRIX_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00619b35"]
-size = 271
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:38:45+00:00"
+size = 261
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:02+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??BD3DXCOLOR@@QBEKXZ"
+name = "BD3DXCOLOR_QBEKXZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00619b35".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib loadx.obj member function #14 ??BD3DXCOLOR@@QBEKXZ: 201 of 201 fixed bytes match at 0x619b35 (261-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #13 at 0x619b15 and #19 at 0x619c3a"
+changed_at = "2026-12-17T09:33:02.836190+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619b35".binding_history.previous]
+size = 261
+
+["GOLDTL.0x00619b35".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??BD3DXCOLOR@@QBEKXZ"
+name = "BD3DXCOLOR_QBEKXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0061a792"]
 size = 87
 updated_by = "rehome"
@@ -942759,10 +943217,28 @@ symbol = "?IGetPointIndex@COrbitVertexIter@@QBEKXZ"
 name = "IGetPointIndex_COrbitVertexIter_QBEKXZ"
 kind = "LIBRARY"
 ["GOLDTL.0x0061ece1"]
-size = 58
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:42:38+00:00"
+size = 28
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:21+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_error_exit@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_error_exit_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0061ece1".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #6 ?d3dx_jpeg_error_exit@@YAXPAUjpeg_common_struct@D3DX@@@Z: 24 of 24 fixed bytes match at 0x61ece1 (28-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:33:21.726635+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061ece1".binding_history.previous]
+size = 28
+
+["GOLDTL.0x0061ece1".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_error_exit@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_error_exit_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0061ed1c"]
 size = 21
 updated_by = "rehome"
@@ -942787,20 +943263,74 @@ symbol = "?d3dx_jpeg_fill_input_buffer@@YAEPAUjpeg_decompress_struct@D3DX@@@Z"
 name = "d3dx_jpeg_fill_input_buffer_YAEPAUjpeg_decompress_struct_D3DX_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0061ed31"]
-size = 18
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:43:01+00:00"
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:47+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_skip_input_data@@YAXPAUjpeg_decompress_struct@D3DX@@J@Z"
+name = "d3dx_jpeg_skip_input_data_YAXPAUjpeg_decompress_struct_D3DX_J_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0061ed31".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #11 ?d3dx_jpeg_skip_input_data@@YAXPAUjpeg_decompress_struct@D3DX@@J@Z: 17 of 17 fixed bytes match at 0x61ed31 (17-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:33:47.106057+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061ed31".binding_history.previous]
+size = 17
+
+["GOLDTL.0x0061ed31".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_skip_input_data@@YAXPAUjpeg_decompress_struct@D3DX@@J@Z"
+name = "d3dx_jpeg_skip_input_data_YAXPAUjpeg_decompress_struct_D3DX_J_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0061f6e0"]
-size = 80
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:43:16+00:00"
+size = 67
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:02+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_read_fn@@YAXPAUpng_struct_def@D3DX@@PAEI@Z"
+name = "d3dx_png_read_fn_YAXPAUpng_struct_def_D3DX_PAEI_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0061f6e0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #16 ?d3dx_png_read_fn@@YAXPAUpng_struct_def@D3DX@@PAEI@Z: 59 of 59 fixed bytes match at 0x61f6e0 (67-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:34:02.987140+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061f6e0".binding_history.previous]
+size = 67
+
+["GOLDTL.0x0061f6e0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_read_fn@@YAXPAUpng_struct_def@D3DX@@PAEI@Z"
+name = "d3dx_png_read_fn_YAXPAUpng_struct_def_D3DX_PAEI_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00624c58"]
-size = 65
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:43:44+00:00"
+size = 64
+updated_by = "rehome"
+updated_at = "2026-12-17T09:36:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??8D3DXCOLOR@@QBEHABU0@@Z"
+name = "_8D3DXCOLOR_QBEHABU0_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00624c58".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxcodec.obj member function #9 ??8D3DXCOLOR@@QBEHABU0@@Z: 64 of 64 fixed bytes match at 0x624c58 (64-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:36:00.857484+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00624c58".binding_history.previous]
+size = 64
+
+["GOLDTL.0x00624c58".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??8D3DXCOLOR@@QBEHABU0@@Z"
+name = "_8D3DXCOLOR_QBEHABU0_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00624d39"]
 size = 1018
 updated_by = "rehome"
@@ -943170,10 +943700,28 @@ symbol = "?SetWeight@DXCrackFVF@@QAEXPAXIM@Z"
 name = "SetWeight_DXCrackFVF_QAEXPAXIM_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0062bd79"]
-size = 21
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:46:59+00:00"
+size = 18
+updated_by = "rehome"
+updated_at = "2026-12-17T09:36:29+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0SLoadedFace@@QAE@XZ"
+name = "_0SLoadedFace_QAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0062bd79".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib loadutil.obj member function #41 ??0SLoadedFace@@QAE@XZ: 18 of 18 fixed bytes match at 0x62bd79 (18-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:36:29.168108+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0062bd79".binding_history.previous]
+size = 18
+
+["GOLDTL.0x0062bd79".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0SLoadedFace@@QAE@XZ"
+name = "_0SLoadedFace_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x0062d103"]
 size = 56
 updated_by = "rehome"
@@ -943520,10 +944068,28 @@ symbol = "?png_set_shift@D3DX@@YAXPAUpng_struct_def@1@PAUpng_color_8_struct@1@@Z
 name = "png_set_shift_D3DX_YAXPAUpng_struct_def_1_PAUpng_color_8_struct_1_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0062fd99"]
-size = 136
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:50:10+00:00"
+size = 127
+updated_by = "rehome"
+updated_at = "2026-12-17T09:36:56+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?png_set_crc_action@D3DX@@YAXPAUpng_struct_def@1@HH@Z"
+name = "png_set_crc_action_D3DX_YAXPAUpng_struct_def_1_HH_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0062fd99".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib pngrtran.obj member function #0 ?png_set_crc_action@D3DX@@YAXPAUpng_struct_def@1@HH@Z: 119 of 119 fixed bytes match at 0x62fd99 (127-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:36:56.907576+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0062fd99".binding_history.previous]
+size = 127
+
+["GOLDTL.0x0062fd99".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?png_set_crc_action@D3DX@@YAXPAUpng_struct_def@1@HH@Z"
+name = "png_set_crc_action_D3DX_YAXPAUpng_struct_def_1_HH_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00630abc"]
 size = 96
 updated_by = "rehome"
@@ -943617,10 +944183,28 @@ symbol = "?png_check_sig@D3DX@@YAHPAEH@Z"
 name = "png_check_sig_D3DX_YAHPAEH_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00631d9e"]
-size = 77
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:51:33+00:00"
+size = 63
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?png_calculate_crc@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z"
+name = "png_calculate_crc_D3DX_YAXPAUpng_struct_def_1_PAEI_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00631d9e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib png.obj member function #7 ?png_calculate_crc@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z: 59 of 59 fixed bytes match at 0x631d9e (63-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:37:17.418945+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00631d9e".binding_history.previous]
+size = 63
+
+["GOLDTL.0x00631d9e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?png_calculate_crc@D3DX@@YAXPAUpng_struct_def@1@PAEI@Z"
+name = "png_calculate_crc_D3DX_YAXPAUpng_struct_def_1_PAEI_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00631e2e"]
 size = 38
 updated_by = "rehome"
@@ -943668,15 +944252,51 @@ symbol = "?D3DXEncodeDXT1@@YAJPAEPBUD3DXCOLOR@@@Z"
 name = "D3DXEncodeDXT1_YAJPAEPBUD3DXCOLOR_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00634e70"]
-size = 1212
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:52:30+00:00"
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:33+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXColorAdjustSaturation@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z"
+name = "sse_D3DXColorAdjustSaturation_YGPAUD3DXCOLOR_PAU1_PBU1_M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00634e70".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #40 ?sse_D3DXColorAdjustSaturation@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z: 14 of 14 fixed bytes match at 0x634e70 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#41 at 0x634e7e), which names it"
+changed_at = "2026-12-17T09:37:33.154519+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634e70".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00634e70".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXColorAdjustSaturation@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z"
+name = "sse_D3DXColorAdjustSaturation_YGPAUD3DXCOLOR_PAU1_PBU1_M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00636820"]
-size = 828
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:52:46+00:00"
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_QuaternionSlerp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
+name = "sse2_QuaternionSlerp_YGPAUD3DXQUATERNION_PAU1_PBU1_1M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00636820".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxquatsse2.obj member function #2 ?sse2_QuaternionSlerp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z: 14 of 14 fixed bytes match at 0x636820 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#3 at 0x63682e), which names it"
+changed_at = "2026-12-17T09:39:00.061121+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00636820".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00636820".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_QuaternionSlerp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
+name = "sse2_QuaternionSlerp_YGPAUD3DXQUATERNION_PAU1_PBU1_1M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00636b60"]
 size = 153
 updated_by = "rehome"
@@ -944966,10 +945586,28 @@ symbol = "?consume_markers@D3DX@@YAHPAUjpeg_decompress_struct@1@@Z"
 name = "consume_markers_D3DX_YAHPAUjpeg_decompress_struct_1_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0063dd99"]
-size = 72
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T14:00:56+00:00"
+size = 55
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?reset_input_controller@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "reset_input_controller_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0063dd99".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jdinput.obj member function #5 ?reset_input_controller@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z: 51 of 51 fixed bytes match at 0x63dd99 (55-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:39:44.613922+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0063dd99".binding_history.previous]
+size = 55
+
+["GOLDTL.0x0063dd99".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?reset_input_controller@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "reset_input_controller_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0063e767"]
 size = 48
 updated_by = "rehome"
@@ -945316,10 +945954,28 @@ symbol = "?find_biggest_volume@D3DX@@YAPAUbox@1@PAU21@H@Z"
 name = "find_biggest_volume_D3DX_YAPAUbox_1_PAU21_H_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0064756b"]
-size = 35
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T14:04:43+00:00"
+size = 34
+updated_by = "rehome"
+updated_at = "2026-12-17T09:40:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass1@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass1_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0064756b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jquant2.obj member function #13 ?finish_pass1@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z: 30 of 30 fixed bytes match at 0x64756b (34-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:40:00.561317+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064756b".binding_history.previous]
+size = 34
+
+["GOLDTL.0x0064756b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass1@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass1_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0064787d"]
 size = 25
 updated_by = "rehome"
@@ -945367,10 +946023,28 @@ symbol = "?largest_input_value@D3DX@@YAHPAUjpeg_decompress_struct@1@HHH@Z"
 name = "largest_input_value_D3DX_YAHPAUjpeg_decompress_struct_1_HHH_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x006480e1"]
-size = 203
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T14:05:17+00:00"
+size = 202
+updated_by = "rehome"
+updated_at = "2026-12-17T09:40:16+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?start_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@E@Z"
+name = "start_pass_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_E_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x006480e1".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jquant1.obj member function #13 ?start_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@E@Z: 166 of 166 fixed bytes match at 0x6480e1 (202-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:40:16.704801+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006480e1".binding_history.previous]
+size = 202
+
+["GOLDTL.0x006480e1".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?start_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@E@Z"
+name = "start_pass_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_E_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x006481ac"]
 size = 20
 updated_by = "rehome"
@@ -1137910,3 +1138584,1430 @@ similarity = 100.0
 status = "RELOC"
 writer = "test"
 measured_at = "2026-12-17T02:50:08+00:00"
+
+["GOLDTL.0x005fdd01"]
+size = 117
+updated_by = "rehome"
+updated_at = "2026-12-17T09:44:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshFVF@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshFVF_GXHalfEdgePMesh_G_00_0PPPP_UAGJKKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fdd01".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #405 ?CloneMeshFVF@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z: 117 of 117 fixed bytes match at 0x5fdd01 (117-byte body, relocation fields masked); other members with the same bytes are excluded by object order: its object neighbour is #406 at 0x5fdd76"
+changed_at = "2026-12-17T09:44:00.199299+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fdd01".binding_history.previous]
+size = 117
+
+["GOLDTL.0x005fdd01".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CloneMeshFVF@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMeshFVF_GXHalfEdgePMesh_G_00_0PPPP_UAGJKKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005fdd76"]
+size = 58
+updated_by = "rehome"
+updated_at = "2026-12-17T09:44:09+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CloneMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMesh_GXHalfEdgePMesh_G_00_0PPPP_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fdd76".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #406 ?CloneMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z: 54 of 54 fixed bytes match at 0x5fdd76 (58-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #405 at 0x5fdd01 and #407 at 0x5fddb0"
+changed_at = "2026-12-17T09:44:09.424156+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fdd76".binding_history.previous]
+size = 58
+
+["GOLDTL.0x005fdd76".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CloneMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMesh_GXHalfEdgePMesh_G_00_0PPPP_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005fddb0"]
+size = 58
+updated_by = "rehome"
+updated_at = "2026-12-17T09:25:58+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?ClonePMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXPMesh@@@Z"
+name = "ClonePMesh_GXHalfEdgePMesh_G_00_0PPPP_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXPMesh_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fddb0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #407 ?ClonePMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXPMesh@@@Z: 54 of 54 fixed bytes match at 0x5fddb0 (58-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #406 at 0x5fdd76 and #408 at 0x5fddea"
+changed_at = "2026-12-17T09:25:58.985910+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fddb0".binding_history.previous]
+size = 58
+
+["GOLDTL.0x005fddb0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?ClonePMesh@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXPMesh@@@Z"
+name = "ClonePMesh_GXHalfEdgePMesh_G_00_0PPPP_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXPMesh_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005fddea"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetMaxFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMaxFaces_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fddea".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #408 ?GetMaxFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ: 13 of 13 fixed bytes match at 0x5fddea (13-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #407 at 0x5fddb0 and #409 at 0x5fddf7"
+changed_at = "2026-12-17T09:26:06.622895+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fddea".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005fddea".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetMaxFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMaxFaces_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005fddf7"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetMinFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMinFaces_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fddf7".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #409 ?GetMinFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ: 13 of 13 fixed bytes match at 0x5fddf7 (13-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #408 at 0x5fddea and #410 at 0x5fde04"
+changed_at = "2026-12-17T09:26:13.999426+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fddf7".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005fddf7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetMinFaces@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMinFaces_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005fde04"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:21+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetMaxVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMaxVertices_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fde04".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #410 ?GetMaxVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ: 13 of 13 fixed bytes match at 0x5fde04 (13-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #409 at 0x5fddf7 and #411 at 0x5fde11"
+changed_at = "2026-12-17T09:26:21.423421+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fde04".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005fde04".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetMaxVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMaxVertices_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005fde11"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:29+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetMinVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMinVertices_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fde11".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #411 ?GetMinVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ: 13 of 13 fixed bytes match at 0x5fde11 (13-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #410 at 0x5fde04 and #412 at 0x5fde1e"
+changed_at = "2026-12-17T09:26:29.263295+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fde11".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005fde11".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetMinVertices@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "GetMinVertices_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00606a7d"]
+size = 46
+updated_by = "rehome"
+updated_at = "2026-12-17T09:44:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateMesh@24"
+name = "D3DXCreateMesh"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00606a7d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #545 _D3DXCreateMesh@24: 38 of 38 fixed bytes match at 0x606a7d (46-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:44:19.519291+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00606a7d".binding_history.previous]
+size = 46
+
+["GOLDTL.0x00606a7d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateMesh@24"
+name = "D3DXCreateMesh"
+kind = "LIBRARY"
+["GOLDTL.0x00606aab"]
+size = 33
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:33+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXSimplifyMesh@I$0A@$0?0@@UAGKXZ"
+name = "Release_GXSimplifyMesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00606aab".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #546 ?Release@?$GXSimplifyMesh@I$0A@$0?0@@UAGKXZ: 25 of 25 fixed bytes match at 0x606aab (33-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #545 at 0x606a7d and #547 at 0x606acc"
+changed_at = "2026-12-17T09:27:33.141656+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00606aab".binding_history.previous]
+size = 33
+
+["GOLDTL.0x00606aab".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXSimplifyMesh@I$0A@$0?0@@UAGKXZ"
+name = "Release_GXSimplifyMesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00606c38"]
+size = 33
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:48+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXSimplifyMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_GXSimplifyMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00606c38".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #548 ?Release@?$GXSimplifyMesh@G$00$0PPPP@@@UAGKXZ: 25 of 25 fixed bytes match at 0x606c38 (33-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #547 at 0x606acc and #549 at 0x606c59"
+changed_at = "2026-12-17T09:27:48.497887+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00606c38".binding_history.previous]
+size = 33
+
+["GOLDTL.0x00606c38".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXSimplifyMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_GXSimplifyMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005fe5b9"]
+size = 41
+updated_by = "rehome"
+updated_at = "2026-12-17T09:26:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fe5b9".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #418 ?Release@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ: 33 of 33 fixed bytes match at 0x5fe5b9 (41-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #417 at 0x5fe3b7 and #419 at 0x5fe5e2"
+changed_at = "2026-12-17T09:26:44.573623+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fe5b9".binding_history.previous]
+size = 41
+
+["GOLDTL.0x005fe5b9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXHalfEdgePMesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_GXHalfEdgePMesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005ff135"]
+size = 41
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGKXZ"
+name = "Release_GXHalfEdgePMesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ff135".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib createmesh.obj member function #453 ?Release@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGKXZ: 33 of 33 fixed bytes match at 0x5ff135 (41-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #452 at 0x5fef3a and #454 at 0x5ff15e"
+changed_at = "2026-12-17T09:27:00.601426+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ff135".binding_history.previous]
+size = 41
+
+["GOLDTL.0x005ff135".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXHalfEdgePMesh@I$0A@$0?0@@UAGKXZ"
+name = "Release_GXHalfEdgePMesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00612ff9"]
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:27+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromFileA@12"
+name = "D3DXCreateTextureFromFileA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00612ff9".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #75 _D3DXCreateTextureFromFileA@12: 33 of 33 fixed bytes match at 0x612ff9 (37-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #74 at 0x612fca and #76 at 0x61301e"
+changed_at = "2026-12-17T09:28:27.783407+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00612ff9".binding_history.previous]
+size = 37
+
+["GOLDTL.0x00612ff9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromFileA@12"
+name = "D3DXCreateTextureFromFileA"
+kind = "LIBRARY"
+["GOLDTL.0x0061301e"]
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:36+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromFileW@12"
+name = "D3DXCreateTextureFromFileW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061301e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #76 _D3DXCreateTextureFromFileW@12: 33 of 33 fixed bytes match at 0x61301e (37-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #75 at 0x612ff9 and #77 at 0x613043"
+changed_at = "2026-12-17T09:28:36.196286+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061301e".binding_history.previous]
+size = 37
+
+["GOLDTL.0x0061301e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromFileW@12"
+name = "D3DXCreateTextureFromFileW"
+kind = "LIBRARY"
+["GOLDTL.0x00613043"]
+size = 41
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromResourceA@16"
+name = "D3DXCreateTextureFromResourceA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00613043".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #77 _D3DXCreateTextureFromResourceA@16: 37 of 37 fixed bytes match at 0x613043 (41-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #76 at 0x61301e and #78 at 0x61306c"
+changed_at = "2026-12-17T09:28:44.607236+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00613043".binding_history.previous]
+size = 41
+
+["GOLDTL.0x00613043".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromResourceA@16"
+name = "D3DXCreateTextureFromResourceA"
+kind = "LIBRARY"
+["GOLDTL.0x0061306c"]
+size = 41
+updated_by = "rehome"
+updated_at = "2026-12-17T09:28:53+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromResourceW@16"
+name = "D3DXCreateTextureFromResourceW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061306c".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #78 _D3DXCreateTextureFromResourceW@16: 37 of 37 fixed bytes match at 0x61306c (41-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #77 at 0x613043 and #79 at 0x613095"
+changed_at = "2026-12-17T09:28:53.284443+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061306c".binding_history.previous]
+size = 41
+
+["GOLDTL.0x0061306c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateTextureFromResourceW@16"
+name = "D3DXCreateTextureFromResourceW"
+kind = "LIBRARY"
+["GOLDTL.0x00613095"]
+size = 36
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:01+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromFileA@12"
+name = "D3DXCreateCubeTextureFromFileA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00613095".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #79 _D3DXCreateCubeTextureFromFileA@12: 32 of 32 fixed bytes match at 0x613095 (36-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #78 at 0x61306c and #80 at 0x6130b9"
+changed_at = "2026-12-17T09:29:01.934244+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00613095".binding_history.previous]
+size = 36
+
+["GOLDTL.0x00613095".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromFileA@12"
+name = "D3DXCreateCubeTextureFromFileA"
+kind = "LIBRARY"
+["GOLDTL.0x006130b9"]
+size = 36
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromFileW@12"
+name = "D3DXCreateCubeTextureFromFileW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006130b9".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #80 _D3DXCreateCubeTextureFromFileW@12: 32 of 32 fixed bytes match at 0x6130b9 (36-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #79 at 0x613095 and #81 at 0x6130dd"
+changed_at = "2026-12-17T09:29:10.356350+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006130b9".binding_history.previous]
+size = 36
+
+["GOLDTL.0x006130b9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromFileW@12"
+name = "D3DXCreateCubeTextureFromFileW"
+kind = "LIBRARY"
+["GOLDTL.0x006130dd"]
+size = 40
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromResourceA@16"
+name = "D3DXCreateCubeTextureFromResourceA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006130dd".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #81 _D3DXCreateCubeTextureFromResourceA@16: 36 of 36 fixed bytes match at 0x6130dd (40-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #80 at 0x6130b9 and #82 at 0x613105"
+changed_at = "2026-12-17T09:29:18.990874+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006130dd".binding_history.previous]
+size = 40
+
+["GOLDTL.0x006130dd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromResourceA@16"
+name = "D3DXCreateCubeTextureFromResourceA"
+kind = "LIBRARY"
+["GOLDTL.0x00613105"]
+size = 40
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromResourceW@16"
+name = "D3DXCreateCubeTextureFromResourceW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00613105".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #82 _D3DXCreateCubeTextureFromResourceW@16: 36 of 36 fixed bytes match at 0x613105 (40-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #81 at 0x6130dd and #83 at 0x61312d"
+changed_at = "2026-12-17T09:29:26.586970+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00613105".binding_history.previous]
+size = 40
+
+["GOLDTL.0x00613105".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateCubeTextureFromResourceW@16"
+name = "D3DXCreateCubeTextureFromResourceW"
+kind = "LIBRARY"
+["GOLDTL.0x0061312d"]
+size = 38
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:35+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileA@12"
+name = "D3DXCreateVolumeTextureFromFileA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061312d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #83 _D3DXCreateVolumeTextureFromFileA@12: 34 of 34 fixed bytes match at 0x61312d (38-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #82 at 0x613105 and #84 at 0x613153"
+changed_at = "2026-12-17T09:29:35.288508+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061312d".binding_history.previous]
+size = 38
+
+["GOLDTL.0x0061312d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileA@12"
+name = "D3DXCreateVolumeTextureFromFileA"
+kind = "LIBRARY"
+["GOLDTL.0x00613153"]
+size = 38
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileW@12"
+name = "D3DXCreateVolumeTextureFromFileW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00613153".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #84 _D3DXCreateVolumeTextureFromFileW@12: 34 of 34 fixed bytes match at 0x613153 (38-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #83 at 0x61312d and #85 at 0x613179"
+changed_at = "2026-12-17T09:29:44.225897+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00613153".binding_history.previous]
+size = 38
+
+["GOLDTL.0x00613153".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromFileW@12"
+name = "D3DXCreateVolumeTextureFromFileW"
+kind = "LIBRARY"
+["GOLDTL.0x00613179"]
+size = 42
+updated_by = "rehome"
+updated_at = "2026-12-17T09:29:53+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromResourceA@16"
+name = "D3DXCreateVolumeTextureFromResourceA"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00613179".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #85 _D3DXCreateVolumeTextureFromResourceA@16: 38 of 38 fixed bytes match at 0x613179 (42-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #84 at 0x613153 and #86 at 0x6131a3"
+changed_at = "2026-12-17T09:29:53.553854+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00613179".binding_history.previous]
+size = 42
+
+["GOLDTL.0x00613179".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromResourceA@16"
+name = "D3DXCreateVolumeTextureFromResourceA"
+kind = "LIBRARY"
+["GOLDTL.0x006131a3"]
+size = 42
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:02+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromResourceW@16"
+name = "D3DXCreateVolumeTextureFromResourceW"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006131a3".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dx8tex.obj member function #86 _D3DXCreateVolumeTextureFromResourceW@16: 38 of 38 fixed bytes match at 0x6131a3 (42-byte body, relocation fields masked); other members with the same bytes are excluded by object order: its object neighbour is #85 at 0x613179"
+changed_at = "2026-12-17T09:30:02.528112+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006131a3".binding_history.previous]
+size = 42
+
+["GOLDTL.0x006131a3".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateVolumeTextureFromResourceW@16"
+name = "D3DXCreateVolumeTextureFromResourceW"
+kind = "LIBRARY"
+["GOLDTL.0x006138bc"]
+size = 5
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:20+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?OnResetDevice@CD3DXSprite@@UAGJXZ"
+name = "OnResetDevice_CD3DXSprite_UAGJXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006138bc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #20 ?OnResetDevice@CD3DXSprite@@UAGJXZ: 5 of 5 fixed bytes match at 0x6138bc (5-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:30:20.427941+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006138bc".binding_history.previous]
+size = 5
+
+["GOLDTL.0x006138bc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?OnResetDevice@CD3DXSprite@@UAGJXZ"
+name = "OnResetDevice_CD3DXSprite_UAGJXZ"
+kind = "LIBRARY"
+["GOLDTL.0x006138c1"]
+size = 3
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:29+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??BD3DXMATRIX@@QAEPAMXZ"
+name = "BD3DXMATRIX_QAEPAMXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006138c1".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #23 ??BD3DXMATRIX@@QAEPAMXZ: 3 of 3 fixed bytes match at 0x6138c1 (3-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #20 at 0x6138bc and #25 at 0x6138c4"
+changed_at = "2026-12-17T09:30:29.526666+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006138c1".binding_history.previous]
+size = 3
+
+["GOLDTL.0x006138c1".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??BD3DXMATRIX@@QAEPAMXZ"
+name = "BD3DXMATRIX_QAEPAMXZ"
+kind = "LIBRARY"
+["GOLDTL.0x006138c4"]
+size = 3
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:38+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0ID3DXSprite@@QAE@XZ"
+name = "_0ID3DXSprite_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006138c4".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #25 ??0ID3DXSprite@@QAE@XZ: 3 of 3 fixed bytes match at 0x6138c4 (3-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #23 at 0x6138c1 and #26 at 0x6138c7"
+changed_at = "2026-12-17T09:30:38.485919+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006138c4".binding_history.previous]
+size = 3
+
+["GOLDTL.0x006138c4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0ID3DXSprite@@QAE@XZ"
+name = "_0ID3DXSprite_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x006138c7"]
+size = 68
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:47+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@CD3DXSprite@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_CD3DXSprite_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006138c7".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #26 ?QueryInterface@CD3DXSprite@@UAGJABU_GUID@@PAPAX@Z: 60 of 60 fixed bytes match at 0x6138c7 (68-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:30:47.851780+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006138c7".binding_history.previous]
+size = 68
+
+["GOLDTL.0x006138c7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@CD3DXSprite@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_CD3DXSprite_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0061390b"]
+size = 24
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:57+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXSprite@@UAGKXZ"
+name = "Release_CD3DXSprite_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061390b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxsprite.obj member function #27 ?Release@CD3DXSprite@@UAGKXZ: 20 of 20 fixed bytes match at 0x61390b (24-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:30:57.245732+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061390b".binding_history.previous]
+size = 24
+
+["GOLDTL.0x0061390b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXSprite@@UAGKXZ"
+name = "Release_CD3DXSprite_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00614dbc"]
+size = 5
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?OnResetDevice@CD3DXRenderToEnvMap@@UAGJXZ"
+name = "OnResetDevice_CD3DXRenderToEnvMap_UAGJXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00614dbc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxrendertoenvmap.obj member function #20 ?OnResetDevice@CD3DXRenderToEnvMap@@UAGJXZ: 5 of 5 fixed bytes match at 0x614dbc (5-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:17.680184+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00614dbc".binding_history.previous]
+size = 5
+
+["GOLDTL.0x00614dbc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?OnResetDevice@CD3DXRenderToEnvMap@@UAGJXZ"
+name = "OnResetDevice_CD3DXRenderToEnvMap_UAGJXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00615e7a"]
+size = 31
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXRenderToEnvMap@@UAGKXZ"
+name = "Release_CD3DXRenderToEnvMap_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00615e7a".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxrendertoenvmap.obj member function #34 ?Release@CD3DXRenderToEnvMap@@UAGKXZ: 27 of 27 fixed bytes match at 0x615e7a (31-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:39.894109+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00615e7a".binding_history.previous]
+size = 31
+
+["GOLDTL.0x00615e7a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?Release@CD3DXRenderToEnvMap@@UAGKXZ"
+name = "Release_CD3DXRenderToEnvMap_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00619276"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:58+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetBufferPointer@CD3DXBuffer@@UAGPAXXZ"
+name = "GetBufferPointer_CD3DXBuffer_UAGPAXXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00619276".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #5 ?GetBufferPointer@CD3DXBuffer@@UAGPAXXZ: 10 of 10 fixed bytes match at 0x619276 (10-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:31:58.955338+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619276".binding_history.previous]
+size = 10
+
+["GOLDTL.0x00619276".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetBufferPointer@CD3DXBuffer@@UAGPAXXZ"
+name = "GetBufferPointer_CD3DXBuffer_UAGPAXXZ"
+kind = "LIBRARY"
+["GOLDTL.0x00619280"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:07+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetBufferSize@CD3DXBuffer@@UAGKXZ"
+name = "GetBufferSize_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00619280".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #7 ?GetBufferSize@CD3DXBuffer@@UAGKXZ: 10 of 10 fixed bytes match at 0x619280 (10-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:32:07.784897+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619280".binding_history.previous]
+size = 10
+
+["GOLDTL.0x00619280".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetBufferSize@CD3DXBuffer@@UAGKXZ"
+name = "GetBufferSize_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x006192fa"]
+size = 28
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:30+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXBufferA16@@UAEPAXI@Z"
+name = "GCD3DXBufferA16_UAEPAXI_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006192fa".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxbuffer.obj member function #11 ??_GCD3DXBufferA16@@UAEPAXI@Z: 20 of 20 fixed bytes match at 0x6192fa (28-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #10 at 0x6192df and #12 at 0x619316"
+changed_at = "2026-12-17T09:32:30.078376+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006192fa".binding_history.previous]
+size = 28
+
+["GOLDTL.0x006192fa".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXBufferA16@@UAEPAXI@Z"
+name = "GCD3DXBufferA16_UAEPAXI_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00619c3a"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:12+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?BTex1@DXCrackFVF@@QAE_NXZ"
+name = "BTex1_DXCrackFVF_QAE_NXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00619c3a".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib loadx.obj member function #19 ?BTex1@DXCrackFVF@@QAE_NXZ: 10 of 10 fixed bytes match at 0x619c3a (10-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #14 at 0x619b35 and #31 at 0x619c44"
+changed_at = "2026-12-17T09:33:12.261722+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00619c3a".binding_history.previous]
+size = 10
+
+["GOLDTL.0x00619c3a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?BTex1@DXCrackFVF@@QAE_NXZ"
+name = "BTex1_DXCrackFVF_QAE_NXZ"
+kind = "LIBRARY"
+["GOLDTL.0x0061ecfd"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:29+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_ignore_message@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_ignore_message_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061ecfd".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #7 ?d3dx_jpeg_ignore_message@@YAXPAUjpeg_common_struct@D3DX@@@Z: 1 of 1 fixed bytes match at 0x61ecfd (1-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #6 at 0x61ece1 and #8 at 0x61ecfe"
+changed_at = "2026-12-17T09:33:29.672310+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061ecfd".binding_history.previous]
+size = 1
+
+["GOLDTL.0x0061ecfd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_ignore_message@@YAXPAUjpeg_common_struct@D3DX@@@Z"
+name = "d3dx_jpeg_ignore_message_YAXPAUjpeg_common_struct_D3DX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0061ed42"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_term_source@@YAXPAUjpeg_decompress_struct@D3DX@@@Z"
+name = "d3dx_jpeg_term_source_YAXPAUjpeg_decompress_struct_D3DX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061ed42".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #12 ?d3dx_jpeg_term_source@@YAXPAUjpeg_decompress_struct@D3DX@@@Z: 1 of 1 fixed bytes match at 0x61ed42 (1-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #11 at 0x61ed31 and #13 at 0x61ed43"
+changed_at = "2026-12-17T09:33:55.207104+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061ed42".binding_history.previous]
+size = 1
+
+["GOLDTL.0x0061ed42".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_jpeg_term_source@@YAXPAUjpeg_decompress_struct@D3DX@@@Z"
+name = "d3dx_jpeg_term_source_YAXPAUjpeg_decompress_struct_D3DX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0061f723"]
+size = 12
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_error_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z"
+name = "d3dx_png_error_fn_YAXPAUpng_struct_def_D3DX_PBD_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061f723".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #17 ?d3dx_png_error_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z: 7 of 7 fixed bytes match at 0x61f723 (11-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:34:10.772683+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061f723".binding_history.previous]
+size = 12
+
+["GOLDTL.0x0061f723".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_error_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z"
+name = "d3dx_png_error_fn_YAXPAUpng_struct_def_D3DX_PBD_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0061f72f"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_warning_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z"
+name = "d3dx_png_warning_fn_YAXPAUpng_struct_def_D3DX_PBD_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0061f72f".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dximage.obj member function #18 ?d3dx_png_warning_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z: 1 of 1 fixed bytes match at 0x61f72f (1-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #17 at 0x61f723 and #19 at 0x61f730"
+changed_at = "2026-12-17T09:34:18.440767+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0061f72f".binding_history.previous]
+size = 1
+
+["GOLDTL.0x0061f72f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_warning_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z"
+name = "d3dx_png_warning_fn_YAXPAUpng_struct_def_D3DX_PBD_Z"
+kind = "LIBRARY"
+["GOLDTL.0x006207a5"]
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:35+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_floorf"
+name = "floorf"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006207a5".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #3 _floorf: 13 of 13 fixed bytes match at 0x6207a5 (17-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:34:35.343125+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006207a5".binding_history.previous]
+size = 17
+
+["GOLDTL.0x006207a5".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_floorf"
+name = "floorf"
+kind = "LIBRARY"
+["GOLDTL.0x006207b6"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0TF_Row@@QAE@XZ"
+name = "_0TF_Row_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006207b6".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #5 ??0TF_Row@@QAE@XZ: 13 of 13 fixed bytes match at 0x6207b6 (13-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:34:44.557597+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006207b6".binding_history.previous]
+size = 13
+
+["GOLDTL.0x006207b6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0TF_Row@@QAE@XZ"
+name = "_0TF_Row_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x006207c3"]
+size = 9
+updated_by = "rehome"
+updated_at = "2026-12-17T09:35:01+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1TF_Row@@QAE@XZ"
+name = "_1TF_Row_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006207c3".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxblt.obj member function #6 ??1TF_Row@@QAE@XZ: 5 of 5 fixed bytes match at 0x6207c3 (9-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:35:01.763583+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006207c3".binding_history.previous]
+size = 9
+
+["GOLDTL.0x006207c3".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1TF_Row@@QAE@XZ"
+name = "_1TF_Row_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x00624c98"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:36:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?QuantizeColorKey@CD3DXCodecYUV@@MAEXXZ"
+name = "QuantizeColorKey_CD3DXCodecYUV_MAEXXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00624c98".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib cd3dxcodec.obj member function #10 ?QuantizeColorKey@CD3DXCodecYUV@@MAEXXZ: 1 of 1 fixed bytes match at 0x624c98 (1-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:36:13.608445+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00624c98".binding_history.previous]
+size = 1
+
+["GOLDTL.0x00624c98".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?QuantizeColorKey@CD3DXCodecYUV@@MAEXXZ"
+name = "QuantizeColorKey_CD3DXCodecYUV_MAEXXZ"
+kind = "LIBRARY"
+["GOLDTL.0x0062bd8b"]
+size = 3
+updated_by = "rehome"
+updated_at = "2026-12-17T09:36:43+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0SLoadVertex@@QAE@XZ"
+name = "_0SLoadVertex_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0062bd8b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib loadutil.obj member function #42 ??0SLoadVertex@@QAE@XZ: 3 of 3 fixed bytes match at 0x62bd8b (3-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #41 at 0x62bd79 and #43 at 0x62bd8e"
+changed_at = "2026-12-17T09:36:43.858635+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0062bd8b".binding_history.previous]
+size = 3
+
+["GOLDTL.0x0062bd8b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0SLoadVertex@@QAE@XZ"
+name = "_0SLoadVertex_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x0062fe18"]
+size = 9
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?png_set_strip_16@D3DX@@YAXPAUpng_struct_def@1@@Z"
+name = "png_set_strip_16_D3DX_YAXPAUpng_struct_def_1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0062fe18".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib pngrtran.obj member function #1 ?png_set_strip_16@D3DX@@YAXPAUpng_struct_def@1@@Z: 9 of 9 fixed bytes match at 0x62fe18 (9-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:37:05.014270+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0062fe18".binding_history.previous]
+size = 9
+
+["GOLDTL.0x0062fe18".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?png_set_strip_16@D3DX@@YAXPAUpng_struct_def@1@@Z"
+name = "png_set_strip_16_D3DX_YAXPAUpng_struct_def_1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00631ddd"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:25+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?png_info_init@D3DX@@YAXPAUpng_info_struct@1@@Z"
+name = "png_info_init_D3DX_YAXPAUpng_info_struct_1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00631ddd".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib png.obj member function #8 ?png_info_init@D3DX@@YAXPAUpng_info_struct@1@@Z: 14 of 14 fixed bytes match at 0x631ddd (14-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:37:25.435137+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00631ddd".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00631ddd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?png_info_init@D3DX@@YAXPAUpng_info_struct@1@@Z"
+name = "png_info_init_D3DX_YAXPAUpng_info_struct_1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00634e7e"]
+size = 130
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:41+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXColorAdjustSaturation$$1@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z"
+name = "sse_D3DXColorAdjustSaturation_1_YGPAUD3DXCOLOR_PAU1_PBU1_M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00634e7e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #41 ?sse_D3DXColorAdjustSaturation$$1@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z: 129 of 129 fixed bytes match at 0x634e7e (129-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:37:41.035259+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634e7e".binding_history.previous]
+size = 130
+
+["GOLDTL.0x00634e7e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXColorAdjustSaturation$$1@@YGPAUD3DXCOLOR@@PAU1@PBU1@M@Z"
+name = "sse_D3DXColorAdjustSaturation_1_YGPAUD3DXCOLOR_PAU1_PBU1_M_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00634f00"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:50+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00634f00".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #42 ?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z: 14 of 14 fixed bytes match at 0x634f00 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#43 at 0x634f0e), which names it"
+changed_at = "2026-12-17T09:37:50.413949+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634f00".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00634f00".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00634f0e"]
+size = 194
+updated_by = "rehome"
+updated_at = "2026-12-17T09:37:58+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_1_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00634f0e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #43 ?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z: 194 of 194 fixed bytes match at 0x634f0e (194-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #42 at 0x634f00 and #44 at 0x634fd0"
+changed_at = "2026-12-17T09:37:58.377587+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634f0e".binding_history.previous]
+size = 194
+
+["GOLDTL.0x00634f0e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_1_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00634fd0"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:07+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00634fd0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #44 ?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z: 14 of 14 fixed bytes match at 0x634fd0 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#45 at 0x634fde), which names it"
+changed_at = "2026-12-17T09:38:07.461136+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634fd0".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00634fd0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00634fde"]
+size = 226
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:16+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_1_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00634fde".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #45 ?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z: 214 of 214 fixed bytes match at 0x634fde (226-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #44 at 0x634fd0 and #46 at 0x6350c0"
+changed_at = "2026-12-17T09:38:16.260773+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00634fde".binding_history.previous]
+size = 226
+
+["GOLDTL.0x00634fde".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_1_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
+["GOLDTL.0x006350c0"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006350c0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #46 ?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z: 14 of 14 fixed bytes match at 0x6350c0 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#47 at 0x6350ce), which names it"
+changed_at = "2026-12-17T09:38:24.620103+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006350c0".binding_history.previous]
+size = 14
+
+["GOLDTL.0x006350c0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x006350ce"]
+size = 386
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:33+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_1_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006350ce".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #47 ?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z: 330 of 330 fixed bytes match at 0x6350ce (386-byte body, relocation fields masked); other members with the same bytes are excluded by object order: it sits between #46 at 0x6350c0 and #48 at 0x635250"
+changed_at = "2026-12-17T09:38:33.360494+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006350ce".binding_history.previous]
+size = 386
+
+["GOLDTL.0x006350ce".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_1_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00635250"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:42+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00635250".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #48 ?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z: 14 of 14 fixed bytes match at 0x635250 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#49 at 0x63525e), which names it"
+changed_at = "2026-12-17T09:38:42.418320+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00635250".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00635250".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0063525e"]
+size = 210
+updated_by = "rehome"
+updated_at = "2026-12-17T09:38:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_1_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0063525e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmathsse.obj member function #49 ?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z: 178 of 178 fixed bytes match at 0x63525e (210-byte body, relocation fields masked); other members with the same bytes are excluded by object order: its object neighbour is #48 at 0x635250"
+changed_at = "2026-12-17T09:38:51.949332+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0063525e".binding_history.previous]
+size = 210
+
+["GOLDTL.0x0063525e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_1_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0063682e"]
+size = 322
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:09+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_QuaternionSlerp$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
+name = "sse2_QuaternionSlerp_1_YGPAUD3DXQUATERNION_PAU1_PBU1_1M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0063682e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxquatsse2.obj member function #3 ?sse2_QuaternionSlerp$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z: 302 of 302 fixed bytes match at 0x63682e (322-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:39:09.368370+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0063682e".binding_history.previous]
+size = 322
+
+["GOLDTL.0x0063682e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_QuaternionSlerp$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
+name = "sse2_QuaternionSlerp_1_YGPAUD3DXQUATERNION_PAU1_PBU1_1M_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00636970"]
+size = 288
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationMatrix@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXMATRIX@@@Z"
+name = "sse2_D3DXQuaternionRotationMatrix_YGPAUD3DXQUATERNION_PAU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00636970".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxquatsse2.obj member function #4 ?sse2_D3DXQuaternionRotationMatrix@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXMATRIX@@@Z: 252 of 252 fixed bytes match at 0x636970 (288-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:39:18.862103+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00636970".binding_history.previous]
+size = 288
+
+["GOLDTL.0x00636970".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationMatrix@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXMATRIX@@@Z"
+name = "sse2_D3DXQuaternionRotationMatrix_YGPAUD3DXQUATERNION_PAU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00636a90"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:27+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00636a90".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxquatsse2.obj member function #5 ?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z: 14 of 14 fixed bytes match at 0x636a90 (14-byte body, relocation fields masked); the same 14 bytes start every aligned-stack entry stub, and this one ends in jmp +3 into the following $$1 body (#6 at 0x636a9e), which names it"
+changed_at = "2026-12-17T09:39:27.651519+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00636a90".binding_history.previous]
+size = 14
+
+["GOLDTL.0x00636a90".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
+["GOLDTL.0x00636a9e"]
+size = 194
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:36+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_1_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00636a9e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxquatsse2.obj member function #6 ?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z: 178 of 178 fixed bytes match at 0x636a9e (194-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:39:36.092330+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00636a9e".binding_history.previous]
+size = 194
+
+["GOLDTL.0x00636a9e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_1_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0063ddd0"]
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:39:52+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?finish_input_pass@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_input_pass_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0063ddd0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jdinput.obj member function #6 ?finish_input_pass@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z: 13 of 13 fixed bytes match at 0x63ddd0 (17-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:39:52.367306+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0063ddd0".binding_history.previous]
+size = 17
+
+["GOLDTL.0x0063ddd0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?finish_input_pass@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_input_pass_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0064758d"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:40:08+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass2@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass2_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0064758d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jquant2.obj member function #14 ?finish_pass2@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z: 1 of 1 fixed bytes match at 0x64758d (1-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:40:08.617376+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064758d".binding_history.previous]
+size = 1
+
+["GOLDTL.0x0064758d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass2@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass2_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x006481ab"]
+size = 1
+updated_by = "rehome"
+updated_at = "2026-12-17T09:40:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x006481ab".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib jquant1.obj member function #14 ?finish_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z: 1 of 1 fixed bytes match at 0x6481ab (1-byte body, relocation fields masked)"
+changed_at = "2026-12-17T09:40:24.597161+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006481ab".binding_history.previous]
+size = 1
+
+["GOLDTL.0x006481ab".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
