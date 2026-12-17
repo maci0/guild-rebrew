@@ -883172,36 +883172,36 @@ measured_at = "2026-10-22T08:35:53+00:00"
 ["GOLD.0x00456b50".binding_history.replacement]
 ["GOLD.0x0056c0d0"]
 size = 4000
-updated_by = "fix-sizes"
-updated_at = "2026-12-12T17:40:23+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T11:58:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c"
 name = "gm_HandleHausbau"
 symbol = "_gm_HandleHausbau"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 92.244897
+status = "NEAR_MATCHING"
+similarity = 95.807895
 
 ["GOLD.0x0056c0d0".verification]
-source_hash = "cc5cb8ae896be4d0fceef73d61b97f3939829438ba7c1fbe92d665d1e6f1713b"
+source_hash = "0c8a03878b189d0dcdfb1d59d63b2e974c8b4ecf8e2c83fb01ed8e71c2b3eaf5"
 reference_hash = "29a3582ddb2761cc89d11e47da826ad9911a45ba3e07421f5f9ff99c1c8117f7"
 reference_size = "4000"
-headers_hash = "fc24c95aa9b4c7dcc4be973bde3037d477daa31fb1b06e41d81a963751ded6f3"
-compiler_hash = "781014587af6ffba3d9a6b849c13663eb85d7a0f6d9ef7965f10a4d553b63fdd"
+headers_hash = "d3f403e960b84e9f5379522264ddc43f284c11b68dea4b2a39d7e131e35bd565"
+compiler_hash = "3e75acded93c521d9773ea066ec407e40960a3db9982ae025721c82eab19dc54"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x56c0d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1c383fdcf29dbaa8679f952a0fce0e4d3f7d67b36e5f5cd2049d70936a89de4e"
-aligned_pairs = 1130
+input_hash = "b2ce241a84da37c49522d4a8ff40fa9cae7f52fdbc3056a56b9b3b329b19cc32"
+aligned_pairs = 1177
 target_instructions = 1225
-candidate_instructions = 1225
-hunks = 69
-similarity = 92.244897
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:43+00:00"
+candidate_instructions = 1232
+hunks = 35
+similarity = 95.807895
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T11:58:21+00:00"
 
 [["GOLD.0x0056c0d0".binding_history]]
 action = "retire"
@@ -883279,6 +883279,12 @@ updated_by = "verify"
 old_status = "COMPILE_ERROR"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-08T18:35:41.446615+00:00"
+updated_by = "test"
+
+[["GOLD.0x0056c0d0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T11:58:21.174424+00:00"
 updated_by = "test"
 ["GOLD.0x00481ee0"]
 size = 4100

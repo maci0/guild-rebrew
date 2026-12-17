@@ -17,6 +17,7 @@ typedef struct {
 extern char* gm_CityEntity;
 char d3_ComputeObjectBoundingSphere(int, int, void*, void*);
 int d3_ObjectNoopStub(int);
+void d3_InflateObject(char*);
 int sb_PlayVoice(int, int, int, int, int, int, int);
 int evt_FindScriptById(int);
 int evt_LoadGfxScript(char*);
@@ -490,7 +491,11 @@ void gm_HandleHausbau(char* action_record)
 			}
 			if (savedContext) {
 				d3_ObjectNoopStub(((BUILDING_RECORD*) construction_building)->scene_object.s32);
+#if defined(REBREW_GOLD)
+				*(unsigned char*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x213) |= 4;
+#else
 				*(unsigned char*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x217) |= 1;
+#endif
 			}
 			d3_UpdateBuildStageMeshes(buildAction);
 			if (((BUILDING_RECORD*) construction_building)->scene_object.s32) {
@@ -523,6 +528,11 @@ void gm_HandleHausbau(char* action_record)
 				d3_CreateEntityFlagPennant(construction_building);
 			}
 			d3_ReleaseUnusedSceneObjects();
+#if defined(REBREW_GOLD)
+			if (*(int*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x1cc) == 0) {
+				d3_InflateObject((char*) ((BUILDING_RECORD*) construction_building)->scene_object.s32);
+			}
+#endif
 			if (*(int*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x1ec)) {
 				if (d3_ComputeObjectBoundingSphere(
 						((BUILDING_RECORD*) construction_building)->scene_object.s32,
