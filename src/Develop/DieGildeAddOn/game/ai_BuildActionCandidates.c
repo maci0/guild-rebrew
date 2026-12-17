@@ -120,7 +120,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 					grp = 2;
 				}
 			}
-			if (cls == grp) {
+			if (cls == 3) {
 				arr[0] = 4;
 				arr[1] = 5;
 			}
