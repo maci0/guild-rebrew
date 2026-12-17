@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004bbd50 */
 /* ADDRESS: GOLDDE 0x004a9ca0 */

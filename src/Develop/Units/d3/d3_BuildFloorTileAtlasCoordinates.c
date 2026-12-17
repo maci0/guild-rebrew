@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <stdlib.h>
+/* clang-format on */
 extern char d3_TwoPi[];
 extern float flt_1;
 

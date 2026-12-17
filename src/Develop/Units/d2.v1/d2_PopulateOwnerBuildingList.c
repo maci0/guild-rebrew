@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x5c];
 	int x5c;
 	char pad60[0x170];
@@ -29,7 +30,9 @@ int d2_AddElementToWindow(short, short, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 #endif
 void io_FormatTextBuffer(char*, char*, ...);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005ab2b0 */
 int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)

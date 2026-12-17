@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* Edition offsets verified against native track binding bodies. */
 #if defined(REBREW_GOLD)
@@ -39,8 +41,11 @@ char d3_BindObjectTrackNodes(char* obj)
 			i = 0;
 			ent = elem + 0x40;
 			do {
-				if (i >= *(int*) (elem + 0x144)) break;
-				for (node = *(char**) (obj + BIND_CHILD_LIST_OFFSET); node != 0; node = *(char**) (node + BIND_SIBLING_LINK_OFFSET)) {
+				if (i >= *(int*) (elem + 0x144)) {
+					break;
+				}
+				for (node = *(char**) (obj + BIND_CHILD_LIST_OFFSET); node != 0;
+					 node = *(char**) (node + BIND_SIBLING_LINK_OFFSET)) {
 					if (strcmp((char*) (*(int*) (node + 0x1ec) + 0xb4), ent) == 0) {
 						*(n + rec) = i;
 						n++;

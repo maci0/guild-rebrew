@@ -6,9 +6,9 @@
 #pragma pack(push, 1)
 /* SIZE 0x198 */
 typedef struct D3_DRAW_PART_GOLD {
-    unsigned char pad_0[0x10]; /* +0x000 */
-    char *f_10; /* +0x010 */
-    unsigned char pad_14[0x184]; /* +0x014 */
+	unsigned char pad_0[0x10];   /* +0x000 */
+	char* f_10;                  /* +0x010 */
+	unsigned char pad_14[0x184]; /* +0x014 */
 } D3_DRAW_PART_GOLD;
 #pragma pack(pop)
 

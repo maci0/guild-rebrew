@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;

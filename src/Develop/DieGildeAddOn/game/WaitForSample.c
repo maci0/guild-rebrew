@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int sb_CheckVoicePlaying(int);
 
 extern int* evt_WaitingScriptTask;
@@ -15,7 +17,8 @@ void WaitForSample(int* sample)
 		if (sb_CheckVoicePlaying(handle) != 0) {
 			*(int*) ((char*) evt_CurrentScript + 0xc60) = (int) WaitForSample;
 		}
-	} else if (*(int*) ((char*) evt_CurrentScript + 0xc84) == 1) {
+	}
+	else if (*(int*) ((char*) evt_CurrentScript + 0xc84) == 1) {
 		*(int*) ((char*) evt_CurrentScript + 0xc60) = (int) WaitForSample;
 	}
 }

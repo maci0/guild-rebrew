@@ -2,9 +2,23 @@ typedef struct ColorKey {
 	unsigned char c[4];
 } ColorKey;
 
-char* d3_FindFloorTileCacheEntry(unsigned char* grid, unsigned int dimension, unsigned int x, unsigned int y, unsigned int extent, unsigned int* checksum);
+char* d3_FindFloorTileCacheEntry(
+	unsigned char* grid,
+	unsigned int dimension,
+	unsigned int x,
+	unsigned int y,
+	unsigned int extent,
+	unsigned int* checksum
+);
 void* d3_AcquireFloorTextureCacheSlot(void);
-int* d3_CreateHardwareTexture(char* name, int texSize, ColorKey colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps);
+int* d3_CreateHardwareTexture(
+	char* name,
+	int texSize,
+	ColorKey colorKey,
+	unsigned char flagBit0,
+	unsigned char frameDelay,
+	char noMipmaps
+);
 
 extern unsigned int d3_FloorTileTexResolution;
 extern unsigned char g_633750;
@@ -12,7 +26,14 @@ extern unsigned char g_633751;
 extern char g_63373c;
 
 /* ADDRESS: GOLD 0x0043fc10 */
-int d3_AcquireFloorTileTexture(unsigned char* grid, unsigned int dim, unsigned int x, unsigned int y, unsigned int extent, int arg6)
+int d3_AcquireFloorTileTexture(
+	unsigned char* grid,
+	unsigned int dim,
+	unsigned int x,
+	unsigned int y,
+	unsigned int extent,
+	int arg6
+)
 {
 	unsigned int checksum;
 	char* p;
@@ -20,11 +41,11 @@ int d3_AcquireFloorTileTexture(unsigned char* grid, unsigned int dim, unsigned i
 
 	p = d3_FindFloorTileCacheEntry(grid, dim, x, y, extent, &checksum);
 	if (p != 0) {
-		return *(int*)p;
+		return *(int*) p;
 	}
-	slot = (int*)d3_AcquireFloorTextureCacheSlot();
+	slot = (int*) d3_AcquireFloorTextureCacheSlot();
 	if (slot != 0) {
-		char names[5][7] = { "0", "*fltx1", "*fltx2", "0", "*fltx4" };
+		char names[5][7] = {"0", "*fltx1", "*fltx2", "0", "*fltx4"};
 		unsigned int j;
 		unsigned int i;
 		unsigned int mask;
@@ -55,20 +76,21 @@ int d3_AcquireFloorTileTexture(unsigned char* grid, unsigned int dim, unsigned i
 				size = lim;
 			}
 			slot[7] = size;
-			*(int*)&key = 0;
+			*(int*) &key = 0;
 			key.c[0] = 0xff;
-			slot[0] = (int)d3_CreateHardwareTexture(names[extent], size, key, 0, 0, g_63373c);
-			((int*)slot[0])[0x16] = 0;
-		} else {
+			slot[0] = (int) d3_CreateHardwareTexture(names[extent], size, key, 0, 0, g_63373c);
+			((int*) slot[0])[0x16] = 0;
+		}
+		else {
 			s = names[extent];
-			d = (char*)slot[0];
+			d = (char*) slot[0];
 			do {
 				c = *s++;
 				*d++ = c;
 			} while (c != 0);
 		}
-		((int**)slot[0])[0x13] = slot;
-		*(char*)(slot + 0x10) = 0;
+		((int**) slot[0])[0x13] = slot;
+		*(char*) (slot + 0x10) = 0;
 		return slot[0];
 	}
 	return 0;

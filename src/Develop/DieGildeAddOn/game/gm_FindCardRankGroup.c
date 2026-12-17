@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Card_1007ce0 Card;
 /* SIZE 0x10 */
 
@@ -21,7 +23,8 @@ int gm_FindCardRankGroup(int* h, int requireOwner, int skip, int* out)
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {
-				if (gm_CardGameSlots[g * 4 + j].count == k && (!requireOwner || gm_CardGameSlots[g * 4 + j].owner != 0)) {
+				if (gm_CardGameSlots[g * 4 + j].count == k &&
+					(!requireOwner || gm_CardGameSlots[g * 4 + j].owner != 0)) {
 					c++;
 				}
 			}
@@ -40,7 +43,9 @@ int gm_FindCardRankGroup(int* h, int requireOwner, int skip, int* out)
 	return 0;
 }
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int gm_RandomMod(int);
 

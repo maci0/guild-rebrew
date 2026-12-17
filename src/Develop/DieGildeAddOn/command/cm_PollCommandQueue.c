@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/Units/net/net.h"
+/* clang-format on */
 extern int cm_PolledCommandCount;
 
 /* ADDRESS: GOLD 0x004c3fd0 */
@@ -20,10 +22,10 @@ int cm_PollCommandQueue(void)
 	}
 	do {
 		cm_PolledCommandCount++;
-		if (cm_EnqueueCommand((char*)&cm_RecvCommandSlot) != 0) {
+		if (cm_EnqueueCommand((char*) &cm_RecvCommandSlot) != 0) {
 			return 1;
 		}
-		nt_RecvBuffer = (char*)&cm_RecvCommandSlot;
+		nt_RecvBuffer = (char*) &cm_RecvCommandSlot;
 		nt_Recv();
 	} while (nt_RecvBuffer == 0);
 	return 0;

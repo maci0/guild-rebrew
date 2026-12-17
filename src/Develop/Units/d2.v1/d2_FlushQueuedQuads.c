@@ -3,23 +3,23 @@ typedef struct Snd Snd;
 
 typedef struct {
 	char p0[0x14];
-	int (__stdcall* Draw)(Snd*, int, void*);
-	int (__stdcall* Release)(Snd*);
+	int(__stdcall* Draw)(Snd*, int, void*);
+	int(__stdcall* Release)(Snd*);
 } SndVtbl;
 
 typedef struct {
 	char p0[0x2c];
-	int (__stdcall* Lock)(Device*, int, int, void*, int);
-	int (__stdcall* Unlock)(Device*);
+	int(__stdcall* Lock)(Device*, int, int, void*, int);
+	int(__stdcall* Unlock)(Device*);
 	char p34[0x88 - 0x34];
-	int (__stdcall* Begin)(Device*);
-	int (__stdcall* End)(Device*);
+	int(__stdcall* Begin)(Device*);
+	int(__stdcall* End)(Device*);
 	char p90[0x38];
-	int (__stdcall* SetRenderState)(Device*, int, int);
+	int(__stdcall* SetRenderState)(Device*, int, int);
 	char pcc[0x28];
-	int (__stdcall* SelectBank)(Device*, int, int);
+	int(__stdcall* SelectBank)(Device*, int, int);
 	char pf8[0x20];
-	int (__stdcall* SelectSample)(Device*, int, int, int);
+	int(__stdcall* SelectSample)(Device*, int, int, int);
 } DevVtbl;
 
 struct Device {
@@ -29,7 +29,6 @@ struct Device {
 struct Snd {
 	SndVtbl* vtbl;
 };
-
 
 /* the 0xa8 byte prefix copied per entry */
 typedef struct {
@@ -46,11 +45,15 @@ typedef struct {
 	int f14;
 } Sample;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern Device* tp_d2_QuadVertexBuffer;
 extern Device* d3_Direct3DDevice8;
+/* clang-format off */
 #include "Develop/Units/d2.v1/render_quad.h"
+/* clang-format on */
 
 void d3_SetRenderMaterialState(int, int, int, int, int);
 

@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
@@ -30,9 +32,11 @@ void* cut_SpawnCombatActor(int entityId, int dummyName)
 	pool = (EntityStruct*) gm_SmallEntityTable;
 	scan = pool;
 	do {
-		if (scan->entity_index == 0xffff)
+		if (scan->entity_index == 0xffff) {
 			goto found;
-		i++; scan++;
+		}
+		i++;
+		scan++;
 	} while ((int) scan < (int) (pool + 32));
 	return 0;
 found:
@@ -48,8 +52,7 @@ found:
 	ch_UpdateHeldObjectAttachment(rec);
 	gear = gm_GetEquippedCombatGear(src);
 	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
-	*(float*) (obj + 0x1a0) =
-	    ((double) gear->f_9 * (2.0 / 7.0));
+	*(float*) (obj + 0x1a0) = ((double) gear->f_9 * (2.0 / 7.0));
 	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
 	nameBuf = *(int*) (obj + 0x34);
 	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) gm_SmallEntityTable + i * 0x21c + 4));
@@ -57,7 +60,8 @@ found:
 	if (activeItem != 0) {
 		if (gear->f_58 == 2) {
 			*(int*) (activeItem + 0x20) = 6;
-		} else {
+		}
+		else {
 			*(int*) (activeItem + 0x20) = 0x0f;
 		}
 	}

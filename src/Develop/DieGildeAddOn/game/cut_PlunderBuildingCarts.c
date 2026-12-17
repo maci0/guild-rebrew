@@ -1,7 +1,9 @@
 /* Sums the price of the entities resolved from a building's three linked
  * entries and books the result on the player's record. */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 extern unsigned short* cut_CombatAttackerEntity;
 extern char* cut_CombatDefenderEntity;
 extern unsigned char gm_ActiveTownIndex;
@@ -17,8 +19,7 @@ void cm_RequestMoveCredits(int, int, char, int);
 /* ADDRESS: GOLD 0x004d3ea0 */
 /* ADDRESS: GOLDTL 0x004d52a0 */
 /* ADDRESS: GOLDDE 0x004c21f0 */
-int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker,
-    int unusedDefender, float scale)
+int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale)
 {
 	int total;
 	int i;
@@ -47,14 +48,20 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker,
 				}
 				soldQty = v;
 				if (rec != 0) {
-					cm_SendSellObjekt(((OBJECT_INSTANCE*) rec)->entity_id.s32, *(int*) (ent + 6),
-					    *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
-				} else {
-					cm_SendSellObjekt(-1, *(int*) (ent + 6),
-					    *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(
+						((OBJECT_INSTANCE*) rec)->entity_id.s32,
+						*(int*) (ent + 6),
+						*(unsigned short*) ent,
+						soldQty,
+						gm_ActiveTownIndex,
+						0
+					);
 				}
-				total = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex)
-				    * (float) soldQty + (float) total);
+				else {
+					cm_SendSellObjekt(-1, *(int*) (ent + 6), *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
+				}
+				total =
+					(gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (float) soldQty + (float) total);
 				ent = gm_NextEntityQueryMatch();
 			}
 			if (rec == 0) {

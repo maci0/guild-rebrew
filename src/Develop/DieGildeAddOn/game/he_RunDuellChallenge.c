@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #pragma pack(push, 2)
 /* SIZE 0xe */
-
 
 #pragma pack(pop)
 
@@ -29,7 +30,6 @@ typedef struct {
 	int mode;
 } Order_54f0c0;
 
-
 extern pos14_7f4c00 gm_GameTime;
 
 Entity_54f0c0* gm_LookupEntityRecordById(int);
@@ -40,7 +40,6 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, Order_54f0c0*);
 void he_FreeAction(Order_54f0c0*);
-
 
 /* ADDRESS: GOLDTL 0x0054f0c0 */
 /* ADDRESS: GOLDDE 0x00535560 */
@@ -81,12 +80,14 @@ void he_RunDuellChallenge(Order_54f0c0* o)
 						io_FormatTextBuffer(buf, 0x1e19, a->slot);
 						he_PostEntityMessage(b->id, -1, buf, 0, 0x5fb, 0);
 					}
-				} else if (o->mode == 2) {
+				}
+				else if (o->mode == 2) {
 					if (b->type == 6 || b->type == 7) {
 						io_FormatTextBuffer(buf, 0x1e20, a->slot);
 						he_PostEntityMessage(b->id, -1, buf, 0, 0x5fb, 0);
 					}
-				} else {
+				}
+				else {
 					cm_RequestCopyEntityData(a->id, b->id, -0x68, 1);
 					if (b->type == 6 || b->type == 7) {
 						io_FormatTextBuffer(buf, 0x1d5d, a->slot);

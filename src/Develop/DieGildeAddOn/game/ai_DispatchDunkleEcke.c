@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #pragma pack(push, 1)
 /* SIZE 0xe */
-
 
 /* SIZE 0xf8 */
 typedef struct {
@@ -20,8 +21,10 @@ typedef struct {
 } MsgF8;
 #pragma pack(pop)
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -40,6 +43,7 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 
 	flen = sizeof(m);
 	fdest = &m;
+	/* clang-format off */
 	__asm {
 		mov edi, fdest
 		mov ebx, flen
@@ -57,12 +61,13 @@ int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	m.type = 0x74;
 	m.mode = 2;
 	m.from = *(int*) (actor + 4);
 	m.to = *(int*) (target + 4);
-	m.stamp.a = (*(int*)&gm_GameTime);
-	m.stamp.b = (*(int*)&gm_GameTimeHour);
+	m.stamp.a = (*(int*) &gm_GameTime);
+	m.stamp.b = (*(int*) &gm_GameTimeHour);
 	m.stamp.c = gm_GameTimeSliceDword;
 	m.stamp.d = gm_GameTimeTailWord;
 	m.to2 = *(int*) (target + 4);

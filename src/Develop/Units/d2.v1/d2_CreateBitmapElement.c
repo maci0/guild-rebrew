@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
+/* clang-format on */
 void* memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
@@ -42,18 +44,24 @@ typedef struct {
 } Tile;
 
 #ifndef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 #endif
 #ifndef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 #endif
 
 int d2_AllocateElement(void);
 Surf* d2_CreateSurface(Desc*, int);
 int d2_LockSurface(Surf*);
 void d2_UnlockSurface(Surf*);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-static __inline void fill0(char* dst, int size)
+/* clang-format on */
+__inline static void fill0(char* dst, int size)
 {
 	char* d;
 	int n;
@@ -65,6 +73,7 @@ static __inline void fill0(char* dst, int size)
 	 * found; no msvc6 C memset form emits the prelude
 	 * (archived docs/codegen-walls.md section 6b).
 	 */
+	/* clang-format off */
 	__asm {
 		mov edi, d
 		mov ebx, n
@@ -82,6 +91,7 @@ static __inline void fill0(char* dst, int size)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 }
 
 /* ADDRESS: GOLDTL 0x00469140 */

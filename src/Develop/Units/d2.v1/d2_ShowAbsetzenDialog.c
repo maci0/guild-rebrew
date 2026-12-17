@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct {
 	int a;
 	int size;
@@ -27,7 +31,9 @@ extern char s_6accdc[];
 
 int amt_GetRoleTemplate(int, Info*);
 unsigned char* gm_LookupEntityRecordById(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 void cm_SendLogAction(char*);
 int cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
@@ -58,9 +64,11 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 	if (o[0] == 3) {
 		t = e;
 		v = e[0x166];
-	} else if (o[0] == 4 && (t = (unsigned char*) o[0x87]) != 0) {
+	}
+	else if (o[0] == 4 && (t = (unsigned char*) o[0x87]) != 0) {
 		v = t[0x166];
-	} else {
+	}
+	else {
 		return 0x60;
 	}
 	if (!amt_GetRoleTemplate(v, &info)) {

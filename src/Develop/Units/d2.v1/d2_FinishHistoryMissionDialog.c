@@ -1,7 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 typedef struct Job {
 	int op;
@@ -25,11 +26,12 @@ typedef struct Req {
 } Req;
 /* SIZE 0x7c */
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char gm_MissionJobs[];
 extern signed char gm_SelectedMissionIndex;
 
@@ -54,12 +56,12 @@ void d2_FinishHistoryMissionDialog(int flags)
 
 	s = 0;
 	level = -1;
-	ent = &((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
+	ent = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
 	for (i = 0; i < 128; i++) {
-		if (((Job*)gm_MissionJobs)[i].op != 0 && ((Job*)gm_MissionJobs)[i].id == ent->entity_id) {
-			s = gm_LookupMissionSpec(((Job*)gm_MissionJobs)[i].op);
+		if (((Job*) gm_MissionJobs)[i].op != 0 && ((Job*) gm_MissionJobs)[i].id == ent->entity_id) {
+			s = gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
 			level = s->level + 1;
-			memset(&((Job*)gm_MissionJobs)[i], 0, sizeof(Job));
+			memset(&((Job*) gm_MissionJobs)[i], 0, sizeof(Job));
 			break;
 		}
 	}
@@ -75,7 +77,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();
 		}
-	} else if (r == 0xff) {
+	}
+	else if (r == 0xff) {
 		gm_SelectedMissionIndex = -1;
 		m.x10 = 1;
 		m.id = ent->entity_id;
@@ -84,7 +87,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 			cm_StepCommandQueue();
 		}
 		main_ExitToGameLoop(flags);
-	} else {
+	}
+	else {
 		gm_AllocMissionJob(ent->entity_id, r, 1);
 		m.x10 = 0;
 		m.id = ent->entity_id;

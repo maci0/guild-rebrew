@@ -1,15 +1,17 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004fbd10 */
 int init_GetGebaeudeSceneName(int idx, char* out)
 {
 	unsigned char* t;
 
-	t = ((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[idx]);
+	t = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx]);
 	if (*t == 0x1d) {
 		strcpy(out, "FRIEDHOF");
 		return 1;

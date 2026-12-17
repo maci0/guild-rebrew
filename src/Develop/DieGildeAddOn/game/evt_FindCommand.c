@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x4c */
 typedef struct {
@@ -20,7 +22,7 @@ Var* evt_FindCommand(const char* name)
 		}
 	}
 	if (i < 0x100) {
-		return &((Var*)evt_CommandEntryTable)[i];
+		return &((Var*) evt_CommandEntryTable)[i];
 	}
 	return 0;
 }

@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct VIDEO_WIN_VIS_IFACE VIDEO_WIN_VIS_IFACE;
 /* SIZE 0x4 */
 struct VIDEO_WIN_VIS_IFACE {
-	int (__stdcall** vt)(VIDEO_WIN_VIS_IFACE*, int);
+	int(__stdcall** vt)(VIDEO_WIN_VIS_IFACE*, int);
 };
-
 
 int SetVideoVisible(int videoId, int visible)
 {

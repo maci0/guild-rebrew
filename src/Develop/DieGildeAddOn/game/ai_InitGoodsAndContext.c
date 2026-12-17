@@ -22,8 +22,9 @@ int ai_InitGoodsAndContext(void)
 	g_f89584 = 0;
 	sim_SetSyncParams(0xf89584, 6, 0, 0);
 	g_f89594 = 0;
-	if (am_InitMethods() == 0)
+	if (am_InitMethods() == 0) {
 		return 0;
+	}
 
 	g_f8a0f4 = 0;
 	g_f8a0b0 = 0;

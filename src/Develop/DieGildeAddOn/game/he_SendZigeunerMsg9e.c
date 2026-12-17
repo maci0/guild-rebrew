@@ -1,7 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -53,7 +57,8 @@ void he_SendZigeunerMsg9e(struct house* a, struct house* b)
 	if (b == a) {
 		id = 0x41dd;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_02");
-	} else {
+	}
+	else {
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}

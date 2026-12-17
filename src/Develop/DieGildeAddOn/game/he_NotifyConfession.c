@@ -1,8 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char str_empty[];
-
-
 
 void io_FormatTextBuffer(void*, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);

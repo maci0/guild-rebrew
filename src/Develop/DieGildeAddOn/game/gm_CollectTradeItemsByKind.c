@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #pragma pack(push, 1)
 typedef GM_RECIPE_ENTRY Rec15;
 /* SIZE 0x15 */
@@ -16,7 +18,7 @@ int gm_CollectTradeItemsByKind(unsigned char* p)
 	int i;
 	int j;
 
-	if (((void*)lpObjektePROT) == 0) {
+	if (((void*) lpObjektePROT) == 0) {
 		return 1;
 	}
 	r = 0;

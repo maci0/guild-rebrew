@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int *d2_TutorialState;
+/* clang-format on */
+extern int* d2_TutorialState;
 
 #pragma auto_inline(off)
 #pragma check_stack(off)
@@ -13,7 +15,8 @@ int d2_CheckTutCh2Step2Done(register int* p)
 		d2_TutorialState[1] = 10;
 		d2_TutorialState[3] = gm_GameTicks;
 		return 1;
-	} else if (*p == 0x18) {
+	}
+	else if (*p == 0x18) {
 		d2_TutorialState[0] = 11;
 		d2_TutorialState[1] = 11;
 		d2_TutorialState[3] = gm_GameTicks;

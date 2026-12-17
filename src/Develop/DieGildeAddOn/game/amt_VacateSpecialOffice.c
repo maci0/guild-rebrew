@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern int g_664e0c[];
 
 int amt_FindOfficeSlotByType(int id, int* out);
 int gm_LookupEntityRecordById(int h);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0049b970 */
 void amt_VacateSpecialOffice(void)
@@ -12,7 +16,7 @@ void amt_VacateSpecialOffice(void)
 	int info[6];
 	int n;
 
-	n = (*(int*)&gm_GameTime);
+	n = (*(int*) &gm_GameTime);
 	if (n >= 4) {
 		n = n % 4;
 		if (n != 0) {

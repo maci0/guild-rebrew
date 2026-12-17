@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
+/* clang-format on */
 
 struct VFS_DIR;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern int vfs_ReadData(char* buf, int size, int count, char* stream);
 extern int vfs_fseek(char* stream, int offset, int origin);

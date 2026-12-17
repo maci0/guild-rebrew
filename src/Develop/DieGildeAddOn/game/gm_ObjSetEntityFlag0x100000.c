@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -14,7 +16,9 @@ typedef struct {
 } Req;
 
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(Req*, char*, int, int);
@@ -32,7 +36,7 @@ int gm_ObjSetEntityFlag0x100000(char* e, char* action)
 		memset(&req, 0, sizeof(req));
 		memset(&req.pad[2], -1, 0x20);
 		io_FormatTextBuffer(text, 0x9c);
-		req.c = (*(int*)&gm_TargetPersonTypeMask);
+		req.c = (*(int*) &gm_TargetPersonTypeMask);
 		req.a = 0;
 		req.size = 0x400;
 		req.kind = 6;

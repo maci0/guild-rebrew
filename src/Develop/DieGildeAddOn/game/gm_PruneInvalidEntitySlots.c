@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char data[0x5c];
 	int active;
 	int x60;
@@ -10,8 +11,7 @@ typedef struct
 } Sub68;
 /* SIZE 0x68 */
 
-typedef struct
-{
+typedef struct {
 	int id;
 	int flags;
 	float s[3];
@@ -24,11 +24,12 @@ typedef struct
 } Slot170;
 /* SIZE 0x170 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
-
 
 void gm_PruneInvalidEntitySlots(void)
 {
@@ -36,10 +37,12 @@ void gm_PruneInvalidEntitySlots(void)
 	unsigned char* r;
 
 	for (i = 0; i < 8; i++) {
-		if (((Slot170*)gm_CannonTowers)[i].id != -1) {
-			gm_ResolveEntityById((void**) (&r), 0, 0, ((Slot170*)gm_CannonTowers)[i].id);
-			if ((r == 0 && ((Slot170*)gm_CannonTowers)[i].flags == 0) || (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*r].category != 0x1e && ((Slot170*)gm_CannonTowers)[i].flags == 0)) {
-				cm_SendSlotReleaseById(((Slot170*)gm_CannonTowers)[i].id);
+		if (((Slot170*) gm_CannonTowers)[i].id != -1) {
+			gm_ResolveEntityById((void**) (&r), 0, 0, ((Slot170*) gm_CannonTowers)[i].id);
+			if ((r == 0 && ((Slot170*) gm_CannonTowers)[i].flags == 0) ||
+				(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*r].category != 0x1e &&
+				 ((Slot170*) gm_CannonTowers)[i].flags == 0)) {
+				cm_SendSlotReleaseById(((Slot170*) gm_CannonTowers)[i].id);
 			}
 		}
 	}

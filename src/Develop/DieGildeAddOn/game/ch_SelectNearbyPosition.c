@@ -1,10 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 unsigned short gm_RandomMod(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 void d3_GridPointToWorld(char*, int, int, int);
-
 
 /* Places a marker on a free cell near a position of the current room map. */
 /* ADDRESS: GOLD 0x00405160 */
@@ -19,7 +22,7 @@ int ch_SelectNearbyPosition(float* pos, int marker)
 	int x;
 	int y;
 
-	map = *(char**) (((char*)d3_ActiveScene) + 0xb0);
+	map = *(char**) (((char*) d3_ActiveScene) + 0xb0);
 	if (map == 0) {
 		return 0;
 	}
@@ -40,7 +43,8 @@ int ch_SelectNearbyPosition(float* pos, int marker)
 	}
 	if (ch_FindWalkableCell(map, pos, pos, x, y, &x, &y, 600, 0)) {
 		d3_GridPointToWorld(map, x, y, marker);
-	} else {
+	}
+	else {
 		d3_GridPointToWorld(map, col, row, marker);
 	}
 	return 1;

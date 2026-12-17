@@ -7,13 +7,17 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef Anim_100e7a0 Anim;
 /* SIZE 0x14 */
 
 extern Anim_100e7a0 d2_AnimationSlots[0x30];
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x00473030 */
 void d2_SetControlAnimationState(int slot, char mode)
 {
@@ -29,8 +33,10 @@ void d2_SetControlAnimationState(int slot, char mode)
 	if (mode == 0) {
 		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame = 0;
 		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 0;
-	} else if (mode == 1) {
-		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame = d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
+	}
+	else if (mode == 1) {
+		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame =
+			d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
 		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 1;
 	}
 }

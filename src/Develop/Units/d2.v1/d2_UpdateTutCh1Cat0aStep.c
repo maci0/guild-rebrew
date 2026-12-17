@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x10 */
 struct fsm {
@@ -24,10 +25,10 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDDE 0x00564e00 */
 int d2_UpdateTutCh1Cat0aStep(int* ev)
 {
-	if (ev[0] == 0xd && ev[1] != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) ev[1]].category == 0xa) {
-		((struct fsm*)d2_TutorialState)->state = 0xb;
-		((struct fsm*)d2_TutorialState)->next = 0xb;
-		((struct fsm*)d2_TutorialState)->since = gm_GameTicks;
+	if (ev[0] == 0xd && ev[1] != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ev[1]].category == 0xa) {
+		((struct fsm*) d2_TutorialState)->state = 0xb;
+		((struct fsm*) d2_TutorialState)->next = 0xb;
+		((struct fsm*) d2_TutorialState)->since = gm_GameTicks;
 		return 1;
 	}
 	return 3;

@@ -4,13 +4,17 @@
 /* ADDRESS: GOLD 0x004ef6b0 */
 int gv_GetEntryIndexByKind(int owner, void* item)
 {
-	if (*(int*) item == 0)
+	if (*(int*) item == 0) {
 		return ((int) item - *(int*) (owner + 8)) / 20;
-	if (*(int*) item == 1)
+	}
+	if (*(int*) item == 1) {
 		return ((int) item - *(int*) (owner + 0xc)) / 20;
-	if (*(int*) item == 2)
+	}
+	if (*(int*) item == 2) {
 		return ((int) item - *(int*) (owner + 0x10)) / 20;
-	if (*(int*) item == 3)
+	}
+	if (*(int*) item == 3) {
 		return ((int) item - *(int*) (owner + 0x14)) / 20;
+	}
 	return -1;
 }

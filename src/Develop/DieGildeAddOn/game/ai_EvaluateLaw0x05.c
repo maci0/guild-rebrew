@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -8,8 +10,10 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x165 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00490b20 */
 /* ADDRESS: GOLDDE 0x0047f9d0 */
@@ -23,7 +27,8 @@ int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 	target = ((3.0f - entity->mood) * 5.0f);
 	if (target < 4) {
 		clamped = target;
-	} else {
+	}
+	else {
 		clamped = 4;
 	}
 	jobCategory = gm_MapEntityStatRange(entity->job);

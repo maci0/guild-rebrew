@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 
-extern GuiObj d2_Forms[]; /* 0x00fb1020 */
+extern GuiObj d2_Forms[];       /* 0x00fb1020 */
 extern int d2_ScreenHalfHeight; /* 0x00f8f088 */
-extern int d2_ScreenHalfWidth; /* 0x00f8f08c */
+extern int d2_ScreenHalfWidth;  /* 0x00f8f08c */
 
 void d2_MoveElement(int x, int y, int slot);
 

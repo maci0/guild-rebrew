@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int gm_SumQueryEntryValues(int, unsigned char);
 
@@ -15,10 +17,8 @@ int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2
 	c2 = __max(__min(a2, 0x64), 0);
 	c3 = __max(__min(a3, 3), 1);
 	*out1 = c1 + 2;
-	*out2 = (((float) c2 * 2.0f + 500.0f) * ((float) c1 * 0.25f + 1.0f)
-		* c3 * 32.0f);
-	if (*(int*) (obj + 0x194) >= *out1
-		&& gm_SumQueryEntryValues(*(int*) (obj + 0x178), gm_ActiveTownIndex) >= *out2) {
+	*out2 = (((float) c2 * 2.0f + 500.0f) * ((float) c1 * 0.25f + 1.0f) * c3 * 32.0f);
+	if (*(int*) (obj + 0x194) >= *out1 && gm_SumQueryEntryValues(*(int*) (obj + 0x178), gm_ActiveTownIndex) >= *out2) {
 		return 1;
 	}
 	return 0;

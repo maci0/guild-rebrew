@@ -7,8 +7,10 @@ typedef struct {
 #pragma pack()
 
 /* SIZE 0x8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 typedef Pair_99f800 Pair;
 
 /* SIZE 0x21c */
@@ -22,7 +24,9 @@ typedef struct {
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
 char* gm_LookupEntityRecordById(int id);
 void he_NotifyStraftatExpired(char* o, char* p);
@@ -47,10 +51,11 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 	m = 0;
 	if (p != 0) {
 		for (k = 0; k < 768 && m < 8; k++) {
-			if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[k].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[k].entity_type == 7) &&
-				((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[k].entity_id != target) {
+			if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[k].entity_type == 6 ||
+				 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[k].entity_type == 7) &&
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[k].entity_id != target) {
 				flag[m] = 0;
-				who[m] = (char*) ((Obj*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[k]);
+				who[m] = (char*) ((Obj*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[k]);
 				m++;
 			}
 		}
@@ -59,7 +64,7 @@ int gs_ClearStraftatenByIds(int target, int count, int* ids)
 		id = ids[i];
 		found = 0;
 		for (j = 0; j < 512; j++) {
-			if (((Order*)cm_CrimeRecords)[j].id == id) {
+			if (((Order*) cm_CrimeRecords)[j].id == id) {
 				found = 1;
 				break;
 			}

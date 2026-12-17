@@ -1,6 +1,5 @@
 extern unsigned int gm_RandomSeed;
 
-
 /* ADDRESS: GOLDTL 0x004b3b80 */
 /* ADDRESS: GOLDDE 0x004a1e70 */
 unsigned int gm_MissionRandomMod(unsigned int n)

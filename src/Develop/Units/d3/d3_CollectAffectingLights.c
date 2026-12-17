@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <math.h>
 #include "Develop/Units/d3/d3_camera.h"
+/* clang-format on */
 extern float d3_UnitAxisVectors[3];
 extern double dbl_0_0;
 
@@ -32,11 +34,17 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 		d3_TransformPointToView(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
 			if (*(float*) (o + 0x94) != dbl_0_0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
-				d3_TransformDirectionToView(o, d3_ActiveCamera, (D3_LIGHT_VEC3*) d3_UnitAxisVectors, (D3_LIGHT_VEC3*) (*(char**) (o + 0x1e8) + 0x188));
+				d3_TransformDirectionToView(
+					o,
+					d3_ActiveCamera,
+					(D3_LIGHT_VEC3*) d3_UnitAxisVectors,
+					(D3_LIGHT_VEC3*) (*(char**) (o + 0x1e8) + 0x188)
+				);
 				q->count++;
 				return *(*(char**) (o + 0x1e8) + 0x1a8) = 1;
 			}
-		} else {
+		}
+		else {
 			*(float*) (o + 0x1e4) = *(float*) (o + 0x90);
 			ref = q->ref;
 			dx = *(float*) (o + 0x1d8) - *(float*) (ref + 0x1d8);
@@ -50,7 +58,8 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 				}
 			}
 		}
-	} else if (*(*(char**) (o + 0x1e8) + 0x1a8) != 0) {
+	}
+	else if (*(*(char**) (o + 0x1e8) + 0x1a8) != 0) {
 		q->list[q->count] = o;
 		q->count++;
 	}

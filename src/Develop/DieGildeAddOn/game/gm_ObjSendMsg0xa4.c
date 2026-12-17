@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
-
+/* clang-format on */
 
 /* SIZE 0xf8 */
 typedef struct {
@@ -11,13 +12,14 @@ typedef struct {
 	char p10[0x18];
 	pos14_7f4c00 timestamp;
 
-
 	unsigned char flag;
 	char p37[0xc1];
 } Msg;
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -33,8 +35,8 @@ int gm_ObjSendMsg0xa4(char* obj)
 	msg.kind = 0xa4;
 	msg.owner = *(int*) (obj + 4);
 	msg.entity = -1;
-	msg.timestamp.a = (*(int*)&gm_GameTime);
-	msg.timestamp.b = (*(int*)&gm_GameTimeHour);
+	msg.timestamp.a = (*(int*) &gm_GameTime);
+	msg.timestamp.b = (*(int*) &gm_GameTimeHour);
 	msg.timestamp.c = gm_GameTimeSliceDword;
 	msg.timestamp.d = gm_GameTimeTailWord;
 	msg.flag = 1;

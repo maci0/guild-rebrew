@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/Msx/msx.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 extern int main_PreloadedSampleBanks[0x80];
 
@@ -42,7 +44,8 @@ int main_PreloadSound(char* path)
 				if (_strnicmp(s, "sprache\\", 8) == 0) {
 					e = strchr(s, '\\');
 					*slot = sb_LoadLocalizedSampleBank(e + 1, 0);
-				} else {
+				}
+				else {
 					*slot = sb_LoadSampleBank(s, 0);
 				}
 				slot++;

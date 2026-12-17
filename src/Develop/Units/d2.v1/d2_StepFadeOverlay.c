@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	void* buf0;
@@ -12,7 +14,6 @@ typedef struct {
 	int gui_id;
 	int step;
 } FadeOverlay;
-
 
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 
@@ -32,13 +33,16 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 			s->buf0,
 			s->w,
 			s->h,
-			s->step);
-	} else {
+			s->step
+		);
+	}
+	else {
 		for (row = 0; row < s->h; row++) {
 			memcpy(
 				(short*) *(int*) (d2_ScreenSurface + 0x1c) + (s->y + row) * *(int*) 0x14661a0 + s->x,
 				(short*) s->src + row * s->w,
-				s->w * 2);
+				s->w * 2
+			);
 		}
 	}
 	if (s->step > 0x120) {

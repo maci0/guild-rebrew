@@ -1,9 +1,10 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDE 0x0040dcd0 */

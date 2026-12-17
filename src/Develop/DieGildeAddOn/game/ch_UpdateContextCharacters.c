@@ -1,13 +1,18 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern volatile int gm_GameTicks;
 extern float flt_0_01;
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
+/* clang-format on */
 
-typedef struct OBJECT_COLOR { unsigned char a, b, c, d; } OBJECT_COLOR;
-
+typedef struct OBJECT_COLOR {
+	unsigned char a, b, c, d;
+} OBJECT_COLOR;
 
 char* gm_LookupWeaponSpec(int);
 unsigned int cut_RandMod(unsigned int);

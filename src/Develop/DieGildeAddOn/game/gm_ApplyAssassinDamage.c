@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDE 0x0055d8e0 */

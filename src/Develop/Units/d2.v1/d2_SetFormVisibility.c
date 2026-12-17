@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "d2_capacity.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 typedef struct Obj {
 	int pad0;
@@ -41,19 +43,18 @@ extern D2_FORM_RECORD d2_Forms[];
 /* ADDRESS: GOLD 0x00475580 */
 void d2_SetFormVisibility(int index, int value)
 {
-    GuiObj* object;
-    int i;
+	GuiObj* object;
+	int i;
 
-    object = &d2_Forms[index];
-    if (object->used != 0) {
-        for (i = 0; i < 0x300; i++) {
-            if (d2_Controls[i].kind != 0 &&
-                d2_Controls[i].f40 == (int) object) {
-                d2_ApplyElementEnabled(i, value);
-            }
-        }
-        *(int*) ((char*) object + 0x1a0) = value;
-    }
+	object = &d2_Forms[index];
+	if (object->used != 0) {
+		for (i = 0; i < 0x300; i++) {
+			if (d2_Controls[i].kind != 0 && d2_Controls[i].f40 == (int) object) {
+				d2_ApplyElementEnabled(i, value);
+			}
+		}
+		*(int*) ((char*) object + 0x1a0) = value;
+	}
 }
 #else
 /* ADDRESS: GOLDTL 0x00471af0 */
@@ -63,10 +64,11 @@ void d2_SetFormVisibility(int formId, int visible)
 	Obj* form;
 	int i;
 
-	form = &((Obj*)d2_Forms)[formId];
+	form = &((Obj*) d2_Forms)[formId];
 	if (form->used) {
 		for (i = 0; i < d2_ELEMENT_CAPACITY; i++) {
-			if (((D2_CONTROL_TL*) d2_Controls)[i].kind && *(Obj**) &((D2_CONTROL_TL*) d2_Controls)[i].value_050 == form) {
+			if (((D2_CONTROL_TL*) d2_Controls)[i].kind &&
+				*(Obj**) &((D2_CONTROL_TL*) d2_Controls)[i].value_050 == form) {
 				((D2_CONTROL_TL*) d2_Controls)[i].value_048 = (visible == 0);
 			}
 		}

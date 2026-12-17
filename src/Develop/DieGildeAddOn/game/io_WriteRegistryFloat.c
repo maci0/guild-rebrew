@@ -1,6 +1,5 @@
 extern char str_fmt_float[];
 
-
 int sprintf(char*, const char*, ...);
 void io_WriteRegistryString(int, int, void*);
 

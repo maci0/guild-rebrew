@@ -1,5 +1,7 @@
 char d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern float flt_0_0;
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
@@ -41,8 +43,12 @@ float d3_SampleAverageTerrainHeight(float* pos)
 				for (; k < 4; k++) {
 					for (dx = -4; dx < 4; dx++) {
 						if (row + k < width - 1 && dx + col < width - 1 && row + k > 0 && dx + col > 0) {
-							acc = acc + ((float) *(unsigned char*) (*(char**) (map + 0x28) + (row + k) * width + col + dx) * *(float*) (map + 0x14) + *(float*) (map + 4));
-						} else {
+							acc = acc +
+								  ((float) *(unsigned char*) (*(char**) (map + 0x28) + (row + k) * width + col + dx) *
+									   *(float*) (map + 0x14) +
+								   *(float*) (map + 4));
+						}
+						else {
 							acc = acc + height;
 						}
 					}

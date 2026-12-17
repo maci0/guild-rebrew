@@ -12,10 +12,11 @@ typedef struct Obj {
 } Obj;
 /* SIZE 0x2bc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern D2_FORM_RECORD d2_Forms[];
-
 
 /* ADDRESS: GOLDTL 0x004712d0 */
 /* ADDRESS: GOLDDE 0x004647d0 */
@@ -23,7 +24,7 @@ int d2_SetFormTextures(int formId, char* topTex, char* bottomTex)
 {
 	Obj* form;
 
-	form = &((Obj*)d2_Forms)[formId];
+	form = &((Obj*) d2_Forms)[formId];
 	if (!form->used) {
 		return 0;
 	}

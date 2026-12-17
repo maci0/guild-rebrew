@@ -1,16 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 typedef struct Req {
 	int id;
 	unsigned short x4;
 } Req;
 /* SIZE 0x8 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 typedef struct Packet {
 	int x0;
@@ -30,9 +33,10 @@ typedef struct Packet {
 } Packet;
 /* SIZE 0xf8 */
 
-
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -97,9 +101,10 @@ int gm_HandleMsg2aSendAction31(Req* r)
 		if (playerCount >= 6) {
 			break;
 		}
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 0 &&
-		    ((ENTITY_RECORD*)gm_EntitySlotTable)[i].home_building_ptr == building && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[0] != 0) {
-			list[playerCount] = (char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 0 &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].home_building_ptr == building &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[0] != 0) {
+			list[playerCount] = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
 			playerCount++;
 		}
 	}
@@ -113,8 +118,13 @@ int gm_HandleMsg2aSendAction31(Req* r)
 	if (!((float) gm_RandomMod(50) > dist)) {
 		return 0x400;
 	}
-	io_FormatTextBuffer(buf, r->x4 + 0x12e7, (player[9] ? 0x230 : 0x20d) + *(unsigned char*) (player + 0x165),
-		*(unsigned short*) player, building);
+	io_FormatTextBuffer(
+		buf,
+		r->x4 + 0x12e7,
+		(player[9] ? 0x230 : 0x20d) + *(unsigned char*) (player + 0x165),
+		*(unsigned short*) player,
+		building
+	);
 	he_PostEntityMessage(o->entity_id.s32, o->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	{
 		Packet msg;
@@ -122,8 +132,8 @@ int gm_HandleMsg2aSendAction31(Req* r)
 		memset(&msg, 0, sizeof(msg));
 		msg.x8 = o->entity_id.s32;
 		msg.xc = *(int*) (building + 1);
-		msg.x28 = (*(int*)&gm_GameTime);
-		msg.x2c = (*(int*)&gm_GameTimeHour);
+		msg.x28 = (*(int*) &gm_GameTime);
+		msg.x2c = (*(int*) &gm_GameTimeHour);
 		msg.x30 = gm_GameTimeSliceDword;
 		msg.type = 0x31;
 		msg.x36 = 1;

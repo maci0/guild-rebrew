@@ -1,14 +1,18 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_SetBackdropResource(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	int type;
@@ -64,7 +68,7 @@ void ls_QuickSave(void)
 			return;
 		}
 		if (ls_CanSaveGame() == 0) {
-			d2_ShowStatusBanner((char*) (*(int*)&g_14ac604));
+			d2_ShowStatusBanner((char*) (*(int*) &g_14ac604));
 			return;
 		}
 		memset(&s, 0, sizeof(s));
@@ -74,7 +78,8 @@ void ls_QuickSave(void)
 		while (cm_GetCommandStatus(r) == 0) {
 			cm_StepCommandQueue();
 		}
-	} else if (!(gm_ClientModeFlags & 0x80)) {
+	}
+	else if (!(gm_ClientModeFlags & 0x80)) {
 		d2_ShowStatusBanner("Quicksave");
 		main_RunFrameLoop(0, 0x657c7);
 		ls_CaptureSavePreview();

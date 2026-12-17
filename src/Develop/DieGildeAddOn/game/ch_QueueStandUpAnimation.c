@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+/* clang-format on */
 void ch_RunStandUpAnimation(void);
 
 /* ADDRESS: GOLDDE 0x00405810 */
@@ -22,6 +24,6 @@ int ch_QueueStandUpAnimation(char* p, char* s)
 	e->art.c = 0x30;
 	e->naechste = 0;
 	e->merkmale.c = 0;
-	strcpy(((char *) e) + 0xf0, s);
+	strcpy(((char*) e) + 0xf0, s);
 	return 1;
 }

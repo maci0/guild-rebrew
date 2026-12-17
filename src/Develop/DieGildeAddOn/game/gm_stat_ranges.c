@@ -1,6 +1,8 @@
 /* gm_CheckStatInRange: r=gm_MapEntityStatRange(a); return 0 for 0xa <= r <= 0xe, otherwise 2. */
 
+/* clang-format off */
 #include "spiel.h"
+/* clang-format on */
 
 int gm_CheckStatInRange(int a)
 {
@@ -13,8 +15,6 @@ int gm_CheckStatInRange(int a)
 }
 
 /* gm_IsInRange */
-
-
 
 /* ADDRESS: GOLDTL 0x00506df0 */
 /* ADDRESS: GOLDDE 0x004f2100 */

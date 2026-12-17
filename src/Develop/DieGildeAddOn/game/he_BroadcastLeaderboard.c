@@ -1,6 +1,7 @@
 /* Build the trade/shop inventory page: a header record with the five column
  * captions, the player's name and the two total labels, then one detail record
  * per listed entity, each handed to the page builder nt_SendBroadcast. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 #include "Develop/client_types.h"
@@ -8,6 +9,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char gm_CityDisplayNames[];
 extern pos14_7f4c00 gm_GameTime;
 
@@ -62,15 +64,17 @@ void he_BroadcastLeaderboard(char* o)
 			*(unsigned short*) (g + 0) = 1;
 			*(unsigned short*) (g + 2) = 2;
 			*(unsigned short*) (g + 4) = 0xb9;
-			e = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) rows[i]]);
+			e = ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) rows[i]]);
 			*(int*) (g + 6) = ((ENTITY_SLOT*) e)->entity_id.s32;
 			*(int*) (g + 0xa) = gm_AmountToUnits(*(int*) (rows[i] + 4), gm_ActiveTownIndex);
 			*(int*) (g + 0xe) = *(int*) (rows[i] + 0x20);
 			g[0x12] = n;
-			if (e[2] == 6 || e[2] == 7)
+			if (e[2] == 6 || e[2] == 7) {
 				g[0x13] = 1;
-			else
+			}
+			else {
 				g[0x13] = 2;
+			}
 			*(s5_559200*) (g + 0x14) = *(s5_559200*) (e + 0x80);
 			strncpy(g + 0x19, e + 0x30, 0x18);
 			g[0x30] = 0;
@@ -90,8 +94,9 @@ void he_BroadcastLeaderboard(char* o)
 		}
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 		gm_AddTime(o + 0x52, 1, 0, 0);
-		if (*(unsigned short*) (o + 0x56) >= 0x15)
+		if (*(unsigned short*) (o + 0x56) >= 0x15) {
 			*(int*) (o + 0x70) += 1;
+		}
 		break;
 	}
 }

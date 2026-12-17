@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	float speed;
 	int ticks;
 	int handle;
@@ -43,13 +44,16 @@ void d2_UpdateFloatingDamagePopups(void)
 		if (d3_ActionTimers[i].handle == -1) {
 			if (d3_ActionTimers[i].arg == 1) {
 				sprintf(buf, "%c-%i%c", 0x5c, d3_ActionTimers[i].ticks, 0x5d);
-			} else if (d3_ActionTimers[i].arg == 2) {
+			}
+			else if (d3_ActionTimers[i].arg == 2) {
 				sprintf(buf, "%c-%i%c", 0x5e, d3_ActionTimers[i].ticks, 0x5f);
-			} else {
+			}
+			else {
 				sprintf(buf, "-%i", d3_ActionTimers[i].ticks);
 			}
 			d3_ActionTimers[i].handle = d2_CreateShowTxtElement(px, ((float) py + d3_ActionTimers[i].speed), buf);
-		} else {
+		}
+		else {
 			d2_MoveElement(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
 		}
 		if (d3_ActionTimers[i].handle != -1) {

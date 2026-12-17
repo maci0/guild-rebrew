@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004bc340 */
 int gm_IsMapTileWalkable(int x, int y)
@@ -7,7 +9,7 @@ int gm_IsMapTileWalkable(int x, int y)
 	int n;
 	int v;
 
-	m = *(char**) (((char*)d3_ActiveScene) + 0xb0);
+	m = *(char**) (((char*) d3_ActiveScene) + 0xb0);
 	n = *(int*) (m + 0x20);
 	if (x > n || x < 0 || y < 0 || y > n) {
 		return 0;

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDE 0x00564a40 */
@@ -10,7 +12,7 @@ int d2_IsTutorialActionAllowed(int mask)
 	if (d2_TutorialActive == 0) {
 		return 1;
 	}
-	p = ((char*)d2_TutorialState);
+	p = ((char*) d2_TutorialState);
 	if (*(int*) (p + 0x3c) == 2 || *(int*) p == 5) {
 		return 0;
 	}

@@ -6,4 +6,3 @@ void d3_AdvanceMatSlot(void* unused, void* a)
 	(void) unused;
 	(*(int*) ((char*) a + 8))++;
 }
-

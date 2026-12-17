@@ -1,8 +1,8 @@
 extern char dbl_2_9081633[];
 
-
-
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 #pragma intrinsic(fabs, sqrt)
 

@@ -1,14 +1,16 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* Inferred byte view: native stride and flag, without a string-capacity claim. */
 typedef struct D3_UNIVERSE_VIEW {
-    char unbekannt_000[0x3d5];
-    unsigned char verwendet;
+	char unbekannt_000[0x3d5];
+	unsigned char verwendet;
 #ifdef REBREW_GOLD
-    char unbekannt_3d6[10];
+	char unbekannt_3d6[10];
 #else
-    char unbekannt_3d6[6];
+	char unbekannt_3d6[6];
 #endif
 } D3_UNIVERSE_VIEW;
 
@@ -20,21 +22,24 @@ void init_LoadObjektScene(int object_type);
 /* ADDRESS: GOLDDE 0x004fffb0 */
 int init_EnsureObjektSceneContext(char* object)
 {
-    int index;
+	int index;
 
-    if (((signed char*) init_SceneContextIndices)[*(unsigned short*) object] == -1) {
-        if (object == sv_SelectedBuilding) {
-            init_LoadObjektScene(*(unsigned short*) object);
-        } else {
-            index = d3_FindFreeSceneContext();
-            if (index == -1) {
-                return index;
-            }
-            ((signed char*) init_SceneContextIndices)[*(unsigned short*) object] = index;
-            ((D3_UNIVERSE_VIEW*) d3_Universes)[index].verwendet = 1;
-            strcpy((char*) &((D3_UNIVERSE_VIEW*) d3_Universes)[index],
-                g_item_def_table + *(unsigned short*) object * 0x41 + 1);
-        }
-    }
-    return ((signed char*) init_SceneContextIndices)[*(unsigned short*) object];
+	if (((signed char*) init_SceneContextIndices)[*(unsigned short*) object] == -1) {
+		if (object == sv_SelectedBuilding) {
+			init_LoadObjektScene(*(unsigned short*) object);
+		}
+		else {
+			index = d3_FindFreeSceneContext();
+			if (index == -1) {
+				return index;
+			}
+			((signed char*) init_SceneContextIndices)[*(unsigned short*) object] = index;
+			((D3_UNIVERSE_VIEW*) d3_Universes)[index].verwendet = 1;
+			strcpy(
+				(char*) &((D3_UNIVERSE_VIEW*) d3_Universes)[index],
+				g_item_def_table + *(unsigned short*) object * 0x41 + 1
+			);
+		}
+	}
+	return ((signed char*) init_SceneContextIndices)[*(unsigned short*) object];
 }

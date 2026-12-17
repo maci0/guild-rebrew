@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char ai_SlotSearchStepTable[];
 extern char g_7f4e06[];
 extern char dbl_0_0[];
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 extern char* ai_FeudTargetEntity;
 
@@ -13,8 +17,15 @@ float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x004a5c40 */
 /* ADDRESS: GOLDDE 0x00494640 */
-unsigned int ai_CollectEligibleEntities(unsigned short* source, unsigned int count, unsigned int actionKind,
-				  float minFavor, float maxFavor, int range, unsigned short* out)
+unsigned int ai_CollectEligibleEntities(
+	unsigned short* source,
+	unsigned int count,
+	unsigned int actionKind,
+	float minFavor,
+	float maxFavor,
+	int range,
+	unsigned short* out
+)
 {
 	unsigned int query[20];
 	int step;
@@ -50,7 +61,8 @@ unsigned int ai_CollectEligibleEntities(unsigned short* source, unsigned int cou
 			query[1] = actionKind;
 			if (have != 0) {
 				*(unsigned short*) ((char*) query + 0x1c + have * 2) = out[have - 1];
-			} else {
+			}
+			else {
 				*(unsigned short*) ((char*) query + 0x1c) = *source;
 			}
 			tries = 0x300;
@@ -67,9 +79,7 @@ unsigned int ai_CollectEligibleEntities(unsigned short* source, unsigned int cou
 							continue;
 						}
 					}
-					diff = abs(base - amt_GetRoleLevel(
-								     *(unsigned char*) (cand * 0x21c +
-										(int) &g_7f4e06)));
+					diff = abs(base - amt_GetRoleLevel(*(unsigned char*) (cand * 0x21c + (int) &g_7f4e06)));
 					if (diff <= range) {
 						hit = 1;
 						out[have] = cand;

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -8,8 +10,10 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x165 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
@@ -34,7 +38,8 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 			*out = c;
 			return 1;
 		}
-	} else {
+	}
+	else {
 		x = ((3.0f - e->mood) * d + st.minimum);
 		c = MINV(MAXV(st.minimum, x), st.maximum);
 		if (c < st.value) {

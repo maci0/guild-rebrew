@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/script_value_types.h"
-typedef int (* ScriptFn)();
+/* clang-format on */
+typedef int (*ScriptFn)();
 
 typedef struct Cmd {
 	char name[0x20];
@@ -55,20 +57,28 @@ int evt_ExecuteCommand(Cmd* c)
 	for (i = 0; i < c->argc; i++) {
 		v = evt_EvaluateExpression(0);
 		result = v;
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (c->types[i] == evt_TYPE_FLOAT) {
 			args[i] = v;
-		} else if (c->types[i] == evt_TYPE_INT) {
+		}
+		else if (c->types[i] == evt_TYPE_INT) {
 			args[i] = v;
-		} else if (c->types[i] == evt_TYPE_BYTE) {
+		}
+		else if (c->types[i] == evt_TYPE_BYTE) {
 			u.c = v;
 			args[i] = u.i;
-		} else if (c->types[i] == evt_TYPE_STRING) {
+		}
+		else if (c->types[i] == evt_TYPE_STRING) {
 			strcpy(strs[i], evt_StringResult);
 			args[i] = (int) strs[i];
 		}
 	}
 	if (c->argc != 0 && evt_LastTokenKind != 0xd) {
-		evt_LogScriptError((Vm*) evt_CurrentScript, ((Vm*) evt_CurrentScript)->line, "Expecting ')'...possible wrong parameter-count");
+		evt_LogScriptError(
+			(Vm*) evt_CurrentScript,
+			((Vm*) evt_CurrentScript)->line,
+			"Expecting ')'...possible wrong parameter-count"
+		);
 		evt_RequestScriptExit((Vm*) evt_CurrentScript);
 		return 0;
 	}
@@ -104,7 +114,8 @@ int evt_ExecuteCommand(Cmd* c)
 	if (c->ret == 7) {
 		result = evt_NativeMathResultBits;
 	}
-	if ((((Vm*) evt_CurrentScript)->waiting == 1 && ((Vm*) evt_CurrentScript)->wait != 0) || ((Vm*) evt_CurrentScript)->wait == ecmd_Sleep) {
+	if ((((Vm*) evt_CurrentScript)->waiting == 1 && ((Vm*) evt_CurrentScript)->wait != 0) ||
+		((Vm*) evt_CurrentScript)->wait == ecmd_Sleep) {
 		for (i = 0; i < c->argc; i++) {
 			((Vm*) evt_CurrentScript)->args[i] = args[i];
 			if (c->types[i] == evt_TYPE_STRING) {

@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int id;
 	char pad4[4];
 	unsigned char type;
@@ -15,7 +14,9 @@ typedef struct
 } Ent114;
 /* SIZE 0x114 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004d3230 */
 Ent114* cut_FindCutscene(int type, int key)
@@ -23,8 +24,9 @@ Ent114* cut_FindCutscene(int type, int key)
 	int i;
 
 	for (i = 0; i < 96; i++) {
-		if (((Ent114*)cut_Cutscenes)[i].active != 0 && ((Ent114*)cut_Cutscenes)[i].type == type && ((Ent114*)cut_Cutscenes)[i].key == key) {
-			return &((Ent114*)cut_Cutscenes)[i];
+		if (((Ent114*) cut_Cutscenes)[i].active != 0 && ((Ent114*) cut_Cutscenes)[i].type == type &&
+			((Ent114*) cut_Cutscenes)[i].key == key) {
+			return &((Ent114*) cut_Cutscenes)[i];
 		}
 	}
 	return 0;

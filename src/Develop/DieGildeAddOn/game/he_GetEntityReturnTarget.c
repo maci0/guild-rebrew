@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 int gm_GetSeason(int*);
 void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
@@ -33,22 +35,24 @@ int he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 		return 0;
 	}
 	k = h[0x180];
-	if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61
-	    || k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
+	if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61 ||
+		k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
 		return 0;
 	}
 	if (h[0x1b1] != 0) {
 		return 0;
 	}
 	if (gm_CheckEntityType(*(char**) (h + 0x16c)) == 0) {
-		if (*(int*) (*(char**) (h + 0x184) + 0x2c) == *(int*) (*(char**) (h + 0x16c) + 1)
-		    || (q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c))) == 0) {
+		if (*(int*) (*(char**) (h + 0x184) + 0x2c) == *(int*) (*(char**) (h + 0x16c) + 1) ||
+			(q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c))) == 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		if (h[0x180] == 3 || h[0x180] == 8 || h[0x180] == 9) {
 			q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x37);
-		} else {
+		}
+		else {
 			q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0xfd);
 		}
 		if (q == 0) {

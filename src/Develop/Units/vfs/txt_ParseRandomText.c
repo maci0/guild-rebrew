@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_random_text_tag[];
 extern char str_txt_ParseRandomText_Syntax_error[];
 int strncmp(const char* a, const char* b, unsigned int n);
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00425c40 */
 void txt_ParseRandomText(char* s)
@@ -13,7 +17,8 @@ void txt_ParseRandomText(char* s)
 		int v = s[2] - '1';
 		if (v >= 0 && v <= 9) {
 			kind = v + 9;
-		} else {
+		}
+		else {
 			ReportClientMessage(str_txt_ParseRandomText_Syntax_error);
 		}
 	}

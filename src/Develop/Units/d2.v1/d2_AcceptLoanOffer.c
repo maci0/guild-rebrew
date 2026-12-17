@@ -1,15 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 unsigned short* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 int gm_CheckEntityStock(void*, int, char);
 int d2_ShowModalMessageBox(char*, int);
 void cm_RequestMoveCredits(int, int, char, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
@@ -27,14 +31,19 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 	if (building == 0) {
 		return;
 	}
-	if (gm_CheckEntityStock(g, ((HE_ACTION_RECORD*) offer)->f_b4.s32, (*(char*)&gm_ActiveTownIndex)) == 0) {
+	if (gm_CheckEntityStock(g, ((HE_ACTION_RECORD*) offer)->f_b4.s32, (*(char*) &gm_ActiveTownIndex)) == 0) {
 		return;
 	}
 	if (d2_ShowModalMessageBox(msg, 1) == 0) {
 		return;
 	}
-	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]);
-	cm_RequestMoveCredits(*(int*) (building + 1), ((HE_ACTION_RECORD*) offer)->f_b0, (*(char*)&gm_ActiveTownIndex), ((HE_ACTION_RECORD*) offer)->f_b4.s32);
+	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]);
+	cm_RequestMoveCredits(
+		*(int*) (building + 1),
+		((HE_ACTION_RECORD*) offer)->f_b0,
+		(*(char*) &gm_ActiveTownIndex),
+		((HE_ACTION_RECORD*) offer)->f_b4.s32
+	);
 	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (g));
 	if (p != 0) {
 		p->f_48 += ((HE_ACTION_RECORD*) offer)->f_b4.s32;

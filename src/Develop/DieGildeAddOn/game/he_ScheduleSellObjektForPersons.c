@@ -1,16 +1,18 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-void *memset(void *, int, unsigned int);
+/* clang-format on */
+void* memset(void*, int, unsigned int);
 int gm_IsSlotLivingPerson(int);
-int cm_SendCopyEntityData(void *);
+int cm_SendCopyEntityData(void*);
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern unsigned char g_entity_base[];
 extern char gm_EntityIdField[];
 
-
 #pragma pack(2)
-
 
 #pragma pack()
 extern int gm_GameTimeHour;

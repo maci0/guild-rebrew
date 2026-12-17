@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 typedef int (*D3_EVENT_HANDLER_FN)(char*, int, char*);
 

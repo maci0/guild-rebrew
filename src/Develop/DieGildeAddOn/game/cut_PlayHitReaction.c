@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int n);
 void d3_ScheduleActionTimer(char* o, int a, int b);
 void d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d);
@@ -7,7 +9,7 @@ void ch_QueuePlayAnimation(char* o, char* anim, int loop);
 
 void cut_PlayHitReaction(char* o)
 {
-	char anims[2][32] = { "kampf/arm_greifen", "kampf/bauch_greifen" };
+	char anims[2][32] = {"kampf/arm_greifen", "kampf/bauch_greifen"};
 
 	d3_ScheduleActionTimer(o, 0, 0);
 	*(int*) (o + 0x24) += -40 - gm_RandomMod(60);

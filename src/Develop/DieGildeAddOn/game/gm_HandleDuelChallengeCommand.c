@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3520 */
@@ -8,8 +10,7 @@ int gm_HandleDuelChallengeCommand(void* entity, void* params)
 
 	mode = *(int*) params;
 	if (mode == 3 || mode == 1) {
-		if (*(unsigned char*) ((char*) entity + 0xd) >= 3 &&
-		    (*(int*) ((char*) entity + 0x1c8) & 0x400) == 0) {
+		if (*(unsigned char*) ((char*) entity + 0xd) >= 3 && (*(int*) ((char*) entity + 0x1c8) & 0x400) == 0) {
 			if (mode == 3) {
 				gm_RunDuelChallengeAction(entity, params);
 				return 2;

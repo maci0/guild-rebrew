@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/event_deal.h"
+/* clang-format on */
 
 #pragma pack(1)
 /* SIZE 0x1e */
@@ -29,7 +31,6 @@ typedef struct {
 	int ids[36];
 	int special;
 } Sorted;
-
 
 char* gm_StartFilteredEntitySearch(int mode, int kind, int owner);
 char* gm_AddObjekt(void);

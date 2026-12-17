@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
+/* clang-format on */
 
 /* SIZE 0x1c */
 typedef struct {
@@ -51,13 +53,17 @@ typedef struct {
 
 extern CARD_ROW_WIN d2_CardGameRowWindows[];
 extern CARD_PLAYER_SLOT d2_CardGameState[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern short g_776658;
 extern int d2_CardSpriteBaseOffset;
 
 int io_AppendText(char*, ...);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_SetElementFont(int, int);
 int d2_AddElementToWindow(int x, int y, int gfx, int win);
 
@@ -79,37 +85,62 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 
 	d2_CurrentWindowId = d2_CardGameRowWindows[row].win;
 	io_AppendText((char*) ((int) "$C"));
-	w = ((D2_CARD_WIN*)d2_Windows)[d2_CurrentWindowId].w;
-	h = ((D2_CARD_WIN*)d2_Windows)[d2_CurrentWindowId].h;
+	w = ((D2_CARD_WIN*) d2_Windows)[d2_CurrentWindowId].w;
+	h = ((D2_CARD_WIN*) d2_Windows)[d2_CurrentWindowId].h;
 	x = (w - 0xc4) / 2;
 	info = d2_CardGameState[row].info;
 	sprintf(buf, "%s %s %s", txt_TextEntries[(info[9] ? 0x11e : 0x114) + info[0xd]], info + 0x30, info + 0x40);
 	c = d2_ShowTxt(0, 5, buf, d2_CardGameRowWindows[row].win);
-	((D2_CARD_CTL*)d2_Controls)[c].w = w;
-	((D2_CARD_CTL*)d2_Controls)[c].x6c = 1;
+	((D2_CARD_CTL*) d2_Controls)[c].w = w;
+	((D2_CARD_CTL*) d2_Controls)[c].x6c = 1;
 	d2_SetElementFont(c, 0x54);
 	if (row != 0) {
 		icon = d2_CardGameState[row].icon;
 		y = h / 2;
-		d2_AddElementToWindow(x - 0x37, y - ((D2_CARD_GFX*)d2_FileObjTable)[icon].w / 2, icon, d2_CardGameRowWindows[row].win);
-	} else {
-		icon = ((CARD_PLAYER_ENT*)gm_EntitySlotTable)[gm_LocalPlayerSlot].icon;
+		d2_AddElementToWindow(
+			x - 0x37,
+			y - ((D2_CARD_GFX*) d2_FileObjTable)[icon].w / 2,
+			icon,
+			d2_CardGameRowWindows[row].win
+		);
+	}
+	else {
+		icon = ((CARD_PLAYER_ENT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].icon;
 		y = h / 2;
-		d2_AddElementToWindow(x - 0x37, y - ((D2_CARD_GFX*)d2_FileObjTable)[icon].w / 2, icon, d2_CardGameRowWindows[row].win);
+		d2_AddElementToWindow(
+			x - 0x37,
+			y - ((D2_CARD_GFX*) d2_FileObjTable)[icon].w / 2,
+			icon,
+			d2_CardGameRowWindows[row].win
+		);
 	}
 	for (i = 0; i < count; i++, x += 0x20) {
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (d2_CardGameState[row].fixed >= 0) {
-			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(x,
-				y - ((D2_CARD_GFX*)d2_FileObjTable)[d2_CardSpriteBaseOffset + 0x775].w / 2,
-				d2_CardSpriteBaseOffset + 0x775, d2_CardGameRowWindows[row].win);
-		} else if (row != 0 && i < 2 && g_776658 == 4) {
-			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(x,
-				y - ((D2_CARD_GFX*)d2_FileObjTable)[d2_CardSpriteBaseOffset + 0x775].w / 2,
-				d2_CardSpriteBaseOffset + 0x775, d2_CardGameRowWindows[row].win);
-		} else {
-			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(x, y - ((D2_CARD_GFX*)d2_FileObjTable)[list[i] + 0x775].w / 2, list[i] + 0x775, d2_CardGameRowWindows[row].win);
+			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(
+				x,
+				y - ((D2_CARD_GFX*) d2_FileObjTable)[d2_CardSpriteBaseOffset + 0x775].w / 2,
+				d2_CardSpriteBaseOffset + 0x775,
+				d2_CardGameRowWindows[row].win
+			);
+		}
+		else if (row != 0 && i < 2 && g_776658 == 4) {
+			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(
+				x,
+				y - ((D2_CARD_GFX*) d2_FileObjTable)[d2_CardSpriteBaseOffset + 0x775].w / 2,
+				d2_CardSpriteBaseOffset + 0x775,
+				d2_CardGameRowWindows[row].win
+			);
+		}
+		else {
+			d2_CardGameRowWindows[row].items[i] = d2_AddElementToWindow(
+				x,
+				y - ((D2_CARD_GFX*) d2_FileObjTable)[list[i] + 0x775].w / 2,
+				list[i] + 0x775,
+				d2_CardGameRowWindows[row].win
+			);
 			if (row == 0 && i < 2) {
-				((D2_CARD_CTL*)d2_Controls)[d2_CardGameRowWindows[0].items[i]].x60 = 1;
+				((D2_CARD_CTL*) d2_Controls)[d2_CardGameRowWindows[0].items[i]].x60 = 1;
 			}
 		}
 	}

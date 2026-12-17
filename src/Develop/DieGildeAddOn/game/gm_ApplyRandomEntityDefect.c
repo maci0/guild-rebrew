@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct ENTITY_DEFECT_WORD {
 	unsigned int reserved_low : 4;
@@ -9,7 +11,9 @@ typedef struct ENTITY_DEFECT_WORD {
 	unsigned int reserved_high : 15;
 } ENTITY_DEFECT_WORD;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int);
 int gm_GetKindRecord(int, int*);
 int cm_BeginPacketFieldDelta(int*, int);
@@ -54,10 +58,14 @@ int gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 	r = gm_RandomMod(4);
 	left = 4;
 	do {
-		if (avail[r] == 1) break;
+		if (avail[r] == 1) {
+			break;
+		}
 		left--;
 		r = (r + 1) % 4;
-		if (left == 0) return 0;
+		if (left == 0) {
+			return 0;
+		}
 	} while (1);
 	if (r == -1) {
 		return 0;
@@ -74,11 +82,14 @@ int gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 	memcpy(&encoded, rec + 0xb, sizeof(encoded));
 	if (mode == 2) {
 		encoded.mode2 = r;
-	} else if (mode == 3) {
+	}
+	else if (mode == 3) {
 		encoded.mode3 = r;
-	} else if (mode == 4) {
+	}
+	else if (mode == 4) {
 		encoded.mode4 = r;
-	} else if (mode == 5) {
+	}
+	else if (mode == 5) {
 		encoded.mode5 = r;
 	}
 	memcpy(&value, &encoded, sizeof(value));

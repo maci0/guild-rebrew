@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char d2_CombatUnitCardFormId[];
 void d2_DestroyForm(int);
 
@@ -7,8 +9,8 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDDE 0x004c4ec0 */
 void d2_DestroyCombatHud(void)
 {
-    d2_DestroyForm(*(unsigned int*) &d2_CombatUnitCardFormId);
-    *(unsigned int*) &d2_CombatUnitCardFormId = 0;
-    cut_ClearStatusOverlaySlots();
-    d2_ClearCombatHudSlots();
+	d2_DestroyForm(*(unsigned int*) &d2_CombatUnitCardFormId);
+	*(unsigned int*) &d2_CombatUnitCardFormId = 0;
+	cut_ClearStatusOverlaySlots();
+	d2_ClearCombatHudSlots();
 }

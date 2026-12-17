@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 extern float g_10092c0[16];
 extern char str_sabotage[];
 
@@ -30,7 +32,8 @@ int ai_RunSabotieren(char* actor, char* cmd)
 	o = *(char**) (actor + 0x170);
 	if (o != 0) {
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (o + 1);
-	} else {
+	}
+	else {
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	}
 	msg[0x36] = 1;

@@ -1,4 +1,4 @@
-typedef int (__stdcall* f)(void*);
+typedef int(__stdcall* f)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDDE 0x0044f250 */

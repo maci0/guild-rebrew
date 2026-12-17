@@ -5,15 +5,15 @@
 #pragma pack(push, 1)
 /* SIZE 0x54 */
 typedef struct D2_FILE_OBJ {
-    unsigned char pad_0[0x30]; /* +0x000 */
-    int f_30; /* +0x030 */
-    void *f_34; /* +0x034 */
-    int f_38; /* +0x038 */
-    int f_3c; /* +0x03c */
-    unsigned char pad_40[0xc]; /* +0x040 */
-    int f_4c; /* +0x04c */
-    short f_50; /* +0x050 */
-    short f_52; /* +0x052 */
+	unsigned char pad_0[0x30]; /* +0x000 */
+	int f_30;                  /* +0x030 */
+	void* f_34;                /* +0x034 */
+	int f_38;                  /* +0x038 */
+	int f_3c;                  /* +0x03c */
+	unsigned char pad_40[0xc]; /* +0x040 */
+	int f_4c;                  /* +0x04c */
+	short f_50;                /* +0x050 */
+	short f_52;                /* +0x052 */
 } D2_FILE_OBJ;
 #pragma pack(pop)
 

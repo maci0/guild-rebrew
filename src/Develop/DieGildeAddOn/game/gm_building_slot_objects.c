@@ -5,8 +5,10 @@ typedef struct BUILDING_SLOT_PROTO {
 	unsigned short slot[0x40];
 	char pad[0x24d - 0xa3];
 } BUILDING_SLOT_PROTO;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	char kind;
 	char pad[0x40];
@@ -25,13 +27,13 @@ int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)
 	int w;
 
 	n = 0;
-	k = &((BUILDING_SLOT_PROTO*)lpGebaeudePROT)[*s];
+	k = &((BUILDING_SLOT_PROTO*) lpGebaeudePROT)[*s];
 	for (i = 0; i < 0x40; i++) {
 		if (k->slot[i] == 0) {
 			break;
 		}
 		w = k->slot[i] & 0x7fff;
-		if ((*(char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[w].kind) != 0x21) {
+		if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[w].kind) != 0x21) {
 			n++;
 		}
 		if (out != 0) {
@@ -53,7 +55,7 @@ int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out
 	int w;
 
 	n = 0;
-	k = &((BUILDING_SLOT_PROTO*)lpGebaeudePROT)[*s];
+	k = &((BUILDING_SLOT_PROTO*) lpGebaeudePROT)[*s];
 	for (i = 0; i < k->cnt; i++) {
 		if ((unsigned short) (k->slot[i] & 0x7fff) == *key) {
 			break;
@@ -67,11 +69,11 @@ int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out
 			break;
 		}
 		w = k->slot[i] & 0x7fff;
-		o = &((OBJECT_PROTOTYPE*)lpObjektePROT)[w];
-		if ((*(char *)&o->kind) == 2 || (*(char *)&o->kind) == 6) {
+		o = &((OBJECT_PROTOTYPE*) lpObjektePROT)[w];
+		if ((*(char*) &o->kind) == 2 || (*(char*) &o->kind) == 6) {
 			break;
 		}
-		if ((*(char *)&o->kind) != 0x21) {
+		if ((*(char*) &o->kind) != 0x21) {
 			n++;
 		}
 		if (out != 0) {

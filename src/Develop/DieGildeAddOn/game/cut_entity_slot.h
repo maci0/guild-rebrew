@@ -5,12 +5,12 @@
 #pragma pack(push, 1)
 /* SIZE 0x2c */
 typedef struct CUT_ENTITY_SLOT {
-    int f_0; /* +0x000 */
-    int f_4; /* +0x004 */
-    unsigned char pad_8[0x8]; /* +0x008 */
-    int f_10; /* +0x010 */
-    int f_14; /* +0x014 */
-    unsigned char pad_18[0x14]; /* +0x018 */
+	int f_0;                    /* +0x000 */
+	int f_4;                    /* +0x004 */
+	unsigned char pad_8[0x8];   /* +0x008 */
+	int f_10;                   /* +0x010 */
+	int f_14;                   /* +0x014 */
+	unsigned char pad_18[0x14]; /* +0x018 */
 } CUT_ENTITY_SLOT;
 #pragma pack(pop)
 

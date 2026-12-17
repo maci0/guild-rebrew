@@ -1,7 +1,9 @@
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -25,8 +27,10 @@ extern float flt_0_7;
 unsigned short gm_RandomMod(int);
 void* he_StartHandlungSearch(int, ...);
 char* gm_StartFilteredEntitySearch(int, ...);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 int gm_CalculateGebaeudeValue(char*, int);
 float gm_RandomFloat01(void);
 void cm_SendCopyEntityData(struct msg*);

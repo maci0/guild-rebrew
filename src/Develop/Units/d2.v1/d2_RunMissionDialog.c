@@ -1,7 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 typedef struct Job {
 	int op;
@@ -25,13 +26,16 @@ typedef struct Req {
 } Req;
 /* SIZE 0x7c */
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char gm_MissionJobs[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern signed char gm_SelectedMissionIndex;
 
 Spec* gm_LookupMissionSpec(int op);
@@ -72,12 +76,12 @@ void d2_RunMissionDialog(int flags)
 	s = 0;
 	done = 0;
 	cancel = 0;
-	ent = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	ent = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	for (i = 0; i < 128; i++) {
-		if (((Job*)gm_MissionJobs)[i].op != 0 && ((Job*)gm_MissionJobs)[i].id == ent->entity_id) {
-			s = gm_LookupMissionSpec(((Job*)gm_MissionJobs)[i].op);
+		if (((Job*) gm_MissionJobs)[i].op != 0 && ((Job*) gm_MissionJobs)[i].id == ent->entity_id) {
+			s = gm_LookupMissionSpec(((Job*) gm_MissionJobs)[i].op);
 			level = s->level + 1;
-			memset(&((Job*)gm_MissionJobs)[i], 0, sizeof(Job));
+			memset(&((Job*) gm_MissionJobs)[i], 0, sizeof(Job));
 			break;
 		}
 	}
@@ -99,7 +103,8 @@ void d2_RunMissionDialog(int flags)
 			if (d2_CurrentElementId == b_ok) {
 				done = 1;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == b_back) {
+			}
+			else if (d2_CurrentElementId == b_back) {
 				gm_SelectedMissionIndex = -1;
 				m1.id = ent->entity_id;
 				m1.x10 = 0;
@@ -108,7 +113,8 @@ void d2_RunMissionDialog(int flags)
 					cm_StepCommandQueue();
 				}
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == b_quit) {
+			}
+			else if (d2_CurrentElementId == b_quit) {
 				gm_SelectedMissionIndex = -1;
 				m2.id = ent->entity_id;
 				cancel = 1;

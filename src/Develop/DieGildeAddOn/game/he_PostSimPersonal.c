@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDDE 0x0052f630 */

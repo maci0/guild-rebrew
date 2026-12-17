@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
@@ -28,7 +30,8 @@ void d2_MoveElement(short x, short y, int id)
 		rec->f24 = d2_ScreenHeight;
 		rec->f1e = 0;
 		rec->f20 = d2_ViewportWidth;
-	} else {
+	}
+	else {
 		rec->f22 = y;
 		rec->f24 = rec->f16 + y;
 		rec->f1e = x;
@@ -63,10 +66,7 @@ void d2_MoveElement(short x, short y, int id)
 		}
 		for (i = 0; i < win->count; i++) {
 			child = win->list[i];
-			d2_MoveElement(
-				(d2_Controls[child].x - old_x + win->x),
-				(d2_Controls[child].y - old_y + win->y),
-				child);
+			d2_MoveElement((d2_Controls[child].x - old_x + win->x), (d2_Controls[child].y - old_y + win->y), child);
 		}
 		return;
 	case 0x41:

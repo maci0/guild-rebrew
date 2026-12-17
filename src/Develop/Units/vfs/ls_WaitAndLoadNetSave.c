@@ -1,12 +1,15 @@
 /* Client counterpart of srv_RecvGame: waits until the downloaded savegame
  * (g_fb5740, g_aed328 bytes) is complete, then loads it from memory. */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
+/* clang-format on */
 
 extern unsigned int cm_LoadBufSize;
 extern int ls_SaveVersion;
@@ -22,17 +25,21 @@ extern int gm_EntityCount;
 extern int g_773d7c;
 extern int ai_NextTurnEntityIndex;
 
-
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 void m_FreeTracked(char*);
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-
+/* clang-format on */
 
 int amt_fio_LoadAemter(void* stream, int version);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 unsigned int gm_RebuildLoadedReferences(void);
 
 /* ADDRESS: GOLDDE 0x0050ee10 */
@@ -61,14 +68,14 @@ int ls_WaitAndLoadNetSave(void)
 		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_DynastySequenceCounter, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_DynastySequenceCounter, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0 ||
+		ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, f) == 0) {
 		CloseVfsStream(f);
 		m_FreeTracked(cm_LoadBuf);
 		cm_LoadBuf = 0;
@@ -82,7 +89,8 @@ int ls_WaitAndLoadNetSave(void)
 	}
 	if (ls_SaveVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, f);
-	} else {
+	}
+	else {
 		cm_LastCrimeId = 1000000;
 	}
 	if (ls_LoadExistingEntities(f) == 0) {
@@ -110,8 +118,9 @@ int ls_WaitAndLoadNetSave(void)
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6) {
-			((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state = 5;
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6) {
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state = 5;
 		}
 	}
 	if (ls_LoadTownData(f) == 0) {

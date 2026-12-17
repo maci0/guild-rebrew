@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -22,12 +24,16 @@ extern char* g_14acb58;
 extern int g_14ac6a0;
 extern char s_6acd74[];
 extern char s_6ace58[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 unsigned char* gm_LookupEntityRecordById(int);
 int amt_FindOfficeSlotByType(int, Info*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 void gm_ModifyHealth(int, int);
 int cm_RequestChangeBits(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -88,7 +94,7 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 	result = 2;
 	memset(&req, 0, sizeof(req));
 	if (*(int*) (e + 0x1cc) & 0x40000) {
-		d2_ShowModalMessageBox(((char*)g_14ac6a0), 0);
+		d2_ShowModalMessageBox(((char*) g_14ac6a0), 0);
 		return 0x81;
 	}
 	req.size = 0xc00;
@@ -124,7 +130,8 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 					io_FormatTextBuffer(text, 0x1e10, *(unsigned short*) e, o[9] == 0 ? 0x253 : o[0x166] + 0x27b);
 					he_PostEntityMessage(*(int*) (o + 4), -1, text, 0, 0x5fb, 0);
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

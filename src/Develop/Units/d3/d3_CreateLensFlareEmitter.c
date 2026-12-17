@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x4 */
 typedef struct {
@@ -8,7 +10,7 @@ typedef struct {
 	unsigned char d;
 } Bytes4;
 
-int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (* cb)(void));
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (*cb)(void));
 void d3_SetEffectPosition(int* s, float* pos);
 void d3_InitLensFlareParticles(int* s, float a, float b, float c);
 void d3_UpdateLensFlareParticles(void);

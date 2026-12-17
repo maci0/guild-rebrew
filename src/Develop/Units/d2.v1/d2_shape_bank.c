@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 
@@ -35,7 +37,6 @@ typedef struct Bank {
 
 extern char s_67d8bc[];
 extern char shp_ActivePalette[];
-
 
 /* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
  * that it leaves edx alone, so `b` stays in edx across the call. */

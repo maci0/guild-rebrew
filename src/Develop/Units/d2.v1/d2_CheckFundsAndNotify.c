@@ -10,9 +10,11 @@ int d2_CheckFundsAndNotify(short* container, int account_id, int lim, int player
 	if (gm_QueryEntitySum(account_id, player_idx) < lim && lim != 0) {
 		if (container != 0 && *container == 0x142) {
 			io_FormatTextBuffer(buf, 0x76, (unsigned char) player_idx);
-		} else if (container != 0 && *container == 0x115) {
+		}
+		else if (container != 0 && *container == 0x115) {
 			io_FormatTextBuffer(buf, 0x77, (unsigned char) player_idx);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer(buf, 0x75, (unsigned char) player_idx);
 		}
 		d2_ShowModalMessageBox(buf, 4);

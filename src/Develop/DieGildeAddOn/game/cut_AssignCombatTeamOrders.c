@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern unsigned short* cut_CombatDefenderEntity;
 
 char* gm_LookupEntityRecordIn32SlotTable(int);
@@ -37,14 +39,16 @@ void cut_AssignCombatTeamOrders(char* teamActor)
 	}
 	if (teamActor == (char*) cut_CombatDefenderEntity) {
 		base = cut_ActiveBattleContext + 0xc0;
-	} else {
+	}
+	else {
 		base = cut_ActiveBattleContext + 0x80;
 	}
 	for (i = 0; i < 16; i++) {
 		if (*(int*) (base + i * 4) != -1) {
 			ent[i] = gm_LookupEntityRecordIn32SlotTable(*(int*) (base + i * 4));
 			n++;
-		} else {
+		}
+		else {
 			ent[i] = 0;
 		}
 	}

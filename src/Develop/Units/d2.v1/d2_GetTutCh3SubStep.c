@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDE 0x00565a20 */
@@ -9,12 +11,12 @@ int d2_GetTutCh3SubStep(void)
 	int v;
 	int m;
 
-	p = ((unsigned short*)sv_SelectedBuilding);
+	p = ((unsigned short*) sv_SelectedBuilding);
 	if (p != 0) {
 		k = *p;
 		v = k;
 		if (v >= 0x92 && v <= 0x97) {
-			m = *(int*) (((char*)d2_TutorialState) + 0x38);
+			m = *(int*) (((char*) d2_TutorialState) + 0x38);
 			if (m == 0) {
 				return k == 0x92 ? 0 : 3;
 			}

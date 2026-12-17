@@ -5,19 +5,21 @@
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
+/* clang-format off */
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 /* Rebrew/Ghidra exported standard types */
-typedef unsigned int   uint32_t;
+typedef unsigned int uint32_t;
 
 /* Common Ghidra-isms */
-typedef unsigned char  uchar;
+typedef unsigned char uchar;
 typedef unsigned short ushort;
-typedef unsigned int   uint;
-typedef unsigned char  byte;
-typedef unsigned long  uLong;
+typedef unsigned int uint;
+typedef unsigned char byte;
+typedef unsigned long uLong;
 
 /*
  * Historical skip macros for generated-type conflicts with windows.h.

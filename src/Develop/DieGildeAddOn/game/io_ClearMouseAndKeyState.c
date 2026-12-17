@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLDDE)
 #define INPUT_STATE_C_ADDR 0x1473840
 #elif defined(REBREW_GOLD)
@@ -6,7 +8,6 @@
 #else
 #define INPUT_STATE_C_ADDR 0x14ce940
 #endif
-
 
 /* ADDRESS: GOLD 0x00410690 */
 /* ADDRESS: GOLDTL 0x00411740 */

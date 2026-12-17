@@ -1,10 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
-
-
 
 int gm_MapBuildingCatToGuildSlot(int);
 
@@ -16,8 +16,8 @@ int gm_GetBuildingUiFlags(unsigned short* who, unsigned char* p, short* cmd)
 	int flags;
 	int i;
 
-	t = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p];
-	lvl = gm_CheckStatLevel(*who, gm_MapBuildingCatToGuildSlot((((BUILDING_PROTOTYPE*)t)->category)));
+	t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p];
+	lvl = gm_CheckStatLevel(*who, gm_MapBuildingCatToGuildSlot((((BUILDING_PROTOTYPE*) t)->category)));
 	flags = 0x81;
 	if (*(unsigned short*) (p + 0x25) == *who) {
 		flags |= 0x103c;
@@ -28,10 +28,10 @@ int gm_GetBuildingUiFlags(unsigned short* who, unsigned char* p, short* cmd)
 	if (*(unsigned short*) (p + 0x27) == *who) {
 		flags |= 0x4461;
 		for (i = 0; i < 6; i++) {
-			if (((BUILDING_PROTOTYPE*)t)->worker_kind[i] == 0) {
+			if (((BUILDING_PROTOTYPE*) t)->worker_kind[i] == 0) {
 				break;
 			}
-			if (lvl == ((BUILDING_PROTOTYPE*)t)->worker_kind[i]) {
+			if (lvl == ((BUILDING_PROTOTYPE*) t)->worker_kind[i]) {
 				flags |= 0x2200;
 				break;
 			}

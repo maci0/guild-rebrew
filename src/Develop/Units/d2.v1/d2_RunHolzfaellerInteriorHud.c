@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14ad288;
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
@@ -47,15 +51,21 @@ void d2_RunHolzfaellerInteriorHud(char* e)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == lager) {
+			}
+			else if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
-			} else if (sv_ClickedObjekt == holz) {
+			}
+			else if (sv_ClickedObjekt == holz) {
 				d2_RunMetalProduktionDialog(e);
-			} else if (sv_ClickedObjekt == gelage) {
+			}
+			else if (sv_ClickedObjekt == gelage) {
 				d2_RunGelageDialog(e);
-			} else if (sv_ClickedObjekt == zs) {
+			}
+			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+			else if (sv_ClickedObjekt == zs) {
 				d2_RunWorkerTrainingDialog(e);
-			} else if (sv_ClickedObjekt == sp) {
+			}
+			else if (sv_ClickedObjekt == sp) {
 				d2_RunWorkerTrainingDialog(e);
 			}
 		}

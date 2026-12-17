@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -6,6 +7,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern int d2_KreditButtonText;
 int d2_SetOverlayAnimation(int, int);
 int d2_LoadForm(int, int, char*);
@@ -29,18 +31,18 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FRAME d2_DrawWindowFrame
 #define KREDIT_WINDOW d2_GetWindowChildByIndex
 #define KREDIT_SCROLL d2_AddSpinControl
-#define KREDIT_FORM ((char*)0x62baec)
-#define KREDIT_MARGIN(offset) (*(int*)(0xf8f4b8 + v + (offset)))
-#define KREDIT_BUTTON (*(int*)0x1440534)
-#define KREDIT_ENTITIES ((char*)0x770b80)
-#define KREDIT_REGIONS ((char*)0x7e3f94)
+#define KREDIT_FORM ((char*) 0x62baec)
+#define KREDIT_MARGIN(offset) (*(int*) (0xf8f4b8 + v + (offset)))
+#define KREDIT_BUTTON (*(int*) 0x1440534)
+#define KREDIT_ENTITIES ((char*) 0x770b80)
+#define KREDIT_REGIONS ((char*) 0x7e3f94)
 #define KREDIT_ACCEPT 0
 #else
 #define KREDIT_FRAME d2_DrawPanelFrame
 #define KREDIT_WINDOW d2_GetFormWindow
 #define KREDIT_SCROLL d2_CreateWindowScrollbar
 #define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
-#define KREDIT_MARGIN(offset) (*(int*)&((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
+#define KREDIT_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
 #define KREDIT_BUTTON d2_KreditButtonText
 #define KREDIT_ENTITIES gm_EntitySlotTable
 #define KREDIT_REGIONS gm_TownRegionTable
@@ -81,8 +83,7 @@ void d2_RunKreditGeberDialog(char* building)
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	KREDIT_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
-	KREDIT_SCROLL(0x206, 0x167, d2_CurrentWindowId, KREDIT_WINDOW(h, 2),
-	    0x78, &v3, &v2, &v1);
+	KREDIT_SCROLL(0x206, 0x167, d2_CurrentWindowId, KREDIT_WINDOW(h, 2), 0x78, &v3, &v2, &v1);
 #if defined(REBREW_GOLD)
 	v = d2_CurrentWindowId * 964;
 #endif
@@ -132,21 +133,21 @@ void d2_RunKreditGeberDialog(char* building)
 				}
 			}
 			d2_SetForm(h, 2);
-			io_AppendText((char*) (0x18de),
-			    *(unsigned short*) (KREDIT_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+			io_AppendText(
+				(char*) (0x18de),
+				*(unsigned short*) (KREDIT_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+			);
 			if (count == 0) {
 				io_AppendText((char*) (0x48d));
 			}
 			gm_SortEntitiesByName(count, ids, 0);
 			for (i = 0; i < count; i++) {
-				v = he_GetActiveKrediteByLender(*(unsigned short*) (building + 0x27), building,
-				    ids[i], out);
+				v = he_GetActiveKrediteByLender(*(unsigned short*) (building + 0x27), building, ids[i], out);
 				sum = 0;
 				for (j = 0; j < v; j++) {
 					sum += *(int*) (out[j] + 0xb4);
 				}
-				items[i][1] = d2_GetWindowListItem(h, 2,
-				    io_AppendText((char*) (0x18df), ids[i], v, sum));
+				items[i][1] = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18df), ids[i], v, sum));
 			}
 			first = 0;
 		}

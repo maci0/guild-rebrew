@@ -9,12 +9,14 @@ void d2_RunSeanceContactDialog(int a)
 	int r;
 	int g;
 
-	if (main_RunFrameLoop((int) d2_RunSeanceContactDialog, 0x67fff) == 0)
+	if (main_RunFrameLoop((int) d2_RunSeanceContactDialog, 0x67fff) == 0) {
 		return;
+	}
 	do {
-		r = RegisterStatusText(0x62a83c, *(int *)0x144a764, 0x16);
+		r = RegisterStatusText(0x62a83c, *(int*) 0x144a764, 0x16);
 		g = sv_ClickedObjekt;
-		if (g != 0 && g == r)
+		if (g != 0 && g == r) {
 			d2_RunSeanceAction(a);
+		}
 	} while (main_RunFrameLoop((int) d2_RunSeanceContactDialog, 0x67fff) != 0);
 }

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_building_anim_slot.h"
+/* clang-format on */
 struct AnimFrame {
 	char pad0[4];
 	int len;
@@ -41,7 +43,8 @@ void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 			acc[0] = d[0] * f;
 			acc[1] = d[1] * f;
 			acc[2] = d[2] * f;
-		} else {
+		}
+		else {
 			acc[0] = 0.0f;
 			acc[1] = 0.0f;
 			acc[2] = 0.0f;
@@ -64,9 +67,12 @@ void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 		acc[0] += d[0];
 		acc[1] += d[1];
 		acc[2] += d[2];
-		d[0] = acc[2] * *(float*) (node + 0x1ac) + acc[1] * *(float*) (node + 0x19c) + acc[0] * *(float*) (node + 0x18c);
-		d[1] = acc[2] * *(float*) (node + 0x1b0) + acc[1] * *(float*) (node + 0x1a0) + acc[0] * *(float*) (node + 0x190);
-		d[2] = acc[2] * *(float*) (node + 0x1b4) + acc[1] * *(float*) (node + 0x1a4) + acc[0] * *(float*) (node + 0x194);
+		d[0] =
+			acc[2] * *(float*) (node + 0x1ac) + acc[1] * *(float*) (node + 0x19c) + acc[0] * *(float*) (node + 0x18c);
+		d[1] =
+			acc[2] * *(float*) (node + 0x1b0) + acc[1] * *(float*) (node + 0x1a0) + acc[0] * *(float*) (node + 0x190);
+		d[2] =
+			acc[2] * *(float*) (node + 0x1b4) + acc[1] * *(float*) (node + 0x1a4) + acc[0] * *(float*) (node + 0x194);
 		d[0] += *(float*) (node + 0x4c);
 		d[1] += *(float*) (node + 0x50);
 		d[2] += *(float*) (node + 0x54);

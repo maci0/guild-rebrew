@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern void (* he_EventDispatchHandlers[])(unsigned char*);
+/* clang-format on */
+extern void (*he_EventDispatchHandlers[])(unsigned char*);
 
 void he_CancelInvalidBuildingAction(unsigned char*);
 

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
-
+/* clang-format on */
 
 void d3_GridPointToWorld(int, int, int, float*);
 
@@ -13,7 +14,7 @@ float d3_CalcGridPointDistance(int a, int b, int c, int d)
 	float dz;
 	int h;
 
-	h = *(int*) (((char*)d3_ActiveScene) + 0xb0);
+	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	d3_GridPointToWorld(h, a, b, pointA);
 	d3_GridPointToWorld(h, c, d, pointB);
 	dx = pointA[0] - pointB[0];

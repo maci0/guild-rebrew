@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 void d3sm_Build(void*, int);
 
@@ -27,7 +29,8 @@ D3SM* d3sm_Create(int src, int n, int flag)
 		sm->height = m_alloc(sm->size * sm->size, "d3_sm:CreateHeight");
 		if (n > 0) {
 			sm->entries = m_alloc(sm->size * sm->size * 28, "d3_sm:CreateEntries");
-		} else {
+		}
+		else {
 			sm->entries = 0;
 		}
 		if (sm->height != 0) {
@@ -35,7 +38,8 @@ D3SM* d3sm_Create(int src, int n, int flag)
 		}
 		if (n < 0) {
 			OutputDebugStringA("d3sm_Create(shadow)");
-		} else {
+		}
+		else {
 			OutputDebugStringA("d3sm_Create");
 		}
 	}

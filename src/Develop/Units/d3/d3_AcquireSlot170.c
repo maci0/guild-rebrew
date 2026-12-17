@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Slot170_7731b8 Slot170;
 /* SIZE 0x170 */
 
@@ -19,7 +21,8 @@ int d3_AcquireSlot170(int id)
 				if (free == -1) {
 					free = i;
 				}
-			} else if (v == id) {
+			}
+			else if (v == id) {
 				return 1;
 			}
 		}

@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
+/* clang-format on */
 
 /* SIZE 0x75 */
+/* clang-format off */
 #include "Develop/Units/d3/d3sm_map_record.h"
+/* clang-format on */
 struct anim_409ae0 {
 	char pad0[0x5c];
 	float speed;
@@ -22,11 +26,14 @@ struct anim_409ae0 {
 
 extern char ch_SceneDebugSwitch;
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 void d3_RemoveObjectAnim(void*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-
+/* clang-format on */
 
 /* Starts a walk event: removes a pending morph, attaches the walk (or cart
  * pulling) motion and scales its speed to the event's step time. */
@@ -54,7 +61,8 @@ int ch_StartWalkAnimation(char* ev, char* step)
 	}
 	if (*(int*) (obj + 0x124) != 0) {
 		*(struct anim_409ae0**) (obj + 0x70) = ch_AttachAni(obj, "bewegung/karren_ziehen", 1);
-	} else {
+	}
+	else {
 		*(struct anim_409ae0**) (obj + 0x70) = ch_AttachAni(obj, "bewegung/gehen", 1);
 	}
 	if (*(struct anim_409ae0**) (obj + 0x70) == 0) {
@@ -72,9 +80,11 @@ int ch_StartWalkAnimation(char* ev, char* step)
 	(*(struct anim_409ae0**) (obj + 0x70))->flags = (*(struct anim_409ae0**) (obj + 0x70))->flags & ~2 | 1;
 	if (*(int*) (obj + 4) & 8) {
 		(*(struct anim_409ae0**) (obj + 0x70))->speed = 30.0f;
-	} else if (*(int*) (obj + 4) & 0x10) {
+	}
+	else if (*(int*) (obj + 4) & 0x10) {
 		(*(struct anim_409ae0**) (obj + 0x70))->speed = 60.0f;
-	} else {
+	}
+	else {
 		(*(struct anim_409ae0**) (obj + 0x70))->speed = 15.0f;
 	}
 	scale = 50.0f / ((D3SM_MAP_RECORD*) step)->f_10;

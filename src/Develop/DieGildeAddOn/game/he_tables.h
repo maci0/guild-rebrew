@@ -26,8 +26,9 @@ typedef struct {
 } Deal;
 /* SIZE 0xa4 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_ap_event.h"
-
+/* clang-format on */
 
 typedef struct {
 	int a;

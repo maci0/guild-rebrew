@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "d2_gui.h"
 #include "d2_capacity.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define d2_GUI_POOL d2_Controls
@@ -41,7 +43,7 @@ void d2_SetElementValue(int id, ...)
 		return;
 	}
 	va_start(ap, id);
-	e = &((D2_GUI_ITEM*)d2_GUI_POOL)[id];
+	e = &((D2_GUI_ITEM*) d2_GUI_POOL)[id];
 	if (e->kind == 0x41) {
 		sub = e->data;
 		if (*(int*) (sub + 0x28) & 1) {
@@ -94,9 +96,11 @@ void d2_SetElementValue(int id, ...)
 			fourthValue = va_arg(ap, int);
 			*(int*) ((char*) e + d2_GUI_NUMBER_OFFSET + 0x10) = fourthValue;
 		}
-	} else if (*(int*) ((char*) e + d2_GUI_DIRTY_OFFSET) != 0 || *(int*) ((char*) e + d2_GUI_DIRTY_OFFSET + 4) != 0) {
+	}
+	else if (*(int*) ((char*) e + d2_GUI_DIRTY_OFFSET) != 0 || *(int*) ((char*) e + d2_GUI_DIRTY_OFFSET + 4) != 0) {
 		firstValue = va_arg(ap, int);
-		*(int*) ((char*) e + d2_GUI_STATE_OFFSET + 4) = *(int*) ((char*) e + d2_GUI_STATE_OFFSET) = (unsigned char) firstValue;
+		*(int*) ((char*) e + d2_GUI_STATE_OFFSET + 4) = *(int*) ((char*) e + d2_GUI_STATE_OFFSET) =
+			(unsigned char) firstValue;
 	}
 	va_end(ap);
 }

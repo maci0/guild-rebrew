@@ -1,12 +1,18 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int cut_CombatResolved;
 extern unsigned short* cut_CombatAttackerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int cut_PlunderedAmount;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern double dbl_0_75;
 extern double dbl_0_8;
 
@@ -90,7 +96,8 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			io_AppendText((char*) (0x1138), k + 0x1125, rec, *cut_CombatAttackerEntity, id);
 			d2_SetForm(win, 2);
 			sel = io_AppendText((char*) (0x113a), *cut_CombatAttackerEntity, id);
-		} else if (*(unsigned char*) (dialogState + 0x7c) & 1) {
+		}
+		else if (*(unsigned char*) (dialogState + 0x7c) & 1) {
 			p = (int*) (dialogState + 0x100);
 			i = 3;
 			do {
@@ -107,7 +114,8 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			if (v >= 0.5) {
 				if (*(int*) (dialogState + 0x110)) {
 					io_AppendText((char*) (0x1134));
-				} else {
+				}
+				else {
 					io_AppendText((char*) (0x1135));
 				}
 			}
@@ -121,10 +129,12 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			}
 			if (!*((char*) cut_CombatAttackerEntity + 9)) {
 				sel = io_AppendText((char*) (0x1133), 0x1136);
-			} else {
+			}
+			else {
 				sel = io_AppendText((char*) (0x1133), 0x1137);
 			}
-		} else if (*(unsigned char*) (dialogState + 0x7c) & 4) {
+		}
+		else if (*(unsigned char*) (dialogState + 0x7c) & 4) {
 			io_AppendText((char*) (0x113b), rec, *cut_CombatAttackerEntity);
 			d2_SetForm(win, 2);
 			sel = io_AppendText((char*) (0x113c), *cut_CombatAttackerEntity, id);
@@ -134,7 +144,7 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 		d2_DrawCombatParticipants((char*) (dialogState + 0xc0), 0, 0xb4);
 		d2_GetWindowListItem(win, 2, sel);
 		d2_GetWindowListItem(win, 2, sel + 1);
-		t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
+		t = main_RunFrameLoop((void*) cut_RunCombatStartDialog, 0x7d6c6);
 		while (t) {
 			if (io_RightButtonReleased) {
 				d2_DialogCloseRequested = 1;
@@ -144,17 +154,18 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			if (d2_DialogButtonAction == COMBAT_START_ACCEPT_ACTION) {
 				answer = 1;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				cut_CombatResolved = 1;
 				answer = 0;
 				d2_DialogCloseRequested = 1;
 			}
 
-
-			t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
+			t = main_RunFrameLoop((void*) cut_RunCombatStartDialog, 0x7d6c6);
 		}
 	}
-	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) == 6 && !cut_CombatResolved) {
+	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) == 6 &&
+		!cut_CombatResolved) {
 
 		items.count_a = 0;
 		total = 0;
@@ -200,7 +211,8 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 		}
 		if (*(int*) (dialogState + 0x110)) {
 			io_AppendText((char*) (0x113e), (t < 0 ? 0 : t) + 0x1128);
-		} else {
+		}
+		else {
 			io_AppendText((char*) (0x113f));
 		}
 		d2_DrawPartyStoreItems(0x10, 0x96, 0);
@@ -214,7 +226,9 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 					sel = 0;
 					if (0 < items.count_b) {
 						do {
-							total = (gm_GetSeasonPrice(items.ids[sel], gm_ActiveTownIndex) * (float) items.weights[sel] + (float) total);
+							total =
+								(gm_GetSeasonPrice(items.ids[sel], gm_ActiveTownIndex) * (float) items.weights[sel] +
+								 (float) total);
 							sel++;
 						} while (sel < items.count_b);
 					}
@@ -243,7 +257,7 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 		if (!clicked) {
 			d2_SetSlotVisibility(t4, 0);
 		}
-		t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
+		t = main_RunFrameLoop((void*) cut_RunCombatStartDialog, 0x7d6c6);
 		while (t) {
 			if (io_RightButtonReleased) {
 				d2_DialogCloseRequested = 1;
@@ -254,13 +268,16 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 				if (clicked == t4) {
 					d2_DialogCloseRequested = 1;
 					answer = 1;
-				} else if (clicked == sel || clicked == r || clicked == n) {
+				}
+				else if (clicked == sel || clicked == r || clicked == n) {
 					count = 0;
 					if (clicked == sel) {
 						count = 10;
-					} else if (clicked == r) {
+					}
+					else if (clicked == r) {
 						count = 0x32;
-					} else if (clicked == n) {
+					}
+					else if (clicked == n) {
 						count = 0x5a;
 					}
 					if ((gm_RandomMod(0x5a) & 0xffff) + 10 <= count) {
@@ -270,8 +287,15 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 						d2_DialogCloseRequested = 1;
 						answer = 0;
 						cut_CombatResolved = 1;
-						cut_PlunderedAmount = cut_PlunderBuildingCarts((int) cut_ActiveBattleContext, rec, (char*) cut_CombatDefenderEntity, (char*) cut_CombatAttackerEntity, (float) count * 0.01);
-					} else {
+						cut_PlunderedAmount = cut_PlunderBuildingCarts(
+							(int*) cut_ActiveBattleContext,
+							(char*) rec,
+							(int*) cut_CombatDefenderEntity,
+							(int) cut_CombatAttackerEntity,
+							(float) count * 0.01
+						);
+					}
+					else {
 						io_FormatTextBuffer(str, 0x1143);
 						d2_ShowMessageBox(str, 0);
 						d2_DialogCloseRequested = 1;
@@ -279,9 +303,13 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 					}
 				}
 			}
-			t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
+			t = main_RunFrameLoop((void*) cut_RunCombatStartDialog, 0x7d6c6);
 		}
-	} else if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) != 6 && !cut_CombatResolved) {
+	}
+	else if (
+		(*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) != 6 &&
+		!cut_CombatResolved
+	) {
 
 		clicked = 0;
 		p = (int*) (dialogState + 0x80);
@@ -298,17 +326,26 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 			t = gm_RandomMod(4) & 0xffff;
 			if (t == 0) {
 				count = 10;
-			} else if (t == 1) {
+			}
+			else if (t == 1) {
 				count = 0x5a;
-			} else if (t >= 2) {
+			}
+			else if (t >= 2) {
 				count = 0x32;
 			}
 			if ((gm_RandomMod(0x5a) & 0xffff) + 10 <= count) {
 				rec = (int) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (dialogState + 0x10c));
 				answer = 0;
 				cut_CombatResolved = 1;
-				cut_PlunderedAmount = cut_PlunderBuildingCarts((int) cut_ActiveBattleContext, rec, (char*) cut_CombatDefenderEntity, (char*) cut_CombatAttackerEntity, (float) count * 0.01);
-			} else {
+				cut_PlunderedAmount = cut_PlunderBuildingCarts(
+					(int*) cut_ActiveBattleContext,
+					(char*) rec,
+					(int*) cut_CombatDefenderEntity,
+					(int) cut_CombatAttackerEntity,
+					(float) count * 0.01
+				);
+			}
+			else {
 				cut_PlunderedAmount = -1;
 				answer = 1;
 			}

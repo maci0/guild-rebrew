@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 
 /* SIZE 0x4 */
 typedef struct {
@@ -28,11 +30,24 @@ typedef struct {
 } System;
 
 extern float d3_ZeroVec4[4];
-System* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (* cb)(void));
+System* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (*cb)(void));
 void d3_SetEffectPosition(System* s, float* pos);
 
 /* ADDRESS: GOLDDE 0x00415580 */
-System* d3_CreateObjectParticleEffect(char* e, const char* name, unsigned char flag, int kind, V3* pos, int n, int unused, int a, int p0, int p1, int p2, int p3)
+System* d3_CreateObjectParticleEffect(
+	char* e,
+	const char* name,
+	unsigned char flag,
+	int kind,
+	V3* pos,
+	int n,
+	int unused,
+	int a,
+	int p0,
+	int p1,
+	int p2,
+	int p3
+)
 {
 	System* s;
 	Bytes4 f;

@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -73,20 +75,26 @@ int d2_RunChooseHistoryLevelDialog(int n)
 					gm_SelectedMissionIndex = -1;
 					r = 0xff;
 					d2_DialogCloseRequested = 1;
-				} else if (d2_CurrentElementId == b0) {
+				}
+				else if (d2_CurrentElementId == b0) {
 					gm_SelectedMissionIndex = -1;
 					r = 0;
 					d2_DialogCloseRequested = 1;
-				} else {
+				}
+				else {
 					if (d2_CurrentElementId == b1) {
 						gm_SelectedMissionIndex = 0;
-					} else if (d2_CurrentElementId == b2) {
+					}
+					else if (d2_CurrentElementId == b2) {
 						gm_SelectedMissionIndex = 1;
-					} else if (d2_CurrentElementId == b3) {
+					}
+					else if (d2_CurrentElementId == b3) {
 						gm_SelectedMissionIndex = 2;
-					} else if (d2_CurrentElementId == b4) {
+					}
+					else if (d2_CurrentElementId == b4) {
 						gm_SelectedMissionIndex = 3;
-					} else if (d2_CurrentElementId == b5) {
+					}
+					else if (d2_CurrentElementId == b5) {
 						gm_SelectedMissionIndex = 4;
 					}
 					d2_SelectRadioGroup(list, 0);

@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 int d3snd_QueueSound(void);
 

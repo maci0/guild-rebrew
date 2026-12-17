@@ -1,13 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004d3330 */
 char* cut_AllocCutscene(void* src)

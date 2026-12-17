@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004a2b20 */
 void gm_HasMissionOfficeWithinLimit(char* entity, int holder, int* spec)

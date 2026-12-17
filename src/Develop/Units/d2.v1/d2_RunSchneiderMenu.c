@@ -3,8 +3,10 @@ extern int sv_ClickedObjekt;
 extern int g_14b5be4;
 extern int g_14ab314;
 extern int g_14b5bb8;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char s_6ad414[];
 extern char s_6ad3f0[];
 extern char s_6ad3e0[];
@@ -56,17 +58,23 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == stats) {
 				d2_ShowLagerOptions(obj, *(int*) (obj + 0x5d));
-			} else if (sv_ClickedObjekt == info) {
+			}
+			else if (sv_ClickedObjekt == info) {
 				d2_RunProduktionDialog(obj);
-			} else if (sv_ClickedObjekt == family) {
+			}
+			else if (sv_ClickedObjekt == family) {
 				d2_OpenTransportPanel(obj);
-			} else if (sv_ClickedObjekt == title) {
+			}
+			else if (sv_ClickedObjekt == title) {
 				d2_ShowPersonalbuch(obj, s_6aa34c);
-			} else if (sv_ClickedObjekt == diary) {
+			}
+			else if (sv_ClickedObjekt == diary) {
 				d2_OpenMeisterbriefDialog(obj);
-			} else if (sv_ClickedObjekt == trade) {
+			}
+			else if (sv_ClickedObjekt == trade) {
 				d2_ShowHandelSearch(obj, arg);
-			} else if (sv_ClickedObjekt == build) {
+			}
+			else if (sv_ClickedObjekt == build) {
 				d2_SelectPlauschTarget(obj, arg);
 			}
 		}

@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 int* gm_GetEquippedCombatGear(char*);
-
 
 /* ADDRESS: GOLDTL 0x004ce8b0 */
 /* ADDRESS: GOLDDE 0x004bc050 */

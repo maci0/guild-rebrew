@@ -8,10 +8,14 @@ typedef struct {
 } Cpy14;
 #pragma pack(pop)
 extern char* lpObjektePROT;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 double gm_CalcAvgEntityFavor(int, int, void*);
 int gm_SearchTable67(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00571140 */
@@ -26,8 +30,9 @@ void he_StartAbbau(char* obj)
 	char* table;
 	unsigned int index;
 
-	table = lpObjektePROT; index = *(unsigned short*) (obj + 0xac);
-	value = *(int *)&((OBJECT_PROTOTYPE *)table)[index].value_022;
+	table = lpObjektePROT;
+	index = *(unsigned short*) (obj + 0xac);
+	value = *(int*) &((OBJECT_PROTOTYPE*) table)[index].value_022;
 	*(int*) (obj + 0xb0) = value;
 	dst = (Cpy14*) (obj + 0x52);
 	*dst = *(Cpy14*) (obj + 0x44);

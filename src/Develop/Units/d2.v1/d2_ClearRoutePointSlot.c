@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 /* d2_ClearRoutePointSlot -- release the entry's handle and clear the pair. */
-
 
 /* ADDRESS: GOLDTL 0x004bfc70 */
 /* ADDRESS: GOLDDE 0x004ad7f0 */

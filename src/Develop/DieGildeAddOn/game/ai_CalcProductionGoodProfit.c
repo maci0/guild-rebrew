@@ -10,12 +10,14 @@ typedef struct Rec {
 } Rec;
 /* SIZE 0x41 */
 #pragma pack(pop)
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern char* lpObjektePROT;
 
@@ -37,17 +39,19 @@ void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good)
 				if (!(ingredient->price > -10000000000.0)) {
 					if (ingredient->parent_index != -1) {
 						ingredient->price = (gm_GetSeasonPrice(ingredient->goods_id, gm_ActiveTownIndex) * 0.9);
-					} else {
+					}
+					else {
 						ingredient->price = gm_GetSeasonPrice(ingredient->goods_id, gm_ActiveTownIndex);
 					}
 				}
-				good->sum += ((OBJECT_PROTOTYPE*)lpObjektePROT)[good->goods_id].ingredient_amounts[i] * ingredient->price;
+				good->sum +=
+					((OBJECT_PROTOTYPE*) lpObjektePROT)[good->goods_id].ingredient_amounts[i] * ingredient->price;
 			}
 		}
-		good->sum = good->sum / ((OBJECT_PROTOTYPE*)lpObjektePROT)[good->goods_id].value_036;
+		good->sum = good->sum / ((OBJECT_PROTOTYPE*) lpObjektePROT)[good->goods_id].value_036;
 		good->base = gm_CalcGoodBaseValue(good->goods_id);
 		good->value = good->base + good->sum;
 		good->price = gm_GetSeasonPrice(good->goods_id, gm_ActiveTownIndex);
-		good->slope = (good->price - good->value) / ((OBJECT_PROTOTYPE*)lpObjektePROT)[good->goods_id].value_022;
+		good->slope = (good->price - good->value) / ((OBJECT_PROTOTYPE*) lpObjektePROT)[good->goods_id].value_022;
 	}
 }

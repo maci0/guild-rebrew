@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void he_FreeAction(char*);
@@ -26,8 +28,7 @@ void he_StartHandelsrouteTrade(char* c)
 	x = he_StartHandlungSearch(2, 0, 0xb, 3, ((HE_ACTION_RECORD*) c)->f_10);
 	if (x != 0) {
 		do {
-			if (x->f_ac.s32 == ((HE_ACTION_RECORD*) c)->f_ac.s32 &&
-			    x->serial != ((HE_ACTION_RECORD*) c)->serial) {
+			if (x->f_ac.s32 == ((HE_ACTION_RECORD*) c)->f_ac.s32 && x->serial != ((HE_ACTION_RECORD*) c)->serial) {
 				he_FreeAction(c);
 				return;
 			}
@@ -54,10 +55,12 @@ void he_StartHandelsrouteTrade(char* c)
 	if (gm_FindRecordById(((HE_ACTION_RECORD*) c)->f_ac.s32)) {
 		if (c[0xf1]) {
 			gm_AddTime(p52, 1, 0x1e, 0);
-		} else {
+		}
+		else {
 			((HE_ACTION_RECORD*) c)->f_ec = cm_SendCopyEntityData(buf);
 		}
-	} else {
+	}
+	else {
 		he_FreeAction(c);
 	}
 	c[0xf0] = 0;

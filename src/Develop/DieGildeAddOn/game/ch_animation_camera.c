@@ -1,35 +1,42 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+/* clang-format on */
 void d3_DeactivateObjectAnimation(char*, const char*);
 void d3_SetObjectAnimationActive(char*, char*, char);
 
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00405540 */
 /* ADDRESS: GOLDDE 0x00404950 */
 void ch_SetAnimationPaused(unsigned char* object, int paused)
 {
-    unsigned char* animation;
+	unsigned char* animation;
 
-    if (*(void**) (object + 0x128) == 0) {
-        return;
-    }
-    animation = *(unsigned char**) (object + 0x70);
-    if (animation == 0) {
-        return;
-    }
-    if (paused) {
-        d3_DeactivateObjectAnimation(
-            *(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
-            *(const char**) (animation + 0x68));
-        *(unsigned short*) (object + 0x8c) |= 4;
-    } else {
-        d3_SetObjectAnimationActive(
-            *(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
-            *(char**) (animation + 0x68), 1);
-        *(unsigned short*) (object + 0x8c) &= ~4;
-    }
+	if (*(void**) (object + 0x128) == 0) {
+		return;
+	}
+	animation = *(unsigned char**) (object + 0x70);
+	if (animation == 0) {
+		return;
+	}
+	if (paused) {
+		d3_DeactivateObjectAnimation(
+			*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
+			*(const char**) (animation + 0x68)
+		);
+		*(unsigned short*) (object + 0x8c) |= 4;
+	}
+	else {
+		d3_SetObjectAnimationActive(
+			*(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
+			*(char**) (animation + 0x68),
+			1
+		);
+		*(unsigned short*) (object + 0x8c) &= ~4;
+	}
 }
-
 
 /* Returns the camera offset and rotation for one of the four character
  * views, relative to the character's node. */

@@ -1,16 +1,19 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 
 
 
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Slot170_7731b8 Slot170;
 /* SIZE 0x170 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
 
 void d3_SelectSceneContext(int, int);
-
 
 /* ADDRESS: GOLDDE 0x004dc040 */
 void d3_DestroySceneSlotObjects(void)

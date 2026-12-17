@@ -1,15 +1,18 @@
-typedef struct
-{
+typedef struct {
 	int x0;
 	char pad4[0x14];
 } Law;
 /* SIZE 0x18 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int amt_FindOfficeSlotByType(int, Law*);
 int d2_LoadForm(int, int, char*);
@@ -18,7 +21,9 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
@@ -51,12 +56,14 @@ int d2_ShowExpelWorkersDialog(char* e)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				amt_SendOfficeCommand(x.x0, 0, 0, gm_GameTimeHour > 13 ? 0xff : 3, 0xff);
 				r = 0x90;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

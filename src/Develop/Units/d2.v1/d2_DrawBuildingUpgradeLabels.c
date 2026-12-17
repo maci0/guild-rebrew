@@ -1,10 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* SIZE 0xc8 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern s_7e46c0 d2_StatusTextObjectCache[32];
-
 
 void d2_SelectFont(int);
 char d3_GetObjectScreenRect(char*, int*);
@@ -43,10 +46,8 @@ void d2_DrawBuildingUpgradeLabels(void)
 			}
 		}
 #else
-		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0) &&
-		    d3_GetObjectScreenRect(e, r) != 0) {
-			d2_DrawWordWrappedText(r[0] + (r[2] - r[0]) / 2 - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
-			             p->name, 0x28);
+		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0) && d3_GetObjectScreenRect(e, r) != 0) {
+			d2_DrawWordWrappedText(r[0] + (r[2] - r[0]) / 2 - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface, p->name, 0x28);
 		}
 #endif
 	}

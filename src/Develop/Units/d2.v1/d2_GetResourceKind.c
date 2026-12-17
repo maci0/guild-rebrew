@@ -1,5 +1,9 @@
+/* clang-format off */
 #include <string.h>
-typedef struct { unsigned char bytes[3]; } RECORD3;
+/* clang-format on */
+typedef struct {
+	unsigned char bytes[3];
+} RECORD3;
 
 /* ADDRESS: GOLDTL 0x00473360 */
 char d2_GetResourceKind(char* buf)
@@ -11,20 +15,24 @@ char d2_GetResourceKind(char* buf)
 	int tag;
 	char kind;
 
-	if (buf == 0)
+	if (buf == 0) {
 		return 0;
+	}
 	memset(u.shape, 0, 9);
 	u.shape[8] = 0;
 	memcpy(u.shape, buf, 8);
 	u.shape[8] = 0;
 	if (strcmp(u.shape, "SHAPBANK") == 0) {
-		if (*(int*) buf == 0 && *(unsigned short*) (buf + 4) > 1)
+		if (*(int*) buf == 0 && *(unsigned short*) (buf + 4) > 1) {
 			return 5;
+		}
 		tag = *(int*) buf;
-		if (tag == 1)
+		if (tag == 1) {
 			return 4;
-		if (tag == 2)
+		}
+		if (tag == 2) {
 			return 7;
+		}
 		kind = tag == 3 ? 8 : 1;
 		return kind;
 	}
@@ -33,6 +41,7 @@ char d2_GetResourceKind(char* buf)
 	return kind;
 }
 
+/* clang-format off */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,6 +49,7 @@ char d2_GetResourceKind(char* buf)
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern char str_rb[3];
 typedef struct VfsEntry {
 	char name[0x30];

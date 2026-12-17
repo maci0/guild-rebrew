@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 unsigned short* d2_OpenTargetPicker(unsigned int*, char*, int, int);
 int gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(int, int);

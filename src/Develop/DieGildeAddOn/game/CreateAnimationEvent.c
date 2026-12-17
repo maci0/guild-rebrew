@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "../command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 
 /* Name inferred from the task allocation and animation callback. */
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+/* clang-format on */
 /* ADDRESS: GOLDDE 0x004056b0 */
 char* CreateAnimationEvent(char* owner, char* name)
 {

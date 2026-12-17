@@ -1,7 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d2.v1/gold_gui.h"
-
+/* clang-format on */
 
 void d2_DrawWrappedText(int slot, int n, char* out)
 {

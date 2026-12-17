@@ -3,9 +3,11 @@
  * pointer. Frame offsets below are from the bottom of the chkstk allocation:
  * [esp+N] with the four saved registers pushed is frame offset N-0x10. */
 
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
+/* clang-format on */
 extern char str_Buch[5];
 
 D2_BOOK_RECORD* d2_OpenBook(int, int, int, int, int, int, int);

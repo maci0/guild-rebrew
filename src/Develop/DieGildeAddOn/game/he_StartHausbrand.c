@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 typedef struct GameTime {
-    short parts[7];
+	short parts[7];
 } GameTime;
 
 extern GameTime g_7f4c00;
@@ -9,53 +11,56 @@ extern const double g_662a20;
 extern const double g_662a08;
 extern float flt_1_0;
 
-void *gm_StartFilteredEntitySearch(int, int, int);
-char *gm_FindNearestBuildingByKind(char *, int);
-void he_FreeAction(char *);
-void d3_TransformPoint(char *, float *, float *);
+void* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindNearestBuildingByKind(char*, int);
+void he_FreeAction(char*);
+void d3_TransformPoint(char*, float*, float*);
 
 /* ADDRESS: GOLDDE 0x00552e70 */
 /* ADDRESS: GOLDTL 0x0056ce70 */
-void he_StartHausbrand(char *obj)
+void he_StartHausbrand(char* obj)
 {
-    float posA[4];
-    float posB[4];
-    double x, y, z;
-    float distance;
-    int i;
-    char *entity;
-    char *building;
-    char *a;
-    char *b;
+	float posA[4];
+	float posB[4];
+	double x, y, z;
+	float distance;
+	int i;
+	char* entity;
+	char* building;
+	char* a;
+	char* b;
 
-    for (i = 0; i < 16; ++i)
-        ((int *)(obj + 0xb8))[i] = -1;
-    *(GameTime *)(obj + 0x52) = g_7f4c00;
-    *(GameTime *)(obj + 0x60) = g_7f4c00;
-    obj[0xb4] = 0;
+	for (i = 0; i < 16; ++i) {
+		((int*) (obj + 0xb8))[i] = -1;
+	}
+	*(GameTime*) (obj + 0x52) = g_7f4c00;
+	*(GameTime*) (obj + 0x60) = g_7f4c00;
+	obj[0xb4] = 0;
 
-    entity = gm_StartFilteredEntitySearch(1, 1, *(int *)(obj + 0xac));
-    if (entity == 0) {
-        he_FreeAction(obj);
-        return;
-    }
+	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0xac));
+	if (entity == 0) {
+		he_FreeAction(obj);
+		return;
+	}
 
-    building = gm_FindNearestBuildingByKind(entity, 3);
-    if (building != 0) {
-        a = *(char **)(entity + 0x61);
-        d3_TransformPoint(a, (float *)(a + 0x4c), posA);
-        b = *(char **)(building + 0x61);
-        d3_TransformPoint(b, (float *)(b + 0x4c), posB);
-        x = posA[0] - posB[0];
-        y = posA[1] - posB[1];
-        z = posA[2] - posB[2];
-        distance = (float)sqrt(z * z + y * y + x * x) * g_662a20;
-    } else {
-        distance = flt_1_0;
-    }
-    if ((z = distance) > g_662a08)
-        z = (float)g_662a08;
-    z = (float)(z * *(int *)(obj + 0xb0));
-    *(int *)(obj + 0x84) = -1;
-    *(int *)(obj + 0xb0) = (int)z;
+	building = gm_FindNearestBuildingByKind(entity, 3);
+	if (building != 0) {
+		a = *(char**) (entity + 0x61);
+		d3_TransformPoint(a, (float*) (a + 0x4c), posA);
+		b = *(char**) (building + 0x61);
+		d3_TransformPoint(b, (float*) (b + 0x4c), posB);
+		x = posA[0] - posB[0];
+		y = posA[1] - posB[1];
+		z = posA[2] - posB[2];
+		distance = (float) sqrt(z * z + y * y + x * x) * g_662a20;
+	}
+	else {
+		distance = flt_1_0;
+	}
+	if ((z = distance) > g_662a08) {
+		z = (float) g_662a08;
+	}
+	z = (float) (z * *(int*) (obj + 0xb0));
+	*(int*) (obj + 0x84) = -1;
+	*(int*) (obj + 0xb0) = (int) z;
 }

@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern int gm_GameTime;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 /* Entity slot, stride 0x21c. */
 struct house {
@@ -41,7 +45,9 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 extern char g_62bef0[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
+/* clang-format on */
 extern int g_770ae0;
 #define TAUFE_FORM g_62bef0
 #define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
@@ -53,7 +59,7 @@ extern int g_770ae0;
 #define TAUFE_TABLE gm_EntitySlotTable
 #define TAUFE_YEAR gm_GameTime
 #endif
-#define TAUFE_OWNER (((BUILDING_RECORD*)e)->slot_index.u16)
+#define TAUFE_OWNER (((BUILDING_RECORD*) e)->slot_index.u16)
 
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDE 0x00590320 */
@@ -101,7 +107,11 @@ void d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], d, gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(
+							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
+							d,
+							gm_ActiveTownIndex
+						) != 0) {
 						int newState = 1 - p->state;
 						int sourceHandle = p->handle;
 						x = newState;
@@ -130,13 +140,15 @@ void d2_RunTaufeDialog(char* e, int unused)
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (d2_CurrentElementId == secondButton) {
+				}
+				else if (d2_CurrentElementId == secondButton) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
 		} while (main_RunFrameLoop((void*) d2_RunTaufeDialog, 0x677c7) != 0);
 		d2_DestroyForm((int) dlg);
-	} else {
+	}
+	else {
 		q = &((struct house*) TAUFE_TABLE)[TAUFE_OWNER];
 		if (q == 0) {
 			return;
@@ -164,7 +176,11 @@ void d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], t, gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(
+							&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot],
+							t,
+							gm_ActiveTownIndex
+						) != 0) {
 						int newState = q->state;
 						int sourceHandle = p->handle;
 						int destinationHandle = q->handle;
@@ -181,7 +197,8 @@ void d2_RunTaufeDialog(char* e, int unused)
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (d2_CurrentElementId == secondButton) {
+				}
+				else if (d2_CurrentElementId == secondButton) {
 					d2_DialogCloseRequested = 1;
 				}
 			}

@@ -37,18 +37,22 @@ struct msg {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
 extern char s_6ace6c[];
 extern char s_679060[];
 extern char s_68be7c[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 void gm_CalcStudiumOffers(ENTITY_RECORD*, Share*);
 int d2_LoadForm(int, int, char*);
@@ -57,7 +61,9 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(short, short, int, int);
 void io_FormatTextBuffer(char*, char*, ...);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 int d2_GetWindowListItem(int, int, int);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(void*, int);
@@ -75,7 +81,7 @@ int d2_RunStudiumDialog(int unused, unsigned short* p)
 	int result;
 	int i;
 
-	gm_CalcStudiumOffers(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), shares);
+	gm_CalcStudiumOffers(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), shares);
 	dlg = d2_LoadForm(0, 0, s_6ace6c);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -83,9 +89,9 @@ int d2_RunStudiumDialog(int unused, unsigned short* p)
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < 3; i++) {
 		ids[i] = d2_AddElementToWindow(0x14, i * 0x5a + 10, 0x4c6, d2_CurrentWindowId);
-		((Slot*)d2_Controls)[ids[i]].shown = 1;
-		((Slot*)d2_Controls)[ids[i]].style = 3;
-		io_FormatTextBuffer(text, s_679060, ((Player*)gm_TownTable)[i + 1].name);
+		((Slot*) d2_Controls)[ids[i]].shown = 1;
+		((Slot*) d2_Controls)[ids[i]].style = 3;
+		io_FormatTextBuffer(text, s_679060, ((Player*) gm_TownTable)[i + 1].name);
 		d2_ShowTxt(0xbe, i * 0x5a + 10, text, d2_CurrentWindowId);
 		io_FormatTextBuffer(text, s_679060, shares[i].kind + 0x16b7);
 		d2_ShowTxt(0xbe, i * 0x5a + 10 + 0x14, text, d2_CurrentWindowId);
@@ -106,14 +112,15 @@ int d2_RunStudiumDialog(int unused, unsigned short* p)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ids[3]) {
 				d2_DialogCloseRequested = 1;
-			} else {
+			}
+			else {
 				for (i = 0; i < 3; i++) {
 					if (d2_CurrentElementId == ids[i]) {
 						m.b36 = 0x12;
 						m.b4 = 0x5f;
 						m.f8 = *(int*) (p + 2);
 						m.fc = -1;
-						m.f58 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+						m.f58 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 						m.b64 = shares[i].kind;
 						m.b65 = shares[i].goal;
 						m.f60 = shares[i].amount;

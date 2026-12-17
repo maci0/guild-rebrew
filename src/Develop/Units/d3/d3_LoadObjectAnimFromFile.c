@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 void d3_FreeObjectAnimation(void*);
 char* d3_AppendVfsAssetPath(char*, char*);
@@ -32,8 +34,7 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 			vfs_ReadDword(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
-				((((unsigned char*) r)[0x34] ^ ((unsigned char) flag << 1)) & 2)
-				^ ((unsigned char*) r)[0x34];
+				((((unsigned char*) r)[0x34] ^ ((unsigned char) flag << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != *(int*) r) {
 				ReportClientMessage((char*) 0x5fc220);
@@ -53,10 +54,8 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 				n = *(int*) r;
 				i = n - 1;
 				*(int*) (r + 4) = i;
-				*(int*) (r + 0xc) =
-					*(int*) (*(char**) (r + 0x40) + i * 11 * 8) - 1;
-				*(int*) (r + 8) =
-					d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
+				*(int*) (r + 0xc) = *(int*) (*(char**) (r + 0x40) + i * 11 * 8) - 1;
+				*(int*) (r + 8) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
 				*(int*) (r + 8) = 1;

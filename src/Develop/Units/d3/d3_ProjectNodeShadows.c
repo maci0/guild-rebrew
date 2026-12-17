@@ -1,8 +1,11 @@
 /* per-node lighting/shadow vertex build: 8-vertex loop, d3_TransformPoint/d3_TransformDirection/d3_GetShadowPlaneHeight, IDev vtable slot 0x1f0, world matrix at [0x6b8014]+0x18c. */
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/client_lighting.h"
-extern char* d3_ShadowLightListHead; extern float d3_UnitAxisVectors[3];
+/* clang-format on */
+extern char* d3_ShadowLightListHead;
+extern float d3_UnitAxisVectors[3];
 typedef struct D3_SHADOW_PROJ_VEC4 {
 	float x;
 	float y;
@@ -35,7 +38,7 @@ typedef struct D3_SHADOW_CAMERA {
 
 typedef struct D3_SHADOW_QUERY_API {
 	char pad0[0x1f0];
-	float* (* query)(char*, char*, char*);
+	float* (*query)(char*, char*, char*);
 } D3_SHADOW_QUERY_API;
 
 void d3_UpdateObjectCameraTransform(char*, char*, int);
@@ -73,17 +76,20 @@ void d3_ProjectNodeShadows(char* node)
 	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
 		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
 	}
-	for (light_index = 0; light_index < *(unsigned int*)0xfb9264; light_index++) {
+	for (light_index = 0; light_index < *(unsigned int*) 0xfb9264; light_index++) {
 		ctx = *(char**) (node + 0x1cc);
-		s = ((char**)0xfb91e0)[light_index];
+		s = ((char**) 0xfb91e0)[light_index];
 		if (ctx == 0) {
 			break;
 		}
 		d3_TransformPoint(s, s + 0x4c, &position);
 		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
 		h = d3_GetShadowPlaneHeight(node, ctx, s);
-		base = (*(float* (**)(char*, char*, char*))
-		    (*(char**)(ctx + 0x10) + 0x1f4))(node, ctx, *(char**) (node + 0x1ec) + 8);
+		base = (*(float* (**)(char*, char*, char*) )(*(char**) (ctx + 0x10) + 0x1f4))(
+			node,
+			ctx,
+			*(char**) (node + 0x1ec) + 8
+		);
 		q = base;
 		i = 8;
 		do {
@@ -92,7 +98,8 @@ void d3_ProjectNodeShadows(char* node)
 				r.x = direction.x * t + q[0];
 				r.y = direction.y * t + q[1];
 				r.z = direction.z * t + q[2];
-			} else {
+			}
+			else {
 				d.x = position.x - q[0];
 				d.y = position.y - q[1];
 				d.z = position.z - q[2];
@@ -106,8 +113,10 @@ void d3_ProjectNodeShadows(char* node)
 			d.y = r.y - cam->y;
 			d.z = r.z - cam->z;
 			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
 			q += 0x14;
 			i--;
 		} while (i != 0);
@@ -135,8 +144,7 @@ void d3_ProjectNodeShadows(char* node)
 		d3_TransformPoint(s, s + 0x4c, &position);
 		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
 		h = d3_GetShadowPlaneHeight(node, ctx, s);
-		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(
-		    node, ctx, *(char**) (node + 0x1ec) + 8);
+		base = ((D3_SHADOW_QUERY_API*) *(char**) (ctx + 0x318))->query(node, ctx, *(char**) (node + 0x1ec) + 8);
 		q = base;
 		i = 8;
 		do {
@@ -145,7 +153,8 @@ void d3_ProjectNodeShadows(char* node)
 				r.x = direction.x * t + q[0];
 				r.y = direction.y * t + q[1];
 				r.z = direction.z * t + q[2];
-			} else {
+			}
+			else {
 				d.x = position.x - q[0];
 				d.y = position.y - q[1];
 				d.z = position.z - q[2];
@@ -159,8 +168,10 @@ void d3_ProjectNodeShadows(char* node)
 			d.y = r.y - cam->y;
 			d.z = r.z - cam->z;
 			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
-			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
 			q += 0x14;
 			i--;
 		} while (i != 0);

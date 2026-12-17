@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <math.h>
 #include <stdlib.h>
 
 #include "Develop/Units/d3/d3sm_map_record.h"
+/* clang-format on */
 /* ADDRESS: GOLD 0x0045efb0 */
 /* ADDRESS: GOLDTL 0x0045b7e0 */
 /* ADDRESS: GOLDDE 0x004508a0 */

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <stdlib.h>
+/* clang-format on */
 
 typedef struct Spin {
 	char pad0[0x18];
@@ -12,7 +14,9 @@ typedef struct Spin {
 } Spin;
 /* SIZE 0x130 */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00473f50 */
 /* ADDRESS: GOLDDE 0x00466c50 */
@@ -24,10 +28,12 @@ void d2_UpdateSpinValue(Spin* p, int v, int a3, int a4)
 	p->value = v - step * ((a4 - a3) / 4);
 	if (p->value > p->max) {
 		p->value = p->max;
-	} else if (p->value < p->min) {
+	}
+	else if (p->value < p->min) {
 		if ((p->flags & 0x40) && p->value == -1 && p->min == 0 && p->max == 0) {
 			p->value = p->value;
-		} else {
+		}
+		else {
 			p->value = p->min;
 		}
 	}

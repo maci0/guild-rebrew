@@ -3,8 +3,9 @@ int fseek(void*, int, int);
 int fread(void*, int, int, void*);
 int fclose(void*);
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004757d0 */
 int d2_GetBmpBitDepth(const char* name)

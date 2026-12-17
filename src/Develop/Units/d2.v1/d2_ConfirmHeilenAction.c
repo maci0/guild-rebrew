@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 typedef struct {
 	char pad_00[4];
@@ -18,7 +20,7 @@ typedef struct {
 	char pad_74[0x84];
 } D2_HEILEN_MSG;
 
-extern char *ch_ContextCharacters[32];
+extern char* ch_ContextCharacters[32];
 extern int gm_EntityIdField[];
 extern pos14_7f4c00 gm_GameTime;
 
@@ -39,13 +41,13 @@ void d2_ConfirmHeilenAction(void* entity)
 	int idx;
 
 	entry = 0;
-	if (d2_CheckOwnerBlocked(entity) != 0)
+	if (d2_CheckOwnerBlocked(entity) != 0) {
 		return;
+	}
 	d2_InitPlayerBar(entity, 0);
 	if (d2_ShowModalMessageBox((void*) *(int*) 0x14abb7c, 1) != 0) {
 		for (i = 0; i < 0x20; i++) {
-			if (ch_ContextCharacters[i] != 0
-			    && *(unsigned char*) ((char*) ch_ContextCharacters[i] + 0x188) != 0) {
+			if (ch_ContextCharacters[i] != 0 && *(unsigned char*) ((char*) ch_ContextCharacters[i] + 0x188) != 0) {
 				entry = ch_ContextCharacters[i];
 				break;
 			}

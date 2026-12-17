@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
+/* clang-format on */
 
 struct VFS_DIR;
 
@@ -70,7 +72,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	d3_MissingLodFlag = 0;
 	if (stream != 0) {
 		s = stream;
-	} else {
+	}
+	else {
 		s = vfs_Tfopen(filename, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
@@ -114,12 +117,12 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		 * and never reads it back. */
 		index = 7;
 		for (index = 0; index < 7; index++) {
-			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.x = d3_SceneAmbientColor.x;
-			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.y = d3_SceneAmbientColor.y;
-			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.z = d3_SceneAmbientColor.z;
-			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.x = 0;
-			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.y = 0;
-			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.z = 0;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.x = d3_SceneAmbientColor.x;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.y = d3_SceneAmbientColor.y;
+			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.z = d3_SceneAmbientColor.z;
+			*(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.x = 0;
+			*(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.y = 0;
+			*(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.z = 0;
 		}
 		if (version >= 0x3a6c00a2) {
 			rows = d3_GetSceneVersionSlotCount(version);
@@ -127,15 +130,15 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			if (rows > 0) {
 				do {
 					vfs_ReadVec3(s, &vec);
-					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.x = vec.x;
-					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.y = vec.y;
-					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.z = vec.z;
+					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.x = vec.x;
+					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.y = vec.y;
+					((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].a.z = vec.z;
 					if (version >= 0x3a6c00b3) {
 						if (version >= 0x3a6c00b5) {
 							vfs_ReadVec3(s, &vec);
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.x = vec.x;
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.y = vec.y;
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.z = vec.z;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.x = vec.x;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.y = vec.y;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].b.z = vec.z;
 						}
 						/* count is the per-row entry counter and later the
 						 * object count read after the geometry block. */
@@ -143,10 +146,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 						do {
 							vfs_ReadDwordTL(s, &color);
 							vfs_ReadDword(s, &discarded);
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].color = color;
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].color = color;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
 							vfs_ReadDword(s, &discarded);
-							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
+							((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
 							count = count + 1;
 						} while (count < 6);
 					}
@@ -188,7 +191,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		if (version >= 0x3a6c00a7) {
 			d3e_ReadSceneEvents(s);
 		}
-	} else {
+	}
+	else {
 		ReportClientMessage("Scene too old... Sorry!");
 	}
 	if (stream == 0) {
@@ -210,10 +214,12 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	if (d3_CurrentFloor == 0) {
 		if (d3_InteriorSupermap != 0) {
 			d3sm_Rebuild((char*) d3_InteriorSupermap, 0);
-		} else {
+		}
+		else {
 			d3_InteriorSupermap = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 		}
-	} else if (d3_InteriorSupermap != 0) {
+	}
+	else if (d3_InteriorSupermap != 0) {
 		gv_Free3Fields((int*) d3_InteriorSupermap);
 		d3_InteriorSupermap = 0;
 	}

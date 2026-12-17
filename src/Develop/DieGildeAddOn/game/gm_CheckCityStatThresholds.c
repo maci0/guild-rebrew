@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 double gm_GetCityStatsSummary(float*);
 
@@ -7,13 +9,17 @@ int gm_CheckCityStatThresholds(void)
 {
 	float buf[10];
 
-	if (gm_GetCityStatsSummary(buf) > 0.1)
+	if (gm_GetCityStatsSummary(buf) > 0.1) {
 		return 0;
-	if (buf[3] < 0.3f)
+	}
+	if (buf[3] < 0.3f) {
 		return 0;
-	if (buf[1] < 0.3f)
+	}
+	if (buf[1] < 0.3f) {
 		return 0;
-	if (buf[2] < 0.3f)
+	}
+	if (buf[2] < 0.3f) {
 		return 0;
+	}
 	return 1;
 }

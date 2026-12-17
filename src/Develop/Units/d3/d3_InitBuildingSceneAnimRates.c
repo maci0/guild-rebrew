@@ -8,11 +8,13 @@ void d3_InitBuildingSceneAnimRates(char* o)
 		for (i = 0; i < 7; i++) {
 			if (*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x20) == 0.0f) {
 				*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x20) =
-				    (*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) +
-				     *(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x18)) *
-				    0.05f;
-				*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) = *(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) * 0.8f;
-				*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x24) = *(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x24) * 0.5f;
+					(*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) +
+					 *(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x18)) *
+					0.05f;
+				*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) =
+					*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x1c) * 0.8f;
+				*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x24) =
+					*(float*) (*(char**) (o + 0x1e8) + i * 0x38 + 0x24) * 0.5f;
 			}
 		}
 		if (*(float*) (o + 0x64) == 0.0f) {

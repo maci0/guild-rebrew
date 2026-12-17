@@ -1,7 +1,7 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 void gm_AddTime(pos14_7f4c00*, int, int, int);
-
-
 
 /* ADDRESS: GOLD 0x0056d070 */
 /* ADDRESS: GOLDTL 0x00575470 */

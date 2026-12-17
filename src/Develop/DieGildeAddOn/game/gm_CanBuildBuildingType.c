@@ -1,18 +1,21 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 /* Location record: 0x24d-byte entries in the g_868050 table. */
 typedef struct Loc {
-	unsigned char kind;      /* 0x000 */
+	unsigned char kind; /* 0x000 */
 	char pad1[0x0c];
-	unsigned char xd;        /* 0x00d */
-	char pad_e[0x158];       /* 0x00e..0x165 */
-	unsigned char x166;      /* 0x166 */
-	char pad167[0xbc];       /* 0x167..0x222 */
-	unsigned char list[6];   /* 0x223 */
-	char pad229[0x24];       /* 0x229..0x24c */
+	unsigned char xd;      /* 0x00d */
+	char pad_e[0x158];     /* 0x00e..0x165 */
+	unsigned char x166;    /* 0x166 */
+	char pad167[0xbc];     /* 0x167..0x222 */
+	unsigned char list[6]; /* 0x223 */
+	char pad229[0x24];     /* 0x229..0x24c */
 } Loc;
 /* SIZE 0x24d */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 int gm_GetBuildingTypeCategory(int id);
 int gm_MapBuildingCatToGuildSlot(int kind);
@@ -39,7 +42,7 @@ unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex)
 	if (playerIndex == 0xffff) {
 		return 0;
 	}
-	rb = (unsigned char*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[playerIndex]);
+	rb = (unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[playerIndex]);
 	if (gm_AllEntitiesControllable != 0 && (rb[2] == 6 || rb[2] == 7)) {
 		return 1;
 	}

@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004a2a20 */
 void ai_FilterRankCandidateLimit(char* entity, int holder, int* spec)

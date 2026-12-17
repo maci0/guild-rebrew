@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <stdarg.h>
 
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 
 #include "Develop/client_types.h"
+/* clang-format on */
 
 extern HE_ACTION* he_HandlungSearchCursor;
 extern char he_HandlungSearchInitFlag;

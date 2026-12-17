@@ -1,10 +1,13 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* SIZE 0x3e0 */
 struct s_fd7ba0 {
@@ -24,19 +27,19 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	int k;
 	int r;
 
-	k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e].category;
+	k = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category;
 	if ((d3_BuildingCategorySceneIndices)[k] == -1) {
 		if (e == d2_InteriorBuilding || *e == 0x1e) {
 			init_LoadBuildingScene(*e);
-		} else {
+		}
+		else {
 			r = d3_FindFreeSceneContext();
 			if (r == -1) {
 				return r;
 			}
 			(d3_BuildingCategorySceneIndices)[k] = r;
 			d3_Universes[r].used = 1;
-			strcpy((char*)&d3_Universes[r],
-				(char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e] + 1);
+			strcpy((char*) &d3_Universes[r], (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e] + 1);
 		}
 	}
 	return (d3_BuildingCategorySceneIndices)[k];
@@ -61,19 +64,22 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	int k;
 	int r;
 
-	k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e].category;
+	k = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category;
 	if ((d3_BuildingCategorySceneIndices)[k] == -1) {
 		if (e == d2_InteriorBuilding || *e == 0x1e) {
 			init_LoadGebaeudeScene(*e);
-		} else {
+		}
+		else {
 			r = d3_FindFreeSceneContext();
 			if (r == -1) {
 				return r;
 			}
 			(d3_BuildingCategorySceneIndices)[k] = r;
-			((D3_UNIVERSE_VIEW*)d3_Universes)[r].verwendet = 1;
-			strcpy((char*)&((D3_UNIVERSE_VIEW*)d3_Universes)[r],
-				(char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e] + 1);
+			((D3_UNIVERSE_VIEW*) d3_Universes)[r].verwendet = 1;
+			strcpy(
+				(char*) &((D3_UNIVERSE_VIEW*) d3_Universes)[r],
+				(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e] + 1
+			);
 		}
 	}
 	return (d3_BuildingCategorySceneIndices)[k];

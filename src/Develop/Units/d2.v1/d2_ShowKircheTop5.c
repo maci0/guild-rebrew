@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	void* x0;
 	char pad4[0xc];
 	int x10;
@@ -14,16 +15,17 @@ typedef struct
 } Item;
 /* SIZE 0x38 */
 
-typedef struct
-{
+typedef struct {
 	char pad[0x21c];
 } Player;
 /* SIZE 0x21c */
 
 extern char* d2_CurrentWindow;
 extern char* txt_TextEntries_view_at_4660;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char s_6ab048[];
 
 int d2_LoadForm(int, int, char*);
@@ -72,7 +74,7 @@ void d2_ShowKircheTop5(void)
 			pb[i] = b[i];
 			items[i].x0 = 0;
 			if (a[i] != 0xffff) {
-				items[i].x0 = &((Player*)gm_EntitySlotTable)[a[i]];
+				items[i].x0 = &((Player*) gm_EntitySlotTable)[a[i]];
 			}
 		}
 		if (dirty != 0) {

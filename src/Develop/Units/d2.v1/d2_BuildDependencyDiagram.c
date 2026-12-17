@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char* g_entity_type_table;
 extern int d2_DepDiagramMaxDepth;
 extern unsigned short d2_DepDiagramDepthOffsets[];
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0050e830 */
 /* ADDRESS: GOLDDE 0x004f9570 */

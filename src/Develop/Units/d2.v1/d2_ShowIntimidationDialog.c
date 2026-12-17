@@ -1,13 +1,13 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 
 #include <string.h>
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -23,13 +23,17 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -63,11 +67,17 @@ int d2_ShowIntimidationDialog(unsigned short* target)
 	do {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_DialogButtonAction == 2) {
-				if (d2_CheckActionBlocker(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 2) != 0) {
-					cm_RequestModifyHealth(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -2);
+				if (d2_CheckActionBlocker(
+						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						2
+					) != 0) {
+					cm_RequestModifyHealth(
+						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						-2
+					);
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x4b;
-					pkt.x8 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					pkt.x8 = *&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					pkt.xc = pkt.x8;
 					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 2;
@@ -81,7 +91,8 @@ int d2_ShowIntimidationDialog(unsigned short* target)
 					d2_DialogCloseRequested = 4;
 					r = 1;
 				}
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 2;
 			}
 		}

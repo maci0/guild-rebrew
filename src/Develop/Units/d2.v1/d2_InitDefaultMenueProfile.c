@@ -33,16 +33,16 @@ void d2_InitDefaultMenueProfile(void)
 {
 	Name6 r;
 
-	(*(unsigned char*)d2_MenuPlayerSetup) = 0x4b;
+	(*(unsigned char*) d2_MenuPlayerSetup) = 0x4b;
 	g_7e23e1 = 0x18;
-	(*(unsigned char*)&d2_PlayerProfession) = 0x33;
+	(*(unsigned char*) &d2_PlayerProfession) = 0x33;
 	g_7e23e2 = 0x10;
 	d2_PlayerCoatOfArms = 0x59a;
-	(*(unsigned char*)&d2_PlayerGender) = 0;
-	(*(unsigned char*)&d2_PlayerFaith) = 0;
+	(*(unsigned char*) &d2_PlayerGender) = 0;
+	(*(unsigned char*) &d2_PlayerFaith) = 0;
 	d2_PlayerHeadIcon = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
 	strcpy(d2_PlayerFirstName, g_14b4fa8);
 	strcpy(d2_PlayerFamilyName, g_14b4fac);
-	r = gm_GetStatRecord((*(unsigned char*)&d2_PlayerProfession));
+	r = gm_GetStatRecord((*(unsigned char*) &d2_PlayerProfession));
 	*(Name5*) g_7e2430 = *(Name5*) &r;
 }

@@ -1,5 +1,7 @@
 /* SIZE 0xc */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 struct slot {
 	unsigned char* obj;
 	int ctl;
@@ -31,7 +33,8 @@ void d2_UpdateHoverSlotDialogs(void)
 	if (d2_ActionPopupSelectedIndex == -1) {
 		return;
 	}
-	if (tp_d2_ActiveHudSlot != 0 && tp_d2_ActiveHudSlot->ctl != -1 && ((struct gadget*)d2_Controls)[tp_d2_ActiveHudSlot->ctl].focus == 0) {
+	if (tp_d2_ActiveHudSlot != 0 && tp_d2_ActiveHudSlot->ctl != -1 &&
+		((struct gadget*) d2_Controls)[tp_d2_ActiveHudSlot->ctl].focus == 0) {
 		if (tp_d2_ActiveHudSlot->dlg != 0) {
 			d2_SetFormVisibility(tp_d2_ActiveHudSlot->dlg, 0);
 		}
@@ -42,17 +45,19 @@ void d2_UpdateHoverSlotDialogs(void)
 		tp_d2_ActiveHudSlot = 0;
 	}
 	for (i = 0; i < 16; i++) {
-		if (d2_ActionPopupSlots[i].ctl != -1 && tp_d2_ActiveHudSlot != &d2_ActionPopupSlots[i] && ((struct gadget*)d2_Controls)[d2_ActionPopupSlots[i].ctl].focus != 0) {
+		if (d2_ActionPopupSlots[i].ctl != -1 && tp_d2_ActiveHudSlot != &d2_ActionPopupSlots[i] &&
+			((struct gadget*) d2_Controls)[d2_ActionPopupSlots[i].ctl].focus != 0) {
 			if (tp_d2_ActiveHudSlot != 0 && tp_d2_ActiveHudSlot->dlg != -1) {
 				if (tp_d2_ActiveHudSlot->dlg != 0) {
 					d2_SetFormVisibility(tp_d2_ActiveHudSlot->dlg, 0);
 				}
 				if (tp_d2_ActiveHudSlot->ctl != -1) {
-					((struct gadget*)d2_Controls)[tp_d2_ActiveHudSlot->ctl].focus = 0;
-					((struct gadget*)d2_Controls)[tp_d2_ActiveHudSlot->ctl].hot = 0;
+					((struct gadget*) d2_Controls)[tp_d2_ActiveHudSlot->ctl].focus = 0;
+					((struct gadget*) d2_Controls)[tp_d2_ActiveHudSlot->ctl].hot = 0;
 				}
 				o = tp_d2_ActiveHudSlot->obj;
-				if (o != 0 && ((o[0] == 0x11 && (o[0xf0] & 0x40) != 0) || o[0] == 0x87) && (gm_ClientModeFlags & 4) == 0) {
+				if (o != 0 && ((o[0] == 0x11 && (o[0xf0] & 0x40) != 0) || o[0] == 0x87) &&
+					(gm_ClientModeFlags & 4) == 0) {
 					tb_TimerPaused = 0;
 				}
 			}

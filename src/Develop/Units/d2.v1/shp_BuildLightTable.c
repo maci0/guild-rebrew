@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 /* ADDRESS: GOLD 0x00479cc0 */
 /* d2_SetSurfaceClipRectGold: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
 
@@ -13,7 +15,6 @@ void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e)
 		*(int*) (e + 0x30) = b + d;
 	}
 }
-
 
 #define shp_LightTable (*(unsigned short**) 0x6f0460)
 
@@ -29,18 +30,24 @@ int shp_BuildLightTable(signed char bias)
 	if (shp_LightTable != 0) {
 		for (i = 0; i < 0x10000; i++) {
 			d3_UnpackSurfaceRgb(i, &red, &green, &blue);
-			if (blue < 255 - bias)
+			if (blue < 255 - bias) {
 				blue += bias;
-			else
+			}
+			else {
 				blue = 255;
-			if (green < 255 - bias)
+			}
+			if (green < 255 - bias) {
 				green += bias;
-			else
+			}
+			else {
 				green = 255;
-			if (red < 255 - bias)
+			}
+			if (red < 255 - bias) {
 				red += bias;
-			else
+			}
+			else {
 				red = 255;
+			}
 			shp_LightTable[i] = d3_PackSurfaceRgb(red, green, blue);
 		}
 		return 1;

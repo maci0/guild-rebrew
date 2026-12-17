@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(int);
 int d2_LoadForm(int, int, char*);
@@ -44,7 +46,8 @@ int gm_HandleWunder(char* e)
 						r = 1;
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (d2_DialogButtonAction == 1) {
+				}
+				else if (d2_DialogButtonAction == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -90,7 +93,8 @@ int gm_HandleWunder(char* e)
 						r = 1;
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (d2_DialogButtonAction == 1) {
+				}
+				else if (d2_DialogButtonAction == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 			}

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
+/* clang-format on */
 
 /* SIZE 0xc */
 struct slot {

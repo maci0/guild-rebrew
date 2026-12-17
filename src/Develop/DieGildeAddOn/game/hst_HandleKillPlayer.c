@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 char* gm_LookupEntityRecordById(int);
 float gm_GetEntityHealth(char*);
-
 
 /* ADDRESS: GOLD 0x004b05e0 */
 /* ADDRESS: GOLDTL 0x004b0720 */

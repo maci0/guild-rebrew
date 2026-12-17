@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 extern int g_14ad318;
 extern int g_14ad2e0;
@@ -14,8 +15,10 @@ extern char io_LastKeyScancode;
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_RunTalenteDialog(char*, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00585640 */
 void d2_RunCharacterActionsHud(char* e, int mode)
@@ -32,7 +35,8 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 		if (d2_IsTutorialActionAllowed(8) == 1) {
 			verhandeln = RegisterStatusText("contact_VERHANDELN", g_14ad318, 0xc);
 			handwerk = RegisterStatusText("contact_HANDWERKSKUNST", g_14ad2e0, 0xc);
-		} else {
+		}
+		else {
 			verhandeln = 0;
 			handwerk = 0;
 		}
@@ -41,7 +45,8 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 			meister = RegisterStatusText("contact_MEISTERPRUEFUNG", g_14aaf00, 0x17);
 			spionage = RegisterStatusText("contact_SPIONAGE", g_14ad2f0, 0xc);
 			suicide = RegisterStatusText("contact_SELBSTMORD", g_14b5e70, 0x24);
-		} else {
+		}
+		else {
 			beweis = 0;
 			meister = 0;
 			spionage = 0;
@@ -49,18 +54,24 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == verhandeln) {
 				d2_RunTalenteDialog(e, mode, 0);
-			} else if (sv_ClickedObjekt == handwerk) {
+			}
+			else if (sv_ClickedObjekt == handwerk) {
 				d2_RunTalenteDialog(e, mode, 1);
-			} else if (sv_ClickedObjekt == beweis) {
+			}
+			else if (sv_ClickedObjekt == beweis) {
 				d2_RunOwnBeweiseSichtenDialog(e);
-			} else if (sv_ClickedObjekt == spionage) {
+			}
+			else if (sv_ClickedObjekt == spionage) {
 				d2_RunMeisterpruefungDialog(e);
-			} else if (sv_ClickedObjekt == meister) {
+			}
+			else if (sv_ClickedObjekt == meister) {
 				d2_OpenSpionageTargetPicker(e);
-			} else if (sv_ClickedObjekt == suicide) {
+			}
+			else if (sv_ClickedObjekt == suicide) {
 				d2_ShowWeinkellerDialog(e);
 			}
-		} else if (main_DebugHotkeysEnabled != 0 && io_LastKeyScancode == 0x2d) {
+		}
+		else if (main_DebugHotkeysEnabled != 0 && io_LastKeyScancode == 0x2d) {
 			d2_ShowGeliebteDialog(e);
 		}
 	}

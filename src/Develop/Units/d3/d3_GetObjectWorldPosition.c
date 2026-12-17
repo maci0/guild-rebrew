@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
+/* clang-format on */
 
 void d3_SelectSceneContext(int, int);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0057dea0 */
 void d3_GetObjectWorldPosition(float* result, char* object)

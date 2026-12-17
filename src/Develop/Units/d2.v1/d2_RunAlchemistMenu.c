@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14b5458;
@@ -16,7 +18,6 @@ void d2_ShowLagerOptions(char*, int);
 void d2_RunDomizilKabinettDialog(char*, char*);
 void d2_ShowModalMessageBox(int, int);
 void d2_RunProduktionDialog(char*);
-
 
 /* ADDRESS: GOLDDE 0x00570790 */
 void d2_RunAlchemistMenu(char* a, char* b)
@@ -55,22 +56,29 @@ void d2_RunAlchemistMenu(char* a, char* b)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(a);
-			} else if (sv_ClickedObjekt == store) {
+			}
+			else if (sv_ClickedObjekt == store) {
 				d2_ShowLagerOptions(a, *(int*) (a + 0x5d));
-			} else if (*(int*) (b + 0x1c) != 0) {
+			}
+			else if (*(int*) (b + 0x1c) != 0) {
 				d2_RunDomizilKabinettDialog(a, b);
-			} else if (sv_ClickedObjekt == book) {
+			}
+			else if (sv_ClickedObjekt == book) {
 				r = he_GetActionProgress(a, &y, (float*) &x, 0);
 				if (r != 0) {
 					d2_ShowModalMessageBox(g_14b59d0[r], 0x100);
-				} else {
+				}
+				else {
 					d2_RunProduktionDialog(a);
 				}
-			} else if (sv_ClickedObjekt == alch) {
+			}
+			else if (sv_ClickedObjekt == alch) {
 				d2_ShowAlchemyFormulaBook(a);
-			} else if (sv_ClickedObjekt == alchcontract) {
+			}
+			else if (sv_ClickedObjekt == alchcontract) {
 				d2_RunAlchemistryWorkshopDialog(a);
-			} else if (sv_ClickedObjekt == contract) {
+			}
+			else if (sv_ClickedObjekt == contract) {
 				d2_RunAlchemyDialog(a);
 			}
 		}

@@ -1,14 +1,15 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 
 int io_ReadRegistryString(int, const char*, char*);
 char d3_ParseGuid(char*, unsigned long*);
-
 
 /* Reads the saved display adapter and mode from the registry; returns 1
  * when both are still available. */

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 int gm_CheckEntityType(char*);
 char* gm_FindRecordById(int);
 int init_AllocateGebaeudeSceneSlot(char*);
@@ -26,13 +28,13 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 		return 0;
 	}
 	if (*(unsigned char**) (h + 0x16c) != 0) {
-		ty = ((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[**(unsigned char**) (h + 0x16c)]);
+		ty = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (h + 0x16c)]);
 		if (*ty == 4 || *ty == 0x10 || *ty == 0x13 || *ty == 0x1d || *ty == 0x1e) {
 			return 0;
 		}
 		k = h[0x180];
-		if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61
-		    || k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
+		if (k == 0x3f || k == 0x40 || k == 0x48 || k == 0x3c || k == 0x49 || k == 0x44 || k == 0x62 || k == 0x61 ||
+			k == 0x65 || k == 0x64 || k == 0x14 || k == 0x75 || k == 0x1a || k == 0x18 || k == 0xa1) {
 			return 0;
 		}
 		if (h[0x1b1] != 0) {
@@ -57,7 +59,8 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 			*out3 = 0;
 			return 1;
 		}
-	} else {
+	}
+	else {
 		if (*(char**) (h + 0x16c) != 0 && gm_CheckEntityType(*(char**) (h + 0x16c)) != 0) {
 			q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 1, 0, 0x2c);
 			if (q == 0) {
@@ -68,8 +71,8 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 			}
 			t = *(char**) (h + 0x16c);
 		}
-		if (q == 0 && *(char**) (h + 0x170) != 0
-		    && (*(char**) (h + 0x16c) == 0 || gm_CheckEntityType(*(char**) (h + 0x16c)) == 0)) {
+		if (q == 0 && *(char**) (h + 0x170) != 0 &&
+			(*(char**) (h + 0x16c) == 0 || gm_CheckEntityType(*(char**) (h + 0x16c)) == 0)) {
 			q = sim_StartEntityQueryByType(*(char**) (h + 0x170));
 			t = *(char**) (h + 0x170);
 		}
@@ -82,9 +85,11 @@ int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 		if (out3 != 0) {
 			if (gm_CheckEntityType(t) != 0) {
 				*out3 = init_AllocateGebaeudeSceneSlot(t);
-			} else if (q != 0) {
+			}
+			else if (q != 0) {
 				*out3 = init_EnsureObjektSceneContext(q);
-			} else {
+			}
+			else {
 				*out3 = -1;
 			}
 		}

@@ -22,7 +22,6 @@ typedef struct PathGrid {
 	PathNode* nodes;
 } PathGrid;
 
-
 #define ch_PathGridMask (*(int*) 0x005f7f60)
 #define ch_PathGridShift (*(int*) 0x005f7f64)
 #define ch_PathNeighborRowOffsets ((short*) 0x005f7f78)

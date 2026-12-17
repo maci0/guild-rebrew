@@ -1,8 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDE 0x0047dfe0 */
@@ -17,6 +18,7 @@ int ai_RegisterDomizilMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -34,6 +36,7 @@ int ai_RegisterDomizilMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x40;
 	strcpy(d.name, "Build Domizil");
@@ -51,6 +54,7 @@ int ai_RegisterDomizilMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -68,6 +72,7 @@ int ai_RegisterDomizilMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x41;
 	strcpy(d.name, "UseSecretRoom");
@@ -85,6 +90,7 @@ int ai_RegisterDomizilMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -102,6 +108,7 @@ int ai_RegisterDomizilMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x42;
 	strcpy(d.name, "UseCannonTower");
@@ -119,6 +126,7 @@ int ai_RegisterDomizilMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -136,6 +144,7 @@ int ai_RegisterDomizilMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x43;
 	strcpy(d.name, "BuildSculpture");
@@ -153,6 +162,7 @@ int ai_RegisterDomizilMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -170,6 +180,7 @@ int ai_RegisterDomizilMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x48;
 	strcpy(d.name, "UseAlchemistryItems");

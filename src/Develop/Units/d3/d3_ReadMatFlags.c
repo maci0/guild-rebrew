@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int pad0;
 	int pad1;
 	int idx;
@@ -8,7 +9,6 @@ typedef struct
 	int base;
 } F4dRec;
 /* SIZE 0x14 */
-
 
 /* ADDRESS: GOLDDE 0x00443880 */
 void d3_ReadMatFlags(void* stream, F4dRec* record)

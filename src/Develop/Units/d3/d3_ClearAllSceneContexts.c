@@ -49,8 +49,10 @@ void d3_ClearAllSceneContexts(void)
 	}
 }
 #else
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 /* SIZE 0x3dc */
 struct SCENE_CONTEXT_SLOT {
@@ -59,7 +61,6 @@ struct SCENE_CONTEXT_SLOT {
 };
 
 extern char tp_ch_PathGrid[];
-
 
 void d3_SelectSceneContext(int, int);
 void d3_FreeQuadtreeNode(int);
@@ -77,10 +78,10 @@ void d3_ClearAllSceneContexts(void)
 	}
 	d3_ClearSceneState();
 	for (i = 0; i < 0x2dc; i++) {
-		if (((signed char*)init_SceneContextIndices)[i] > 0) {
-			d3_SelectSceneContext(((signed char*)init_SceneContextIndices)[i], 0);
+		if (((signed char*) init_SceneContextIndices)[i] > 0) {
+			d3_SelectSceneContext(((signed char*) init_SceneContextIndices)[i], 0);
 			d3_ClearSceneState();
-			((signed char*)init_SceneContextIndices)[i] = -1;
+			((signed char*) init_SceneContextIndices)[i] = -1;
 		}
 	}
 	for (i = 0; i < 0x22; i++) {
@@ -91,9 +92,9 @@ void d3_ClearAllSceneContexts(void)
 		}
 	}
 	for (i = 0; i < 64; i++) {
-		if (((struct SCENE_CONTEXT_SLOT*)tp_ch_PathGrid)[i].p != 0) {
-			gv_Free3Fields(((struct SCENE_CONTEXT_SLOT*)tp_ch_PathGrid)[i].p);
-			((struct SCENE_CONTEXT_SLOT*)tp_ch_PathGrid)[i].p = 0;
+		if (((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p != 0) {
+			gv_Free3Fields(((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p);
+			((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p = 0;
 		}
 	}
 }

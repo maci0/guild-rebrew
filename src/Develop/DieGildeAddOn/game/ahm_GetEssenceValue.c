@@ -1,6 +1,5 @@
 extern float flt_inv_252;
 
-
 int ahm_CheckFlag(char* p);
 
 /* ADDRESS: GOLDDE 0x004d8cf0 */

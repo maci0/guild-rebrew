@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char gm_SlotTableKindView[];
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int amt_FindOfficeSlotsByKind(int, int, void*);
@@ -48,12 +52,15 @@ int gm_HandleMsg02PayOfficeHolder(int* request)
 	i = 0;
 	hit = 0;
 	for (; i < n; i++) {
-		if (hit != 0) goto found;
+		if (hit != 0) {
+			goto found;
+		}
 		rec = msg + 0xc + i * 0x18;
 		if (*(rec + 4) != 3 || *(int*) rec == 0) {
 			continue;
 		}
-		for (j = 0, s = (unsigned char*) &gm_SlotTableKindView; (int) s < ((int) &gm_SlotTableKindView + 0x65400); s += 0x21c, j++) {
+		for (j = 0, s = (unsigned char*) &gm_SlotTableKindView; (int) s < ((int) &gm_SlotTableKindView + 0x65400);
+			 s += 0x21c, j++) {
 			if (*(s + 0x166) != msg[8 + i * 0x18]) {
 				continue;
 			}
@@ -73,12 +80,15 @@ found:
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(hit->entity_index.s16);
 	v = (((double) w * d) * 0.01);
-	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
-	    hit->entity_index.u16, ent->entity_index.u16,
-	    *(msg + 8 + i * 0x18) + 0x253, v);
+	io_FormatTextBuffer(
+		buf,
+		*(unsigned short*) ((char*) request + 4) + 0x12e7,
+		hit->entity_index.u16,
+		ent->entity_index.u16,
+		*(msg + 8 + i * 0x18) + 0x253,
+		v
+	);
 	cm_RequestTransferCurrencyNoKill(*request, hit->entity_id.s32, gm_ActiveTownIndex, v);
-	he_PostEntityMessage(*((int*) ent + 1), *((int*) ent + 1), buf,
-	    0x100 < strlen(buf), 0x603, 0);
+	he_PostEntityMessage(*((int*) ent + 1), *((int*) ent + 1), buf, 0x100 < strlen(buf), 0x603, 0);
 	return 0;
-
 }

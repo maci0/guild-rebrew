@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 extern unsigned char g_slot_table[];
 float gm_GetEntityAge(int);
@@ -7,11 +9,11 @@ float gm_GetEntityHealth(void*);
 float gm_GetEntityMaxHealth(void*);
 
 /* Views of the native 0x68-byte statistics block, not new storage. */
-#define POP_STATS_BYTES ((char*)0x91b500)
-#define POP_AGE_COUNTS ((int*)(POP_STATS_BYTES + 4))
-#define POP_ELIGIBLE_FRACTION (*(float*)(POP_STATS_BYTES + 0x24))
-#define POP_HEALTH_TOTALS ((float*)(POP_STATS_BYTES + 0x28))
-#define POP_MAX_HEALTH_TOTALS ((float*)(POP_STATS_BYTES + 0x48))
+#define POP_STATS_BYTES ((char*) 0x91b500)
+#define POP_AGE_COUNTS ((int*) (POP_STATS_BYTES + 4))
+#define POP_ELIGIBLE_FRACTION (*(float*) (POP_STATS_BYTES + 0x24))
+#define POP_HEALTH_TOTALS ((float*) (POP_STATS_BYTES + 0x28))
+#define POP_MAX_HEALTH_TOTALS ((float*) (POP_STATS_BYTES + 0x48))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 

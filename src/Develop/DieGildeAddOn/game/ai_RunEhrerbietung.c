@@ -11,8 +11,9 @@ int ai_RunEhrerbietung(char* entity, char* action)
 	unsigned short* p;
 
 	p = (unsigned short*) gm_LookupEntityRecordById(*(int*) (action + 4));
-	if (p == 0)
+	if (p == 0) {
 		return 0;
+	}
 	cm_RequestChangeBits(*(int*) (entity + 4), 0x1cc, 4, 0x20, 0);
 	gm_ModifyHealth(*(int*) (entity + 4), -*(int*) (action + 0x10));
 	cm_RequestCopyEntityData(*(unsigned short*) entity, *p, *(int*) (action + 0x10) * 5, 1);

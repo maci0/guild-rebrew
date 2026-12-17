@@ -1,9 +1,9 @@
 typedef struct IUnk IUnk;
 /* SIZE 0xc */
 typedef struct IUnkVtbl {
-	long (__stdcall* QueryInterface)(IUnk*, void*, void**);
-	unsigned long (__stdcall* AddRef)(IUnk*);
-	unsigned long (__stdcall* Release)(IUnk*);
+	long(__stdcall* QueryInterface)(IUnk*, void*, void**);
+	unsigned long(__stdcall* AddRef)(IUnk*);
+	unsigned long(__stdcall* Release)(IUnk*);
 } IUnkVtbl;
 /* SIZE 0x4 */
 struct IUnk {
@@ -32,12 +32,12 @@ extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDDE 0x004346a0 */
 void d3_ReleaseTerrainSurfaces(char* o)
 {
-	Cell (*cells)[8];
+	Cell(*cells)[8];
 	int a;
 	int b;
 	int c;
 
-	cells = (Cell (*)[8]) (o + 0xa4);
+	cells = (Cell(*)[8])(o + 0xa4);
 	for (a = 0; a < 8; a++) {
 		for (b = 0; b < 8; b++) {
 			if (cells[a][b].on != 0 && cells[a][b].main != 0) {

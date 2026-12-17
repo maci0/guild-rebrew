@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 #pragma pack(push, 1)
 typedef struct {
 	char kind;
@@ -9,7 +11,9 @@ typedef struct {
 /* SIZE 0x41 */
 
 extern char* lpObjektePROT;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern double dbl_0_0025;
 extern double dbl_0_0005;
 
@@ -21,8 +25,8 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	OBJECT_PROTOTYPE* o;
 
 	w = gm_SeasonTable[a].slots[b].objekt_id;
-	o = &((OBJECT_PROTOTYPE*)lpObjektePROT)[w];
-	if ((*(char *)&o->kind) == 0x17 || (*(char *)&o->kind) == 0x25) {
+	o = &((OBJECT_PROTOTYPE*) lpObjektePROT)[w];
+	if ((*(char*) &o->kind) == 0x17 || (*(char*) &o->kind) == 0x25) {
 		return 0;
 	}
 	if (a == 0) {
@@ -52,7 +56,8 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 	}
 	for (j = 0; j < 4; j++) {
 		if (c[0x40 + j * 8] != 0) {
-			for (e = gm_StartFilteredEntitySearch(1, 5, *(unsigned char*) (c + 0x40 + j * 8)); e != 0; e = gm_FindNextFilteredEntity()) {
+			for (e = gm_StartFilteredEntitySearch(1, 5, *(unsigned char*) (c + 0x40 + j * 8)); e != 0;
+				 e = gm_FindNextFilteredEntity()) {
 				sum = (sum + *(float*) (c + 0x44 + j * 8));
 			}
 		}

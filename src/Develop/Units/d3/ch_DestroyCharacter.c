@@ -1,13 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 int d3_GetContextIndex(int);
 void d3_SelectSceneContext(int, int);
 
 void ch_FreeAuxData(char*);
 void m_FreeTracked(char*);
-
 
 /* Removes an object from the live-object table and releases its scene
  * nodes. */
@@ -19,11 +20,11 @@ int ch_DestroyCharacter(char* obj)
 	int saved;
 
 	if (obj != 0) {
-		while (((char**)ch_CharacterSlots)[i] != obj && i < 0x300) {
+		while (((char**) ch_CharacterSlots)[i] != obj && i < 0x300) {
 			i++;
 		}
 		if (i < 0x300) {
-			((char**)ch_CharacterSlots)[i] = 0;
+			((char**) ch_CharacterSlots)[i] = 0;
 			*(int*) obj = -1;
 			ch_ClearActionQueue(obj);
 			if (*(int*) (obj + 0x34) != 0) {
@@ -33,8 +34,8 @@ int ch_DestroyCharacter(char* obj)
 					saved = d3_CurrentContextIndex;
 					d3_SelectSceneContext(d3_GetContextIndex(*(int*) (obj + 0x88)), 1);
 				}
-				if (*(void (**)(char*)) (obj + 0x228) != 0) {
-					(*(void (**)(char*)) (obj + 0x228))(obj);
+				if (*(void (**)(char*))(obj + 0x228) != 0) {
+					(*(void (**)(char*))(obj + 0x228))(obj);
 				}
 				d3_DestroyObject((*(void**) (obj + 0x34)));
 				*(int*) (obj + 0x34) = 0;

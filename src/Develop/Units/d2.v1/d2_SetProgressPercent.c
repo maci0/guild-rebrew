@@ -1,9 +1,10 @@
 extern int d2_LoadingScreenFormId;
 
-
 void d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00526140 */
 void d2_SetProgressPercent(int a, int pct)

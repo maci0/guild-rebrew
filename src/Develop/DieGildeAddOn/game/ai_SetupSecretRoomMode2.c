@@ -2,12 +2,11 @@ extern char gm_ActiveTownIndex[];
 extern float flt_0_01;
 extern float flt_0_015;
 extern float flt_0_02;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 /* SIZE 0x21c */
-
-
 
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
@@ -34,7 +33,7 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 		if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 			return 0;
 		}
-		target = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(unsigned short) idx]);
+		target = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]);
 	}
 	n = amt_GetRoleLevel(target->role_flags[1]) / 3 + 2;
 	thr[0] = (float) n;
@@ -42,11 +41,14 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 	thr[2] = ((float) n * 2);
 	if (*(int*) (actor + 0x194) >= thr[2]) {
 		n = 2;
-	} else if (*(int*) (actor + 0x194) >= thr[1]) {
+	}
+	else if (*(int*) (actor + 0x194) >= thr[1]) {
 		n = 1;
-	} else if (*(int*) (actor + 0x194) >= thr[0]) {
+	}
+	else if (*(int*) (actor + 0x194) >= thr[0]) {
 		n = 0;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	gm_SumQueryEntryValues(*(int*) (actor + 0x178), *(char*) &gm_ActiveTownIndex);
@@ -57,11 +59,14 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 	tot[2] = ((float) total * *&flt_0_02);
 	if (total >= thr[2]) {
 		nv = 2;
-	} else if (total >= thr[1]) {
+	}
+	else if (total >= thr[1]) {
 		nv = 1;
-	} else if (total >= thr[0]) {
+	}
+	else if (total >= thr[0]) {
 		nv = 0;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	if (nv >= n) {

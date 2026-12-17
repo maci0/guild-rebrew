@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x00461080 */
 void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress)

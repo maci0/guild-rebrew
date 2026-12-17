@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_StartFilteredEntitySearch(int, ...);
@@ -11,7 +13,9 @@ int gm_CheckEntityType(char*);
 int gm_IsWarehouse(char*);
 unsigned short gm_RandomMod(unsigned short);
 void d3_TransformPoint(char*, char*, float*);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005528f0 */
 void he_StartFireEvent(char* u)
@@ -29,8 +33,9 @@ void he_StartFireEvent(char* u)
 	n = 0;
 	m = 1;
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
-		t = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) e];
-		if (gm_CheckEntityType(e) == 0 && gm_IsWarehouse(e) == 0 && *(char**) (e + 0x61) != 0 && ((char)(((BUILDING_PROTOTYPE*)t)->category)) != 3) {
+		t = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e];
+		if (gm_CheckEntityType(e) == 0 && gm_IsWarehouse(e) == 0 && *(char**) (e + 0x61) != 0 &&
+			((char) (((BUILDING_PROTOTYPE*) t)->category)) != 3) {
 			list[n++] = e;
 		}
 	}
@@ -40,7 +45,8 @@ void he_StartFireEvent(char* u)
 	if (*(int*) (u + 0xac) == -1) {
 		pick = list[gm_RandomMod(n)];
 		*(int*) (u + 0xac) = *(int*) (pick + 1);
-	} else {
+	}
+	else {
 		pick = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0xac));
 	}
 	for (i = 0; i < n && m < 0x10; i++) {

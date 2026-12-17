@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 #pragma intrinsic(memset)
 
 #pragma pack(push, 1)
@@ -17,13 +19,19 @@ typedef struct {
 } Kind5bfd;
 /* SIZE 0x14 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
+/* clang-format off */
 #include "Develop/Units/d2.v1/crime_description.h"
+/* clang-format on */
 extern char str_privillegien_Beweise_Details[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
 void d2_SortCrimeRecordsByKind(int n, Rec5bfd* arr);
@@ -33,8 +41,10 @@ void d2_SetForm(int, int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowWrappedText(int, int, int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
@@ -61,7 +71,7 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 		return;
 	}
 	for (i = 0; i < n; i++) {
-		recs[i] = ((Rec5bfd*)cm_CrimeRecords)[list[i]];
+		recs[i] = ((Rec5bfd*) cm_CrimeRecords)[list[i]];
 	}
 	d2_SortCrimeRecordsByKind(n, recs);
 	h = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);

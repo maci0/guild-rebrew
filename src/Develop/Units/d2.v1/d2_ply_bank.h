@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0x20 */
 typedef struct D2_PLY_BANK {
-    unsigned int f_0; /* +0x000 */
-    union { /* +0x004 */
-        short s16;
-        unsigned short u16;
-    } f_4;
-    unsigned short f_6; /* +0x006 */
-    unsigned short f_8; /* +0x008 */
-    unsigned char pad_a[0xa]; /* +0x00a */
-    unsigned char f_14; /* +0x014 */
-    unsigned char pad_15[0x1]; /* +0x015 */
-    unsigned short f_16; /* +0x016 */
-    int f_18; /* +0x018 */
-    int f_1c; /* +0x01c */
+	unsigned int f_0; /* +0x000 */
+	union {           /* +0x004 */
+		short s16;
+		unsigned short u16;
+	} f_4;
+	unsigned short f_6;        /* +0x006 */
+	unsigned short f_8;        /* +0x008 */
+	unsigned char pad_a[0xa];  /* +0x00a */
+	unsigned char f_14;        /* +0x014 */
+	unsigned char pad_15[0x1]; /* +0x015 */
+	unsigned short f_16;       /* +0x016 */
+	int f_18;                  /* +0x018 */
+	int f_1c;                  /* +0x01c */
 } D2_PLY_BANK;
 #pragma pack(pop)
 

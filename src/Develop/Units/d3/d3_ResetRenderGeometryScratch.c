@@ -22,20 +22,20 @@ extern float g_fb95d4;
 /* ADDRESS: GOLD 0x00455620 */
 void d3_ResetRenderGeometryScratch(void)
 {
-    g_fb98f4 = 0xfb9280;
-    g_fb9594 = 0;
-    g_fb98f8 = 0;
-    g_fb9598 = 0xfb95e0;
-    g_fb95a0 = 0;
-    g_fb95a4 = 0;
-    g_fb95a8 = 1.0f;
-    g_fb95ac = 1.0f;
-    g_fb95b0 = 0;
-    g_fb95b4 = 1.0f;
-    g_fb95c0 = 0;
-    g_fb95c4 = 0;
-    g_fb95c8 = 1.0f;
-    g_fb95cc = 0;
-    g_fb95d0 = 1.0f;
-    g_fb95d4 = 1.0f;
+	g_fb98f4 = 0xfb9280;
+	g_fb9594 = 0;
+	g_fb98f8 = 0;
+	g_fb9598 = 0xfb95e0;
+	g_fb95a0 = 0;
+	g_fb95a4 = 0;
+	g_fb95a8 = 1.0f;
+	g_fb95ac = 1.0f;
+	g_fb95b0 = 0;
+	g_fb95b4 = 1.0f;
+	g_fb95c0 = 0;
+	g_fb95c4 = 0;
+	g_fb95c8 = 1.0f;
+	g_fb95cc = 0;
+	g_fb95d0 = 1.0f;
+	g_fb95d4 = 1.0f;
 }

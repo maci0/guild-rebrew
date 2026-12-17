@@ -1,16 +1,24 @@
+/* clang-format off */
 #include <windows.h>
 #include <string.h>
+/* clang-format on */
 
 extern char io_GameIniPath[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_Menu_CHOOSENETWORK_IP[];
 extern char io_LastKeyScancode;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(int (*)(void), int);
@@ -41,7 +49,8 @@ int d2_PromptNetworkHost(void)
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if ((d2_DialogButtonAction != -1 || io_LastKeyScancode == 0x1c) && (d2_CurrentElementId == ok || io_LastKeyScancode == 0x1c)) {
+		if ((d2_DialogButtonAction != -1 || io_LastKeyScancode == 0x1c) &&
+			(d2_CurrentElementId == ok || io_LastKeyScancode == 0x1c)) {
 			result = 1;
 			strcpy(buf, d2_GetControlValue(e));
 			strcpy(nt_IniHostName, buf);

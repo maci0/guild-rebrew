@@ -1,16 +1,22 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern float d3_UnitAxisVectors[3];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 
@@ -108,7 +114,9 @@ void d3_FocusCameraOnEntity(Ent* entity)
 	d3_SavedCameraPos[0] = q[0];
 	d3_SavedCameraPos[1] = q[1];
 	d3_SavedCameraPos[2] = q[2];
-	save = (Save*) gm_GetEntityTableEntry((char*) (((House*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
+	save = (Save*) gm_GetEntityTableEntry(
+		(char*) (((House*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
+	);
 	if (save != 0) {
 		*(int*) &save->pos[0] = *(int*) &q[0];
 		*(int*) &save->pos[1] = *(int*) &q[1];

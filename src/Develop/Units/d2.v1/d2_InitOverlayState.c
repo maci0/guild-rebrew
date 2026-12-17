@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct TexDesc {
 	int pad0;
@@ -25,8 +27,10 @@ typedef struct Tag {
 } Tag;
 /* SIZE 0xc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern char* d2_CursorShapeBank;
 extern void* d2_OverlayCursorSurface;
@@ -83,7 +87,7 @@ void d2_InitOverlayState(void)
 	d.h = 0x100;
 	OVERLAY_LARGE_SLOT.tex = OVERLAY_CREATE(&d, 3);
 	for (i = 0; i < 6; i++) {
-		((Tag*)d2_DisplayCounters)[i].id = -1;
-		((Tag*)d2_DisplayCounters)[i].val = 0;
+		((Tag*) d2_DisplayCounters)[i].id = -1;
+		((Tag*) d2_DisplayCounters)[i].val = 0;
 	}
 }

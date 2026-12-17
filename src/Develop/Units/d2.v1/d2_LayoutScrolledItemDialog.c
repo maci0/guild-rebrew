@@ -1,10 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
-
+/* clang-format on */
 
 /* SIZE 0x3c4 */
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x10];
 	int x10;
 	int x14;
@@ -15,9 +15,11 @@ typedef struct
 } Item;
 /* SIZE 0x38 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int g_14aadc0[];
 
 int d2_ClearAndScrollSubform(int, int, int);

@@ -1,8 +1,10 @@
 extern char str_d3_CloneObject[15];
 extern char str_d3_CloneObject_lightinfo[26];
 #ifdef REBREW_GOLD
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 typedef struct V8 {
 	float v[8];
@@ -27,7 +29,6 @@ typedef struct Obj {
 	char pad1f0[0x210 - 0x1f0];
 	unsigned char flags[0x18];
 } Obj;
-
 
 void d3_InitSceneObject(char* o);
 void d3_AddObjectDrawData(char* o);
@@ -144,7 +145,9 @@ char* d3_CloneObject(char* object)
 }
 
 #else
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct V8 {
 	float v[8];
@@ -188,43 +191,44 @@ Obj* d3_CloneObject(Obj* src)
 
 	r = 0;
 	if (src) {
-	o = m_alloc(0x228, "d3:CloneObject");
-	if (*(int*) ((char*) src + 0x218) >= 5) {
-		o->light = m_alloc(0x1ac, "d3:CloneObject(lightinfo)");
-	}
-	d3_InitSceneObject(o);
-	strcpy(o->name, src->name);
-	strcat(o->name, "_");
-	o->a.v[0] = src->a.v[0];
-	o->a.v[1] = src->a.v[1];
-	o->a.v[2] = src->a.v[2];
-	o->a.v[3] = src->a.v[3];
-	o->a.v[4] = src->a.v[4];
-	o->a.v[5] = src->a.v[5];
-	o->a.v[6] = src->a.v[6];
-	o->a.v[7] = src->a.v[7];
-	o->c.v[0] = src->c.v[0];
-	o->c.v[1] = src->c.v[1];
-	o->c.v[2] = src->c.v[2];
-	o->c.v[3] = src->c.v[3];
-	o->c.v[4] = src->c.v[4];
-	o->c.v[5] = src->c.v[5];
-	o->b.v[0] = src->b.v[0];
-	o->b.v[1] = src->b.v[1];
-	o->b.v[2] = src->b.v[2];
-	o->b.v[3] = src->b.v[3];
-	o->b.v[4] = src->b.v[4];
-	o->b.v[5] = src->b.v[5];
-	o->f1d0 = 0;
-	o->f1cc = 0;
-	if (src->light) {
-		char* d;
-		char* s;
-		int n;
+		o = m_alloc(0x228, "d3:CloneObject");
+		if (*(int*) ((char*) src + 0x218) >= 5) {
+			o->light = m_alloc(0x1ac, "d3:CloneObject(lightinfo)");
+		}
+		d3_InitSceneObject(o);
+		strcpy(o->name, src->name);
+		strcat(o->name, "_");
+		o->a.v[0] = src->a.v[0];
+		o->a.v[1] = src->a.v[1];
+		o->a.v[2] = src->a.v[2];
+		o->a.v[3] = src->a.v[3];
+		o->a.v[4] = src->a.v[4];
+		o->a.v[5] = src->a.v[5];
+		o->a.v[6] = src->a.v[6];
+		o->a.v[7] = src->a.v[7];
+		o->c.v[0] = src->c.v[0];
+		o->c.v[1] = src->c.v[1];
+		o->c.v[2] = src->c.v[2];
+		o->c.v[3] = src->c.v[3];
+		o->c.v[4] = src->c.v[4];
+		o->c.v[5] = src->c.v[5];
+		o->b.v[0] = src->b.v[0];
+		o->b.v[1] = src->b.v[1];
+		o->b.v[2] = src->b.v[2];
+		o->b.v[3] = src->b.v[3];
+		o->b.v[4] = src->b.v[4];
+		o->b.v[5] = src->b.v[5];
+		o->f1d0 = 0;
+		o->f1cc = 0;
+		if (src->light) {
+			char* d;
+			char* s;
+			int n;
 
-		n = 0x188;
-		s = src->light;
-		d = o->light;
+			n = 0x188;
+			s = src->light;
+			d = o->light;
+			/* clang-format off */
 		__asm {
 			mov edi, d
 			mov esi, s
@@ -242,15 +246,17 @@ Obj* d3_CloneObject(Obj* src)
 			add ecx, ebx
 			rep movsb
 		}
-	}
-	{
-		char* d;
-		char* s;
-		int n;
+			/* clang-format on */
+		}
+		{
+			char* d;
+			char* s;
+			int n;
 
-		n = 0xf0;
-		s = src->body;
-		d = o->body;
+			n = 0xf0;
+			s = src->body;
+			d = o->body;
+			/* clang-format off */
 		__asm {
 			mov edi, d
 			mov esi, s
@@ -268,15 +274,17 @@ Obj* d3_CloneObject(Obj* src)
 			add ecx, ebx
 			rep movsb
 		}
-	}
-	{
-		unsigned char* d;
-		unsigned char* s;
-		int n;
+			/* clang-format on */
+		}
+		{
+			unsigned char* d;
+			unsigned char* s;
+			int n;
 
-		n = 0x14;
-		s = src->flags;
-		d = p = o->flags;
+			n = 0x14;
+			s = src->flags;
+			d = p = o->flags;
+			/* clang-format off */
 		__asm {
 			mov edi, d
 			mov esi, s
@@ -294,27 +302,28 @@ Obj* d3_CloneObject(Obj* src)
 			add ecx, ebx
 			rep movsb
 		}
-	}
-	if (src->ext) {
-		d3_AddObjectDrawData(o);
-		*(int*) (o->ext + 0x15f4) = *(int*) (src->ext + 0x15f4);
-		*(int*) (o->ext + 0x15f8) = *(int*) (src->ext + 0x15f8);
-		if (*(unsigned char*) (src->ext + 0x163c) > 0) {
-			d3_AttachCachedModelParts(o, 0, *(int*) (src->ext + 0x40c));
+			/* clang-format on */
 		}
-	}
-	{
-		unsigned char a;
-		unsigned char b;
+		if (src->ext) {
+			d3_AddObjectDrawData(o);
+			*(int*) (o->ext + 0x15f4) = *(int*) (src->ext + 0x15f4);
+			*(int*) (o->ext + 0x15f8) = *(int*) (src->ext + 0x15f8);
+			if (*(unsigned char*) (src->ext + 0x163c) > 0) {
+				d3_AttachCachedModelParts(o, 0, *(int*) (src->ext + 0x40c));
+			}
+		}
+		{
+			unsigned char a;
+			unsigned char b;
 
-		a = p[0];
-		b = o->flags[1];
-		o->flags[1] = b & 0xef;
-		p[0] = (a & 0xfc) | 4;
-	}
-	d3_SetNodePosition(o, &o->a);
-	d3_SetObjectRotation(o, &o->c);
-	r = o;
+			a = p[0];
+			b = o->flags[1];
+			o->flags[1] = b & 0xef;
+			p[0] = (a & 0xfc) | 4;
+		}
+		d3_SetNodePosition(o, &o->a);
+		d3_SetObjectRotation(o, &o->c);
+		r = o;
 	}
 	return r;
 }

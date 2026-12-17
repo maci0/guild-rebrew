@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <math.h>
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
@@ -11,7 +13,6 @@ float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
 void d3_TransformPoint(char*, char*, float*);
 void sb_SetVoicePan(void*, int);
-
 
 /* Pans a sound source by the angle between the camera's forward axis and
  * the direction to the emitting object. */
@@ -28,7 +29,7 @@ void d3_UpdateSoundSourcePan(char* src)
 		return;
 	}
 #if defined(REBREW_GOLD)
-	d3_TransposeMatrix4x4((int*)((d3_ActiveCamera) + 0x18c), (int*)m);
+	d3_TransposeMatrix4x4((int*) ((d3_ActiveCamera) + 0x18c), (int*) m);
 #else
 	D3DXMatrixTranspose(m, (float*) ((d3_ActiveCamera) + 0x18c));
 #endif

@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
+/* clang-format on */
 
 extern int hst_HistoricalEntryCount;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int ai_LoadHistoricalDfn(int*);
 
@@ -46,15 +50,17 @@ char* gm_LookupHistoricalEntry(int id, int* kind)
 
 	for (i = 0; i < hst_HistoricalEntryCount; i++) {
 		if (*(int*) ((char*) hst_HistoricalOfficeEntries + i * 0x2c) == id) {
-			if (kind != 0)
+			if (kind != 0) {
 				*kind = 0x27;
+			}
 			return (char*) hst_HistoricalOfficeEntries + i * 0x2c;
 		}
 	}
 	for (i = 0; i < hst_HistoricalRulerEntryCount; i++) {
 		if (*(int*) ((char*) hst_HistoricalRulerEntries + i * 0x2c) == id) {
-			if (kind != 0)
+			if (kind != 0) {
 				*kind = 0x26;
+			}
 			return (char*) hst_HistoricalRulerEntries + i * 0x2c;
 		}
 	}

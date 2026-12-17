@@ -9,7 +9,7 @@ int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
 	int c;
 	int rec;
 
-	rec = ((int*)tp_ch_PathGrid)[id * 247];
+	rec = ((int*) tp_ch_PathGrid)[id * 247];
 	if (rec != 0 && d3sm_3D2SuperMap(rec, key, &a, &b, &c)) {
 		return ch_MarkGridDiamond(a, b, id, x, y);
 	}

@@ -1,7 +1,8 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char pad000[0x10];
 	int w;
 	char pad014[0x134 - 0x14];
@@ -14,16 +15,19 @@ typedef struct
 } D2_TEXTID_FIELD;
 /* SIZE 0x160 */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_TEXTID_FIELD_ENT;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern UI_FIELD d2_UiFields[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 int d2_MeasureTextWidth(char* s, int font);
 
@@ -36,8 +40,8 @@ void d2_SetFieldTextId(int fld, int str)
 	char* cur;
 	int len;
 
-	f = &((D2_TEXTID_FIELD*)d2_UiFields)[fld];
-	e = (char*) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[f->ent].parent);
+	f = &((D2_TEXTID_FIELD*) d2_UiFields)[fld];
+	e = (char*) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[f->ent].parent);
 	if (e == 0) {
 		return;
 	}
@@ -53,5 +57,5 @@ void d2_SetFieldTextId(int fld, int str)
 	memmove(f->cur + len, f->cur, strlen(*(char**) (e + 0x3c)) - (f->cur - *(char**) (e + 0x3c)) + 1);
 	memcpy(f->cur, txt_TextEntries[str], f->len);
 	f->w = d2_MeasureTextWidth(txt_TextEntries[str], f->font);
-	(*&((D2_CONTROL_TL*)d2_Controls)[f->ent].width) = f->w;
+	(*&((D2_CONTROL_TL*) d2_Controls)[f->ent].width) = f->w;
 }

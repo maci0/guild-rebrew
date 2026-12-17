@@ -57,14 +57,15 @@ typedef struct {
 	int x3d8;
 } Level;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char d3_SceneObjectHeadSentinel;
 extern char g_1040960[];
 
 Ent* d3_SpawnObject(int, const char*);
 void d3_SetNodePosition(Ent*, Vec3*);
 void d3_SetObjectRotation(Ent*, Vec3*);
-
 
 /* ADDRESS: GOLDTL 0x00443030 */
 /* ADDRESS: GOLDDE 0x0043b480 */
@@ -131,6 +132,7 @@ char d3_InitSceneLevel(Level* lv)
 		 * found; recorded C copy probes did not emit the prelude
 		 * (archived docs/codegen-walls.md section 6b).
 		 */
+		/* clang-format off */
 		__asm {
 			mov edi, d
 			mov esi, s
@@ -148,6 +150,7 @@ char d3_InitSceneLevel(Level* lv)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	lv->x3cc = 4;
 	lv->x3d0 = 0xf;

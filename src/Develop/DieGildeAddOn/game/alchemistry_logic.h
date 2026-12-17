@@ -5,7 +5,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src);
 int* ahm_FindRecipeSlotImpl(char* entity, int key);
 
 #ifndef REBREW_SERVER
-int ahm_AccumulateClampedValue(void *a, void *b);
+int ahm_AccumulateClampedValue(void* a, void* b);
 #endif
 
 #ifndef REBREW_SERVER

@@ -1,46 +1,53 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 #pragma intrinsic(memcpy)
 
 /* Entity record handed to the production planner (fields used here only). */
 typedef struct {
 	char pad0[0x16c];
-	int root;			/* +0x16c, production building object */
+	int root; /* +0x16c, production building object */
 	char pad170[0x44];
-	int flags;			/* +0x1b4 */
+	int flags; /* +0x1b4 */
 	char pad1b8[4];
-	unsigned short item;		/* +0x1bc */
+	unsigned short item; /* +0x1bc */
 } AI_MASTER_ENTITY;
 
 /* SIZE 0x58, production entry */
+/* clang-format off */
 #include "production_goods.h"
-
+/* clang-format on */
 
 /* SIZE 0x40, resource entry */
 typedef struct {
-	int id;				/* +0x00 */
+	int id; /* +0x00 */
 	char pad04[0x34];
-	int flags;			/* +0x38 */
+	int flags; /* +0x38 */
 } Res483f20;
 
 /* Start request handed to ai_DispatchMeisterAction. */
 typedef struct {
-	int kind;			/* +0x00 */
-	int ent;			/* +0x04 */
-	int entry;			/* +0x08 */
+	int kind;  /* +0x00 */
+	int ent;   /* +0x04 */
+	int entry; /* +0x08 */
 } AI_MEISTER_PLAN;
 
-extern char* lpObjektePROT;			/* entity type table, entry stride 0x41 */
+extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
-extern int ai_ProductionGoodsCount;			/* production entry count */
-extern char g_100b0c4[];		/* resource entry table, stride 0x40 */
-extern int ai_ResourceCount;			/* resource entry count */
+extern int ai_ProductionGoodsCount; /* production entry count */
+extern char g_100b0c4[];            /* resource entry table, stride 0x40 */
+extern int ai_ResourceCount;        /* resource entry count */
 extern char g_100b0e8[];
-extern LightState ai_MeisterDebugState;			/* owner production building */
+extern LightState ai_MeisterDebugState; /* owner production building */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -62,14 +69,16 @@ int gm_RandomMod(int);
 void ai_RequestProductionGoods(void*);
 void ai_PlanResourceRestock(AI_MASTER_ENTITY*, void*);
 void ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
 void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
 void ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
 int wsprintfA(char*, char*, ...);
 
-#define type_entry(id) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(id)]))
-#define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
+#define type_entry(id) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)]))
+#define slot_at(id) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
 
 #if defined(REBREW_GOLD)
 #define WORKSHOP_GOODS_END 0xf89540
@@ -104,7 +113,7 @@ int wsprintfA(char*, char*, ...);
 #endif
 
 /* Runs the start preconditions and returns ai_CanProduceGood's answer. */
-static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCTION_GOODS_RECORD* p, int human)
+__inline static int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCTION_GOODS_RECORD* p, int human)
 {
 	char* type;
 	void* obj;
@@ -123,7 +132,7 @@ static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCT
 	if (rec->f_1c.u8[1] < p->min_2) {
 		return 0;
 	}
-	if (((OBJECT_PROTOTYPE *)type)->value_036 > p->capacity) {
+	if (((OBJECT_PROTOTYPE*) type)->value_036 > p->capacity) {
 		return 0;
 	}
 	obj = gm_FindCityItemHolder(p->goods_id);
@@ -131,13 +140,13 @@ static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCT
 		return 0;
 	}
 	amount = gm_eval_SlotVoll(obj, p->goods_id, 1000000);
-	if (amount < ((OBJECT_PROTOTYPE *)type_entry(p->goods_id))->value_036 + p->stock) {
+	if (amount < ((OBJECT_PROTOTYPE*) type_entry(p->goods_id))->value_036 + p->stock) {
 		return 0;
 	}
 	return ai_CanProduceGood(e, p, human);
 }
 
-static __inline void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECORD* p, char* fmt, char* msg)
+__inline static void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECORD* p, char* fmt, char* msg)
 {
 	p->flags |= 8;
 	ai_PlanGoodIngredients(e, p);

@@ -1,33 +1,43 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 typedef struct {
-	int f0;			/* +0x00 */
-	unsigned char b4;	/* +0x04 */
+	int f0;           /* +0x00 */
+	unsigned char b4; /* +0x04 */
 	char pad5[3];
-	int f8;			/* +0x08 */
-	int fc;			/* +0x0c */
+	int f8; /* +0x08 */
+	int fc; /* +0x0c */
 	char pad10[0x18];
-	pos14_7f4c00 pos28;	/* +0x28 */
-	unsigned char b36;	/* +0x36 */
+	pos14_7f4c00 pos28; /* +0x28 */
+	unsigned char b36;  /* +0x36 */
 	char pad37[0x21];
-	int f58;		/* +0x58 */
-	int f5c;		/* +0x5c */
+	int f58; /* +0x58 */
+	int f5c; /* +0x5c */
 	char pad60[8];
-	int f68;		/* +0x68 */
-	int f6c;		/* +0x6c */
+	int f68; /* +0x68 */
+	int f6c; /* +0x6c */
 	char pad70[0x88];
 } Msg_59d380;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern int g_14abd04;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aa4b8[];
 
 extern char* he_StartHandlungSearch(int, int, int);
@@ -44,7 +54,6 @@ extern int d2_GetWindowListItem(int, int, int);
 extern void cm_SendCopyEntityData(Msg_59d380*);
 extern int main_RunFrameLoop(void*, int);
 extern void d2_DestroyForm(int);
-
 
 /* Oeffnet den Jahrmarkt-Dialog eines Objekts, bietet seine zwei Eintraege an
  * und schickt beim Anklicken das Nachrichtenpaket 0x62. */
@@ -75,7 +84,7 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 		event = he_fn_Handlung();
 	}
 	for (i = 0; i < 0x300; i++) {
-		if ((char)((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_17c[12] != 0) {
+		if ((char) ((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_17c[12] != 0) {
 			break;
 		}
 	}
@@ -107,10 +116,11 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 			d3snd_PlayWorkerOrderVoice();
 			message.b4 = 0x62;
 			slot = gm_LocalPlayerSlot;
-			message.f8 = ((ENTITY_RECORD*)gm_EntitySlotTable)[slot].entity_id;
+			message.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[slot].entity_id;
 			if (d2_VisitedBuilding != 0) {
 				message.fc = *(int*) (d2_VisitedBuilding + 1);
-			} else {
+			}
+			else {
 				message.fc = *(int*) (d2_InteriorBuilding + 1);
 			}
 			message.pos28 = gm_GameTime;
@@ -118,12 +128,14 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 			message.f5c = *(int*) (object + 1);
 			if (d2_VisitedBuilding != 0) {
 				message.f68 = *(int*) (d2_VisitedBuilding + 1);
-			} else {
+			}
+			else {
 				message.f68 = *(int*) (d2_InteriorBuilding + 1);
 			}
 			if (sv_SelectedBuilding != 0) {
 				message.f6c = *(int*) (sv_SelectedBuilding + 2);
-			} else {
+			}
+			else {
 				message.f6c = -1;
 			}
 			for (i = 0; i < 0x20; i++) {
@@ -135,7 +147,8 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 			cm_SendCopyEntityData(&message);
 			d2_DialogCloseRequested = 1;
 			sv_ClearObjectSelection();
-		} else if (d2_CurrentElementId == item2) {
+		}
+		else if (d2_CurrentElementId == item2) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_RunRaeuberlagerTargetDialog, 0x677c7) != 0);

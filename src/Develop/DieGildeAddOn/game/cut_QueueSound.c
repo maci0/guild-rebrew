@@ -4,7 +4,8 @@ extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e32d0 */
 int cut_QueueSound(void)
 {
-	if (cut_SkipMode != 0)
+	if (cut_SkipMode != 0) {
 		return 0;
+	}
 	return d3snd_QueueSound();
 }

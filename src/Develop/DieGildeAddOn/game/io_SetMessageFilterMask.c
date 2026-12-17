@@ -4,7 +4,8 @@ void io_SetMessageFilterMask(int mask, int on)
 {
 	if (on) {
 		main_MessageFilterMask |= mask;
-	} else {
+	}
+	else {
 		main_MessageFilterMask &= ~mask;
 	}
 }

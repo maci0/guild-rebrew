@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 #pragma pack(push, 2)
 typedef struct BmpFileHeader {
@@ -31,8 +33,9 @@ typedef struct BmpInfo {
 } BmpInfo;
 /* SIZE 0x2c */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/rgb.h"
-
+/* clang-format on */
 
 /* Writes a top-down 24-bit BMP from w*h RGB pixels (rows of at most 1024).
  * The inventory entry also holds a second function at 0x475e20 (279 bytes). */

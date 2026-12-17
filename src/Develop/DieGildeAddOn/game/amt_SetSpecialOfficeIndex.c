@@ -4,7 +4,7 @@ extern int amt_SelectedSpecialOfficeIdx; /* 0x006f0720 */
 /* ADDRESS: GOLD 0x004ad1b0 */
 void amt_SetSpecialOfficeIndex(int value)
 {
-    amt_SelectedSpecialOfficeIdx = value;
+	amt_SelectedSpecialOfficeIdx = value;
 }
 #else
 #if defined(REBREW_GOLDDE)

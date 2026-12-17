@@ -1,15 +1,15 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
 
 #include <string.h>
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -28,8 +28,7 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0x180];
@@ -38,10 +37,14 @@ typedef struct
 } Player;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ab348[];
 
 int d2_ShowModalMessageBox(int, int);
@@ -70,7 +73,7 @@ int d2_ConfirmPatrol(int unused, char* str)
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Player*)gm_EntitySlotTable)[i].x188 != 0) {
+		if (((Player*) gm_EntitySlotTable)[i].x188 != 0) {
 			break;
 		}
 	}
@@ -93,7 +96,7 @@ int d2_ConfirmPatrol(int unused, char* str)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
 				pkt.type = 0x65;
-				pkt.x8 = ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
+				pkt.x8 = ((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
 				pkt.xc = *(int*) (d2_VisitedBuilding + 1);
 				pkt.name = (*&gm_GameTime);
 				pkt.x36 = 2;
@@ -108,8 +111,8 @@ int d2_ConfirmPatrol(int unused, char* str)
 					if (n >= 6) {
 						break;
 					}
-					if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
-						pkt.ids[n] = ((Player**)ch_ContextCharacters)[i]->x4;
+					if (((Player**) ch_ContextCharacters)[i] != 0 && ((Player**) ch_ContextCharacters)[i]->x188 != 0) {
+						pkt.ids[n] = ((Player**) ch_ContextCharacters)[i]->x4;
 						n++;
 					}
 				}

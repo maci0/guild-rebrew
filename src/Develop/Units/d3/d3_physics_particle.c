@@ -40,7 +40,6 @@ extern volatile int gm_GameTicks;
 
 V4* d3_GetDefaultParticleColor(void);
 
-
 /* ADDRESS: GOLDTL 0x005e8de0 */
 /* ADDRESS: GOLDDE 0x005ca090 */
 int d3_CalcParticleSphereMass(float a, float b, float* out)
@@ -58,7 +57,6 @@ int d3_CalcParticleSphereMass(float a, float b, float* out)
 	out[4] = out[3] * a;
 	return 1;
 }
-
 
 /* ADDRESS: GOLDTL 0x005e8e80 */
 /* ADDRESS: GOLDDE 0x005ca130 */

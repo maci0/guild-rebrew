@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	int id;
 	int f4;
@@ -11,7 +13,6 @@ typedef struct {
 	int f28;
 } ent2c;
 /* SIZE 0x2c */
-
 
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
@@ -29,15 +30,18 @@ int gm_IssueEscapeOrder(char* rec, char* e, char* obj)
 	int y;
 	int z;
 
-	h = *(int*) (((char*)d3_ActiveScene) + 0xb0);
-	if (obj == 0 || e == 0 || rec == 0)
+	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
+	if (obj == 0 || e == 0 || rec == 0) {
 		return -1;
+	}
 	d3_TransformPoint(obj, obj + 0x4c, v);
-	if (d3sm_3D2SuperMap(h, v, &x, &y, &z) == 0)
+	if (d3sm_3D2SuperMap(h, v, &x, &y, &z) == 0) {
 		return -1;
+	}
 	r = gm_FindOrCreateEntitySlot(rec, e);
-	if (r == 0)
+	if (r == 0) {
 		return -1;
+	}
 	r->fc = 0;
 	l = *r;
 	l.id = *(int*) (e + 4);

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern int g_5fcc70;
 extern int g_5fcc6c;
@@ -13,8 +15,7 @@ void d3_InitSineTable(int param_1, int param_2)
 {
 	int i;
 
-	for (i = 0; i < 0x400; i++)
-	{
+	for (i = 0; i < 0x400; i++) {
 		g_fb993c[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
@@ -30,10 +31,10 @@ int d3_ResetGeometryScratchState(void)
 {
 	int zero = 0;
 
-	*(int *) 0x5fcc6c = zero;
-	*(int *) 0x5fcc70 = zero;
-	*(int *) 0x633b0c = zero;
-	*(int *) 0x633b08 = zero;
+	*(int*) 0x5fcc6c = zero;
+	*(int*) 0x5fcc70 = zero;
+	*(int*) 0x633b0c = zero;
+	*(int*) 0x633b08 = zero;
 	LightingUpdateCount = zero;
 	return zero;
 }

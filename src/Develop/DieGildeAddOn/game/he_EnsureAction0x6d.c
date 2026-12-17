@@ -1,12 +1,12 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 
 #pragma pack(2)
 /* SIZE 0xe */
 
-
 #pragma pack()
-
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -24,10 +24,12 @@ struct ACTION_MSG {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 int he_StartHandlungSearch(int, int, int);
 void cm_SendCopyEntityData(struct ACTION_MSG*);
@@ -42,7 +44,7 @@ void he_EnsureAction0x6d(void)
 		m.b4 = 0x6d;
 		m.fc = -1;
 		m.b36 = 2;
-		m.f8 = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+		m.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		m.pos = (*&gm_GameTime);
 		cm_SendCopyEntityData(&m);
 	}

@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 unsigned char* gm_LookupEntityRecordById(int id);
 void io_FormatTextBuffer(void*, int, ...);
@@ -20,8 +21,9 @@ int he_HandleDivorceRequest(unsigned char* entity, int* request)
 		return 1;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].class_166 != 0x12 ||
-			((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].class_166 <= 0x15)) {
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].class_166 != 0x12 ||
+			 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].class_166 <= 0x15)) {
 			break;
 		}
 	}

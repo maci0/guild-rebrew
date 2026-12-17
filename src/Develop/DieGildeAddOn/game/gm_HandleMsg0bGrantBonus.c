@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern double dbl_2_0;
 extern char gm_ActiveTownIndex[];
 
-
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 unsigned short gm_RandomMod(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 void io_FormatTextBuffer(void*, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
@@ -25,11 +28,9 @@ int gm_HandleMsg0bGrantBonus(void* request)
 	}
 	v = gm_RandomMod(3);
 	d = (double) v + *&dbl_2_0;
-	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) *
-	    (1.0 / 120.0));
+	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * (1.0 / 120.0));
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, *(char*) &gm_ActiveTownIndex, n);
-	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,
-	    strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

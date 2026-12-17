@@ -1,8 +1,7 @@
 extern char d3_Direct3DDevice8[];
 extern void* d2_BackdropSurface;
 
-
-typedef void (__stdcall* D2_CLEAR_SCREEN_FN)(void*, int, int, int, int, float, int);
+typedef void(__stdcall* D2_CLEAR_SCREEN_FN)(void*, int, int, int, int, float, int);
 
 void d2_ClearBackdropResource(void);
 

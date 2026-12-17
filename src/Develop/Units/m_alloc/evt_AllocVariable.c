@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memset)
 
@@ -37,13 +39,16 @@ int evt_AllocVariable(char* obj, int type, int count)
 		size = 4;
 	}
 	else {
+		/* clang-format off */
 		__asm {
 			int 3
 		}
+		/* clang-format on */
 	}
 	rec = (EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108));
 	rec->type_word = (rec->type_word ^ type) & 0xf ^ rec->type_word;
-	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data = m_alloc(size * count, str_evt_var);
+	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data =
+		m_alloc(size * count, str_evt_var);
 	memset(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data, 0, size * count);
 	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->element_count = count;
 	return *(int*) (obj + 0x108) + (*(int*) (obj + 0x114))++ * 0x30;

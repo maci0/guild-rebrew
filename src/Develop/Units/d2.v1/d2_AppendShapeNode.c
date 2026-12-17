@@ -17,7 +17,6 @@ typedef struct {
 } D2_SHAPE_BANK;
 /* SIZE 0x1c */
 
-
 /* ADDRESS: GOLDTL 0x0047ac20 */
 /* ADDRESS: GOLDDE 0x00469c10 */
 void d2_AppendShapeNode(D2_SHAPE_NODE* n, D2_SHAPE_BANK* l)
@@ -25,7 +24,8 @@ void d2_AppendShapeNode(D2_SHAPE_NODE* n, D2_SHAPE_BANK* l)
 	int i;
 
 	l->nodes[l->count] = n;
-	for (i = 0; i < n->count; i++)
+	for (i = 0; i < n->count; i++) {
 		n->items[i]->refs++;
+	}
 	l->count++;
 }

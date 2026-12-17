@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int sprintf(char* buf, char* fmt, ...);
 

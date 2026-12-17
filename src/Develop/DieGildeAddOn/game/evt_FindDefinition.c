@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x14c */
 typedef struct {
@@ -13,7 +15,6 @@ typedef struct {
 	int count;
 } Script;
 
-
 /* ADDRESS: GOLDDE 0x00420d80 */
 Def* evt_FindDefinition(Script* s, const char* name)
 {
@@ -23,7 +24,7 @@ Def* evt_FindDefinition(Script* s, const char* name)
 	int i;
 	int n;
 
-	o = ((Script*)evt_MemberScopeScript);
+	o = ((Script*) evt_MemberScopeScript);
 	if (o == 0) {
 		o = s;
 	}

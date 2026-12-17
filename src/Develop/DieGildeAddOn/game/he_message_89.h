@@ -5,12 +5,12 @@
 #pragma pack(push, 1)
 /* SIZE 0xf8 */
 typedef struct HE_MESSAGE_89 {
-    unsigned char pad_0[0x58]; /* +0x000 */
-    int f_58; /* +0x058 */
-    int f_5c; /* +0x05c */
-    int f_60; /* +0x060 */
-    int f_64; /* +0x064 */
-    unsigned char pad_68[0x90]; /* +0x068 */
+	unsigned char pad_0[0x58];  /* +0x000 */
+	int f_58;                   /* +0x058 */
+	int f_5c;                   /* +0x05c */
+	int f_60;                   /* +0x060 */
+	int f_64;                   /* +0x064 */
+	unsigned char pad_68[0x90]; /* +0x068 */
 } HE_MESSAGE_89;
 #pragma pack(pop)
 

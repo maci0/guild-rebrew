@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004315c0 */
 /* ADDRESS: GOLDDE 0x0042acd0 */
@@ -30,7 +32,9 @@ char d3_BindAnimTrackNodes(char* obj)
 			i = 0;
 			ent = elem + 0x40;
 			do {
-				if (i >= *(int*) (elem + 0x144)) break;
+				if (i >= *(int*) (elem + 0x144)) {
+					break;
+				}
 				for (node = *(char**) (obj + 0x200); node != 0; node = *(char**) (node + 0x1f4)) {
 					if (strcmp((char*) (*(int*) (node + 0x1ec) + 0xb4), ent) == 0) {
 						*(n + rec) = i;

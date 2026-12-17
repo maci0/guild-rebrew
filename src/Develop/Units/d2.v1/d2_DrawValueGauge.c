@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/shp_shape_header.h"
+/* clang-format on */
 extern char str_fmt_i_pct[5];
 extern char str_fmt_i[3];
 /*
@@ -68,7 +70,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	char* fmt;
 	char buf[512];
 	char numBuf[32];
-	typedef void (* BlitSubFn)(int, int, int, int, int, int, int, void*);
+	typedef void (*BlitSubFn)(int, int, int, int, int, int, int, void*);
 
 	surface = (void*) surfaceArg;
 	hoverA = 0;
@@ -85,36 +87,61 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	minVal = elem[0x20];
 	maxVal = elem[0x21];
 	range = maxVal - minVal;
-	if (range <= 0) range = 1;
+	if (range <= 0) {
+		range = 1;
+	}
 	fLen = barLen;
 	fillPx = ((double) (curVal - minVal) * ((double) fLen / (double) range));
 	markPx = ((double) (elem[0x24] - minVal) * ((double) fLen / (double) range));
-	if (fillPx > 0.0f && fillPx < 1.0f) fillPx = 1.0f;
-	if (markPx > 0.0f && markPx < 1.0f) markPx = 1.0f;
+	if (fillPx > 0.0f && fillPx < 1.0f) {
+		fillPx = 1.0f;
+	}
+	if (markPx > 0.0f && markPx < 1.0f) {
+		markPx = 1.0f;
+	}
 	if ((flags & 2) == 0) {
 		if (flags & 1) {
 			rem = (double) fLen - (double) fillPx;
 			if (rem > 0.0 && (flags & 8) == 0) {
 				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
-				((BlitSubFn) 0x479470)(w, 0, w, ((double) (float) rem + 1.0 + 1.5), elem[0x26],
+				((BlitSubFn) 0x479470)(
+					w,
+					0,
+					w,
+					((double) (float) rem + 1.0 + 1.5),
+					elem[0x26],
 					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
-					(int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9], surface);
+					(int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9],
+					surface
+				);
 			}
 			if ((flags & 0x10) && markPx > 0.0f) {
 				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
-				((BlitSubFn) 0x479470)(w * 2, (((double) fLen - (double) markPx) + 1.0 + 0.5),
-					w, ((double) markPx + 1.5), elem[0x26],
+				((BlitSubFn) 0x479470)(
+					w * 2,
+					(((double) fLen - (double) markPx) + 1.0 + 0.5),
+					w,
+					((double) markPx + 1.5),
+					elem[0x26],
 					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
-					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) markPx) - (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) + 0.5), surface);
+					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) markPx) -
+					  (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) +
+					 0.5),
+					surface
+				);
 			}
 			if (fillPx > 0.0f) {
 				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
-				y = ((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx) - (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) + 0.5);
+				y =
+					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx) -
+					  (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) +
+					 0.5);
 				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8];
 				h = ((double) fillPx + 1.5);
 				if (flags & 8) {
 					((BlitSubFn) 0x479470)(w, 0, w, h, elem[0x26], x, y, surface);
-				} else {
+				}
+				else {
 					((BlitSubFn) 0x479470)(0, ((double) (float) rem + 1.0 + 0.5), w, h, elem[0x26], x, y, surface);
 				}
 			}
@@ -122,19 +149,25 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				if (*(int*) 0x5fe710 == elem[0]) {
 					if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 						my = *(short*) 0xf8a676;
-					} else {
+					}
+					else {
 						my = *(int*) 0xfa5f0c;
 					}
 					y = ((short*) elem)[9];
 					if (my >= y && my < y + (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16) {
 						hoverA = 1;
-					} else if (my >= y + (int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16 && my < y + (int) ((short*) elem)[11]) {
+					}
+					else if (
+						my >= y + (int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16 &&
+						my < y + (int) ((short*) elem)[11]
+					) {
 						hoverB = 1;
 					}
 				}
 				((unsigned char*) elem)[0x2e0] = hoverA;
 				((unsigned char*) elem)[0x2e1] = hoverB;
-				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16) / 2 + (int) ((short*) elem)[8];
+				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16) / 2 +
+					(int) ((short*) elem)[8];
 				d2_DrawShapeFrame(x, ((short*) elem)[9], surface, bank, 0);
 				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16;
 				if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
@@ -148,9 +181,16 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				}
 			}
 			if ((flags & 0x48) == 0) {
-				d2_DrawShapeFrame(((short*) elem)[8],
-					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9]) - (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1)),
-					surface, bank, 3);
+				d2_DrawShapeFrame(
+					((short*) elem)[8],
+					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 +
+								(int) ((short*) elem)[9]) -
+					  (double) fillPx) -
+					 (double) (((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1)),
+					surface,
+					bank,
+					3
+				);
 			}
 			if (flags & 4) {
 				if (elem[0x19] != 0 && (flags & 8) == 0) {
@@ -172,9 +212,16 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	rem = (double) fLen - (double) fillPx;
 	if (rem > 0.0 && (flags & 8) == 0) {
 		h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
-		((BlitSubFn) 0x479470)(fillPx, h, ((double) (float) rem + 1.0), h, elem[0x26],
+		((BlitSubFn) 0x479470)(
+			fillPx,
+			h,
+			((double) (float) rem + 1.0),
+			h,
+			elem[0x26],
 			((double) ((int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (int) ((short*) elem)[8]) + (double) fillPx),
-			((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + (int) ((short*) elem)[9], surface);
+			((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + (int) ((short*) elem)[9],
+			surface
+		);
 	}
 	if (flags & 0x400) {
 		d3_PackSurfaceRgb(0xff, 0x80, 0);
@@ -183,7 +230,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			cr = (0xc4 - (int) (-24.0 * ratio));
 			cg = (int) (220.0 * ratio);
 			cb = 0;
-		} else {
+		}
+		else {
 			ratio -= 1.0;
 			cr = (0xdc - (int) (194.0 * ratio));
 			cg = (0xdc - (int) (135.0 * ratio));
@@ -194,61 +242,101 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
-					d2_WritePixel16(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
-						((short*) elem)[9] + y + ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
-						packed, surface);
+					d2_WritePixel16(
+						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[9] + y +
+							((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
+						packed,
+						surface
+					);
 				}
 			}
-		} else {
+		}
+		else {
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
-					d2_SetPixel16(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
-						((short*) elem)[9] + y + ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
-						packed, surface);
+					d2_SetPixel16(
+						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[9] + y +
+							((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
+						packed,
+						surface
+					);
 				}
 			}
 		}
-		d2_SetClipRect(((short*) elem)[8], ((int*) surface)[10], (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8] + barLen, ((int*) surface)[0xc]);
+		d2_SetClipRect(
+			((short*) elem)[8],
+			((int*) surface)[10],
+			(int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8] + barLen,
+			((int*) surface)[0xc]
+		);
 		tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 		for (k = 0; (double) (barLen / tileW) + 0.5 >= (double) k; k++) {
-			d2_DrawShapeFrame(tileW * k + ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2 + ((short*) elem)[9],
-				surface, bank, 1);
+			d2_DrawShapeFrame(
+				tileW * k + ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2 +
+					((short*) elem)[9],
+				surface,
+				bank,
+				1
+			);
 			tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
-	} else {
+	}
+	else {
 		if ((flags & 0x10) && markPx > 0.0f) {
 			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
-			((BlitSubFn) 0x479470)(0, h * 2, markPx, h, elem[0x26],
+			((BlitSubFn) 0x479470)(
+				0,
+				h * 2,
+				markPx,
+				h,
+				elem[0x26],
 				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9], surface);
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				surface
+			);
 		}
 		if (fillPx > 0.0f) {
 			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
-			((BlitSubFn) 0x479470)(0, (flags & 8) ? h : 0, fillPx, h, elem[0x26],
+			((BlitSubFn) 0x479470)(
+				0,
+				(flags & 8) ? h : 0,
+				fillPx,
+				h,
+				elem[0x26],
 				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9], surface);
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				surface
+			);
 		}
 	}
 	if ((flags & 0x20) == 0) {
 		if (*(int*) 0x5fe710 == elem[0]) {
 			if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 				mx = *(short*) 0xf8a674;
-			} else {
+			}
+			else {
 				mx = *(int*) 0xfa5f08;
 			}
 			x = ((short*) elem)[8];
 			if (mx >= x && mx < x + (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16) {
 				hoverA = 1;
-			} else if (mx >= x + (int) ((short*) elem)[10] - (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16 && mx < x + (int) ((short*) elem)[10]) {
+			}
+			else if (
+				mx >= x + (int) ((short*) elem)[10] - (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16 &&
+				mx < x + (int) ((short*) elem)[10]
+			) {
 				hoverB = 1;
 			}
 		}
 		((unsigned char*) elem)[0x2e0] = hoverA;
 		((unsigned char*) elem)[0x2e1] = hoverB;
-		y = ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 + ((short*) elem)[9];
+		y = ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 +
+			((short*) elem)[9];
 		d2_DrawShapeFrame(((short*) elem)[8], y, surface, bank, 0);
 		if (hoverA) {
 			d2_DrawShapeFrameHighlighted(((short*) elem)[8], y, surface, bank, 6);
@@ -258,42 +346,77 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			d2_DrawShapeFrame(x, y, surface, bank, 0);
 		}
 		if (hoverB) {
-			d2_DrawShapeFrameHighlighted(((short*) elem)[10] - ((SHP_SHAPE_HEADER*) e6)->f_6.u16 + ((short*) elem)[8], y, surface, bank, 7);
+			d2_DrawShapeFrameHighlighted(
+				((short*) elem)[10] - ((SHP_SHAPE_HEADER*) e6)->f_6.u16 + ((short*) elem)[8],
+				y,
+				surface,
+				bank,
+				7
+			);
 		}
 	}
 	if ((flags & 0x48) == 0) {
-		d2_DrawShapeFrame((((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1) + 0.5),
-			((short*) elem)[9], surface, bank, 3);
+		d2_DrawShapeFrame(
+			(((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+			 (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1) + 0.5),
+			((short*) elem)[9],
+			surface,
+			bank,
+			3
+		);
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (*(int*) 0x5fe73c + 1);
 		d2_SetCurrentFont(fnt);
-		px = (((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1));
+		px =
+			(((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+			 (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1));
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
 			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2);
-			d2_RenderWrappedText(px, py, ((SHP_SHAPE_HEADER*) e3)->f_6.u16, ((SHP_SHAPE_HEADER*) e3)->f_a.u16, surface, buf, 8);
-		} else {
+			d2_RenderWrappedText(
+				px,
+				py,
+				((SHP_SHAPE_HEADER*) e3)->f_6.u16,
+				((SHP_SHAPE_HEADER*) e3)->f_a.u16,
+				surface,
+				buf,
+				8
+			);
+		}
+		else {
 			py = ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
 				fmt = str_fmt_i_pct;
-			} else if (flags & 0x800) {
+			}
+			else if (flags & 0x800) {
 				val = (((double) curVal * 100.0) / (double) maxVal + 0.5);
 				fmt = str_fmt_i_pct;
-			} else {
+			}
+			else {
 				val = elem[0xb9] * curVal;
 				fmt = str_fmt_i;
 			}
 			sprintf(buf, fmt, val);
-			d2_RenderWrappedText(px, py, ((SHP_SHAPE_HEADER*) e3)->f_6.u16, ((SHP_SHAPE_HEADER*) e3)->f_a.u16, surface, buf, 8);
+			d2_RenderWrappedText(
+				px,
+				py,
+				((SHP_SHAPE_HEADER*) e3)->f_6.u16,
+				((SHP_SHAPE_HEADER*) e3)->f_a.u16,
+				surface,
+				buf,
+				8
+			);
 		}
 		d2_AddDirtyRect(px, py, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 	}
 	if (flags & 4) {
 		if (((short*) elem)[0x3a] != 0) {
 			fnt = ((short*) elem)[0x3a];
-		} else if (elem[0xc] != 0) {
+		}
+		else if (elem[0xc] != 0) {
 			fnt = *(short*) (elem[0xc] + 0x27c);
-		} else {
+		}
+		else {
 			fnt = *(int*) 0x5fe73c + 1;
 		}
 		d2_SetCurrentFont(fnt);
@@ -311,8 +434,19 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 		sprintf(numBuf, str_fmt_i, maxVal);
-		d2_DrawDefaultFontText(((short*) elem)[8] + 4 + ((short*) elem)[10], ((short*) elem)[9] - n, surface, numBuf, 0);
-		d2_AddDirtyRect(((short*) elem)[8] + 4 + ((short*) elem)[10], ((short*) elem)[9] - n, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+		d2_DrawDefaultFontText(
+			((short*) elem)[8] + 4 + ((short*) elem)[10],
+			((short*) elem)[9] - n,
+			surface,
+			numBuf,
+			0
+		);
+		d2_AddDirtyRect(
+			((short*) elem)[8] + 4 + ((short*) elem)[10],
+			((short*) elem)[9] - n,
+			*(int*) 0x6ed968,
+			*(int*) 0x6ed96c
+		);
 	}
 	if (((char*) elem)[0x9c] != 0) {
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (*(int*) 0x5fe73c + 1);
@@ -322,7 +456,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		py = ((short*) elem)[9] - 0xd;
 		if ((char) flags >= 0) {
 			textFlag = 8;
-		} else {
+		}
+		else {
 			w = d2_CalcTextWidth((char*) &elem[0x27], *(int*) 0x5fe73c);
 			py = ((short*) elem)[9];
 			px = ((short*) elem)[8] - w - 0x18;
@@ -334,23 +469,24 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	elem[0x19] = 0;
 }
 #else
-extern char* d2_Controls;			/* 0x01015ea0 element table */
-extern float flt_0_0;			/* 0x006628a8 */
-extern float flt_1_0;			/* 0x006628a0 */
-extern float flt_100_0;			/* 0x00662cf8 */
-extern int d2_FontHeight;			/* 0x01015ea4 */
-extern int d2_CurrentElementId;			/* 0x0067d370 */
-extern int d2_CurrentFont;			/* 0x0067d378 */
-extern int d2_DefaultFont;			/* 0x0067d398 */
-extern int d2_SharedTempX;			/* 0x0102d020 */
-extern int d2_SharedTempY;			/* 0x0102d024 */
-extern int d2_SliderCaptureX;			/* 0x0102d028 */
-extern int d2_MouseX;			/* 0x0100f1e8 */
+extern char* d2_Controls;       /* 0x01015ea0 element table */
+extern float flt_0_0;           /* 0x006628a8 */
+extern float flt_1_0;           /* 0x006628a0 */
+extern float flt_100_0;         /* 0x00662cf8 */
+extern int d2_FontHeight;       /* 0x01015ea4 */
+extern int d2_CurrentElementId; /* 0x0067d370 */
+extern int d2_CurrentFont;      /* 0x0067d378 */
+extern int d2_DefaultFont;      /* 0x0067d398 */
+extern int d2_SharedTempX;      /* 0x0102d020 */
+extern int d2_SharedTempY;      /* 0x0102d024 */
+extern int d2_SliderCaptureX;   /* 0x0102d028 */
+extern int d2_MouseX;           /* 0x0100f1e8 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040490 */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040494 */
 
 #include "Develop/Units/d2.v1/d2_surface.h"
-
+/* clang-format on */
 
 extern char str_67d43c[];
 extern char str_67d444[];
@@ -398,12 +534,14 @@ typedef struct {
 	char buf[0x200];
 } D2_GAUGE_DRAW_FRAME;
 
-#define GLYPH_W(p)	(*(unsigned short*) ((char*) (p) + 2))
-#define GLYPH_H(p)	(*(unsigned short*) ((char*) (p) + 6))
-#define H3		((char*) f.v1c)
-#define H6		((char*) f.v28)
-#define FLD(base, off)	(*(int*) ((char*) (base) + (off)))
+#define GLYPH_W(p) (*(unsigned short*) ((char*) (p) + 2))
+#define GLYPH_H(p) (*(unsigned short*) ((char*) (p) + 6))
+#define H3 ((char*) f.v1c)
+#define H6 ((char*) f.v28)
+#define FLD(base, off) (*(int*) ((char*) (base) + (off)))
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x00467920 */
 /* ADDRESS: GOLDDE 0x0045b2a0 */
 void d2_DrawValueGauge(int slotIndex, int surface)
@@ -476,25 +614,17 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_SharedTempX = 1;
 			}
 			if (!(*(D2_CONTROL_TL*) e).disabled) {
-				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX;
-				     f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-					    + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3)
-						    - GLYPH_H(h1)) / 2;
-					d2_DrawSpriteFromSet(x, y, surface,
-						     (char*) f.v14, 1);
+				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 				}
 			}
 			else {
-				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX;
-				     f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-					    + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3)
-						    - GLYPH_H(h1)) / 2;
-					d2_DrawDimmedSpriteFrame(x, y, (int) b,
-						     (char*) f.v14, 1);
+				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
 				}
 			}
 		}
@@ -505,121 +635,76 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (f.v20 & 0x10) {
 				if (f.wc.f > 0.0f) {
 					f.w8.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
-					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc],
-						     ((float) f.w8.i
-							    + f.wc.f),
-						     b[0xe]);
+					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], ((float) f.w8.i + f.wc.f), b[0xe]);
 					f.w8.i = GLYPH_W(h1);
-					n = (f.wc.f / (float) f.w8.i
-						   + flt_1_0);
+					n = (f.wc.f / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
-					for (f.w0.idx = 0;
-					     f.w0.idx < d2_SharedTempX;
-					     f.w0.idx++) {
-						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-						    + GLYPH_W(h1) * f.w0.idx;
-						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3)
-							    - GLYPH_H(h1)) / 2;
-						d2_DrawSpriteFromSet(x, y, (int) b,
-							     (char*) f.v14, 4);
+					for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+						d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 4);
 					}
 				}
 			}
 
 			/* 0x467ca7: bar frame of the fill run */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc],
-				     (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				     b[0xe]);
+			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24, b[0xe]);
 
 			if (f.v18 > 0.0f) {
 				/* 0x467cce: filled part, no tick offset */
 				if (!(f.v20 & 8)) {
 					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
-					d2_SetClipRect(f.wc.i, b[0xc],
-						     ((float) f.wc.i
-							    + f.v18),
-						     b[0xe]);
+					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
 					f.w8.i = GLYPH_W(h1);
-					n = (f.v18 / (float) f.w8.i
-						   + flt_1_0);
+					n = (f.v18 / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
-						for (f.w0.idx = 0;
-						     f.w0.idx < d2_SharedTempX;
-						     f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-							    + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y
-							    + (GLYPH_H(H3)
-							       - GLYPH_H(h1)) / 2;
-							d2_DrawDimmedSpriteFrame(x, y,
-								     (int) b,
-								     (char*) f.v14, 2);
+						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 2);
 						}
 					}
 					else {
-						for (f.w0.idx = 0;
-						     f.w0.idx < d2_SharedTempX;
-						     f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-							    + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y
-							    + (GLYPH_H(H3)
-							       - GLYPH_H(h1)) / 2;
-							d2_DrawSpriteFromSet(x, y,
-								     (int) b,
-								     (char*) f.v14, 2);
+						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 2);
 						}
 					}
-					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc],
-						     (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-						     b[0xe]);
+					d2_SetClipRect(
+						(*(D2_CONTROL_TL*) e).x,
+						b[0xc],
+						(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+						b[0xe]
+					);
 				}
 				/* 0x467e39: filled part with the tick offset */
 				else {
 					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
-					d2_SetClipRect(f.wc.i, b[0xc],
-						     ((float) f.wc.i
-							    + f.v18),
-						     b[0xe]);
+					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
 					f.w8.i = GLYPH_W(h1);
-					n = (f.v18 / (float) f.w8.i
-						   + flt_1_0);
+					n = (f.v18 / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
-						for (f.w0.idx = 0;
-						     f.w0.idx < d2_SharedTempX;
-						     f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-							    + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y
-							    + (GLYPH_H(H3)
-							       - GLYPH_H(h1)) / 2;
-							d2_DrawDimmedSpriteFrame(x, y,
-								     (int) b,
-								     (char*) f.v14, 1);
+						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
 						}
 					}
 					else {
-						for (f.w0.idx = 0;
-						     f.w0.idx < d2_SharedTempX;
-						     f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-							    + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y
-							    + (GLYPH_H(H3)
-							       - GLYPH_H(h1)) / 2;
-							d2_DrawSpriteFromSet(x, y,
-								     (int) b,
-								     (char*) f.v14, 1);
+						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 1);
 						}
 					}
 				}
 			}
 
 			/* 0x467f5c: closing rect of the bar frame */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc],
-				     (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) * 2 + f.v24, b[0xe]);
+			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) * 2 + f.v24, b[0xe]);
 		}
 		else {
 			/* 0x467f7d: label colour gradient */
@@ -635,52 +720,60 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				f.w0.b.v01 = 0xdc - (int) ((ratio - 1.0) * 135.0);
 				f.w0.b.v02 = (int) ((ratio - 1.0) * 0.0);
 			}
-			d2_SetActiveTextColor(f.w0.b.v00,
-				     f.w0.b.v01,
-				     f.w0.b.v02);
+			d2_SetActiveTextColor(f.w0.b.v00, f.w0.b.v01, f.w0.b.v02);
 
 			/* 0x46802e: label bitmap clipped into the bar rect */
-			n = d2_QueueTexturedQuad((*(D2_CONTROL_TL*) e).x,
-					 (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
-					 (*(D2_CONTROL_TL*) e).width, (*(D2_CONTROL_TL*) e).height, (int) d2_WhiteSurface->surface, 0);
+			n = d2_QueueTexturedQuad(
+				(*(D2_CONTROL_TL*) e).x,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
+				(*(D2_CONTROL_TL*) e).width,
+				(*(D2_CONTROL_TL*) e).height,
+				(int) d2_WhiteSurface->surface,
+				0
+			);
 			if (n) {
 				d2_SetQuadVertexColor((int*) n, 1, 1, 1);
 			}
 			f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
-			d2_SetClipRect(f.wc.i, ((int*) surface)[0xc],
-				     ((float) f.wc.i + f.v18),
-				     ((int*) surface)[0xe]);
+			d2_SetClipRect(f.wc.i, ((int*) surface)[0xc], ((float) f.wc.i + f.v18), ((int*) surface)[0xe]);
 
 			/* 0x4680b3: clamped label bitmap */
-			n = d2_QueueTexturedQuad((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0),
-					 (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
-					 f.v18, (*(D2_CONTROL_TL*) e).height, (int) d2_WhiteSurface->surface, 0);
+			n = d2_QueueTexturedQuad(
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0),
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
+				f.v18,
+				(*(D2_CONTROL_TL*) e).height,
+				(int) d2_WhiteSurface->surface,
+				0
+			);
 			if (n) {
-				d2_SetQuadVertexColor((int*) n, f.w0.b.v00, f.w0.b.v01,
-					     f.w0.b.v02);
+				d2_SetQuadVertexColor((int*) n, f.w0.b.v00, f.w0.b.v01, f.w0.b.v02);
 			}
 
 			/* 0x468119: bar rect and tick marks */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, ((int*) surface)[0xc],
-				     (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				     ((int*) surface)[0xe]);
+			d2_SetClipRect(
+				(*(D2_CONTROL_TL*) e).x,
+				((int*) surface)[0xc],
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+				((int*) surface)[0xe]
+			);
 			if (!(f.v20 & 8)) {
 				f.wc.i = GLYPH_W(h1);
-				f.w8.i = (f.w8.f / (float) f.wc.i
-					       + flt_1_0);
-				for (f.w0.idx = 0; f.w0.idx < f.w8.i;
-				     f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-					    + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3)
-						    - GLYPH_H(h1)) / 2;
-					d2_DrawSpriteFromSet(x, y, surface,
-						     (char*) f.v14, 1);
+				f.w8.i = (f.w8.f / (float) f.wc.i + flt_1_0);
+				for (f.w0.idx = 0; f.w0.idx < f.w8.i; f.w0.idx++) {
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 				}
 			}
 
 			/* 0x4681cc: gauge body rect */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).clip_left, (*(D2_CONTROL_TL*) e).clip_top, (*(D2_CONTROL_TL*) e).clip_right, (*(D2_CONTROL_TL*) e).clip_bottom);
+			d2_SetClipRect(
+				(*(D2_CONTROL_TL*) e).clip_left,
+				(*(D2_CONTROL_TL*) e).clip_top,
+				(*(D2_CONTROL_TL*) e).clip_right,
+				(*(D2_CONTROL_TL*) e).clip_bottom
+			);
 		}
 		if (f.v20 & 0x20) {
 			goto body;
@@ -698,8 +791,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				if (n >= (*(D2_CONTROL_TL*) e).x && n < (*(D2_CONTROL_TL*) e).x + GLYPH_W(H6)) {
 					f.v34 = 1;
 				}
-				else if (n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6)
-					 && n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width) {
+				else if (
+					n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6) &&
+					n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width
+				) {
 					f.v2c = 1;
 				}
 			}
@@ -707,8 +802,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				if (n >= (*(D2_CONTROL_TL*) e).x && n < (*(D2_CONTROL_TL*) e).x + GLYPH_W(H3)) {
 					f.v34 = 1;
 				}
-				else if (n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3)
-					 && n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width) {
+				else if (
+					n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3) &&
+					n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width
+				) {
 					f.v2c = 1;
 				}
 			}
@@ -716,51 +813,102 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		*((char*) e + 0x2ec) = f.v34;
 		*((char*) e + 0x2ed) = f.v2c;
 		if (!(*(D2_CONTROL_TL*) e).value_060) {
-			d2_DrawSpriteFromSet((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-				     surface, (char*) f.v14, 0);
-			if (d2_DrawSpriteFromSet((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-					 (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-					 surface, (char*) f.v14, 5)) {
+			d2_DrawSpriteFromSet(
+				(*(D2_CONTROL_TL*) e).x,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				surface,
+				(char*) f.v14,
+				0
+			);
+			if (d2_DrawSpriteFromSet(
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					5
+				)) {
 				goto ticks;
 			}
-			d2_DrawSpriteFromSet((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				     (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-				     surface, (char*) f.v14, 0);
+			d2_DrawSpriteFromSet(
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				surface,
+				(char*) f.v14,
+				0
+			);
 		}
 		else {
-			d2_DrawDimmedSpriteFrame((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-				     surface, (char*) f.v14, 0);
-			if (d2_DrawDimmedSpriteFrame((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-					 (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-					 surface, (char*) f.v14, 5)) {
+			d2_DrawDimmedSpriteFrame(
+				(*(D2_CONTROL_TL*) e).x,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				surface,
+				(char*) f.v14,
+				0
+			);
+			if (d2_DrawDimmedSpriteFrame(
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					5
+				)) {
 				goto ticks;
 			}
-			d2_DrawDimmedSpriteFrame((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				     (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-				     surface, (char*) f.v14, 0);
+			d2_DrawDimmedSpriteFrame(
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				surface,
+				(char*) f.v14,
+				0
+			);
 		}
 
 	ticks:
 		/* 0x46843c: end marks */
 		if (f.v34) {
 			if (f.v28) {
-				d2_DrawHighlightSprite((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-					     surface, (char*) f.v14, 6);
+				d2_DrawHighlightSprite(
+					(*(D2_CONTROL_TL*) e).x,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					6
+				);
 			}
 			if (!f.v28) {
-				d2_DrawHighlightSprite((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-					     surface, (char*) f.v14, 3);
+				d2_DrawHighlightSprite(
+					(*(D2_CONTROL_TL*) e).x,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					3
+				);
 			}
 		}
 		else if (f.v2c) {
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).clip_left, (*(D2_CONTROL_TL*) e).clip_top, (*(D2_CONTROL_TL*) e).clip_right, (*(D2_CONTROL_TL*) e).clip_bottom);
+			d2_SetClipRect(
+				(*(D2_CONTROL_TL*) e).clip_left,
+				(*(D2_CONTROL_TL*) e).clip_top,
+				(*(D2_CONTROL_TL*) e).clip_right,
+				(*(D2_CONTROL_TL*) e).clip_bottom
+			);
 			if (f.v28) {
-				d2_DrawHighlightSprite((*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6), (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H6) - GLYPH_H(h0)) / 2,
-					     surface, (char*) f.v14, 7);
+				d2_DrawHighlightSprite(
+					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6),
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H6) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					7
+				);
 			}
 			if (!f.v28) {
-				d2_DrawHighlightSprite((*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3), (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
-					     surface, (char*) f.v14, 3);
+				d2_DrawHighlightSprite(
+					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3),
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					surface,
+					(char*) f.v14,
+					3
+				);
 			}
 		}
 
@@ -768,64 +916,76 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x468554: label text */
 		if (!(f.v20 & 0x48)) {
 			f.v28 = f.v18;
-			d2_DrawSpriteFromSet((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - GLYPH_W(H3) / 2
-				     + f.v28, (*(D2_CONTROL_TL*) e).y, (int) b, (char*) f.v14, 3);
+			d2_DrawSpriteFromSet(
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - GLYPH_W(H3) / 2 + f.v28,
+				(*(D2_CONTROL_TL*) e).y,
+				(int) b,
+				(char*) f.v14,
+				3
+			);
 			if (*((char*) e + 0xe8)) {
 				d2_GetValueGaugeStepLabel(slotIndex, f.v30, f.buf);
-				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font
-						     : d2_DefaultFont + 1);
+				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
 				f.v2c = GLYPH_W(H3);
-				d2_DrawWordWrappedText((*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - f.v2c / 2
-					     + f.v28,
-					     (*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2
-					     - d2_FontHeight / 2 + 1,
-					     GLYPH_W(H3), GLYPH_H(H3), (int) b,
-					     (int) f.buf, 8);
+				d2_DrawWordWrappedText(
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - f.v2c / 2 + f.v28,
+					(*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 1,
+					GLYPH_W(H3),
+					GLYPH_H(H3),
+					(int) b,
+					(int) f.buf,
+					8
+				);
 			}
 			else {
-				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font
-						     : d2_DefaultFont + 1);
-				f.v2c = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
-					- GLYPH_W(H3) / 2 + f.v28;
-				f.v28 = (*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2
-					- d2_FontHeight / 2 + 2;
+				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
+				f.v2c = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - GLYPH_W(H3) / 2 + f.v28;
+				f.v28 = (*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 2;
 				if (f.v20 & 0x1000) {
 					sprintf(f.buf, str_67d43c, f.v30);
 				}
 				else if (f.v20 & 0x800) {
-					sprintf(f.buf, str_67d43c,
-						(int) ((float) f.v30 * flt_100_0
-						       / (float) f.v10
-						       + 0.5));
+					sprintf(f.buf, str_67d43c, (int) ((float) f.v30 * flt_100_0 / (float) f.v10 + 0.5));
 				}
 				else {
 					sprintf(f.buf, str_67d444, f.v30);
 				}
-				d2_DrawWordWrappedText(f.v2c, f.v28, GLYPH_W(H3),
-					     GLYPH_H(H3), (int) b, (int) f.buf, 8);
+				d2_DrawWordWrappedText(f.v2c, f.v28, GLYPH_W(H3), GLYPH_H(H3), (int) b, (int) f.buf, 8);
 			}
 		}
 
 		/* 0x468700: icon block */
 		if (f.v20 & 0x04) {
 			d2_SetClipRect(0, 0, b[1], b[2]);
-			d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font
-					     : (*(int*) (&(*(D2_CONTROL_TL*) e).parent) ? FLD(*(int*) (&(*(D2_CONTROL_TL*) e).parent), 0x28c)
-							: d2_DefaultFont + 1));
+			d2_SelectFont(
+				(*(D2_CONTROL_TL*) e).font
+					? (*(D2_CONTROL_TL*) e).font
+					: (*(int*) (&(*(D2_CONTROL_TL*) e).parent) ? FLD(*(int*) (&(*(D2_CONTROL_TL*) e).parent), 0x28c)
+															   : d2_DefaultFont + 1)
+			);
 			if ((*(D2_CONTROL_TL*) e).value_074) {
 				itoa(f.v30, f.v3c, 10);
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-				d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x + (int) f.v18, (*(D2_CONTROL_TL*) e).y - 0x10,
-					     (int) b, f.v3c, 0);
+				d2_DrawDefaultFontText(
+					(*(D2_CONTROL_TL*) e).x + (int) f.v18,
+					(*(D2_CONTROL_TL*) e).y - 0x10,
+					(int) b,
+					f.v3c,
+					0
+				);
 			}
 			sprintf(f.v3c, str_67d444, f.v38);
 			n = (d2_FontHeight - GLYPH_H(h0)) / 2 - 1;
 			x = d2_MeasureTextWidth(f.v3c, d2_CurrentFont);
-			d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x - x - 4, (*(D2_CONTROL_TL*) e).y - n,
-				     (int) b, f.v3c, 0);
+			d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x - x - 4, (*(D2_CONTROL_TL*) e).y - n, (int) b, f.v3c, 0);
 			sprintf(f.v3c, str_67d444, f.v10);
-			d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width + 4, (*(D2_CONTROL_TL*) e).y - n,
-				     (int) b, f.v3c, 0);
+			d2_DrawDefaultFontText(
+				(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width + 4,
+				(*(D2_CONTROL_TL*) e).y - n,
+				(int) b,
+				f.v3c,
+				0
+			);
 		}
 
 		/* 0x46882f: trailing text of the element */
@@ -859,23 +1019,25 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		f.v10 = GLYPH_H(h1);
 		d2_SharedTempY = (f.w8.f / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0)
-			    + GLYPH_H(h1) * (f.w0.idx - 1);
+			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0) + GLYPH_H(h1) * (f.w0.idx - 1);
 			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 		}
 	}
 	/* 0x468997: end cap */
 	if ((f.v20 & 0x10) && f.wc.f > 0.0f) {
-		d2_SetClipRect((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0),
-			     (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width, (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0));
+		d2_SetClipRect(
+			(*(D2_CONTROL_TL*) e).x,
+			(*(D2_CONTROL_TL*) e).y + GLYPH_H(h0),
+			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
+			(*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0)
+		);
 		f.v10 = GLYPH_H(h1);
 		d2_SharedTempY = (f.wc.f / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(h0);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
-			y = ((float) (*(D2_CONTROL_TL*) e).height - f.wc.f - (float) f.v10
-				   + (float) f.w8.i);
+			y = ((float) (*(D2_CONTROL_TL*) e).height - f.wc.f - (float) f.v10 + (float) f.w8.i);
 			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 4);
 		}
@@ -883,15 +1045,18 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	/* 0x468a74 */
 	if (f.v18 > 0.0f) {
 		f.v10 = (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0);
-		d2_SetClipRect((*(D2_CONTROL_TL*) e).x, ((float) f.v10 - f.v18),
-			     (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width, f.v10);
+		d2_SetClipRect(
+			(*(D2_CONTROL_TL*) e).x,
+			((float) f.v10 - f.v18),
+			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
+			f.v10
+		);
 		f.v10 = GLYPH_H(h1);
 		d2_SharedTempY = (f.v18 / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(h0);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
-			y = ((float) (*(D2_CONTROL_TL*) e).height - f.v18 - (float) f.v10
-				   + (float) f.w8.i);
+			y = ((float) (*(D2_CONTROL_TL*) e).height - f.v18 - (float) f.v10 + (float) f.w8.i);
 			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 		}

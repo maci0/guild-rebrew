@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object_animation.h"
+/* clang-format on */
 extern char str_rb[];
 extern char vfs_RootDir[];
 extern char gm_GameTicks[];
@@ -43,8 +45,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 			vfs_ReadDwordTL(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
-				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2)
-				^ ((unsigned char*) r)[0x34];
+				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != ((D3_OBJECT_ANIMATION*) r)->f_0) {
 				ReportClientMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
@@ -64,10 +65,8 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				n = ((D3_OBJECT_ANIMATION*) r)->f_0;
 				i = n - 1;
 				((D3_OBJECT_ANIMATION*) r)->f_4 = i;
-				((D3_OBJECT_ANIMATION*) r)->f_c =
-					*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_8 =
-					d3_StepAnimFrame(*(T4321a0*) (r + 0x2c), i, 0, i, n);
+				((D3_OBJECT_ANIMATION*) r)->f_c = *(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
+				((D3_OBJECT_ANIMATION*) r)->f_8 = d3_StepAnimFrame(*(T4321a0*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
 				((D3_OBJECT_ANIMATION*) r)->f_8 = 1;

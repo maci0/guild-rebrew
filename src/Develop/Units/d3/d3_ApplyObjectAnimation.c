@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
@@ -6,6 +7,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* Builds the animation stream name from the object name, loads the stream when
  * it is absent and attaches it, falling back to loading a whole object
@@ -34,6 +36,7 @@ int d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 
 		dst = &opt;
 		len = sizeof(opt);
+		/* clang-format off */
 		__asm {
 			mov edi, dst
 			mov ebx, len
@@ -51,6 +54,7 @@ int d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	if ((flags & 2) != 0) {
 		opt.layer |= 0x10;

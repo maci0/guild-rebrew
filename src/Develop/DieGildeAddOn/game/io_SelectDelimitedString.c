@@ -18,7 +18,6 @@ char* io_SelectDelimitedString(char* base, int count, char mode)
 	while (n < limit) {
 		i = 0;
 		while (p[i++] != 0) {
-
 		}
 		p = p + i - 1;
 		if (p == 0) {
@@ -26,16 +25,19 @@ char* io_SelectDelimitedString(char* base, int count, char mode)
 		}
 		p++;
 		n++;
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (n == 4) {
 			sel = p;
-		} else if (n == 6 && *p != 0) {
+		}
+		else if (n == 6 && *p != 0) {
 			sel = p;
 		}
 	}
 	if (*p == 0) {
 		if (mode == 4) {
 			p = base;
-		} else if (mode == 8) {
+		}
+		else if (mode == 8) {
 			p = sel;
 		}
 	}

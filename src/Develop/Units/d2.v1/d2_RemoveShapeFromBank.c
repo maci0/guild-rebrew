@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct Shape {
 	unsigned int len;
@@ -43,7 +45,8 @@ int d2_RemoveShapeFromBank(Bank* b, int idx)
 	len = *(unsigned int*) sh;
 	if (idx != b->count) {
 		memmove(sh, sh + len, b->size - (sh - (char*) b));
-	} else {
+	}
+	else {
 		memset(sh, 0, len);
 	}
 	for (i = 0; i < b->count; i++) {

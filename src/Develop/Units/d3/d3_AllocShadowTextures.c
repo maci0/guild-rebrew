@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+/* clang-format on */
 extern unsigned int d3_ShadowMaxTextureSize;
 extern int d3_ShadowTextureFormat;
 extern void** d3_ShadowRenderToSurfaces[];
@@ -18,13 +20,22 @@ void d3_AllocShadowTextures(void)
 			if (i > 2) {
 				return;
 			}
-			D3DXCreateRenderToSurface(d3_Direct3DDevice8, s, s, d3_ShadowTextureFormat, 0, 0, &((void**)d3_ShadowRenderToSurfaces)[i]);
+			D3DXCreateRenderToSurface(
+				d3_Direct3DDevice8,
+				s,
+				s,
+				d3_ShadowTextureFormat,
+				0,
+				0,
+				&((void**) d3_ShadowRenderToSurfaces)[i]
+			);
 			i++;
 		}
-	} else {
+	}
+	else {
 		i = 0;
 	}
 	for (; i <= 2; i++) {
-		((void**)d3_ShadowRenderToSurfaces)[i] = 0;
+		((void**) d3_ShadowRenderToSurfaces)[i] = 0;
 	}
 }

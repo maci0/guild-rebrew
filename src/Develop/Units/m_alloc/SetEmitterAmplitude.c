@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 #define EMITTER_AMPLITUDE_OFFSET 0x40
@@ -21,7 +23,11 @@ int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterAmplitude: invalid handle...");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterAmplitude: invalid handle..."
+		);
 		return 0;
 	}
 	fx = *x * 0.01f;

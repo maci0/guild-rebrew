@@ -14,10 +14,10 @@ typedef struct {
 extern IdGroup msx_LocationTrackGroups[26];
 
 typedef struct MSX_LOCATION_TRACK_MAP {
-    int kind;
-    int owner;
-    int season;
-    char names[6][0x60];
+	int kind;
+	int owner;
+	int season;
+	char names[6][0x60];
 } MSX_LOCATION_TRACK_MAP;
 
 extern MSX_LOCATION_TRACK_MAP msx_LocationTrackTable[45];

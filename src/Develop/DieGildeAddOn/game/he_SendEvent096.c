@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -18,7 +19,6 @@ typedef struct {
 	char p10[0x18];
 	pos14_7f4c00 timestamp;
 
-
 	unsigned char flag;
 	char p37[0x21];
 	int v58;
@@ -28,8 +28,10 @@ typedef struct {
 	char p6c[0x8c];
 } Msg;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 unsigned short gm_RandomMod(int);
@@ -47,10 +49,10 @@ int he_SendEvent096(char* e, int* list, int idx)
 	}
 	memset(&msg, 0, sizeof(msg));
 	msg.kind = 0x96;
-	msg.owner = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id;
+	msg.owner = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id;
 	msg.entity = *(int*) (e + 1);
-	msg.timestamp.a = (*(int*)&gm_GameTime);
-	msg.timestamp.b = (*(int*)&gm_GameTimeHour);
+	msg.timestamp.a = (*(int*) &gm_GameTime);
+	msg.timestamp.b = (*(int*) &gm_GameTimeHour);
 	msg.timestamp.c = gm_GameTimeSliceDword;
 	msg.timestamp.d = gm_GameTimeTailWord;
 	msg.flag = 1;

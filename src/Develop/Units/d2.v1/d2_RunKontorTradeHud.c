@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 extern int sv_ClickedObjekt;
 extern int g_14ad188;

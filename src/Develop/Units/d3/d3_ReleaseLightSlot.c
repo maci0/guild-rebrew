@@ -1,12 +1,13 @@
-typedef struct
-{
+typedef struct {
 	int id;
 	int flags;
 	char pad[0x168];
 } Slot170;
 /* SIZE 0x170 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
 
 /* ADDRESS: GOLDDE 0x004dc0e0 */
@@ -19,15 +20,15 @@ void d3_ReleaseLightSlot(int id)
 		return;
 	}
 	for (i = 0; i < 8; i++) {
-		if (((Slot170*)gm_CannonTowers)[i].id == id) {
-			((Slot170*)gm_CannonTowers)[i].flags |= 4;
+		if (((Slot170*) gm_CannonTowers)[i].id == id) {
+			((Slot170*) gm_CannonTowers)[i].flags |= 4;
 			for (j = 0; j < 3; j++) {
-				if (((char*) &((Slot170*)gm_CannonTowers)[i])[0x74 + j * 0x68] & 2) {
+				if (((char*) &((Slot170*) gm_CannonTowers)[i])[0x74 + j * 0x68] & 2) {
 					return;
 				}
 			}
-			((Slot170*)gm_CannonTowers)[i].id = -1;
-			((Slot170*)gm_CannonTowers)[i].flags = 0;
+			((Slot170*) gm_CannonTowers)[i].id = -1;
+			((Slot170*) gm_CannonTowers)[i].flags = 0;
 			return;
 		}
 	}

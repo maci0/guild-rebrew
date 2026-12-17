@@ -4,7 +4,8 @@ extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e3270 */
 int cut_LoadLocalizedSampleBank(void)
 {
-	if (cut_SkipMode != 0)
+	if (cut_SkipMode != 0) {
 		return 0;
+	}
 	return sb_LoadLocalizedSampleBank();
 }

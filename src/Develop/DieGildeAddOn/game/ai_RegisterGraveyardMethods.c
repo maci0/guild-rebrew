@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int ai_StartGraveyardOwner(void);
 int ai_StartHandleGrave(void);
@@ -21,6 +23,7 @@ int ai_RegisterGraveyardMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -38,6 +41,7 @@ int ai_RegisterGraveyardMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x3d;
 	strcpy(d.name, "Graveyard Owner");
@@ -55,6 +59,7 @@ int ai_RegisterGraveyardMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -72,6 +77,7 @@ int ai_RegisterGraveyardMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x3e;
 	strcpy(d.name, "Handle Grave");
@@ -89,6 +95,7 @@ int ai_RegisterGraveyardMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -106,6 +113,7 @@ int ai_RegisterGraveyardMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x3f;
 	strcpy(d.name, "Use Seance");

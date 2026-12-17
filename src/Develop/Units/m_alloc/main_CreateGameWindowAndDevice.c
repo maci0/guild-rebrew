@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern void main_PumpWindowMessages(void);
 extern char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
 extern void ReportClientMessage(char*);
@@ -11,13 +13,17 @@ extern void m_ShutdownAllocator(void);
 extern char d3_Init(void*, HWND, int);
 extern void io_InitDirectInputMouse(HWND, int, int);
 extern void main_SetScreensaverActive(int);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 extern int d2_Open(HWND, int, int, char*, char*);
 extern void d2_InitOverlayState(void);
 extern int d2_MainHwnd;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char d2_FormsPath[256];
 extern char str_D3D8_1_failed[15];
 extern char str_forms[7];
@@ -112,11 +118,10 @@ int main_CreateGameWindowAndDevice(int topmost)
 		dy = rc.bottom - rc.top;
 	}
 	if (topmost != 0) {
-		SetWindowPos((HWND) main_GameWindow, HWND_TOP,
-			abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
-	} else {
-		SetWindowPos((HWND) main_GameWindow, HWND_TOPMOST,
-			abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
+		SetWindowPos((HWND) main_GameWindow, HWND_TOP, abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
+	}
+	else {
+		SetWindowPos((HWND) main_GameWindow, HWND_TOPMOST, abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
 	}
 	main_PumpWindowMessages();
 	g.x = main_ScreenWidth;
@@ -151,20 +156,23 @@ int main_CreateGameWindowAndDevice(int topmost)
 		return 0;
 	}
 	d3_ClearDisplayAdapterList();
-	if (!d3_Init(&g, (HWND) main_GameWindow, main_Instance))
+	if (!d3_Init(&g, (HWND) main_GameWindow, main_Instance)) {
 		return 0;
+	}
 	d3_CreateSceneCameras();
 	while (ShowCursor(0) > 0)
 		;
 	if (topmost == 0) {
 		if (main_IsWindowsNT == 0) {
 			main_ScreensaverWasActive = main_IsScreensaverActive();
-			if (main_ScreensaverWasActive != 0)
+			if (main_ScreensaverWasActive != 0) {
 				main_SetScreensaverActive(0);
+			}
 		}
 		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 1);
 		io_SetMouseSensitivity(0x50);
-	} else {
+	}
+	else {
 		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
@@ -176,9 +184,9 @@ int main_CreateGameWindowAndDevice(int topmost)
 	sprintf(d2_FormsPath, str_forms);
 	d3_ApplyGraphicsOptions();
 	sprintf(text, str_gilde_add_on_s_gfx, main_IniLanguage);
-	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight,
-			str_project_game, text))
+	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {
 		return 0;
+	}
 	d2_MainHwnd = (int) main_GameWindow;
 	d2_MouseRightBoundary = d2_ViewportWidth - 8;
 	d2_MouseBottomBoundary = d2_ScreenHeight;

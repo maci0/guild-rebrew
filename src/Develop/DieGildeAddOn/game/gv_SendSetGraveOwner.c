@@ -1,6 +1,5 @@
 #pragma pack(push, 1)
-typedef struct
-{
+typedef struct {
 	int type;
 	int a;
 	int b;
@@ -26,7 +25,8 @@ int gv_SendSetGraveOwner(int* a, char* b, int c, int d)
 	}
 	if (a == 0) {
 		t = -1;
-	} else {
+	}
+	else {
 		t = a[1];
 	}
 	m.a = t;

@@ -2,12 +2,18 @@
 #define EVENT_CALLBACKS_H
 
 /* Inferred validator contract and declaration home; the event remains a byte view. */
-typedef int (* EVENT_CHECK)(char* event);
-typedef void (* EVENT_RUN)(char* event);
+typedef int (*EVENT_CHECK)(char* event);
+typedef void (*EVENT_RUN)(char* event);
 
 /* First-slot call contract is reconstructed; second/third phase contracts remain open. */
-void cut_RegisterEventCallbacks(int kind, EVENT_RUN first, void* second, void* third,
-    EVENT_CHECK check, unsigned char flag);
+void cut_RegisterEventCallbacks(
+	int kind,
+	EVENT_RUN first,
+	void* second,
+	void* third,
+	EVENT_CHECK check,
+	unsigned char flag
+);
 
 void cut_RunTobyCutscene(char* event);
 void cut_RunOfficeSessions(char* event);

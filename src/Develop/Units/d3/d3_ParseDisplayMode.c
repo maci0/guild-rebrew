@@ -1,6 +1,5 @@
 extern char str_uxuxuxu[];
 
-
 int sscanf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004191b0 */

@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 
 char* gm_FindEntityActiveItem(char* o);
 
@@ -17,7 +19,7 @@ void cut_FinishPotThrow(char* e)
 	char* q;
 
 	o = *(char**) (e + 0x17c);
-	if (*(int*) (((char*)cut_ActivePlayerEntity) + 4) == cut_CombatActive) {
+	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == cut_CombatActive) {
 		q = gm_FindEntityActiveItem(o);
 		if (q != 0) {
 			int v = -1;

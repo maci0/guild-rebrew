@@ -1,46 +1,50 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 typedef union ResourceStyle {
-    unsigned int value;
-    struct {
-        unsigned char alpha;
-        unsigned char unused;
-        unsigned char b0 : 1;
-        unsigned char flag : 1;
-        unsigned char rest : 6;
-        unsigned char high;
-    } bits;
+	unsigned int value;
+	struct {
+		unsigned char alpha;
+		unsigned char unused;
+		unsigned char b0 : 1;
+		unsigned char flag : 1;
+		unsigned char rest : 6;
+		unsigned char high;
+	} bits;
 } ResourceStyle;
 
 /* ADDRESS: GOLD 0x00448200 */
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
 {
-    ResourceStyle style;
-    SCENE_RESOURCE* resource;
+	ResourceStyle style;
+	SCENE_RESOURCE* resource;
 
-    style.value = 0;
-    style.bits.alpha = 0x7f;
-    style.bits.flag = flag;
-    if (d3d_Device != 0 && (*(unsigned char*)0xfe798c & 1)) {
-        resource = d3_LoadTexture(name, style.value, 0, 0);
-        if (resource != 0) {
-            d3_LoadTextureSurface(resource, 0);
-        }
-        return resource;
-    }
-    return 0;
+	style.value = 0;
+	style.bits.alpha = 0x7f;
+	style.bits.flag = flag;
+	if (d3d_Device != 0 && (*(unsigned char*) 0xfe798c & 1)) {
+		resource = d3_LoadTexture(name, style.value, 0, 0);
+		if (resource != 0) {
+			d3_LoadTextureSurface(resource, 0);
+		}
+		return resource;
+	}
+	return 0;
 }
 
+/* clang-format off */
 #include <math.h>
 #include <string.h>
-typedef int (__stdcall* D3_QUAD_TEXTURE_METHOD)(void*, int, void*);
-typedef int (__stdcall* D3_QUAD_DRAW_METHOD)(void*, int, unsigned int, void*, int, unsigned int);
+/* clang-format on */
+typedef int(__stdcall* D3_QUAD_TEXTURE_METHOD)(void*, int, void*);
+typedef int(__stdcall* D3_QUAD_DRAW_METHOD)(void*, int, unsigned int, void*, int, unsigned int);
 typedef struct D3_TEXTURE_QUAD_VERTEX {
-    float x, y, z, rhw;
-    unsigned int diffuse, specular;
-    float u, v;
+	float x, y, z, rhw;
+	unsigned int diffuse, specular;
+	float u, v;
 } D3_TEXTURE_QUAD_VERTEX;
 
 /* Inferred: draw a rotated texture quad and restore the caller's viewport. */

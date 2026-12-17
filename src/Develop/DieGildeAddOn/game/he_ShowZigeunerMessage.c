@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 int gm_ApplyRandomDisease(char*, int*, int*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -19,7 +21,8 @@ void he_ShowZigeunerMessage(char* a, char* b)
 		if (b == a) {
 			id = 0x41dd;
 			memcpy(tag, "_NACHRICHTEN_ZIGEUNER_02", 25);
-		} else {
+		}
+		else {
 			id = 0x41dc;
 			memcpy(tag, "_NACHRICHTEN_ZIGEUNER_01", 25);
 		}

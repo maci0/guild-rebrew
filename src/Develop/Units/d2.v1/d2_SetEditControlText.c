@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
+/* clang-format on */
 
 typedef struct Slot {
 	char pad0[0x18];
@@ -35,7 +37,11 @@ void d2_SetEditControlText(int slot, char* text)
 	par = (char*) s->parent;
 	if (par && s->buf) {
 		if (s->u.edit.len) {
-			memmove(s->buf, s->buf + s->u.edit.len, strlen(*(char**) (par + 0x2c)) - (s->buf - *(char**) (par + 0x2c)) + 1);
+			memmove(
+				s->buf,
+				s->buf + s->u.edit.len,
+				strlen(*(char**) (par + 0x2c)) - (s->buf - *(char**) (par + 0x2c)) + 1
+			);
 		}
 		n = strlen(text);
 		s->u.edit.len = n;
@@ -54,7 +60,7 @@ void d2_SetEditControlText(int slot, char* text)
 	char* par;
 	int n;
 
-	s = &((Slot*)d2_Controls)[slot];
+	s = &((Slot*) d2_Controls)[slot];
 	par = s->link;
 	if (par && s->buf) {
 		if (s->len) {

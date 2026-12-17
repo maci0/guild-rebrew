@@ -1,14 +1,19 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_SHOWTXT_ENT;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 int d2_CalcTextWidth(const char*, int);
 
 #define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
@@ -23,8 +28,10 @@ int d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth
 #define SHOWTXT_MEASURE d2_CalcTextWidth
 #else
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 
 extern char str_d2_ShowTxt[];
 

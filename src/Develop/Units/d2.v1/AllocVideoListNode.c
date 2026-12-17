@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 typedef struct Node Node;
 
@@ -9,7 +11,9 @@ struct Node {
 	Node* prev;
 };
 
+/* clang-format off */
 #include "client_video_list.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0041c950 */
 Node* AllocVideoListNode(void)
@@ -27,7 +31,8 @@ Node* AllocVideoListNode(void)
 			}
 			cursor->prev = node;
 			node->next = cursor;
-		} else {
+		}
+		else {
 			tp_VideoListHead = node;
 		}
 	}

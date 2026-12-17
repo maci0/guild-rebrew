@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -18,7 +19,6 @@ typedef struct {
 	char p10[0x18];
 	pos14_7f4c00 timestamp;
 
-
 	unsigned char flag;
 	char p37[0x21];
 	int v58;
@@ -29,7 +29,9 @@ typedef struct {
 	char p6c[0x8c];
 } Msg;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 void cm_SendCopyEntityData(Msg*);
@@ -48,8 +50,8 @@ int d2_SendAlchemyResearch(char* e, int* list)
 	msg.kind = 0x95;
 	msg.owner = *(int*) (gm_EntitySlotTable + *(unsigned short*) (e + 0x27) * 540 + 4);
 	msg.entity = *(int*) (e + 1);
-	msg.timestamp.a = (*(int*)&gm_GameTime);
-	msg.timestamp.b = (*(int*)&gm_GameTimeHour);
+	msg.timestamp.a = (*(int*) &gm_GameTime);
+	msg.timestamp.b = (*(int*) &gm_GameTimeHour);
 	msg.timestamp.c = gm_GameTimeSliceDword;
 	msg.timestamp.d = gm_GameTimeTailWord;
 	msg.flag = 1;

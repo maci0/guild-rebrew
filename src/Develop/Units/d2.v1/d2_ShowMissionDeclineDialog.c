@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_special_mission[];
 extern char str_N[];
 extern int io_RightButtonReleased;
@@ -21,10 +23,13 @@ void d2_ShowMissionDeclineDialog(int flags)
 	io_AppendText(0x7d);
 	flags |= 0x80;
 	while (main_RunFrameLoop(d2_ShowMissionDeclineDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0)
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		else if (d2_DialogButtonAction == 0)
+		}
+		else if (d2_DialogButtonAction == 0) {
 			d2_DialogCloseRequested = 1;
+		}
 	}
 	d2_FreeWindowSlot(h);
 }

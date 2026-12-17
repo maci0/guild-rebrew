@@ -1,8 +1,12 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -50,9 +54,10 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 
 	h = 0;
 	for (i = 0; i < 768; i++) {
-		if (((struct house*)gm_EntitySlotTable)[i].type == 0 && ((struct house*)gm_EntitySlotTable)[i].site != 0 && ((struct house*)gm_EntitySlotTable)[i].trade == 0
-		    && *(unsigned short*) (((struct house*)gm_EntitySlotTable)[i].site + 0x27) == b->id) {
-			h = &((struct house*)gm_EntitySlotTable)[i];
+		if (((struct house*) gm_EntitySlotTable)[i].type == 0 && ((struct house*) gm_EntitySlotTable)[i].site != 0 &&
+			((struct house*) gm_EntitySlotTable)[i].trade == 0 &&
+			*(unsigned short*) (((struct house*) gm_EntitySlotTable)[i].site + 0x27) == b->id) {
+			h = &((struct house*) gm_EntitySlotTable)[i];
 			break;
 		}
 	}
@@ -70,7 +75,8 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 	if (b == a) {
 		id = 0x41dd;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_02");
-	} else {
+	}
+	else {
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}

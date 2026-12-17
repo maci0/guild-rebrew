@@ -1,8 +1,8 @@
 void evt_LogScriptError(int, int, int);
 
-extern char * evt_CurrentScript;
+extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040eef0 */
-int ecmd_SetBlocked(int *slot, unsigned char *tag)
+int ecmd_SetBlocked(int* slot, unsigned char* tag)
 {
 	int obj;
 	int g;
@@ -11,12 +11,12 @@ int ecmd_SetBlocked(int *slot, unsigned char *tag)
 
 	obj = *slot;
 	if (obj == 0) {
-		g = *(int *) &evt_CurrentScript;
-		evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f2968);
+		g = *(int*) &evt_CurrentScript;
+		evt_LogScriptError(g, *(int*) (g + 0x118), 0x5f2968);
 		return 0;
 	}
-	cur = *(unsigned char *)(obj + 0x212);
+	cur = *(unsigned char*) (obj + 0x212);
 	t = *tag;
-	*(unsigned char *)(obj + 0x212) = ((cur & ~0x10) | ((t << 4) & 0x10));
+	*(unsigned char*) (obj + 0x212) = ((cur & ~0x10) | ((t << 4) & 0x10));
 	return 1;
 }

@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
@@ -24,10 +26,10 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	int idx;
 
 	container = *(int*) (building + 0x5d);
-	rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
+	rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 	parentItem = 0;
 	idx = 0;
-	if (((BUILDING_PROTOTYPE*)rec)->component_count <= 0) {
+	if (((BUILDING_PROTOTYPE*) rec)->component_count <= 0) {
 		result = 0;
 		goto done;
 	}
@@ -35,13 +37,13 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	compSlot = (unsigned short*) (rec + 0x23);
 	bld = building;
 	do {
-		objKind = *(unsigned char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(*compSlot & 0x7fff)]));
+		objKind = *(unsigned char*) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(*compSlot & 0x7fff)]));
 		if (objKind != '!') {
 			if (objKind != 2 && objKind != 6) {
-label:
+			label:
 				if (!gm_QueryEntities(container, 1, 0, *compSlot & 0x7fff)) {
 					if (!*(unsigned short*) ((char*) reqSlot - 2) ||
-					    gm_QueryEntities(container, 1, 0, *(unsigned short*) ((char*) reqSlot - 2))) {
+						gm_QueryEntities(container, 1, 0, *(unsigned short*) ((char*) reqSlot - 2))) {
 						if (!*reqSlot || gm_QueryEntities(container, 1, 0, *reqSlot)) {
 							*outItem = *(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff;
 							if (parentItem != 0) {
@@ -55,7 +57,8 @@ label:
 						}
 					}
 				}
-			} else {
+			}
+			else {
 				hasParent = 0;
 				usedCount = 0;
 				parentItem = 0;
@@ -72,7 +75,7 @@ label:
 					}
 					match = gm_NextEntityQueryMatch();
 				}
-				if (usedCount < (int) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
+				if (usedCount < (int) ((BUILDING_PROTOTYPE*) rec)->count_021 && !hasParent) {
 					match = gm_QueryEntities(*(int*) (building + 0x5d), 1, 4, 6);
 					do {
 						if (!match) {
@@ -86,7 +89,7 @@ label:
 						}
 						match = gm_NextEntityQueryMatch();
 					} while (1);
-					if (usedCount < (int) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
+					if (usedCount < (int) ((BUILDING_PROTOTYPE*) rec)->count_021 && !hasParent) {
 						goto label;
 					}
 				}
@@ -96,7 +99,7 @@ label:
 		idx += 1;
 		compSlot += 1;
 		reqSlot += 2;
-		if (idx >= (int) ((BUILDING_PROTOTYPE*)rec)->component_count) {
+		if (idx >= (int) ((BUILDING_PROTOTYPE*) rec)->component_count) {
 			result = 0;
 			goto done;
 		}

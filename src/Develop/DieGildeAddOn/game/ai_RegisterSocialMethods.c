@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 
 int ai_StartBlutrache(void);
 
@@ -19,6 +21,7 @@ int ai_RegisterSocialMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -36,6 +39,7 @@ int ai_RegisterSocialMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x44;
 	strcpy(d.name, "Blutrache");
@@ -53,6 +57,7 @@ int ai_RegisterSocialMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -70,6 +75,7 @@ int ai_RegisterSocialMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x45;
 	strcpy(d.name, "Verfluchen");
@@ -87,6 +93,7 @@ int ai_RegisterSocialMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -104,6 +111,7 @@ int ai_RegisterSocialMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x46;
 	strcpy(d.name, "Theater");
@@ -121,6 +129,7 @@ int ai_RegisterSocialMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -138,6 +147,7 @@ int ai_RegisterSocialMethods(char* e)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	d.type = 0x47;
 	strcpy(d.name, "Ehrerbietung");

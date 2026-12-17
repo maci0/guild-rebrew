@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* SIZE 0xf8 */
@@ -17,7 +19,6 @@ struct msg {
 	char b5c;
 	char pad5[0x9b];
 };
-
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 

@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* Twin of GOLDTL 0x514e80; GOLD keeps the flag byte at 0x212 and uses bits 2/3, not 0/1. */
 
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 char d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
 {
@@ -19,10 +22,12 @@ char d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
 				sceneObj[0x212] = (sceneObj[0x212] & 0xf7) | 4;
 				return 1;
 			}
-		} else if (*proto != 0x1f) {
+		}
+		else if (*proto != 0x1f) {
 			sceneObj[0x212] = (sceneObj[0x212] & 0xf7) | 4;
 			return 1;
-		} else {
+		}
+		else {
 			sceneObj[0x212] |= 0xc;
 		}
 	}

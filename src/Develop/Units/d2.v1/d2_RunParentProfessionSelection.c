@@ -7,6 +7,7 @@
  * grandparent relations).  The candidate figure comes from the dialog at
  * 0x7746a0 and is stored in its +0x23c slot field once picked.
  */
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/d3_camera.h"
@@ -14,6 +15,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_dummy_NACHT_UND_NEBEL_MANN[27];
 extern char str_dieb_MANN2[11];
 extern char str_dummy_NACHT_UND_NEBEL_FRAU[27];
@@ -31,7 +33,9 @@ extern char str_dummy_RHETORIK_FRAU[20];
 extern char str_Menu_CHOOSECITY_HEADER[23];
 extern char str_Sky_Mittel_02[14];
 extern char str_BLACK[6];
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 
 extern int d2_DialogCloseRequested;
 extern int sv_ClickedObjekt;
@@ -51,31 +55,30 @@ typedef struct {
 
 typedef void (*VirtFn)(int, int, int, int);
 
-
 int d3_ClearSceneObjectCache(void);
 int d2_ClearStatusTextSlots(void);
 int d3_SelectSceneContext(int, int);
-Figure *ch_CreateCharacterAtSceneObject(char *, char *, int);
-int d2_LoadForm(int, int, char *);
+Figure* ch_CreateCharacterAtSceneObject(char*, char*, int);
+int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
-void d3_InitSkyLayer(char *);
+void d3_InitSkyLayer(char*);
 int d3_BlendSceneLightingPreset(unsigned int, float, float, int);
 void d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-void d3_FreeObjectAnimation(void *);
-void d3_AnimateObjectTransform(char *, Vec3 *, Vec3 *, int, int);
-char *d3_FindSceneObject(char *, int, char *, char *);
+void d3_FreeObjectAnimation(void*);
+void d3_AnimateObjectTransform(char*, Vec3*, Vec3*, int, int);
+char* d3_FindSceneObject(char*, int, char*, char*);
 int d2_RunChooseTalentDialog(void);
 int d2_ShowChooseProfessionDialog(int);
 unsigned int d2_ChooseCharacterModel(int);
 void d2_SetFormVisibility(int, int);
-char *d2_StartScreenFade(int, int, int, int, char *, int, int);
-int ch_DestroyCharacter(char *);
-void *evt_FindScriptById(int);
-int evt_RequestScriptExit(char *);
-void gv_Free3Fields(void *);
+char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int ch_DestroyCharacter(char*);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(char*);
+void gv_Free3Fields(void*);
 void d3_DestroySkyLayer(void);
 
 extern int d2_HistoryMessageBoxForm;
@@ -239,8 +242,9 @@ int d2_RunParentProfessionSelection(void)
 								goto slot_found;
 							}
 						}
-						else if (obj2 == nnMann || obj2 == vhMann || obj2 == rhMann || obj2 == hwMann ||
-								 obj2 == kampfMann) {
+						else if (
+							obj2 == nnMann || obj2 == vhMann || obj2 == rhMann || obj2 == hwMann || obj2 == kampfMann
+						) {
 							i = 4;
 						slot_found:
 							((int*) PARENT_PROFESSION_SLOTS)[i] = mode;

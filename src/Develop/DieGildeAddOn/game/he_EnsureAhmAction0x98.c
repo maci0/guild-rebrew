@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/client_types.h"
@@ -5,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
@@ -41,7 +43,8 @@ void he_EnsureAhmAction0x98(void)
 		return;
 	}
 	do {
-		if (he_StartHandlungSearch(2, 0, 0x98, 3, h->entity_id.s32) == 0 && (slot = ahm_GetWorkshopOwner((unsigned char*) h)) != 0) {
+		if (he_StartHandlungSearch(2, 0, 0x98, 3, h->entity_id.s32) == 0 &&
+			(slot = ahm_GetWorkshopOwner((unsigned char*) h)) != 0) {
 			memset(&msg, 0, sizeof(msg));
 			msg.type = 0x98;
 			msg.seed = *(int*) (slot + 4);

@@ -1,22 +1,25 @@
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	int x8;
 } Ent;
 /* SIZE 0xc */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int g_14abb2c;
 extern int g_14abb28;
 extern int g_14abb38;
 extern int g_14abb54;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aaebc[];
 
 int d2_ShowModalMessageBox(int, int);
@@ -50,7 +53,7 @@ void d2_ShowOfficeApplicationDialog(void)
 	prev = -1;
 	cnt = 0;
 	flag = 1;
-	p = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	p = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (p->mode < 2) {
 		d2_ShowModalMessageBox(g_14abb2c, 0);
 		return;

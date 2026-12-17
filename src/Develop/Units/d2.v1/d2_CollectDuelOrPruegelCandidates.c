@@ -1,13 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 int gm_LookupEntityRecordById(int id);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, ...);
-void d2_BuildPersonStatusDesc(int *out);
+void d2_BuildPersonStatusDesc(int* out);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cbe00 */
 /* ADDRESS: GOLDDE 0x005ad890 */
-int d2_CollectDuelOrPruegelCandidates(int *src, unsigned limit, int *out, int filterKind)
+int d2_CollectDuelOrPruegelCandidates(int* src, unsigned limit, int* out, int filterKind)
 {
 	HE_ACTION_RECORD* rec;
 	int found;
@@ -20,28 +22,31 @@ int d2_CollectDuelOrPruegelCandidates(int *src, unsigned limit, int *out, int fi
 			while (rec) {
 				if (rec->f_ac.s32 == src[1]) {
 					found = gm_LookupEntityRecordById(rec->f_b0);
-				} else if (rec->f_b0 == src[1]) {
+				}
+				else if (rec->f_b0 == src[1]) {
 					found = gm_LookupEntityRecordById(rec->f_ac.s32);
-				} else {
+				}
+				else {
 					rec = he_fn_Handlung();
 					continue;
 				}
-				if (found)
+				if (found) {
 					count = 1;
+				}
 				break;
 			}
 		}
-		rec = he_StartHandlungSearch(2, 2, *(unsigned short *) src, 0,
-		                           0x18);
+		rec = he_StartHandlungSearch(2, 2, *(unsigned short*) src, 0, 0x18);
 		while (rec) {
-			if (gm_LookupEntityRecordById(rec->f_c4.s32))
+			if (gm_LookupEntityRecordById(rec->f_c4.s32)) {
 				count++;
+			}
 			rec = he_fn_Handlung();
 		}
 		return count;
 	}
 	{
-		int *dst;
+		int* dst;
 		int n;
 
 		count = 0;
@@ -50,9 +55,11 @@ int d2_CollectDuelOrPruegelCandidates(int *src, unsigned limit, int *out, int fi
 			while (rec) {
 				if (rec->f_ac.s32 == src[1]) {
 					found = gm_LookupEntityRecordById(rec->f_b0);
-				} else if (rec->f_b0 == src[1]) {
+				}
+				else if (rec->f_b0 == src[1]) {
 					found = gm_LookupEntityRecordById(rec->f_ac.s32);
-				} else {
+				}
+				else {
 					rec = he_fn_Handlung();
 					continue;
 				}
@@ -64,19 +71,19 @@ int d2_CollectDuelOrPruegelCandidates(int *src, unsigned limit, int *out, int fi
 				break;
 			}
 		}
-		rec = he_StartHandlungSearch(2, 2, *(unsigned short *) src, 0,
-		                           0x18);
+		rec = he_StartHandlungSearch(2, 2, *(unsigned short*) src, 0, 0x18);
 		if (rec) {
-			dst = (int *) ((char *) out + count * 0x38);
+			dst = (int*) ((char*) out + count * 0x38);
 			do {
-				if (count >= limit)
+				if (count >= limit) {
 					break;
+				}
 				found = gm_LookupEntityRecordById(rec->f_c4.s32);
 				if (found) {
 					dst[0] = found;
 					dst[0xb] = 1;
 					count++;
-					dst = (int *) ((char *) dst + 0x38);
+					dst = (int*) ((char*) dst + 0x38);
 				}
 				rec = he_fn_Handlung();
 			} while (rec);
@@ -86,9 +93,12 @@ int d2_CollectDuelOrPruegelCandidates(int *src, unsigned limit, int *out, int fi
 			do {
 				d2_BuildPersonStatusDesc(out);
 				out[0xc] = gm_MatchesTargetFilter(
-				    *(unsigned short *) src,
-				    *(unsigned short *) out[0], filterKind, 0);
-				out = (int *) ((char *) out + 0x38);
+					*(unsigned short*) src,
+					*(unsigned short*) out[0],
+					(unsigned char*) filterKind,
+					0
+				);
+				out = (int*) ((char*) out + 0x38);
 				n--;
 			} while (n);
 		}

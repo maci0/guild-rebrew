@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -5,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
@@ -26,7 +28,7 @@ void d2_DrawLawCandidateStatus(int* o)
 			d2_SetForm(o[0], o[2]);
 			io_AppendText(str_CZ_s, o[4] + 0x16b7);
 			d2_SetForm(o[0], o[3]);
-			d2_DrawSkillBar(0, 6, (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], o[4], 0x4df);
+			d2_DrawSkillBar(0, 6, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], o[4], 0x4df);
 		}
 	}
 }

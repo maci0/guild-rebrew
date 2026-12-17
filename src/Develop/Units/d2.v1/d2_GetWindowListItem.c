@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 
 typedef D2_FORM_RECORD Obj;
 /* SIZE 0x2bc */
@@ -23,11 +25,13 @@ int d2_GetWindowListItem(int group, int item, int index)
 
 	if (group != -1) {
 		p = &d2_Windows[d2_Forms[group].wins[item]];
-	} else {
+	}
+	else {
 		p = &d2_Windows[item];
 	}
-	if (index > p->count)
+	if (index > p->count) {
 		return -1;
+	}
 	return p->list[index];
 }
 #else
@@ -38,9 +42,10 @@ int d2_GetWindowListItem(int k, int i, int j)
 	D2_WIN* w;
 
 	if (k != -1) {
-		w = &((D2_WIN*)d2_Windows)[d2_Forms[k].wins[i]];
-	} else {
-		w = &((D2_WIN*)d2_Windows)[i];
+		w = &((D2_WIN*) d2_Windows)[d2_Forms[k].wins[i]];
+	}
+	else {
+		w = &((D2_WIN*) d2_Windows)[i];
 	}
 	if (j > w->count) {
 		return -1;

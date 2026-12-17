@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	unsigned char x0;
 	char pad1[0x222];
 	unsigned char x223;
@@ -7,9 +6,11 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char* d2_CurrentWindow;
 extern char s_6a4320[];
 extern char s_6a4310[];
@@ -20,7 +21,9 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 /* Preserve the original declaration order for native register allocation. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 void gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
 int gm_GetEntityMood(unsigned char*);
@@ -33,7 +36,7 @@ void d2_ShowBuildingTurnSummary(unsigned char* a)
 	Shop* t;
 	int dlg;
 
-	t = &((Shop*)lpGebaeudePROT)[a[0]];
+	t = &((Shop*) lpGebaeudePROT)[a[0]];
 	dlg = d2_LoadForm(0x3c, 0, s_6a4320);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

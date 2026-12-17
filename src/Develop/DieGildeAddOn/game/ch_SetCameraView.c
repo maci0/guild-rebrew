@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 
 
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+/* clang-format on */
 void d3_SetObjectRotation(char*, void*);
 void d3_SetNodePosition(char*, void*);
 

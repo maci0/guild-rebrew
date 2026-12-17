@@ -1,8 +1,10 @@
 /* Checks that an entity action is allowed: matches the action's class masks
  * against the entity type table and filters the action's entity-id selector. */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* gm_CityEntity;
 #if defined(REBREW_GOLD)
 #define g_action_class_lo (*(unsigned int*) 0x5eed80)
@@ -46,7 +48,8 @@ int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char
 	hi = 0;
 	if (row->category > 0x1f) {
 		hi = 1 << (row->category - 0x20);
-	} else {
+	}
+	else {
 		lo = 1 << row->category;
 	}
 	if ((g_action_class_lo & lo) || (g_action_class_hi & hi)) {
@@ -66,7 +69,8 @@ int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char
 	}
 	if (action[4] == 0) {
 		allow = 1;
-	} else {
+	}
+	else {
 		/* case 0 is unreachable here; the reference dispatch table still
 		 * carries its entry, so the compiler's peeled test is reproduced. */
 		switch (action[4]) {
@@ -80,8 +84,7 @@ int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char
 			allow = (*(unsigned short*) (entity + 0x27) != 0xffff);
 			break;
 		case 3:
-			allow = (*(unsigned short*) (entity + 0x27) == *self
-			    || *(unsigned short*) (entity + 0x27) == 0xffff);
+			allow = (*(unsigned short*) (entity + 0x27) == *self || *(unsigned short*) (entity + 0x27) == 0xffff);
 			break;
 		case 4:
 			allow = (*(unsigned short*) (entity + 0x27) == *self);
@@ -90,13 +93,13 @@ int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char
 			allow = (*(unsigned short*) (entity + 0x27) != *self);
 			break;
 		case 6:
-			allow = (*(unsigned short*) (entity + 0x27) != *self
-			    && *(unsigned short*) (entity + 0x27) != 0xffff);
+			allow = (*(unsigned short*) (entity + 0x27) != *self && *(unsigned short*) (entity + 0x27) != 0xffff);
 			break;
 		case 7:
-			allow = (*(unsigned short*) (entity + 0x27) != *self
-			    && *(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity
-			    && *(unsigned short*) (entity + 0x27) != 0xffff);
+			allow =
+				(*(unsigned short*) (entity + 0x27) != *self &&
+				 *(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity &&
+				 *(unsigned short*) (entity + 0x27) != 0xffff);
 			break;
 		}
 	}

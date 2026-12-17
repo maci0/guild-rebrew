@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_cut_rndfloat_f[];
 
 int sprintf(char*, char*, ...);
-
 
 /* ADDRESS: GOLDTL 0x004e6d20 */
 /* ADDRESS: GOLDDE 0x004d3540 */

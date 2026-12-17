@@ -1,7 +1,9 @@
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
+/* clang-format on */
 extern char s_5fb698[];
 extern char s_5fb67c[];
 
@@ -37,7 +39,8 @@ char* d3_SpawnObject(int kind, char* name)
 		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 == 6) {
 			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 5;
 		}
-	} else {
+	}
+	else {
 		((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = kind;
 	}
 	switch (((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32) {
@@ -54,9 +57,11 @@ char* d3_SpawnObject(int kind, char* name)
 	return o;
 }
 #else
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+/* clang-format on */
 extern char s_67a3a0[];
 extern char s_67a384[];
 
@@ -93,7 +98,8 @@ char* d3_SpawnObject(int kind, char* name)
 		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_TL*) o)->flags2.s32 == 6) {
 			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 5;
 		}
-	} else {
+	}
+	else {
 		((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = kind;
 	}
 	switch (((D3_OBJECT_VIEW_TL*) o)->flags2.s32) {

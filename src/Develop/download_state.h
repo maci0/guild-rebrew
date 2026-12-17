@@ -3,10 +3,10 @@
 
 /* Bulk-transfer counters and eight per-player progress slots form one block. */
 struct DOWNLOAD_STATE {
-    unsigned int total_size;
-    unsigned int received;
-    unsigned int slots[8];
-    unsigned int buffer;
+	unsigned int total_size;
+	unsigned int received;
+	unsigned int slots[8];
+	unsigned int buffer;
 };
 extern struct DOWNLOAD_STATE srv_DownloadState;
 /* Field views of srv_DownloadState; names match the alias rows in

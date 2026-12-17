@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* SIZE 0xc0 */
 struct D3_MORPH_FRAME {
@@ -46,28 +48,34 @@ void d3_CalcMorphFrameWeights(struct D3_MORPH_BLEND* b, float* w0, float* w1)
 			if (an->count <= 2) {
 				if (b->next <= 0) {
 					f = 1.0f - ((float) cos(f * 3.1415927f) + 1.0f) * 0.5f;
-				} else if (b->cur >= an->count - 1) {
+				}
+				else if (b->cur >= an->count - 1) {
 					f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
 				}
-			} else {
+			}
+			else {
 				if (b->next <= 0) {
 					f = 1.0f - (float) cos(f * 1.5707964f);
-				} else if (b->cur >= an->count - 1) {
+				}
+				else if (b->cur >= an->count - 1) {
 					f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
 				}
 			}
 		}
 		c = f - step * b->weight;
 		a = 1.0f - c;
-	} else {
+	}
+	else {
 		step = 1.0f / an->frames[b->cur].length;
 		f = b->time * step;
 		if (b->flags & 4) {
 			if (an->count <= 2 && b->cur + 1 >= an->count - 1) {
 				f = 1.0f - ((float) cos(f * 3.1415927f) + 1.0f) * 0.5f;
-			} else if (b->next >= an->count - 1) {
+			}
+			else if (b->next >= an->count - 1) {
 				f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
-			} else if (b->cur <= 0) {
+			}
+			else if (b->cur <= 0) {
 				f = 1.0f - (float) cos(f * 1.5707964f);
 			}
 		}

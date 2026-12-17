@@ -1,8 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 extern int gm_LastDomizilActionTick;
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_DomizilActionCounter;
 
@@ -16,15 +19,16 @@ int gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 	int i;
 	int r;
 
-	if (gm_LastDomizilActionTick < (*(int*)&gm_GameTime)) {
+	if (gm_LastDomizilActionTick < (*(int*) &gm_GameTime)) {
 		gm_DomizilActionCounter = 0;
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7 ||
-				((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 5) {
+			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 6 ||
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 7 ||
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 5) {
 				gm_DomizilActionCounter++;
 			}
 		}
-		gm_LastDomizilActionTick = (*(int*)&gm_GameTime);
+		gm_LastDomizilActionTick = (*(int*) &gm_GameTime);
 	}
 	if (entity->entity_state == 3) {
 		return 0;

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern char str_empty;
 

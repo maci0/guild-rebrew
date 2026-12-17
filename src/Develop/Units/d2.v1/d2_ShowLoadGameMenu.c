@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
 #endif
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x220 */
 typedef struct {
@@ -15,12 +19,16 @@ typedef struct {
 	char name[0x207];
 } SaveItem;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14ac644;
 
@@ -36,7 +44,9 @@ void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #if defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
@@ -46,7 +56,8 @@ void d2_DestroyForm(int);
 #define g_14ac644 (*(int*) 0x14414e4)
 #define ls_NetworkSavePath ((char*) 0x75e360)
 #else
-#define LOAD_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
+#define LOAD_MENU_HOVER_PARENT                                                                                         \
+	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
 #define LOAD_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
 #endif
 
@@ -104,20 +115,21 @@ int d2_ShowLoadGameMenu(void)
 		}
 		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < 16; i++) {
-				if (items[i].used != 0 && items[i].slot != -1
-				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
-				        || (d2_HoveredWindow != -1
-				            && (char*) ((D2_LOADMENU_CTL_GOLD*) d2_Controls)[((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[d2_HoveredWindow].id].parent
-				               == (char*) &((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[items[i].slot]))) {
+				if (items[i].used != 0 && items[i].slot != -1 &&
+					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
+					 (d2_HoveredWindow != -1 &&
+					  (char*) ((D2_LOADMENU_CTL_GOLD*)
+								   d2_Controls)[((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[d2_HoveredWindow].id]
+							  .parent == (char*) &((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[items[i].slot]))) {
 					goto found;
 				}
 			}
 			continue;
-found:
+		found:
 			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
 				strcpy(g_75e360, text);
-				(*(int*)&gm_ClientModeFlags) = 10;
+				(*(int*) &gm_ClientModeFlags) = 10;
 				d2_DialogCloseRequested = 1;
 				result = 1;
 			}
@@ -145,19 +157,18 @@ found:
 		}
 		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < 16; i++) {
-				if (items[i].used != 0 && items[i].slot != -1
-				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
-				        || (d2_HoveredWindow != -1
-				            && LOAD_MENU_HOVER_PARENT == LOAD_MENU_WINDOW(items[i].slot)))) {
+				if (items[i].used != 0 && items[i].slot != -1 &&
+					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
+					 (d2_HoveredWindow != -1 && LOAD_MENU_HOVER_PARENT == LOAD_MENU_WINDOW(items[i].slot)))) {
 					goto found;
 				}
 			}
 			continue;
-found:
+		found:
 			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
 				strcpy(ls_NetworkSavePath, text);
-				(*(int*)&gm_ClientModeFlags) = 0xa;
+				(*(int*) &gm_ClientModeFlags) = 0xa;
 				d2_DialogCloseRequested = 1;
 				result = 1;
 			}

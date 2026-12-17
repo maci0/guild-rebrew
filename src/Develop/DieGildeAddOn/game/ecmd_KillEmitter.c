@@ -1,18 +1,18 @@
-int m_is_tracked(void *);
+int m_is_tracked(void*);
 void d3_DestroyEffect(int);
 void evt_LogScriptError(int, int, int);
 
-extern char * evt_CurrentScript;
+extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040f0c0 */
-int ecmd_KillEmitter(int *p)
+int ecmd_KillEmitter(int* p)
 {
 	int g;
 
-	if (m_is_tracked((void *)*p) != 0) {
+	if (m_is_tracked((void*) *p) != 0) {
 		d3_DestroyEffect(*p);
 		return 0;
 	}
-	g = *(int *) &evt_CurrentScript;
-	evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f29a8);
+	g = *(int*) &evt_CurrentScript;
+	evt_LogScriptError(g, *(int*) (g + 0x118), 0x5f29a8);
 	return 0;
 }

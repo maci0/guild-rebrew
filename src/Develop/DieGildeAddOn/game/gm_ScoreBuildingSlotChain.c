@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 extern int gm_QueryEntities(int handle, ...);
 extern int gm_MatchCraftedItemKind(void* link);
 extern void* gm_NextEntityQueryMatch(void);
 extern float flt_100_0;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, scaled by g_662cf8. */
 /* ADDRESS: GOLDTL 0x0050bff0 */
@@ -31,17 +35,18 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 	match_count = 0;
 	seen = 0;
 	i = 0;
-	base = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
-	slot = ((BUILDING_PROTOTYPE*)base)->components;
+	base = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
+	slot = ((BUILDING_PROTOTYPE*) base)->components;
 	while (i < 0x40) {
-		if (*slot == 0)
+		if (*slot == 0) {
 			break;
+		}
 		id = *slot & 0x7fff;
 		def = (unsigned char*) g_item_def_table + id * 0x41;
-		if (seen != 0)
+		if (seen != 0) {
 			chain_count += 1;
-		if (*def == 2
-			|| *def == 6) {
+		}
+		if (*def == 2 || *def == 6) {
 			seen = 1;
 			handle = gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, id);
 			if (handle != 0) {
@@ -51,20 +56,22 @@ int gm_ScoreBuildingSlotChain(unsigned char* building)
 					want = gm_MatchCraftedItemKind(p);
 					repeats = 1;
 					for (k = i + 1; k < 0x40; k++) {
-						s = &((BUILDING_PROTOTYPE*)base)->components[k];
-						if (*s == 0)
+						s = &((BUILDING_PROTOTYPE*) base)->components[k];
+						if (*s == 0) {
 							break;
+						}
 						id2 = *s & 0x7fff;
 						def2 = (unsigned char*) g_item_def_table + id2 * 0x41;
-						if (*def2 == 2
-							|| *def2 == 6)
+						if (*def2 == 2 || *def2 == 6) {
 							break;
+						}
 						if (id2 == p->type.u16) {
 							match_count += repeats;
 							break;
 						}
-						if (want != 0 && *def2 == want)
+						if (want != 0 && *def2 == want) {
 							repeats += 1;
+						}
 					}
 					p = gm_NextEntityQueryMatch();
 				}

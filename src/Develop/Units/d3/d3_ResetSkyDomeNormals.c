@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+/* clang-format on */
 
 extern float d3_FrustumCornerRays[];
 

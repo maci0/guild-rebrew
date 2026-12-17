@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_projectile_entry.h"
+/* clang-format on */
 extern char d3_ZeroRotationVec4[];
 /*
  * Per frame update of the eight "kugel" sprite slots.
@@ -14,8 +16,10 @@ extern char d3_ZeroRotationVec4[];
  * +0x18, an object handle at +0x150, a callback at +0x168 and the data
  * pointer at +0x16c.
  */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SLOTS ((D3_PROJECTILE_SLOT*) gm_CannonTowers)
 
@@ -88,7 +92,8 @@ void d3_UpdateCannonProjectiles(void)
 				if (SLOTS[slot].flags & 4) {
 					d3_ReleaseLightSlot(SLOTS[slot].id);
 				}
-			} else {
+			}
+			else {
 				for (i = 0; i < 3; i++) {
 					state = SLOTS[slot].entry[i].state;
 					if (state == 0) {
@@ -99,15 +104,22 @@ void d3_UpdateCannonProjectiles(void)
 								d3_ReleaseLightSlot(SLOTS[slot].id);
 							}
 						}
-					} else if (state == 1) {
+					}
+					else if (state == 1) {
 						if (SLOTS[slot].mode == 0) {
 							runs = d3_StepBallisticProjectile(&SLOTS[slot].entry[i]);
-						} else {
+						}
+						else {
 							runs = d3_StepProjectileHeun((D3_PROJECTILE_ENTRY*) &SLOTS[slot].entry[i]);
 						}
 						if (runs != 0) {
 							if (SLOTS[slot].objects[i] == 0) {
-								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(0, (float*) &d3_ZeroVec4, (float*) &d3_ZeroRotationVec4, "kugel");
+								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(
+									0,
+									(float*) &d3_ZeroVec4,
+									(float*) &d3_ZeroRotationVec4,
+									"kugel"
+								);
 #if defined(REBREW_GOLD)
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) |= 4;
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x212) |= 0xc;
@@ -134,13 +146,19 @@ void d3_UpdateCannonProjectiles(void)
 							}
 							SLOTS[slot].entry[i].state = 0;
 							SLOTS[slot].active[i] = 0;
-						} else if (SLOTS[slot].entry[i].state == 2) {
+						}
+						else if (SLOTS[slot].entry[i].state == 2) {
 							count++;
 							if (SLOTS[slot].objects[i] != 0) {
 								d3_DestroyObject(SLOTS[slot].objects[i]);
 								SLOTS[slot].objects[i] = 0;
 							}
-							gm_ApplyCannonImpact(SLOTS[slot].flags & 1, SLOTS[slot].id, (int) &SLOTS[slot].entry[i], SLOTS[slot].data);
+							gm_ApplyCannonImpact(
+								SLOTS[slot].flags & 1,
+								SLOTS[slot].id,
+								(int) &SLOTS[slot].entry[i],
+								SLOTS[slot].data
+							);
 							if (SLOTS[slot].data != 0) {
 								*SLOTS[slot].data = i;
 							}

@@ -1,17 +1,23 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int g_14b556c;
 
 int gm_GetSeason(pos14_7f4c00*);
@@ -28,7 +34,9 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_InitPlayerBar(char*, int);
 int main_RunFrameLoop(void*, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
 
@@ -81,41 +89,48 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 			d2_DialogCloseRequested = 1;
 		}
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected != 0) {
-				hh = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].selected != 0) {
+				hh = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 				break;
 			}
 		}
 		if (hh != 0) {
 			if (gm_GetEntitySkill((char*) hh, 1) >= 1.0) {
 				d2_SetElementEnabled(b1, 0);
-			} else {
+			}
+			else {
 				d2_SetElementEnabled(b1, 1);
 			}
 			if (gm_GetEntitySkill((char*) hh, 2) >= 1.0) {
 				d2_SetElementEnabled(b2, 0);
-			} else {
+			}
+			else {
 				d2_SetElementEnabled(b2, 1);
 			}
 			if (gm_GetEntitySkill((char*) hh, 4) >= 1.0) {
 				d2_SetElementEnabled(b4, 0);
-			} else {
+			}
+			else {
 				d2_SetElementEnabled(b4, 1);
 			}
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
 				k = 1;
-			} else if (d2_CurrentElementId == b2) {
+			}
+			else if (d2_CurrentElementId == b2) {
 				k = 2;
-			} else if (d2_CurrentElementId == b4) {
+			}
+			else if (d2_CurrentElementId == b4) {
 				k = 4;
-			} else {
+			}
+			else {
 				continue;
 			}
 			if (hh == 0) {
 				d2_ShowModalMessageBox(g_14b556c, 0);
-			} else if (d2_SendFriedhofUpgradeWorkerCmd(who, hh, k) != 0) {
+			}
+			else if (d2_SendFriedhofUpgradeWorkerCmd(who, (unsigned short*) hh, k) != 0) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

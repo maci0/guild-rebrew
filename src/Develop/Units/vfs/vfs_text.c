@@ -1,13 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdio.h>
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define VA_42D630 0x42e2e0
 #else
 #define VA_42D630 0x42d630
 #endif
-
 
 typedef struct {
 	char name[0x60];
@@ -18,7 +19,9 @@ typedef struct {
 } TEXT_BANK_ENTRY;
 
 extern char txt_TextRecords[][0x50];
+/* clang-format off */
 #include "Develop/Units/vfs/txt_text_entries.h"
+/* clang-format on */
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
@@ -63,28 +66,29 @@ int txt_ReloadTextFile(const char* name)
 	if (idx == -1) {
 		return 0;
 	}
-	sprintf(path, "textbin_%s\\%s.res", "german", ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].name);
+	sprintf(path, "textbin_%s\\%s.res", "german", ((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name);
 	f = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (f == 0) {
 		return 0;
 	}
 	vfs_fseek(f, 0, 0);
-	vfs_ReadData((char*)&n, 4, 1, f);
-	vfs_ReadData((char*)&((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first, 4, 1, f);
-	vfs_ReadData((char*)&((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count, 4, 1, f);
+	vfs_ReadData((char*) &n, 4, 1, f);
+	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first, 4, 1, f);
+	vfs_ReadData((char*) &((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].count, 4, 1, f);
 	ofs = m_alloc(n * 4, "txt_txt:txt_ReloadTextFile:PointerTable");
-	vfs_ReadData((char*)ofs, n * 4, 1, f);
+	vfs_ReadData((char*) ofs, n * 4, 1, f);
 	for (i = 0; i < n; i++) {
-		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 0x50, 1, f);
+		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 0x50, 1, f);
 	}
 	for (i = 0; i < n; i++) {
-		vfs_ReadData((char*)&txt_EntryVariantKinds[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 1, 1, f);
+		vfs_ReadData((char*) &txt_EntryVariantKinds[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i], 1, 1, f);
 	}
-	vfs_ReadData((char*)&size, 4, 1, f);
-	((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");
-	vfs_ReadData(((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text, size, 1, f);
+	vfs_ReadData((char*) &size, 4, 1, f);
+	((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");
+	vfs_ReadData(((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text, size, 1, f);
 	for (i = 0; i < n; i++) {
-		txt_TextEntries[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i] = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text + ofs[i];
+		txt_TextEntries[((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].first + i] =
+			((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].text + ofs[i];
 	}
 	CloseVfsStream(f);
 	m_FreeTracked(ofs);

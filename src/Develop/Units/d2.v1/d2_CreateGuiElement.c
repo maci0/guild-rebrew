@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
+/* clang-format on */
 void d2_ResolveResourceData(int, void**, int*);
 int d2_AllocAnimSlot(int, int, void*, int);
 char* d2_GetResourceBankEntry(void*, unsigned short);

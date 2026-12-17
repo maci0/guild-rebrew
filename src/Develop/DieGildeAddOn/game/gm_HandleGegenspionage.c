@@ -1,8 +1,12 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 struct msg {
 	int f0;
 	char b4;
@@ -33,14 +37,17 @@ typedef struct {
 #pragma pack()
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 extern pos14_7f4c00 gm_GameTime;
 
 extern char s_6acd1c[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 void cm_RequestModifyHealth(int, int);
 Obj* he_StartHandlungSearch(int, int, int);
@@ -91,7 +98,7 @@ int gm_HandleGegenspionage(unsigned char* e)
 				p->pos52 = gm_GameTime;
 				p->posc8 = gm_GameTime;
 				cm_SendSetHE(p->f70, p);
-				m.f70 = ((ENTITY_RECORD*)gm_EntitySlotTable)[p->w8].entity_id;
+				m.f70 = ((ENTITY_RECORD*) gm_EntitySlotTable)[p->w8].entity_id;
 				cm_SendCopyEntityData(&m);
 			}
 		}
@@ -124,7 +131,7 @@ int gm_HandleGegenspionage(unsigned char* e)
 							p->pos52 = gm_GameTime;
 							found |= 1;
 							cm_SendSetHE(0, p);
-							m.f70 = ((ENTITY_RECORD*)gm_EntitySlotTable)[p->w8].entity_id;
+							m.f70 = ((ENTITY_RECORD*) gm_EntitySlotTable)[p->w8].entity_id;
 							cm_SendCopyEntityData(&m);
 							io_FormatTextBuffer(t, 0x1db9, p->w8);
 							t = text + strlen(text);
@@ -136,7 +143,8 @@ int gm_HandleGegenspionage(unsigned char* e)
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

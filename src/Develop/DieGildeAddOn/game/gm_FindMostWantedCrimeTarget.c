@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 unsigned char* gm_LookupEntityRecordById(int id);
 #if defined(REBREW_GOLDDE)

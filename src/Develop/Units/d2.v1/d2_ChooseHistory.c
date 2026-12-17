@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_Menu_CHOOSEHISTORY[];
 extern char str_pct_ia_brackets_s[];
 extern int d2_HistorySelectedMission;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -47,7 +51,8 @@ int d2_ChooseHistory(void)
 	radioGroup = d2_CreateRadioGroup(7, option0, option1, option2, option3, option4, option5, option6);
 	if (d2_HistorySelectedMission != -1) {
 		d2_SelectRadioGroup(radioGroup, d2_HistorySelectedMission + 1);
-	} else {
+	}
+	else {
 		d2_SelectRadioGroup(radioGroup, 0);
 	}
 	while (main_RunFrameLoop(d2_ChooseHistory, 0xc6) != 0) {
@@ -57,29 +62,37 @@ int d2_ChooseHistory(void)
 		}
 		if (d2_DialogButtonAction == 2) {
 			if (d2_CurrentElementId == option0) {
-				(*(char*)&gm_SelectedMissionIndex) = -1;
-			} else if (d2_CurrentElementId == option1) {
-				(*(char*)&gm_SelectedMissionIndex) = 0;
-			} else if (d2_CurrentElementId == option2) {
-				(*(char*)&gm_SelectedMissionIndex) = 1;
-			} else if (d2_CurrentElementId == option3) {
-				(*(char*)&gm_SelectedMissionIndex) = 2;
-			} else if (d2_CurrentElementId == option4) {
-				(*(char*)&gm_SelectedMissionIndex) = 3;
-			} else if (d2_CurrentElementId == option5) {
-				(*(char*)&gm_SelectedMissionIndex) = 4;
-			} else if (d2_CurrentElementId == option6) {
-				(*(char*)&gm_SelectedMissionIndex) = 5;
+				(*(char*) &gm_SelectedMissionIndex) = -1;
 			}
-			d2_HistorySelectedMission = (*(char*)&gm_SelectedMissionIndex);
+			else if (d2_CurrentElementId == option1) {
+				(*(char*) &gm_SelectedMissionIndex) = 0;
+			}
+			else if (d2_CurrentElementId == option2) {
+				(*(char*) &gm_SelectedMissionIndex) = 1;
+			}
+			else if (d2_CurrentElementId == option3) {
+				(*(char*) &gm_SelectedMissionIndex) = 2;
+			}
+			else if (d2_CurrentElementId == option4) {
+				(*(char*) &gm_SelectedMissionIndex) = 3;
+			}
+			else if (d2_CurrentElementId == option5) {
+				(*(char*) &gm_SelectedMissionIndex) = 4;
+			}
+			else if (d2_CurrentElementId == option6) {
+				(*(char*) &gm_SelectedMissionIndex) = 5;
+			}
+			d2_HistorySelectedMission = (*(char*) &gm_SelectedMissionIndex);
 			if (d2_HistorySelectedMission != -1) {
 				d2_SelectRadioGroup(radioGroup, d2_HistorySelectedMission + 1);
-			} else {
+			}
+			else {
 				d2_SelectRadioGroup(radioGroup, 0);
 			}
 			result = 1;
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

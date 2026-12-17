@@ -34,7 +34,12 @@ void d3_CalculateMeshNormals(char* m)
 
 	f = *(Face**) (m + 0x48);
 	for (i = 0; i < *(int*) (m + 0x4c); i++) {
-		d3_CalculateTriangleNormal(&(*(Vert**) (m + 0x40))[f[i].idx[0]], &(*(Vert**) (m + 0x40))[f[i].idx[1]], &(*(Vert**) (m + 0x40))[f[i].idx[2]], &f[i].n);
+		d3_CalculateTriangleNormal(
+			&(*(Vert**) (m + 0x40))[f[i].idx[0]],
+			&(*(Vert**) (m + 0x40))[f[i].idx[1]],
+			&(*(Vert**) (m + 0x40))[f[i].idx[2]],
+			&f[i].n
+		);
 	}
 	v = *(Vert**) (m + 0x40);
 	for (j = 0; j < *(int*) (m + 0x44); j++) {

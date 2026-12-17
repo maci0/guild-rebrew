@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
 typedef struct Req {
 	unsigned short* s;
@@ -35,11 +37,15 @@ typedef struct Player {
 } Player;
 
 extern int d2_DialogButtonAction;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int io_RightButtonReleased;
 extern unsigned char gm_ClientModeFlags;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern char* d2_InventoryPanelEntity;
 extern unsigned char gm_ActiveTownIndex;
@@ -57,8 +63,10 @@ void d2_SetFormVisibility(int, int);
 int d2_ShowModalMessageBox(char*, int);
 int d2_GetControlValue(int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -87,9 +95,11 @@ int d2_ConfirmUseObjekt(unsigned short* item)
 		dlg = d2_LoadForm(0, 0, "panel\\useobj");
 		d2_CenterDialogWindows(dlg);
 		d2_SetForm(dlg, 1);
-		if ((rec->mask & ((Ent *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->mask) == 0 && gm_LookupSpecialObject(id = *item) != 0) {
+		if ((rec->mask & ((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->mask) == 0 &&
+			gm_LookupSpecialObject(id = *item) != 0) {
 			io_AppendText((char*) (0xfe3), id * 2 + 0x9a8, rec->price, id * 2 + 0x9a8);
-		} else {
+		}
+		else {
 			io_AppendText((char*) (0xfe4), *item * 2 + 0x9a8);
 		}
 		d2_SetOverlayAnimation(0, 0);
@@ -104,14 +114,23 @@ int d2_ConfirmUseObjekt(unsigned short* item)
 				if (d2_DialogButtonAction == USEOBJ_CONFIRM_ACTION) {
 					buy = 1;
 					d2_DialogCloseRequested = 1;
-				} else if (d2_DialogButtonAction == 1 && ((*(char*)&gm_ClientModeFlags) & 0x80) == 0) {
+				}
+				else if (d2_DialogButtonAction == 1 && ((*(char*) &gm_ClientModeFlags) & 0x80) == 0) {
 					io_FormatTextBuffer(text, 0xfe6, *item * 2 + 0x9a8, *item * 2 + 0x9a8);
 					d2_SetFormVisibility(dlg, 0);
 					if (d2_ShowModalMessageBox(text, 1) != 0) {
 						for (i = 0; i < 6; i++) {
-							if (((Btn*)d2_InventoryItemButtons)[i].item != 0 && (id = d2_GetControlValue(((Btn*)d2_InventoryItemButtons)[i].btn)) != 0) {
-								cm_SendSellObjekt(-1, ((Player*)d2_InventoryPanelEntity)->handle, *((Btn*)d2_InventoryItemButtons)[i].item, id, gm_ActiveTownIndex, 0);
-								d2_SetElementValue(((Btn*)d2_InventoryItemButtons)[i].btn, 0, 0x3e7, 0);
+							if (((Btn*) d2_InventoryItemButtons)[i].item != 0 &&
+								(id = d2_GetControlValue(((Btn*) d2_InventoryItemButtons)[i].btn)) != 0) {
+								cm_SendSellObjekt(
+									-1,
+									((Player*) d2_InventoryPanelEntity)->handle,
+									*((Btn*) d2_InventoryItemButtons)[i].item,
+									id,
+									gm_ActiveTownIndex,
+									0
+								);
+								d2_SetElementValue(((Btn*) d2_InventoryItemButtons)[i].btn, 0, 0x3e7, 0);
 							}
 						}
 						ResetDisplayCounters();
@@ -131,7 +150,7 @@ int d2_ConfirmUseObjekt(unsigned short* item)
 		r.arg = -1;
 		r.dir = 0;
 		r.pad = 0;
-		gm_UseSpecialObject(((Ent *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]), &r);
+		gm_UseSpecialObject(((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), (struct Cmd*) &r);
 	}
 	return r.dir;
 }

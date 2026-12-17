@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 extern char* gm_CityEntity;
 
 int atoi(const char* s);

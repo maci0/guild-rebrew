@@ -1,28 +1,28 @@
-unsigned short *gm_StartFilteredEntitySearch(int, ...);
-unsigned short *gm_QueryEntities(int, int, ...);
-void *gm_FindNextFilteredEntity(void);
-void *gm_NextEntityQueryMatch(void);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_QueryEntities(int, int, ...);
+void* gm_FindNextFilteredEntity(void);
+void* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x00510100 */
 /* ADDRESS: GOLDDE 0x004fadd0 */
 void gm_ResetWarehouseStock(void)
 {
-    char *entity;
-    int state;
+	char* entity;
+	int state;
 
-    entity = (char *)gm_StartFilteredEntitySearch(1, 0, 0x1e);
-    while (entity != 0) {
-        state = 2;
-        entity = (char *)gm_QueryEntities(*(int *)(entity + 0x5d), 1, 0, 0xff);
-        if (entity != 0) {
-            entity = (char *)gm_QueryEntities(*(int *)(entity + 0x14), 1, 5);
-            while (entity != 0) {
-                if (*(int *)(entity + 0xe) != state) {
-                    *(int *)(entity + 0xe) = state;
-                }
-                entity = gm_NextEntityQueryMatch();
-            }
-        }
-        entity = gm_FindNextFilteredEntity();
-    }
+	entity = (char*) gm_StartFilteredEntitySearch(1, 0, 0x1e);
+	while (entity != 0) {
+		state = 2;
+		entity = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xff);
+		if (entity != 0) {
+			entity = (char*) gm_QueryEntities(*(int*) (entity + 0x14), 1, 5);
+			while (entity != 0) {
+				if (*(int*) (entity + 0xe) != state) {
+					*(int*) (entity + 0xe) = state;
+				}
+				entity = gm_NextEntityQueryMatch();
+			}
+		}
+		entity = gm_FindNextFilteredEntity();
+	}
 }

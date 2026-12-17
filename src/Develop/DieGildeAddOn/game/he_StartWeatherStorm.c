@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_StartFilteredEntitySearch(int, int, ...);
@@ -9,7 +11,9 @@ char* gm_FindNextFilteredEntity(void);
 int gm_CheckEntityType(char*);
 int gm_IsWarehouse(char*);
 unsigned short gm_RandomMod(unsigned short);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005538c0 */
 void he_StartWeatherStorm(char* u)
@@ -32,7 +36,8 @@ void he_StartWeatherStorm(char* u)
 	if (*(int*) (u + 0xac) == -1) {
 		p = list[gm_RandomMod(n)];
 		*(int*) (u + 0xac) = *(int*) (p + 1);
-	} else {
+	}
+	else {
 		p = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0xac));
 	}
 	for (i = 0; i < n; i++) {
@@ -40,7 +45,11 @@ void he_StartWeatherStorm(char* u)
 			break;
 		}
 		e = list[i];
-		if (e != p && CompareVector3WithinTolerance((float*) (*(char**) (e + 0x61) + 0x4c), (float*) (*(char**) (p + 0x61) + 0x4c), *(int*) (u + 0xf0)) != 0) {
+		if (e != p && CompareVector3WithinTolerance(
+						  (float*) (*(char**) (e + 0x61) + 0x4c),
+						  (float*) (*(char**) (p + 0x61) + 0x4c),
+						  *(int*) (u + 0xf0)
+					  ) != 0) {
 			*(int*) (u + 0xac + k++ * 4) = *(int*) (e + 1);
 		}
 	}

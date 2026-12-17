@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 typedef struct D2_SURFACE_COM D2_SURFACE_COM;
 typedef struct {
 	char pad0[0x8];
@@ -20,20 +22,23 @@ typedef struct {
 
 int d2_UnlockSurface(D2_SURFACE_REC*);
 
-
 /* ADDRESS: GOLDTL 0x00475f80 */
 /* ADDRESS: GOLDDE 0x00468330 */
 int d2_ReleaseSurface(D2_SURFACE_REC* o)
 {
-	if (o == 0)
+	if (o == 0) {
 		return 0;
-	if (o->f3c != 0)
+	}
+	if (o->f3c != 0) {
 		d2_UnlockSurface(o);
+	}
 	if (o->f40 == 0) {
-		if (o->f24 != 0)
+		if (o->f24 != 0) {
 			o->f24->vtbl->release(o->f24);
-		if (o->f20 != 0)
+		}
+		if (o->f20 != 0) {
 			o->f20->vtbl->release(o->f20);
+		}
 	}
 	m_FreeTracked(o);
 	return 1;

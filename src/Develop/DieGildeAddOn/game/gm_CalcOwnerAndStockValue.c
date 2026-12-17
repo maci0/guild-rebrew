@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 int gm_AccumulateTyped2(char*);
 #if !defined(REBREW_SERVER)
 extern unsigned char gm_ActiveTownIndex;
@@ -30,9 +32,7 @@ int gm_CalcOwnerAndStockValue(char* bld, int flag)
 			slot = (OBJECT_INSTANCE*) gm_QueryEntities(slot->children, 1, 5);
 			if (slot != 0) {
 				do {
-					val = (gm_GetSeasonPrice(slot->type.u16,
-					                          gm_ActiveTownIndex)
-					             + (float) val);
+					val = (gm_GetSeasonPrice(slot->type.u16, gm_ActiveTownIndex) + (float) val);
 					slot = gm_NextEntityQueryMatch();
 				} while (slot != 0);
 			}

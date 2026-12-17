@@ -1,20 +1,25 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 typedef struct {
 	int who;
 	unsigned short op;
 } GM_ENTITY_MESSAGE;
 
-typedef int(* GM_ENTITY_MESSAGE_HANDLER)(GM_ENTITY_MESSAGE*);
+typedef int (*GM_ENTITY_MESSAGE_HANDLER)(GM_ENTITY_MESSAGE*);
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern GM_ENTITY_MESSAGE_HANDLER gm_EntityTurnEventHandlers[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 extern int gm_LocalPrngState;
 
@@ -27,15 +32,19 @@ int gm_DispatchEntityMessage(GM_ENTITY_MESSAGE* msg)
 {
 	ENTITY_SLOT* entity;
 
-	if ((*(int*)&gm_GameTime) < 8)
+	if ((*(int*) &gm_GameTime) < 8) {
 		return 0;
-	if (msg == 0)
+	}
+	if (msg == 0) {
 		return -1;
+	}
 	entity = gm_LookupEntityRecordById(msg->who);
-	if (entity == 0 || entity->f_1b1.u8 > 0)
+	if (entity == 0 || entity->f_1b1.u8 > 0) {
 		return 0x400;
-	if (msg->op < 0x45)
+	}
+	if (msg->op < 0x45) {
 		return gm_EntityTurnEventHandlers[msg->op](msg);
+	}
 	return -2;
 }
 
@@ -68,8 +77,9 @@ int gm_SendRandomTurnEvents(int maxExtra, int entityId)
 /* ADDRESS: GOLDDE 0x004a9c30 */
 unsigned int gm_NextRandMod(unsigned int n)
 {
-	if (n == 0)
+	if (n == 0) {
 		return 0;
-	(*(unsigned int*)&gm_LocalPrngState) = (*(unsigned int*)&gm_LocalPrngState) * 0x41c64e6d + 0x3039;
-	return *((unsigned short*) &(*(unsigned int*)&gm_LocalPrngState) + 1) % 0x7fffu % n;
+	}
+	(*(unsigned int*) &gm_LocalPrngState) = (*(unsigned int*) &gm_LocalPrngState) * 0x41c64e6d + 0x3039;
+	return *((unsigned short*) &(*(unsigned int*) &gm_LocalPrngState) + 1) % 0x7fffu % n;
 }

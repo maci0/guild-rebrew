@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 typedef struct Msg {
 	int pad0;
@@ -30,8 +31,10 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 
@@ -55,7 +58,7 @@ int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 	ids[3] = 0xffff;
 	q = gm_StartFilteredEntitySearch(1, 6);
 	while (q != 0) {
-		if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*q].category)) == 15) {
+		if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*q].category)) == 15) {
 			break;
 		}
 		q = gm_FindNextFilteredEntity();
@@ -65,7 +68,7 @@ int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 	}
 
 	msg.src = ent->handle;
-	msg.dst = ((Ent*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
+	msg.dst = ((Ent*) gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
 	msg.owner = ent->handle;
 	msg.type = 0x2c;
 	msg.b36 = 2;
@@ -77,32 +80,34 @@ int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 	msg.who[3] = -1;
 	if (flag == 0) {
 		for (i = 0; i < 768; i++) {
-			if (((Ent*)gm_EntitySlotTable)[i].rank == 13) {
-				msg.who[0] = ((Ent*)gm_EntitySlotTable)[i].handle;
-				ids[1] = ((Ent*)gm_EntitySlotTable)[i].id;
+			if (((Ent*) gm_EntitySlotTable)[i].rank == 13) {
+				msg.who[0] = ((Ent*) gm_EntitySlotTable)[i].handle;
+				ids[1] = ((Ent*) gm_EntitySlotTable)[i].id;
 				break;
 			}
 		}
 		if (msg.who[0] == -1) {
 			if ((short) gm_RandomMod(2)) {
-				msg.who[0] = ((Ent*)gm_RichterKatholisch)->handle;
-				ids[1] = ((Ent*)gm_RichterKatholisch)->id;
-			} else {
-				msg.who[0] = ((Ent*)gm_RichterEvangelisch)->handle;
-				ids[1] = ((Ent*)gm_RichterEvangelisch)->id;
+				msg.who[0] = ((Ent*) gm_RichterKatholisch)->handle;
+				ids[1] = ((Ent*) gm_RichterKatholisch)->id;
+			}
+			else {
+				msg.who[0] = ((Ent*) gm_RichterEvangelisch)->handle;
+				ids[1] = ((Ent*) gm_RichterEvangelisch)->id;
 			}
 		}
-	} else {
-		msg.who[0] = !ent->female ? ((Ent*)gm_RichterKatholisch)->handle : ((Ent*)gm_RichterEvangelisch)->handle;
-		ids[1] = !ent->female ? ((Ent*)gm_RichterKatholisch)->id : ((Ent*)gm_RichterEvangelisch)->id;
+	}
+	else {
+		msg.who[0] = !ent->female ? ((Ent*) gm_RichterKatholisch)->handle : ((Ent*) gm_RichterEvangelisch)->handle;
+		ids[1] = !ent->female ? ((Ent*) gm_RichterKatholisch)->id : ((Ent*) gm_RichterEvangelisch)->id;
 	}
 	if (other->rank != 0x11 && ent->rank != 0x11) {
 		for (i = 0; i < 768; i++) {
-			if (((Ent*)gm_EntitySlotTable)[i].rank == 0x11) {
+			if (((Ent*) gm_EntitySlotTable)[i].rank == 0x11) {
 				if (count > 2) {
-					msg.who[3] = ((Ent*)gm_EntitySlotTable)[i].handle;
+					msg.who[3] = ((Ent*) gm_EntitySlotTable)[i].handle;
 				}
-				ids[2] = ((Ent*)gm_EntitySlotTable)[i].id;
+				ids[2] = ((Ent*) gm_EntitySlotTable)[i].id;
 				break;
 			}
 		}
@@ -112,14 +117,15 @@ int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 	}
 	if (ids[2] == 0xffff) {
 		ids[2] = out;
-	} else {
+	}
+	else {
 		ids[3] = out;
 	}
-	msg.who[1] = ((Ent*)gm_EntitySlotTable)[out & 0xffff].handle;
+	msg.who[1] = ((Ent*) gm_EntitySlotTable)[out & 0xffff].handle;
 	if (!gm_FindFilteredEntity(ent, 0xc00, 4, ids, 0, 100.0f, &out)) {
 		return 0x40;
 	}
-	msg.who[2] = ((Ent*)gm_EntitySlotTable)[out & 0xffff].handle;
+	msg.who[2] = ((Ent*) gm_EntitySlotTable)[out & 0xffff].handle;
 	cm_SendCopyEntityData(&msg);
 	return 0x10;
 }

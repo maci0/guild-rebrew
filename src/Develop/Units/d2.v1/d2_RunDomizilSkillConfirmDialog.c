@@ -1,7 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -20,12 +24,15 @@ struct msg {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -78,12 +85,13 @@ int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == yes) {
 				memset(&msg, 0, sizeof(msg));
 				msg.kind = 0x97;
 				msg.code = 1;
-				msg.owner = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (entity + 0x27)].entity_id;
+				msg.owner = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (entity + 0x27)].entity_id;
 				msg.target = *(int*) (entity + 1);
 				msg.when = gm_GameTime;
 				msg.who = *who;
@@ -91,7 +99,8 @@ int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 				msg.other = kind;
 				cm_SendCopyEntityData(&msg);
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == no) {
+			}
+			else if (d2_CurrentElementId == no) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

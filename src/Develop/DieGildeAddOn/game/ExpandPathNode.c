@@ -1,8 +1,13 @@
+/* clang-format off */
 #include <stdlib.h>
+/* clang-format on */
 extern double dbl_0_0;
-extern unsigned char ch_PathForwardFlag, ch_PathReverseFlag; extern float* ch_PathCostTable;
-extern short ch_PathSearchMark, ch_PathNeighborRowOffsets[8]; extern unsigned short ch_PathGoalNode, ch_PathMeetNode;
-extern float ch_PathHeuristicScale; extern int ch_PathGridMask, ch_PathGridShift;
+extern unsigned char ch_PathForwardFlag, ch_PathReverseFlag;
+extern float* ch_PathCostTable;
+extern short ch_PathSearchMark, ch_PathNeighborRowOffsets[8];
+extern unsigned short ch_PathGoalNode, ch_PathMeetNode;
+extern float ch_PathHeuristicScale;
+extern int ch_PathGridMask, ch_PathGridShift;
 
 /* SIZE 0x1c */
 typedef struct PathNode {

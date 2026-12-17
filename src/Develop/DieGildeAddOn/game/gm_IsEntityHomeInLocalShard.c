@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/net/net.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -8,7 +10,9 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dcf0 */
@@ -25,7 +29,7 @@ int gm_IsEntityHomeInLocalShard(unsigned short* e_arg)
 	o = e;
 	p = *(char**) (e + 0x16c);
 	if (p && *(unsigned short*) (p + 0x27) != 0xffff) {
-		o = (char*) &((Ent*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)];
+		o = (char*) &((Ent*) gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)];
 	}
 	if (nt_ClientSocket != -1 && *(unsigned int*) (o + 4) % gm_PlayerCount != nt_LocalShardIndex) {
 		return 0;

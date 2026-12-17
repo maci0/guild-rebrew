@@ -1,36 +1,35 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera and viewport views; particle and matrix layouts agree. */
-#define d3_ViewportLeft (*(int*)0xfc2930)
-#define d3_ViewportTop (*(int*)0xfc2934)
-#define d3_ViewportRight (*(int*)0xfc2938)
-#define d3_ViewportBottom (*(int*)0xfc293c)
+#define d3_ViewportLeft (*(int*) 0xfc2930)
+#define d3_ViewportTop (*(int*) 0xfc2934)
+#define d3_ViewportRight (*(int*) 0xfc2938)
+#define d3_ViewportBottom (*(int*) 0xfc293c)
 #endif
-
 
 /* SIZE 0x5c */
 typedef struct {
-	int count;		/* +0x00 */
-	char pad04[0x0c];	/* +0x04 */
-	float* segs;		/* +0x10 */
-	char pad14[8];		/* +0x14 */
-	float wind_x;		/* +0x1c */
-	float wind_z;		/* +0x20 */
-	char pad24[0x1c];	/* +0x24 */
-	float x;		/* +0x40 */
-	float y;		/* +0x44 */
-	float z;		/* +0x48 */
+	int count;        /* +0x00 */
+	char pad04[0x0c]; /* +0x04 */
+	float* segs;      /* +0x10 */
+	char pad14[8];    /* +0x14 */
+	float wind_x;     /* +0x1c */
+	float wind_z;     /* +0x20 */
+	char pad24[0x1c]; /* +0x24 */
+	float x;          /* +0x40 */
+	float y;          /* +0x44 */
+	float z;          /* +0x48 */
 	char pad4c[4];
-	float px;		/* +0x50 */
-	float py;		/* +0x54 */
-	float pz;		/* +0x58 */
+	float px; /* +0x50 */
+	float py; /* +0x54 */
+	float pz; /* +0x58 */
 } Rain415710;
-
 
 typedef struct {
 	float x;

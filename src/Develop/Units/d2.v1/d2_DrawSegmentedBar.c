@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 int d2_AddElementToWindow(short x, short y, int id, int win);

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
 void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
@@ -100,65 +102,69 @@ void d3_ScaleSurface(void* destination, void* source)
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x004202d0 */
-void d3_ExpandIndexedSurface16(unsigned int *destination,
-    unsigned int *source, unsigned char *palette)
+void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette)
 {
-    unsigned int mask;
-    unsigned int row;
-    unsigned int rs;
-    unsigned int bs;
-    unsigned int gs;
-    unsigned int rb;
-    unsigned int gb;
-    unsigned int bb;
-    unsigned int column;
-    unsigned char *input;
-    unsigned short *output;
+	unsigned int mask;
+	unsigned int row;
+	unsigned int rs;
+	unsigned int bs;
+	unsigned int gs;
+	unsigned int rb;
+	unsigned int gb;
+	unsigned int bb;
+	unsigned int column;
+	unsigned char* input;
+	unsigned short* output;
 
-    mask = destination[0x16];
-    rs = 0;
-    while (!(mask & 1)) {
-        mask >>= 1;
-        rs++;
-    }
-    rb = 0;
-    while (mask) {
-        mask >>= 1;
-        rb++;
-    }
-    mask = destination[0x17];
-    gs = 0;
-    while (!(mask & 1)) {
-        mask >>= 1;
-        gs++;
-    }
-    gb = 0;
-    while (mask) {
-        mask >>= 1;
-        gb++;
-    }
-    mask = destination[0x18];
-    bs = 0;
-    while (!(mask & 1)) {
-        mask >>= 1;
-        bs++;
-    }
-    bb = 0;
-    while (mask) {
-        mask >>= 1;
-        bb++;
-    }
+	mask = destination[0x16];
+	rs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		rs++;
+	}
+	rb = 0;
+	while (mask) {
+		mask >>= 1;
+		rb++;
+	}
+	mask = destination[0x17];
+	gs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		gs++;
+	}
+	gb = 0;
+	while (mask) {
+		mask >>= 1;
+		gb++;
+	}
+	mask = destination[0x18];
+	bs = 0;
+	while (!(mask & 1)) {
+		mask >>= 1;
+		bs++;
+	}
+	bb = 0;
+	while (mask) {
+		mask >>= 1;
+		bb++;
+	}
 
-    for (row = 0; row < source[2]; row++) {
-        input = (unsigned char *) (source[9] + source[4] * row);
-        output = (unsigned short *) (destination[9] + destination[4] * row);
-        for (column = 0; column < source[3]; column++) {
-            output[column] = (unsigned short)
-                ((((unsigned int) palette[input[column] * 4 + 2] >> (unsigned char) (8 - (unsigned char) bb)) << bs) |
-                 (((unsigned int) palette[input[column] * 4 + 1] >> (unsigned char) (8 - (unsigned char) gb)) << gs) |
-                 (((unsigned int) palette[input[column] * 4 + 0] >> (unsigned char) (8 - (unsigned char) rb)) << rs));
-        }
-    }
+	for (row = 0; row < source[2]; row++) {
+		input = (unsigned char*) (source[9] + source[4] * row);
+		output = (unsigned short*) (destination[9] + destination[4] * row);
+		for (column = 0; column < source[3]; column++) {
+			output[column] = (unsigned short) ((((unsigned int) palette[input[column] * 4 + 2] >>
+												 (unsigned char) (8 - (unsigned char) bb))
+												<< bs) |
+											   (((unsigned int) palette[input[column] * 4 + 1] >>
+												 (unsigned char) (8 - (unsigned char) gb))
+												<< gs) |
+											   (((unsigned int) palette[input[column] * 4 + 0] >>
+												 (unsigned char) (8 - (unsigned char) rb))
+												<< rs));
+		}
+	}
 }
 
 /* Inferred: convert packed RGB24 pixels to a masked 16-bit surface. */

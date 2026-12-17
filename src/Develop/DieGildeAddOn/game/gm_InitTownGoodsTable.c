@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_town.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern char* lpObjektePROT;
 extern float eval_ObjektPreis2Credits(int a, int b);
@@ -29,12 +31,14 @@ void gm_InitTownGoodsTable(int which)
 	i = 0;
 	dst = (char*) TOWN_GOODS_DEST_BASE + which * 0x2a90;
 	do {
-		def = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (dst - 0x30)]); *(int*) (dst - 0x24) = *(int*) (TOWN_GOODS_TEMPLATE_BASE - 0x24 + i * 0x80);
+		def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) (dst - 0x30)]);
+		*(int*) (dst - 0x24) = *(int*) (TOWN_GOODS_TEMPLATE_BASE - 0x24 + i * 0x80);
 		*(int*) dst = *(int*) (TOWN_GOODS_TEMPLATE_BASE + i * 0x80);
 		kind = *def;
 		if (kind != 0x17 && kind != 0x25) {
 			*(float*) (dst - 0x10) = gm_CalcTownSlotTargetStock(which, i);
-		} else {
+		}
+		else {
 			*(int*) (dst + 4) = gm_CalcTownSlotProductionSupply(which, i);
 		}
 		*(float*) (dst + 8) = eval_ObjektPreis2Credits(*(unsigned short*) (dst - 0x30), 100);

@@ -1,5 +1,7 @@
 /* SIZE 0x10 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct {
 	int left;
 	int top;
@@ -7,7 +9,9 @@ typedef struct {
 	int bottom;
 } Rect;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
@@ -32,10 +36,10 @@ void d2_RestoreHudAfterPause(void)
 #endif
 		return;
 	}
-	((Rect*)&d2_DirtyMaxX)->right = ((Rect*)&d3_ViewportLeft_2)->right;
-	((Rect*)&d2_DirtyMaxX)->left = ((Rect*)&d3_ViewportLeft_2)->left;
-	((Rect*)&d2_DirtyMaxX)->top = ((Rect*)&d3_ViewportLeft_2)->top;
-	((Rect*)&d2_DirtyMaxX)->bottom = ((Rect*)&d3_ViewportLeft_2)->bottom;
+	((Rect*) &d2_DirtyMaxX)->right = ((Rect*) &d3_ViewportLeft_2)->right;
+	((Rect*) &d2_DirtyMaxX)->left = ((Rect*) &d3_ViewportLeft_2)->left;
+	((Rect*) &d2_DirtyMaxX)->top = ((Rect*) &d3_ViewportLeft_2)->top;
+	((Rect*) &d2_DirtyMaxX)->bottom = ((Rect*) &d3_ViewportLeft_2)->bottom;
 	d2_ClearScreen();
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();

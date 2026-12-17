@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 extern float d3_UnitAxisVectors[3];
 void d3_TransformPoint(char* src, char* pos, float* out);

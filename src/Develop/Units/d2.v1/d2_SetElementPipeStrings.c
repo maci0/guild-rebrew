@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <stdarg.h>
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x0046bc90 */
 void d2_SetElementPipeStrings(int index, int count, ...)

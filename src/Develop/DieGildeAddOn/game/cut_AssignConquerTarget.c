@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	int id;
@@ -13,7 +15,6 @@ typedef struct {
 	int f28;
 } ent2c;
 /* SIZE 0x2c */
-
 
 void gm_GetEquippedCombatGear(char*);
 void d3_TransformPoint(char*, char*, float*);
@@ -30,11 +31,12 @@ int cut_AssignConquerTarget(char* rec, char* e, char* obj)
 	int b;
 	int c;
 
-	h = *(int*) (((char*)d3_ActiveScene) + 0xb0);
+	h = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	gm_GetEquippedCombatGear(e);
 	d3_TransformPoint(obj, obj + 0x4c, v);
-	if (d3sm_3D2SuperMap(h, v, &c, &a, &b) == 0)
+	if (d3sm_3D2SuperMap(h, v, &c, &a, &b) == 0) {
 		return 0;
+	}
 	r = gm_FindOrCreateEntitySlot(rec, e);
 	r->fc = 0;
 	strcpy(r->name, obj);

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_camera.h"
-
+/* clang-format on */
 
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force);
 
@@ -22,8 +23,9 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	int savedCameraRotation[3];
 	int savedCameraPosition[4];
 
-	if (*(int*) (obj + 0x1cc) == 0)
+	if (*(int*) (obj + 0x1cc) == 0) {
 		return;
+	}
 	savedCameraPosition[0] = *(int*) (d3_ActiveCamera + 0x4c);
 	savedCameraPosition[1] = *(int*) (d3_ActiveCamera + 0x50);
 	savedCameraPosition[2] = *(int*) (d3_ActiveCamera + 0x54);
@@ -74,7 +76,11 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
 		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	}
-	p = (float*) (*(int (**) (char*, int, int)) (*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0)) (obj, *(int*) (obj + 0x1cc), *(int*) (obj + 0x1ec) + 8);
+	p = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0))(
+		obj,
+		*(int*) (obj + 0x1cc),
+		*(int*) (obj + 0x1ec) + 8
+	);
 	if (p != 0) {
 		minBounds[0] = p[0];
 		minBounds[1] = p[1];

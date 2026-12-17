@@ -72,7 +72,8 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 {
 	char* b;
 	int off;
-	int n; unsigned char c0, c1, c2;
+	int n;
+	unsigned char c0, c1, c2;
 
 	n = s->bpp >> 3;
 	switch (s->bpp) {
@@ -90,16 +91,22 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 	case 24:
 		off = (s->pitch * y + x) * n;
 		b = s->bits + off;
-		c0 = b[0]; c1 = b[1]; c2 = b[2];
+		c0 = b[0];
+		c1 = b[1];
+		c2 = b[2];
 
 		break;
 	case 32:
 		off = s->pitch * y + x;
 		b = s->bits + off * 4;
 #if defined(REBREW_GOLD)
-		c0 = b[0]; c1 = b[4]; c2 = b[8];
+		c0 = b[0];
+		c1 = b[4];
+		c2 = b[8];
 #else
-		c0 = b[2]; c1 = b[1]; c2 = b[0];
+		c0 = b[2];
+		c1 = b[1];
+		c2 = b[0];
 #endif
 
 		break;
@@ -114,6 +121,8 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 #endif
 		break;
 	}
-	dst[0] = c0; dst[1] = c1; dst[2] = c2;
+	dst[0] = c0;
+	dst[1] = c1;
+	dst[2] = c2;
 }
 #endif

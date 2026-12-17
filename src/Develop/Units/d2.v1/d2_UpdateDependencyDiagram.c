@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 extern int d2_DependencyDiagramFormId;
-#include "Develop/Units/d2.v1/d2_dependency_node.h"
+/* clang-format off */
+#include "Develop/Units/d2.v1/d2_dependency_node.h" /* NOLINT(readability-duplicate-include): no second copy in this file; the check misreports the first include after declarations. */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -18,8 +21,9 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 extern unsigned char* lpObjektePROT;
 #endif
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-
+/* clang-format off */
+#include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): no second copy in this file; the check misreports the first include after declarations. */
+/* clang-format on */
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
@@ -46,14 +50,14 @@ int gm_GetElapsedMinutes(void*, void*);
 #define ITEM_STRIDE 0x2bc
 #endif
 #if defined(REBREW_GOLD)
-#define INIT_DEP_WIN(wid) \
-	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x27c) = 0x54; \
-	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x14) = 1; \
+#define INIT_DEP_WIN(wid)                                                                                              \
+	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x27c) = 0x54;                                                     \
+	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x14) = 1;                                                         \
 	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x16) = 1
 #else
-#define INIT_DEP_WIN(wid) \
-	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x28c) = 0x54; \
-	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x20) = 1; \
+#define INIT_DEP_WIN(wid)                                                                                              \
+	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x28c) = 0x54;                                                       \
+	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x20) = 1;                                                           \
 	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x24) = 1
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
@@ -99,17 +103,21 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 						if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a &&
 							(gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
 							 gm_QueryEntities(b->children, 1, 0, p->item_id) != 0) &&
+							/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 							*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[p->icon_id].value_060)) == 0) {
 							n++;
 						}
-						else if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b &&
-								 (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-								  gm_QueryEntities(b->children, 1, 0, p->item_id) != 0) &&
-								 *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[p->icon_id].value_060)) == 0) {
+						else if (
+							p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b &&
+							(gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
+							 gm_QueryEntities(b->children, 1, 0, p->item_id) != 0) &&
+							*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[p->icon_id].value_060)) == 0
+						) {
 							n++;
 						}
 					}
 				}
+				/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 				if (n == 0 && ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a == 0) {
 					st = 2;
 				}
@@ -127,15 +135,18 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					1,
 					0,
 					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id
+					/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 				) != 0) {
 				st = 1;
 			}
-			else if (b->type.u16 == 0xfd && gm_QueryEntities(
-												*(int*) (a + 0x5d),
-												1,
-												0,
-												((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id
-											) != 0) {
+			else if (
+				b->type.u16 == 0xfd && gm_QueryEntities(
+										   *(int*) (a + 0x5d),
+										   1,
+										   0,
+										   ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id
+									   ) != 0
+			) {
 				st = 1;
 			}
 			else {
@@ -145,16 +156,20 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 					for (k = i; k != 0; p++, k--) {
 						if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a &&
 							(gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
+							 /* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 							 gm_QueryEntities(b->children, 1, 0, p->item_id) != 0)) {
 							n++;
 						}
-						else if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b &&
-								 (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-								  gm_QueryEntities(b->children, 1, 0, p->item_id) != 0)) {
+						else if (
+							p->item_id == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b &&
+							(gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
+							 gm_QueryEntities(b->children, 1, 0, p->item_id) != 0)
+						) {
 							n++;
 						}
 					}
 				}
+				/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 				if (n == 0 && ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a == 0) {
 					st = 2;
 				}
@@ -254,8 +269,8 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8
-					));
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
+										   0x9a8));
 				}
 			}
 			else if (st == 2) {
@@ -300,8 +315,8 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8
-					));
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
+										   0x9a8));
 				}
 			}
 			else {
@@ -350,8 +365,8 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].label_window_id = windowId;
 				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8
-					));
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].item_id * 2 +
+										   0x9a8));
 				}
 				*(&((D2_CONTROL_TL*) d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
 					   .value_064) = 1;
@@ -387,13 +402,15 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 				}
 			}
 			if (ia == 1) {
-				*(float*) (&((D2_CONTROL_TL*) d2_Controls
+				*(float*) (&(
+								(D2_CONTROL_TL*) d2_Controls
 				)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
 								.value_1f4) = (float) gm_GetElapsedMinutes(((char*) q) + 0x44, &gm_GameTime) /
 											  (float) gm_GetElapsedMinutes(((char*) q) + 0x44, ((char*) q) + 0x52);
 			}
 			else {
-				*(int*) (&((D2_CONTROL_TL*) d2_Controls
+				*(int*) (&(
+							  (D2_CONTROL_TL*) d2_Controls
 				)[((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].icon_id]
 							  .value_1f4) = 0;
 			}

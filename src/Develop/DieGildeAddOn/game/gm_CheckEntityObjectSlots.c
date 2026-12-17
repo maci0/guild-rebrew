@@ -3,7 +3,9 @@ typedef struct Rec {
 	char rest[0x40];
 } Rec;
 /* SIZE 0x41 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 typedef struct Slot {
 	int id;
 	int a;
@@ -43,7 +45,7 @@ void gm_CheckEntityObjectSlots(char* entity, int slotCount, Slot* slots, Counts*
 	counts->free = 0;
 	counts->total = 0;
 	for (it = *(char**) (entity + 0x178); it != 0; it = *(char**) (it + 0x3f)) {
-		if ((*(char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) it].kind) == 9) {
+		if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) it].kind) == 9) {
 			continue;
 		}
 		counts->total++;
@@ -55,12 +57,17 @@ void gm_CheckEntityObjectSlots(char* entity, int slotCount, Slot* slots, Counts*
 					counts->blocked++;
 					slots[i].item = 0;
 					slots[i].b = -1;
-				} else if ((d->mask & *(int*) (entity + 0x1ec)) == 0 && gm_HasActiveSpecialObject(entity, *(unsigned short*) it) == 0) {
+				}
+				else if (
+					(d->mask & *(int*) (entity + 0x1ec)) == 0 &&
+					gm_HasActiveSpecialObject(entity, *(unsigned short*) it) == 0
+				) {
 					counts->free++;
 					slots[i].a = *(int*) (it + 0xe);
 					slots[i].b = *(int*) (it + 2);
 					slots[i].item = it;
-				} else {
+				}
+				else {
 					slots[i].a = -1;
 					counts->blocked++;
 					slots[i].b = *(int*) (it + 2);

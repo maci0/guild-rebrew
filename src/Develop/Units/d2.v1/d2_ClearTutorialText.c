@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
+/* clang-format on */
 
 extern int* d2_TutorialState;
 

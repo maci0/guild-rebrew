@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 void d3_SetObjectRotation(char*, char*);
 

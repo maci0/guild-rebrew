@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_surface_record.h"
+/* clang-format on */
 extern char str_gfx_gfx_CreateSurface_s[24];
 
 extern int d3_RenderPixelFormat;
@@ -10,8 +12,16 @@ extern signed char d2_CreateSurfFlagBit5;
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
 void d2_GetSurfaceDesc(void* o, void* desc);
-long __stdcall D3DXCreateTexture(void* device, int width, int height, int kind, int state,
-    int format, int bypass, int** target);
+long __stdcall D3DXCreateTexture(
+	void* device,
+	int width,
+	int height,
+	int kind,
+	int state,
+	int format,
+	int bypass,
+	int** target
+);
 
 /* Texture wrapper: copies the source descriptor, derives the surface format,
  * rounds the size up to the power of two the device needs and allocates.

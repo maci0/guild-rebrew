@@ -1,17 +1,19 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 char* strcat(char*, const char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -28,13 +30,14 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-
 extern char* gm_CityEntity;
 extern int gm_ResidenceBuildingMaskLo;
 extern int gm_ResidenceBuildingMaskHi;
 extern char* cm_PacketDeltaBase;
 extern char s_6999a8[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);

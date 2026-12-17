@@ -1,14 +1,19 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int hst_ReadDueText(char* name, char* text);
 void d2_SetOverlayAnimation(int, int);
@@ -32,6 +37,7 @@ void hst_ShowDueTextScroll(void)
 		len = sizeof(name);
 		p = name;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -49,6 +55,7 @@ void hst_ShowDueTextScroll(void)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	{
 		char* p;
@@ -57,6 +64,7 @@ void hst_ShowDueTextScroll(void)
 		len = sizeof(text);
 		p = text;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -74,6 +82,7 @@ void hst_ShowDueTextScroll(void)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	if (hst_ReadDueText(name, text) != 1) {
 		return;
@@ -85,7 +94,7 @@ void hst_ShowDueTextScroll(void)
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x18;
+	*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
 	d2_SetForm(h, 1);
 	io_AppendText((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
@@ -101,6 +110,7 @@ void hst_ShowDueTextScroll(void)
 				len = sizeof(text);
 				p = text;
 				/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+				/* clang-format off */
 				__asm {
 					mov edi, p
 					mov ebx, len
@@ -118,6 +128,7 @@ void hst_ShowDueTextScroll(void)
 					add ecx, ebx
 					rep stosb
 				}
+				/* clang-format on */
 			}
 			{
 				char* p;
@@ -126,6 +137,7 @@ void hst_ShowDueTextScroll(void)
 				len = sizeof(name);
 				p = name;
 				/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+				/* clang-format off */
 				__asm {
 					mov edi, p
 					mov ebx, len
@@ -143,18 +155,20 @@ void hst_ShowDueTextScroll(void)
 					add ecx, ebx
 					rep stosb
 				}
+				/* clang-format on */
 			}
 			if (hst_ReadDueText(name, text) != 1) {
 				d2_DialogCloseRequested = 1;
-			} else {
+			}
+			else {
 				d2_SetForm(h, 2);
 				io_AppendText((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-				*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x18;
+				*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
 				d2_SetForm(h, 1);
 				io_AppendText((char*) ((int) "$C%s"), text);
-				*(int*) &((D2_WIN*)d2_CurrentWindow)->pad3c[0x21c] = 0;
-				((D2_WIN*)d2_CurrentWindow)->pad3c[0x234] = 2;
+				*(int*) &((D2_WIN*) d2_CurrentWindow)->pad3c[0x21c] = 0;
+				((D2_WIN*) d2_CurrentWindow)->pad3c[0x234] = 2;
 				d2_SetForm(h, 3);
 				io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
 			}

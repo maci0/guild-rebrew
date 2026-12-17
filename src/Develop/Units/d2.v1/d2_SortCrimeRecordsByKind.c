@@ -1,6 +1,5 @@
 #pragma pack(push, 1)
-typedef struct
-{
+typedef struct {
 	int id;
 	char p4[0xe];
 	int x12;

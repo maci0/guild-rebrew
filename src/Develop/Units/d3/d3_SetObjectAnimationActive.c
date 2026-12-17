@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x7c */
 typedef struct Slot {
@@ -44,7 +46,7 @@ void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 {
 	Slot* slots;
 	int i;
-	char *clock_base;
+	char* clock_base;
 
 	if (obj == 0) {
 		return;

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 
@@ -15,21 +17,26 @@ int d2_ScrollMinimapViewport(char* widget)
 	y = *(int*) (widget + 0x248);
 	if (io_ActiveCursorX <= io_MouseLeftBound) {
 		x -= 10;
-	} else if (io_ActiveCursorX >= d2_MouseRightBoundary) {
+	}
+	else if (io_ActiveCursorX >= d2_MouseRightBoundary) {
 		x += 10;
 	}
 	if (io_ActiveCursorY <= d2_MouseTopBoundary) {
 		y -= 10;
-	} else if (io_ActiveCursorY >= d2_MouseBottomBoundary) {
+	}
+	else if (io_ActiveCursorY >= d2_MouseBottomBoundary) {
 		y += 10;
 	}
 	if (io_UpKeyDown != 0) {
 		y -= 10;
-	} else if (io_DownKeyDown != 0) {
+	}
+	else if (io_DownKeyDown != 0) {
 		y += 10;
-	} else if (io_LeftKeyDown != 0) {
+	}
+	else if (io_LeftKeyDown != 0) {
 		x -= 10;
-	} else if (io_RightKeyDown != 0) {
+	}
+	else if (io_RightKeyDown != 0) {
 		x += 10;
 	}
 	d2_CityMapScrollX = x < 0 ? 0 : x;

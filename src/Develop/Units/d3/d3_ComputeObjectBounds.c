@@ -6,7 +6,9 @@
 #define d3_HAS_CAMERA_TRANSFORM(e) (*(unsigned char*) ((e) + 0x216) & 0x20)
 #endif
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
+/* clang-format on */
 
 void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
 char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
@@ -19,8 +21,9 @@ char d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 	int i;
 	int h;
 
-	if (!d3_HAS_CAMERA_TRANSFORM(e))
+	if (!d3_HAS_CAMERA_TRANSFORM(e)) {
 		d3_UpdateObjectCameraTransform(e, *(char**) &d3_ActiveCamera, 0);
+	}
 	h = *(int*) (e + 0x1ec);
 	q = (float*) d3_ComputeNodeBoundsBox(e, h + 0xf4, (char*) (h + 8));
 	if (q != 0) {

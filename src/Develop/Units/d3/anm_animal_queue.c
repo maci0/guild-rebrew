@@ -27,8 +27,9 @@ void anm_SpawnQueuedAnimals(void)
 	int i;
 
 	for (i = 0; i < gm_QueuedAnimalModelCount; i++) {
-		if (gm_QueuedAnimalModels[i] != 0)
+		if (gm_QueuedAnimalModels[i] != 0) {
 			gv_SpawnIfPending(gm_QueuedAnimalModels[i]);
+		}
 		gm_QueuedAnimalModels[i] = 0;
 	}
 }
@@ -36,8 +37,9 @@ void anm_SpawnQueuedAnimals(void)
 /* ADDRESS: GOLDTL 0x004bcb20 */
 void anm_QueueDefaultAnimalModels(void)
 {
-	if (gm_QueuedAnimalModelCount != 0)
+	if (gm_QueuedAnimalModelCount != 0) {
 		anm_SpawnQueuedAnimals();
+	}
 	anm_QueueAnimalModel(str_hund_HUND);
 	anm_QueueAnimalModel(str_katze_KATZE);
 	anm_QueueAnimalModel(str_kuh_KUH);

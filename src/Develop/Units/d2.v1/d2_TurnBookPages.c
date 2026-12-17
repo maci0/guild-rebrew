@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 /* SIZE 0x7c */
 typedef struct {
@@ -67,7 +69,8 @@ int d2_TurnBookPages(Book* book, signed char dir)
 		if (book->page + 2 >= book->count) {
 			return 0;
 		}
-	} else if (book->page - 2 < 0) {
+	}
+	else if (book->page - 2 < 0) {
 		return 0;
 	}
 	for (i = 0; i < 3; i++) {
@@ -100,14 +103,16 @@ int d2_TurnBookPages(Book* book, signed char dir)
 			sprintf(bottom, "Buch_Seite%i_unten_ns_nm", (i & 3) + 1);
 			d2_UpdateFormPageTextures(book->widgets[i], top, bottom);
 			d2_SetFormVisible(book->widgets[i], 1);
-		} else {
+		}
+		else {
 			d2_UpdateFormPageTextures(book->widgets[i], &(*str_empty), &(*str_empty));
 			d2_SetFormVisible(book->widgets[i], 0);
 		}
 	}
 	if (dir > 0) {
 		d3_AttachObjectAnim(book->model, "buch\\Buch_vorblaettern.baf", 0x12);
-	} else {
+	}
+	else {
 		d3_AttachObjectAnim(book->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
 	}
 	book->page += dir;
@@ -134,7 +139,8 @@ int d2_TurnBookPages(Book* b, signed char dir)
 		if (b->page + 2 >= b->count) {
 			return 0;
 		}
-	} else if (b->page - 2 < 0) {
+	}
+	else if (b->page - 2 < 0) {
 		return 0;
 	}
 	for (i = 0; i < 3; i++) {
@@ -167,19 +173,21 @@ int d2_TurnBookPages(Book* b, signed char dir)
 			sprintf(bottom, "Buch_Seite%i_unten_ns_nm", (i & 3) + 1);
 			d2_SetFormTextures(b->widgets[i], top, bottom);
 			d2_SetGroupVisibility(b->widgets[i], 1);
-		} else {
+		}
+		else {
 			d2_SetFormTextures(b->widgets[i], &(*str_empty), &(*str_empty));
 			d2_SetGroupVisibility(b->widgets[i], 0);
 		}
 	}
 	if (dir > 0) {
 		d3_ApplyObjectAnimation(b->model, "buch\\Buch_vorblaettern.baf", 0x12);
-	} else {
+	}
+	else {
 		d3_ApplyObjectAnimation(b->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
 	}
 	b->page += dir;
 	d2_HandleBookPageButton(b);
-	sb_PlayVoice(((char*)d3snd_BookSampleBank), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(((char*) d3snd_BookSampleBank), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #endif

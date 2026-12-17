@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include <stdio.h>
+/* clang-format on */
 
 #pragma pack(push, 1)
 /* SIZE 0x29 */
@@ -36,12 +38,15 @@ typedef struct {
 	int budget;
 } Master47de;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+/* clang-format on */
 /* SIZE 0xe */
 
-
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* ai_CurrentMeisterBuilding;
 extern LightState ai_MeisterDebugState;
 extern Master47de* ai_EvaluatedMeister;
@@ -69,7 +74,8 @@ void ai_EvaluateMeister(char* ent)
 	char buf[0x100];
 	unsigned char k;
 
-	if ((*(GAME_TIMESTAMP*)&gm_GameTime).hour < 6 || ((*(GAME_TIMESTAMP*)&gm_GameTime).hour == 6 && (*(GAME_TIMESTAMP*)&gm_GameTime).minute < 30)) {
+	if ((*(GAME_TIMESTAMP*) &gm_GameTime).hour < 6 ||
+		((*(GAME_TIMESTAMP*) &gm_GameTime).hour == 6 && (*(GAME_TIMESTAMP*) &gm_GameTime).minute < 30)) {
 		return;
 	}
 	if (gm_CanEvaluateMaster((char*) m) == 0) {
@@ -78,44 +84,63 @@ void ai_EvaluateMeister(char* ent)
 	if (!(m->flags & 1)) {
 		return;
 	}
-	if (m == (Master47de*)ai_CurrentMeisterBuilding) {
-		sprintf(buf, "Evaluation von Meister %s in %s beginnt...", ((Master47de*)ai_CurrentMeisterBuilding)->name, ((Master47de*)ai_CurrentMeisterBuilding)->bld->name);
-		sprintf(buf, "Aktuelles Budget: %li", ((Master47de*)ai_CurrentMeisterBuilding)->budget);
-		sprintf(buf, "Tats\xe4" "chlich verf\xfcgbares Budget: %li", gm_AccumulateTyped2(&((Ent47de*)gm_EntitySlotTable)[m->bld->owner]));
+	if (m == (Master47de*) ai_CurrentMeisterBuilding) {
+		sprintf(
+			buf,
+			"Evaluation von Meister %s in %s beginnt...",
+			((Master47de*) ai_CurrentMeisterBuilding)->name,
+			((Master47de*) ai_CurrentMeisterBuilding)->bld->name
+		);
+		sprintf(buf, "Aktuelles Budget: %li", ((Master47de*) ai_CurrentMeisterBuilding)->budget);
+		sprintf(
+			buf,
+			"Tats\xe4"
+			"chlich verf\xfcgbares Budget: %li",
+			gm_AccumulateTyped2(&((Ent47de*) gm_EntitySlotTable)[m->bld->owner])
+		);
 	}
 	if (m->bld->owner == m->id) {
 		m->budget = gm_AccumulateTyped2(m);
 	}
-	if (m->bld == ((Bld47de*)d2_VisitedBuilding) || m->bld == ((Bld47de*)d2_InteriorBuilding)) {
+	if (m->bld == ((Bld47de*) d2_VisitedBuilding) || m->bld == ((Bld47de*) d2_InteriorBuilding)) {
 		ai_MeisterDebugState.owner = (char*) m->bld;
 		ai_EvaluatedMeister = m;
-		ai_EvaluatedMeisterOwner = &((Ent47de*)gm_EntitySlotTable)[m->bld->owner];
+		ai_EvaluatedMeisterOwner = &((Ent47de*) gm_EntitySlotTable)[m->bld->owner];
 		ai_EvaluatedMeisterBudget = m->budget;
 	}
 	if (gm_GetBuildingTypeCategory(m->bld->office) == 1 || gm_GetBuildingTypeCategory(m->bld->office) == 4) {
-		k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[m->bld->office].category;
+		k = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[m->bld->office].category;
 		if (k == 0xe || k == 8 || k == 0x20) {
 			ai_StartMeisterProduction(m);
-		} else if (k == 0x1d) {
+		}
+		else if (k == 0x1d) {
 			ai_PlanMasterProduction(m);
-		} else if (k == 0x1f) {
+		}
+		else if (k == 0x1f) {
 			ai_RunWorkshopMaster(m);
-		} else {
+		}
+		else {
 			ai_UpdateMeisterBuilding(m);
 		}
-	} else if (gm_GetBuildingTypeCategory(m->bld->office) == 2) {
+	}
+	else if (gm_GetBuildingTypeCategory(m->bld->office) == 2) {
 		ai_RunResourceMaster(m);
-	} else {
-		k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[m->bld->office].category;
+	}
+	else {
+		k = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[m->bld->office].category;
 		if (k == 0x13) {
 			ai_CalcMeisterWache(m);
-		} else if (k == 4) {
+		}
+		else if (k == 4) {
 			ai_CalcMeisterDiebe(m);
-		} else if (k == 0x10) {
+		}
+		else if (k == 0x10) {
 			ai_CalcMeisterRaeuber(m);
-		} else if (k == 5) {
+		}
+		else if (k == 5) {
 			ai_CalcMeisterBank(m);
-		} else if (k == 9) {
+		}
+		else if (k == 9) {
 			ai_CalcMeisterLager(m);
 		}
 	}

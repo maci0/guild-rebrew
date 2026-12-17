@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "octree.h"
+/* clang-format on */
 
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
@@ -21,7 +23,8 @@ void d3_SiftDownOctreeHeap(unsigned int half, int unused)
 	key = d3_OctreeLevels[lvl][idx].key;
 	while (i <= half) {
 		j = i * 2;
-		if (j < d3_OctreeHeapSize && d3_OctreeLevels[d3_OctreeHeap[j].lvl][d3_OctreeHeap[j].idx].key > d3_OctreeLevels[d3_OctreeHeap[j + 1].lvl][d3_OctreeHeap[j + 1].idx].key) {
+		if (j < d3_OctreeHeapSize && d3_OctreeLevels[d3_OctreeHeap[j].lvl][d3_OctreeHeap[j].idx].key >
+										 d3_OctreeLevels[d3_OctreeHeap[j + 1].lvl][d3_OctreeHeap[j + 1].idx].key) {
 			j++;
 		}
 		if (key <= d3_OctreeLevels[d3_OctreeHeap[j].lvl][d3_OctreeHeap[j].idx].key) {

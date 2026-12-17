@@ -1,7 +1,5 @@
 extern int sv_ClickedObjekt;
 
-
-
 int main_RunFrameLoop(void*, int);
 int strcmpi(void*, int);
 void d2_RunTechTreeDialog(char* a0, int a1);

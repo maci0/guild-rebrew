@@ -12,66 +12,76 @@
  * frame sub esp,0x58, cdecl, two pointer arguments, char result.
  */
 
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 #define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
 #define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 
 typedef struct {
 	char pad0[0x1cc];
-	void* mesh;			/* +0x1cc */
+	void* mesh; /* +0x1cc */
 	char pad1d0[0x1ec - 0x1d0];
-	float* matrix;			/* +0x1ec: 4x4 transform */
+	float* matrix; /* +0x1ec: 4x4 transform */
 	char pad1f0[0x216 - 0x1f0];
-	unsigned char flags;		/* +0x216 */
+	unsigned char flags; /* +0x216 */
 } D3SM_MESH_OBJ;
 
 typedef struct {
 	char prefix[0x310];
-	int count;			/* +0x310: point count */
-	int ntris;			/* +0x314: triangle count */
-	void* arrays;			/* +0x318 */
+	int count;    /* +0x310: point count */
+	int ntris;    /* +0x314: triangle count */
+	void* arrays; /* +0x318 */
 } D3SM_MESH_DESC;
 
 typedef struct {
 	char pad0[0x27c];
-	float* verts;			/* +0x27c: 3 floats per vertex */
-	unsigned short* index;		/* +0x280: 3 indices per triangle */
+	float* verts;          /* +0x27c: 3 floats per vertex */
+	unsigned short* index; /* +0x280: 3 indices per triangle */
 } D3SM_MESH_ARRAYS;
 
 typedef struct {
-	float x;			/* +0x00 */
-	float y;			/* +0x04 */
-	float z;			/* +0x08 */
+	float x; /* +0x00 */
+	float y; /* +0x04 */
+	float z; /* +0x08 */
 	char pad0c[4];
-	float u;			/* +0x10 */
-	float v;			/* +0x14 */
+	float u; /* +0x10 */
+	float v; /* +0x14 */
 	char pad18[0x42 - 0x18];
-	unsigned char depth;		/* +0x42 */
+	unsigned char depth; /* +0x42 */
 	char pad43[0x50 - 0x43];
 } D3SM_XFORM_POINT;
 
 typedef struct {
-	float x0;			/* +0x00 */
-	float y0;			/* +0x04 */
-	float z0;			/* +0x08 */
+	float x0; /* +0x00 */
+	float y0; /* +0x04 */
+	float z0; /* +0x08 */
 	char pad0c[4];
-	float ext[3];			/* +0x10: viewport extents */
+	float ext[3]; /* +0x10: viewport extents */
 	char pad1c[0x20 - 0x1c];
-	int width;			/* +0x20 */
-	int f24;			/* +0x24 */
-	int f28;			/* +0x28 */
+	int width; /* +0x20 */
+	int f24;   /* +0x24 */
+	int f28;   /* +0x28 */
 	char pad2c[0x30 - 0x2c];
-	unsigned char flags;		/* +0x30 */
+	unsigned char flags; /* +0x30 */
 } D3SM_VIEWPORT_CTX;
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
-int d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c,
-	float* plane);
-int d3_RasterizeHeightTriangle(float* uvs, unsigned char* depths, int arg2,
-	int width, unsigned char flags, int arg5, int steps);
+int d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c, float* plane);
+int d3_RasterizeHeightTriangle(
+	float* uvs,
+	unsigned char* depths,
+	int arg2,
+	int width,
+	unsigned char flags,
+	int arg5,
+	int steps
+);
 
 /* ADDRESS: GOLDTL 0x0045a9d0 */
 /* ADDRESS: GOLDDE 0x0044fa90 */

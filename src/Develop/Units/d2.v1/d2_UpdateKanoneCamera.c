@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
+/* clang-format on */
 
 extern char d2_KanoneShiftSpeedKey;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 
 extern float flt_1_0;
 extern float flt_0_0;

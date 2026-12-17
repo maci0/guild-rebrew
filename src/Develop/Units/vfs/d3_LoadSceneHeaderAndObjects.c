@@ -1,7 +1,11 @@
 /* SIZE 0xc */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef VECTOR3 Vec3;
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 /* SIZE 0xc */
 typedef struct {
 	int color;
@@ -26,8 +30,9 @@ void vfs_ReadVec3(void* stream, void* dst);
 int vfs_ReadByte(void* stream, void* dst);
 int d3_GetSceneVersionSlotCount(int);
 void rd_object(void*, int, int, int);
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00446df0 */
 void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
@@ -45,7 +50,8 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 
 	if (stream != 0) {
 		s = stream;
-	} else {
+	}
+	else {
 		s = vfs_Tfopen(name, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
@@ -62,13 +68,13 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 		vfs_ReadDword(s, &g);
 		d3_SetFog(f, g, color);
 		for (i = 0; i < n; i++) {
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a);
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b);
+			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+			vfs_ReadVec3(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 			for (k = 0; k < 6; k++) {
 				vfs_ReadDwordTL(s, &col);
-				((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].color = col;
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f4);
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f8);
+				((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].color = col;
+				vfs_ReadDword(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f4);
+				vfs_ReadDword(s, &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[k].f8);
 			}
 		}
 		vfs_ReadByte(s, &more);

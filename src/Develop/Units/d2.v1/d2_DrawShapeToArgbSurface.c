@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 #define MINR(a, b) ((b) < (a) ? (b) : (a))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -49,7 +51,8 @@ int d2_DrawShapeToArgbSurface(int x, int y, char* hdr, Surface* s)
 				for (m = 0; m < n; m++) {
 					if ((r->count >= 4 && m == 0) || m == n - 1) {
 						buf[m * 4 + 3] = 0xc0;
-					} else {
+					}
+					else {
 						buf[m * 4 + 3] = 0xff;
 					}
 					{

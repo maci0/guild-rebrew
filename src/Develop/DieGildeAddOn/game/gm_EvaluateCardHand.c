@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 extern Card_1007ce0 gm_CardGameSlots[24];
 
@@ -36,7 +38,8 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 				best = next;
 				max1 = n;
 				next = first;
-			} else if (best < 0) {
+			}
+			else if (best < 0) {
 				best = first;
 			}
 		}
@@ -67,20 +70,25 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 			if (mode == 6) {
 				return mode;
 			}
-		} else {
+		}
+		else {
 			return (mode == 6) ? 8 : 4;
 		}
-	} else if (groups2 == 1 && max1 == 4) {
+	}
+	else if (groups2 == 1 && max1 == 4) {
 		*out1 = next;
 		return 7;
-	} else if (groups2 == 2 && max1 == 3) {
+	}
+	else if (groups2 == 2 && max1 == 3) {
 		*out1 = next;
 		*out2 = second;
 		return 5;
-	} else if (groups2 == 1 && max1 == 3) {
+	}
+	else if (groups2 == 1 && max1 == 3) {
 		*out1 = next;
 		return 3;
-	} else if (groups2 == 2 && max1 == 2) {
+	}
+	else if (groups2 == 2 && max1 == 2) {
 		*out1 = next;
 		*out2 = second;
 		for (i = 3; i >= 0; i--) {
@@ -92,7 +100,8 @@ int gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 			}
 		}
 		return 2;
-	} else if (groups2 == 1 && max1 == 2) {
+	}
+	else if (groups2 == 1 && max1 == 2) {
 		*out1 = next;
 		for (i = 3; i >= 0; i--) {
 			if (gm_CardGameSlots[next * 4 + i].count == value) {

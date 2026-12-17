@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 void d3_TransformPoint(char* object, float* position, float* result);

@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int size;
 	int c;
@@ -21,7 +22,9 @@ extern int g_14aaf38;
 extern int g_14ad2c0;
 extern int g_14ab04c;
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char s_6aa714[];
 extern char s_6aa700[];
 extern char s_6aa6e4[];
@@ -63,6 +66,7 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 
 					n = 0x50;
 					p = &req;
+					/* clang-format off */
 					__asm {
 						mov edi, p
 						mov ebx, n
@@ -80,6 +84,7 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 						add ecx, ebx
 						rep stosb
 					}
+					/* clang-format on */
 					req.a = 1;
 					req.size = -1;
 					req.kind = 6;
@@ -96,7 +101,7 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 					memset(&req, 0, sizeof(req));
 					req.size = 0x400;
 					req.kind = 6;
-					req.c = (*(int*)&gm_TargetPersonTypeMask);
+					req.c = (*(int*) &gm_TargetPersonTypeMask);
 					req.d = gm_TargetPersonFilter;
 					req.id = 0x727;
 					io_FormatTextBuffer(text, 0x1707);

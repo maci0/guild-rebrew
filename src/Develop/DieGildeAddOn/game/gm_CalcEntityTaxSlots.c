@@ -1,11 +1,17 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 extern char gm_EntitySlotTable[];
 
 int gm_CheckEntityAgeLimit(unsigned short id);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int amt_CheckZunftTaxLaw(int k);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004fcb50 */
 /* ADDRESS: GOLDDE 0x004e8680 */
@@ -26,7 +32,8 @@ int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
 	}
 	if (amt_CheckZunftTaxLaw(gm_MapEntityStatRange(*(unsigned char*) (gm_EntitySlotTable + offset + 0x164))) != 0) {
 		gm_ApplySteuerLaw0aToSlots(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
-	} else {
+	}
+	else {
 		gm_CollectCityTaxOffers(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	}
 	gm_ApplyLaw0x0bTaxSlot(id, out, flag);

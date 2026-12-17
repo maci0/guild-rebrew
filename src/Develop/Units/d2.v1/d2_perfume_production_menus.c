@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ab314;
 extern int g_14ad1f8;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
@@ -14,7 +18,6 @@ void d2_ShowLagerOptions(char*, int);
 void d2_ShowHandelSearch(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 extern int g_14ad1f0;
-
 
 /* ADDRESS: GOLD 0x00595fb0 */
 /* ADDRESS: GOLDTL 0x0059f190 */
@@ -50,15 +53,20 @@ void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
 				d2_RunProduktionDialog(building);
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(building);
-			} else if (sv_ClickedObjekt == personal) {
+			}
+			else if (sv_ClickedObjekt == personal) {
 				d2_ShowPersonalbuch(building, "ob_PERSONALBUCH");
-			} else if (sv_ClickedObjekt == lager) {
+			}
+			else if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(building, *(int*) (building + 0x5d));
-			} else if (sv_ClickedObjekt == sammeln) {
+			}
+			else if (sv_ClickedObjekt == sammeln) {
 				d2_ShowHandelSearch(building, searchArg);
-			} else if (sv_ClickedObjekt == meister) {
+			}
+			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog(building);
 			}
 		}
@@ -99,15 +107,20 @@ void d2_RunMixingProductionMenu(char* e, int a2)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {
 				d2_RunProduktionDialog(e);
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == personal) {
+			}
+			else if (sv_ClickedObjekt == personal) {
 				d2_ShowPersonalbuch(e, "ob_PERSONALBUCH");
-			} else if (sv_ClickedObjekt == lager) {
+			}
+			else if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
-			} else if (sv_ClickedObjekt == sammeln) {
+			}
+			else if (sv_ClickedObjekt == sammeln) {
 				d2_ShowHandelSearch(e, a2);
-			} else if (sv_ClickedObjekt == meister) {
+			}
+			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog(e);
 			}
 		}

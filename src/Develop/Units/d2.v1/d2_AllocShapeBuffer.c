@@ -2,7 +2,6 @@ extern char d2_ShapeTag[];
 extern char d2_ShapeSurfTag[];
 extern char d2_ShapeUCoordsTag[];
 
-
 void* m_alloc(int, char*);
 
 /* ADDRESS: GOLDDE 0x00469bc0 */

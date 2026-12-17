@@ -7,8 +7,8 @@ extern unsigned long d3_LastReleaseRefCount;
 #define D3_VB_PTR 0x6b5df4
 #endif
 
-typedef void (__stdcall* D3_FONT_LOST_FN)(void*);
-typedef int (__stdcall* D3_COM_RELEASE_FN)(void*);
+typedef void(__stdcall* D3_FONT_LOST_FN)(void*);
+typedef int(__stdcall* D3_COM_RELEASE_FN)(void*);
 
 /* ADDRESS: GOLDDE 0x00419460 */
 void d3_InvalidateDeviceResources(void)

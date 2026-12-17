@@ -1,25 +1,36 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef D2_ITEM_BUTTON Btn;
 /* SIZE 0x8 */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 
 extern int d2_InventoryPanelWindowId;
 #ifndef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 #endif
 #ifndef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 #endif
 extern Win_1015f40 d2_Windows[0x60];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int g_14a92bc;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ac77c[];
 
 int d2_TutorialAllowsFlag(int);
@@ -33,7 +44,9 @@ void d2_UpdateActiveItemSlots(void);
 
 int gm_LookupSpecialObject(int);
 void d2_SetFormVisibility(int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 int d2_ShowModalMessageBox(int, int);
 int d2_GetControlValue(int);
@@ -54,10 +67,10 @@ void d2_ShowInventoryDialog(void)
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
 	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_ScreenHeight - 0x108, s_6ac77c);
 	d2_SetForm(dlg, 0);
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[0] = 0x18;
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[4] = 0x18;
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0x18;
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0x18;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0] = 0x18;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[4] = 0x18;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0x18;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0x18;
 	d2_SetForm(dlg, 0);
 	d2_SetOverlayAnimation(0, 0);
 	d2_OpenEntityQuickSlots(d2_CurrentWindowId, 0, 0, gm_LocalPlayerSlot, 0x1f3b);
@@ -83,7 +96,8 @@ void d2_ShowInventoryDialog(void)
 			if (io_RightButtonReleased != 0) {
 				if (CountDisplayCounters() != 0) {
 					for (i = 0; i < 6; i++) {
-						if (d2_InventoryItemButtons[i].item != 0 && d2_GetControlValue(d2_InventoryItemButtons[i].btn) != 0) {
+						if (d2_InventoryItemButtons[i].item != 0 &&
+							d2_GetControlValue(d2_InventoryItemButtons[i].btn) != 0) {
 							d2_SetElementValue(d2_InventoryItemButtons[i].btn, 0, 0x3e7, 0);
 						}
 					}

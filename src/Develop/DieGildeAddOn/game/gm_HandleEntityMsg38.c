@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #pragma pack(push, 1)
 typedef struct Rec {
 	char type;
@@ -9,7 +11,6 @@ typedef struct Rec {
 } Rec;
 /* SIZE 0x41 */
 #pragma pack(pop)
-
 
 unsigned short gm_RandomMod(int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -19,7 +20,6 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
-
 
 /* ADDRESS: GOLDTL 0x004bb0b0 */
 /* ADDRESS: GOLDDE 0x004a9120 */
@@ -44,7 +44,7 @@ int gm_HandleEntityMsg38(int* request)
 	}
 	e = gm_QueryEntities(p->linked_list_head, 1, 5);
 	while (e != 0 && n < 6) {
-		if ((*(char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*e].kind) != 9) {
+		if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*e].kind) != 9) {
 			found[n] = e;
 			n++;
 		}

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 

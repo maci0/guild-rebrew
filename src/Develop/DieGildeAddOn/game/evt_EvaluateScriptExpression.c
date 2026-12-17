@@ -1,9 +1,13 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x64 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+/* clang-format on */
 struct tok_428800 {
 	int type;
 	union {
@@ -38,7 +42,8 @@ struct sym_428800 {
 	char pad1[0x1b];
 	char tag;
 	char pad2[3];
-	int count; char pad28[4];
+	int count;
+	char pad28[4];
 	char* data;
 };
 
@@ -52,11 +57,10 @@ int evt_ExecuteCommand(void* cmd);
 void evt_LogScriptError(char* g, int pos, const char* msg);
 void evt_RequestScriptExit(char* g);
 
-
 /* Inferred Gold evaluator; native string buffer and command/scanner entries. */
-#define evt_StringResult ((char *)0x1460300)
-#define evt_FindLogicalOp ((char *(*)(char *, int, char *))0x427e00)
-#define evt_ExecuteCommand ((int (*)(void *))0x42a620)
+#define evt_StringResult ((char*) 0x1460300)
+#define evt_FindLogicalOp ((char* (*)(char*, int, char*) ) 0x427e00)
+#define evt_ExecuteCommand ((int (*)(void*)) 0x42a620)
 
 /* Evaluates one script expression from the lexer position, stopping at the
  * expression end ("," , ";" or the pEnd bound) or at a ")" / "]" token. */

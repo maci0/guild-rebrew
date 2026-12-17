@@ -1,5 +1,7 @@
 extern volatile int gm_GameTicks;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_2i_2i_3i_ms[];
 
 void d2_SelectFont(int c);
@@ -16,8 +18,13 @@ void d2_DrawElapsedTimer(void)
 	char buf[0x80];
 
 	d2_SelectFont(0x54);
-	sprintf(buf, str_2i_2i_3i_ms, (((unsigned int)gm_GameTicks) - (*(unsigned int*)&cut_StartTick)) * 14 / 60000,
-	    (((unsigned int)gm_GameTicks) - (*(unsigned int*)&cut_StartTick)) * 14 / 1000 % 60, (((unsigned int)gm_GameTicks) - (*(unsigned int*)&cut_StartTick)) * 14 % 1000);
+	sprintf(
+		buf,
+		str_2i_2i_3i_ms,
+		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 60000,
+		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 1000 % 60,
+		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 % 1000
+	);
 	d2_DrawWordWrappedText(0, 10, 200, 0x18, d2_ScreenSurface, buf, 0x30);
 #if defined(REBREW_GOLD)
 	d2_AddDirtyRect(0, 10, *(int*) 0x6ed968, *(int*) 0x6ed96c);

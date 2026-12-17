@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 typedef struct {
 	char pad0[8];
@@ -14,7 +16,9 @@ typedef struct {
 /* SIZE 0x10 */
 
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -31,7 +35,9 @@ int io_FormatTextBuffer(char*, char*, ...);
 void d2_SetLabelText(int, char*);
 int* gm_GetEquippedCombatGear(char*);
 void d2_SetElementScale(int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
@@ -61,14 +67,17 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 	int v;
 
 	total = 0;
-	for (i = 0; i < 0x10; i++)
-		if (*(int*) (ids + i * 4) != -1)
+	for (i = 0; i < 0x10; i++) {
+		if (*(int*) (ids + i * 4) != -1) {
 			total++;
+		}
+	}
 	div = (((Screen*) d2_CurrentWindow)->f_c - 0x30) / (total + 1);
 	for (i = 0; i < 0x10; i++) {
 		id = *(int*) (ids + i * 4);
-		if (id == -1)
+		if (id == -1) {
 			continue;
+		}
 		rec = gm_LookupEntityRecordIn32SlotTable(id);
 		x = (i % 6 + 1) * div + originX;
 		y = originY + (i / 6) * 100;
@@ -80,8 +89,12 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		((D2_CONTROL_TL*) (d2_Controls))[h].width = 0x78;
 		((D2_CONTROL_TL*) (d2_Controls))[h].value_06c = 1;
 		((D2_CONTROL_TL*) (d2_Controls))[h].font = 0x56;
-		io_FormatTextBuffer(buf, "%1N1 %i%", ((ENTITY_SLOT*) rec)->entity_index.u16,
-			     (int) (gm_GetEntityHealthRatio(rec) * 100.0));
+		io_FormatTextBuffer(
+			buf,
+			"%1N1 %i%",
+			((ENTITY_SLOT*) rec)->entity_index.u16,
+			(int) (gm_GetEntityHealthRatio(rec) * 100.0)
+		);
 		d2_SetLabelText(h, buf);
 		p = gm_GetEquippedCombatGear(rec);
 		if (p != 0 && *p != 0) {
@@ -92,7 +105,8 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 			v = -(((ENTITY_SLOT*) rec)->scale.f32);
 			if (((ENTITY_SLOT*) rec)->f_24 == (float) v - 20.0) {
 				d2_AddElementToWindow(x, y + 6, 0x3b, d2_CurrentWindowId);
-			} else {
+			}
+			else {
 				d2_AddElementToWindow(x, y + 6, 0x37, d2_CurrentWindowId);
 			}
 		}

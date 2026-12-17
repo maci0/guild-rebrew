@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

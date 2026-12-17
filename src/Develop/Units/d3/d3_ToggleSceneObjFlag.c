@@ -2,8 +2,6 @@ extern double dbl_0_6;
 extern double dbl_0_3;
 extern double dbl_neg_0_3;
 
-
-
 double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDE 0x00513b20 */
@@ -13,7 +11,8 @@ char d3_ToggleSceneObjFlag(char* e, int flag)
 
 	if (flag == 0) {
 		v = (gm_RandomFloat01() * dbl_0_6 + dbl_0_3);
-	} else {
+	}
+	else {
 		v = (dbl_neg_0_3 - gm_RandomFloat01() * dbl_0_6);
 	}
 	if (*(int*) (e + 0x1e8) != 0) {

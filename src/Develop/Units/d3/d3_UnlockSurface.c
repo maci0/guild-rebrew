@@ -5,7 +5,7 @@ int d3_UnlockSurface(void* surface)
 
 	result = (int) surface;
 	if (surface != 0) {
-		result = ((int (__stdcall*)(void*, int)) (*(int**) surface)[32])(surface, 0);
+		result = ((int(__stdcall*)(void*, int))(*(int**) surface)[32])(surface, 0);
 	}
 	return result;
 }

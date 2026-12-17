@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-
+/* clang-format on */
 
 typedef struct {
-	int (*pad[0x17]);
-	int (__stdcall* setup)(void*, int, int, int, int, int);
+	int(*pad[0x17]);
+	int(__stdcall* setup)(void*, int, int, int, int, int);
 } d3_CreateRenderVertexBuffers_vtbl;
 /* SIZE 0x60 */
 

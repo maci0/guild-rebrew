@@ -1,13 +1,18 @@
 extern char d3_ObjectLodDebugFmt[];
 
-
 int sprintf(char* buf, const char* fmt, ...);
 
 char d3_FormatObjectLodDebugInfo(void* context)
 {
 	char buf[0x100];
 
-	sprintf(buf, d3_ObjectLodDebugFmt, context, *(int*) ((char*) context + 0x1cc),
-	    *(int*) ((char*) context + 0x218), *(int*) ((char*) context + 0x21c));
+	sprintf(
+		buf,
+		d3_ObjectLodDebugFmt,
+		context,
+		*(int*) ((char*) context + 0x1cc),
+		*(int*) ((char*) context + 0x218),
+		*(int*) ((char*) context + 0x21c)
+	);
 	return 1;
 }

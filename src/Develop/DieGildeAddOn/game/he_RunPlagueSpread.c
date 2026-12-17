@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 #pragma pack(push, 1)
 /* SIZE 0xa9 */
 typedef struct {
@@ -7,7 +9,9 @@ typedef struct {
 	int id;
 	char pad5[0xa4];
 } Player_551f90;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 /* SIZE 0x24d */
 typedef struct {
 	char type;
@@ -18,12 +22,12 @@ typedef struct {
 #pragma pack(push, 2)
 /* SIZE 0xe */
 
-
 #pragma pack(pop)
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 /* SIZE 0xd4 */
 typedef struct {
@@ -41,18 +45,17 @@ typedef struct {
 	int player;
 } Order_551f90;
 
-
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudeINST;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 unsigned short gm_RandomMod(int);
 int cm_SendSetHE(int, Order_551f90*);
 void cm_SendCopyEntityData(void*);
 int cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
-
 
 /* ADDRESS: GOLDTL 0x00551f90 */
 /* ADDRESS: GOLDDE 0x00538340 */
@@ -68,14 +71,15 @@ void he_RunPlagueSpread(Order_551f90* o)
 	n = 0x100;
 	i = gm_RandomMod(0x100);
 	do {
-		p = &((Player_551f90*)lpGebaeudeINST)[i];
-		if (((char) ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[p->kind].category) == 7) {
+		p = &((Player_551f90*) lpGebaeudeINST)[i];
+		if (((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->kind].category) == 7) {
 			o->rnd = gm_RandomMod(0x100);
 			o->value = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 			n = sizeof(m);
 			fill = m;
 			/* align-up block fill: recorded C probes did not emit it
 			 * (archived docs/codegen-walls.md 6b) */
+			/* clang-format off */
 			__asm {
 				mov edi, fill
 				mov ebx, n
@@ -93,6 +97,7 @@ void he_RunPlagueSpread(Order_551f90* o)
 				add ecx, ebx
 				rep stosb
 			}
+			/* clang-format on */
 			*(int*) (m + 0x58) = p->id;
 			*(int*) (m + 0x5c) = p->id;
 			*(int*) (m + 0x64) = o->rnd;
@@ -104,8 +109,9 @@ void he_RunPlagueSpread(Order_551f90* o)
 			m[0x36] = 9;
 			*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 			for (i = 0; i < 0x300; i++) {
-				if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7) {
-					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
+				if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 6 ||
+					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 7) {
+					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id;
 					cm_SendCopyEntityData(m);
 				}
 			}

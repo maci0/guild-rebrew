@@ -1,9 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_Menu_CHOOSENETWORK[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -47,7 +53,8 @@ int d2_ShowNetworkLoadDialog(void)
 					result = 1;
 				}
 				d2_SetFormVisibility(dlg, 1);
-			} else if (d2_CurrentElementId == join_btn) {
+			}
+			else if (d2_CurrentElementId == join_btn) {
 				d2_SetFormVisibility(dlg, 0);
 				if (d2_ShowServerBrowser(1) != 0) {
 					d2_DialogCloseRequested = 1;

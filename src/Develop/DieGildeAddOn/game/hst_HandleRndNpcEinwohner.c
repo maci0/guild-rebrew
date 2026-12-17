@@ -1,7 +1,6 @@
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_SetActionSubject.c. */
 extern char gm_EntityIdField[];
 
-
 void* gm_LookupEntityRecordById(int);
 void hst_SplitFormatPrefix(char*, char*, char**, int*);
 int atoi(char*);
@@ -30,6 +29,7 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
 	 * recorded C probes did not emit it.  Reproduced as a block-fill with ordinary
 	 * named operands. */
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -47,6 +47,7 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int len;
 
@@ -62,7 +63,8 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 	flag = 1;
 	if (parsedOption == 0) {
 		flag = 0;
-	} else {
+	}
+	else {
 		wantGender = (parsedOption != 1);
 	}
 	if (selectionMode == 1) {
@@ -70,7 +72,8 @@ int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text,
 		if (entityRecord == 0 || *(unsigned char*) (entityRecord + 8) <= 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		i = 0;
 		slotCursor = gm_EntityIdField;
 		while ((int) slotCursor < (int) (gm_EntityIdField + 0x65400)) {

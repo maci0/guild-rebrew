@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Rec24_99f5a0 gm_DisasterState;
 
 void cm_SendRandomEventState(void* msg);
@@ -18,6 +20,7 @@ void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -35,11 +38,12 @@ void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	buf[9] = 0x696e6974;
 	buf[0] = enabled;
 	buf[1] = 0;
-	buf[2] = (*(int*)&gm_GameTime);
+	buf[2] = (*(int*) &gm_GameTime);
 	buf[3] = scaleA;
 	buf[4] = scaleB;
 	buf[5] = 0;
@@ -61,6 +65,7 @@ void gm_EnableDisasterState(void)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -78,6 +83,7 @@ void gm_EnableDisasterState(void)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	buf[0] = 1;
 	buf[9] = 0x656e626c;
@@ -96,6 +102,7 @@ void gm_DisableDisasterState(void)
 		len = 0x24;
 		p = (char*) buf;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -113,6 +120,7 @@ void gm_DisableDisasterState(void)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	buf[0] = 0;
 	buf[9] = 0x6473626c;
@@ -136,6 +144,7 @@ int gm_DispatchDisasterCommand(unsigned int* msg)
 	case 0x73657420:
 		len = 0x24;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, offset gm_DisasterState
 			mov esi, msg
@@ -153,6 +162,7 @@ int gm_DispatchDisasterCommand(unsigned int* msg)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 		break;
 	default:
 		return 0;

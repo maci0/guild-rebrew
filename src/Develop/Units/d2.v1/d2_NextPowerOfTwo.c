@@ -8,12 +8,14 @@ int d2_NextPowerOfTwo(int n)
 
 	v = n;
 	for (i = 0; i < 24; i++) {
-		if (v <= 0)
+		if (v <= 0) {
 			break;
+		}
 		v >>= 1;
 	}
 	r = 1 << i;
-	if (r < n)
+	if (r < n) {
 		r += r;
+	}
 	return r;
 }

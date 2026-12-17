@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 typedef struct {
 	char f0;
 	unsigned char kind;
@@ -16,18 +18,22 @@ typedef struct {
 } Book;
 /* SIZE 0x230 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
-Book *d2_OpenJournalBook(char *, char *, int, char *, char *);
+Book* d2_OpenJournalBook(char*, char*, int, char*, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-void gm_FormatLawName(char *, int);
+void gm_FormatLawName(char*, int);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
-void d2_UpdatePagedPanel(Book *);
-int main_RunFrameLoop(void *, int);
-void d3_CloseBookPagerDialog(Book *);
+/* clang-format on */
+void d2_UpdatePagedPanel(Book*);
+int main_RunFrameLoop(void*, int);
+void d3_CloseBookPagerDialog(Book*);
 
 /* ADDRESS: GOLDDE 0x005afef0 */
 void d2_RunGesetzbuchDialog(int cmd)
@@ -39,7 +45,7 @@ void d2_RunGesetzbuchDialog(int cmd)
 	Law law;
 	int items[12];
 	char buf[0x200];
-	Book *w;
+	Book* w;
 	int last;
 	int title;
 	int i;

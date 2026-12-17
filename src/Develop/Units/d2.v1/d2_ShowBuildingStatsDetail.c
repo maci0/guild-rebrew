@@ -1,9 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 
-
-typedef struct
-{
+typedef struct {
 	unsigned char x0;
 	char pad1[0x222];
 	unsigned char x223;
@@ -11,9 +11,11 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ac850[];
 extern char s_6ac848[];
 
@@ -34,7 +36,7 @@ void d2_ShowBuildingStatsDetail(unsigned char* a)
 	BUILDING_PROTOTYPE* t;
 	int dlg;
 
-	t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[a[0]];
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[a[0]];
 	dlg = d2_LoadForm(0x3c, 0, s_6ac850);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);

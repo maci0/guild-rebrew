@@ -1,9 +1,10 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef int (__stdcall* REG_SET_VALUE_FN)(int, int, int, int, char*, int);
+typedef int(__stdcall* REG_SET_VALUE_FN)(int, int, int, int, char*, int);
 
 extern REG_SET_VALUE_FN imp_RegSetValueExA;
-
 
 /* ADDRESS: GOLD 0x004104b0 */
 /* ADDRESS: GOLDTL 0x00411520 */

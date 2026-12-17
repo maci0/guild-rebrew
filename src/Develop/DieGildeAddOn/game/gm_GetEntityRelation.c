@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x0050c520 */
 /* ADDRESS: GOLDTL 0x0050f950 */
@@ -8,5 +10,5 @@ int gm_GetEntityRelation(int row, int column)
 	if (row == column) {
 		return 0x7f;
 	}
-	return (signed char) *(((char*)gm_EntityRelationMatrix) + row * 768 + column);
+	return (signed char) *(((char*) gm_EntityRelationMatrix) + row * 768 + column);
 }

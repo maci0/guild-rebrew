@@ -1,6 +1,6 @@
 extern int he_MaxActiveEventIndex;
 extern unsigned char* he_ActiveActions[];
-extern void (* he_EventDispatchHandlers[])(unsigned char*);
+extern void (*he_EventDispatchHandlers[])(unsigned char*);
 
 void he_CancelInvalidBuildingAction(unsigned char*);
 

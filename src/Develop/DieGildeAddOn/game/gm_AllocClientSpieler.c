@@ -1,12 +1,21 @@
+/* clang-format off */
 #include "character_stat_record.h"
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/preset_character.h"
-typedef struct { unsigned char kind; char rest[0x24c]; } SpawnBuilding;
+/* clang-format on */
+typedef struct {
+	unsigned char kind;
+	char rest[0x24c];
+} SpawnBuilding;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 extern int gm_CurrentHumanFamilyCount;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_773d68;
 
 unsigned short gm_RandomMod(int n);

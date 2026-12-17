@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
+/* clang-format on */
 
 typedef struct LockedRect {
 	int pitch;
@@ -65,9 +67,9 @@ int d2_ClearSurface(char* surface)
 		if (saved != 0) {
 			d2_LockSurface(surface);
 		}
-		memset(*(void**) (surface + 0x1c), 0,
-			*(unsigned int*) (surface + 0xc) * *(unsigned int*) (surface + 8));
-	} else {
+		memset(*(void**) (surface + 0x1c), 0, *(unsigned int*) (surface + 0xc) * *(unsigned int*) (surface + 8));
+	}
+	else {
 		if (saved != 0) {
 			d3_UnlockSurfaceHandle(surface);
 		}
@@ -75,12 +77,19 @@ int d2_ClearSurface(char* surface)
 		effects[20] = 0;
 		effects[0] = 0x64;
 		object = *(void**) (surface + 0x20);
-		(*(int (__stdcall**) (void*, int, int, int, int, void*))
-			(*(char**) object + 0x14))(object, 0, 0, 0, 0x1000400, effects);
+		(*(int(__stdcall**)(void*, int, int, int, int, void*))(*(char**) object + 0x14))(
+			object,
+			0,
+			0,
+			0,
+			0x1000400,
+			effects
+		);
 	}
 	if (saved != 0) {
 		d2_LockSurface(surface);
-	} else {
+	}
+	else {
 		d3_UnlockSurfaceHandle(surface);
 	}
 	return 1;
@@ -102,14 +111,17 @@ int d2_ClearSurface(Tex* tex)
 	if (tex->bits) {
 		if (tex->bpp == 0x10) {
 			memset(tex->bits, 0, tex->height * tex->width * 2);
-		} else if (tex->bpp == 0x18) {
+		}
+		else if (tex->bpp == 0x18) {
 			memset(tex->bits, 0, tex->height * tex->width * 3);
-		} else if (tex->bpp == 0x20) {
+		}
+		else if (tex->bpp == 0x20) {
 			memset(tex->bits, 0, tex->height * tex->width * 4);
 		}
 		if (was_locked) {
 			d2_LockSurface(tex);
-		} else {
+		}
+		else {
 			d2_UnlockSurface(tex);
 		}
 	}

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
+/* clang-format on */
 
-typedef void (* Handler)(void*, int);
+typedef void (*Handler)(void*, int);
 
 /* SIZE 0xc */
 typedef struct {
@@ -11,7 +13,6 @@ typedef struct {
 } Entry;
 
 int d3_LookupParserToken(char*, Entry*, int);
-
 
 /* ADDRESS: GOLDTL 0x0044cdb0 */
 void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
@@ -41,12 +42,15 @@ void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
 		if (k != -1) {
 			if (tbl[k].fn != 0 && tbl[k].sub == 0) {
 				((Handler) tbl[k].fn)(stream, user);
-			} else if (tbl[k].sub == 0) {
+			}
+			else if (tbl[k].sub == 0) {
 				d3_ParseTextBlock(stream, tbl, count, user);
-			} else {
+			}
+			else {
 				d3_ParseTextBlock(stream, (Entry*) tbl[k].fn, tbl[k].sub, user);
 			}
-		} else if (line[strlen(line) - 1] == '{') {
+		}
+		else if (line[strlen(line) - 1] == '{') {
 			depth = 1;
 			do {
 				p = vfs_ReadConfigLine(stream);

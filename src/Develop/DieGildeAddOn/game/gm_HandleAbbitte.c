@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int gs_ClearTargetStraftaten(int, int);
 int d2_LoadForm(int, int, char*);
@@ -9,7 +11,9 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(char*, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -61,7 +65,8 @@ int gm_HandleAbbitte(char* e, char* o)
 						r = 1;
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (d2_CurrentElementId == cancel) {
+				}
+				else if (d2_CurrentElementId == cancel) {
 					d2_DialogCloseRequested = 1;
 				}
 			}

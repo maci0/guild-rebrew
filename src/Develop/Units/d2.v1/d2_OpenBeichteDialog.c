@@ -1,11 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int g_14ab930;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ab060[];
 
 int d2_LoadForm(int, int, char*);
@@ -15,8 +19,10 @@ void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(ENTITY_RECORD*, int);
 void gm_ModifyHealth(int, int);
@@ -44,7 +50,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 	if (*(unsigned short*) (e + 0x27) == 0xffff) {
 		return;
 	}
-	amt = gm_CountStraftatenForEntity(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+	amt = gm_CountStraftatenForEntity(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 	dlg = d2_LoadForm(0, 0, s_6ab060);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -69,14 +75,22 @@ void d2_OpenBeichteDialog(unsigned char* e)
 		}
 		if (d2_DialogButtonAction != -1 && flag != 0) {
 			if (d2_CurrentElementId == btnA) {
-				me = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+				me = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 				v = d2_GetControlValue(btnB);
 				if (d2_CheckActionBlocker(me, v) != 0) {
 					gm_ModifyHealth(me->entity_id, -v);
-					if (*(unsigned short*) (e + 0x27) != 0xffff && *(unsigned short*) (e + 0x27) != gm_LocalPlayerSlot) {
-						gm_ModifyHealth(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id, 1);
-						he_NotifyConfession(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]),
-							((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)]), e);
+					if (*(unsigned short*) (e + 0x27) != 0xffff &&
+						*(unsigned short*) (e + 0x27) != gm_LocalPlayerSlot) {
+						gm_ModifyHealth(
+							((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id,
+							1
+						);
+						he_NotifyConfession(
+							((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+							((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*)
+													gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)]),
+							(int) e
+						);
 					}
 					gs_ClearTargetStraftaten(me->entity_id, v / 2);
 					d2_ShowModalMessageBox(g_14ab930, 0);

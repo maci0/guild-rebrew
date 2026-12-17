@@ -5,7 +5,7 @@
 #pragma pack(push, 1)
 /* SIZE 0xc0 */
 typedef struct D3_ANIM_FRAME {
-    unsigned char pad_0[0xc0]; /* +0x000 */
+	unsigned char pad_0[0xc0]; /* +0x000 */
 } D3_ANIM_FRAME;
 #pragma pack(pop)
 

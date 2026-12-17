@@ -1,18 +1,23 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_empty[];
 extern int d2_ScreenshotIndex;
 extern char main_GfxPath[];
 extern char str_sgamedata_screenshots_gilde_04i_bmp[];
 extern char* g_14b5f14;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-
+/* clang-format on */
 
 void d2_ShowStatusBanner(char*);
 int main_RunFrameLoop(void*, int);
 long __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include <stdio.h>
+/* clang-format on */
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
 void dd_LockDrawingBuffer(void);
@@ -43,7 +48,7 @@ void d2_SaveScreenshot(void)
 	d2_ShowStatusBanner(str_empty);
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, str_sgamedata_screenshots_gilde_04i_bmp, main_GfxPath, d2_ScreenshotIndex++);
-	D3DXSaveSurfaceToFileA(buf, 0, *(int*) (((char*)d2_ScreenSurface) + 0x24), 0, 0);
+	D3DXSaveSurfaceToFileA(buf, 0, *(int*) (((char*) d2_ScreenSurface) + 0x24), 0, 0);
 	d2_ShowStatusBanner(g_14b5f14);
 #endif
 }

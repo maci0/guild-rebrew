@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0050f170 */
 void main_InitFrameProfile(void)

@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 struct VFS_DIR;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
@@ -44,7 +48,8 @@ int ahm_LoadAlchemyData(void)
 		m_FreeTracked(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
-	ahm_PlayerPrototypes = (ALCHEMY_PLAYER_PROTOTYPE*) m_alloc(ahm_PlayerPrototypeCount * 12, "ahm_AllocPlayerPrototypes");
+	ahm_PlayerPrototypes =
+		(ALCHEMY_PLAYER_PROTOTYPE*) m_alloc(ahm_PlayerPrototypeCount * 12, "ahm_AllocPlayerPrototypes");
 	if (ahm_PlayerPrototypes == 0) {
 		goto fail;
 	}
@@ -79,7 +84,8 @@ int ahm_LoadAlchemyData(void)
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	ahm_RecipePrototypes = (ALCHEMY_RECIPE_PROTOTYPE*) m_alloc(ahm_RecipePrototypeCount * 12, "ahm_AllocRecipePrototypes");
+	ahm_RecipePrototypes =
+		(ALCHEMY_RECIPE_PROTOTYPE*) m_alloc(ahm_RecipePrototypeCount * 12, "ahm_AllocRecipePrototypes");
 	if (ahm_RecipePrototypes == 0) {
 		goto fail;
 	}

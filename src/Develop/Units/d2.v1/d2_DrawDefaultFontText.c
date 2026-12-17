@@ -1,7 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char* d2_CurrentFontBank;
 extern int d2_DefaultFontSpacing;
 extern int d2_LastTextHeight;
@@ -30,8 +34,10 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned c
 #define DEFAULT_TEXT_LENGTH(text) strlen(text)
 #else
 extern char* d2_CurrentFontBank;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 extern int d2_DefaultFontSpacing;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
@@ -97,14 +103,17 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char fl
 #else
 				if (flags & 2) {
 					d2_DrawHighlightSprite(x, y, surf, d2_CurrentFontBank, c);
-				} else if (flags & 1) {
+				}
+				else if (flags & 1) {
 					d2_DrawDimmedSpriteFrame(x, y, surf, d2_CurrentFontBank, c);
-				} else {
+				}
+				else {
 					d2_DrawSpriteFromSet(x, y, surf, d2_CurrentFontBank, c);
 				}
 #endif
 				x += *(unsigned short*) (g + DEFAULT_FONT_ADVANCE_OFFSET) + DEFAULT_FONT_SPACING;
-			} else {
+			}
+			else {
 				x += DEFAULT_FONT_SPACE;
 			}
 		}

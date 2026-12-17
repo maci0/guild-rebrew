@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 typedef struct Group {
 	int count;
@@ -13,7 +15,6 @@ extern Group g_00fa5aa4[8]; /* 0x00fa5aa4 */
 extern D2_RADIO_GROUP g_102cbc4[8];
 #ifndef REBREW_GOLD
 #endif
-
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046c550 */

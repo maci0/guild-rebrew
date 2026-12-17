@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char str_empty[];
 
 char* gm_LookupEntityRecordById(int id);
@@ -37,7 +39,8 @@ void cut_HandleOfficeSessionStep(char* o, int* m)
 		*(int*) (o + 0x98) = out;
 		*(int*) (o + 0x94) = r;
 		sprintf(o + 0x14, &(*str_empty));
-	} else if (m[0] == 2) {
+	}
+	else if (m[0] == 2) {
 		if (amt_IsNextOfficeStep(a, m[2]) == 0) {
 			return;
 		}

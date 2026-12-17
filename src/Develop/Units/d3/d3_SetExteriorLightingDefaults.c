@@ -10,7 +10,6 @@ extern float d3_LightAtten2Scale;
 extern float d3_DirLightPowerScale;
 extern float d3_PointLightPowerScale;
 
-
 /* ADDRESS: GOLDTL 0x00516be0 */
 /* ADDRESS: GOLDDE 0x00501650 */
 void d3_SetExteriorLightingDefaults(void)

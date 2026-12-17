@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_draw_part_tl.h"
+/* clang-format on */
 extern int d3_FrameUpdatedObjectCount;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int d3_SelectObjectLod(unsigned int a0);
 void d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);

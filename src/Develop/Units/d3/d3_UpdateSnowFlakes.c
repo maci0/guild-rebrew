@@ -1,34 +1,34 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera, viewport and unit-float loads. */
-#define d3_ViewportLeft (*(int*)0xfc2930)
-#define d3_ViewportTop (*(int*)0xfc2934)
-#define d3_ViewportRight (*(int*)0xfc2938)
-#define d3_ViewportBottom (*(int*)0xfc293c)
+#define d3_ViewportLeft (*(int*) 0xfc2930)
+#define d3_ViewportTop (*(int*) 0xfc2934)
+#define d3_ViewportRight (*(int*) 0xfc2938)
+#define d3_ViewportBottom (*(int*) 0xfc293c)
 extern float flt_1;
 #define flt_1_0 flt_1
 #endif
 
 typedef struct {
-	int count;		/* +0x00 */
-	char pad04[0x34];	/* +0x04 */
-	float* list;		/* +0x38 */
-	char pad3c[8];		/* +0x3c */
-	float u;		/* +0x44 */
-	float v;		/* +0x48 */
-	char pad4c[0x24];	/* +0x4c */
-	float x;		/* +0x70 */
-	float y;		/* +0x74 */
-	float z;		/* +0x78 */
-	char pad7c[4];		/* +0x7c */
-	float px;		/* +0x80 */
-	float py;		/* +0x84 */
-	float pz;		/* +0x88 */
+	int count;        /* +0x00 */
+	char pad04[0x34]; /* +0x04 */
+	float* list;      /* +0x38 */
+	char pad3c[8];    /* +0x3c */
+	float u;          /* +0x44 */
+	float v;          /* +0x48 */
+	char pad4c[0x24]; /* +0x4c */
+	float x;          /* +0x70 */
+	float y;          /* +0x74 */
+	float z;          /* +0x78 */
+	char pad7c[4];    /* +0x7c */
+	float px;         /* +0x80 */
+	float py;         /* +0x84 */
+	float pz;         /* +0x88 */
 } Ctx_416540;
-
 
 /* Rotates the camera position into the view matrix, then rebuilds the screen
  * position and the two extrusion points of every record (stride 0x28) in the

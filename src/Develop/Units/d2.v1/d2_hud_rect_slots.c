@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
+/* clang-format on */
 
 extern int d2_HudRectSlotCount;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 typedef struct {
@@ -37,8 +41,9 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 	n = HUD_RECT_COUNT + 1;
 	HUD_RECT_COUNT = n;
 	HUD_RECT_HOVERED = n;
-	if (n > 0x40)
+	if (n > 0x40) {
 		return 0;
+	}
 	p = &HUD_RECT_TABLE[n];
 	p->a = a;
 	p->b = b;

@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 typedef struct IUnk IUnk;
 typedef struct IUnkVtbl {
-	long (__stdcall* QueryInterface)(IUnk*, void*, void**);
-	unsigned long (__stdcall* AddRef)(IUnk*);
-	unsigned long (__stdcall* Release)(IUnk*);
+	long(__stdcall* QueryInterface)(IUnk*, void*, void**);
+	unsigned long(__stdcall* AddRef)(IUnk*);
+	unsigned long(__stdcall* Release)(IUnk*);
 } IUnkVtbl;
 struct IUnk {
 	IUnkVtbl* v;
@@ -14,7 +16,9 @@ extern unsigned long d3_LastReleaseRefCount;
 typedef int(__stdcall* Fn1)(void* self);
 
 extern unsigned int d3_ShadowMaxTextureSize;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern void** d3_ShadowRenderToSurfaces[];
 
 /* ADDRESS: GOLDTL 0x00456b10 */
@@ -55,7 +59,8 @@ void d3_ReleaseAllShadowTextures(void)
 
 	for (i = 0, s = d3_ShadowTextureSize; s <= d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
 		if (d3_ShadowRenderToSurfaces[i] != 0) {
-			(*(int*)&d3_LastReleaseRefCount) = ((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
+			(*(int*) &d3_LastReleaseRefCount) =
+				((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
 			d3_ShadowRenderToSurfaces[i] = 0;
 		}
 	}

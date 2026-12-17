@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <windows.h>
+/* clang-format on */
 
 extern unsigned short io_KeyTranslateTable[];
 
@@ -15,7 +17,8 @@ int io_BuildKeyTranslateTable(void)
 				k = (k & 0xff) | 0x400;
 			}
 			io_KeyTranslateTable[i] = (((MapVirtualKeyA(k & 0xff, 0) ^ k) & 0xff) ^ k);
-		} else {
+		}
+		else {
 			io_KeyTranslateTable[i] = 0xffff;
 		}
 	}

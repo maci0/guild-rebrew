@@ -17,52 +17,60 @@
  * (0, entity, table pointer, selector, callback) and each ends with a jump to
  * 0x532ef0. */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct {
-	int btn;                        /* 0x00 focus widget handle */
-	char* item;                     /* 0x04 */
-	int id;                         /* 0x08 */
-	char kind;                      /* 0x0c */
+	int btn;    /* 0x00 focus widget handle */
+	char* item; /* 0x04 */
+	int id;     /* 0x08 */
+	char kind;  /* 0x0c */
 	char pad0d[3];
-} DialogEntry;                          /* SIZE 0x10 */
+} DialogEntry; /* SIZE 0x10 */
 
 typedef struct {
-	int handle;                     /* 0x000 */
-	int filter;                     /* 0x004 */
-	int slot;                       /* 0x008 */
-	int trade_form; int font;
-	int owner;                      /* 0x014 */
-	int form5; int form7; int ids[4];               /* 0x018, overlays SelDlg::ids */
-	int type;                       /* 0x030 */
-	DialogEntry entries[16];        /* 0x034 */
-	int selected;                   /* 0x134 */
-	int button; int rows[8][3];     /* 0x138, 0x13c */
-	int row;                        /* 0x19c */
-} DialogState;                          /* SIZE 0x1a0 */
+	int handle; /* 0x000 */
+	int filter; /* 0x004 */
+	int slot;   /* 0x008 */
+	int trade_form;
+	int font;
+	int owner; /* 0x014 */
+	int form5;
+	int form7;
+	int ids[4];              /* 0x018, overlays SelDlg::ids */
+	int type;                /* 0x030 */
+	DialogEntry entries[16]; /* 0x034 */
+	int selected;            /* 0x134 */
+	int button;
+	int rows[8][3]; /* 0x138, 0x13c */
+	int row;        /* 0x19c */
+} DialogState;      /* SIZE 0x1a0 */
 
 typedef struct {
-	int dlg;                        /* 0x00 */
+	int dlg; /* 0x00 */
 	char pad4[0x0c];
-	int font;                       /* 0x10 */
+	int font; /* 0x10 */
 	char pad14[0x0c];
-	int ids[4];                     /* 0x20 */
-	int sel;                        /* 0x30 */
-} SelDlg;                               /* SIZE 0x34 */
+	int ids[4]; /* 0x20 */
+	int sel;    /* 0x30 */
+} SelDlg;       /* SIZE 0x34 */
 
 typedef struct {
-	char* item;                     /* 0x00 */
-	int value;                      /* 0x04 */
-	unsigned char kind;             /* 0x08 */
+	char* item;         /* 0x00 */
+	int value;          /* 0x04 */
+	unsigned char kind; /* 0x08 */
 	char pad09[3];
-	char* item2;                    /* 0x0c */
-	int value2;                     /* 0x10 */
-} PickResult;                           /* SIZE 0x14 */
+	char* item2; /* 0x0c */
+	int value2;  /* 0x10 */
+} PickResult;    /* SIZE 0x14 */
 
 void d2_RunGraveyardPickerDialog(PickResult*, char*, int, int, void (*)(char*, PickResult*));
 #define GRAVEYARD_PICKER_CALLBACK ((int) d2_RunGraveyardPickerDialog)
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern volatile int gm_GameTicks;
 #endif

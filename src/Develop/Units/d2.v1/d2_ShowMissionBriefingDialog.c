@@ -1,8 +1,10 @@
 extern char str_special_mission[];
 extern char str_N[];
 extern char str_AUFTRAEGE_VERGABE_HS_2d[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -14,7 +16,6 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
-
 
 /* ADDRESS: GOLDTL 0x004b3ec0 */
 /* ADDRESS: GOLDDE 0x004a21b0 */
@@ -39,16 +40,19 @@ int d2_ShowMissionBriefingDialog(int a1, int flags)
 	sprintf(buf, str_AUFTRAEGE_VERGABE_HS_2d, *(int*) (r + 0xc));
 	w = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefingDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1)
+		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
+		}
 		if (d2_DialogButtonAction == 2) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	if (h != -1)
+	if (h != -1) {
 		d2_DestroyForm(h);
-	if (sb_CheckVoicePlaying(w) != 0)
+	}
+	if (sb_CheckVoicePlaying(w) != 0) {
 		sb_StopVoice(w, 0x19);
+	}
 	return result;
 }

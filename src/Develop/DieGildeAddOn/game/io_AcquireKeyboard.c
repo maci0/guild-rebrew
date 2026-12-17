@@ -1,4 +1,4 @@
-typedef int (__stdcall* INPUT_ACQUIRE_FN)(int*);
+typedef int(__stdcall* INPUT_ACQUIRE_FN)(int*);
 
 extern int io_MouseDevice;
 /* ADDRESS: GOLDDE 0x00410420 */
@@ -20,7 +20,8 @@ int io_AcquireKeyboard(int acquire)
 		if (((INPUT_ACQUIRE_FN) ((int*) *obj)[7])(obj) < 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		((INPUT_ACQUIRE_FN) ((int*) *obj)[8])(obj);
 	}
 	return 1;

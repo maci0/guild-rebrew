@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 int gv_EnqueueSlotCommand(char*);
 
 /* ADDRESS: GOLDDE 0x004dec60 */
@@ -13,7 +15,8 @@ int gv_RequestActivateSection(char* owner, char* entity, int fieldType)
 	}
 	if (owner == 0) {
 		value = -1;
-	} else {
+	}
+	else {
 		value = ((ENTITY_SLOT*) owner)->entity_id.s32;
 	}
 	*(int*) (buf + 4) = value;

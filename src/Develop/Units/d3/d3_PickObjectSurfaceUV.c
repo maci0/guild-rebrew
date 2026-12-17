@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+/* clang-format on */
 
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern void d3_VisitSceneObjects(int, int, int, void*, void*);
 extern int d3_CollectObjectScreenCorners(int, int*);

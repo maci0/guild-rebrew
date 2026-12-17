@@ -1,12 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object_view_tl.h"
+/* clang-format on */
 extern int d3_ActiveScene;
 extern int SonnenstrahlenAktiv;
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 int d3_GetContextIndex(int);
 void d3_SelectSceneContext(int, int);
-
 
 /* ADDRESS: GOLDDE 0x004168e0 */
 void d3_DestroySunRayObject(char* p)

@@ -1,15 +1,17 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
-#define D3_RASTER_LEFT_X (*(int*)0xfc5334)
-#define RIGHT_X (*(int*)0xfc533c)
-#define D3_RASTER_LEFT_Z (*(int*)0xfc2de8)
-#define HEIGHT_STEP (*(int*)0xfe73b8)
-#define ROW_WIDTH (*(int*)0xfe73a0)
-#define GRID (*(char**)0xfb9270)
-#define HEIGHTS (*(unsigned char**)0xfc2940)
-#define RADIUS (*(int*)0xfb926c)
-#define ADD32(a,b) ((int)((unsigned int)(a) + (unsigned int)(b)))
-#define SUB32(a,b) ((int)((unsigned int)(a) - (unsigned int)(b)))
+#define D3_RASTER_LEFT_X (*(int*) 0xfc5334)
+#define RIGHT_X (*(int*) 0xfc533c)
+#define D3_RASTER_LEFT_Z (*(int*) 0xfc2de8)
+#define HEIGHT_STEP (*(int*) 0xfe73b8)
+#define ROW_WIDTH (*(int*) 0xfe73a0)
+#define GRID (*(char**) 0xfb9270)
+#define HEIGHTS (*(unsigned char**) 0xfc2940)
+#define RADIUS (*(int*) 0xfb926c)
+#define ADD32(a, b) ((int) ((unsigned int) (a) + (unsigned int) (b)))
+#define SUB32(a, b) ((int) ((unsigned int) (a) - (unsigned int) (b)))
 
 /* Inferred name; native scan arithmetic wraps and carries at 32 bits. */
 /* ADDRESS: GOLD 0x00459fa0 */

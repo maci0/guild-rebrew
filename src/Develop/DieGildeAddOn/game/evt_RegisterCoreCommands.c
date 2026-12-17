@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int ecmd_Dummy();
 int evt_PrintStub();
@@ -10,9 +12,10 @@ int GetTime();
 int RunScriptString();
 int StopScript();
 int ecmd_Sleep();
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int KillLocalScripts();
-
 
 /* Registers the core script commands. */
 /* ADDRESS: GOLDTL 0x0040c7c0 */

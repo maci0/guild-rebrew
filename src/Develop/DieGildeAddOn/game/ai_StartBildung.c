@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
+/* clang-format on */
 
 typedef struct {
 	unsigned char mode;
@@ -11,7 +12,9 @@ typedef struct {
 	int f5;
 } Out495a80;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
+/* clang-format on */
 int gm_CheckPrivilege(int, char*, int*);
 int gm_GetCitySkillAverage(int); /* 0x4fbd20, metadata name is stale */
 int gm_QueryEntities(int, int, int, int);

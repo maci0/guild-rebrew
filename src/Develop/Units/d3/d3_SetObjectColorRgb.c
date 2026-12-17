@@ -7,7 +7,9 @@ void d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned ch
 	if (p != 0) {
 		q = *(char**) (p + 0x1cc);
 		if (q != 0) {
-			*(unsigned int*) (q + 0x324) = ((((0xff) & 0xff) << 24) | (((r) & 0xff) << 16) | (((g) & 0xff) << 8) | ((b) & 0xff));
+			*(unsigned int*) (q + 0x324) =
+				/* NOLINTNEXTLINE(misc-redundant-expression): the redundant mask reproduces the native code */
+				((((0xff) & 0xff) << 24) | (((r) & 0xff) << 16) | (((g) & 0xff) << 8) | ((b) & 0xff));
 		}
 	}
 }

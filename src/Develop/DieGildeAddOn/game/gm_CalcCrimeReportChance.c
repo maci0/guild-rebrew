@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 extern unsigned char* lpGebaeudeINST;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 
@@ -18,7 +21,8 @@ float gm_CalcCrimeReportChance(unsigned short* key)
 	best = 0;
 	rec = lpGebaeudeINST;
 	for (i = 0; i < 256; i++, rec += 0xa9) {
-		if (rec[0] != 0 && *(unsigned short*) (rec + 0x27) == *key && ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[rec[0]].category == 7) {
+		if (rec[0] != 0 && *(unsigned short*) (rec + 0x27) == *key &&
+			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]].category == 7) {
 			v = gm_GetBuildingTechEffect(rec, 10, 1);
 			if (v == 0x4b) {
 				return flt_0_75;

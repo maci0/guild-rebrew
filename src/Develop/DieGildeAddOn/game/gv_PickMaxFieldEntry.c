@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int id;
 	char pad4[0x20];
 	unsigned char b[5];
@@ -26,7 +25,8 @@ int gv_PickMaxFieldEntry(Rec44* arr, int n)
 				for (j = 0; j < 5; j++) {
 					bestsum += arr[i].b[j];
 				}
-			} else {
+			}
+			else {
 				sum = 0;
 				for (j = 0; j < 5; j++) {
 					sum += arr[i].b[j];

@@ -1,7 +1,8 @@
 /* SIZE 0x3cc */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -39,21 +40,29 @@ typedef struct {
 extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;
 #ifndef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 #endif
 extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern Row d2_PlayerBarWorkerSlots[32];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
 int d2_LoadForm(int a, int b, char* s);
 void d2_SetForm(int h, int mode);
 int d2_GetWindowListItem(int h, int a, int b);
 void d2_SetFormVisibility(int h, int v);
 int d2_AddWindowImage(int a, int b, int c, int d, int e);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDDE 0x005132d0 */
 void d2_InitPlayerBar(int unused, char arg)
 {
@@ -63,9 +72,10 @@ void d2_InitPlayerBar(int unused, char arg)
 
 	if (d2_PlayerBarFormId == -1) {
 		d2_PlayerBarEntityFilterMode = arg;
-		if ((*(char*)&main_ResolutionIndex) == 0) {
+		if ((*(char*) &main_ResolutionIndex) == 0) {
 			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar);
-		} else {
+		}
+		else {
 			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar_1);
 		}
 		d2_SetForm(d2_PlayerBarFormId, 1);
@@ -73,13 +83,13 @@ void d2_InitPlayerBar(int unused, char arg)
 		d2_SetForm(d2_PlayerBarFormId, 2);
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 0);
 		((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;
-		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[0x10] = id;
+		*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0x10] = id;
 		((D2_CONTROL_TL*) d2_Controls)[id].value_1f0 = owner;
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
 		((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;
-		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[0x14] = id;
+		*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0x14] = id;
 		((D2_CONTROL_TL*) d2_Controls)[id].value_1f0 = owner;
-		*(int*) &((D2_WIN*)d2_Windows)[owner].pad3c[0x238] = 0x4e;
+		*(int*) &((D2_WIN*) d2_Windows)[owner].pad3c[0x238] = 0x4e;
 		if (d2_PlayerBarFormId != -1) {
 			if (d2_InfoPanelFormId != -1) {
 				d2_SetFormVisibility(d2_InfoPanelFormId, 0);
@@ -99,8 +109,9 @@ void d2_InitPlayerBar(int unused, char arg)
 			((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;
 			for (i = 0; i < 768; i++) {
-				if ((*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected) != 0 && (*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].stat_category) != 0) {
-					(*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected) = 0;
+				if ((*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].selected) != 0 &&
+					(*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].stat_category) != 0) {
+					(*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].selected) = 0;
 				}
 			}
 		}

@@ -8,7 +8,6 @@ typedef struct {
 
 void d3_SetSubtreeVisible(void*, int);
 
-
 /* ADDRESS: GOLDTL 0x004bd1a0 */
 /* ADDRESS: GOLDDE 0x004ab020 */
 void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
@@ -17,8 +16,9 @@ void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 
 	if (slots != 0) {
 		for (i = 0; i < 64; i++) {
-			if (slots[i].state != 0xff && slots[i].obj != 0)
+			if (slots[i].state != 0xff && slots[i].obj != 0) {
 				d3_SetSubtreeVisible(slots[i].obj, 0);
+			}
 		}
 	}
 }

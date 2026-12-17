@@ -1,7 +1,9 @@
 extern char str_special_mission[];
 extern char str_N[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -24,10 +26,13 @@ void d2_RunSpecialMissionDialog(int flags)
 	io_AppendText((char*) (0x7d));
 	flags |= 0x80;
 	while (main_RunFrameLoop(d2_RunSpecialMissionDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0)
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		else if (d2_DialogButtonAction == 2)
+		}
+		else if (d2_DialogButtonAction == 2) {
 			d2_DialogCloseRequested = 1;
+		}
 	}
 	d2_DestroyForm(h);
 }

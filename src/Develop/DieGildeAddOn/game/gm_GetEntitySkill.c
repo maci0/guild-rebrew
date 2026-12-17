@@ -27,7 +27,9 @@ Mod* he_fn_Handlung(void);
 int gm_HasActiveSpecialObject(void*, int);
 int he_HasNoActiveAction0x9b(Unit*);
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00507f10 */
 /* ADDRESS: GOLDDE 0x004f3090 */
@@ -47,10 +49,12 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 	skill_value = entity_view->level[skill_index] * 0.003968254f;
 	if (skill_index != 1) {
 		bonus = 0.0f;
-		for (modifier = he_StartHandlungSearch(2, 2, entity_view->id, 0, 0x82); modifier != 0; modifier = he_fn_Handlung()) {
+		for (modifier = he_StartHandlungSearch(2, 2, entity_view->id, 0, 0x82); modifier != 0;
+			 modifier = he_fn_Handlung()) {
 			if (modifier->slot_a == skill_index) {
 				bonus += modifier->bonus_a;
-			} else if (modifier->slot_b == skill_index) {
+			}
+			else if (modifier->slot_b == skill_index) {
 				bonus += modifier->bonus_b;
 			}
 		}
@@ -64,7 +68,8 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 	}
 	switch (skill_index) {
 	case 0:
-		penalty = ((entity_view->skills >> 20) & 7) * 0.0555f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
+		penalty =
+			((entity_view->skills >> 20) & 7) * 0.0555f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
 		break;
 	case 1:
 		penalty = ((entity_view->skills >> 8) & 0xf) * 0.03333333432674408;
@@ -79,7 +84,8 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 		penalty += ((entity_view->skills >> 25) & 0xf) * 0.03333333432674408;
 		break;
 	case 4:
-		penalty = ((entity_view->skills >> 12) & 3) * 0.16666667f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
+		penalty =
+			((entity_view->skills >> 12) & 3) * 0.16666667f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
 		break;
 	}
 	skill_value -= penalty;
@@ -87,11 +93,13 @@ float gm_GetEntitySkill(char* entity, int skill_index)
 		if (entity_view->flags & 0x400) {
 			skill_value += 0.5f;
 		}
-	} else if (skill_index == 3) {
+	}
+	else if (skill_index == 3) {
 		if (entity_view->flags & 0x200) {
 			skill_value += 0.5f;
 		}
-	} else if (skill_index == 2) {
+	}
+	else if (skill_index == 2) {
 		if (entity_view->flags & 0x800) {
 			skill_value += 0.5f;
 		}

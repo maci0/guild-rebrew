@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
@@ -13,10 +14,7 @@ typedef struct {
 	char f20;
 } MISSION_RECORD;
 
-
 extern pos14_7f4c00 gm_GameTime;
-
-
 
 /* ADDRESS: GOLD 0x004b3a90 */
 /* ADDRESS: GOLDTL 0x004b3c00 */

@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int used;
 	int x4;
 	int x8;
@@ -9,7 +8,9 @@ typedef struct
 } Player35c;
 /* SIZE 0x35c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_dollar_A[];
 
 void d2_SetForm(int, int);
@@ -21,11 +22,11 @@ void d2_AppendPendingPlayerNames(unsigned char* ctx)
 	int i;
 
 	for (i = 0; i < ctx[0x30]; i++) {
-		if (((Player35c*)cut_ParticipantSlots)[i].xc == 0 && ((Player35c*)cut_ParticipantSlots)[i].x8 != 0) {
+		if (((Player35c*) cut_ParticipantSlots)[i].xc == 0 && ((Player35c*) cut_ParticipantSlots)[i].x8 != 0) {
 			d2_SetForm(*(int*) (ctx + 0x2c), 0);
-			io_AppendText(((Player35c*)cut_ParticipantSlots)[i].name);
+			io_AppendText(((Player35c*) cut_ParticipantSlots)[i].name);
 			io_AppendText(str_dollar_A);
-			((Player35c*)cut_ParticipantSlots)[i].xc = 1;
+			((Player35c*) cut_ParticipantSlots)[i].xc = 1;
 		}
 	}
 }

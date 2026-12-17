@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int size;
 	int c;
@@ -19,7 +20,9 @@ void d2_InitPlayerBar(char*, int);
 void io_FormatTextBuffer(char*, int, ...);
 void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 void d2_RestoreHudAfterDialog(void);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005920b0 */
 void d2_StartEinbruchTargetSelect(char* building)

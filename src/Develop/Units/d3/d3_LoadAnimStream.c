@@ -1,15 +1,18 @@
 extern char g_1052a40[];
 
-
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 extern char g_67ac98[];
 extern char g_67b04c[];
 extern char* g_1052ba4;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/Units/d3/d3_animation.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e4a0 */

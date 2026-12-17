@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x0044e080 */
 /* ADDRESS: GOLDTL 0x0044c200 */

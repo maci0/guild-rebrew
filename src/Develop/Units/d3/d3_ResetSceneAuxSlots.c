@@ -1,7 +1,6 @@
 void d3_CleanupObjectAuxSlots();
 extern int d3_ActiveScene;
 
-
 void d3_TraverseSceneObjects(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0044c420 */

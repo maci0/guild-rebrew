@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <stdio.h>
+/* clang-format on */
 extern char vfs_StreamPool[];
 
 int toupper(int);
@@ -64,15 +66,19 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 	*(unsigned char*) (stream + 0x13c) = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
+			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (size <= 10) {
 				mode18 = 0;
-			} else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
+			}
+			else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
 				mode18 = 1;
 				goto inflate_setup;
-			} else {
+			}
+			else {
 				mode18 = 0;
 			}
-		} else if (mode18 != 0) {
+		}
+		else if (mode18 != 0) {
 			goto inflate_setup;
 		}
 		*(unsigned char**) (stream + 0x100) = buf;
@@ -116,7 +122,8 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;
-	} else {
+	}
+	else {
 		*(unsigned char**) (stream + 0x10c) = buf;
 		*(unsigned int*) (stream + 0x110) = size;
 		*(int*) (stream + 0x114) = 0;

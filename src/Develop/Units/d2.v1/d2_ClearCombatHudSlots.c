@@ -1,13 +1,13 @@
 /* Inferred access view shared with the six-record initializer. */
 typedef struct GUI_ENTRY {
-    int icon;
-    int frame;
-    int win;
-    int unused0c;
-    int text;
-    int name;
-    int label;
-    char* unit;
+	int icon;
+	int frame;
+	int win;
+	int unused0c;
+	int text;
+	int name;
+	int label;
+	char* unit;
 } GUI_ENTRY;
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
@@ -24,21 +24,21 @@ void d2_DestroyElement(int slot);
 /* ADDRESS: GOLDDE 0x004be1b0 */
 void d2_ClearCombatHudSlots(void)
 {
-    int i;
+	int i;
 
-    for (i = 0; i < 6; ++i) {
-        if (d2_CombatUnitCards[i].win != -1) {
+	for (i = 0; i < 6; ++i) {
+		if (d2_CombatUnitCards[i].win != -1) {
 #ifdef REBREW_GOLD
-            d2_CloseWindow(d2_CombatUnitCards[i].win);
+			d2_CloseWindow(d2_CombatUnitCards[i].win);
 #else
-            d2_CloseWindow(d2_CombatUnitCards[i].win);
+			d2_CloseWindow(d2_CombatUnitCards[i].win);
 #endif
-            d2_CombatUnitCards[i].win = -1;
+			d2_CombatUnitCards[i].win = -1;
 #ifdef REBREW_GOLD
-            d2_DestroyGuiElement(d2_CombatUnitCards[i].frame);
+			d2_DestroyGuiElement(d2_CombatUnitCards[i].frame);
 #else
-            d2_DestroyElement(d2_CombatUnitCards[i].frame);
+			d2_DestroyElement(d2_CombatUnitCards[i].frame);
 #endif
-        }
-    }
+		}
+	}
 }

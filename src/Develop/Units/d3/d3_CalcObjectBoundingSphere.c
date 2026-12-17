@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -16,7 +18,7 @@ typedef struct {
 	float w;
 } GOLD_SPHERE_RESULT;
 
-typedef GOLD_BBOX_CORNER* (* GOLD_GET_CORNERS_FN)(char* obj, char* m, char* p);
+typedef GOLD_BBOX_CORNER* (*GOLD_GET_CORNERS_FN)(char* obj, char* m, char* p);
 
 extern float flt_0_0;
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);

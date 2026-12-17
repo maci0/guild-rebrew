@@ -1,8 +1,12 @@
+/* clang-format off */
 #include <ctype.h>
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xc */
+/* clang-format off */
 #include "Develop/Units/d3/object_kinds.h"
+/* clang-format on */
 typedef struct Vec3 {
 	float x;
 	float y;
@@ -92,16 +96,20 @@ void wr_object(int stream, Node* n)
 	Node* p2;
 
 	vfs_WriteByte(stream, (n->b211 >> 1) & 1);
-	if ((n->b211 & 2) == 0)
+	if ((n->b211 & 2) == 0) {
 		goto tail;
+	}
 	kind = n->type;
 	if (kind == 1) {
 		kind = n->kind;
-		if (n->name[0] == '!')
+		if (n->name[0] == '!') {
 			vfs_WriteCString(stream, n->name + 1);
-		else
+		}
+		else {
 			vfs_WriteCString(stream, n->name);
-	} else {
+		}
+	}
+	else {
 		vfs_WriteCString(stream, n->name);
 	}
 	vfs_WriteDword(stream, n->i200);
@@ -124,11 +132,13 @@ void wr_object(int stream, Node* n)
 			if (n->model->count > 0) {
 				strcpy(buf, n->model->name);
 				p = strrchr(buf, '_');
-				if (p != 0 && strlen(p) == 2 && isdigit(p[1]))
+				if (p != 0 && strlen(p) == 2 && isdigit(p[1])) {
 					p[0] = 0;
+				}
 				vfs_WriteCString(stream, buf);
 			}
-		} else {
+		}
+		else {
 			vfs_WriteDword(stream, 0);
 		}
 	case 2:
@@ -185,16 +195,20 @@ tail:
 	for (p2 = n->child; p2 != 0 && (p2->b211 & 2) == 0; p2 = p2->next)
 		;
 	vfs_WriteByte(stream, p2 != 0);
-	if (p2 != 0)
+	if (p2 != 0) {
 		wr_object(stream, p2);
+	}
 	for (p2 = n->next; p2 != 0; p2 = p2->next) {
-		if ((p2->flags & 1) == 1)
+		if ((p2->flags & 1) == 1) {
 			continue;
-		if ((p2->b211 & 2) != 0)
+		}
+		if ((p2->b211 & 2) != 0) {
 			break;
+		}
 	}
 	vfs_WriteByte(stream, p2 != 0);
-	if (p2 != 0)
+	if (p2 != 0) {
 		wr_object(stream, p2);
+	}
 	d3_WriteEventTable(stream, n->event);
 }

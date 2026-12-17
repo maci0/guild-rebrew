@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Tex_102d278 g_fa6158[];
 
 /* ADDRESS: GOLD 0x004760a0 */

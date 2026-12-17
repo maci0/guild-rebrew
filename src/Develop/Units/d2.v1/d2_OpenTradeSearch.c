@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -5,9 +6,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 extern char* g_entity_type_table;
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
@@ -35,20 +39,20 @@ void d2_ShowModalMessageBox(int, int);
 /* SIZE 0xf8 */
 typedef struct {
 	char pad0[4];
-	unsigned char kind;	/* +0x04 */
+	unsigned char kind; /* +0x04 */
 	char pad5[3];
-	unsigned int owner;	/* +0x08 */
-	unsigned int self;	/* +0x0c */
+	unsigned int owner; /* +0x08 */
+	unsigned int self;  /* +0x0c */
 	char pad10[0x18];
-	int date0;		/* +0x28 */
-	int date1;		/* +0x2c */
-	int date2;		/* +0x30 */
-	unsigned short date3;	/* +0x34 */
-	unsigned char flag;	/* +0x36 */
+	int date0;            /* +0x28 */
+	int date1;            /* +0x2c */
+	int date2;            /* +0x30 */
+	unsigned short date3; /* +0x34 */
+	unsigned char flag;   /* +0x36 */
 	char pad37;
-	unsigned int list[4];	/* +0x38 */
+	unsigned int list[4]; /* +0x38 */
 	char pad48[0x10];
-	unsigned short good;	/* +0x58 */
+	unsigned short good; /* +0x58 */
 	char pad5a[0x9e];
 } RAW_MAT_SEARCH_REQ;
 
@@ -56,7 +60,7 @@ typedef struct {
 void d2_OpenTradeSearch(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;
-	int ids[3] = { 0x225, 0x226, 0x227 };
+	int ids[3] = {0x225, 0x226, 0x227};
 	int counts[3];
 	int handles[3];
 	char text[256];
@@ -82,7 +86,8 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 			ids[2] = 0x295;
 			n = 3;
 		}
-	} else {
+	}
+	else {
 		ids[0] = 0x225;
 		ids[1] = 0x226;
 		n = 2;
@@ -91,8 +96,9 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 			n = 3;
 		}
 	}
-	if (d2_CheckOwnerBlocked((int) gebaeude))
+	if (d2_CheckOwnerBlocked((int) gebaeude)) {
 		return;
+	}
 	memset(counts, 0, sizeof(counts));
 	h = he_StartHandlungSearch(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
 	while (h) {
@@ -102,8 +108,9 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 			if (action == *(int*) ((char*) ids + j)) {
 				q = (int*) (h + 0x8c);
 				for (i = 4; i != 0; i--) {
-					if (*q != -1)
+					if (*q != -1) {
 						(*(int*) ((char*) counts + j))++;
+					}
 					q++;
 				}
 			}
@@ -116,18 +123,19 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 	d2_SetForm(menu, 0);
 	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(menu, 3);
-	if (ents->category == 0x1f)
+	if (ents->category == 0x1f) {
 		io_AppendText(0x421e);
-	else
+	}
+	else {
 		io_AppendText(0x4128);
+	}
 	d2_OpenPlayerBar((int) gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterTopLevelWindows(menu);
 	d2_SetForm(menu, 2);
 	i = d2_Windows[d2_CurrentWindowId].width / 2 - 0xa8;
 	for (count = 0; count < n; count++) {
-		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19),
-				ids[count] + 0xdf, d2_CurrentWindowId);
+		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19), ids[count] + 0xdf, d2_CurrentWindowId);
 		((D2_CONTROL_GOLD*) d2_Controls)[h].value_04c = 1;
 		((D2_CONTROL_GOLD*) d2_Controls)[h].flags_1c0 = 3;
 		((D2_CONTROL_GOLD*) d2_Controls)[h].value_1cc = 100;
@@ -152,8 +160,9 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 				if (action == *(int*) ((char*) ids + j)) {
 					q = (int*) (h + 0x8c);
 					for (i = 4; i != 0; i--) {
-						if (*q != -1)
+						if (*q != -1) {
 							(*(int*) ((char*) counts + j))++;
+						}
 						q++;
 					}
 				}
@@ -167,17 +176,22 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 			if (ents->category == 0x1f) {
 				if (counts[i] == 1) {
 					io_FormatTextBuffer(text, 0x421f, 0x22d, ids[i] * 2 + 0x9a8);
-				} else if (counts[i] > 1) {
+				}
+				else if (counts[i] > 1) {
 					io_FormatTextBuffer(text, 0x4220, counts[i], 0x22d, ids[i] * 2 + 0x9a8);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
-			} else {
+			}
+			else {
 				if (counts[i] == 1) {
 					io_FormatTextBuffer(text, 0x4129, 0x228, ids[i] * 2 + 0x9a8);
-				} else if (counts[i] > 1) {
+				}
+				else if (counts[i] > 1) {
 					io_FormatTextBuffer(text, 0x412a, counts[i], 0x228, ids[i] * 2 + 0x9a8);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
 			}
@@ -205,8 +219,9 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 				j = 0;
 				p = (unsigned char*) gm_EntityIdField;
 				do {
-					if (j >= 4)
+					if (j >= 4) {
 						break;
+					}
 					if (p[0x184]) {
 						req.list[j] = *(unsigned int*) p;
 						j++;
@@ -220,19 +235,22 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 					h = cm_SendCopyEntityData(&req);
 					if (h != -1) {
 						while (1) {
-							if (cm_GetCommandStatus(h))
+							if (cm_GetCommandStatus(h)) {
 								break;
+							}
 							main_RunFrameLoop(0, 0x20007);
 						}
 					}
 					main_LoopFlags = 0x677c7;
 					sv_ClearObjectSelection();
-				} else {
+				}
+				else {
 					d2_ShowModalMessageBox(txt_NoWorkerSelectedMsg, 4);
 					sv_ClearObjectSelection();
 				}
 			}
-		} else if (io_RightButtonReleased) {
+		}
+		else if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

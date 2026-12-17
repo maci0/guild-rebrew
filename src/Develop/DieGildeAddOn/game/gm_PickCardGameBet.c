@@ -14,26 +14,32 @@ typedef struct {
 	int activeSlot;
 } CardGameState;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(short);
-
 
 /* ADDRESS: GOLD 0x004a86f0 */
 /* ADDRESS: GOLDTL 0x004a8810 */
 /* ADDRESS: GOLDDE 0x00496b60 */
 void gm_PickCardGameBet(void)
 {
-	if (((CardGameState*)gm_CardGameState)->activeSlot != 0) {
-		if (((CardGameState*)gm_CardGameState)->slots[((CardGameState*)gm_CardGameState)->activeSlot].canFullBet != 0)
-			((CardGameState*)gm_CardGameState)->currentBet =
-				gm_RandomMod((short) ((CardGameState*)gm_CardGameState)->maxBet -
-					     (short) ((CardGameState*)gm_CardGameState)->minBet) +
-				((CardGameState*)gm_CardGameState)->minBet;
-		else
-			((CardGameState*)gm_CardGameState)->currentBet =
-				gm_RandomMod(((((CardGameState*)gm_CardGameState)->maxBet -
-						       ((CardGameState*)gm_CardGameState)->minBet) >> 1)) +
-				((CardGameState*)gm_CardGameState)->minBet;
+	if (((CardGameState*) gm_CardGameState)->activeSlot != 0) {
+		if (((CardGameState*) gm_CardGameState)->slots[((CardGameState*) gm_CardGameState)->activeSlot].canFullBet !=
+			0) {
+			((CardGameState*) gm_CardGameState)->currentBet = gm_RandomMod(
+																  (short) ((CardGameState*) gm_CardGameState)->maxBet -
+																  (short) ((CardGameState*) gm_CardGameState)->minBet
+															  ) +
+															  ((CardGameState*) gm_CardGameState)->minBet;
+		}
+		else {
+			((CardGameState*) gm_CardGameState)->currentBet =
+				gm_RandomMod(
+					((((CardGameState*) gm_CardGameState)->maxBet - ((CardGameState*) gm_CardGameState)->minBet) >> 1)
+				) +
+				((CardGameState*) gm_CardGameState)->minBet;
+		}
 	}
 }

@@ -14,12 +14,12 @@ unsigned char d3_IsPowerOfTwo(int value)
 	return n == 1;
 }
 
-
-
 /* Lives beside d3_IsPowerOfTwo on purpose: with the callee defined in the same */
 /* TU, c2 knows the size check writes no memory and keeps h in edi across it. */
 
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 char* d3_ResolveTexturePath(int tex);
 unsigned char vfs_ReadBmpInfo(char* name, int* w, int* h, int z);
@@ -34,8 +34,9 @@ int d3_ValidateTextureDimensions(int tex, char verbose)
 	char msg[256];
 
 	name = d3_ResolveTexturePath(tex);
-	if (name != 0)
+	if (name != 0) {
 		ok = vfs_ReadBmpInfo(name, &w, &h, 0);
+	}
 	if (name == 0 || ok == 0) {
 		if (verbose) {
 			h = -1;

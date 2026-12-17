@@ -24,10 +24,10 @@ void io_SwapMouseButtons(void)
 	T411f90 t;
 
 	if (io_SwapMouseButtonsFlag != 0) {
-		t = (*(T411f90*)io_ActiveInputState);
-		(*(T411f90*)io_ActiveInputState).f0c = (*(T411f90*)io_ActiveInputState).f20;
-		(*(T411f90*)io_ActiveInputState).f18 = (*(T411f90*)io_ActiveInputState).f2c;
-		(*(T411f90*)io_ActiveInputState).f2c = t.f18;
-		(*(T411f90*)io_ActiveInputState).f20 = t.f0c;
+		t = (*(T411f90*) io_ActiveInputState);
+		(*(T411f90*) io_ActiveInputState).f0c = (*(T411f90*) io_ActiveInputState).f20;
+		(*(T411f90*) io_ActiveInputState).f18 = (*(T411f90*) io_ActiveInputState).f2c;
+		(*(T411f90*) io_ActiveInputState).f2c = t.f18;
+		(*(T411f90*) io_ActiveInputState).f20 = t.f0c;
 	}
 }

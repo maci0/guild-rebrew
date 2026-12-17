@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 void he_FreeAction(char*);
 int cm_RequestAssignWorker(unsigned char*, int, int, int);
@@ -21,7 +22,7 @@ void he_AllocRndGeselle(char* o)
 	if (e == 0) {
 		he_FreeAction(o);
 	}
-	t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e];
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
 	((HE_ACTION_RECORD*) o)->f_bc = cm_RequestAssignWorker(e, 0, t->role_22f, 0);
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 6, 0);

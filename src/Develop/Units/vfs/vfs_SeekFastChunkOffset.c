@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 extern char str_rb[3];
 int vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -15,8 +17,9 @@ int vfs_SeekFastChunkOffset(char* a1)
 	int marker;
 
 	stream = vfs_Tfopen(a1, str_rb, vfs_RootDir);
-	if (stream == 0)
+	if (stream == 0) {
 		return -1;
+	}
 	vfs_ReadData((char*) &local[1], 4, 1, stream);
 	for (;;) {
 		result = vfs_TellStream(stream);
@@ -29,10 +32,12 @@ int vfs_SeekFastChunkOffset(char* a1)
 				return result;
 			}
 			vfs_fseek(stream, a1 - 4, 1);
-		} else if (marker == 0x2b) {
+		}
+		else if (marker == 0x2b) {
 			CloseVfsStream(stream);
 			return -1;
-		} else {
+		}
+		else {
 			vfs_ReadDwordTL(stream, &a1);
 			vfs_fseek(stream, a1, 1);
 		}

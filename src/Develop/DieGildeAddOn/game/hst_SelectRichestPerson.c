@@ -12,14 +12,17 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 Rec21c* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 int atoi(char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x4aef10 */
@@ -44,6 +47,7 @@ int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out
 		int dst;
 
 		dst = (int) buf;
+		/* clang-format off */
 		__asm {
 		mov edi, dst
 		mov ebx, n
@@ -61,6 +65,7 @@ int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out
 		add ecx, ebx
 		rep stosb
 		}
+		/* clang-format on */
 	}
 	{
 		int p;
@@ -78,7 +83,8 @@ int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out
 	n = 1;
 	if (sel == 0) {
 		n = 0;
-	} else {
+	}
+	else {
 		want = sel != 1;
 	}
 	if (mode == 2) {
@@ -93,11 +99,12 @@ int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out
 		goto send;
 	}
 	for (i = 0; i < 768; i++) {
-		if (gm_IsSlotActivePerson(i) != 0 && (n == 0 || (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].gender) == want)) {
+		if (gm_IsSlotActivePerson(i) != 0 &&
+			(n == 0 || (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].gender) == want)) {
 			v = gm_CalcPersonWealth(i);
-			if (v > best && hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id)) != 0) {
+			if (v > best && hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id)) != 0) {
 				best = v;
-				r = ((Rec21c*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+				r = ((Rec21c*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 			}
 		}
 	}

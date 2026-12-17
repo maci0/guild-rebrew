@@ -1,29 +1,35 @@
+/* clang-format off */
 #include "Develop/client_types.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 typedef struct {
 	char b[0x2f4];
 } Row5a92;
 /* SIZE 0x2f4 */
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
 extern unsigned char gm_PlayerCount;
 extern char str_Locations_Rathaus_Buergerrecht[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int gm_AccumulateTyped2(ENTITY_RECORD*);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
@@ -55,7 +61,7 @@ void d2_RunBuergerrechtDialog(char* p)
 	int i;
 	pos14_7f4c00 st;
 
-	ent = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	ent = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	n = gm_AccumulateTyped2(ent);
 	q = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	ok = 0;
@@ -71,7 +77,7 @@ void d2_RunBuergerrechtDialog(char* p)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText((char*) (0x19fe), ent->entity_index, 0x3e80, &((Row5a92*)gm_CityDisplayNames)[gm_ActiveTownIndex]);
+	io_AppendText((char*) (0x19fe), ent->entity_index, 0x3e80, &((Row5a92*) gm_CityDisplayNames)[gm_ActiveTownIndex]);
 	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {
@@ -89,6 +95,7 @@ void d2_RunBuergerrechtDialog(char* p)
 
 					flen = sizeof(msg);
 					fdest = msg;
+					/* clang-format off */
 					__asm {
 						mov edi, fdest
 						mov ebx, flen
@@ -106,6 +113,7 @@ void d2_RunBuergerrechtDialog(char* p)
 						add ecx, ebx
 						rep stosb
 					}
+					/* clang-format on */
 				}
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ent->entity_id;
 				msg[4] = 0x69;
@@ -114,7 +122,8 @@ void d2_RunBuergerrechtDialog(char* p)
 				*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 				if (d2_IsTutorialInactive() == 0) {
 					gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 5, 0);
-				} else {
+				}
+				else {
 					gm_AddTime((pos14_7f4c00*) (msg + 0x28), gm_RandomMod(3) + 1, 0, 0);
 				}
 				st = *(pos14_7f4c00*) (msg + 0x28);
@@ -122,14 +131,16 @@ void d2_RunBuergerrechtDialog(char* p)
 				*(int*) (msg + 0x5c) = ent->entity_id;
 				cm_SendCopyEntityData(msg);
 				for (i = 0; i < 768 && n < gm_PlayerCount; i++) {
-					if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7) &&
-						((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]) != ent) {
+					if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 6 ||
+						 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 7) &&
+						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]) != ent) {
 						{
 							char* fdest;
 							int flen;
 
 							flen = sizeof(msg);
 							fdest = msg;
+							/* clang-format off */
 							__asm {
 								mov edi, fdest
 								mov ebx, flen
@@ -147,8 +158,9 @@ void d2_RunBuergerrechtDialog(char* p)
 								add ecx, ebx
 								rep stosb
 							}
+							/* clang-format on */
 						}
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id;
 						msg[4] = 0x69;
 						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 						msg[0x36] = 9;

@@ -1,14 +1,19 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -28,7 +33,9 @@ struct msg {
 
 extern pos14_7f4c00 gm_GameTime;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int g_14b579c;
 extern int g_14b556c;
 
@@ -80,22 +87,24 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				hh = 0;
 				for (i = 0; i < 768; i++) {
-					if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected != 0) {
-						hh = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+					if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].selected != 0) {
+						hh = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 						break;
 					}
 				}
 				if (hh == 0) {
 					d2_ShowModalMessageBox(g_14b556c, 0);
-				} else {
+				}
+				else {
 					memset(&m, 0, sizeof(m));
 					m.kind = 0x8d;
 					m.code = 1;
-					m.owner = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (who + 0x27)].entity_id;
+					m.owner = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (who + 0x27)].entity_id;
 					m.target = *(int*) (who + 1);
 					m.when = gm_GameTime;
 					m.who = *(int*) (request + 4);
@@ -108,7 +117,8 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 					r = 1;
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004a76d0 */
 int gm_CheckCardRoyalFlush(int* h, int* out, int a3)

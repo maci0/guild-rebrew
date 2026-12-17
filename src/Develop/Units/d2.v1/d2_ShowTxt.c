@@ -1,8 +1,10 @@
 /* Private TL field views are inferred from native accesses; they allocate no storage. */
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 typedef GuiWin D2_TEXT_WINDOW;
@@ -18,7 +20,9 @@ typedef GuiEnt D2_TEXT_ENTRY;
 #define D2E_bild_offset bild_offset
 typedef short D2_TEXT_COORD;
 
+/* clang-format off */
 #include "gold_window.h"
+/* clang-format on */
 extern char s_5fe7ac[];
 
 int d2_CalcTextWidth(char* text, int font);
@@ -65,10 +69,11 @@ typedef D2_CONTROL_TL D2_TEXT_ENTRY;
 #define D2E_f40 value_050
 #define D2E_bild_offset value_088
 
-
 typedef int D2_TEXT_COORD;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern char str_d2_ShowTxt[];
 extern char s_67d420[];
@@ -77,8 +82,8 @@ int d2_AllocateElement(void);
 int d2_MeasureTextWidth(char* text, int font);
 void d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 
-#define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*)d2_Windows)
-#define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*)d2_Controls)
+#define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
+#define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*) d2_Controls)
 #define d2_TEXT_ERROR s_67d420
 #define d2_TEXT_DEFAULT_FONT d2_DefaultFont
 #define d2_TEXT_TAG str_d2_ShowTxt
@@ -120,7 +125,8 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 	strcpy((char*) d2_TEXT_ENTRIES[id].D2E_bild_offset, text);
 	if (w->font != 0) {
 		d2_TEXT_ENTRIES[id].font = w->font;
-	} else {
+	}
+	else {
 		d2_TEXT_ENTRIES[id].font = d2_TEXT_DEFAULT_FONT;
 	}
 	d2_TEXT_ENTRIES[id].kind = 0x43;

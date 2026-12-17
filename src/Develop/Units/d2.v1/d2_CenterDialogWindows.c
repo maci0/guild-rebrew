@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 typedef struct Obj {
@@ -22,13 +23,17 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
 #endif
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d2_PositionControl(int x, int y, int slot);
 
@@ -40,10 +45,10 @@ void d2_CenterDialogWindows(int k)
 	D2_WIN* w;
 	int i;
 
-	o = &((Obj*)d2_Forms)[k];
+	o = &((Obj*) d2_Forms)[k];
 	for (i = 0; i < o->count; i++) {
-		w = &((D2_WIN*)d2_Windows)[o->wins[i]];
-		if ((*&((D2_CONTROL_TL*)d2_Controls)[w->slot].parent) == 0) {
+		w = &((D2_WIN*) d2_Windows)[o->wins[i]];
+		if ((*&((D2_CONTROL_TL*) d2_Controls)[w->slot].parent) == 0) {
 			d2_PositionControl(d2_CenterX - w->width / 2, d2_DialogCenterY - w->height / 2, w->slot);
 		}
 	}

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b340 */
@@ -35,7 +37,10 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 	}
 	if (height / divisor + y > *(int*) 0x5fed60) {
 		clipped_height = (*(int*) 0x5fed60 - y) * divisor;
-	} else { clipped_height = height; }
+	}
+	else {
+		clipped_height = height;
+	}
 	carry = 0;
 	if (y >= *(int*) 0x6f045c) {
 		for (row = 0; row < clipped_height; row++) {
@@ -61,7 +66,8 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 			line_count = run;
 			run++;
 		}
-	} else {
+	}
+	else {
 		for (row = 0; row < clipped_height; row++) {
 			emit = row % divisor == 0;
 			output = row_output;

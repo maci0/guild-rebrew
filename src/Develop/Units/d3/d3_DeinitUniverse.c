@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_du_universe_fmt[];
 
 int sprintf(char*, const char*, ...);
@@ -16,7 +18,15 @@ char d3_DeinitUniverse(int flags)
 {
 	char buf[0x100];
 
-	sprintf(buf, str_du_universe_fmt, d3_CurrentTick, d3_ActiveScene, d3_CurrentContextIndex, d3_UniverseStateFlags, flags);
+	sprintf(
+		buf,
+		str_du_universe_fmt,
+		d3_CurrentTick,
+		d3_ActiveScene,
+		d3_CurrentContextIndex,
+		d3_UniverseStateFlags,
+		flags
+	);
 #ifdef REBREW_GOLD
 	if ((flags & 2) != 0 && d3_CurrentFloor != 0) {
 		d3_ReleaseFloorGeometryBuffers(d3_CurrentFloor);

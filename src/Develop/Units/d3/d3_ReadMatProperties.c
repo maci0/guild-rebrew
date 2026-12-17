@@ -1,13 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int pad0;
 	int pad1;
 	int idx;
 	int pad2;
 	int base;
 } F4dRec;
-
 
 /* ADDRESS: GOLD 0x0044f160 */
 /* ADDRESS: GOLDTL 0x0044da90 */

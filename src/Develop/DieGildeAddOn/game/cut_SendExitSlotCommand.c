@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int a;
 	int b;
 	int c;

@@ -2,16 +2,15 @@ struct VIDEO_COM;
 
 /* SIZE 0xc */
 struct VIDEO_COM_VTBL {
-	long (__stdcall* QueryInterface)(struct VIDEO_COM*, void*, void**);
-	unsigned long (__stdcall* AddRef)(struct VIDEO_COM*);
-	unsigned long (__stdcall* Release)(struct VIDEO_COM*);
+	long(__stdcall* QueryInterface)(struct VIDEO_COM*, void*, void**);
+	unsigned long(__stdcall* AddRef)(struct VIDEO_COM*);
+	unsigned long(__stdcall* Release)(struct VIDEO_COM*);
 };
 
 /* SIZE 0x4 */
 struct VIDEO_COM {
 	struct VIDEO_COM_VTBL* vtbl;
 };
-
 
 /* Releases a video's DirectShow interfaces. */
 /* ADDRESS: GOLDTL 0x0041f7f0 */

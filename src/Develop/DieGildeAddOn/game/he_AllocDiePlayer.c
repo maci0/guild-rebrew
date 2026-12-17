@@ -1,11 +1,15 @@
 /* SIZE 0xe */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_LookupEntityRecordById(int);
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00554110 */

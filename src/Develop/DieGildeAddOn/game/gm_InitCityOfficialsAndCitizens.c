@@ -1,7 +1,8 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x8 */
 typedef struct {
@@ -9,11 +10,12 @@ typedef struct {
 	int owner;
 } Figure;
 
-
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 
 void rand(void);
 unsigned short gm_RandomMod(int);
@@ -41,9 +43,13 @@ void gm_InitCityOfficialsAndCitizens(void)
 
 	rand();
 	for (i = 0; i < 16; i++) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type < 5) {
-			money = gm_ConvertUnitsToAmount(gm_RandomMod(0x122) + 10, (*(char*)&gm_ActiveTownIndex));
-			cm_BeginPacketFieldDelta((char*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type < 5) {
+			money = gm_ConvertUnitsToAmount(gm_RandomMod(0x122) + 10, (*(char*) &gm_ActiveTownIndex));
+			cm_BeginPacketFieldDelta(
+				(char*) ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]),
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id
+			);
 			cm_AppendPacketFieldValue(4, 1, 0x1ac, &money);
 			cm_RequestChangeAttribute();
 		}
@@ -85,7 +91,7 @@ void gm_InitCityOfficialsAndCitizens(void)
 	cm_BeginCommandSync();
 	for (i = 0; i < 8; i++) {
 		figures[i] = cm_RequestAllocSpieler(0xb, -1, -1, gm_RandomMod(8) + 0x10, -1, 0, 0x13, 0);
-		cm_SendSellObjekt(-2, -1, 0x154, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		cm_SendSellObjekt(-2, -1, 0x154, 1, (*(char*) &gm_ActiveTownIndex), 0);
 	}
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {

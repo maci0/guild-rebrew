@@ -1,13 +1,14 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
 #include <string.h>
+/* clang-format on */
 
 #pragma pack(push, 2)
 /* SIZE 0xe */
-
 
 #pragma pack(pop)
 
@@ -70,11 +71,11 @@ typedef struct {
 	unsigned char count;
 } Party;
 
-
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern char str_empty[];
-
 
 Group* gm_QueryEntities(int, int, int, int);
 void cm_SendSetHE(int, Order*);
@@ -127,6 +128,7 @@ void he_UpdateFest(Order* o)
 		 * The reference zero-fills with the hand-written block-fill
 		 * prelude no msvc6 C spelling emits (docs/codegen-walls.md 6b).
 		 */
+		/* clang-format off */
 		__asm {
 			mov edi, fill
 			mov ebx, len
@@ -144,8 +146,9 @@ void he_UpdateFest(Order* o)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 		n = 0;
-		party.ent = ((Entity*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[o->ent]);
+		party.ent = ((Entity*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[o->ent]);
 		if (g != 0) {
 			first = g->a;
 			party.b = g->b;
@@ -158,7 +161,8 @@ void he_UpdateFest(Order* o)
 					}
 				}
 			}
-		} else {
+		}
+		else {
 			party.a = o->a;
 			party.b = o->b;
 			for (i = 0; i < 4; i++) {

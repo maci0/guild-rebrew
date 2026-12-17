@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 #pragma pack(push, 1)
 /* SIZE 0x29 */
@@ -27,9 +28,10 @@ typedef struct {
 #pragma pack(pop)
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
+/* clang-format on */
 
 /* SIZE 0x8 */
 typedef struct {
@@ -40,7 +42,6 @@ typedef struct {
 extern unsigned char* lpGebaeudePROT;
 
 extern unsigned char gm_ActiveTownIndex;
-
 
 int cm_SendSellObjekt(int, int, int, int, char, int);
 int gm_ConvertUnitsToAmount(int, char);
@@ -56,30 +57,39 @@ void init_Betrieb(Player*);
 /* ADDRESS: GOLDDE 0x004fd8c0 */
 void init_SetupBetriebWorkers(Player* p)
 {
-	BUILDING_PROTOTYPE * o;
+	BUILDING_PROTOTYPE* o;
 	int h;
 	Handle* q;
 	Site* s;
 
 	gm_GetBuildingTypeCategory(p->office);
-	o = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[p->office];
+	o = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->office];
 	if (o->category == 9) {
-		cm_SendSellObjekt(p->id, -1, 0x136, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		cm_RequestMoveCredits(((ENTITY_RECORD*)gm_EntitySlotTable)[p->slot].entity_id, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(0x1f4, (*(char*)&gm_ActiveTownIndex)));
-	} else if (o->category != 4 && o->category != 0x10 && o->category != 0x13) {
-		cm_SendSellObjekt(p->id, -1, 0x134, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		cm_SendSellObjekt(p->id, -1, 0x136, 1, (*(char*) &gm_ActiveTownIndex), 0);
+		cm_RequestMoveCredits(
+			((ENTITY_RECORD*) gm_EntitySlotTable)[p->slot].entity_id,
+			-1,
+			(*(char*) &gm_ActiveTownIndex),
+			gm_ConvertUnitsToAmount(0x1f4, (*(char*) &gm_ActiveTownIndex))
+		);
+	}
+	else if (o->category != 4 && o->category != 0x10 && o->category != 0x13) {
+		cm_SendSellObjekt(p->id, -1, 0x134, 1, (*(char*) &gm_ActiveTownIndex), 0);
 	}
 	if (o->category != 9) {
 		if (o->category == 4 || o->category == 0x10 || o->category == 0x13 || o->category == 0x1d) {
 			if (o->category == 0x1d) {
 				h = gv_AssignGraveyardField(p);
-			} else {
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[p->slot].entity_state != 6 && ((ENTITY_RECORD*)gm_EntitySlotTable)[p->slot].entity_state != 7) {
+			}
+			else {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[p->slot].entity_state != 6 &&
+					((ENTITY_RECORD*) gm_EntitySlotTable)[p->slot].entity_state != 7) {
 					cm_RequestAssignWorker(p, 0, o->role_230, 0);
 				}
 				h = cm_RequestAssignWorker(p, 0, o->role_230, 0);
 			}
-		} else {
+		}
+		else {
 			h = cm_RequestAssignWorker(p, 0, o->role_230, 0);
 		}
 		while (cm_GetCommandStatus(h) == 0) {
@@ -91,7 +101,8 @@ void init_SetupBetriebWorkers(Player* p)
 			if (s != 0) {
 				cm_RequestChrMoveToUniverse(q->id, p->id, s->id, "dummy_EINGANG");
 			}
-		} else {
+		}
+		else {
 			cm_RequestChrMoveToUniverse(q->id, p->id, -1, "dummy_EINGANG");
 		}
 	}

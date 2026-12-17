@@ -1,4 +1,5 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
@@ -7,6 +8,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -17,7 +19,9 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int d2_CheckActionBlocker(ENTITY_RECORD*, int);
 void gm_ModifyHealth(int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 int cm_RequestChangeAttribute(void);
 int main_RunFrameLoop(void*, int);
@@ -50,11 +54,15 @@ void d2_RunDomizilKabinettDialog(int unused, char* p)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
-				if (d2_CheckActionBlocker(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), b) == 1) {
+				if (d2_CheckActionBlocker(
+						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						b
+					) == 1) {
 					v = 0;
-					gm_ModifyHealth(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -b);
+					gm_ModifyHealth(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -b);
 					cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
 					cm_AppendPacketFieldDelta(4, 1, 0x1c, &v);
 					cm_AppendPacketFieldDelta(4, 1, 0x20, &v);
@@ -64,7 +72,8 @@ void d2_RunDomizilKabinettDialog(int unused, char* p)
 					}
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

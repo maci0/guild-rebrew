@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
+/* clang-format on */
 
 void d2_ClearSurface(int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDDE 0x005121e0 */

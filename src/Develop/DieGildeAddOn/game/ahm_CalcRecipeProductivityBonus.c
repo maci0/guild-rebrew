@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004d9300 */
 float ahm_CalcRecipeProductivityBonus(char* entity, int key)

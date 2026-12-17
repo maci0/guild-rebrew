@@ -1,13 +1,18 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char g_5c0d90[];
 
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 void io_FormatTextBuffer(void*, int, ...);
 void d2_OpenTargetPicker(void*, void*, int, int);
-
 
 /* ADDRESS: GOLDTL 0x005c1090 */
 /* ADDRESS: GOLDDE 0x005a34d0 */
@@ -21,7 +26,7 @@ void d2_OpenDuelTargetPicker(int enabled)
 	memset(buf, 0, 0x50);
 	*(int*) (buf + 4) = 0x400;
 	*(int*) (buf + 0x10) = 6;
-	*(int*) (buf + 8) = (*(int*)&gm_TargetPersonTypeMask);
+	*(int*) (buf + 8) = (*(int*) &gm_TargetPersonTypeMask);
 	*(int*) (buf + 0xc) = gm_TargetPersonFilter;
 	io_FormatTextBuffer(buf + 0x50, 0x190d);
 	d2_OpenTargetPicker(buf, buf + 0x50, 0, (int) g_5c0d90);

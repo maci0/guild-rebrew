@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern unsigned int gm_RandomSeed;
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_7e242c;
-
 
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 int d2_LoadForm(int, int, char*);
@@ -31,7 +34,8 @@ int d2_RunChooseMissionWarning(void)
 		while (main_RunFrameLoop((void*) d2_RunChooseMissionWarning, 0xc6) != 0) {
 			if (d2_DialogButtonAction == 2) {
 				d2_DialogCloseRequested = 1;
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				r = 0;
 				d2_DialogCloseRequested = 1;
 			}

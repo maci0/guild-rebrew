@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 void d2_ClearRouteMarkerSlot(int index)
 {

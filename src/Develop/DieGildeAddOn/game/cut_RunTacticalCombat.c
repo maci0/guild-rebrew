@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -31,20 +33,28 @@ typedef struct Game {
 	int player;
 } Game;
 
+/* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
+/* clang-format on */
 extern int cut_TacticalCombatPaused;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
 extern char str_empty[];
 extern char* g_14a97d4;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(int n);
 void d2_InitCombatHud(int);
+/* clang-format off */
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+/* clang-format on */
 int main_RunFrameLoop(void*, int);
 void ch_SetAnimationPaused(Obj*, int);
 void d2_ShowStatusBanner(char*);
@@ -69,7 +79,8 @@ void cut_RunTacticalCombat(int arg)
 	tp_cut_CombatAmbientTrack = 0;
 	if (r < 0x32) {
 		tp_cut_CombatAmbientTrack = msx_StartAmbientTrack("Athmos\\Kampfathmo_1.mp3", 0xb);
-	} else {
+	}
+	else {
 		tp_cut_CombatAmbientTrack = msx_StartAmbientTrack("Athmos\\Kampfathmo_2.mp3", 0xb);
 	}
 	cut_TacticalCombatPaused = 0;
@@ -77,40 +88,43 @@ void cut_RunTacticalCombat(int arg)
 		if (cut_CombatResolved != 0) {
 			break;
 		}
-		if (((*(int*)&gm_ClientModeFlags) & 4) == 0 && io_LastKeyScancode == 0x39) {
+		if (((*(int*) &gm_ClientModeFlags) & 4) == 0 && io_LastKeyScancode == 0x39) {
 			cut_TacticalCombatPaused = cut_TacticalCombatPaused == 0;
 			for (i = 0; i < 0x20; i++) {
-				if (((Unit**)ch_ContextCharacters)[i] != 0 && ((Unit**)ch_ContextCharacters)[i]->obj->owner == d3_ActiveScene) {
-					ch_SetAnimationPaused(((Unit**)ch_ContextCharacters)[i]->obj, cut_TacticalCombatPaused);
+				if (((Unit**) ch_ContextCharacters)[i] != 0 &&
+					((Unit**) ch_ContextCharacters)[i]->obj->owner == d3_ActiveScene) {
+					ch_SetAnimationPaused(((Unit**) ch_ContextCharacters)[i]->obj, cut_TacticalCombatPaused);
 				}
 			}
 			d2_ShowStatusBanner(&(*str_empty));
 		}
 		if (cut_TacticalCombatPaused != 0) {
 			d2_ShowStatusBanner(g_14a97d4);
-		} else {
+		}
+		else {
 			d2_UpdateCombatFrame(arg);
 		}
 		if (cut_CombatCancelledEntity != 0 || cut_CombatResolved != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (cut_TacticalCombatPaused == 0) {
+		}
+		else if (cut_TacticalCombatPaused == 0) {
 			if ((unsigned int) tb_TimerTicks > last + 0x1a4) {
-				for (i = 0; i < ((Party*)cut_ActiveBattleContext)->count; i++) {
-					id = ((Party*)cut_ActiveBattleContext)->ids[i];
+				for (i = 0; i < ((Party*) cut_ActiveBattleContext)->count; i++) {
+					id = ((Party*) cut_ActiveBattleContext)->ids[i];
 					if (id != -1) {
 						e = gm_LookupEntityRecordById(id);
 						if (e != 0 && e->kind != 6 && e->kind != 7) {
-							cut_AssignCombatTeamOrders(e);
+							cut_AssignCombatTeamOrders((char*) e);
 						}
 					}
 				}
 				last = tb_TimerTicks;
 			}
-			if (((Game*)cut_ActivePlayerEntity)->player == cut_CombatActive) {
-				cut_ResolveCombatWinner(((Party*)cut_ActiveBattleContext));
-				for (i = 0; i < ((Party*)cut_ActiveBattleContext)->count; i++) {
-					if (((Party*)cut_ActiveBattleContext)->ids[i] != -1) {
-						gm_UpdateTaskProgress(&((Slot*)cut_ParticipantSlots)[i]);
+			if (((Game*) cut_ActivePlayerEntity)->player == cut_CombatActive) {
+				cut_ResolveCombatWinner((struct COMBAT_WORLD*) ((Party*) cut_ActiveBattleContext));
+				for (i = 0; i < ((Party*) cut_ActiveBattleContext)->count; i++) {
+					if (((Party*) cut_ActiveBattleContext)->ids[i] != -1) {
+						gm_UpdateTaskProgress(&((Slot*) cut_ParticipantSlots)[i]);
 					}
 				}
 			}

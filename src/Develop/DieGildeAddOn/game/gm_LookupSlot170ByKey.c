@@ -1,6 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004dc0a0 */
 int gm_LookupSlot170ByKey(int selectedKey)
@@ -15,7 +19,7 @@ int gm_LookupSlot170ByKey(int selectedKey)
 	a = (int) gm_CannonTowers;
 	do {
 		if (*(int*) a == selectedKey) {
-			return (int) (((char*)gm_CannonTowers) + i * 368);
+			return (int) (((char*) gm_CannonTowers) + i * 368);
 		}
 		a += 0x170;
 		i++;

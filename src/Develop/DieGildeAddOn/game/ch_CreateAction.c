@@ -1,21 +1,23 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 
 #include <stdarg.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 /* SIZE 0x4c. nargs sits at +0x48, the dword the copy loop indexes. */
 typedef struct {
-	void (* handler)(CH_ACTION* t);
+	void (*handler)(CH_ACTION* t);
 	unsigned char kind;
 	char name[0x43];
 	int nargs;
 } Entry;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-
-
+/* clang-format on */
 
 /* Build a task for kind and copy the trailing stack dwords into its
  * params. i is the copy counter, so i = -1 reuses ecx (or ecx,-1) for
@@ -52,7 +54,9 @@ CH_ACTION* ch_CreateAction(char* e, int kind, ...)
 	if (kind == 0x33) {
 		i = -1;
 		if (t->unbekannt_034 != i && t->unbekannt_038 == i) {
+			/* clang-format off */
 			__asm { int 3 }
+			/* clang-format on */
 		}
 		if (t->parameter == 0 && t->unbekannt_034 != i) {
 			goto drop;

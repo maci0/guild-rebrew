@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -13,8 +15,10 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 extern char str_empty[];
 extern char s_6acdac[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(int);
 unsigned char* gm_LookupEntityRecordById(int);
@@ -120,7 +124,8 @@ int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
 					d2_DialogCloseRequested = 1;
 					result = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

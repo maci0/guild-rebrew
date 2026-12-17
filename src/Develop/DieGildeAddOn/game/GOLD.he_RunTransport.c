@@ -135,7 +135,8 @@ int he_RunTransport(void)
 		*(int*) (buf + 0x38) = *(int*) (edi + 1);
 		(*(F2*) 0x56e560)(*(int*) (buf + 0x38), 4);
 		if (edi == *(int*) 0x6d2d24 || edi == *(int*) 0x6d2d2c) {
-			(*(int(__cdecl**)(int, int, int, int, int, int, int)
+			(*(
+				int(__cdecl**)(int, int, int, int, int, int, int)
 			) 0x4d0750)(*(int*) 0x756300, 0x62738c, 0, 1, 0x3f, 0x7f, 0);
 		}
 		eax = (*(F2*) 0x56e410)(3, (int) esi);

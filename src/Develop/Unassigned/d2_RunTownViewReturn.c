@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
-void * d2_CreateOverlaySprite(int, int, int, int, char *, int, int);
-void d2_FreeOverlaySprite(void *);
+void* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
+void d2_FreeOverlaySprite(void*);
 void d2_ResetDisplaySurface(void);
 void d2_SetHudVisibility(int);
 void d2_ShowTownOverviewOverlay(void);
@@ -11,29 +13,29 @@ void main_RunFrameLoop(int, int);
 /* ADDRESS: GOLD 0x005d71d0 */
 void d2_RunTownViewReturn(void)
 {
-    unsigned char *node;
+	unsigned char* node;
 
-    node = (unsigned char *)d2_CreateOverlaySprite(0, 0, (int)d2_ViewportWidth, (int)d2_ScreenHeight,
-                                                   "BLACK", 0x1e, 1);
-    while ((*node & 4) == 0) {
-        main_RunFrameLoop(0, 0x24087);
-    }
+	node =
+		(unsigned char*) d2_CreateOverlaySprite(0, 0, (int) d2_ViewportWidth, (int) d2_ScreenHeight, "BLACK", 0x1e, 1);
+	while ((*node & 4) == 0) {
+		main_RunFrameLoop(0, 0x24087);
+	}
 
-    if (main_ExitGameLoopFlag != 0) {
-        d2_ResetDisplaySurface();
-        d2_FreeOverlaySprite(node);
-        d2_SceneOverlayModalCount = 6;
-        return;
-    }
+	if (main_ExitGameLoopFlag != 0) {
+		d2_ResetDisplaySurface();
+		d2_FreeOverlaySprite(node);
+		d2_SceneOverlayModalCount = 6;
+		return;
+	}
 
-    d2_DirtyMinX = d3_ViewportRight_2;
-    d2_DirtyMaxX = d3_ViewportLeft_2;
-    d2_DirtyMaxY = d3_ViewportTop_2;
-    d2_DirtyMinY = d3_ViewportBottom_2;
-    d2_ResetDisplaySurface();
-    d2_SetHudVisibility(1);
-    d2_ShowTownOverviewOverlay();
-    d2_MarkDialogFormControls(0);
-    d2_FreeOverlaySprite(node);
-    d2_CreateOverlaySprite(0, 0, (int)d2_ViewportWidth, (int)d2_ScreenHeight, "BLACK", 0x32, 10);
+	d2_DirtyMinX = d3_ViewportRight_2;
+	d2_DirtyMaxX = d3_ViewportLeft_2;
+	d2_DirtyMaxY = d3_ViewportTop_2;
+	d2_DirtyMinY = d3_ViewportBottom_2;
+	d2_ResetDisplaySurface();
+	d2_SetHudVisibility(1);
+	d2_ShowTownOverviewOverlay();
+	d2_MarkDialogFormControls(0);
+	d2_FreeOverlaySprite(node);
+	d2_CreateOverlaySprite(0, 0, (int) d2_ViewportWidth, (int) d2_ScreenHeight, "BLACK", 0x32, 10);
 }

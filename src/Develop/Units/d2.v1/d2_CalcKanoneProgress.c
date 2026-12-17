@@ -10,5 +10,5 @@ extern float flt_quarter_pi;
 float d2_CalcKanoneProgress(float* a)
 {
 	return (a[4] - *(float*) ((char*) &flt_quarter_pi + 4)) /
-	       (flt_quarter_pi - *(float*) ((char*) &flt_quarter_pi + 4));
+		   (flt_quarter_pi - *(float*) ((char*) &flt_quarter_pi + 4));
 }

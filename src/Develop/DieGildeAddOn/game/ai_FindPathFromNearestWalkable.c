@@ -22,8 +22,9 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 		best = (n * n * 2);
 		i = -1;
 		j = -1;
-		if (n <= 0)
+		if (n <= 0) {
 			return 0;
+		}
 		dy = -y;
 		for (row = 0, offset = 0; row < n; row++, offset += n * 0x1c) {
 			col = 0;

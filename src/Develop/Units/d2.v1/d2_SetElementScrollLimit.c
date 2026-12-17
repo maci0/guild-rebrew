@@ -1,4 +1,4 @@
-extern struct GuiEnt * d2_Controls;
+extern struct GuiEnt* d2_Controls;
 /* ADDRESS: GOLD 0x0046bdc0 */
 /* d2_SetElementScrollLimit: [0xf8f080 + a*0x2ec + 0x88] = b. */
 

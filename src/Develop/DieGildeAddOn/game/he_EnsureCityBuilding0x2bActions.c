@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern char* gm_CityEntity;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* SIZE 0xf8 */
@@ -22,8 +26,9 @@ struct msg {
 	char pad5[0x9b];
 };
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);

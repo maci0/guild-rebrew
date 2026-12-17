@@ -1,5 +1,7 @@
 /* SIZE 0x14c */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 struct unit {
 	unsigned char kind;
 	char pad1[7];
@@ -23,7 +25,9 @@ struct house {
 	char pad9[0x213];
 };
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDDE 0x0052d260 */
@@ -32,8 +36,9 @@ void he_CancelInvalidBuildingAction(struct unit* u)
 	if (u->house == 0xffff) {
 		return;
 	}
-	if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[u->house].entity_id) == u->owner && (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[u->house].entity_type) != 0xf) {
-		if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[u->house].health) > 0) {
+	if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[u->house].entity_id) == u->owner &&
+		(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[u->house].entity_type) != 0xf) {
+		if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[u->house].health) > 0) {
 			return;
 		}
 		switch (u->kind) {

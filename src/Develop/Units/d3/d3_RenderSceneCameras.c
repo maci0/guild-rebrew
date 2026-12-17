@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
+/* clang-format on */
 extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_s[41];
 extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s[57];
 extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff[70];
@@ -209,4 +211,3 @@ void d3_RenderSceneCameras(void)
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

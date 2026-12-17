@@ -1,8 +1,8 @@
 extern char str_Error_hex[];
 
-
-
+/* clang-format off */
 #include <windows.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004103e0 */
 void io_FormatInputError(int unused, int hr, char* fmt, ...)

@@ -1,10 +1,14 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* SIZE 0x4 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -31,7 +35,6 @@ float gm_CalcEntityFlatDistance(char*, char*);
 char* gm_FindEntitySlot(char*);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void d3_SetObjectEulerRotation(char*, int, float, int);
-
 
 /* Ages the effect timers of the 32 tracked records, then drives their
    proximity/visibility states against the current selection. */
@@ -73,8 +76,8 @@ void cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5]
-						   ) *
+				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) +
+									 (unsigned char) d[5]) *
 						   *(float*) (e + 0x1c) * 0.01);
 				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}

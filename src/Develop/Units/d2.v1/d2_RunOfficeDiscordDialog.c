@@ -1,17 +1,20 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0xc];
 } Req;
 /* SIZE 0x14 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aaf90[];
 extern unsigned char g_slot_table[];
 
@@ -28,15 +31,15 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
-#define DISCORD_FORM ((char*)0x62be50)
+#define DISCORD_FORM ((char*) 0x62be50)
 #define DISCORD_ACCEPT 0
 #define DISCORD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define DISCORD_BOUNDS d2_UpdateWindowSpriteBounds
-#define DISCORD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*)(r))
+#define DISCORD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*) (r))
 #else
 #define DISCORD_FORM s_6aaf90
 #define DISCORD_ACCEPT 2
-#define DISCORD_ENTITIES ((ENTITY_SLOT*)gm_EntitySlotTable)
+#define DISCORD_ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
 #define DISCORD_BOUNDS d2_InitWindowBounds
 #define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
 #endif
@@ -58,7 +61,8 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 	d2_SetForm(dlg, 2);
 	if (DISCORD_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
 		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
-	} else {
+	}
+	else {
 		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x166d), titleId, 8, officeKind + 0x1663);
@@ -69,9 +73,10 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 		if (d2_DialogButtonAction == DISCORD_ACCEPT) {
 			s.x0 = 4;
 			s.x4 = officeKind;
-			DISCORD_EXECUTE((char*)&DISCORD_ENTITIES[gm_LocalPlayerSlot], &s);
+			DISCORD_EXECUTE((char*) &DISCORD_ENTITIES[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 2;
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_RunOfficeDiscordDialog, 0x677c7) != 0);

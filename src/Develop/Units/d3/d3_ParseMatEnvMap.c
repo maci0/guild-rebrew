@@ -1,15 +1,15 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char pad00[0x80];
 	char name[0x40];
 	char pad0c0[0xe0 - 0xc0];
 } D3_AGI_MATERIAL;
 /* SIZE 0xe0 */
 
-typedef struct
-{
+typedef struct {
 	int pad00[2];
 	int n;
 	int pad0c;

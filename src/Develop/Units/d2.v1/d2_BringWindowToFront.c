@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "d2_capacity.h"
 #include <string.h>
 
@@ -6,9 +7,9 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int id;
 	char pad04[0x40 - 0x4];
 	struct D2_WIN* parent;
@@ -26,7 +27,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
 extern void** d2_ZOrderStack;
 #endif
-
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472fc0 */
@@ -81,13 +81,15 @@ void d2_BringWindowToFront(int win)
 
 	first = -1;
 	last = -1;
-	w = &((D2_WIN*)d2_Windows)[win];
+	w = &((D2_WIN*) d2_Windows)[win];
 	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
-		if (((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i] != 0 && ((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i]->id == w->slot) {
+		if (((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i] != 0 &&
+			((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i]->id == w->slot) {
 			last = i;
 			break;
 		}
-		if (((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i] != 0 && ((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i]->parent == w && first == -1) {
+		if (((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i] != 0 && ((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i]->parent == w &&
+			first == -1) {
 			first = i;
 		}
 	}
@@ -95,14 +97,18 @@ void d2_BringWindowToFront(int win)
 		first = last;
 	}
 	n = (first - last) * 4 + 4;
-	memcpy(tmp, &((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[last], n);
-	memmove(&((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[last], &((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[first + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - first * 4);
+	memcpy(tmp, &((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[last], n);
+	memmove(
+		&((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[last],
+		&((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[first + 1],
+		(d2_ELEMENT_CAPACITY - 2) * 4 - first * 4
+	);
 	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
-		if (((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i] != 0) {
+		if (((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i] != 0) {
 			break;
 		}
 	}
-	memcpy(&((D2_ZORDER_ELEMENT**)d2_ZOrderStack)[i + 1], tmp, n);
+	memcpy(&((D2_ZORDER_ELEMENT**) d2_ZOrderStack)[i + 1], tmp, n);
 	for (i = 0; i < w->count; i++) {
 		d2_ReorderControlStack(w->children[i]);
 	}

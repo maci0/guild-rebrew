@@ -11,12 +11,15 @@ void d3_InitOctreeTables(void)
 	int i;
 
 	for (i = 0; i < 0x100; i++) {
-		d3_OctreeMortonR[i] = ((((((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10)) * 2) | ((i >> 1) & 4));
-		d3_OctreeMortonG[i] = (((i >> 2) & 2) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10));
-		d3_OctreeMortonB[i] = (((i >> 3) & 1) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 2 | ((i >> 1) & 8));
+		d3_OctreeMortonR[i] =
+			((((((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10)) * 2) | ((i >> 1) & 4));
+		d3_OctreeMortonG[i] =
+			(((i >> 2) & 2) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10));
+		d3_OctreeMortonB[i] =
+			(((i >> 3) & 1) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 2 | ((i >> 1) & 8));
 	}
 	for (i = -0xff; i <= 0xff; i++) {
 		d3_OctreeSqDistCenter[i] = i * i;
 	}
-	(*(int * *)&d3_OctreeSqDiffTable) = d3_OctreeSqDistCenter;
+	(*(int**) &d3_OctreeSqDiffTable) = d3_OctreeSqDistCenter;
 }

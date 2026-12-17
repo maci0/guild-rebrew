@@ -1,8 +1,9 @@
 extern char he_RumorMessageOrder[];
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 char* he_StartHandlungSearch(int, int, int, ...);
 void gm_GenerateShuffledIndices(int, char*);
@@ -16,7 +17,8 @@ void he_InitEvent0x84Rumors(char* action)
 	*ts = gm_GameTime;
 	if (he_StartHandlungSearch(1, 0, 0x83) != 0) {
 		ts->a = gm_GameTime.a + 4;
-	} else {
+	}
+	else {
 		ts->a = gm_GameTime.a;
 	}
 	*(short*) (action + 0x56) = 8;

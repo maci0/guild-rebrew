@@ -1,32 +1,38 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct MsgItem {
-	int id;			/* +0x00 */
-	int value;		/* +0x04 */
-	char pad08[0x10];	/* +0x08 */
+	int id;           /* +0x00 */
+	int value;        /* +0x04 */
+	char pad08[0x10]; /* +0x08 */
 } MsgItem;
 /* SIZE 0x18 */
 
 typedef struct MsgCtx {
-	int dlg;		/* +0x000 */
-	int flags;		/* +0x004 */
-	int win;		/* +0x008 */
-	int pad0c[0x13];	/* +0x00c */
-	int msg;		/* +0x058 */
-	char text[0x80];	/* +0x05c */
-	MsgItem queue[0x100];	/* +0x0dc */
-	int handles[0x300];	/* +0x18dc */
-	int ids[0x80];		/* +0x24dc */
-	int ids10[0x10];	/* +0x26dc */
-	char pad[0x88];		/* +0x271c */
-	int count;		/* +0x27a4 */
-	char padTail[0x4];	/* +0x27a8 */
+	int dlg;              /* +0x000 */
+	int flags;            /* +0x004 */
+	int win;              /* +0x008 */
+	int pad0c[0x13];      /* +0x00c */
+	int msg;              /* +0x058 */
+	char text[0x80];      /* +0x05c */
+	MsgItem queue[0x100]; /* +0x0dc */
+	int handles[0x300];   /* +0x18dc */
+	int ids[0x80];        /* +0x24dc */
+	int ids10[0x10];      /* +0x26dc */
+	char pad[0x88];       /* +0x271c */
+	int count;            /* +0x27a4 */
+	char padTail[0x4];    /* +0x27a8 */
 } MsgCtx;
 /* SIZE 0x27ac */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_CityScrollMapDragEnabled;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_empty[];
 extern char* d2_CityScrollMapObjects;
 
@@ -39,10 +45,12 @@ void d2_DestroyMapDialog(int*);
 void d2_SetFormVisibility(int, int);
 void d2_SetSlotVisibility(int, int);
 int d2_DispatchLawTargetDialog(char*, int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x005bdc30 */
 /* ADDRESS: GOLDDE 0x005a0090 */
-int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (* cb)(int, int))
+int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int, int))
 {
 	MsgCtx ctx;
 	int i;

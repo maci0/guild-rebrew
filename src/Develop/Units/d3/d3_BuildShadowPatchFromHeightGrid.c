@@ -3,10 +3,12 @@
  * skips triangles whose corner heights differ by more than a scale-derived
  * threshold.  Returns the number of triangles written. */
 
+/* clang-format off */
 #include <stdlib.h>
+/* clang-format on */
 
-typedef int (__stdcall *GOLDTL_BufferLock)(void*, int, int, void**, int);
-typedef void (__stdcall *GOLDTL_BufferUnlock)(void*);
+typedef int(__stdcall* GOLDTL_BufferLock)(void*, int, int, void**, int);
+typedef void(__stdcall* GOLDTL_BufferUnlock)(void*);
 
 typedef struct GOLDTL_BufferVtbl {
 	char pad_00[0x2c];
@@ -15,22 +17,24 @@ typedef struct GOLDTL_BufferVtbl {
 } GOLDTL_BufferVtbl;
 
 typedef struct GOLDTL_TerrainVertex {
-	float x;                    /* 0x00 */
-	float y;                    /* 0x04 */
-	float z;                    /* 0x08 */
-	unsigned long diffuse;      /* 0x0c */
-	float u;                    /* 0x10 */
-	float v;                    /* 0x14 */
+	float x;               /* 0x00 */
+	float y;               /* 0x04 */
+	float z;               /* 0x08 */
+	unsigned long diffuse; /* 0x0c */
+	float u;               /* 0x10 */
+	float v;               /* 0x14 */
 } GOLDTL_TerrainVertex;
 
 typedef struct GOLDTL_TileUv {
-	float u;                    /* 0x00 */
-	float du;                   /* 0x04 */
-	float v;                    /* 0x08 */
-	float dv;                   /* 0x0c */
+	float u;  /* 0x00 */
+	float du; /* 0x04 */
+	float v;  /* 0x08 */
+	float dv; /* 0x0c */
 } GOLDTL_TileUv;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern unsigned char d3_WBufferEnabled;
 
 /* ADDRESS: GOLDTL 0x00457f40 */
@@ -183,4 +187,3 @@ done:
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

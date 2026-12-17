@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 #include <stdio.h>
 #include <string.h>
-
+/* clang-format on */
 
 void io_FormatTextBuffer(int, int, ...);
 
@@ -28,6 +29,7 @@ void hst_ParseText_Real(int out, int src)
 	}
 	fill_size = sizeof(buf);
 	fill_dst = buf;
+	/* clang-format off */
 	__asm {
 		mov edi, fill_dst
 		mov ebx, fill_size
@@ -45,7 +47,9 @@ void hst_ParseText_Real(int out, int src)
 		add ecx, ebx
 		rep stosb
 	}
-	if (src < 0x4800) {
+	/* clang-format on */
+	if (src < 0x4800)
+	{
 		p = *(char**) (src * 4 + (int) &txt_TextEntries);
 		if (p == 0) {
 			return;
@@ -54,7 +58,9 @@ void hst_ParseText_Real(int out, int src)
 			return;
 		}
 		strncpy(buf, p, 0x17c0);
-	} else {
+	}
+	else
+	{
 		strcpy(buf, (char*) src);
 	}
 	scan = buf;
@@ -67,14 +73,16 @@ void hst_ParseText_Real(int out, int src)
 			}
 			open = scan;
 			scan++;
-		} else if (c == '#') {
+		}
+		else if (c == '#') {
 			if (open == 0 || hash != 0) {
 				sprintf(msg, (char*) ((int) &hst_HistoryTextBase + 0xe88), src - hst_HistoryTextBase);
 				return;
 			}
 			hash = scan;
 			scan++;
-		} else if (c == ']') {
+		}
+		else if (c == ']') {
 			if (open == 0 || hash == 0) {
 				sprintf(msg, (char*) ((int) &hst_HistoryTextBase + 0xe88), src - hst_HistoryTextBase);
 				return;
@@ -84,7 +92,8 @@ void hst_ParseText_Real(int out, int src)
 			scan = hash - 1;
 			hash = 0;
 			open = 0;
-		} else {
+		}
+		else {
 			scan++;
 		}
 	}

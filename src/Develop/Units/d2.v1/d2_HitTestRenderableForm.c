@@ -1,15 +1,24 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
-extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId; extern char* d2_Controls;
+extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId;
+extern char* d2_Controls;
 #endif
 char* d3_FindTextureByName(char*);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #else
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 #if defined(REBREW_GOLD)
@@ -69,7 +78,6 @@ int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3,
 	char* e;
 	char* t;
 
-
 	int* list;
 	int i;
 	int j;
@@ -126,7 +134,6 @@ found:
 	HIT_PY = screenY;
 	strcpy((char*) HIT_TEXTURE_NAME, obj);
 
-
 	windowIndex = *(int*) (q - 0x14) - 1;
 	if (windowIndex >= 0) {
 		p = q - 0x194 + windowIndex * 4;
@@ -159,7 +166,7 @@ found:
 						HIT_RESULT = **(int**) (obj + HIT_LINK_OFFSET);
 					}
 					return *(int*) (obj + 8);
-next_j:
+				next_j:
 					j++;
 					list++;
 				} while (j < cnt);

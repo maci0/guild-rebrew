@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 extern char str_misc_perga_rolle[];
 int gm_CalcPersonWealth(unsigned short id);
 int gm_CheckPrivilege(int, int, void*);
@@ -17,14 +19,18 @@ void d2_SetForm(int, int);
 void d2_SetOverlayAnimation(int, int);
 int d2_GetWindowListItem(int, int, int);
 int io_AppendText(char*, ...);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 int gm_SelectRandomEntityCandidate(unsigned short*);
 void cm_SendLogAction(char*);
 void cm_SendTraceEnd(char*);
 void cm_SendCopyEntityData(void*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x005bf9e0 */
 /* ADDRESS: GOLDDE 0x005a1e20 */
 int d2_RunBeatupDialog(unsigned short* entity)
@@ -48,7 +54,7 @@ int d2_RunBeatupDialog(unsigned short* entity)
 	idx = -1;
 	res = 0;
 	data[0] = 1;
-	r = gm_CalcPersonWealth(*(unsigned short*) (timeout * 0x21c + (unsigned long)&gm_EntitySlotTable));
+	r = gm_CalcPersonWealth(*(unsigned short*) (timeout * 0x21c + (unsigned long) &gm_EntitySlotTable));
 	timeout = ((float) r * 0.0085f);
 	if (gm_CheckPrivilege(0x1b, *&gm_LocalPlayerSlot * 0x21c + (int) &gm_EntitySlotTable, data) & 2) {
 		timeout /= 2;
@@ -62,7 +68,11 @@ int d2_RunBeatupDialog(unsigned short* entity)
 		}
 		query = he_fn_Handlung();
 	}
-	if (!gm_CheckEntityStock(*&gm_LocalPlayerSlot * 0x21c + (int) &gm_EntitySlotTable, timeout, *(char*) &gm_ActiveTownIndex)) {
+	if (!gm_CheckEntityStock(
+			*&gm_LocalPlayerSlot * 0x21c + (int) &gm_EntitySlotTable,
+			timeout,
+			*(char*) &gm_ActiveTownIndex
+		)) {
 		return 0;
 	}
 	if (!he_HasNoActiveEvent04b(entity, *&gm_LocalPlayerSlot * 0x21c + (int) &gm_EntitySlotTable)) {
@@ -109,7 +119,8 @@ int d2_RunBeatupDialog(unsigned short* entity)
 #endif
 		if (*&d2_DialogButtonAction == BEATUP_BTN_VAL && idx != -1 && d2_CurrentElementId == idx) {
 			evt[4] = 0x1a;
-			((HE_MESSAGE_HEADER*) evt)->f_8.u32 = *(unsigned int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+			((HE_MESSAGE_HEADER*) evt)->f_8.u32 =
+				*(unsigned int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField);
 			((HE_MESSAGE_HEADER*) evt)->f_c.u32 = *(unsigned int*) (d2_VisitedBuilding + 1);
 			evt[0x36] = 1;
 			*(unsigned int*) (evt + 0x84) = timeout;

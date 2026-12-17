@@ -1,15 +1,21 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
 #include "Develop/Units/Msx/client_sound.h"
+/* clang-format on */
 
 void sb_StopVoice(char*, int);
 int sb_CheckVoicePlaying(char*);
 
 #ifdef REBREW_GOLD
-enum { d3snd_OBJEKT_SCENE_OFFSET = 0x208 };
+enum {
+	d3snd_OBJEKT_SCENE_OFFSET = 0x208
+};
 #else
-enum { d3snd_OBJEKT_SCENE_OFFSET = 0x20c };
+enum {
+	d3snd_OBJEKT_SCENE_OFFSET = 0x20c
+};
 #endif
 
 /* ADDRESS: GOLD 0x00417840 */
@@ -28,14 +34,14 @@ void d3snd_UpdateSoundSources(void)
 		if (tp_SoundSources[i].objekt == 0) {
 			continue;
 		}
-		if (*(char**) (tp_SoundSources[i].objekt + d3snd_OBJEKT_SCENE_OFFSET) != ((char*)d3_ActiveScene)) {
+		if (*(char**) (tp_SoundSources[i].objekt + d3snd_OBJEKT_SCENE_OFFSET) != ((char*) d3_ActiveScene)) {
 			if (tp_SoundSources[i].voice == 0) {
 				continue;
 			}
 			sb_StopVoice(tp_SoundSources[i].voice, 0);
 			*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
 			if (tp_SoundSources[i].keepVoice == 0) {
-				d3snd_SetVoiceFlag0x10((int*)tp_SoundSources[i].voice, 0);
+				d3snd_SetVoiceFlag0x10((int*) tp_SoundSources[i].voice, 0);
 				tp_SoundSources[i].voice = 0;
 			}
 			continue;
@@ -49,8 +55,9 @@ void d3snd_UpdateSoundSources(void)
 		if (tp_SoundSources[i].idleCounter > 500 && tp_SoundSources[i].keepVoice == 0) {
 			if (tp_SoundSources[i].playbackControl != 0) {
 				d3snd_StopSourceVoice(&tp_SoundSources[i]);
-			} else {
-				d3snd_SetVoiceFlag0x10((int*)tp_SoundSources[i].voice, 0);
+			}
+			else {
+				d3snd_SetVoiceFlag0x10((int*) tp_SoundSources[i].voice, 0);
 				*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
 				tp_SoundSources[i].voice = 0;
 			}

@@ -1,13 +1,13 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 
 #include <string.h>
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -23,8 +23,7 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0x180];
@@ -33,12 +32,16 @@ typedef struct
 } Player;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aa464[];
 
 int d2_LoadForm(int, int, char*);
@@ -84,15 +87,28 @@ int d2_ConfirmUeberfall(char* name)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				for (p = he_StartHandlungSearch(3, 0, 0x48, 2, *(unsigned short*) (((char*)d2_InteriorBuilding) + 0x27), 3, *(int*) (((char*)d2_InteriorBuilding) + 1)); p != 0; p = he_fn_Handlung()) {
+				for (p = he_StartHandlungSearch(
+						 3,
+						 0,
+						 0x48,
+						 2,
+						 *(unsigned short*) (((char*) d2_InteriorBuilding) + 0x27),
+						 3,
+						 *(int*) (((char*) d2_InteriorBuilding) + 1)
+					 );
+					 p != 0;
+					 p = he_fn_Handlung()) {
 					if (strcmp(p + 0xac, name) == 0) {
 						break;
 					}
 				}
 				if (p == 0) {
 					pkt.type = 0x48;
-					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (((char*)d2_InteriorBuilding) + 0x27)].entity_id);
-					pkt.xc = *(int*) (((char*)d2_InteriorBuilding) + 1);
+					pkt.x8 = (*&(
+									(ENTITY_RECORD_VIEW*) gm_EntitySlotTable
+					)[*(unsigned short*) (((char*) d2_InteriorBuilding) + 0x27)]
+									.entity_id);
+					pkt.xc = *(int*) (((char*) d2_InteriorBuilding) + 1);
 					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 2;
 					strcpy(pkt.str, name);
@@ -102,8 +118,9 @@ int d2_ConfirmUeberfall(char* name)
 					d3snd_PlayWorkerOrderVoice();
 					q = pkt.ids;
 					for (i = 0; i < 32; i++) {
-						if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
-							*q = ((Player**)ch_ContextCharacters)[i]->x4;
+						if (((Player**) ch_ContextCharacters)[i] != 0 &&
+							((Player**) ch_ContextCharacters)[i]->x188 != 0) {
+							*q = ((Player**) ch_ContextCharacters)[i]->x4;
 							q++;
 						}
 					}

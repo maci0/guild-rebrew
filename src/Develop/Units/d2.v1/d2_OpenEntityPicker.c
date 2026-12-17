@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -11,7 +13,9 @@ typedef struct {
 } Desc;
 
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int d2_ShowTabbedSelectionDialog();
 
@@ -22,7 +26,7 @@ void d2_OpenEntityPicker(int unused, int title)
 
 	memset(&d, 0, sizeof(d));
 	d.flags = 0x204;
-	d.w = (*(int*)&gm_TargetPersonTypeMask);
+	d.w = (*(int*) &gm_TargetPersonTypeMask);
 	d.caps = 6;
 	d.h = gm_TargetPersonFilter;
 	d2_ShowTabbedSelectionDialog(&d, title, 0, 0);

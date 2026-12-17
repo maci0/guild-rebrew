@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);

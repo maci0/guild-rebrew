@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 typedef struct {
 	char text[0x21c];
 	int found;
@@ -94,7 +96,8 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 			if (n2 != 0) {
 				r = gm_RandomMod(2);
 			}
-		} else {
+		}
+		else {
 			if (n2 == 0) {
 				return 0;
 			}
@@ -107,7 +110,8 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 			if (!(gm_CheckPrivilege(id, actorEntity, (int) &c) & 2)) {
 				return 0;
 			}
-		} else {
+		}
+		else {
 			*(int*) c.text = 2;
 			id = ids2[gm_RandomMod(n2)];
 			sel = 4;
@@ -118,19 +122,22 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 		*ctx = 0x10;
 		*(int*) (ctx + 4) = id;
 		*(int*) (ctx + 8) = sel;
-	} else if (*ctx == 0x10) {
+	}
+	else if (*ctx == 0x10) {
 		id = *(int*) (ctx + 4);
 		*(int*) c.text = 1;
 		if (gm_CheckPrivilege(id, actorEntity, (int) &c) & 2) {
 			*(int*) (ctx + 8) = 3;
-		} else {
+		}
+		else {
 			*(int*) c.text = 2;
 			if (!(gm_CheckPrivilege(id, actorEntity, (int) &c) & 2)) {
 				return 0;
 			}
 			*(int*) (ctx + 8) = 4;
 		}
-	} else {
+	}
+	else {
 		return 0;
 	}
 	r = 0;

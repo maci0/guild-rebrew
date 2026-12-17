@@ -1,11 +1,15 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern float d3_UnitAxisVectors[3];
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);

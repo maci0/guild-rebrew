@@ -7,8 +7,8 @@ extern char hst_CommandNames[27][64];
 extern char hst_ContextNames[15][64];
 
 typedef struct {
-    int key;
-    char names[36][48];
+	int key;
+	char names[36][48];
 } BuildingMotionSet;
 
 extern BuildingMotionSet ch_BuildingMotionSets[19];

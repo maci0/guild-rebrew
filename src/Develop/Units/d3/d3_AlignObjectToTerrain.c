@@ -11,9 +11,11 @@
  * returns 1.
  */
 
+/* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -68,7 +70,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	if (link != 0) {
 		d3_ReparentObject(self, 0);
 		d3_SetObjectEulerRotation(self, 0, *(int*) (self + 0x88), 0);
-	} else {
+	}
+	else {
 		link = 0;
 	}
 	if (*(int*) (self + 0x1cc) == 0) {
@@ -114,7 +117,15 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #endif
 	if (d3_CurrentFloor != 0) {
-		if (d3_ComputeQuadHeightRange((char*) d3_CurrentFloor, &box.loAligned, &box.hiAligned, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
+		if (d3_ComputeQuadHeightRange(
+				(char*) d3_CurrentFloor,
+				&box.loAligned,
+				&box.hiAligned,
+				box.pt[0],
+				box.pt[1],
+				box.pt[2],
+				box.pt[3]
+			) != 0) {
 			if (link != 0) {
 				d3_ReparentObject(self, link);
 			}
@@ -123,7 +134,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 		if (arg1 != 0) {
 			if (arg2 != 0) {
 				value = box.hiAligned;
-			} else {
+			}
+			else {
 				value = box.loAligned;
 			}
 			*(unsigned char*) (self + D3_ALIGN_FLAGS) |= 4;
@@ -133,7 +145,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 			}
 			return 0;
 		}
-	} else {
+	}
+	else {
 		if (arg1 != 0) {
 			if (link != 0) {
 				d3_ReparentObject(self, link);
@@ -182,7 +195,8 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	}
 	if (arg2 != 0) {
 		value = box.hiAligned;
-	} else {
+	}
+	else {
 		value = box.loAligned;
 	}
 	*(unsigned char*) (self + D3_ALIGN_FLAGS) |= 4;

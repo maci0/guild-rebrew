@@ -1,7 +1,9 @@
 extern int* d2_TutorialState;
 extern int d2_TutorialSampleBanks[];
 extern char* d2_TutorialNodeList;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_TutorialPaused;
 
 void sb_ReleaseSampleBank(int);
@@ -18,8 +20,8 @@ void d2_ShutdownTutorial(void)
 			sb_ReleaseSampleBank(d2_TutorialSampleBanks[i]);
 		}
 	}
-	d2_FreeTutorialNodes((*(int*)&d2_TutorialNodeList));
-	(*(int*)&d2_TutorialNodeList) = 0;
+	d2_FreeTutorialNodes((*(int*) &d2_TutorialNodeList));
+	(*(int*) &d2_TutorialNodeList) = 0;
 	d2_TutorialState[0] = 0;
 	d2_TutorialState[2] = 0;
 	d2_TutorialState[3] = 0;

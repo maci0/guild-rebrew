@@ -6,12 +6,12 @@ typedef struct {
 
 int d2_DrawTintedSprite(int, int, int, float, unsigned char, unsigned char, unsigned char);
 
-
 /* ADDRESS: GOLDTL 0x0047ccd0 */
 /* ADDRESS: GOLDDE 0x0046bca0 */
 int d2_DrawHighlightSprite(int x, int y, int unusedSurf, D2_HIGHLIGHT_SPRITE_SET* s, int idx)
 {
-	if (s == 0)
+	if (s == 0) {
 		return 0;
+	}
 	return d2_DrawTintedSprite(x, y, s->items[idx], 1.0f, 0xff, 0xff, 0xff) != 0;
 }

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -34,7 +36,9 @@ typedef struct {
 } Msg;
 
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(Req*, char*, int, int);
@@ -42,7 +46,7 @@ char* gm_LookupEntityRecordById(int);
 void cm_SendCopyEntityData(Msg*);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-static __inline void send_hit(int id)
+__inline static void send_hit(int id)
 {
 	Msg s;
 
@@ -56,7 +60,6 @@ static __inline void send_hit(int id)
 	s.i64 = 0x30;
 	cm_SendCopyEntityData(&s);
 }
-
 
 /* ADDRESS: GOLDTL 0x005deda0 */
 /* ADDRESS: GOLDDE 0x005c0340 */
@@ -73,7 +76,7 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 		memset(&req, 0, sizeof(req));
 		memset(&req.pad[2], -1, 0x20);
 		io_FormatTextBuffer(text, 0x9c);
-		req.c = (*(int*)&gm_TargetPersonTypeMask);
+		req.c = (*(int*) &gm_TargetPersonTypeMask);
 		req.a = 0;
 		req.size = 0x400;
 		req.kind = 6;
@@ -91,7 +94,8 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 			d2_ShowUseObjDialog(msg);
 			return 1;
 		}
-	} else {
+	}
+	else {
 		r = gm_LookupEntityRecordById(*(int*) (request + 4));
 		if (r != 0) {
 			send_hit(((ENTITY_SLOT*) r)->entity_id.s32);

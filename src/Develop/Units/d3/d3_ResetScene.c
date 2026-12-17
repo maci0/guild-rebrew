@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 /* SIZE 0x3dc */
 
-typedef void (* D3_NODE_CLEANUP_FN)(char* node);
+typedef void (*D3_NODE_CLEANUP_FN)(char* node);
 
 extern char d3_Initialized;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern char* d3_MegaCamera;
 
@@ -14,7 +18,9 @@ void d3_SelectSceneContext(int a, int b);
 void d3_DisposeObject(char* p);
 void d3_ReleaseRenderDeviceContext(int a);
 void d3_FreeSkyDome(int a);
+/* clang-format off */
 #include "Develop/Units/d3/d3_animation.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004392c0 */
 void d3_ResetScene(void)
@@ -44,9 +50,9 @@ void d3_ResetScene(void)
 				d3_FreeSkyDome(d3_ActiveSky);
 				d3_ActiveSky = 0;
 			}
-			if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
-				m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
-				*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
+			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
+				m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+				*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 			}
 		}
 	}
@@ -64,9 +70,9 @@ void d3_ResetScene(void)
 		d3_FreeSkyDome(d3_ActiveSky);
 		d3_ActiveSky = 0;
 	}
-	if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
-		m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
-		*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
+	if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
+		m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
 	d3_ReleaseRenderVertexBuffer();
 	d3_InitRenderVertexBuffer();

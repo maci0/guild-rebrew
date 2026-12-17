@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-typedef long (__stdcall* CreateVertexBufferFn)(D3D_DEVICE_VIEW*, unsigned int, unsigned long, unsigned long, int, void**);
-
+/* clang-format on */
+typedef long(__stdcall*
+				 CreateVertexBufferFn)(D3D_DEVICE_VIEW*, unsigned int, unsigned long, unsigned long, int, void**);
 
 extern unsigned int d3d_CapsFVFCaps;
 extern unsigned int d3_RenderVertexFvf;
 extern unsigned int d3_RenderVertexStride;
 extern int d3_RenderVertexBufferCapacity;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char g_1040960[];
 extern int g_1040954;
 extern int g_1040c78;
@@ -26,6 +30,13 @@ void d3_InitRenderVertexBuffer(void)
 	g_1040c78 = 0;
 	d3_SceneRenderListTail = g_1040960;
 	d3_RenderVertexStride = stride;
-	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[23])((d3_Direct3DDevice8), d3_RenderVertexBufferCapacity * stride, 0x248, fvf, 0, &tp_d3_RenderVertexBuffer);
+	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(
+		(d3_Direct3DDevice8),
+		d3_RenderVertexBufferCapacity * stride,
+		0x248,
+		fvf,
+		0,
+		&tp_d3_RenderVertexBuffer
+	);
 	d3_RenderVertexBufferCursor = 0;
 }

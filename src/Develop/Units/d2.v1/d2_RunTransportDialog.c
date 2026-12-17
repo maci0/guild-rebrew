@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 
@@ -27,14 +28,18 @@ typedef struct {
 } Pick;
 /* SIZE 0x20 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int g_14a566c;
 extern Win_1015f40 d2_Windows[0x60];
 extern D2_FORM_RECORD d2_Forms[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -90,11 +95,11 @@ void d2_RunTransportDialog(char* b)
 			d2_CenterDialogWindows(h);
 			d2_SetForm(h, 0);
 			d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x73f);
-			slot = (D2_WIN*) &d2_Windows[((Dlg*)d2_Forms)[h].slot];
+			slot = (D2_WIN*) &d2_Windows[((Dlg*) d2_Forms)[h].slot];
 			sprintf(buf, "ief_Wappen%li", *(int*) (b + 0x65));
 			d2_SetBackgroundTexture(buf, slot->pad0);
 			slot->alpha = 0.0f;
-			t0 = *(unsigned int*)&gm_GameTicks;
+			t0 = *(unsigned int*) &gm_GameTicks;
 			d2_SetForm(h, 4);
 			d2_CreateButtonRow(d2_CurrentWindowId, 0, &pick, 3, g_14a566c, "Import", "Export");
 			d2_SetSlotVisibility(pick.x0, 0);
@@ -116,14 +121,14 @@ void d2_RunTransportDialog(char* b)
 				d2_SetForm(h, 3);
 				io_AppendText((char*) (0x1c48), gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
 			}
-			((D2_CONTROL_TL*)d2_Controls)[a].disabled = sel;
-			((D2_CONTROL_TL*)d2_Controls)[a].value_060 = sel;
-			((D2_CONTROL_TL*)d2_Controls)[c].disabled = sel == 0;
-			((D2_CONTROL_TL*)d2_Controls)[c].value_060 = sel == 0;
+			((D2_CONTROL_TL*) d2_Controls)[a].disabled = sel;
+			((D2_CONTROL_TL*) d2_Controls)[a].value_060 = sel;
+			((D2_CONTROL_TL*) d2_Controls)[c].disabled = sel == 0;
+			((D2_CONTROL_TL*) d2_Controls)[c].value_060 = sel == 0;
 			d2_ResetBuildingUiSlots();
 			shown = sel;
 		}
-		d = (*(unsigned int*)&gm_GameTicks - t0) * 0.0013333333333333333;
+		d = (*(unsigned int*) &gm_GameTicks - t0) * 0.0013333333333333333;
 		if (!(d < 0.25)) {
 			d = 0.25;
 		}

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 int d3_AppendVfsAssetPath(char*, char*);
 
@@ -19,7 +21,8 @@ char d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db)
 			}
 			return 1;
 		}
-	} else if (n == 0) {
+	}
+	else if (n == 0) {
 		if ((*(int*) 0x5fbf78 & 0x7f) == 2) {
 			for (i = 2; i >= 0; i--) {
 				if (i > 0) {
@@ -27,7 +30,8 @@ char d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db)
 					if (b != 0 && db != 0) {
 						sprintf(db, "%s_%i", b, i - 1);
 					}
-				} else {
+				}
+				else {
 					strcpy(da, a);
 					if (b != 0 && db != 0) {
 						strcpy(db, b);
@@ -37,17 +41,20 @@ char d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db)
 					return 1;
 				}
 			}
-		} else {
+		}
+		else {
 			strcpy(da, a);
 			if (b != 0 && db != 0) {
 				strcpy(db, b);
 			}
 			return 1;
 		}
-	} else {
+	}
+	else {
 		if ((*(int*) 0x5fbf78 & 0x7f) == 2) {
 			k = 2 - n;
-		} else {
+		}
+		else {
 			k = n;
 		}
 		sprintf(da, "%s_%i", a, k - 1);

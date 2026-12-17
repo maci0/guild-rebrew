@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int g_14ad208;
 extern int g_14ad238;
 extern int g_14ad0f8;
@@ -57,17 +61,23 @@ void d2_RunSteinbruchInteriorHud(char* e)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
-			} else if (sv_ClickedObjekt == gelage) {
+			}
+			else if (sv_ClickedObjekt == gelage) {
 				d2_RunGelageDialog(e);
-			} else if (sv_ClickedObjekt == abbau) {
+			}
+			else if (sv_ClickedObjekt == abbau) {
 				d2_RunProductionTradeDialog(e);
-			} else if (sv_ClickedObjekt == suchen) {
+			}
+			else if (sv_ClickedObjekt == suchen) {
 				d2_ShowProductionDialog(e);
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == prod) {
+			}
+			else if (sv_ClickedObjekt == prod) {
 				d2_RunMetalProduktionDialog(e);
-			} else if (sv_ClickedObjekt == zs || sv_ClickedObjekt == sp) {
+			}
+			else if (sv_ClickedObjekt == zs || sv_ClickedObjekt == sp) {
 				d2_RunWorkerTrainingDialog(e);
 			}
 		}

@@ -10,13 +10,23 @@ typedef struct AM_METHOD_RESULT {
 	char pad14[4];
 } AM_METHOD_RESULT;
 
-int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* firstResult,
-	AM_METHOD_RESULT* secondResult);
-int ai_FindDunkleEckeStraftat(unsigned short* actor, AM_METHOD_RESULT* firstResult,
-	AM_METHOD_RESULT* secondResult);
-int ai_ScoreDunkleEcke(float* firstScore, float* secondScore, int method,
-	unsigned short* actor, int skip, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
-int ai_StartDunkleEcke(int action, unsigned short* actor, int busy,
-	AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
+int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
+int ai_FindDunkleEckeStraftat(unsigned short* actor, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult);
+int ai_ScoreDunkleEcke(
+	float* firstScore,
+	float* secondScore,
+	int method,
+	unsigned short* actor,
+	int skip,
+	AM_METHOD_RESULT* firstResult,
+	AM_METHOD_RESULT* secondResult
+);
+int ai_StartDunkleEcke(
+	int action,
+	unsigned short* actor,
+	int busy,
+	AM_METHOD_RESULT* firstResult,
+	AM_METHOD_RESULT* secondResult
+);
 
 #endif

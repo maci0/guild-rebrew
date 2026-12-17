@@ -3,12 +3,14 @@
  * the shapes over as few surfaces as possible, draws every shape into its
  * surface and registers the resulting bank in the texture list.
  */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/Units/d2.v1/d2_surface_record.h"
 
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 typedef struct {
 	int left, top, right, bottom;
 } SHAPE_PACK_RECT;
@@ -53,7 +55,9 @@ typedef struct {
 extern int d2_DefaultShapeSurfaceFmt;
 extern int d2_UseDxt5Textures;
 extern int d2_MaxTextureSize;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_TextureSurfaceCount;
 extern int d2_TextureMemoryBytes;
 
@@ -159,7 +163,7 @@ char* d2_BuildShapeBank(char* list)
 			shape = d2_GetShapeListEntry(list, i);
 			sz = d2_NextPowerOfTwo(
 				((D2_SHAPE_DIMS*) shape)->f_6 < ((D2_SHAPE_DIMS*) shape)->f_a ? ((D2_SHAPE_DIMS*) shape)->f_6
-																				  : ((D2_SHAPE_DIMS*) shape)->f_a
+																			  : ((D2_SHAPE_DIMS*) shape)->f_a
 			);
 			if (sz >= d2_MaxTextureSize) {
 				sz = d2_MaxTextureSize;

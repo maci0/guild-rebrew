@@ -1,11 +1,11 @@
-extern char * evt_CurrentScript;
+extern char* evt_CurrentScript;
 
 /* 0x006332b8 */
 
 /* ADDRESS: GOLD 0x00428ce0 */
 void evt_SetScriptFlowFlag1(void)
 {
-    *(int*) (evt_CurrentScript + 0xc84) = 1;
+	*(int*) (evt_CurrentScript + 0xc84) = 1;
 }
 
 /* 0x006332b8 */
@@ -13,5 +13,5 @@ void evt_SetScriptFlowFlag1(void)
 /* ADDRESS: GOLD 0x00428cf0 */
 void evt_SetScriptFlowFlag2(void)
 {
-    *(int*) (evt_CurrentScript + 0xc84) = 2;
+	*(int*) (evt_CurrentScript + 0xc84) = 2;
 }

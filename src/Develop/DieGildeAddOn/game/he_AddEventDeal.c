@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/event_deal.h"
+/* clang-format on */
 
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
 {

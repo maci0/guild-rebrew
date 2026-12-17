@@ -3,18 +3,22 @@
  * block with two `add esp,0x22D0; ret` exits at 0x4e329c/0x4e32a2 and
  * 0x4e32b8/0x4e32be. */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct {
-	char path[0x100];    /* 0x18 sprintf path buffer */
-	char msg[0x200];     /* 0x118 message buffer */
-	char big[0x1fb8];    /* 0x318 work buffer */
+	char path[0x100]; /* 0x18 sprintf path buffer */
+	char msg[0x200];  /* 0x118 message buffer */
+	char big[0x1fb8]; /* 0x318 work buffer */
 } PLEITE_CUTSCENE_FRAME;
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char g_5438c0[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(void* p);
@@ -64,7 +68,8 @@ void cut_RunPleiteCutscene(void* arg)
 	table[5] = 0x14;
 	state = 6;
 	cut_EventLoopFlags = 0x702c6;
-	d2_SuppressOverlay = 1;	mask &= 0xffff;
+	d2_SuppressOverlay = 1;
+	mask &= 0xffff;
 	while (i < 6) {
 		if ((int) mask < table[i]) {
 			state = i;
@@ -101,7 +106,8 @@ void cut_RunPleiteCutscene(void* arg)
 	d2_SuppressOverlay = 0;
 	if ((flags & 4) != 0) {
 		io_FormatTextBuffer(f.msg, 0x3fda, obj->entity_index.u16);
-	} else {
+	}
+	else {
 		io_FormatTextBuffer(f.msg, 0x1ab1, obj->entity_index.u16);
 	}
 	d2_ShowMessageBox(f.msg, 0);
@@ -120,7 +126,8 @@ void cut_RunPleiteCutscene(void* arg)
 		obj->health.c = 0;
 		main_ExitGameLoopFlag = 1;
 		main_ExitToFrameHandler(g_5438c0);
-	} else {
+	}
+	else {
 		gm_LiquidateEntityAssets(obj, f.big, 0);
 	}
 }

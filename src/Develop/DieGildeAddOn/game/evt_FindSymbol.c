@@ -1,12 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x30 */
 struct sym_4260f0 {
 	int kind;
 	char name[0x2c];
 };
-
 
 /* ADDRESS: GOLDTL 0x004260f0 */
 /* ADDRESS: GOLDDE 0x00420bc0 */
@@ -36,8 +37,8 @@ void* evt_FindSymbol(char* ctx, char* name)
 		}
 	}
 	for (i = 0; i < evt_GlobalVariableCount; i++) {
-		if (strcmp(((struct sym_4260f0*)evt_GlobalVariables)[i].name, name) == 0) {
-			return &((struct sym_4260f0*)evt_GlobalVariables)[i];
+		if (strcmp(((struct sym_4260f0*) evt_GlobalVariables)[i].name, name) == 0) {
+			return &((struct sym_4260f0*) evt_GlobalVariables)[i];
 		}
 	}
 	return 0;

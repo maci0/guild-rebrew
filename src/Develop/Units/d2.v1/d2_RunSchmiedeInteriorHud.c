@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ad0f8;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 
@@ -50,13 +54,17 @@ void d2_RunSchmiedeInteriorHud(char* e)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == b) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == c) {
+			}
+			else if (sv_ClickedObjekt == c) {
 				d2_ShowLagerOptions(e, 0);
-			} else if (sv_ClickedObjekt == a) {
+			}
+			else if (sv_ClickedObjekt == a) {
 				d2_RunMetalProduktionDialog(e);
-			} else if (sv_ClickedObjekt == d) {
+			}
+			else if (sv_ClickedObjekt == d) {
 				d2_RunGelageDialog(e);
-			} else if (sv_ClickedObjekt == g || sv_ClickedObjekt == f) {
+			}
+			else if (sv_ClickedObjekt == g || sv_ClickedObjekt == f) {
 				d2_RunWorkerTrainingDialog(e);
 			}
 		}

@@ -1,10 +1,14 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 struct msg {
 	int f0;
 	char b4;
@@ -29,13 +33,17 @@ typedef struct {
 } House;
 
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char s_6ad434[];
 extern char s_6811b0[];
 extern int g_14b5ac0;
 extern int g_14b5ac4;
 extern int g_14b5ac8;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 void d2_InitPlayerBar(char*, int);
 int d2_LoadForm(int, int, char*);
@@ -74,14 +82,15 @@ void d2_OpenBlutracheDialog(char* e)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ids[0]) {
 				n = 0;
 				for (i = 0; i < 768; i++) {
 					if (n >= 4) {
 						break;
 					}
-					if (((House*)gm_EntitySlotTable)[i].b188 != 0) {
+					if (((House*) gm_EntitySlotTable)[i].b188 != 0) {
 						list[n] = i;
 						n++;
 					}
@@ -90,18 +99,20 @@ void d2_OpenBlutracheDialog(char* e)
 					memset(&m, 0, sizeof(m));
 					m.b4 = 0xa1;
 					m.b36 = 1;
-					m.f8 = ((House*)gm_EntitySlotTable)[gm_LocalPlayerSlot].f4;
+					m.f8 = ((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4;
 					m.fc = *(int*) (e + 1);
 					m.pos = gm_GameTime;
 					for (i = 0; i < n; i++) {
-						m.ids[i] = ((House*)gm_EntitySlotTable)[list[i]].f4;
+						m.ids[i] = ((House*) gm_EntitySlotTable)[list[i]].f4;
 					}
 					cm_SendCopyEntityData(&m);
 					d2_DialogCloseRequested = 1;
-				} else {
+				}
+				else {
 					d2_ShowModalMessageBox(g_14b5ac8, 0);
 				}
-			} else if (d2_CurrentElementId == ids[1]) {
+			}
+			else if (d2_CurrentElementId == ids[1]) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

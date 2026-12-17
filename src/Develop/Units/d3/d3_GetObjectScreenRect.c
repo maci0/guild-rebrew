@@ -1,13 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 typedef struct Vec3 {
 	float x;
 	float y;
 	float z;
 } Vec3;
-
 
 void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 void d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
@@ -62,7 +63,11 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 	}
 	camera = d3_ActiveCamera;
 	d3_UpdateObjectCameraTransform(e, (e[0x210] & 0x80) ? 0 : camera, 0);
-	pts = (float*) (*(int (**)(char*, char*, char*)) (*(char**) (owner + 0x10) + 0x1f4))(e, owner, *(char**) (e + 0x1ec) + 0x48);
+	pts = (float*) (*(int (**)(char*, char*, char*))(*(char**) (owner + 0x10) + 0x1f4))(
+		e,
+		owner,
+		*(char**) (e + 0x1ec) + 0x48
+	);
 	rect[1] = 0x10000;
 	rect[0] = 0x10000;
 	rect[3] = -0x10000;
@@ -84,12 +89,14 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		p += 0x14;
 	} while (--n);
 	t = *(int*) 0xfc2930;
-	if (x0 > t)
+	if (x0 > t) {
 		t = x0;
+	}
 	rect[0] = t;
 	t = *(int*) 0xfc2938 - 1;
-	if (x1 < t)
+	if (x1 < t) {
 		t = x1;
+	}
 	rect[2] = t;
 	y0 = y0 > *(int*) 0xfc2934 ? y0 : *(int*) 0xfc2934;
 	rect[1] = y0;
@@ -152,7 +159,8 @@ char d3_GetObjectScreenRect(char* obj, int* rc)
 	b = *(unsigned char*) (obj + 0x214) & 0x20;
 	cam = b != 0 ? (char*) 0 : d3_ActiveCamera;
 	d3_UpdateObjectCameraTransform(obj, cam, 0);
-	list = (char*) ((int (*) (char*, char*, char*)) (*(int**) (sub + 0x318))[0x7c])(obj, sub, *(char**) (obj + 0x1ec) + 0x48);
+	list = (char*) ((int (*)(char*, char*, char*))(*(int**) (sub +
+															 0x318))[0x7c])(obj, sub, *(char**) (obj + 0x1ec) + 0x48);
 	rc[1] = 0x10000;
 	rc[0] = 0x10000;
 	rc[3] = -0x10000;

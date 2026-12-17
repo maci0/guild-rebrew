@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct {
 	int a;
 	int size;
@@ -82,7 +86,8 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 		if (e == 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		e = gm_LookupEntityRecordById(arg[1]);
 		if (e == 0) {
 			return 0;
@@ -92,10 +97,15 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 			return 0;
 		}
 	}
-	cm_RequestCopyEntityData(((ENTITY_SLOT*) e)->entity_index.u16, ((House*)gm_EntitySlotTable)[q->w27].f4, -20 - gm_RandomMod(0x20), 1);
+	cm_RequestCopyEntityData(
+		((ENTITY_SLOT*) e)->entity_index.u16,
+		((House*) gm_EntitySlotTable)[q->w27].f4,
+		-20 - gm_RandomMod(0x20),
+		1
+	);
 	for (i = 0; i < 768; i++) {
-		if (((House*)gm_EntitySlotTable)[i].b2 == 0 && ((House*)gm_EntitySlotTable)[i].f16c == q) {
-			gm_ApplyEntityHealthDelta(i, -((gm_RandomFloat01() * 0.2f + 0.1f) * ((House*)gm_EntitySlotTable)[i].f1c));
+		if (((House*) gm_EntitySlotTable)[i].b2 == 0 && ((House*) gm_EntitySlotTable)[i].f16c == q) {
+			gm_ApplyEntityHealthDelta(i, -((gm_RandomFloat01() * 0.2f + 0.1f) * ((House*) gm_EntitySlotTable)[i].f1c));
 		}
 	}
 	if (e[2] == 6 || e[2] == 7) {

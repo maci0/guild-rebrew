@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
-
+/* clang-format on */
 
 void vfs_WriteByte(void*, int);
 

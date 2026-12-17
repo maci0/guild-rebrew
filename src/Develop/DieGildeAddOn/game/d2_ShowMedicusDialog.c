@@ -1,13 +1,17 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 extern char s_6acc44[];
 extern char s_679060[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int cm_RequestChangeBits(int, int, int, int, int);
 unsigned short gm_RandomMod(int);
 void cm_RequestMoveCredits(int, int, char, int);
@@ -76,7 +80,8 @@ int d2_ShowMedicusDialog(unsigned char* e)
 						strcat(text, tmp);
 						cm_RequestMoveCredits(-1, *(int*) (e + 4), gm_ActiveTownIndex, money);
 						gm_CureRandomAffliction(e);
-					} else {
+					}
+					else {
 						io_FormatTextBuffer(tmp, s_679060, 0x1d3e);
 						strcat(text, tmp);
 					}
@@ -90,7 +95,8 @@ int d2_ShowMedicusDialog(unsigned char* e)
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

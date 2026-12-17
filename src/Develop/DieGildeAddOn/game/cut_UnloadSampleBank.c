@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int cut_SkipMode;
 #endif
-
 
 int sb_ReleaseSampleBank(void);
 #if defined(REBREW_GOLD)

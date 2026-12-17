@@ -1,10 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 char str_fmt_s_dollar_A[] = "%s$A";
 extern char str_fmt_s_dollar_A[];
 
-
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 int amt_SelectOfficeCandidates(void*, int, void*);
 void io_FormatTextBuffer(void*, int, ...);
@@ -29,8 +31,7 @@ void amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
 	io_FormatTextBuffer(buf, 0x13ac);
 	if (n > 0) {
 		for (i = 0; i < n; i++) {
-			io_FormatTextBuffer(buf + strlen(buf), (int) str_fmt_s_dollar_A,
-			    *(int*) (items + i * 0xc) + 0x253);
+			io_FormatTextBuffer(buf + strlen(buf), (int) str_fmt_s_dollar_A, *(int*) (items + i * 0xc) + 0x253);
 		}
 	}
 	he_PostEntityMessage(entity->entity_id.s32, -1, buf, 1, 0x5ec, (void*) 0);

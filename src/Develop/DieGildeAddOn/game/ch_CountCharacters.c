@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char d3_Universes[];
 
 /* ADDRESS: GOLDTL 0x00402ba0 */
@@ -14,10 +16,8 @@ int ch_CountCharacters(int contextIndexArg, int includeTypeOne)
 	do {
 		e = *p;
 		if (e != 0) {
-			if (contextIndexArg == -1 ||
-			    *(int*) ((char*) e + 0x88) == (int) (d3_Universes + contextIndexArg * 0x3dc)) {
-				if (includeTypeOne != 0 ||
-				    *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
+			if (contextIndexArg == -1 || *(int*) ((char*) e + 0x88) == (int) (d3_Universes + contextIndexArg * 0x3dc)) {
+				if (includeTypeOne != 0 || *(int*) (*(int*) ((char*) e + 0x34) + 0x218) != 1) {
 					count++;
 				}
 			}

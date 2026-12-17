@@ -1,11 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern unsigned long d3_LastReleaseRefCount;
-
 
 typedef struct {
 	int (*f0)(void);
 	int (*f1)(void);
-	int (__stdcall* release)(void*);
+	int(__stdcall* release)(void*);
 } D3_VBUF_VTBL;
 /* SIZE 0xc */
 

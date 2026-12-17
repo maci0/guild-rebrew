@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <windows.h>
+/* clang-format on */
 
-typedef unsigned int (* CheckProc)(void);
+typedef unsigned int (*CheckProc)(void);
 
 #pragma optimize("", off)
 int main_RunRainierProtectionCheck(void)
@@ -45,8 +47,15 @@ int main_RunRainierProtectionCheck(void)
 			return -1;
 		}
 		FreeLibrary(hmod);
-	} else {
-		MessageBoxA(0, "Es ist ein LoadLibrary-Fehler aufgetreten. Bitte beenden sie alle Antiviren-Programme und starten sie Die Gilde Gold-Edition erneut.", "Fehler", 0x40);
+	}
+	else {
+		MessageBoxA(
+			0,
+			"Es ist ein LoadLibrary-Fehler aufgetreten. Bitte beenden sie alle Antiviren-Programme und starten sie Die "
+			"Gilde Gold-Edition erneut.",
+			"Fehler",
+			0x40
+		);
 		return -1;
 	}
 	return 0;

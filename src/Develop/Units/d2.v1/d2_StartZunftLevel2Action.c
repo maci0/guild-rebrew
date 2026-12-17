@@ -1,11 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	char b[0x21c];
 } ZUNFT_UPGRADE_ENTITY_VIEW;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern int d2_ActionFailedMessage;
 extern int g_14aac9c;
 extern char g_7d4190[];
@@ -24,17 +28,18 @@ void d2_StartZunftLevel2Action(void)
 	int flen;
 	int r;
 
-	r = amt_CanUpgradeBuildingTier2(&((ZUNFT_UPGRADE_ENTITY_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
+	r = amt_CanUpgradeBuildingTier2(&((ZUNFT_UPGRADE_ENTITY_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (r != 1) {
 		if (r == -1) {
 			d2_ShowModalMessageBox(d2_ActionFailedMessage, 0);
 			return;
 		}
-		d2_CheckActionBlocker(&((ZUNFT_UPGRADE_ENTITY_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 5);
+		d2_CheckActionBlocker(&((ZUNFT_UPGRADE_ENTITY_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 5);
 		return;
 	}
 	flen = 0x50;
 	fdest = buf;
+	/* clang-format off */
 	__asm {
 		mov edi, fdest
 		mov ebx, flen
@@ -52,6 +57,7 @@ void d2_StartZunftLevel2Action(void)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	*(int*) (buf + 0) = 1;
 	*(int*) (buf + 4) = -1;
 	*(int*) (buf + 0x10) = 6;

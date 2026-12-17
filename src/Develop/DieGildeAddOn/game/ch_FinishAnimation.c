@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 /* Finish the animation parked on the object. A fresh clip is started when
  * none is running and the event has no follow-up; otherwise the clip is
@@ -22,7 +24,7 @@ int ch_FinishAnimation(char* ev)
 	if (an == 0) {
 		if (*(int*) (ev + 0xc) == 0) {
 			*(char**) (obj + 0x70) = ch_AttachMotion(obj, (unsigned char) ev[9]);
-byte_ret:
+		byte_ret:
 			return (unsigned char) ev[0x10];
 		}
 		an = *(char**) (obj + 0x70);
@@ -38,7 +40,10 @@ byte_ret:
 		if ((obj[0x8c] & 2) != 0) {
 			goto clear_anim;
 		}
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4, *(char**) (*(char**) (obj + 0x70) + 0x68));
+		d3_RemoveObjectAnimation(
+			*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4,
+			*(char**) (*(char**) (obj + 0x70) + 0x68)
+		);
 		*(char**) (obj + 0x70) = 0;
 		return -1;
 	}
@@ -54,8 +59,11 @@ byte_ret:
 		if ((obj[0x8c] & 2) != 0) {
 			goto clear_anim;
 		}
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4, *(char**) (*(char**) (obj + 0x70) + 0x68));
-clear_anim:
+		d3_RemoveObjectAnimation(
+			*(char**) (*(char**) (*(char**) (ev + 0x14) + 0x34) + 0x1ec) + 0xf4,
+			*(char**) (*(char**) (obj + 0x70) + 0x68)
+		);
+	clear_anim:
 		*(char**) (obj + 0x70) = 0;
 		return -1;
 	}

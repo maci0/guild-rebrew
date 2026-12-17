@@ -1,12 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 extern int hst_HistoricalEntryCount;
 extern int hst_HistoricalRulerEntryCount;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x004acde0 */
 /* ADDRESS: GOLDTL 0x004acf00 */

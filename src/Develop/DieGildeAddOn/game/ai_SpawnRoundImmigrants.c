@@ -12,7 +12,9 @@
  * set bit.
  */
 
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 extern float flt_4_0;
 
 typedef int i32;
@@ -21,7 +23,12 @@ typedef unsigned short u2;
 typedef unsigned char u8;
 typedef unsigned int u4;
 
-typedef struct { u8 kind; u8 unknown01[0x246]; u8 level; u8 unknown248[5]; } BuildingProtoEntry;
+typedef struct {
+	u8 kind;
+	u8 unknown01[0x246];
+	u8 level;
+	u8 unknown248[5];
+} BuildingProtoEntry;
 extern u8* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 extern char* gm_CityEntity;
@@ -29,7 +36,7 @@ extern int gm_DifficultyLevel;
 extern int gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 
-extern void *memset(void *p, int v, u32 n);
+extern void* memset(void* p, int v, u32 n);
 int rand(void);
 
 int gm_RandomMod();
@@ -49,26 +56,26 @@ int gm_ReplenishPersonFunds();
 
 #define REC_SIZE 0xa9
 
-#define FIND_REC(T)                                                          \
-    rp = (u8*) lpGebaeudeINST;                                                   \
-    tb = lpGebaeudePROT;                                                   \
-    wp = (u2*) gm_CityEntity;                                                   \
-    for (m = 0; m < 0x100; m++, rp += REC_SIZE) {                            \
-        if (*rp != 0) {                                                      \
-            q = (u8*) &((BuildingProtoEntry*) tb)[*rp];                                 \
-            if (*q == (T)) {                                                 \
-                w = *(u2 *)(rp + 0x27);                                      \
-                if ((w == 0xffff) || (w == *wp)) {                           \
-                    break;                                                   \
-                }                                                            \
-            }                                                                \
-        }                                                                    \
-    }
+#define FIND_REC(T)                                                                                                    \
+	rp = (u8*) lpGebaeudeINST;                                                                                         \
+	tb = lpGebaeudePROT;                                                                                               \
+	wp = (u2*) gm_CityEntity;                                                                                          \
+	for (m = 0; m < 0x100; m++, rp += REC_SIZE) {                                                                      \
+		if (*rp != 0) {                                                                                                \
+			q = (u8*) &((BuildingProtoEntry*) tb)[*rp];                                                                \
+			if (*q == (T)) {                                                                                           \
+				w = *(u2*) (rp + 0x27);                                                                                \
+				if ((w == 0xffff) || (w == *wp)) {                                                                     \
+					break;                                                                                             \
+				}                                                                                                      \
+			}                                                                                                          \
+		}                                                                                                              \
+	}
 
 #if defined(REBREW_GOLDDE)
-#define IMM_SLOT_F0C   0x79cd4c
+#define IMM_SLOT_F0C 0x79cd4c
 #else
-#define IMM_SLOT_F0C   0x7f4cac
+#define IMM_SLOT_F0C 0x7f4cac
 #endif
 
 /* ADDRESS: GOLDTL 0x00547770 */

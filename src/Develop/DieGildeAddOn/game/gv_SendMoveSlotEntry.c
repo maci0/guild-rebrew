@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 #pragma pack(push, 1)
 
-typedef struct
-{
+typedef struct {
 	int f0;
 	int f4;
 	int f8;
@@ -18,7 +19,14 @@ typedef struct
 void cm_RequestMoveSlot(void*);
 
 /* ADDRESS: GOLDDE 0x004df050 */
-void gv_SendMoveSlotEntry(int payer, int dstWorktype, BUILDING_RECORD* building, int srcWorktype, char srcSlotIndex, int cost)
+void gv_SendMoveSlotEntry(
+	int payer,
+	int dstWorktype,
+	BUILDING_RECORD* building,
+	int srcWorktype,
+	char srcSlotIndex,
+	int cost
+)
 {
 	GV_MOVE_SLOT_MSG message;
 

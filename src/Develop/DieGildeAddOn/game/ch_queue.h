@@ -1,12 +1,14 @@
 #ifndef CH_QUEUE_H
 #define CH_QUEUE_H
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* Inferred occupancy view of a 0x194-byte action slot; payload remains opaque. */
 typedef struct CH_QUEUE_SLOT {
-    int belegt;
-    unsigned char unbekannt_004[0x190];
+	int belegt;
+	unsigned char unbekannt_004[0x190];
 } CH_QUEUE_SLOT;
 
 CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void);

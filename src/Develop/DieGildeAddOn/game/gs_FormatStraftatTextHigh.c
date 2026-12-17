@@ -1,17 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* Same by-value request struct as gs_FormatStraftatTextMid: caller 0x4f56b0 copies 0x2d bytes. */
 /* SIZE 0x2d */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct tag_GS_STRAFTAT_REC_HIGH {
 	char raw[0x2d];
 } S2d;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
-
 
 /* ADDRESS: GOLDDE 0x004e1440 */
 int gs_FormatStraftatTextHigh(int output, S2d request, int count)
@@ -29,7 +31,8 @@ int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	victim = gm_LookupEntityRecordById(*(int*) ((char*) &request + 0x12));
 	if (victim != 0) {
 		entityId = victim->entity_index.u16;
-	} else {
+	}
+	else {
 		entityId = 0xfffe;
 	}
 	switch (*(int*) ((char*) &request + 0x1c) & 0xff) {

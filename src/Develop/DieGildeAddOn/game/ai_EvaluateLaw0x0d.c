@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <stdlib.h>
 
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -10,8 +12,10 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x165 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 #define MAXF(a, b) (((a) > (b)) ? (a) : (b))
 #define MINF(a, b) (((a) < (b)) ? (a) : (b))

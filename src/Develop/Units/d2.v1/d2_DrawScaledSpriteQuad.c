@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047cc80 */
 /* ADDRESS: GOLDDE 0x0046bc50 */
@@ -7,7 +9,8 @@ int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, fl
 	int result;
 
 	result = d2_DrawBankSpriteScaled(x, y, surf, shapeBank, idx, scale);
-	if (tint != 0)
+	if (tint != 0) {
 		d2_SetQuadVertexColor(result, 0xff, 0xff, 0xff);
+	}
 	return 1;
 }

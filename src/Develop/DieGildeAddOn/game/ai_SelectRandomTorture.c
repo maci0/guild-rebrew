@@ -4,5 +4,5 @@ int gm_RandomMod(int n);
 /* ADDRESS: GOLDDE 0x00482640 */
 int ai_SelectRandomTorture(void)
 {
-    return gm_RandomMod(7) & 0xffff;
+	return gm_RandomMod(7) & 0xffff;
 }

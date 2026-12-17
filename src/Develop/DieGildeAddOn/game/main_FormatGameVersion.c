@@ -1,12 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0051fd50 */
 void main_FormatGameVersion(char* out)
 {
 	char sep[2] = " ";
-	char months[12][4] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+	char months[12][4] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 	char tok[3][0x10];
 	char date[0x100];
 	char* p;
@@ -34,7 +36,8 @@ void main_FormatGameVersion(char* out)
 #else
 	if (main_GetLanguage() == 1) {
 		sprintf(out, "Europa 1400 - Gold Edition - 2.06");
-	} else {
+	}
+	else {
 		sprintf(out, "Die Gilde - Gold Edition - 2.06");
 	}
 #endif

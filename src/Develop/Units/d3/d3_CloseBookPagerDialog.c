@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
+/* clang-format on */
 
 /* SIZE 0x274 */
 typedef struct {
@@ -29,7 +30,9 @@ typedef struct {
 } Item;
 
 extern Item g_10382e0[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_Zuklappen_s[];
 
 void d3_RemoveObjectAnim(char* o);
@@ -55,7 +58,8 @@ void d3_CloseBookPagerDialog(Pager* p)
 					e = (*(char***) (*(char**) (p->obj + 0x1cc) + 0x31c))[j];
 					if (*(int*) (e + 0x50) == *(int*) (g_10382e0[p->items[i]].a + 0x20)) {
 						*(int*) (e + 0x50) = g_10382e0[p->items[i]].va;
-					} else if (*(int*) (e + 0x50) == *(int*) (g_10382e0[p->items[i]].b + 0x20)) {
+					}
+					else if (*(int*) (e + 0x50) == *(int*) (g_10382e0[p->items[i]].b + 0x20)) {
 						*(int*) (e + 0x50) = g_10382e0[p->items[i]].vb;
 					}
 				}

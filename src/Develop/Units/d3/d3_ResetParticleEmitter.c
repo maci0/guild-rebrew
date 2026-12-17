@@ -9,16 +9,16 @@ typedef struct {
 	float f0;
 	int i4;
 	char pad8[0x20];
-	Item *items;
+	Item* items;
 	char pad2c[0xac];
 	int count;
 } Owner;
 /* SIZE 0xdc */
 
-void d3_ResetParticleEmitter(Owner *o, float f, int v)
+void d3_ResetParticleEmitter(Owner* o, float f, int v)
 {
 	int i;
-	Item *p;
+	Item* p;
 
 	o->f0 = f;
 	o->i4 = v;

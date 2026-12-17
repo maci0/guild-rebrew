@@ -1,12 +1,16 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/lb_lobby_player_id_table.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern int d3_LobbySceneState;
 extern int g_9baa08;
 extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int lb_LobbySessionParam;
 
 /* ADDRESS: GOLDDE 0x004bb8e0 */

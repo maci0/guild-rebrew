@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad[0x100];
 	int id;
 	int state;
@@ -9,7 +8,9 @@ typedef struct
 } Obj;
 /* SIZE 0xc98 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void evt_RequestScriptExit(Obj*);
 
@@ -20,7 +21,7 @@ int cut_ExitPendingEvtScripts(void)
 	Obj* o;
 
 	for (i = 0; i < 128; i++) {
-		o = &((Obj*)evt_ScriptSlots)[i];
+		o = &((Obj*) evt_ScriptSlots)[i];
 		if (o->id != -1 && (o->flags & 1) != 0 && o->state == -2) {
 			evt_RequestScriptExit(o);
 		}

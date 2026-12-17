@@ -2,5 +2,5 @@
 /* ADDRESS: GOLDDE 0x005be140 */
 int CheckGameDisc(void)
 {
-    return 1;
+	return 1;
 }

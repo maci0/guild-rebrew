@@ -1,16 +1,15 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -28,8 +27,7 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0x180];
@@ -38,13 +36,17 @@ typedef struct
 } Player;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern int g_14b5290;
 extern int g_14abcf0;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ab348[];
 
 int d2_ShowModalMessageBox(int, int);
@@ -73,7 +75,7 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected) != 0) {
+		if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].selected) != 0) {
 			break;
 		}
 	}
@@ -101,7 +103,7 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 			if (d2_CurrentElementId == btn1) {
 				memset(&pkt, 0, sizeof(pkt));
 				pkt.type = 0x64;
-				pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+				pkt.x8 = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 				pkt.xc = *(int*) (d2_VisitedBuilding + 1);
 				pkt.name = (*&gm_GameTime);
 				pkt.x36 = 1;
@@ -109,8 +111,8 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 				pkt.x60 = *(int*) (d2_VisitedBuilding + 1);
 				pkt.x64 = *(int*) (sv_SelectedBuilding + 2);
 				for (i = 0; i < 32; i++) {
-					if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
-						pkt.x58 = ((Player**)ch_ContextCharacters)[i]->x4;
+					if (((Player**) ch_ContextCharacters)[i] != 0 && ((Player**) ch_ContextCharacters)[i]->x188 != 0) {
+						pkt.x58 = ((Player**) ch_ContextCharacters)[i]->x4;
 						cm_SendCopyEntityData(&pkt);
 						d3snd_PlayWorkerOrderVoice();
 						break;
@@ -118,7 +120,7 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 				}
 				n = 0;
 				for (i = 0; i < 32; i++) {
-					if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
+					if (((Player**) ch_ContextCharacters)[i] != 0 && ((Player**) ch_ContextCharacters)[i]->x188 != 0) {
 						n++;
 					}
 				}

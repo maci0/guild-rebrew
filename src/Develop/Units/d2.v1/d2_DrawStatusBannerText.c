@@ -1,8 +1,9 @@
 extern char d2_StatusBannerText[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_StatusBannerStartTick;
 extern volatile int gm_GameTicks;
-
 
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
@@ -21,7 +22,8 @@ void d2_DrawStatusBannerText(void)
 		if (main_LoopFlags & 0x8000) {
 			x = d2_CenterX - 0x12c;
 			y = (d2_UiScale * 505.0f);
-		} else {
+		}
+		else {
 			x = d2_CenterX - 0x12c;
 			y = (d2_UiScale * 575.0f);
 		}
@@ -29,7 +31,7 @@ void d2_DrawStatusBannerText(void)
 #ifdef REBREW_GOLD
 		d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 #endif
-		if ((*(unsigned int*)&gm_GameTicks) >= (unsigned int)(d2_StatusBannerStartTick + 0x15e)) {
+		if ((*(unsigned int*) &gm_GameTicks) >= (unsigned int) (d2_StatusBannerStartTick + 0x15e)) {
 			d2_StatusBannerText[0] = 0;
 		}
 	}

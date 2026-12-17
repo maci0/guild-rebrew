@@ -1,9 +1,15 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_menu_choosecharacter_intro[];
 extern signed char gm_SelectedMissionIndex;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -19,12 +25,12 @@ void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define str_menu_choosecharacter_intro ((char*)0x6251d4)
-#define gm_SelectedMissionIndex (*(signed char*)0x624588)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define str_menu_choosecharacter_intro ((char*) 0x6251d4)
+#define gm_SelectedMissionIndex (*(signed char*) 0x624588)
+#define io_LastKeyScancode (*(char*) 0x1468410)
+#define io_RightButtonReleased (*(int*) 0x14673a0)
+#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
+#define d2_DialogButtonAction (*(int*) 0xf8a668)
 #define CHARACTER_INTRO_ACCEPT_ACTION 0
 #else
 #define CHARACTER_INTRO_ACCEPT_ACTION 2
@@ -45,7 +51,7 @@ int d2_RunChooseCharacterIntroDialog(void)
 	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
 	d2_CenterDialogWindows(h);
 	io_AppendText((char*) (0x1adf));
-	if ((*(char*)&gm_SelectedMissionIndex) != -1) {
+	if ((*(char*) &gm_SelectedMissionIndex) != -1) {
 		io_AppendText((char*) (0x1ae0));
 	}
 	s = io_AppendText((char*) (0x1ae1));
@@ -62,7 +68,8 @@ int d2_RunChooseCharacterIntroDialog(void)
 		if (action == CHARACTER_INTRO_ACCEPT_ACTION || key == 0x1c) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
-		} else if (action == 1) {
+		}
+		else if (action == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -8,6 +9,7 @@
 
 
 #include "ch_motion.h"
+/* clang-format on */
 
 char* d3_CreateMorphAnimation(char*, char*, char*, int, int, char*, char*, int);
 #ifdef REBREW_GOLD
@@ -16,61 +18,67 @@ int d3_GetSceneContextIndex(char*);
 int d3_GetContextIndex(char*);
 #endif
 
-
 /* The option padding is left as in the native partially initialized view. */
 /* ADDRESS: GOLDDE 0x00403940 */
 void ch_FinishAni(char* obj)
 {
-    char* node;
-    char* ani;
-    char* stream;
-    D3_ANIMATION_OPTIONS opt;
-    char name[0x60];
+	char* node;
+	char* ani;
+	char* stream;
+	D3_ANIMATION_OPTIONS opt;
+	char name[0x60];
 
-    node = *(char**) (obj + 0x34);
-    if (*(char**) (obj + 0x70) == 0) {
-        return;
-    }
-    sprintf(name, "morph_%i", (int) obj);
-    if (d3_FindAnimByName(name) != 0) {
-        return;
-    }
-    if (*(char**) (node + 0x1cc) != 0) {
+	node = *(char**) (obj + 0x34);
+	if (*(char**) (obj + 0x70) == 0) {
+		return;
+	}
+	sprintf(name, "morph_%i", (int) obj);
+	if (d3_FindAnimByName(name) != 0) {
+		return;
+	}
+	if (*(char**) (node + 0x1cc) != 0) {
 #ifdef REBREW_GOLD
-        stream = *(char**) (*(char**) (node + 0x1cc) + 0x10);
+		stream = *(char**) (*(char**) (node + 0x1cc) + 0x10);
 #else
-        stream = *(char**) (*(char**) (node + 0x1cc) + 0x318);
+		stream = *(char**) (*(char**) (node + 0x1cc) + 0x318);
 #endif
-        ani = *(char**) (obj + 0x70);
-        if (d3_CreateMorphAnimation(stream, *(char**) (ani + 0x68),
-            *(char**) (*(char**) (ani + 0x68) + 0x15c) + 0xc0 * *(int*) ani,
-            0, 0, stream, name, 4) != 0) {
-            *(int*) &opt = 0;
-            opt.queue = 1;
-            opt.reverse = 0;
-            opt.loop = 0;
-            opt.layer = 0x18;
-            *(char**) (obj + 0x7c) = d3_AttachAnimationToContext(
-                *(char**) (node + 0x1ec) + 0xf4, name, opt);
-            if (*(char**) (obj + 0x7c) != 0) {
+		ani = *(char**) (obj + 0x70);
+		if (d3_CreateMorphAnimation(
+				stream,
+				*(char**) (ani + 0x68),
+				*(char**) (*(char**) (ani + 0x68) + 0x15c) + 0xc0 * *(int*) ani,
+				0,
+				0,
+				stream,
+				name,
+				4
+			) != 0) {
+			*(int*) &opt = 0;
+			opt.queue = 1;
+			opt.reverse = 0;
+			opt.loop = 0;
+			opt.layer = 0x18;
+			*(char**) (obj + 0x7c) = d3_AttachAnimationToContext(*(char**) (node + 0x1ec) + 0xf4, name, opt);
+			if (*(char**) (obj + 0x7c) != 0) {
 #ifdef REBREW_GOLD
-                if (d3_GetSceneContextIndex(*(char**) (obj + 0x88)) == 0) {
+				if (d3_GetSceneContextIndex(*(char**) (obj + 0x88)) == 0) {
 #else
-                if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+				if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
 #endif
-                    *(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
-                } else {
-                    *(int*) (*(char**) (obj + 0x7c) + 0x3c) = ch_MorphFrameValue;
-                }
-            }
-        }
-    }
-    ani = *(char**) (obj + 0x70);
-    if ((*(char**) (ani + 0x68))[0x169] == 0 && (ani[0x70] & 3) != 0) {
-        d3_ApplyAnimDelta(node, ani, 0, *(int*) ani, 3);
-    }
-    d3_RemoveObjectAnimation(*(char**) (node + 0x1ec) + 0xf4, *(char**) (ani + 0x68));
-    *(char**) (obj + 0x70) = 0;
+					*(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
+				}
+				else {
+					*(int*) (*(char**) (obj + 0x7c) + 0x3c) = ch_MorphFrameValue;
+				}
+			}
+		}
+	}
+	ani = *(char**) (obj + 0x70);
+	if ((*(char**) (ani + 0x68))[0x169] == 0 && (ani[0x70] & 3) != 0) {
+		d3_ApplyAnimDelta(node, ani, 0, *(int*) ani, 3);
+	}
+	d3_RemoveObjectAnimation(*(char**) (node + 0x1ec) + 0xf4, *(char**) (ani + 0x68));
+	*(char**) (obj + 0x70) = 0;
 }
 
 /* Loads each named motion of a character that is not loaded yet; walking
@@ -119,35 +127,35 @@ void ch_PreloadCharacterMotions(char* obj, int n, ...)
 /* Inferred name. The unused native helper reads address 0x34 literally. */
 void ch_PreloadModelMotions(char* model, int n, ...)
 {
-    int i;
-    va_list ap;
-    char* name;
-    D3_ANIMATION_OPTIONS opt;
-    char ani[0x100];
-    char path[0x100];
+	int i;
+	va_list ap;
+	char* name;
+	D3_ANIMATION_OPTIONS opt;
+	char ani[0x100];
+	char path[0x100];
 
-    va_start(ap, n);
-    for (i = n; i > 0; i--) {
-        name = va_arg(ap, char*);
-        if (*name == 0) {
-            continue;
-        }
-        sprintf(path, "character/%s/%s_%s.baf", model, name, model);
-        sprintf(ani, "%s_%s", name, model);
-        vfs_ToSlashes(ani);
-        if (d3_FindAnimByName(ani) != 0) {
-            continue;
-        }
-        d3_LoadAnimStream(path, ani, 0);
-        memset(&opt, 0, sizeof(opt));
-        opt.queue = 1;
-        opt.reverse = 0;
-        opt.loop = 1;
-        *(int*) &opt = 0;
-        opt.layer = 0x18;
-        opt.mode = 0;
-        d3_AttachAnimationToContext(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
-        d3_RemoveObjectAnimation(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
-    }
-    va_end(ap);
+	va_start(ap, n);
+	for (i = n; i > 0; i--) {
+		name = va_arg(ap, char*);
+		if (*name == 0) {
+			continue;
+		}
+		sprintf(path, "character/%s/%s_%s.baf", model, name, model);
+		sprintf(ani, "%s_%s", name, model);
+		vfs_ToSlashes(ani);
+		if (d3_FindAnimByName(ani) != 0) {
+			continue;
+		}
+		d3_LoadAnimStream(path, ani, 0);
+		memset(&opt, 0, sizeof(opt));
+		opt.queue = 1;
+		opt.reverse = 0;
+		opt.loop = 1;
+		*(int*) &opt = 0;
+		opt.layer = 0x18;
+		opt.mode = 0;
+		d3_AttachAnimationToContext(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
+		d3_RemoveObjectAnimation(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
+	}
+	va_end(ap);
 }

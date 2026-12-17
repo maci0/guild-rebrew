@@ -1,8 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
+/* clang-format on */
 
 void he_FreeAction(char*);
 

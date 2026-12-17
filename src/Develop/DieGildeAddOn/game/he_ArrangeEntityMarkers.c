@@ -1,10 +1,14 @@
+/* clang-format off */
 #include <math.h>
 #include "he_tables.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern Rec7dc6e0 he_EntityMarkerSlots[64];
 extern float d3_TwoPi;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d3_TransformPoint(char*, float*, float*);
 void d3_SetNodePosition(char*, int*);

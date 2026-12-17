@@ -4,8 +4,10 @@ struct DD_LINE_VB {
 	int(__stdcall** vt)(DD_LINE_VB*, int, int, void*, int);
 };
 
+/* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0041b5b0 */
 /* ADDRESS: GOLDDE 0x00419250 */

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern int cut_SkipMode;
-
 
 void msx_OverrideMusicTrack(void);
 

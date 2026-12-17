@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern unsigned char* lpGebaeudeINST;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00480ff0 */
 int ai_EvaluateLaw0x08(char* e, int unused, int* out)
@@ -60,7 +64,8 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 	}
 	if (e[2] == 3) {
 		x = m * 1.2f;
-	} else {
+	}
+	else {
 		x = m * 0.8f;
 	}
 	if (x < 1.0f && info.value == 0) {

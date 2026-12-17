@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14b5874;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define VA_58FDC0 0x587820
@@ -56,13 +60,17 @@ void d2_RunFriedhofKapelleMenu(char* e)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == r1) {
 				d2_RunProduktionDialog(e);
-			} else if (sv_ClickedObjekt == r2) {
+			}
+			else if (sv_ClickedObjekt == r2) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == r3) {
+			}
+			else if (sv_ClickedObjekt == r3) {
 				d2_OpenMeisterbriefDialog(e);
-			} else if (sv_ClickedObjekt == r4) {
+			}
+			else if (sv_ClickedObjekt == r4) {
 				d2_RunPersonalbuchDialog(e, str_ob_GEHILFENBUCH);
-			} else if (sv_ClickedObjekt == r5) {
+			}
+			else if (sv_ClickedObjekt == r5) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
 			}
 		}

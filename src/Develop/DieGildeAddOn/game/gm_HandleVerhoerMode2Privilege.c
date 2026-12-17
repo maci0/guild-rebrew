@@ -1,9 +1,10 @@
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
-int  gm_HandleVerhoerMode2(void*, void*);
+int gm_HandleVerhoerMode2(void*, void*);
 void io_FormatTextBuffer(void*, int, ...);
-
 
 /* ADDRESS: GOLD 0x004f7fc0 */
 /* ADDRESS: GOLDTL 0x004fa3b0 */

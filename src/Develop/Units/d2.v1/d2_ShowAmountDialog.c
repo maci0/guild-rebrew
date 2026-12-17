@@ -1,12 +1,17 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-
+/* clang-format on */
 
 int d2_CreateWindow(int, int, int, int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 int main_RunFrameLoop(void*, int);
 void d2_CloseWindow(int);
 

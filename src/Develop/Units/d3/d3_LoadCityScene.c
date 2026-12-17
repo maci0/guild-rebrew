@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 int sprintf(char*, const char*, ...);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
 
 /* ADDRESS: GOLDDE 0x004fb840 */

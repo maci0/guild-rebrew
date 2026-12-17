@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <stdio.h>
+/* clang-format on */
 
 /* SIZE 0x10 */
 typedef struct {
@@ -20,7 +22,21 @@ char d3_ParseGuid(const char* s, Guid* g)
 
 	r = 0;
 	if (s != 0 && *s != 0 && g != 0) {
-		sscanf(s, "%08x-%04x-%04x-%02x%02x%02x%02x%02x%02x%02x%02x", &d1, &d2, &d3, &b[0], &b[1], &b[2], &b[3], &b[4], &b[5], &b[6], &b[7]);
+		sscanf(
+			s,
+			"%08x-%04x-%04x-%02x%02x%02x%02x%02x%02x%02x%02x",
+			&d1,
+			&d2,
+			&d3,
+			&b[0],
+			&b[1],
+			&b[2],
+			&b[3],
+			&b[4],
+			&b[5],
+			&b[6],
+			&b[7]
+		);
 		g->d1 = d1;
 		g->d2 = d2;
 		g->d3 = d3;
@@ -50,7 +66,21 @@ char d3_ParseGuid(const char* str, Guid* out_guid)
 
 	ok = 0;
 	if (str != 0 && *str != 0 && out_guid != 0) {
-		n = sscanf(str, "%08x-%04x-%04x-%02x%02x%02x%02x%02x%02x%02x%02x", &d1, &d2, &d3, &b[0], &b[1], &b[2], &b[3], &b[4], &b[5], &b[6], &b[7]);
+		n = sscanf(
+			str,
+			"%08x-%04x-%04x-%02x%02x%02x%02x%02x%02x%02x%02x",
+			&d1,
+			&d2,
+			&d3,
+			&b[0],
+			&b[1],
+			&b[2],
+			&b[3],
+			&b[4],
+			&b[5],
+			&b[6],
+			&b[7]
+		);
 		out_guid->d1 = d1;
 		out_guid->d2 = d2;
 		out_guid->d3 = d3;

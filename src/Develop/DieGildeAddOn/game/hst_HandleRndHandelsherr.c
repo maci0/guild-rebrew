@@ -1,5 +1,7 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	unsigned short id;
 	char pad0[2];
@@ -15,13 +17,13 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
-
 Rec21c* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 int atoi(char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int);
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049de80 */
@@ -61,6 +63,7 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 		int dst;
 
 		dst = (int) buf;
+		/* clang-format off */
 		__asm {
 		mov edi, dst
 		mov ebx, n
@@ -78,6 +81,7 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 		add ecx, ebx
 		rep stosb
 		}
+		/* clang-format on */
 	}
 	{
 		int p;
@@ -93,16 +97,16 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 		goto send;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Rec21c*)gm_EntitySlotTable)[i].cls >= 0x13 && ((Rec21c*)gm_EntitySlotTable)[i].cls <= 0x45
-		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x1f || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x21)
-		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x28 || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x2d)
-		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x34 || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x39)
-		    && gm_IsSlotActivePerson(i) != 0) {
+		if (((Rec21c*) gm_EntitySlotTable)[i].cls >= 0x13 && ((Rec21c*) gm_EntitySlotTable)[i].cls <= 0x45 &&
+			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x1f || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x21) &&
+			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x28 || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x2d) &&
+			(((Rec21c*) gm_EntitySlotTable)[i].cls < 0x34 || ((Rec21c*) gm_EntitySlotTable)[i].cls > 0x39) &&
+			gm_IsSlotActivePerson(i) != 0) {
 			v = gm_CalcPersonWealth(i);
-			if (v > score[4] && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[i].key) != 0) {
+			if (v > score[4] && hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[i].key) != 0) {
 				score[4] = v;
 				found |= 1;
-				ids[4] = ((Rec21c*)gm_EntitySlotTable)[i].id;
+				ids[4] = ((Rec21c*) gm_EntitySlotTable)[i].id;
 				for (k = 3; k >= 0; k--) {
 					if (score[k + 1] > score[k]) {
 						t = score[k];
@@ -119,7 +123,7 @@ int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* ou
 	if (found == 0) {
 		return 0;
 	}
-	r = &((Rec21c*)gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
+	r = &((Rec21c*) gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
 	if (mode == 0) {
 		pairs[idx * 2 + 1] = r->key;
 	}

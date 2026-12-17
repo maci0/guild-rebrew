@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int g_14ad250;
 extern int g_14ad260;
 extern int g_14a5550;
@@ -20,17 +22,20 @@ void d2_RunRathausMenu(void)
 	while (main_RunFrameLoop((void*) d2_RunRathausMenu, 0x67fff) != 0) {
 		if (d2_IsTutorialActionAllowed(0x200) == 1) {
 			kauf = RegisterStatusText("contact_GEB_KAUFEN", g_14ad250, 0x10);
-		} else {
+		}
+		else {
 			kauf = 0;
 		}
 		if (d2_IsTutorialActionAllowed(0x400) == 1) {
 			tages = RegisterStatusText("contact_TAGESORDNUNG", g_14ad260, 0x16);
-		} else {
+		}
+		else {
 			tages = 0;
 		}
 		if (d2_IsTutorialActionAllowed(0x800) == 1) {
 			amt = RegisterStatusText("contact_AMT_INFO", g_14a5550, 0x16);
-		} else {
+		}
+		else {
 			amt = 0;
 		}
 		if (gm_AllEntitiesControllable != 0 && io_LastKeyScancode == 0x14) {
@@ -39,9 +44,11 @@ void d2_RunRathausMenu(void)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == kauf) {
 				d2_OpenRathausGebInfo();
-			} else if (sv_ClickedObjekt == tages) {
+			}
+			else if (sv_ClickedObjekt == tages) {
 				d2_OpenTagesordnungDialog();
-			} else if (sv_ClickedObjekt == amt) {
+			}
+			else if (sv_ClickedObjekt == amt) {
 				d2_RunAmtCandidatesMenu();
 			}
 		}

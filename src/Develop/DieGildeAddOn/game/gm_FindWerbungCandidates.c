@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005b4140 */
 void gm_FindWerbungCandidates(char* e, int* count, int* out)
@@ -12,14 +13,15 @@ void gm_FindWerbungCandidates(char* e, int* count, int* out)
 	type = (e[9] != 0 ? -1 : 0) + 0xc0540a;
 	*count = gm_FindSimilarEntities(e, 9, type, 0, 100.0f, ids);
 	for (i = 0; i < *count; i++) {
-		out[i] = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[ids[i]].entity_id;
+		out[i] = *&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[ids[i]].entity_id;
 	}
 }
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	char* e;
 	int btn;
 	char pad8[8];
@@ -33,8 +35,10 @@ typedef struct
 /* SIZE 0x38 */
 
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_privillegien_werbung1[22];
 
 int d2_LoadForm(int, int, char*);
@@ -78,11 +82,19 @@ int d2_RunWerbungSelectDialog(char* a0)
 		items[i].e = gm_LookupEntityRecordById(ids[i]);
 		items[i].flag = 1;
 		d2_BuildPersonStatusDesc(&items[i]);
-		items[i].val = gm_CalcWerbungSteps((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, *(int*) (items[i].e + 4));
+		items[i].val = gm_CalcWerbungSteps(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id,
+			*(int*) (items[i].e + 4)
+		);
 		io_FormatTextBuffer(buf, 0x1ce4, items[i].val);
 		d2_DrawPersonCard(items[i].x, items[i].y, d2_CurrentWindowId, 0x56, &items[i], 1);
-		d2_ShowCenteredText((int) buf, items[i].x + *(short*) (d2_FileObjTable + 0x1ebd8) / 2,
-		             *(short*) (d2_FileObjTable + 0x1ebda) + items[i].y + 0x2b, 0xca, 0x56);
+		d2_ShowCenteredText(
+			(int) buf,
+			items[i].x + *(short*) (d2_FileObjTable + 0x1ebd8) / 2,
+			*(short*) (d2_FileObjTable + 0x1ebda) + items[i].y + 0x2b,
+			0xca,
+			0x56
+		);
 	}
 	d2_DialogButtonAction = -1;
 	do {

@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ad118;
 extern int g_14ad168;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
@@ -37,11 +41,14 @@ void d2_RunWachstubeMenu(char* e)
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (sv_SelectedBuilding + 0x14));
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == ausruesten) {
+			}
+			else if (sv_ClickedObjekt == ausruesten) {
 				d2_RunEquipmentDialog(e);
-			} else if (sv_ClickedObjekt == regen) {
+			}
+			else if (sv_ClickedObjekt == regen) {
 				d2_RunWorkerTrainingDialog(e);
 			}
 		}

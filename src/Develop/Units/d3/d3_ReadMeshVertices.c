@@ -1,12 +1,13 @@
 /* SIZE 0x18 */
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 typedef struct Vert {
 	float x;
 	float y;
 	float z;
 	float rest[3];
 } Vert;
-
 
 /* ADDRESS: GOLDDE 0x00443d10 */
 void d3_ReadMeshVertices(void* r, char* o)

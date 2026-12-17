@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	char pad0[0x18];
 	int x18;
 	int x1c;
@@ -11,8 +12,7 @@ typedef struct
 } Ctl;
 /* SIZE 0x2f4 */
 
-typedef struct
-{
+typedef struct {
 	int x;
 	int y;
 	unsigned short* obj;
@@ -32,7 +32,9 @@ extern char* g_14abbb0;
 char* he_StartHandlungSearch(int, int, int, int, int);
 void d2_SetLabelText(int, char*);
 void gm_FormatEntityTitleAndName(int, int, int, char*);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
@@ -41,7 +43,7 @@ typedef struct D2_CONTROL_TL {
 	char pad18[0x5c - 0x18];
 	int value_06c;
 	char pad60[0x2e8 - 0x60];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDE 0x005984e0 */

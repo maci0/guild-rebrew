@@ -21,25 +21,31 @@ float gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 
 	if (level < 4 && level > 0) {
 		/* in range */
-	} else if (level >= 4) {
+	}
+	else if (level >= 4) {
 		level = 4;
-	} else {
+	}
+	else {
 		level = 0;
 	}
 	k = level + 1;
 	if (percent < 100 && percent > 0) {
 		pc = percent;
-	} else if (percent >= 100) {
+	}
+	else if (percent >= 100) {
 		pc = 100;
-	} else {
+	}
+	else {
 		pc = 0;
 	}
 	percent_term = pc * 0.25f + 25.0f;
 	if (count < 3 && count > 1) {
 		/* in range */
-	} else if (count >= 3) {
+	}
+	else if (count >= 3) {
 		count = 3;
-	} else {
+	}
+	else {
 		count = 1;
 	}
 	step = k * percent_term;

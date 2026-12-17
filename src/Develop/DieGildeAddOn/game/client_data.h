@@ -1,12 +1,16 @@
 #ifndef CLIENT_DATA_H
 #define CLIENT_DATA_H
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
+/* clang-format on */
 
 /* Client data views; declarations allocate no storage. */
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #elif !defined(REBREW_SERVER)
 /* Client-only storage (TL/GOLDDE); server.dll has no d2_Windows. */
 extern Win_1015f40 d2_Windows[0x60];

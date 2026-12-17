@@ -1,11 +1,11 @@
+/* clang-format off */
 #include "client_table_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
-
-
 
 /* Attested name: hst_ParseContext (log strings at HST_BAD_CONTEXT, HST_WRONG_GROUP, HST_BAD_SLOT) */
 #if defined(REBREW_GOLDDE)
@@ -40,16 +40,20 @@ int hst_ParseContext(char* text, int* arg, int* out)
 
 	id = -1;
 	sel = 4;
-	if (text == 0)
+	if (text == 0) {
 		return 0;
-	if (arg == 0)
+	}
+	if (arg == 0) {
 		return 0;
+	}
 	for (i = 0, t = (char*) HST_SELECTOR_NAMES; (int) t < HST_SELECTOR_END; t += 5, i++) {
-		if (*(int*) text == *(int*) t)
+		if (*(int*) text == *(int*) t) {
 			sel = i;
+		}
 	}
 	n = 0x100;
 	p = buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -67,12 +71,14 @@ int hst_ParseContext(char* text, int* arg, int* out)
 		add ecx, ebx
 		rep stosb
 	}
-	if (sel == 4)
-		goto lookup;
-	if (out == 0)
+	/* clang-format on */
+	if (sel == 4) goto lookup;
+	if (out == 0) {
 		goto wrong_group;
-	if (*out == 0)
+	}
+	if (*out == 0) {
 		goto wrong_group;
+	}
 	buf[0] = text[5];
 	id = atoi(buf);
 	text += 6;
@@ -83,30 +89,35 @@ int hst_ParseContext(char* text, int* arg, int* out)
 lookup:
 	if (sel == 1) {
 		index = out[id * 2 + 2];
-	} else {
+	}
+	else {
 		text += 1;
 		index = 0;
 		for (t = hst_ContextNames[0]; (int) t < (int) (hst_ContextNames + 15); t += 0x40, index++) {
-			if (memcmp(text, t, strlen(t)) == 0)
+			if (memcmp(text, t, strlen(t)) == 0) {
 				break;
+			}
 		}
 		if ((int) t >= (int) (hst_ContextNames + 15)) {
 			p = (char*) HST_BAD_CONTEXT;
 			goto error;
 		}
 		text += strlen(t);
-		if (sel == 0)
+		if (sel == 0) {
 			out[id * 2 + 2] = index;
+		}
 	}
 	if (index >= 0xf) {
 		p = (char*) HST_BAD_CONTEXT;
 		goto error;
 	}
 	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);
-	if (index != 0)
+	if (index != 0) {
 		return index;
-	if (out != 0)
+	}
+	if (out != 0) {
 		*out = index;
+	}
 	return 0;
 wrong_group:
 	p = (char*) HST_WRONG_GROUP;

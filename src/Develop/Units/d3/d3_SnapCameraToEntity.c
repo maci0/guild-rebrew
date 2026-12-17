@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
 /* SIZE 0xc */
 typedef struct {
@@ -43,11 +45,15 @@ typedef struct House {
 } House;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern float d3_UnitAxisVectors[3];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 
@@ -60,7 +66,9 @@ void d3_TransformPoint(char* src, char* pos, Vec3* out);
 void d3_FreeObjectAnimation(View* v);
 void d3_SetNodePosition(View* v, Vec3* p);
 void d3_SetObjectRotation(View* v, Vec3* r);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00515c40 */
 void d3_SnapCameraToEntity(Ent* entity)
@@ -85,9 +93,9 @@ void d3_SnapCameraToEntity(Ent* entity)
 	obj = entity->obj;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 #ifdef REBREW_GOLD
-	d3_TransposeMatrix4x4((int*) ((View*)d3_ActiveCamera)->mat, (int*) m);
+	d3_TransposeMatrix4x4((int*) ((View*) d3_ActiveCamera)->mat, (int*) m);
 #else
-	D3DXMatrixTranspose(m, ((View*)d3_ActiveCamera)->mat);
+	D3DXMatrixTranspose(m, ((View*) d3_ActiveCamera)->mat);
 #endif
 	a = d3_UnitAxisVectors[0] * -600.0f;
 	b = d3_UnitAxisVectors[1] * -600.0f;
@@ -106,10 +114,10 @@ void d3_SnapCameraToEntity(Ent* entity)
 	r = off.y / ((hi - lo) * 0.5f + d.y);
 	q.x = (q.x - (r * off.x - off.x * 1.8));
 	q.z = (q.z - (r * off.z - off.z * 1.8));
-	*(int*) &rot.x = *(int*) &((View*)d3_ActiveCamera)->rot.x;
-	*(int*) &rot.y = *(int*) &((View*)d3_ActiveCamera)->rot.y;
-	*(int*) &rot.z = *(int*) &((View*)d3_ActiveCamera)->rot.z;
-	d3_FreeObjectAnimation((View*)d3_ActiveCamera);
+	*(int*) &rot.x = *(int*) &((View*) d3_ActiveCamera)->rot.x;
+	*(int*) &rot.y = *(int*) &((View*) d3_ActiveCamera)->rot.y;
+	*(int*) &rot.z = *(int*) &((View*) d3_ActiveCamera)->rot.z;
+	d3_FreeObjectAnimation((View*) d3_ActiveCamera);
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h2 = d3_SampleAverageTerrainHeight((float*) &q);
@@ -120,9 +128,11 @@ void d3_SnapCameraToEntity(Ent* entity)
 	d3_SavedCameraPos[0] = q.x;
 	d3_SavedCameraPos[1] = q.y;
 	d3_SavedCameraPos[2] = q.z;
-	d3_SetNodePosition((View*)d3_ActiveCamera, (Vec3*) &q);
-	d3_SetObjectRotation((View*)d3_ActiveCamera, &rot);
-	s = (Save*) gm_GetEntityTableEntry((char*) (((House *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
+	d3_SetNodePosition((View*) d3_ActiveCamera, (Vec3*) &q);
+	d3_SetObjectRotation((View*) d3_ActiveCamera, &rot);
+	s = (Save*) gm_GetEntityTableEntry(
+		(char*) (((House*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
+	);
 	if (s != 0) {
 		*(int*) &s->pos.x = *(int*) &q.x;
 		*(int*) &s->pos.y = *(int*) &q.y;

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+/* clang-format on */
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -11,7 +13,9 @@ typedef struct Msg {
 /* SIZE 0x18 */
 
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00498570 */
 /* ADDRESS: GOLDDE 0x00486ff0 */
@@ -22,15 +26,17 @@ int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)
 	int x;
 	int r;
 
-	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 && ((int (*)(int* x, int* y, void* home, int a4))
-	    ai_FindMissingBuildingUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
+	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 &&
+		((int (*)(int* x, int* y, void* home, int a4))
+			 ai_FindMissingBuildingUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
 		b.type = 2;
 		b.a = x;
 		b.b = 1;
 		if (y != -1) {
 			a.type = 1;
 			a.a = y;
-		} else {
+		}
+		else {
 			a.type = 4;
 			a.a = *(int*) (*(char**) (e + 0x170) + 1);
 		}

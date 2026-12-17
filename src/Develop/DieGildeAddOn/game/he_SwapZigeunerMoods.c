@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x21c */
 struct house {
@@ -50,7 +52,8 @@ void he_SwapZigeunerMoods(struct house* a, struct house* b)
 	if (b == a) {
 		id = 0x41dd;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_02");
-	} else {
+	}
+	else {
 		id = 0x41dc;
 		strcpy(name, "_NACHRICHTEN_ZIGEUNER_01");
 	}

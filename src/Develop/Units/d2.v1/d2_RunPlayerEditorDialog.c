@@ -1,23 +1,28 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <windows.h>
 #include <string.h>
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
+/* clang-format on */
 extern char io_GameIniPath[];      /* ini file path */
-extern char d2_PlayerFirstName[];      /* first name buffer (0x20) */
-extern char d2_PlayerFamilyName[];      /* family name buffer (0x20) */
-extern char io_LastKeyScancode;       /* last pressed key */
+extern char d2_PlayerFirstName[];  /* first name buffer (0x20) */
+extern char d2_PlayerFamilyName[]; /* family name buffer (0x20) */
+extern char io_LastKeyScancode;    /* last pressed key */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int* lb_LobbyPlayerList;        /* entity list head */
-extern int* d2_LobbyLocalPlayerEntry;        /* rejected entity */
+/* clang-format on */
+extern int* lb_LobbyPlayerList;       /* entity list head */
+extern int* d2_LobbyLocalPlayerEntry; /* rejected entity */
 extern int* tp_d3_SceneState;
-extern char* tp_d2_HoveredControl;      /* element of the current player */
+extern char* tp_d2_HoveredControl; /* element of the current player */
 extern int d2_RadioGroupItems[];
 extern int g_102cbcc[];
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];
-extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
+extern unsigned char g_7e23e1;
+extern unsigned char g_7e23e2;
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
@@ -25,8 +30,10 @@ extern int g_14abe74;
 extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -47,7 +54,6 @@ void cm_StepCommandQueue(void);
 int main_RunFrameLoop(int (*)(void), int);
 char* itoa(int, char*, int);
 
-
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);
 int d2_ApplyElementEnabled(int, int);
@@ -56,27 +62,27 @@ void d2_FreeWindowSlot(int);
 #define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
 #define D2_DESTROY_FORM d2_FreeWindowSlot
 #define D2_WIN_WIDTH_VIEW(id) (*(short*) ((id) * 0x3c4 + (int) d2_WindowMetricsView))
-#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(idx)])
-#define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].resource_id)
-#define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_028)
-#define D2_CTL_V03C(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_02c)
-#define D2_CTL_DISABLED(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].hidden)
-#define D2_CTL_V058(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_048)
-#define D2_CTL_V060(idx) (*(int*)&((D2_CONTROL_GOLD*)d2_Controls)[(idx)].unk_050[0])
-#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].flags_1c0)
+#define D2_CTL_PTR(idx) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(idx)])
+#define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].resource_id)
+#define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].value_028)
+#define D2_CTL_V03C(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].value_02c)
+#define D2_CTL_DISABLED(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].hidden)
+#define D2_CTL_V058(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].value_048)
+#define D2_CTL_V060(idx) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(idx)].unk_050[0])
+#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].flags_1c0)
 #else
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
 #define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
 #define D2_DESTROY_FORM d2_DestroyForm
 #define D2_WIN_WIDTH_VIEW(id) (*(int*) ((id) * 0x3cc + (int) d2_WindowMetricsView))
-#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(idx)])
-#define D2_CTL_V008(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_008)
-#define D2_CTL_V038(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_038)
-#define D2_CTL_V03C(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_03c)
-#define D2_CTL_DISABLED(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].disabled)
-#define D2_CTL_V058(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_058)
-#define D2_CTL_V060(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_060)
-#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].flags_1d0)
+#define D2_CTL_PTR(idx) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(idx)])
+#define D2_CTL_V008(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].value_008)
+#define D2_CTL_V038(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].value_038)
+#define D2_CTL_V03C(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].value_03c)
+#define D2_CTL_DISABLED(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].disabled)
+#define D2_CTL_V058(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].value_058)
+#define D2_CTL_V060(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].value_060)
+#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_TL*) d2_Controls)[(idx)].flags_1d0)
 #endif
 
 /* Player name editor: loads the stored name, religion, sex and crest, lays out
@@ -149,7 +155,8 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	cols = (D2_WIN_WIDTH_VIEW(d2_CurrentWindowId) - 0x20) / 0x30;
 	group = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
-		ids[i] = d2_AddElementToWindow((i % cols) * 0x30 + 0x50, (i / cols) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
+		ids[i] =
+			d2_AddElementToWindow((i % cols) * 0x30 + 0x50, (i / cols) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
 		D2_CTL_V058(ids[i]) = 1;
 		D2_CTL_V038(ids[i]) = 0;
 		D2_CTL_V03C(ids[i]) = 0;
@@ -175,8 +182,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SelectRadioGroup(w24, d2_PlayerFaith & 0xff);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 8; i++) {
 		D2_CTL_DISABLED(ids[i]) = 0;
+	}
 	for (p = 1; p < 9; p++) {
 		ent = (int*) lb_LobbyPlayerList[p];
 		if (ent != 0) {
@@ -200,8 +208,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 				cm_StepCommandQueue();
 			}
 			lb_LobbyPlayerList = (int*) lb_GetPlayerList();
-			for (i = 0; i < 8; i++)
+			for (i = 0; i < 8; i++) {
 				D2_CTL_DISABLED(ids[i]) = 0;
+			}
 			for (p = 1; p < 9; p++) {
 				ent = (int*) lb_LobbyPlayerList[p];
 				if (ent != 0) {
@@ -215,10 +224,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 				}
 			}
 		}
-		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == elem6) || io_LastKeyScancode == 1) {
+		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == elem6) ||
+			io_LastKeyScancode == 1) {
 			if (sel == 0) {
 				d2_DialogCloseRequested = 1;
-			} else {
+			}
+			else {
 				sel = sel - 1;
 				redraw = 1;
 			}
@@ -226,15 +237,19 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		if (redraw) {
 			for (i = 0; i < 5; i++) {
 				int slot = d2_GetWindowListItem(h, 0, i);
-				if (i <= sel)
+				if (i <= sel) {
 					D2_SET_SLOT_VISIBILITY(slot, 1);
-				else
+				}
+				else {
 					D2_SET_SLOT_VISIBILITY(slot, 0);
+				}
 			}
-			if (sel == 0)
+			if (sel == 0) {
 				d2_SelectControl(first);
-			else if (sel == 1)
+			}
+			else if (sel == 1) {
 				d2_SelectControl(second);
+			}
 			redraw = 0;
 		}
 		if (sel == 0) {
@@ -304,12 +319,14 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		}
 		else if (sel == 5) {
 			d2_MenuPlayerSetup[0] = 0;
-			(*(char *)&g_7e23e1) = 0;
-			(*(char *)&g_7e23e2) = 0x12;
+			(*(char*) &g_7e23e1) = 0;
+			(*(char*) &g_7e23e2) = 0x12;
 			d2_PlayerCoatOfArms = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
+			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;
-			} else {
+			}
+			else {
 				result = 1;
 			}
 			d2_DialogCloseRequested = 1;

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Info {
 	int pad0[2];
 	unsigned char level;
@@ -35,7 +37,8 @@ int ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int unused4,
 	do {
 		if (d[i] >= 4) {
 			target = gm_LookupEntityRecordById(ids[i]);
-			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetRoleTemplate(target->f_166.u8, &info) && info.level >= 4) {
+			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetRoleTemplate(target->f_166.u8, &info) &&
+				info.level >= 4) {
 				out[0] = 7;
 				*(int*) (out + 4) = target->entity_id.s32;
 				return 1;

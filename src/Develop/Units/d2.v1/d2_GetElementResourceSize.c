@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Slot {
 	int id;
 	int used;
@@ -22,7 +24,6 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-
 char* d2_GetResourceData(int idx);
 
 /* ADDRESS: GOLDTL 0x00472050 */
@@ -34,7 +35,7 @@ int d2_GetElementResourceSize(int slot, int* w, int* h)
 	char* g;
 
 	if (slot != -1) {
-		s = &((Slot*)d2_Controls)[slot];
+		s = &((Slot*) d2_Controls)[slot];
 		if (s->type == 1 || s->type == 8 || s->type == 5) {
 			f = d2_GetResourceData(s->value);
 			if (f) {

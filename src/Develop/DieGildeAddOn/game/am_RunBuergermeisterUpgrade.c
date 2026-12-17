@@ -2,5 +2,5 @@
 /* ADDRESS: GOLD 0x0049dee0 */
 int am_RunBuergermeisterUpgrade(void)
 {
-    return 0;
+	return 0;
 }

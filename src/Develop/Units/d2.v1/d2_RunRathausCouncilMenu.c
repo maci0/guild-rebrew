@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad0[0xd];
 	unsigned char xd;
 	char pade[0x1ba];
@@ -8,10 +7,12 @@ typedef struct
 } Player;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 extern int g_14aa2f0;
 extern int g_14aa2f4;
@@ -55,7 +56,8 @@ void d2_RunRathausCouncilMenu(int building)
 			else {
 				e = 0;
 			}
-			if ((((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x1c8 & 0x4000) && ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].xd == 1 && d2_IsTutorialActionAllowed(0x2000) == 1) {
+			if ((((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x1c8 & 0x4000) &&
+				((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].xd == 1 && d2_IsTutorialActionAllowed(0x2000) == 1) {
 				d = RegisterStatusText(s_6aaedc, g_14ad248, 0x16);
 			}
 			else {

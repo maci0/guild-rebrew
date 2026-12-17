@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float flt_1_0;
 
 float gm_GetSeasonPrice(int, unsigned char);
@@ -11,6 +13,11 @@ void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 {
 	float v;
 
-	v = gm_GetSeasonPrice(0x2b7, (*(char*)&gm_ActiveTownIndex));
-	cm_RequestTransferCurrencyNoKill(e->entity_id.s32, -1, (*(char*)&gm_ActiveTownIndex), ((gm_RandomFloat01() * 2.0 + flt_1_0) * v));
+	v = gm_GetSeasonPrice(0x2b7, (*(char*) &gm_ActiveTownIndex));
+	cm_RequestTransferCurrencyNoKill(
+		e->entity_id.s32,
+		-1,
+		(*(char*) &gm_ActiveTownIndex),
+		((gm_RandomFloat01() * 2.0 + flt_1_0) * v)
+	);
 }

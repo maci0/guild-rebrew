@@ -16,14 +16,17 @@ struct anim_406410 {
 	unsigned int flags;
 };
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 void d3_SetAnimFrame(int object, char* animState, int index);
 int d3_GetContextIndex(char* p);
 void d3_SelectSceneContext(int a, int b);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004055b0 */
 void ch_RunAnimationEvent(char* ev)
@@ -41,7 +44,8 @@ void ch_RunAnimationEvent(char* ev)
 				*(struct anim_406410**) (obj + 0x70) = a;
 				*(struct anim_406410**) (obj + 0x74) = a;
 				((void (*)(int h, struct anim_406410* a, int n)) d3_SetAnimFrame)(*(int*) (obj + 0x34), a, -1);
-			} else {
+			}
+			else {
 				a = ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
 				*(struct anim_406410**) (obj + 0x70) = a;
 				*(struct anim_406410**) (obj + 0x74) = a;
@@ -52,7 +56,8 @@ void ch_RunAnimationEvent(char* ev)
 			(*(struct anim_406410**) (obj + 0x70))->flags &= ~3;
 			(*(struct anim_406410**) (obj + 0x70))->looping = 1;
 		}
-	} else if (ch_FinishAnimation(ev) == -1) {
+	}
+	else if (ch_FinishAnimation(ev) == -1) {
 		saved = d3_CurrentContextIndex;
 		d3_SelectSceneContext(d3_GetContextIndex(*(char**) (obj + 0x88)), 1);
 		*(short*) (*(char**) (ev + 0x14) + 0x8c) |= 0x10;

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int a;
 	float b;
 	int c;
@@ -11,7 +12,9 @@ extern float flt_0_0;
 
 int gm_GetKindRecord(int k, S0c* s);
 unsigned short gm_RandomMod(unsigned short n);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 void cm_AppendPacketFieldDelta(int a, int b, int c, int* v);
 void cm_RequestChangeAttribute(void);
 

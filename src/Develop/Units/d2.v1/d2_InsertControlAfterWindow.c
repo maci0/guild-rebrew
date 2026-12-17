@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "d2_capacity.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 typedef struct Slot {
 	int id;
@@ -30,8 +32,10 @@ typedef struct Slot {
 extern void** d2_ZOrderStack;
 extern char s_67d59c[];
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* GOLDDE native has no bound test before either memmove (0x462bf7). */
 #if defined(REBREW_GOLDDE)
@@ -47,27 +51,37 @@ void d2_InsertControlAfterWindow(int slot, char* parent)
 	Slot* p;
 
 	for (i = 0; i < d2_ELEMENT_CAPACITY - 1; i++) {
-		if (((Slot**)d2_ZOrderStack)[i] == (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot]) {
+		if (((Slot**) d2_ZOrderStack)[i] == (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot]) {
 			if (i == d2_ELEMENT_CAPACITY - 1) {
-				((Slot**)d2_ZOrderStack)[d2_ELEMENT_CAPACITY - 1] = 0;
-			} else if (MOVE_BOUND_CHECK) {
-				memmove(&((Slot**)d2_ZOrderStack)[i], &((Slot**)d2_ZOrderStack)[i + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - i * 4);
+				((Slot**) d2_ZOrderStack)[d2_ELEMENT_CAPACITY - 1] = 0;
+			}
+			else if (MOVE_BOUND_CHECK) {
+				memmove(
+					&((Slot**) d2_ZOrderStack)[i],
+					&((Slot**) d2_ZOrderStack)[i + 1],
+					(d2_ELEMENT_CAPACITY - 2) * 4 - i * 4
+				);
 			}
 			break;
 		}
 	}
 	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
-		p = ((Slot**)d2_ZOrderStack)[i];
+		p = ((Slot**) d2_ZOrderStack)[i];
 		if (p && ((p->link == parent && p->type != 0x40) || p->id == *(int*) (parent + 0x27c))) {
 			break;
 		}
 	}
 	if (i >= 0) {
 		if (MOVE_BOUND_CHECK) {
-			memmove(&((Slot**)d2_ZOrderStack)[i + 2], &((Slot**)d2_ZOrderStack)[i + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - i * 4);
+			memmove(
+				&((Slot**) d2_ZOrderStack)[i + 2],
+				&((Slot**) d2_ZOrderStack)[i + 1],
+				(d2_ELEMENT_CAPACITY - 2) * 4 - i * 4
+			);
 		}
-		((Slot**)d2_ZOrderStack)[i + 1] = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
-	} else {
+		((Slot**) d2_ZOrderStack)[i + 1] = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
+	}
+	else {
 		ReportClientMessage(s_67d59c);
 	}
 }

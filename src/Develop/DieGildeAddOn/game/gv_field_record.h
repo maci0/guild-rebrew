@@ -5,27 +5,27 @@
 #pragma pack(push, 1)
 /* SIZE 0x24 */
 typedef struct GV_FIELD_RECORD {
-    int f_0; /* +0x000 */
-    int f_4; /* +0x004 */
-    union { /* +0x008 */
-        char *p;
-        void *vp;
-    } f_8;
-    union { /* +0x00c */
-        char *p;
-        void *vp;
-    } f_c;
-    union { /* +0x010 */
-        char *p;
-        void *vp;
-    } f_10;
-    void *f_14; /* +0x014 */
-    char f_18; /* +0x018 */
-    char f_19; /* +0x019 */
-    char f_1a; /* +0x01a */
-    char f_1b; /* +0x01b */
-    void *f_1c; /* +0x01c */
-    void *f_20; /* +0x020 */
+	int f_0; /* +0x000 */
+	int f_4; /* +0x004 */
+	union {  /* +0x008 */
+		char* p;
+		void* vp;
+	} f_8;
+	union { /* +0x00c */
+		char* p;
+		void* vp;
+	} f_c;
+	union { /* +0x010 */
+		char* p;
+		void* vp;
+	} f_10;
+	void* f_14; /* +0x014 */
+	char f_18;  /* +0x018 */
+	char f_19;  /* +0x019 */
+	char f_1a;  /* +0x01a */
+	char f_1b;  /* +0x01b */
+	void* f_1c; /* +0x01c */
+	void* f_20; /* +0x020 */
 } GV_FIELD_RECORD;
 #pragma pack(pop)
 

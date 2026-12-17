@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+/* clang-format on */
 typedef struct {
 
 	int tag;
@@ -11,7 +13,9 @@ typedef struct {
 	int x14;
 } Msg18F;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int ahm_FindRecipeSlot(void* p, int id);
 int cm_RequestAhmCommand(void* m);
@@ -39,7 +43,8 @@ int ahm_RequestRecipeSlotFraction(void* obj, int id, float fraction)
 		clamped = positive ? fraction : 0.0f;
 		if (clamped < 1.0f) {
 			m.f = positive ? fraction : 0.0f;
-		} else {
+		}
+		else {
 			m.f = 1.0f;
 		}
 	}

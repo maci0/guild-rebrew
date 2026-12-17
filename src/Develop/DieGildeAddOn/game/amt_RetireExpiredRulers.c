@@ -1,12 +1,18 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int amt_FindOfficeSlotByType(int, void*);
 unsigned short* gm_LookupEntityRecordById(int);
 int* gm_LookupHistoricalEntry(int, int*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
@@ -16,7 +22,6 @@ struct HISTORICAL_OFFICE_SLOT {
 	int pad[4];
 };
 /* SIZE 0x18 */
-
 
 /* ADDRESS: GOLD 0x004ace40 */
 /* ADDRESS: GOLDTL 0x004acf60 */
@@ -33,11 +38,13 @@ void amt_RetireExpiredRulers(void)
 	int lim;
 	int i;
 
-	lim = (*(int*)&gm_GameTime) + 0x578;
-	if (amt_FindOfficeSlotByType(0x26, &a) == 0)
+	lim = (*(int*) &gm_GameTime) + 0x578;
+	if (amt_FindOfficeSlotByType(0x26, &a) == 0) {
 		return;
-	if (amt_FindOfficeSlotByType(0x27, &b) == 0)
+	}
+	if (amt_FindOfficeSlotByType(0x27, &b) == 0) {
 		return;
+	}
 	e1 = gm_LookupEntityRecordById(a.id);
 	e2 = gm_LookupEntityRecordById(b.id);
 	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
@@ -48,8 +55,16 @@ void amt_RetireExpiredRulers(void)
 			if (e1 != 0) {
 				io_FormatTextBuffer(buf, 0x42b2, *e1);
 				for (i = 0; i < 768; i++) {
-					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7)
-						he_PostEntityMessage(*(int*) (gm_EntitySlotTable + i * 540 + 4), -1, buf, 0, 0x602, "_NACHRICHTEN_NEU_00");
+					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7) {
+						he_PostEntityMessage(
+							*(int*) (gm_EntitySlotTable + i * 540 + 4),
+							-1,
+							buf,
+							0,
+							0x602,
+							"_NACHRICHTEN_NEU_00"
+						);
+					}
 				}
 			}
 		}
@@ -62,8 +77,16 @@ void amt_RetireExpiredRulers(void)
 			if (e2 != 0) {
 				io_FormatTextBuffer(buf, 0x42b4, *e2);
 				for (i = 0; i < 768; i++) {
-					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7)
-						he_PostEntityMessage(*(int*) (gm_EntitySlotTable + i * 540 + 4), -1, buf, 0, 0x602, "_NACHRICHTEN_NEU_02");
+					if (gm_EntitySlotTable[i * 540 + 2] == 6 || gm_EntitySlotTable[i * 540 + 2] == 7) {
+						he_PostEntityMessage(
+							*(int*) (gm_EntitySlotTable + i * 540 + 4),
+							-1,
+							buf,
+							0,
+							0x602,
+							"_NACHRICHTEN_NEU_02"
+						);
+					}
 				}
 			}
 		}

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_resources.h"
+/* clang-format on */
 /* ADDRESS: GOLD 0x00460dd0 */
 void d3_PropagateTextureAliasState(SCENE_RESOURCE* obj)
 {
@@ -8,11 +10,12 @@ void d3_PropagateTextureAliasState(SCENE_RESOURCE* obj)
 	int idx;
 	SCENE_RESOURCE* p;
 
-	if ((obj->flags & 2) != 0 || obj->name[0] == 0x2a)
+	if ((obj->flags & 2) != 0 || obj->name[0] == 0x2a) {
 		return;
+	}
 	base = d3_TextureBank;
 	n = d3_TextureBankCount;
-	idx = ((char*)obj - (char*)base) >> 7;
+	idx = ((char*) obj - (char*) base) >> 7;
 	i = 0;
 	if (n > 0) {
 		p = base;

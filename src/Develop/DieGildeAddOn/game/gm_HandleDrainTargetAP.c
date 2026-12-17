@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -14,8 +16,10 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 extern char s_6acd74[];
 extern char s_6a59fc[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 unsigned char* gm_LookupEntityRecordById(int);
 int cm_RequestChangeBits(int, int, int, int, int);
@@ -100,8 +104,15 @@ int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 					while (cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
-					io_FormatTextBuffer(text, 0x1dd9, *(unsigned short*) o, *(unsigned short*) o, 3,
-						*(unsigned short*) o, 3);
+					io_FormatTextBuffer(
+						text,
+						0x1dd9,
+						*(unsigned short*) o,
+						*(unsigned short*) o,
+						3,
+						*(unsigned short*) o,
+						3
+					);
 					d2_ShowModalMessageBox(text, 0);
 					if (o[2] == 6 || o[2] == 7) {
 						io_FormatTextBuffer(text, 0x1dda, *(unsigned short*) actor, 3);
@@ -110,7 +121,8 @@ int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 					d2_DialogCloseRequested = 1;
 					result = 0x81;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

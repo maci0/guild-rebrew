@@ -1,7 +1,9 @@
 /* The squared distance goes through dx/dy/dz statements; written as one */
 /* expression c2 orders the CSE'd differences y before x. */
 
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 typedef struct D3_SPHERE_VEC4 {
 	float x;
@@ -26,7 +28,7 @@ typedef struct D3_BOUNDING_API {
 #else
 	char pad0[0x1f0];
 #endif
-	D3_BOUNDING_CORNER*(* query)(D3_BOUNDING_OBJ* o, void* ctx, char* data);
+	D3_BOUNDING_CORNER* (*query)(D3_BOUNDING_OBJ* o, void* ctx, char* data);
 } D3_BOUNDING_API;
 
 typedef struct D3_BOUNDING_CTX {
@@ -149,7 +151,7 @@ char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* o
 		}
 		ctx = o->ctx;
 		if (ctx != 0 && ctx->api != 0) {
-			d3_UpdateObjectCameraTransform(o, (int)arg, 0);
+			d3_UpdateObjectCameraTransform(o, (int) arg, 0);
 			b = ctx->api->query(o, ctx, o->ov + 0x48);
 			if (b != 0) {
 				c.x = b->x;

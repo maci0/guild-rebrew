@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int n);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_HasActiveSpecialObject(char* rec, int mode);
@@ -24,8 +26,8 @@ int gm_HandleMsg3bReduceSkill(unsigned short* param)
 	if (rec == 0) {
 		return 1;
 	}
-	v = *(unsigned char*) (((char *) rec) + id + 0x80);
-	if (gm_HasActiveSpecialObject((char *) rec, 0x290) != 0) {
+	v = *(unsigned char*) (((char*) rec) + id + 0x80);
+	if (gm_HasActiveSpecialObject((char*) rec, 0x290) != 0) {
 		return 0x400;
 	}
 	if (v <= 0) {
@@ -33,12 +35,12 @@ int gm_HandleMsg3bReduceSkill(unsigned short* param)
 	}
 	if (v < (gm_RandomMod(0xc) & 0xffff) + 6) {
 		n = v;
-	} else {
+	}
+	else {
 		n = (gm_RandomMod(0xc) & 0xffff) + 6;
 	}
 	cm_RequestModifyEntityLevel(rec->entity_id.s32, id, -((char) n));
 	io_FormatTextBuffer(buf, param[2] + 0x12e7, id + 0x16b7);
-	he_PostEntityMessage(rec->entity_id.s32, rec->entity_id.s32, buf,
-		(strlen(buf) > 0x100), 0x603, 0);
+	he_PostEntityMessage(rec->entity_id.s32, rec->entity_id.s32, buf, (strlen(buf) > 0x100), 0x603, 0);
 	return 0;
 }

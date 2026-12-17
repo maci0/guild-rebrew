@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
+/* clang-format on */
 
 extern void* vfs_RootDir;
 
@@ -142,6 +144,7 @@ void d3_AddFLChunk(char* name, char flag)
 	strcpy(pfad, name);
 	block_dst = &info;
 	block_count = sizeof(info);
+	/* clang-format off */
 	__asm {
         mov edi, block_dst
         mov ebx, block_count
@@ -159,6 +162,7 @@ void d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep stosb
     }
+	/* clang-format on */
 	stream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (stream == 0) {
 		return;
@@ -183,7 +187,8 @@ void d3_AddFLChunk(char* name, char flag)
 						material = info.pol[k].idx[n];
 						if (material == j) {
 							material = i;
-						} else if (material > j) {
+						}
+						else if (material > j) {
 							material--;
 						}
 						info.pol[k].idx[n] = material;
@@ -230,8 +235,9 @@ void d3_AddFLChunk(char* name, char flag)
 				marker[i] = 1;
 			}
 		}
-	block_dst = marker;
-	block_count = info.anzahl_mat;
+		block_dst = marker;
+		block_count = info.anzahl_mat;
+		/* clang-format off */
 	__asm {
         mov edi, block_dst
         mov ebx, block_count
@@ -249,7 +255,9 @@ void d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep stosb
     }
-		for (i = 0; i < info.anzahl_pol; i++) {
+		/* clang-format on */
+		for (i = 0; i < info.anzahl_pol; i++)
+		{
 			material = info.pol[i].material;
 			if (material >= 0) {
 				marker[material] = 1;
@@ -277,6 +285,7 @@ void d3_AddFLChunk(char* name, char flag)
 	block_dst = obj->pol;
 	block_src = info.pol;
 	block_count = info.anzahl_pol * sizeof(FL_POL);
+	/* clang-format off */
 	__asm {
         mov edi, block_dst
         mov esi, block_src
@@ -294,11 +303,13 @@ void d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep movsb
     }
+	/* clang-format on */
 	marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
 	tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
 	block_dst = tmpmat;
 	block_src = info.mat;
 	block_count = info.anzahl_mat * sizeof(FL_MAT);
+	/* clang-format off */
 	__asm {
         mov edi, block_dst
         mov esi, block_src
@@ -316,6 +327,7 @@ void d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep movsb
     }
+	/* clang-format on */
 	dstoff = 0;
 	newcount = 0;
 	for (i = 0; i < obj->anzahl_pol; i++) {
@@ -332,9 +344,10 @@ void d3_AddFLChunk(char* name, char flag)
 				obj->pol[n].material = newcount;
 			}
 		}
-	block_dst = (char*) info.mat + dstoff;
-	block_src = &tmpmat[material];
-	block_count = sizeof(FL_MAT);
+		block_dst = (char*) info.mat + dstoff;
+		block_src = &tmpmat[material];
+		block_count = sizeof(FL_MAT);
+		/* clang-format off */
 	__asm {
         mov edi, block_dst
         mov esi, block_src
@@ -352,6 +365,7 @@ void d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep movsb
     }
+		/* clang-format on */
 		dstoff += sizeof(FL_MAT);
 		newcount++;
 	}
@@ -368,7 +382,8 @@ void d3_AddFLChunk(char* name, char flag)
 			x1 = pol->ecke[n][0] * mat->f_cc + 0.5f - mat->f_cc * 0.5f;
 			z1 = pol->ecke[n][1] * mat->f_d0 + 0.5f - mat->f_d0 * 0.5f;
 			pol->ecke[n][0] = (float) cos(mat->winkel) * x1 - (float) sin(mat->winkel) * z1 + mat->f_d4;
-			pol->ecke[n][1] = (float) cos(mat->winkel + 3.1415927f) * z1 + (float) sin(mat->winkel + 3.1415927f) * x1 + mat->f_d8;
+			pol->ecke[n][1] =
+				(float) cos(mat->winkel + 3.1415927f) * z1 + (float) sin(mat->winkel + 3.1415927f) * x1 + mat->f_d8;
 		}
 	}
 	obj->anzahl_mat = info.anzahl_mat;
@@ -410,10 +425,12 @@ void d3_AddFLChunk(char* name, char flag)
 		vfs_WriteVec3(stream, pol->normal);
 		if (obj->anzahl_mat > 0xfe) {
 			vfs_WriteInt(stream, pol->material);
-		} else {
+		}
+		else {
 			if (pol->material == -1) {
 				vfs_WriteByte(stream, 0xff);
-			} else {
+			}
+			else {
 				vfs_WriteByte(stream, pol->material);
 			}
 		}

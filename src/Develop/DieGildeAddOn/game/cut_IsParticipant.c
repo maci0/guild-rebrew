@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-
-
+/* clang-format on */
 
 void* gm_LookupEntityRecordById(int);
 

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_input.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00410450 */
 int io_AcquireMouse(int enable)
@@ -19,7 +21,8 @@ int io_AcquireMouse(int enable)
 		if (obj->vtbl->Acquire(obj) < 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		obj->vtbl->Unacquire(obj);
 	}
 	return 1;

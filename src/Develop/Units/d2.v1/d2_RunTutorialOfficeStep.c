@@ -1,5 +1,7 @@
 extern char gm_EntitySlotTable[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
+/* clang-format on */
 
 void amt_TriggerOfficeActionByType(int);
 int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
@@ -21,7 +23,9 @@ void d2_RunTutorialOfficeStep(int action)
 	if (action != 1) {
 		return;
 	}
-	for (index = 0, p = (unsigned char*) ((int) &gm_EntitySlotTable + 0x2); (int) p < ((int) &gm_EntitySlotTable + 0x65402); p += 0x21c, index++) {
+	for (index = 0, p = (unsigned char*) ((int) &gm_EntitySlotTable + 0x2);
+		 (int) p < ((int) &gm_EntitySlotTable + 0x65402);
+		 p += 0x21c, index++) {
 		if (*p == 5) {
 			slot = (EntityStruct*) ((int) &gm_EntitySlotTable + index * 0x21c);
 			if (amt_SelectOfficeCandidates(slot, 1, value) > 0) {

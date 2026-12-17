@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/Msx/msx.h"
+/* clang-format on */
 extern char g_9b8f44[];
 extern char g_1043378[];
 extern char cut_CombatMoveMarkerObject[];
@@ -23,7 +25,9 @@ extern char g_9b4bc4[];
 extern char d3_CameraPanSpeedScale[];
 extern char cut_CameraUpdateEnabled[];
 extern char str_empty[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 /* Release the client path/mode tables and reset the scene clock state. */
 
 void d3_DestroyObject(int);
@@ -78,16 +82,10 @@ void cut_CleanupCombatScene(int dlg)
 	do {
 		if (*(unsigned short*) ((char*) q - 0x184) != 0xffff && *q) {
 			v = *(int*) (dlg + 0xc);
-			if (v ==
-			        *(int*) (gm_LocalPlayerSlot *
-			                     0x21c +
-			                 (int) &gm_EntityIdField) ||
-			    nt_ClientSocket == -1) {
+			if (v == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField) || nt_ClientSocket == -1) {
 				p = gm_LookupEntityRecordById(*(int*) ((char*) q - 0x180));
 				if (p->entity_state.c != 11) {
-					gm_ApplyEntityHealthDelta(p->entity_index.u16,
-					             *(int*) ((char*) q - 0x160) -
-					                 p->f_24);
+					gm_ApplyEntityHealthDelta(p->entity_index.u16, *(int*) ((char*) q - 0x160) - p->f_24);
 				}
 			}
 			ch_DestroyCharacter(*q);

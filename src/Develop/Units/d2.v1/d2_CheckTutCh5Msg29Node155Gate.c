@@ -11,7 +11,8 @@ int d2_CheckTutCh5Msg29Node155Gate(int* msg)
 		if (*msg == 0x29 && msg[3] == 0x155) {
 			r = 1;
 			g[14] = r;
-		} else {
+		}
+		else {
 			r = 0;
 		}
 		return r;

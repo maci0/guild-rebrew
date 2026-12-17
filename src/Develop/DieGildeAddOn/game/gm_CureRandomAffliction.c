@@ -1,5 +1,7 @@
 unsigned short gm_RandomMod(int n);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
 void cm_RequestChangeAttribute(void);
 
@@ -64,25 +66,32 @@ int gm_CureRandomAffliction(char* o)
 	if (idx == 0) {
 		f &= ~0xf0;
 		result = 2;
-	} else if (idx == 1) {
+	}
+	else if (idx == 1) {
 		f &= ~0xf00;
 		result = 3;
-	} else if (idx == 2) {
+	}
+	else if (idx == 2) {
 		f &= ~0x3000;
 		result = 4;
-	} else if (idx == 3) {
+	}
+	else if (idx == 3) {
 		f &= ~0x1c000;
 		result = 5;
-	} else if (idx == 4) {
+	}
+	else if (idx == 4) {
 		f &= ~0xe0000;
 		result = 6;
-	} else if (idx == 5) {
+	}
+	else if (idx == 5) {
 		f &= ~0x700000;
 		result = 7;
-	} else if (idx == 6) {
+	}
+	else if (idx == 6) {
 		f &= ~0x1800000;
 		result = 8;
-	} else if (idx == 7) {
+	}
+	else if (idx == 7) {
 		f &= ~0x1e000000;
 		result = 9;
 	}

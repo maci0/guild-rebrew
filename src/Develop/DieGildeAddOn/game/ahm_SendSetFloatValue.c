@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+/* clang-format on */
 int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004daf20 */

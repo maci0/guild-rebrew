@@ -62,9 +62,11 @@ int gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
 			else if (type->kind2 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].kind) {
 				out->workers[12 + n2++] = ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].id;
 			}
-			else if (type->subkind1 != 0 && type->subkind2 != 0
-			    && (type->subkind1 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].subkind
-			        || type->subkind2 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].subkind)) {
+			else if (
+				type->subkind1 != 0 && type->subkind2 != 0 &&
+				(type->subkind1 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].subkind ||
+				 type->subkind2 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].subkind)
+			) {
 				out->special = i;
 			}
 			else {

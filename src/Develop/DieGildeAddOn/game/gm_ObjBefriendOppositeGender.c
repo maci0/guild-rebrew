@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -6,8 +7,11 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(int*, char*, int, int);
@@ -32,16 +36,17 @@ int gm_ObjBefriendOppositeGender(char* ent, int* arg)
 		memset(desc + 7, 0xff, 8 * sizeof(int));
 		io_FormatTextBuffer(name, 0x9c);
 		desc[0] = 1;
-		desc[1] = ((((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender != 0) + 1) | 0x400;
+		desc[1] = ((((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender != 0) + 1) | 0x400;
 		desc[4] = 6;
-		desc[2] = (*(int*)&gm_TargetPersonTypeMask);
+		desc[2] = (*(int*) &gm_TargetPersonTypeMask);
 		desc[3] = gm_TargetPersonFilter;
 		obj = d2_OpenTargetPicker(desc, name, 0, 0);
 		if (obj == 0) {
 			goto end;
 		}
 		ok = 1;
-	} else {
+	}
+	else {
 		obj = gm_LookupEntityRecordById(arg[1]);
 		if (obj == 0) {
 			goto end;

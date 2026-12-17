@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	unsigned short id;
 	unsigned char x2;
 	char pad3;
@@ -13,7 +14,6 @@ typedef struct
 	char pad7c[0x1a0];
 } Ent21c;
 /* SIZE 0x21c */
-
 
 /* ADDRESS: GOLDDE 0x004eb270 */
 int gm_IsEntityOrphaned(unsigned char* p)
@@ -31,15 +31,18 @@ int gm_IsEntityOrphaned(unsigned char* p)
 	for (i = 0; i < 768; i++) {
 		found = 0;
 		cnt = 0;
-		if (((Ent21c*)gm_EntitySlotTable)[i].x4 != id && (((Ent21c*)gm_EntitySlotTable)[i].x2 == 6 || ((Ent21c*)gm_EntitySlotTable)[i].x2 == 7)) {
-			if (((Ent21c*)gm_EntitySlotTable)[i].x5c == id || ((Ent21c*)gm_EntitySlotTable)[i].x60 == id || ((Ent21c*)gm_EntitySlotTable)[i].x64 == id) {
+		if (((Ent21c*) gm_EntitySlotTable)[i].x4 != id &&
+			(((Ent21c*) gm_EntitySlotTable)[i].x2 == 6 || ((Ent21c*) gm_EntitySlotTable)[i].x2 == 7)) {
+			if (((Ent21c*) gm_EntitySlotTable)[i].x5c == id || ((Ent21c*) gm_EntitySlotTable)[i].x60 == id ||
+				((Ent21c*) gm_EntitySlotTable)[i].x64 == id) {
 				return 0;
 			}
 			for (j = 0; j < 5; j++) {
-				if (((Ent21c*)gm_EntitySlotTable)[i].x68[j] == id) {
+				if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] == id) {
 					found |= 1;
 					cnt++;
-				} else if (((Ent21c*)gm_EntitySlotTable)[i].x68[j] != -1) {
+				}
+				else if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] != -1) {
 					cnt++;
 				}
 			}

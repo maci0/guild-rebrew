@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_he_RunNone_invalid[];
-
 
 int sprintf(char*, const char*, ...);
 

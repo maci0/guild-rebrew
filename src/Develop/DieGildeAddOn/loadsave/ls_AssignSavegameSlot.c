@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDE 0x005c15f0 */
 __declspec(naked) void ls_AssignSavegameSlot(void)
 {
+	/* clang-format off */
 	__asm {
 		/* 0x005E0090  push ebx */
 		_emit 0x53
@@ -234,4 +235,5 @@ __declspec(naked) void ls_AssignSavegameSlot(void)
 		/* 0x005E0130  ret  */
 		_emit 0xC3
 	}
+	/* clang-format on */
 }

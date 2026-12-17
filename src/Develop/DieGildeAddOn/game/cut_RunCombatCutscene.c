@@ -1,7 +1,7 @@
 extern unsigned short* cut_CombatAttackerEntity;
 extern char g_9b4908[];
 #ifdef REBREW_GOLD
-extern unsigned short * cut_CombatDefenderEntity;
+extern unsigned short* cut_CombatDefenderEntity;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
 extern int cut_PlunderedAmount;
@@ -60,9 +60,11 @@ typedef struct COMBAT_CUTSCENE_DLG {
 	int list_c[3];
 	int owner;
 } COMBAT_CUTSCENE_DLG;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+/* clang-format on */
 int cut_GetRandSeed(void);
 void cut_SetRandSeed(int);
 Ent* gm_LookupEntityRecordById(int);
@@ -82,13 +84,17 @@ void cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
 void cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
 void d2_DestroyElement(int);
 void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
+/* clang-format off */
 #include "Develop/Units/Msx/msx.h"
+/* clang-format on */
 void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowMessageBox(char*, unsigned int);
 int gm_QueryEntities(int, int, int, ...);
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
 int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x004d77e0 */
 /* ADDRESS: GOLDDE 0x004c4730 */
 /* ADDRESS: GOLD 0x004d63e0 */
@@ -120,7 +126,8 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 			if (gm_LookupEntityRecordById(p->list_b[i]) == 0) {
 				flag = 1;
 				p->list_b[i] = -1;
-			} else {
+			}
+			else {
 				changed++;
 			}
 		}
@@ -148,7 +155,8 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		cut_RunGfxCutscene(p);
 		if (*(int*) ((int) &cut_CombatAttackerEntity + CUT_ATTACKER_FLAG_OFS) != 0) {
 			d3_BlendSceneLightingPreset(2, 0, 1.0f, 1);
-		} else {
+		}
+		else {
 			d3_UpdateDaylightPhase((char*) &gm_GameTime);
 		}
 		*&cut_CombatCancelledEntity = 0;
@@ -173,7 +181,8 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 			}
 			d2_ShowCombatEndCutscene(p);
 			cut_RunCombatFlightOutro(p);
-		} else if (*&cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
+		}
+		else if (*&cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
 			v = 0;
 			w = gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &cut_CombatAttackerEntity + 0x1c) + 0x10c));
 			if (w != 0) {
@@ -182,10 +191,12 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 			if (*&cut_PlunderedAmount > 0) {
 				if (v == 0) {
 					io_FormatTextBuffer(buf, 0x1144, *&cut_PlunderedAmount);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(buf, 0x1145, *&cut_PlunderedAmount);
 				}
-			} else {
+			}
+			else {
 				io_FormatTextBuffer(buf, 0x1146);
 			}
 			d2_ShowMessageBox(buf, 0x10);
@@ -219,7 +230,8 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 	w = gm_RandomMod(0x1e) + changed;
 	if (v > w) {
 		changed = *(int*) &cut_CombatDefenderEntity;
-	} else {
+	}
+	else {
 		changed = *(int*) &cut_CombatAttackerEntity;
 	}
 	for (i = 0; i < 0x10; i++) {

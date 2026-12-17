@@ -1,16 +1,21 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern char main_WindowActivated;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 void d3_SelectSceneContext(int, int);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 void d3_FreeSlotBufferTables(void);
-#define SHUTDOWN_ACTIVE_FLAG (*(char*)0x6f258c)
+#define SHUTDOWN_ACTIVE_FLAG (*(char*) 0x6f258c)
 #define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
 #else
 #define SHUTDOWN_ACTIVE_FLAG main_WindowActivated

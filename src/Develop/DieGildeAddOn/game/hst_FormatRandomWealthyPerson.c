@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 #include <stdlib.h>
+/* clang-format on */
 extern unsigned char g_slot_table[];
 
 void* gm_LookupEntityRecordById(int id);

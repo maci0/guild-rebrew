@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char str_MegaCam[8];
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);

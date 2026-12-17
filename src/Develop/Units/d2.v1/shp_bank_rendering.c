@@ -6,8 +6,9 @@ int shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx)
 	char* e;
 	char save;
 
-	if (idx > *(unsigned short*) (h + 0x2a))
+	if (idx > *(unsigned short*) (h + 0x2a)) {
 		return 0;
+	}
 	e = h + *(int*) (h + idx * 4 + 0x45);
 	save = e[0xd];
 	e[0xd] = 1;
@@ -22,8 +23,9 @@ int shp_SuppressBankEntryDraw(int x, int y, int surface, char* h, int idx)
 	char* e;
 	char save;
 
-	if (idx > *(unsigned short*) (h + 0x2a))
+	if (idx > *(unsigned short*) (h + 0x2a)) {
 		return 0;
+	}
 	e = h + *(int*) (h + idx * 4 + 0x45);
 	save = e[0xd];
 	e[0xd] = 3;

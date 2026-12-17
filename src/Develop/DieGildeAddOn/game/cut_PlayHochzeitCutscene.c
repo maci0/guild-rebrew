@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char str_empty[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -33,7 +35,6 @@ void cut_PlayHochzeitCutscene(int event)
 	int otherName;
 	int scene[4];
 
-
 	entity1 = gm_LookupEntityRecordById(*(int*) (event + 0x34));
 	if (entity1 == 0) {
 		return;
@@ -56,11 +57,13 @@ void cut_PlayHochzeitCutscene(int event)
 	otherName = (int) gm_SelectEntityHeadSet(entity2->entity_index.u16);
 	if (((char*) entity1)[9] == 0) {
 		sprintf(text, "%s %s %i", (char*) (value + 4), (char*) (otherName + 4), 1);
-	} else {
-		swapEntity = entity2; entity2 = entity1; entity1 = swapEntity;
+	}
+	else {
+		swapEntity = (unsigned short*) entity2;
+		entity2 = entity1;
+		entity1 = (ENTITY_SLOT*) swapEntity;
 		sprintf(text, "%s %s %i", (char*) (otherName + 4), (char*) (value + 4), 1);
 	}
-
 
 	scene[2] = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\HOCHZEIT_NEU.sbf", 0);
 	cut_StartSceneCutscene("KIRCHE_HOCHZEIT.ed3");

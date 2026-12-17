@@ -1,7 +1,9 @@
 #pragma optimize("y", off)
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* sb_BankListHead;
-extern char str_pct_lang[]; /* %lang */
+extern char str_pct_lang[];    /* %lang */
 extern char str_sbs_Compile[]; /* sbs_Compile */
 
 int sb_ReleaseSampleBank(char*);
@@ -50,6 +52,7 @@ int sbs_Compile(char* name)
 			MemUsed += (int) text;
 			step = 0x144;
 			/* Reviewed original operand-homed fill (inline fill/copy block). */
+			/* clang-format off */
 			__asm {
 				mov edi, sb_BankListHead
 				mov ebx, step
@@ -67,6 +70,7 @@ int sbs_Compile(char* name)
 				add ecx, ebx
 				rep stosb
 			}
+			/* clang-format on */
 			strncpy(sb_BankListHead, sbs_BankManager, 0x32);
 			offset = root + step;
 			*(char**) (sb_BankListHead + 0x138) = (char*) offset;
@@ -83,8 +87,7 @@ int sbs_Compile(char* name)
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x3c) = 0;
 							p = (char*) (root + offset);
-							result = sbs_ExtractBaseName(node,
-							    *(char**) (sb_BankListHead + 0x138) + n1 + 4, 0x32);
+							result = sbs_ExtractBaseName(node, *(char**) (sb_BankListHead + 0x138) + n1 + 4, 0x32);
 							if (result == 0) {
 								*(int*) (p + 4) = *(int*) (node + 0x100);
 								*p = sbs_GetAudioFormat(node);
@@ -100,7 +103,8 @@ int sbs_Compile(char* name)
 									if (result == 0) {
 										offset = offset + *(int*) (node + 0x100) + 0xc;
 									}
-								} else {
+								}
+								else {
 									result = -1;
 								}
 							}
@@ -147,9 +151,9 @@ int sbs_Compile(char* name)
 												strcat(buf, name);
 												strcat(buf, &child[5 + (m - buf)]);
 											}
-											result = sbs_ReadSampleFile(buf,
-											    (char*) (*(int*) (p + 4) + n1));
-										} else {
+											result = sbs_ReadSampleFile(buf, (char*) (*(int*) (p + 4) + n1));
+										}
+										else {
 											result = -1;
 										}
 										child = *(char**) (child + 0x104);
@@ -166,13 +170,16 @@ int sbs_Compile(char* name)
 			}
 			if (result == -1) {
 				sb_ReleaseSampleBank(0);
-			} else {
+			}
+			else {
 				result = 0;
 			}
-		} else {
+		}
+		else {
 			result = 0;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

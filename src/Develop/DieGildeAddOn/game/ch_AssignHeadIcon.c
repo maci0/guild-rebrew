@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x190 */
 typedef struct Figure {
@@ -12,9 +14,10 @@ typedef struct Figure {
 } Figure;
 
 /* SIZE 0x44 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/head_set.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 extern char d3_Universes;
 extern char str_s_HEAD_i_s_ICON_bmp[];
@@ -53,8 +56,8 @@ void ch_AssignHeadIcon(Figure* f)
 			if (*name == 0) {
 				continue;
 			}
-			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0
-			    || strstr(name, "head") != 0) {
+			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0 ||
+				strstr(name, "head") != 0) {
 				sprintf(icon, "%s_ICON.bmp", name);
 				for (j = 0; j < gm_HeadIconCount; j++) {
 					if (gm_HeadIconEntries[j * 0x30] == 0) {
@@ -71,7 +74,8 @@ void ch_AssignHeadIcon(Figure* f)
 		if (found != 0) {
 			return;
 		}
-	} else {
+	}
+	else {
 		HEAD_SET* hs;
 		int n;
 		char base[0x80];

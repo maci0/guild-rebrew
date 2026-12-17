@@ -1,6 +1,5 @@
 extern char d2_Controls[];
 
-
 void strncpy(int, int, int);
 
 /* ADDRESS: GOLDDE 0x0045c500 */

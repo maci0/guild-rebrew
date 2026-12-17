@@ -1,9 +1,13 @@
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void* gm_LookupEntityRecordById(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int atoi(char*);
 int gm_AmountToUnits(int, unsigned char);
 void io_FormatTextBuffer(void*, int, ...);
@@ -24,9 +28,7 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
-
 unsigned short gm_RandomMod(int);
-
 
 /* The original translation unit held this callee in the same file as
  * hst_HandleGeld, and msvc6's same-TU callee analysis is what keeps `w` in edx
@@ -40,14 +42,12 @@ int gm_IsSlotActivePerson(unsigned short slot)
 	int o;
 
 	o = (slot & 0xffff) * 540;
-	if (*(unsigned short*) (gm_EntitySlotTable + o) != 0xffff
-	    && *((unsigned char*) gm_EntitySlotTable + 8 + o) > 0
-	    && *((unsigned char*) gm_EntitySlotTable + 2 + o) < 0xa) {
+	if (*(unsigned short*) (gm_EntitySlotTable + o) != 0xffff && *((unsigned char*) gm_EntitySlotTable + 8 + o) > 0 &&
+		*((unsigned char*) gm_EntitySlotTable + 2 + o) < 0xa) {
 		return 1;
 	}
 	return 0;
 }
-
 
 /* ADDRESS: GOLD 0x004ae080 */
 /* ADDRESS: GOLDTL 0x004ae1c0 */
@@ -72,7 +72,6 @@ int gm_IsSlotNpcPerson(int slot)
 	return 0;
 }
 
-
 /* ADDRESS: GOLD 0x004ae0d0 */
 /* ADDRESS: GOLDTL 0x004ae210 */
 /* ADDRESS: GOLDDE 0x0049c530 */
@@ -94,7 +93,6 @@ int gm_IsSlotPlayerPerson(int slot)
 	return 0;
 }
 
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049c5c0 */
 int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* out)
@@ -110,16 +108,17 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 		if (r == 0 || r->active == 0 || r->kind != 0xf) {
 			return 0;
 		}
-	} else {
-		for (i = 0; ; i++) {
+	}
+	else {
+		for (i = 0;; i++) {
 			if (i >= 768) {
 				return 0;
 			}
-			if (gm_IsSlotActivePerson(i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0xf) {
+			if (gm_IsSlotActivePerson(i) != 0 && ((Rec21c*) gm_EntitySlotTable)[i].kind == 0xf) {
 				break;
 			}
 		}
-		r = &((Rec21c*)gm_EntitySlotTable)[i];
+		r = &((Rec21c*) gm_EntitySlotTable)[i];
 		if (mode == 0) {
 			pairs[idx * 2 + 1] = r->key;
 		}
@@ -129,6 +128,7 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 	}
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -146,12 +146,12 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	hst_SplitFormatPrefix(text, buf, &p, &n);
 	io_FormatTextBuffer(out, (int) buf, r->id);
 	return 1;
 }
 #pragma optimize("", on)
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049c6e0 */
@@ -168,16 +168,18 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 		if (r == 0 || r->active == 0 || r->kind != 0x15) {
 			return 0;
 		}
-	} else {
-		for (i = 0; ; i++) {
+	}
+	else {
+		for (i = 0;; i++) {
 			if (i >= 768) {
 				return 0;
 			}
-			if ((gm_IsSlotActivePerson(i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x1a) || ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x15) {
+			if ((gm_IsSlotActivePerson(i) != 0 && ((Rec21c*) gm_EntitySlotTable)[i].kind == 0x1a) ||
+				((Rec21c*) gm_EntitySlotTable)[i].kind == 0x15) {
 				break;
 			}
 		}
-		r = &((Rec21c*)gm_EntitySlotTable)[i];
+		r = &((Rec21c*) gm_EntitySlotTable)[i];
 		if (mode == 0) {
 			pairs[idx * 2 + 1] = r->key;
 		}
@@ -187,6 +189,7 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 	}
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -204,12 +207,12 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	hst_SplitFormatPrefix(text, buf, &p, &n);
 	io_FormatTextBuffer(out, (int) buf, r->id);
 	return 1;
 }
 #pragma optimize("", on)
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049c800 */
@@ -226,6 +229,7 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -243,6 +247,7 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -263,35 +268,44 @@ int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
+				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			left--;
 			j = (j + 1) % 0x300;
 		} while (left != 0);
-	} else if (sel == 1) {
+	}
+	else if (sel == 1) {
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
+				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			left--;
 			j = (j + 1) % 0x300;
 		} while (left != 0);
-	} else {
+	}
+	else {
 		found = 0;
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
-				found = &((Rec21c*)gm_EntitySlotTable)[j];
-			} else if (gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
+				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21) {
+				found = &((Rec21c*) gm_EntitySlotTable)[j];
+			}
+			else if (
+				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].grade >= 0x1e &&
+				((Rec21c*) gm_EntitySlotTable)[j].grade <= 0x21
+			) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			left--;
@@ -312,7 +326,6 @@ send:
 	return 1;
 }
 #pragma optimize("", on)
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049ca60 */
@@ -330,6 +343,7 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -347,6 +361,7 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -367,46 +382,56 @@ int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 1 && gm_IsSlotActivePerson(j) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1 && gm_IsSlotActivePerson(j) != 0 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else if (sel == 1) {
+	}
+	else if (sel == 1) {
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 1 && gm_IsSlotNpcPerson(j) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1 && gm_IsSlotNpcPerson(j) != 0 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else {
+	}
+	else {
 		found = 0;
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 1) {
-				if (found == 0 && gm_IsSlotNpcPerson(j) != 0
-				    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a &&
-				    	((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-					if (hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-						found = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 1) {
+				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
+					if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+						found = &((Rec21c*) gm_EntitySlotTable)[j];
 					}
-				} else if (gm_IsSlotPlayerPerson(j) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0
-				    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a &&
-				    	((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-					r = &((Rec21c*)gm_EntitySlotTable)[j];
+				}
+				else if (
+					gm_IsSlotPlayerPerson(j) != 0 &&
+					hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0 &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15
+				) {
+					r = &((Rec21c*) gm_EntitySlotTable)[j];
 					break;
 				}
 			}
@@ -429,7 +454,6 @@ send:
 	return 1;
 }
 #pragma optimize("", on)
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049cd60 */
@@ -447,6 +471,7 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -464,6 +489,7 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -484,48 +510,56 @@ int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* ou
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 0 && gm_IsSlotActivePerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0 && gm_IsSlotActivePerson(j) != 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else if (sel == 1) {
+	}
+	else if (sel == 1) {
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 0 && gm_IsSlotNpcPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0 && gm_IsSlotNpcPerson(j) != 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else {
+	}
+	else {
 		found = 0;
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 0) {
-				if (found == 0 && gm_IsSlotNpcPerson(j) != 0
-				    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a &&
-				    	((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-					if (hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-						found = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (((Rec21c*) gm_EntitySlotTable)[j].side == 0) {
+				if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
+					if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+						found = &((Rec21c*) gm_EntitySlotTable)[j];
 					}
-				} else if (gm_IsSlotPlayerPerson(j) != 0
-				    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-				        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-					r = &((Rec21c*)gm_EntitySlotTable)[j];
+				}
+				else if (
+					gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+					((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+					hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+				) {
+					r = &((Rec21c*) gm_EntitySlotTable)[j];
 					break;
 				}
 			}
@@ -549,7 +583,6 @@ send:
 }
 #pragma optimize("", on)
 
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049d060 */
 int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out)
@@ -566,6 +599,7 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -583,6 +617,7 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -606,46 +641,55 @@ int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else if (sel == 1) {
+	}
+	else if (sel == 1) {
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else {
+	}
+	else {
 		found = 0;
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
-				if (hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-					found = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15) {
+				if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+					found = &((Rec21c*) gm_EntitySlotTable)[j];
 				}
-			} else if (gm_IsSlotPlayerPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
-			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			}
+			else if (
+				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].kind > 0 &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*) gm_EntitySlotTable)[j].kind != 0x1a &&
+				((Rec21c*) gm_EntitySlotTable)[j].kind != 0x15 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+			) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -667,7 +711,6 @@ send:
 	return 1;
 }
 #pragma optimize("", on)
-
 
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x200) and
  * addresses the 0x200 scratch buffer off ebp; section 13 of
@@ -701,6 +744,7 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
 	 * no msvc6 C spelling emits it.  Reproduced as a block-fill with ordinary
 	 * named operands. */
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -718,15 +762,17 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	hst_SplitFormatPrefix(text, buf, &n, (int*) &p);
 	n = atoi(text + n);
-	io_FormatTextBuffer((void*) out, (int) buf,
-	    gm_AmountToUnits((((float) n * 0.01f) * (float) r),
-	    gm_ActiveTownIndex),
-	    gm_ActiveTownIndex);
+	io_FormatTextBuffer(
+		(void*) out,
+		(int) buf,
+		gm_AmountToUnits((((float) n * 0.01f) * (float) r), gm_ActiveTownIndex),
+		gm_ActiveTownIndex
+	);
 	return 1;
 }
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049d850 */
@@ -744,6 +790,7 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -761,6 +808,7 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -781,43 +829,51 @@ int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* o
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].cls >= 0xd && ((Rec21c*)gm_EntitySlotTable)[j].cls <= 0x12 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
+				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else if (sel == 1) {
+	}
+	else if (sel == 1) {
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotNpcPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].cls >= 0xd && ((Rec21c*)gm_EntitySlotTable)[j].cls <= 0x12 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
+				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
 			left--;
 			j = next;
 		} while (left != 0);
-	} else {
+	}
+	else {
 		found = 0;
 		r = 0;
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (found == 0 && gm_IsSlotNpcPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].cls >= 0xd && ((Rec21c*)gm_EntitySlotTable)[j].cls <= 0x12) {
-				if (hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-					found = &((Rec21c*)gm_EntitySlotTable)[j];
+			if (found == 0 && gm_IsSlotNpcPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
+				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12) {
+				if (hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0) {
+					found = &((Rec21c*) gm_EntitySlotTable)[j];
 				}
-			} else if (gm_IsSlotPlayerPerson(j) != 0
-			    && ((Rec21c*)gm_EntitySlotTable)[j].cls >= 0xd && ((Rec21c*)gm_EntitySlotTable)[j].cls <= 0x12 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[j];
+			}
+			else if (
+				gm_IsSlotPlayerPerson(j) != 0 && ((Rec21c*) gm_EntitySlotTable)[j].cls >= 0xd &&
+				((Rec21c*) gm_EntitySlotTable)[j].cls <= 0x12 &&
+				hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[j].key) != 0
+			) {
+				r = &((Rec21c*) gm_EntitySlotTable)[j];
 				break;
 			}
 			next = (j + 1) % 0x300;
@@ -840,7 +896,6 @@ send:
 }
 #pragma optimize("", on)
 
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049e090 */
 int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
@@ -861,6 +916,7 @@ int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 	}
 	n = 0x200;
 	p = (int) buf;
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, n
@@ -878,6 +934,7 @@ int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int rest;
 
@@ -899,8 +956,8 @@ int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 		i = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotPlayerPerson(i) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[i].key) != 0) {
-				r = &((Rec21c*)gm_EntitySlotTable)[i];
+			if (gm_IsSlotPlayerPerson(i) != 0 && hst_IsCandidateUnlisted(((Rec21c*) gm_EntitySlotTable)[i].key) != 0) {
+				r = &((Rec21c*) gm_EntitySlotTable)[i];
 				break;
 			}
 			next = (i + step) % 0x300;
@@ -920,8 +977,9 @@ send:
 }
 #pragma optimize("", on)
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
@@ -946,8 +1004,10 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x114 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 
@@ -998,7 +1058,7 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 
 		msg.kind = 5;
 		msg.target = -1;
-		msg.owner = ((Rec21c*)gm_EntitySlotTable)[gm_LocalPlayerSlot].key;
+		msg.owner = ((Rec21c*) gm_EntitySlotTable)[gm_LocalPlayerSlot].key;
 		msg.flags = 0;
 		msg.code = codes[i];
 		msg.one = 1;
@@ -1008,12 +1068,13 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		list[0] = key;
 		list[3] = *(int*) (gm_RichterEvangelisch + 4);
 		for (j = 0; j < 0x300; j++) {
-			if (((Rec21c*)gm_EntitySlotTable)[j].key != key && gm_IsSlotNpcPerson(j) != 0) {
-				if (((Rec21c*)gm_EntitySlotTable)[j].kind != 0) {
-					list[1] = ((Rec21c*)gm_EntitySlotTable)[j].key;
+			if (((Rec21c*) gm_EntitySlotTable)[j].key != key && gm_IsSlotNpcPerson(j) != 0) {
+				if (((Rec21c*) gm_EntitySlotTable)[j].kind != 0) {
+					list[1] = ((Rec21c*) gm_EntitySlotTable)[j].key;
 				}
-			} else if (n < 16 && gm_IsSlotPlayerPerson(j) != 0) {
-				list[n] = ((Rec21c*)gm_EntitySlotTable)[j].key;
+			}
+			else if (n < 16 && gm_IsSlotPlayerPerson(j) != 0) {
+				list[n] = ((Rec21c*) gm_EntitySlotTable)[j].key;
 				n++;
 			}
 		}
@@ -1029,7 +1090,7 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		}
 		msg.count = n;
 		msg.flags = 0x22;
-		msg.when = (*(GAME_TIMESTAMP*)&gm_GameTime);
+		msg.when = (*(GAME_TIMESTAMP*) &gm_GameTime);
 		gm_AddTime(&msg.when, 0x18, 0, 0);
 		msg.when.hour = 0xa;
 		cm_EnqueueStagedPacket(&msg);

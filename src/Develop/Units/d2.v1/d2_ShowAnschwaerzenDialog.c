@@ -1,18 +1,24 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 #pragma intrinsic(memset)
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_misc_perga_rolle[];
 
 int d2_CheckActionBlocker(void*, int);
@@ -45,7 +51,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 	int text_idx;
 	int judge_id;
 
-	if (d2_CheckActionBlocker(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 2) == 0) {
+	if (d2_CheckActionBlocker(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 2) == 0) {
 		return;
 	}
 	if (selected_obj == 0) {
@@ -54,7 +60,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 	memset(msg, 0, sizeof(msg));
 	msg[1] = 0x400;
 	msg[4] = 6;
-	msg[2] = (*(int*)&gm_TargetPersonTypeMask);
+	msg[2] = (*(int*) &gm_TargetPersonTypeMask);
 	msg[3] = gm_TargetPersonFilter;
 	io_FormatTextBuffer(buf, 0x175f);
 	accused = d2_OpenTargetPicker(msg, buf, 0, 0);
@@ -73,7 +79,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	if (d2_CheckActionBlocker(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 3) == 0) {
+	if (d2_CheckActionBlocker(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 3) == 0) {
 		d3_EndCameraAndUiMode();
 		return;
 	}
@@ -96,13 +102,13 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 				judge_id = ((ENTITY_SLOT*) judge)->entity_id.s32;
 				((HE_MESSAGE_HEADER*) ev)->f_8.s32 = judge_id;
 				((HE_MESSAGE_HEADER*) ev)->f_c.s32 = judge_id;
-				*(int*) (ev + 0x5c) = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				*(int*) (ev + 0x5c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				*(int*) (ev + 0x60) = judge_id;
 				*(int*) (ev + 0x58) = ((ENTITY_SLOT*) accused)->entity_id.s32;
 				ev[4] = 0x2f;
 				ev[0x36] = 9;
 				cm_SendCopyEntityData(ev);
-				cm_RequestModifyHealth(((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -3);
+				cm_RequestModifyHealth(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -3);
 				io_FormatTextBuffer(text, 0x1762, *judge);
 				d2_ShowModalMessageBox(text, 0);
 				d2_DialogCloseRequested = 1;

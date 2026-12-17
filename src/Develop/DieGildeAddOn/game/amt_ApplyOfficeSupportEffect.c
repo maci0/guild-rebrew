@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -29,7 +31,8 @@ void amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 				io_FormatTextBuffer(a, 0x1e0a, *who);
 				he_PostEntityMessage(*(int*) (e + 4), -1, a, 0, 0x5fb, "_NACHRICHTEN_NEU_05");
 			}
-		} else {
+		}
+		else {
 			o = gm_LookupEntityRecordById(list[i].mplayerid);
 			if (o != 0) {
 				cm_RequestCopyEntityData(*(int*) (who + 2), list[i].mplayerid, -20, 1);

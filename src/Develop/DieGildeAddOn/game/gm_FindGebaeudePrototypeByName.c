@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 int strcmpi(const char*, const char*);
 
@@ -10,7 +11,7 @@ int gm_FindGebaeudePrototypeByName(const char* name)
 	int i;
 
 	for (i = 0; i < 0x58; i++) {
-		if (strcmpi(name, (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[i] + 1) == 0) {
+		if (strcmpi(name, (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[i] + 1) == 0) {
 			return i;
 		}
 	}

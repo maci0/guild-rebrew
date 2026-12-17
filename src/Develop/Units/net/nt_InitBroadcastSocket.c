@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/net/net.h"
 #include "nt_sockaddr_in.h"
+/* clang-format on */
 
 __declspec(dllimport) int __stdcall WSAStartup(unsigned short, void*);
 __declspec(dllimport) int __stdcall socket(int, int, int);
@@ -8,8 +10,15 @@ __declspec(dllimport) unsigned long __stdcall htonl(unsigned long);
 __declspec(dllimport) unsigned short __stdcall htons(unsigned short);
 __declspec(dllimport) int __stdcall bind(int, const void*, int);
 __declspec(dllimport) unsigned long __stdcall GetLastError(void);
-__declspec(dllimport
-) unsigned long __stdcall FormatMessageA(unsigned long, const void*, unsigned long, unsigned long, char*, unsigned long, void*);
+__declspec(dllimport) unsigned long __stdcall FormatMessageA(
+	unsigned long,
+	const void*,
+	unsigned long,
+	unsigned long,
+	char*,
+	unsigned long,
+	void*
+);
 __declspec(dllimport) void* __stdcall LocalFree(void*);
 
 /* Opens the UDP broadcast socket once: bound to any address, with the

@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <windows.h>
+/* clang-format on */
 extern int main_NextVideoId;
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 extern char str_rb[3];
 extern char str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG[44];
 extern char str_SetDDrawSurface_fehlgeschlagen_DirectDraw_Error[51];

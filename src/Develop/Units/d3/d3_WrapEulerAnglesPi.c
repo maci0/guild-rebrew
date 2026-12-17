@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00447300 */
 void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
@@ -15,7 +17,8 @@ void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
 		x = oa[k] + 6.2831855f;
 		if (d > fabs(t - x)) {
 			oa[k] = x;
-		} else {
+		}
+		else {
 			x = oa[k] - 6.2831855f;
 			if (d > fabs(t - x)) {
 				oa[k] = x;

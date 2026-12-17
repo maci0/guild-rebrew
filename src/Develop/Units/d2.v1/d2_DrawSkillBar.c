@@ -4,8 +4,10 @@
 /* cur > max the odd stored-value segment reuses image `bar`, not `bar + 1`; */
 /* the binary does this (its tail is cross-jumped with the other arm). */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <math.h>
+/* clang-format on */
 
 typedef struct BarImg {
 	char pad0[0x50];
@@ -14,9 +16,11 @@ typedef struct BarImg {
 } BarImg;
 /* SIZE 0x54 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 int d2_AddElementToWindow(short x, short y, int a3, int win);
 #else
@@ -41,7 +45,8 @@ void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)
 	max = (unsigned char) entity[skillIndex + 0x80];
 	if (cur > max) {
 		m = cur;
-	} else {
+	}
+	else {
 		m = max;
 	}
 	d = cur - max;
@@ -65,7 +70,8 @@ void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)
 			if (r) {
 				d2_AddElementToWindow(x + i * w, y, bar + 1, d2_CurrentWindowId);
 			}
-		} else if (cur > max) {
+		}
+		else if (cur > max) {
 			n = (cur * 0.0476190485f);
 			r = n % 2;
 			half = n / 2;
@@ -85,7 +91,8 @@ void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)
 				d2_AddElementToWindow(x + i * w, y, bar, d2_CurrentWindowId);
 			}
 		}
-	} else {
+	}
+	else {
 		n = (max * 0.0476190485f);
 		r = n % 2;
 		half = n / 2;

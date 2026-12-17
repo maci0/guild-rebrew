@@ -1,16 +1,19 @@
+/* clang-format off */
 #include <math.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* gm_MarketEntity;
 
 void d3_SelectSceneContext(int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+/* clang-format on */
 int d3_CollectUnusedSceneObjects(char*, char**);
 unsigned short gm_RandomMod(int);
 void d3_TransformPoint(char* src, char* pos, float* out);
 float gm_RandomFloat01(void);
-
 
 /* Picks one entity of the list the key resolves to: the one nearest (with a
  * random weight) to the owner's or the player's reference entity, else a
@@ -51,7 +54,8 @@ char* gm_PickRandomOrNearestBuilding(char* u, int key)
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
-						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
+						score = (gm_RandomFloat01() * 0.5f + 0.75f) *
+								(dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
 						if (score < best) {
 							best = score;
 							found = list[i];
@@ -72,7 +76,8 @@ char* gm_PickRandomOrNearestBuilding(char* u, int key)
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
-						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
+						score = (gm_RandomFloat01() * 0.5f + 0.75f) *
+								(dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
 						if (score < best) {
 							best = score;
 							found = list[i];

@@ -1,11 +1,12 @@
 /* SIZE 0x38 */
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 typedef struct Face {
 	float uv[3][2];
 	int idx[3];
 	int rest[5];
 } Face;
-
 
 /* ADDRESS: GOLDDE 0x00443b10 */
 void d3_ReadFaceTexCoords(void* r, char* o)

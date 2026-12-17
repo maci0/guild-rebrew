@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 int gm_ResolveEntityById(char**, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_GetBuildingBonusTier(int);
@@ -76,9 +78,8 @@ void he_AwardEvent0a0Bonus(char* action)
 	}
 	found = 0;
 	for (p = gm_EntitySlotTable; (int) p < (int) (gm_EntitySlotTable + 0x65400); p += 0x21c) {
-		if (*(unsigned short*) p != 0xffff && p != (char*) ent
-			&& *(unsigned char*) (p + 2) < 0xa
-			&& radius < gm_CalcEntityFavor(ent->entity_index.u16, *(unsigned short*) p, 1)) {
+		if (*(unsigned short*) p != 0xffff && p != (char*) ent && *(unsigned char*) (p + 2) < 0xa &&
+			radius < gm_CalcEntityFavor(ent->entity_index.u16, *(unsigned short*) p, 1)) {
 			found++;
 		}
 	}

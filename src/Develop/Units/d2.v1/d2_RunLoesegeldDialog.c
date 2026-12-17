@@ -3,18 +3,22 @@
    0x3d, fills the payment packet and runs the modal button loop until the
    player answers. */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 extern char* cm_PacketDeltaBase;
 extern int g_14aba40;
 extern int g_14aba48;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern double dbl_0_75;
 extern double dbl_1600000_0;
 extern char str_locations_diebesgilde_diebesgilde_loesegeld[];
@@ -47,7 +51,9 @@ extern char* g_14408e0;
 extern char* g_14408e8;
 extern char g_62c170[];
 extern double g_5eed10;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
+/* clang-format on */
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define RANSOM_MISSING g_14408e0
@@ -121,17 +127,19 @@ void d2_RunLoesegeldDialog(char* rec)
 	cls = ent->f_1b1.u8;
 	if (cls >= 4) {
 		weight = 0.1f;
-	} else if (cls == 3) {
+	}
+	else if (cls == 3) {
 		weight = 0.06f;
-	} else if (cls == 2) {
+	}
+	else if (cls == 2) {
 		weight = 0.04f;
-	} else if (cls == 1) {
+	}
+	else if (cls == 1) {
 		weight = 0.02f;
 	}
 	v = gm_CalcPersonWealth(ent->entity_index.u16);
 	prob = (int) (float) v;
-	if ((gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT
-	    < prob) {
+	if ((gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT < prob) {
 		prob = (gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT;
 	}
 	cnt = prob;
@@ -141,8 +149,15 @@ void d2_RunLoesegeldDialog(char* rec)
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
 
-	v = io_AppendText((char*) (0x19c4), ent->entity_index.u16, (int) (((char *) act) + 0xb4),
-	    2, cnt, ent->entity_index.u16, ent->entity_index.u16);
+	v = io_AppendText(
+		(char*) (0x19c4),
+		ent->entity_index.u16,
+		(int) (((char*) act) + 0xb4),
+		2,
+		cnt,
+		ent->entity_index.u16,
+		ent->entity_index.u16
+	);
 	b1 = d2_GetWindowListItem((int) ctx, 1, v);
 	b2 = d2_GetWindowListItem((int) ctx, 1, v + 1);
 	b3 = d2_GetWindowListItem((int) ctx, 1, v + 2);
@@ -165,18 +180,18 @@ void d2_RunLoesegeldDialog(char* rec)
 				io_FormatTextBuffer(note, 0x19c5, cnt, ent->entity_index.u16);
 				d2_ShowModalMessageBox(note, 0);
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == b2) {
+			}
+			else if (d2_CurrentElementId == b2) {
 				flags = -1;
 				cm_BeginPacketFieldDelta(rec, ((BUILDING_RECORD*) rec)->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, (rec - RANSOM_DELTA_BASE) + 0x65,
-				    &flags);
+				cm_AppendPacketFieldDelta(4, 1, (rec - RANSOM_DELTA_BASE) + 0x65, &flags);
 				cm_RequestChangeAttribute();
-				cm_SendBlockCharacter(ent->entity_id.s32,
-				    -(int) ent->f_1b1.u8, 0);
+				cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
 				io_FormatTextBuffer(line, 0x19c6, ent->entity_index.u16);
 				d2_ShowModalMessageBox(line, 0);
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == b3) {
+			}
+			else if (d2_CurrentElementId == b3) {
 				io_FormatTextBuffer(text, 0x19c7, ent->entity_index.u16);
 				d2_ShowModalMessageBox(text, 0);
 				d2_DialogCloseRequested = 1;

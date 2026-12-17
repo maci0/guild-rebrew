@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 #include <string.h>
-
+/* clang-format on */
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);

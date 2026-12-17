@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
@@ -5,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_sgebaeude_s_ogr[19];
 extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
 extern char str_s_sp_BAU_WIMPEL_ogr[21];
@@ -216,7 +218,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			if (pAktuell != 0) {
 				d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
 				sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
-				pTemp = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
+				pTemp = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
 				f.pObjekte[i] = pTemp;
 				d3_ObjectNoopStub(pTemp);
 				d3_SetNodePosition(pTemp, f.fPos);
@@ -262,7 +264,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			iIndex = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[iIndex]);
-			pAktuell = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
+			pAktuell = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}

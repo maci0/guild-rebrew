@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
@@ -9,14 +10,17 @@ extern volatile int gm_GameTicks;
 int d2_UpdateTutCh2Cat0dStep(int* m)
 {
 	if (m[0] == 0x1b && m[1] != 0 && d2_TutorialState[1] == 4) {
-		if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd) {
+		if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd) {
 			d2_TutorialState[0] = 0xa;
 			d2_TutorialState[1] = 0xa;
 			d2_TutorialState[3] = gm_GameTicks;
 			return 1;
 		}
 	}
-	else if (m[0] == 0x1c && m[1] != 0 && ((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd) {
+	else if (
+		m[0] == 0x1c && m[1] != 0 &&
+		((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd
+	) {
 		d2_TutorialState[0] = 0xb;
 		d2_TutorialState[1] = 0xb;
 		d2_TutorialState[3] = gm_GameTicks;

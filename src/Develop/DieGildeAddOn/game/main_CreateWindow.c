@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+/* clang-format on */
 
 extern char g_7e25a0[];
 extern HWND main_GameWindow;
@@ -12,11 +14,11 @@ extern int main_ScreenHeight;
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(REBREW_GOLD)
-#define g_7e25a0 ((char*)0x75e760)
-#define main_GameWindow (*(HWND*)0x6f2588)
-#define main_ScreenWidth (*(int*)0x62d7d0)
-#define main_ScreenHeight (*(int*)0x62d7d4)
-#define CREATE_WINDOW_PROC ((WNDPROC)0x5317b0)
+#define g_7e25a0 ((char*) 0x75e760)
+#define main_GameWindow (*(HWND*) 0x6f2588)
+#define main_ScreenWidth (*(int*) 0x62d7d0)
+#define main_ScreenHeight (*(int*) 0x62d7d4)
+#define CREATE_WINDOW_PROC ((WNDPROC) 0x5317b0)
 #define WINDOW_FULLSCREEN_MODE 3
 #else
 #define CREATE_WINDOW_PROC main_WindowProc
@@ -63,7 +65,8 @@ int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 		work.left = 0;
 		w = work.right;
 		h = work.bottom;
-	} else {
+	}
+	else {
 		style = WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 		ex_style = 0;
 	}
@@ -80,8 +83,17 @@ int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 		nh = main_ScreenHeight - client.bottom + h;
 		MoveWindow(main_GameWindow, abs(w - nw) / 2, abs(h - nh) / 2, nw, nh, TRUE);
 		SetWindowPos(main_GameWindow, HWND_TOP, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
-	} else {
-		SetWindowPos(main_GameWindow, HWND_TOPMOST, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), 0);
+	}
+	else {
+		SetWindowPos(
+			main_GameWindow,
+			HWND_TOPMOST,
+			0,
+			0,
+			GetSystemMetrics(SM_CXSCREEN),
+			GetSystemMetrics(SM_CYSCREEN),
+			0
+		);
 	}
 	return 1;
 }

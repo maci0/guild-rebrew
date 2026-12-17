@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <stdarg.h>
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef D2_RADIO_GROUP Group;
 /* SIZE 0x8c */
 
@@ -17,8 +19,10 @@ typedef struct Slot {
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char s_67d4b0[];
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x004693b0 */
 /* ADDRESS: GOLDDE 0x0045cd30 */
 int d2_CreateRadioGroup(int n, ...)

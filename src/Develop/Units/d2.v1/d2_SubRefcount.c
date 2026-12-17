@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_file_obj.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_d2_SubRefcount_invalid_refcount[];
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00469960 */
 /* ADDRESS: GOLDDE 0x0045d280 */

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	int id;
@@ -19,8 +21,9 @@ ent2c* gm_FindOrCreateEntitySlot(rec35c* rec, char* e)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		if (rec->slots[i].id == *(int*) (e + 4))
+		if (rec->slots[i].id == *(int*) (e + 4)) {
 			return &rec->slots[i];
+		}
 	}
 	for (i = 0; i < 16; i++) {
 		if (rec->slots[i].id == -1) {

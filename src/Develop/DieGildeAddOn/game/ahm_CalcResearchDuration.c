@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float flt_1_0;
 extern float flt_neg_14400_0;
-
 
 /* ADDRESS: GOLDDE 0x004d9120 */
 int ahm_CalcResearchDuration(char* entity, char* recipe)

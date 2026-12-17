@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 extern int sv_ClickedObjekt;
 extern int g_14b5a20;

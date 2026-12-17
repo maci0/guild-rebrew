@@ -8,10 +8,12 @@ int he_CountActiveHandlungen(int* filter)
 	int ok;
 
 	n = 0;
-	if (filter != 0)
+	if (filter != 0) {
 		ok = he_StartHandlungSearch(1, 2, *(unsigned short*) filter);
-	else
+	}
+	else {
 		ok = he_StartHandlungSearch(1, 2, 0xffff);
+	}
 	if (ok != 0) {
 		do {
 			n++;

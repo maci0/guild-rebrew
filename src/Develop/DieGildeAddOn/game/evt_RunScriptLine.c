@@ -1,13 +1,14 @@
 extern char str_space_lit[];
 extern int crt_CtypeTablePtr;
 extern int crt_MbCurMax;
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+/* clang-format on */
 
 void evt_CallScriptFunction(char* o, int n, ...);
 int _isctype(int c, int mask);
 int atoi(char* s);
-
 
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
@@ -50,12 +51,14 @@ void evt_RunScriptLine(char* o, char* line)
 		p = tokens + i * 0x40;
 		if (*&crt_MbCurMax > 1) {
 			num = _isctype(*p, 4);
-		} else {
+		}
+		else {
 			num = *(*(unsigned char**) (int) &crt_CtypeTablePtr + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);
-		} else {
+		}
+		else {
 			values[i] = (unsigned int) (tokens + i * 0x40);
 		}
 	}

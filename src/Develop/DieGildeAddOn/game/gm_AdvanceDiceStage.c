@@ -15,9 +15,11 @@ int gm_AdvanceDiceStage(char* p, int entity, int stage)
 
 	if (entity == *(int*) (p + 0xc)) {
 		slot = (int*) (p + 0x28);
-	} else if (entity == *(int*) (p + 0x30)) {
+	}
+	else if (entity == *(int*) (p + 0x30)) {
 		slot = (int*) (p + 0x4c);
-	} else {
+	}
+	else {
 		return 0;
 	}
 	t = g_6641a0;

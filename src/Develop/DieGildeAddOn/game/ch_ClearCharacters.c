@@ -1,6 +1,5 @@
 extern char ch_CharacterSlots[];
 
-
 void ch_DestroyCharacter(int);
 
 /* ADDRESS: GOLDDE 0x0040af70 */

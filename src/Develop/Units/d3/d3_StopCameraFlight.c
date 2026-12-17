@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* d3_StopCameraFlight: d3_FreeObjectAnimation(d3_ActiveCamera); zero [0x6310e8] and [0x6310e4]. */
 

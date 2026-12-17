@@ -1,8 +1,10 @@
 /* Twin of GOLDTL 0x5270c0; the GOLD slot records are 0x3c4 bytes, not 0x3cc. */
 
 /* SIZE 0x3c4 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 extern int d2_InfoPanelFormId;
 extern int d2_HudVisibleFlag;

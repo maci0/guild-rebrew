@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 extern char* lpObjektePROT;
 extern char str_ob_s[];
 
@@ -17,17 +19,21 @@ void ch_UpdateHeldObjectAttachment(char* entity)
 	if (obj_rec != 0 && *obj_rec != 0) {
 		obj_kind = *obj_rec;
 		name = lpObjektePROT + obj_kind * 0x40 + obj_kind;
-		if (*(char**) (entity + 0x184) == 0)
+		if (*(char**) (entity + 0x184) == 0) {
 			return;
+		}
 		sprintf(buf, str_ob_s, _strupr(name + 1));
 		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0 &&
-		    strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0)
+			strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0) {
 			return;
-		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0)
+		}
+		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0) {
 			ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, 0);
+		}
 		ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, buf);
 		return;
 	}
-	if (*(char**) (entity + 0x184) != 0 && *(char**) (*(char**) (entity + 0x184) + 0x64) != 0)
+	if (*(char**) (entity + 0x184) != 0 && *(char**) (*(char**) (entity + 0x184) + 0x64) != 0) {
 		ch_SetBodyAttachment(*(char**) (entity + 0x184), 2, 0);
+	}
 }

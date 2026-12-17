@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 #pragma pack(push, 1)
 typedef struct Bld {
 	unsigned char kind;
@@ -44,7 +46,8 @@ void he_PickNextSensenmannTarget(char* e)
 		bit_lo = 0;
 		if (q->category > 0x1f) {
 			bit_hi = 1 << (q->category - 0x20);
-		} else {
+		}
+		else {
 			bit_lo = 1 << q->category;
 		}
 		if (p->x27 != 0xffff && ((bit_lo & 0x807c4110U) != 0 || (bit_hi & 1) != 0)) {
@@ -57,7 +60,8 @@ void he_PickNextSensenmannTarget(char* e)
 	((HE_ACTION_RECORD*) e)->f_b8 = (((HE_ACTION_RECORD*) e)->f_bc + idx) % 256;
 	if (p == 0) {
 		he_FreeAction(e);
-	} else {
+	}
+	else {
 		io_FormatTextBuffer(buf, "EvtSensenmann: next target = %G", p);
 	}
 	((HE_ACTION_RECORD*) e)->f_b4.s32 = p->id;

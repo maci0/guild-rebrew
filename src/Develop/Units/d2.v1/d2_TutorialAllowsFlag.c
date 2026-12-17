@@ -1,6 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int* d2_TutorialState;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x00576680 */
 /* ADDRESS: GOLDTL 0x0057ec20 */
@@ -9,7 +13,7 @@ int d2_TutorialAllowsFlag(int a1)
 {
 	int* p;
 
-	if (*(int*) ((char*)&d2_TutorialActive) == 0) {
+	if (*(int*) ((char*) &d2_TutorialActive) == 0) {
 		return 1;
 	}
 	p = d2_TutorialState;
@@ -20,7 +24,7 @@ int d2_TutorialAllowsFlag(int a1)
 	if (p == 0) {
 		return 1;
 	}
-	if (*(int*) ((char*)&tb_TimerPaused) != 0) {
+	if (*(int*) ((char*) &tb_TimerPaused) != 0) {
 		return 0;
 	}
 	return (*(int*) ((char*) p + 0x68) & a1) != 0;

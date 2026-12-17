@@ -6,8 +6,9 @@ int gm_HasSkillThreshold(unsigned char* stats, char* thr)
 	int n;
 
 	for (i = 0, n = 0; i < 5; i++) {
-		if (stats[i + 0x80] * 0.023809524f >= *(int*) (thr + 0x18))
+		if (stats[i + 0x80] * 0.023809524f >= *(int*) (thr + 0x18)) {
 			n++;
+		}
 	}
 	return n >= *(int*) (thr + 0x14);
 }

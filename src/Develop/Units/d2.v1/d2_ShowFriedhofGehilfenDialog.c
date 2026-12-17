@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int* x0;
 	int x4;
 	unsigned char x8;
@@ -10,8 +11,10 @@ typedef struct
 } Req;
 /* SIZE 0x14 */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern char s_6a9748[];
 extern char s_6a9714[];
 extern char s_6a96d8[];
@@ -72,11 +75,13 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				if (*request->xc == -1) {
 					d2_DialogCloseRequested = 1;
-				} else {
+				}
+				else {
 					h = gv_SendAllocGraveyardWorker(a1, *request->x0, request->x8, request->x10, 0x1c);
 					while (h != -1 && (status = cm_GetCommandStatus(h)) == 0) {
 						main_RunFrameLoop((void*) status, 0x20007);
@@ -90,7 +95,8 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 					result = 1;
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

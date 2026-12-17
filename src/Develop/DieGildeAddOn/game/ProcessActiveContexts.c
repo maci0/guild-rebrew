@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "../../game_structs.h"
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
@@ -9,6 +10,7 @@
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 
@@ -17,10 +19,11 @@
  * two head fields, so it uses LinkedNode directly. */
 #define Record LinkedNode
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void* gm_FindNextFilteredEntity(void);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
-
 
 /* Inferred execution-context role/name; original source-unit ownership unresolved. */
 extern char* evt_CurrentScript;
@@ -31,11 +34,11 @@ void ProcessActiveContexts(void)
 	int i;
 	unsigned char* e;
 	for (i = 0; i < 0x64c00; i += 0xc98) {
-		e = ((unsigned char*)evt_ScriptSlots) + i;
+		e = ((unsigned char*) evt_ScriptSlots) + i;
 		if (e[0x124] & 1) {
-			(*(unsigned char**)&evt_CurrentScript) = e;
+			(*(unsigned char**) &evt_CurrentScript) = e;
 			evt_RunGfxScript(e);
 		}
 	}
-	(*(unsigned char**)&evt_CurrentScript) = 0;
+	(*(unsigned char**) &evt_CurrentScript) = 0;
 }

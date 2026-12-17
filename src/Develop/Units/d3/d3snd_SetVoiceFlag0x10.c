@@ -6,8 +6,8 @@ void d3snd_SetVoiceFlag0x10(int* a, int b)
 {
 	if (b != 0) {
 		a[5] |= 0x10;
-	} else {
+	}
+	else {
 		a[5] &= ~0x10;
 	}
 }
-

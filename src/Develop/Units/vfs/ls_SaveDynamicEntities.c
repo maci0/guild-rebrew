@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned int vfs_fwrite(void*, int, int, void*);
 

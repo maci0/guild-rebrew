@@ -5,8 +5,10 @@ typedef struct Item {
 	char pad2[0x1b];
 } Item;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char* d3_TextureBank;
 
 void d3_ResetMemoryCountFlags(unsigned int flags)
@@ -27,7 +29,7 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 		}
 	}
 	if ((flags & 0x100) == 0) {
-		it = ((Item*)d3_TextureBank);
+		it = ((Item*) d3_TextureBank);
 		for (; i < d3_TextureBankCount; i++) {
 			it[i].flags &= 0xbf;
 		}

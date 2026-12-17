@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Card_1007ce0 Card;
 /* SIZE 0x10 */
 
 extern Card_1007ce0 gm_CardGameSlots[24];
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(int n);
 
@@ -22,7 +26,8 @@ int gm_DrawCard(int owner)
 		do {
 			i = gm_RandomMod(0x18);
 		} while (gm_CardGameSlots[i].count != 3);
-	} else {
+	}
+	else {
 		for (i = 0; i < 24; i++) {
 			if (gm_CardGameSlots[i].count == 3) {
 				break;

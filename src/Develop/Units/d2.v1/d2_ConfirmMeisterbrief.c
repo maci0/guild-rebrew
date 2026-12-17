@@ -1,16 +1,15 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -28,28 +27,30 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0x214];
 } Player;
 /* SIZE 0x21c */
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x223];
 	unsigned char x223;
 	char pad224[0x29];
 } Shop;
 /* SIZE 0x24d */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aca6c[];
 
 int d2_LoadForm(int, int, char*);
@@ -115,7 +116,7 @@ void d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 				if (p == 0) {
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 7;
-					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+					pkt.x8 = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 					pkt.xc = *(int*) (obj + 1);
 					pkt.x36 = 1;
 					pkt.name = (*&gm_GameTime);
@@ -128,7 +129,11 @@ void d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 					}
 					pkt.x58 = 0;
 					cm_SendCopyEntityData(&pkt);
-					io_FormatTextBuffer(buf, 0x1939, ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[obj[0]].worker_kind[0] + 0x130);
+					io_FormatTextBuffer(
+						buf,
+						0x1939,
+						((BUILDING_PROTOTYPE*) lpGebaeudePROT)[obj[0]].worker_kind[0] + 0x130
+					);
 					d2_ResetSelectionAndInput();
 					d2_ShowModalMessageBox(buf, 0);
 				}

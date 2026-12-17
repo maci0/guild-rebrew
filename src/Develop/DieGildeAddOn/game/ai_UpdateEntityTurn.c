@@ -67,18 +67,17 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 			else {
 				lo = 1 << *(unsigned char*) proto;
 			}
-			if (*(unsigned short*) ((char*) building + 0x27) == *(unsigned short*) ((char*) entity)
-			 && !(*(unsigned char*) ((char*) building + 0x5a) & 1)
-			 && ((g_5eed78 & lo) || (g_5eed7c & hi))) {
+			if (*(unsigned short*) ((char*) building + 0x27) == *(unsigned short*) ((char*) entity) &&
+				!(*(unsigned char*) ((char*) building + 0x5a) & 1) && ((g_5eed78 & lo) || (g_5eed7c & hi))) {
 				found = 0;
 				candidate = g_770b82;
 				do {
 					if ((int) candidate >= (int) g_7d5f82) {
 						break;
 					}
-					if (*(unsigned short*) (candidate - 2) != 0xffff
-					 && *(char**) (candidate + 0x16a) == (char*) building
-					 && (*(unsigned char*) candidate == 1 || *(unsigned char*) candidate == 2)) {
+					if (*(unsigned short*) (candidate - 2) != 0xffff &&
+						*(char**) (candidate + 0x16a) == (char*) building &&
+						(*(unsigned char*) candidate == 1 || *(unsigned char*) candidate == 2)) {
 						found = 1;
 					}
 					candidate += 0x21c;
@@ -88,9 +87,14 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 					x223 = *((unsigned char*) proto + 0x223);
 					x230 = *((unsigned char*) proto + 0x230);
 					cm_RequestAssignWorker((int) building, 1, x230, x223);
-					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein",
-						g_770ae4 & 0xffff, g_770ae6,
-						(char*) entity + 0x30, (char*) building + 5);
+					sprintf(
+						buf,
+						"%li:%02li - %s stellt Meister f\374r '%s' ein",
+						g_770ae4 & 0xffff,
+						g_770ae6,
+						(char*) entity + 0x30,
+						(char*) building + 5
+					);
 				}
 			}
 		}
@@ -103,10 +107,9 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	g_6f0468 = (int) ai_UpdateEntityFeud(entity);
 	ai_BuildActionCandidates(entity);
 	state = *(unsigned char*) ((char*) entity + 0x132);
-	if (!*(unsigned char*) ((char*) entity + 0x1b1)
-	 && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
-		if (*(unsigned char*) ((char*) entity + 0x132) != state
-		 || (*(unsigned int*) ((int) &g_f83f50 + *(unsigned char*) ((char*) entity + 0x132) * 0x94) & 0x200)) {
+	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
+		if (*(unsigned char*) ((char*) entity + 0x132) != state ||
+			(*(unsigned int*) ((int) &g_f83f50 + *(unsigned char*) ((char*) entity + 0x132) * 0x94) & 0x200)) {
 			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
 		}
 	}

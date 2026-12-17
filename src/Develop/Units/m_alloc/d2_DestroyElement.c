@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/Units/d2.v1/control_kinds.h"
+/* clang-format on */
 extern void** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 extern int tp_d2_SelectedControl;
@@ -12,7 +14,9 @@ extern UI_FIELD d2_UiFields[];
 void d2_ReleaseSurface(void* surf);
 void d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* Releases one entity slot: runs the state-specific teardown, detaches it from
  * its window list and panel, then clears the slot record. */
 /* ADDRESS: GOLDTL 0x0046b2b0 */
@@ -79,21 +83,26 @@ void d2_DestroyElement(int id)
 		}
 		i--;
 		if (i != n) {
-			memmove((char*) *(int*) (list + 0x28) + i * 4,
-			    (char*) *(int*) (list + 0x28) + i * 4 + 4,
-			    (n - i) * 4);
+			memmove((char*) *(int*) (list + 0x28) + i * 4, (char*) *(int*) (list + 0x28) + i * 4 + 4, (n - i) * 4);
 		}
 		(*(int*) (list + 0x2c))--;
 	}
 	list = *(char**) (&(*(D2_CONTROL_TL*) e).value_050);
 	if (list != 0 && *(int*) (list + 0x198) != 0) {
-		d2_AddDirtyRect((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y, (*(D2_CONTROL_TL*) e).width, (*(D2_CONTROL_TL*) e).height, list);
+		d2_AddDirtyRect(
+			(*(D2_CONTROL_TL*) e).x,
+			(*(D2_CONTROL_TL*) e).y,
+			(*(D2_CONTROL_TL*) e).width,
+			(*(D2_CONTROL_TL*) e).height,
+			list
+		);
 	}
 	for (i = 0; i < d2_ELEMENT_CAPACITY - 1; i++) {
 		if (d2_ZOrderStack[i] == (void*) e) {
 			if (i == d2_ELEMENT_CAPACITY - 1) {
 				d2_ZOrderStack[d2_ELEMENT_CAPACITY - 1] = 0;
-			} else {
+			}
+			else {
 				memmove(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], (d2_ELEMENT_CAPACITY - 2 - i) * 4);
 			}
 			break;

@@ -13,7 +13,6 @@ typedef struct {
 	D2_TEX_COM* f20;
 } D2_SURFACE_OBJ;
 
-
 /* ADDRESS: GOLDTL 0x004760c0 */
 /* ADDRESS: GOLDDE 0x00468470 */
 int d2_GetSurfaceDesc(D2_SURFACE_OBJ* surface, void* desc)
@@ -21,7 +20,8 @@ int d2_GetSurfaceDesc(D2_SURFACE_OBJ* surface, void* desc)
 	D2_TEX_COM* com;
 
 	com = surface->f20;
-	if (com == 0)
+	if (com == 0) {
 		return 0;
+	}
 	return com->vtbl->f38(com, 0, desc) == 0;
 }

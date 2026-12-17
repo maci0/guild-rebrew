@@ -6,9 +6,15 @@ int gm_SumQueryEntryValues(int a, char b);
 int ai_PrepareBuildSite(int action, char* e, int a, char* b, char* c, int d);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int __ftol(void);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct { unsigned char unknown00[0x247]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;
+/* clang-format on */
+typedef struct {
+	unsigned char unknown00[0x247];
+	unsigned char level;
+	unsigned char unknown248[5];
+} BUILDING_ROW;
 typedef struct Rec6 {
 	int v[6];
 } Rec6;
@@ -49,8 +55,8 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 								if ((float) (int) ent / (float) (int) opt < 0.25f) {
 									*(int*) (out1 + 8) = (int) ent;
 									*(unsigned char*) out1 = 0x12;
-									return ((int (*)(int a, char* e, int b, char* out1, char* out2)
-									) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+									return ((int (*)(int a, char* e, int b, char* out1, char* out2))
+												ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 								}
 							}
 							else {
@@ -75,8 +81,8 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 							if ((float) (int) ent / (float) (int) opt < 0.25f) {
 								*(int*) (out1 + 8) = (int) ent;
 								*(unsigned char*) out1 = 0x12;
-								return ((int (*)(int a, char* e, int b, char* out1, char* out2)
-								) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+								return ((int (*)(int a, char* e, int b, char* out1, char* out2))
+											ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 							}
 						}
 						else {

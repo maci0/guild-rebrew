@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int size;
 	int c;
@@ -14,8 +15,10 @@ typedef struct
 } Req;
 /* SIZE 0x50 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 int d2_OpenTargetPicker(Req*, char*, int, void*);

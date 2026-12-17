@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14ab658;
 extern int g_14ab65c;
 extern int d2_RadioGroupItems[1];

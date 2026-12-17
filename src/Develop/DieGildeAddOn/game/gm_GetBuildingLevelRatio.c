@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 extern unsigned char* lpGebaeudeINST;
 extern float flt_0_0;
@@ -12,14 +13,14 @@ float gm_GetBuildingLevelRatio(void)
 	int s2;
 	int i;
 	unsigned char* rec;
-	BUILDING_PROTOTYPE *t;
+	BUILDING_PROTOTYPE* t;
 
 	s1 = 0;
 	s2 = 0;
 	rec = lpGebaeudeINST + 0xa9;
 	for (i = 0; i < 32; i++, rec += 0xa9) {
 		if (rec[0] != 0) {
-			t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[rec[0]];
+			t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]];
 			s1 += t->level;
 			s2 += t->level_limit;
 		}

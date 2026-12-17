@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -20,11 +21,13 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ab348[];
 
 int d2_ShowModalMessageBox(int, int);
@@ -54,7 +57,7 @@ int ConfirmProductionSelection(int unused, char* a)
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_17c[12] != 0) {
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_17c[12] != 0) {
 			break;
 		}
 	}
@@ -82,15 +85,15 @@ int ConfirmProductionSelection(int unused, char* a)
 					if (n >= 4) {
 						break;
 					}
-					if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_17c[12] != 0) {
-						pkt.ids[n] = ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id;
+					if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_17c[12] != 0) {
+						pkt.ids[n] = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id;
 						n++;
 					}
 				}
 				if (n != 0) {
 					pkt.type = 0x43;
 					pkt.x36 = 2;
-					pkt.x8 = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					pkt.x8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					pkt.x58 = *(int*) (a + 1);
 					pkt.x5c = *(int*) (d2_VisitedBuilding + 1);
 					for (; n < 4; n++) {

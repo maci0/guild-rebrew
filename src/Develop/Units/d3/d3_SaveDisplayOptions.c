@@ -1,10 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 int io_OpenRegistryKey(const char* sub, int mode);
 void io_WriteRegistryDword(int, const char*, int);
 void io_WriteRegistryString(int, const char*, char*);
 void io_CloseRegistryKey(int);
-
 
 /* Writes the Direct3D display options to the registry. */
 /* ADDRESS: GOLDTL 0x004375e0 */

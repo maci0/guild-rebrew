@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
-
+/* clang-format on */
 
 /* SIZE 0x21c */
 struct house {
@@ -24,12 +24,24 @@ typedef struct F8 {
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern unsigned short gm_GameTimeHour;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern unsigned char* lpGebaeudeINST;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int gm_FindEntityCandidatesInRange(struct house*, int, int*, float, float, unsigned short*);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 double gm_RandomFloat01(void);
 
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -62,17 +74,39 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 		flt[0] = 0x402c20;
 		flt[1] = 0x20a0;
 	}
-	if (gm_FindEntityCandidatesInRange(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 1, &flt[0], 0.0f, 100.0f, (unsigned short*) &x) == 0
-	    && gm_FindEntityCandidatesInRange(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 1, &flt[1], 0.0f, 100.0f, (unsigned short*) &x) == 0) {
+	if (gm_FindEntityCandidatesInRange(
+			&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+			1,
+			&flt[0],
+			0.0f,
+			100.0f,
+			(unsigned short*) &x
+		) == 0 &&
+		gm_FindEntityCandidatesInRange(
+			&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+			1,
+			&flt[1],
+			0.0f,
+			100.0f,
+			(unsigned short*) &x
+		) == 0) {
 		goto fail;
 	}
 	f.mask = 0xa7f4c3a0;
-	h = &((struct house*)gm_EntitySlotTable)[(unsigned short) x];
+	h = &((struct house*) gm_EntitySlotTable)[(unsigned short) x];
 	f.b = 1;
 	if (h->who != 0) {
 		tgt = *(int*) (h->who + 1);
-	} else {
-		if (((int (*)(struct house*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0, f, 0, 100.0f, &tgt) == 0) {
+	}
+	else {
+		if (((int (*)(struct house*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
+				&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+				0,
+				f,
+				0,
+				100.0f,
+				&tgt
+			) == 0) {
 			goto fail;
 		}
 	}
@@ -81,7 +115,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 	}
 	gm_ResolveEntityById((void**) (&n), 0, 0, tgt);
 	if (n != 0) {
-		idx = (n - (*(int*)&lpGebaeudeINST)) / 0xa9;
+		idx = (n - (*(int*) &lpGebaeudeINST)) / 0xa9;
 		cm_RequestChangeBits(h->handle, 0x1c8, 4, 0x40000000, 0);
 		*(int*) s = h->handle;
 		*(int*) (s + 4) = tgt;

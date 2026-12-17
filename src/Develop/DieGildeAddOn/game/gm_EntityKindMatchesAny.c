@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdarg.h>
+/* clang-format on */
 
 typedef struct {
 	char pad0[0x164];
@@ -17,7 +19,7 @@ int gm_EntityKindMatchesAny(unsigned short entity_id, int kind_count, ...)
 	int kind_index;
 
 	matches = 0;
-	record = ((ENTITY_KIND_SLOT_VIEW*)gm_EntitySlotTable)[entity_id];
+	record = ((ENTITY_KIND_SLOT_VIEW*) gm_EntitySlotTable)[entity_id];
 	if (kind_count <= -1) {
 		return matches;
 	}

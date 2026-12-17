@@ -2,7 +2,7 @@
 #define CHARACTER_STAT_RECORD_H
 
 typedef struct {
-    short w[3];
+	short w[3];
 } CharacterStatRecord;
 
 extern CharacterStatRecord gm_CharacterStatRecords[95];

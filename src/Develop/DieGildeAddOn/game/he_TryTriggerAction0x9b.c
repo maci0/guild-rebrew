@@ -1,7 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -17,12 +21,15 @@ struct msg {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 int he_HasNoActiveAction0x9b(ENTITY_RECORD*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 float gm_RandomFloat01(void);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
@@ -41,7 +48,7 @@ int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 	if (he_HasNoActiveAction0x9b(me) != 0) {
 		e = gm_StartFilteredEntitySearch(1, 1, id);
 		if (e != 0) {
-			h = &((ENTITY_RECORD*)gm_EntitySlotTable)[e->slot_index.u16];
+			h = &((ENTITY_RECORD*) gm_EntitySlotTable)[e->slot_index.u16];
 			a = gm_GetEntitySkill((char*) h, 2);
 			b = gm_GetEntitySkill((char*) me, 2);
 			if (a - b * 0.5f + gm_RandomFloat01() * 0.5 < 0.8) {
@@ -50,12 +57,13 @@ int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 			a = gm_GetEntitySkill((char*) h, 3);
 			b = gm_GetEntitySkill((char*) me, 3);
 			if (a - b * 0.5f + gm_RandomFloat01() * 0.5 < 0.7) {
-refuse:
+			refuse:
 				io_FormatTextBuffer(text, 0x4032, me->entity_index, me->entity_index);
 				he_PostEntityMessage(h->entity_id, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
 				io_FormatTextBuffer(text, 0x4034);
 				he_PostEntityMessage(me->entity_id, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
-			} else {
+			}
+			else {
 				io_FormatTextBuffer(text, 0x4031, me->entity_index);
 				he_PostEntityMessage(h->entity_id, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
 				io_FormatTextBuffer(text, 0x4033);

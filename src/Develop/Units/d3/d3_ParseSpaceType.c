@@ -1,5 +1,6 @@
+/* clang-format off */
 #include <string.h>
-
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x0044ee20 */
 /* ADDRESS: GOLDTL 0x0044d700 */

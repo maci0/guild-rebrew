@@ -5,6 +5,7 @@ void d3snd_StopSourceVoice(char* p);
 /* ADDRESS: GOLDDE 0x00416cd0 */
 void d3snd_StopSourceVoiceSafe(char* p)
 {
-	if (p != 0)
+	if (p != 0) {
 		d3snd_StopSourceVoice(p);
+	}
 }

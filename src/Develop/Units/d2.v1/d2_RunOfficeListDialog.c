@@ -1,22 +1,26 @@
 /* SIZE 0x38 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct D2_AMT_TARGET_ROW {
-	char* ent;		/* 0x00 */
-	int h1;			/* 0x04 */
-	int h2;			/* 0x08 */
-	int text;		/* 0x0c */
-	int pad10;		/* 0x10 */
-	int pad14;		/* 0x14 */
-	int pad18;		/* 0x18 */
-	int text1;		/* 0x1c */
-	int text2;		/* 0x20 */
-	int text3;		/* 0x24 */
-	int text4;		/* 0x28 */
-	int pad2c[3];		/* 0x2c */
+	char* ent;    /* 0x00 */
+	int h1;       /* 0x04 */
+	int h2;       /* 0x08 */
+	int text;     /* 0x0c */
+	int pad10;    /* 0x10 */
+	int pad14;    /* 0x14 */
+	int pad18;    /* 0x18 */
+	int text1;    /* 0x1c */
+	int text2;    /* 0x20 */
+	int text3;    /* 0x24 */
+	int text4;    /* 0x28 */
+	int pad2c[3]; /* 0x2c */
 } D2_AMT_TARGET_ROW;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern float flt_350_0;
 extern float flt_650_0;
 
@@ -87,7 +91,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				rec[i].text = 0;
 			}
 			if (officeKind == 0) {
-				for (count = 0, q = gm_SlotTableKindView; (int) q < (int) (gm_SlotTableKindView + 0x65400) && count < 8; q += 0x21c) {
+				for (count = 0, q = gm_SlotTableKindView; (int) q < (int) (gm_SlotTableKindView + 0x65400) && count < 8;
+					 q += 0x21c) {
 					if (*q == 6 || *q == 7 || *q == 5) {
 						rec[count].ent = q - 2;
 						count++;

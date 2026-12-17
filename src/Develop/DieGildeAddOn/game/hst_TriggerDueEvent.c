@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct Val {
 	int x0;
@@ -8,9 +10,13 @@ typedef struct Val {
 } Val;
 /* SIZE 0x10 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int hst_DueEventEndOffset;
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -29,7 +35,8 @@ int hst_TriggerDueEvent(void)
 	int pos;
 
 	pos = hst_DueEventReadOffset;
-	if (hst_DueEventStartOffset <= -1 && (hst_DueEventReadOffset < hst_DueEventStartOffset || hst_DueEventReadOffset >= hst_DueEventEndOffset)) {
+	if (hst_DueEventStartOffset <= -1 &&
+		(hst_DueEventReadOffset < hst_DueEventStartOffset || hst_DueEventReadOffset >= hst_DueEventEndOffset)) {
 		return 0;
 	}
 	{
@@ -39,6 +46,7 @@ int hst_TriggerDueEvent(void)
 		len = sizeof(key);
 		p = key;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -56,6 +64,7 @@ int hst_TriggerDueEvent(void)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	{
 		int len;
@@ -64,6 +73,7 @@ int hst_TriggerDueEvent(void)
 		len = strlen(hst_EventHistoryFlags);
 		p = key;
 		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov esi, offset hst_EventHistoryFlags
@@ -81,6 +91,7 @@ int hst_TriggerDueEvent(void)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	{
 		char* p;
@@ -89,6 +100,7 @@ int hst_TriggerDueEvent(void)
 		len = sizeof(buf);
 		p = buf;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -106,6 +118,7 @@ int hst_TriggerDueEvent(void)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 	}
 	if (((int (*)(int pos, int k, Val* v, char* buf)) hst_ParseDate)(pos, 4, &v, buf) == 0) {
 		return 0;
@@ -122,7 +135,7 @@ int hst_TriggerDueEvent(void)
 			cm_SendCopyEntityData(msg);
 			return 1;
 		}
-		if (v.x0 > (*(int*)&gm_GameTime)) {
+		if (v.x0 > (*(int*) &gm_GameTime)) {
 			return 0;
 		}
 		pos += 6;

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern float d3_ViewportWidthF;
 extern float d3_ViewportHeightF;
 extern float d3_ViewportX;
@@ -7,14 +9,15 @@ extern float d3_ViewportZFar;
 extern float d3_ViewportScreenWidth;
 extern float d3_ViewportScreenHeight;
 extern float d3_ViewportHalfWidth;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float d3_ViewportHalfHeight;
 extern float d3_InvViewportZFar;
 extern float d3_ViewportAspectRatio;
 extern float d3_FrustumHalfFovY;
 
 void d3_InvalidateSceneRenderCache(unsigned char);
-
 
 /* Sets the 3D viewport (size, origin, depth range, view distance, screen
  * mode) and rebuilds the projection when anything changed. */
@@ -27,12 +30,13 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	int right;
 	int bottom;
 
-	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportLeft == x && d3_ViewportTop == y && d3_ProjectionDist == dist && d3_ViewportZNear == znear
-	    && d3_ViewportZFar == zfar && (*(int*)&d3_ViewportScreenWidth) == sw && (*(int*)&d3_ViewportScreenHeight) == sh) {
+	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportLeft == x && d3_ViewportTop == y &&
+		d3_ProjectionDist == dist && d3_ViewportZNear == znear && d3_ViewportZFar == zfar &&
+		(*(int*) &d3_ViewportScreenWidth) == sw && (*(int*) &d3_ViewportScreenHeight) == sh) {
 		return;
 	}
-	(*(int*)&d3_ViewportScreenWidth) = sw;
-	(*(int*)&d3_ViewportScreenHeight) = sh;
+	(*(int*) &d3_ViewportScreenWidth) = sw;
+	(*(int*) &d3_ViewportScreenHeight) = sh;
 	d3_ViewportWidthF = w;
 	d3_ViewportHeightF = h;
 	d3_ViewportZNear = znear;

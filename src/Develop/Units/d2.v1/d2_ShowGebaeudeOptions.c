@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -5,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_Panel_gebaeude_optionen_pergament[];
 
 int d2_LoadForm(int, int, char*);
@@ -46,7 +48,7 @@ void d2_ShowGebaeudeOptions(unsigned char* p)
 	h2 = -1;
 	h3 = -1;
 	h4 = -1;
-	tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p[0]];
+	tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p[0]];
 	id = *(int*) (p + 1);
 	d = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
 	d2_CenterDialogWindows(d);
@@ -66,7 +68,8 @@ void d2_ShowGebaeudeOptions(unsigned char* p)
 		if (redraw != 0) {
 			d2_SetForm(d, 1);
 			k = (9 - gm_GetEntityMood(p) / 10 + 0.5);
-			if (*(unsigned short*) (p + 0x27) != gm_LocalPlayerSlot && *(unsigned short*) (p + 0x25) != gm_LocalPlayerSlot) {
+			if (*(unsigned short*) (p + 0x27) != gm_LocalPlayerSlot &&
+				*(unsigned short*) (p + 0x25) != gm_LocalPlayerSlot) {
 				io_AppendText((char*) (0x17a0), *(unsigned short*) (p + 0x25), p, k + 0x17b1, k + 0x17bb, r);
 				if (*tbl == 1) {
 					io_AppendText((char*) (0x17a2), p[0x65]);

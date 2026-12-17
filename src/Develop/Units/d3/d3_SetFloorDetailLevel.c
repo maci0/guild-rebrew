@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 typedef struct Nibbles {
 	unsigned char lo : 4;
 	unsigned char hi : 4;
 } Nibbles;
 /* SIZE 0x1 */
-
 
 /* ADDRESS: GOLDTL 0x004428d0 */
 /* ADDRESS: GOLDDE 0x0043ad20 */

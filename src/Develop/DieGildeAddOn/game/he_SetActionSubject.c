@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 /* ADDRESS: GOLD 0x005414b0 */
 /* ADDRESS: GOLDTL 0x00549330 */
 /* ADDRESS: GOLDDE 0x0052f870 */

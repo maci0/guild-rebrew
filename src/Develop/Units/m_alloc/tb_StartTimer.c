@@ -1,13 +1,19 @@
+/* clang-format off */
 #include <stdlib.h>
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 __declspec(dllimport) unsigned int __stdcall timeGetDevCaps(void*, unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeBeginPeriod(unsigned int);
-__declspec(dllimport
-) unsigned int __stdcall timeSetEvent(unsigned int, unsigned int, void*, unsigned long, unsigned int);
+__declspec(dllimport) unsigned int __stdcall timeSetEvent(
+	unsigned int,
+	unsigned int,
+	void*,
+	unsigned long,
+	unsigned int
+);
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-
 
 /* ADDRESS: GOLDDE 0x00427bb0 */
 int tb_StartTimer(unsigned int delay, int oneshot)

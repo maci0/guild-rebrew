@@ -1,5 +1,7 @@
 /* SIZE 0x84 */
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 typedef struct Event {
 	int id;
 	char name[0x80];
@@ -28,7 +30,8 @@ void d3_WriteEventTable(int w, Event* ev)
 				vfs_WriteCString(w, ev[i].name);
 			}
 		}
-	} else {
+	}
+	else {
 		vfs_WriteInt(w, 0);
 	}
 }

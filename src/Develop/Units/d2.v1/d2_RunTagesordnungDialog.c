@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 int amt_FindOfficeSlotsByKind(int, int, char*);
 int d2_LoadForm(int, int, char*);
@@ -59,7 +61,8 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 				found |= 1;
 				if (s->gender.c == 0) {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x253;
-				} else {
+				}
+				else {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
 				}
 				io_AppendText((char*) (0x139f), otherEntity->entity_index.u16, s->entity_index.u16, v9);
@@ -96,7 +99,8 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		k = amt_GetSpecialOfficeId();
 		v9 = 0;
 		pick[0] = 0;
@@ -106,9 +110,11 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 		if (k != 0) {
 			if (k == 0x24) {
 				v9 = 0x8000;
-			} else if (k != 0x25) {
+			}
+			else if (k != 0x25) {
 				v9 = 0x4000;
-			} else {
+			}
+			else {
 				v9 = 0x10000;
 			}
 		}
@@ -131,7 +137,8 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 			for (j = 0; j < i; j++) {
 				if (j == 0) {
 					io_AppendText((char*) ((int) "$2A$Z%1N2"), *pick[0]);
-				} else {
+				}
+				else {
 					io_AppendText((char*) ((int) "$A$Z%1N2"), *pick[j]);
 				}
 			}

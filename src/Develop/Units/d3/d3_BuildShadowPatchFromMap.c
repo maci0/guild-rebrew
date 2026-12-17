@@ -1,8 +1,8 @@
 /* Terrain patch builder: locks a D3D8 vertex buffer (FVF 0x142, 24-byte
  * vertices) and an index buffer, fills both from the tile grid and unlocks. */
 
-typedef int (__stdcall *GOLDTL_BufferLock)(void*, int, int, void**, int);
-typedef void (__stdcall *GOLDTL_BufferUnlock)(void*);
+typedef int(__stdcall* GOLDTL_BufferLock)(void*, int, int, void**, int);
+typedef void(__stdcall* GOLDTL_BufferUnlock)(void*);
 
 typedef struct GOLDTL_BufferVtbl {
 	char pad_00[0x2c];
@@ -11,39 +11,41 @@ typedef struct GOLDTL_BufferVtbl {
 } GOLDTL_BufferVtbl;
 
 typedef struct GOLDTL_TerrainVertex {
-	float x;                    /* 0x00 */
-	float y;                    /* 0x04 */
-	float z;                    /* 0x08 */
-	unsigned long diffuse;      /* 0x0c */
-	float u;                    /* 0x10 */
-	float v;                    /* 0x14 */
+	float x;               /* 0x00 */
+	float y;               /* 0x04 */
+	float z;               /* 0x08 */
+	unsigned long diffuse; /* 0x0c */
+	float u;               /* 0x10 */
+	float v;               /* 0x14 */
 } GOLDTL_TerrainVertex;
 
 typedef struct GOLDTL_TileMap {
-	int stride;                 /* 0x00, bytes per cell row */
+	int stride; /* 0x00, bytes per cell row */
 	char pad_04[0x0c];
-	unsigned char* cells;       /* 0x10 */
+	unsigned char* cells; /* 0x10 */
 	char pad_14[0x10];
-	unsigned char* rows[11];    /* 0x24, row anchors indexed by half the step */
-	float base_x;               /* 0x50 */
-	float base_y;               /* 0x54 */
-	float base_z;               /* 0x58 */
+	unsigned char* rows[11]; /* 0x24, row anchors indexed by half the step */
+	float base_x;            /* 0x50 */
+	float base_y;            /* 0x54 */
+	float base_z;            /* 0x58 */
 	char pad_5c[0x04];
-	float cell_x;               /* 0x60 */
+	float cell_x; /* 0x60 */
 	char pad_64[0x14];
-	float cell_z;               /* 0x78 */
+	float cell_z; /* 0x78 */
 	char pad_7c[0x08];
-	float height_scale;         /* 0x84 */
+	float height_scale; /* 0x84 */
 } GOLDTL_TileMap;
 
 typedef struct GOLDTL_TileUv {
-	float u;                    /* 0x00 */
-	float du;                   /* 0x04, scaled by the step on entry */
-	float v;                    /* 0x08 */
-	float dv;                   /* 0x0c, scaled by the step on entry */
+	float u;  /* 0x00 */
+	float du; /* 0x04, scaled by the step on entry */
+	float v;  /* 0x08 */
+	float dv; /* 0x0c, scaled by the step on entry */
 } GOLDTL_TileUv;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00457c10 */
 /* ADDRESS: GOLDDE 0x0044d3d0 */
@@ -184,4 +186,3 @@ cleanup:
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

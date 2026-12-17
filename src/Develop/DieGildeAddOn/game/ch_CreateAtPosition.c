@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
+/* clang-format on */
 
 void ch_DestroyCharacter(void*);
 

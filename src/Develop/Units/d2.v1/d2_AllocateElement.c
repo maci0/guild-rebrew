@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "d2_capacity.h"
+/* clang-format on */
 extern int d2_FindFreeElementSlot(void);
 extern int d2_ZOrderStack, d2_MaxAllocatedElementId;
 extern char* d2_Controls;
@@ -17,7 +19,7 @@ int d2_AllocateElement(void)
 		return -1;
 	}
 	base = (id << 6) - id;
-	tbl = (int*)d2_ZOrderStack;
+	tbl = (int*) d2_ZOrderStack;
 	rec = (int*) (d2_Controls + base * 12);
 	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
 		if (tbl[i] != 0) {

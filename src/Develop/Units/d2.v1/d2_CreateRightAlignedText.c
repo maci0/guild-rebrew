@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -10,8 +11,9 @@ typedef struct {
 	char pad2[0x280];
 } Obj;
 
-
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x005aafc0 */

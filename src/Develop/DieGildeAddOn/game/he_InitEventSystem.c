@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
-
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 
 int he_RegisterHandler(int, void*, void*);
 

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <stdlib.h>
+/* clang-format on */
 
 extern float flt_0_0;
 
@@ -45,11 +47,9 @@ void ch_ApplyCharacterSeparation(char* character)
 			break;
 		}
 		e = *p;
-		if (e != 0 && character != e &&
-		    *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
-		    *(int*) (character + 0x30) == *(int*) (e + 0x30) &&
-		    (*(unsigned short*) (character + 0x8c) & 0x18) == 0 &&
-		    *(int*) (character + 0x124) == 0) {
+		if (e != 0 && character != e && *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
+			*(int*) (character + 0x30) == *(int*) (e + 0x30) && (*(unsigned short*) (character + 0x8c) & 0x18) == 0 &&
+			*(int*) (character + 0x124) == 0) {
 			s = *(char**) (e + 0x34);
 			if (*(int*) (s + 0x218) == 1) {
 				if (*(char**) (e + 0x22c) == 0) {
@@ -59,13 +59,16 @@ void ch_ApplyCharacterSeparation(char* character)
 					goto next;
 				}
 			}
-			if (CompareVector3WithinTolerance((float*) (*(char**) (character + 0x34) + 0x4c),
-			                 (float*) (s + 0x4c), limit) != 0) {
+			if (CompareVector3WithinTolerance(
+					(float*) (*(char**) (character + 0x34) + 0x4c),
+					(float*) (s + 0x4c),
+					limit
+				) != 0) {
 				list[i] = (int) *p;
 				i++;
 			}
 		}
-next:
+	next:
 		p++;
 	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	list[i] = 0;

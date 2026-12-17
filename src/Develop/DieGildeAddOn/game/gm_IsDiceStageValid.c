@@ -10,9 +10,11 @@ int gm_IsDiceStageValid(char* p, int entity, int stage)
 
 	if (entity == *(int*) (p + 0xc)) {
 		value = *(int*) (p + 0x28);
-	} else if (entity == *(int*) (p + 0x30)) {
+	}
+	else if (entity == *(int*) (p + 0x30)) {
 		value = *(int*) (p + 0x4c);
-	} else {
+	}
+	else {
 		return 0;
 	}
 	for (e = (int) gm_ValidDiceStages; e < (int) gm_ValidDiceStages + 0x48; e += 8) {

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_camera.h"
+/* clang-format on */
 
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int force);
 
@@ -15,8 +17,9 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 	char* mesh;
 	int i;
 
-	if (*(int*) (entity + 0x1cc) == 0)
+	if (*(int*) (entity + 0x1cc) == 0) {
 		return;
+	}
 	d3_UpdateObjectLodMesh(entity);
 	d3_InvalidateSubTreeFlags((int) entity, 1);
 	mesh = *(char**) (entity + 0x1cc);
@@ -49,7 +52,11 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 	if ((*(unsigned char*) (entity + 0x216) & 0x20) == 0) {
 		d3_UpdateObjectCameraTransform(entity, d3_ActiveCamera, 0);
 	}
-	corner = (float*) (*(int (**) (char*, int, int)) (*(int*) (*(int*) (entity + 0x1cc) + 0x318) + 0x1f0)) (entity, *(int*) (entity + 0x1cc), *(int*) (entity + 0x1ec) + 8);
+	corner = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (entity + 0x1cc) + 0x318) + 0x1f0))(
+		entity,
+		*(int*) (entity + 0x1cc),
+		*(int*) (entity + 0x1ec) + 8
+	);
 	if (corner != 0) {
 		for (i = 8; i != 0; i--) {
 			minBounds[0] = __min(minBounds[0], corner[0]);

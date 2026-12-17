@@ -1,16 +1,18 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char b[0x40];
 } TXS_TILE_NAME;
 /* SIZE 0x40 */
 
-
 char* d3_AppendVfsAssetPath(char* s, char* sub);
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0044b200 */
 void d3_WriteTxsFile(char* o)

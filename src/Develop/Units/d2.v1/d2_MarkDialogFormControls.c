@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "d2_capacity.h"
-
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -21,7 +22,9 @@ typedef struct {
 	char pad1a4[0x118];
 } Home;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x20];
@@ -29,7 +32,7 @@ typedef struct D2_CONTROL_TL {
 	char pad24[0x24];
 	int value_048;
 	char pad4c[0x04];
-	void *value_050;
+	void* value_050;
 	char pad54[0x2f4 - 0x54];
 } D2_CONTROL_TL;
 
@@ -44,7 +47,9 @@ typedef struct D2_FORM_GOLD {
 #endif
 extern int d2_MarkedDialogControlCount;
 extern unsigned short d2_MarkedDialogControlIds[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern D2_FORM_RECORD d2_Forms[];
 
 /* ADDRESS: GOLDDE 0x0051c5e0 */
@@ -59,21 +64,23 @@ void d2_MarkDialogFormControls(int mark)
 	if (mark != 0) {
 		d2_MarkedDialogControlCount = 0;
 		for (i = 0; i < 48; i++) {
-			if (((D2_FORM_GOLD*)d2_Forms)[i].x190 != 0 && ((D2_FORM_GOLD*)d2_Forms)[i].x1a0 != 0) {
-				h = &((D2_FORM_GOLD*)d2_Forms)[i];
+			if (((D2_FORM_GOLD*) d2_Forms)[i].x190 != 0 && ((D2_FORM_GOLD*) d2_Forms)[i].x1a0 != 0) {
+				h = &((D2_FORM_GOLD*) d2_Forms)[i];
 				/* Gold's native compares against 0x300 here, like GOLDDE (d2_capacity.h gives English 0x400) */
 				for (k = 0; k < 0x300; k++) {
-					if (((D2_CONTROL_GOLD*)d2_Controls)[k].kind != 0 && ((D2_CONTROL_GOLD*)d2_Controls)[k].value_040 == (int) h
-					    && ((D2_CONTROL_GOLD*)d2_Controls)[k].value_038 == 0) {
-						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = (unsigned short)k;
-						((D2_CONTROL_GOLD*)d2_Controls)[k].value_038 = 1;
+					if (((D2_CONTROL_GOLD*) d2_Controls)[k].kind != 0 &&
+						((D2_CONTROL_GOLD*) d2_Controls)[k].value_040 == (int) h &&
+						((D2_CONTROL_GOLD*) d2_Controls)[k].value_038 == 0) {
+						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = (unsigned short) k;
+						((D2_CONTROL_GOLD*) d2_Controls)[k].value_038 = 1;
 					}
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		for (i = 0; i < d2_MarkedDialogControlCount; i++) {
-			((D2_CONTROL_GOLD*)d2_Controls)[d2_MarkedDialogControlIds[i]].value_038 = 0;
+			((D2_CONTROL_GOLD*) d2_Controls)[d2_MarkedDialogControlIds[i]].value_038 = 0;
 		}
 	}
 #else
@@ -82,19 +89,22 @@ void d2_MarkDialogFormControls(int mark)
 	if (mark != 0) {
 		d2_MarkedDialogControlCount = 0;
 		for (i = 0; i < 48; i++) {
-			if (((Home*)d2_Forms)[i].x190 != 0 && ((Home*)d2_Forms)[i].x1a0 != 0) {
-				h = &((Home*)d2_Forms)[i];
+			if (((Home*) d2_Forms)[i].x190 != 0 && ((Home*) d2_Forms)[i].x1a0 != 0) {
+				h = &((Home*) d2_Forms)[i];
 				for (k = 0; k < d2_ELEMENT_CAPACITY; k++) {
-					if ((*&((D2_CONTROL_TL*)d2_Controls)[k].kind) != 0 && (*(void**)&((D2_CONTROL_TL*)d2_Controls)[k].value_050) == h && (*&((D2_CONTROL_TL*)d2_Controls)[k].value_048) == 0) {
+					if ((*&((D2_CONTROL_TL*) d2_Controls)[k].kind) != 0 &&
+						(*(void**) &((D2_CONTROL_TL*) d2_Controls)[k].value_050) == h &&
+						(*&((D2_CONTROL_TL*) d2_Controls)[k].value_048) == 0) {
 						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = k;
-						(*&((D2_CONTROL_TL*)d2_Controls)[k].value_048) = 1;
+						(*&((D2_CONTROL_TL*) d2_Controls)[k].value_048) = 1;
 					}
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		for (i = 0; i < d2_MarkedDialogControlCount; i++) {
-			(*&((D2_CONTROL_TL*)d2_Controls)[d2_MarkedDialogControlIds[i]].value_048) = 0;
+			(*&((D2_CONTROL_TL*) d2_Controls)[d2_MarkedDialogControlIds[i]].value_048) = 0;
 		}
 	}
 #endif

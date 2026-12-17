@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 extern char* g_14ab248;
 extern char* gm_CityEntity;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
@@ -24,7 +28,6 @@ int gm_CheckEntityStock(char*, int, char);
 int d2_CheckFundsAndNotify(char*, int, int, char);
 int d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
-
 
 /* Renovation order dialog of the currently selected building. The handler
  * polls its own dialog until the user closes it and dispatches the order to
@@ -92,21 +95,25 @@ void d2_ShowRenovationDialog(unsigned char* eArg)
 				if (d2_CurrentElementId == h3) {
 					d2_DialogCloseRequested = 1;
 				}
-			} else {
+			}
+			else {
 				val = 0;
 				dur = 0;
 				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x1c;
-				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+					((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id;
 				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 				*(int*) (msg + 0x58) = *(int*) (e + 1);
 				if (d2_CurrentElementId == h0) {
 					dur = (n * 0.25);
 					val = c;
-				} else if (d2_CurrentElementId == h1) {
+				}
+				else if (d2_CurrentElementId == h1) {
 					dur = (n * 0.5);
 					val = b;
-				} else if (d2_CurrentElementId == h2) {
+				}
+				else if (d2_CurrentElementId == h2) {
 					dur = n;
 					val = a;
 				}
@@ -122,16 +129,30 @@ void d2_ShowRenovationDialog(unsigned char* eArg)
 						cm_SendTraceEnd("renovieren");
 						d2_DialogCloseRequested = 1;
 					}
-				} else if (gm_CheckEntityStock((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot], val, gm_ActiveTownIndex) != 0) {
+				}
+				else if (
+					gm_CheckEntityStock(
+						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot],
+						val,
+						gm_ActiveTownIndex
+					) != 0
+				) {
 					char* q;
 
-					q = gm_GetEntityTableEntry((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
+					q = (char*) gm_GetEntityTableEntry(
+						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]
+					);
 					if (q != 0) {
 						*(int*) (q + 0x44) += val;
 					}
 					*(int*) (msg + 0x5c) = dur;
 					cm_SendLogAction("renovieren");
-					cm_RequestMoveCredits(-1, ((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, val);
+					cm_RequestMoveCredits(
+						-1,
+						((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id,
+						gm_ActiveTownIndex,
+						val
+					);
 					cm_SendCopyEntityData(msg);
 					cm_SendTraceEnd("renovieren");
 					d2_DialogCloseRequested = 1;

@@ -1,6 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char* cut_ActiveBattleContext; extern int cut_DuelTurnCounter; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
+/* clang-format on */
+extern char* cut_ActiveBattleContext;
+extern int cut_DuelTurnCounter;
+extern unsigned short* cut_CombatDefenderEntity;
+extern int d3_ActiveScene;
 char* gm_LookupEntityRecordIn32SlotTable(int id);
 unsigned short gm_RandomMod(int code);
 CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int a, char* s);

@@ -2,7 +2,7 @@ extern char str_Abbau[];
 extern char str_Produktion[];
 extern char str_Suchen[];
 
-typedef void (* handler)(char*);
+typedef void (*handler)(char*);
 
 int he_RegisterHandler(int, handler, handler);
 void he_RegisterActionMeta(int, char*, int, int, int);
@@ -10,7 +10,9 @@ void he_StartAbbau(char*);
 void he_RunAbbau(char*);
 void he_AllocProduktion(char*);
 void he_RunProduktion(char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void he_RunFreieArbeit(char*);
 void he_StartSuchen(char*);
 void he_RunSuchen(char*);

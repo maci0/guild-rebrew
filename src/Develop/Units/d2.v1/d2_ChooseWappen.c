@@ -1,9 +1,13 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 #pragma intrinsic(memset)
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef D2_RADIO_GROUP Group;
 /* SIZE 0x8c */
 
@@ -27,9 +31,11 @@ typedef struct {
 #endif
 
 extern D2_RADIO_GROUP g_102cbc4[8];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 extern char str_misc_choosewappen[];
 
 int d2_LoadForm(int, int, char*);
@@ -84,8 +90,11 @@ void d2_ChooseWappen(void)
 	}
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < HOUSES; j++) {
-			if (((House5c80*)gm_EntitySlotTable)[j].id != 0xffff && ((House5c80*)gm_EntitySlotTable)[j].district == DISTRICT0 - i && ((House5c80*)gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot
-				&& (((House5c80*)gm_EntitySlotTable)[j].type == 6 || ((House5c80*)gm_EntitySlotTable)[j].type == 7 || ((House5c80*)gm_EntitySlotTable)[j].type == 5)) {
+			if (((House5c80*) gm_EntitySlotTable)[j].id != 0xffff &&
+				((House5c80*) gm_EntitySlotTable)[j].district == DISTRICT0 - i &&
+				((House5c80*) gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot &&
+				(((House5c80*) gm_EntitySlotTable)[j].type == 6 || ((House5c80*) gm_EntitySlotTable)[j].type == 7 ||
+				 ((House5c80*) gm_EntitySlotTable)[j].type == 5)) {
 				d2_SetElementEnabled(btn[i], 0);
 			}
 		}
@@ -99,8 +108,11 @@ void d2_ChooseWappen(void)
 			b = btn[i];
 			d2_SetElementEnabled(b, 1);
 			for (j = 0; j < HOUSES; j++) {
-				if (((House5c80*)gm_EntitySlotTable)[j].id != 0xffff && ((House5c80*)gm_EntitySlotTable)[j].district == i + DISTRICT0 && ((House5c80*)gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot
-					&& (((House5c80*)gm_EntitySlotTable)[j].type == 6 || ((House5c80*)gm_EntitySlotTable)[j].type == 7 || ((House5c80*)gm_EntitySlotTable)[j].type == 5)) {
+				if (((House5c80*) gm_EntitySlotTable)[j].id != 0xffff &&
+					((House5c80*) gm_EntitySlotTable)[j].district == i + DISTRICT0 &&
+					((House5c80*) gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot &&
+					(((House5c80*) gm_EntitySlotTable)[j].type == 6 || ((House5c80*) gm_EntitySlotTable)[j].type == 7 ||
+					 ((House5c80*) gm_EntitySlotTable)[j].type == 5)) {
 					d2_SetElementEnabled(b, 0);
 				}
 			}
@@ -112,7 +124,7 @@ void d2_ChooseWappen(void)
 			d2_SetElementEnabled(back, 0);
 		}
 		if (d2_DialogButtonAction == WAPPEN_CONFIRM_ACTION && g_102cbc4[grp].sel != -1) {
-			me_h = &((House5c80*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
+			me_h = &((House5c80*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
 			district = g_102cbc4[grp].sel + DISTRICT0;
 			found = 0;
 			cm_BeginPacketFieldDelta((char*) me_h, me_h->handle);
@@ -123,9 +135,12 @@ void d2_ChooseWappen(void)
 			}
 			for (i = 8; i != 0; i--) {
 				for (j = 0; j < HOUSES; j++) {
-					if (((House5c80*)gm_EntitySlotTable)[j].id != 0xffff && ((House5c80*)gm_EntitySlotTable)[j].district == g_102cbc4[grp].sel + DISTRICT0 &&
-						((House5c80*)gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot
-						&& (((House5c80*)gm_EntitySlotTable)[j].type == 6 || ((House5c80*)gm_EntitySlotTable)[j].type == 7 || ((House5c80*)gm_EntitySlotTable)[j].type == 5)) {
+					if (((House5c80*) gm_EntitySlotTable)[j].id != 0xffff &&
+						((House5c80*) gm_EntitySlotTable)[j].district == g_102cbc4[grp].sel + DISTRICT0 &&
+						((House5c80*) gm_EntitySlotTable)[j].id != gm_LocalPlayerSlot &&
+						(((House5c80*) gm_EntitySlotTable)[j].type == 6 ||
+						 ((House5c80*) gm_EntitySlotTable)[j].type == 7 ||
+						 ((House5c80*) gm_EntitySlotTable)[j].type == 5)) {
 						found = 1;
 					}
 				}

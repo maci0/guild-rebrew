@@ -1,9 +1,13 @@
 extern char str_special_CHOOSE_MISSION[];
 extern char str_ia_s_N[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 struct list_4b3fe0 {
 	int sel;
@@ -11,7 +15,9 @@ struct list_4b3fe0 {
 };
 /* SIZE 0x8c */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern List8c_102cbc8 d2_RadioGroupItems[];
 
 int d2_LoadForm(int, int, char*);
@@ -25,13 +31,13 @@ void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define MISSION_FORM ((char*)0x6024e4)
-#define MISSION_TEXT ((char*)0x6024d8)
-#define MISSION_OBJECT(k) (*(int**)(*(char**)0xf8f080 + (k)*0x2ec + 0x2e8))
+#define MISSION_FORM ((char*) 0x6024e4)
+#define MISSION_TEXT ((char*) 0x6024d8)
+#define MISSION_OBJECT(k) (*(int**) (*(char**) 0xf8f080 + (k) * 0x2ec + 0x2e8))
 #else
 #define MISSION_FORM str_special_CHOOSE_MISSION
 #define MISSION_TEXT str_ia_s_N
-#define MISSION_OBJECT(k) (*(int**)&((D2_CONTROL_TL*)d2_Controls)[k].associated_object)
+#define MISSION_OBJECT(k) (*(int**) &((D2_CONTROL_TL*) d2_Controls)[k].associated_object)
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3fe0 */
@@ -64,11 +70,14 @@ int d2_ChooseMission(int missionKey)
 	}
 	while (main_RunFrameLoop(d2_ChooseMission, 0x1c6) != 0) {
 		d2_UpdateRadioGroup(lst);
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1)
+		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
-		if (d2_DialogButtonAction != -1 && ((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel != -1
-		    && d2_CurrentElementId == ((struct list_4b3fe0*)d2_RadioGroupItems)[lst].items[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel]) {
-			e = MISSION_OBJECT(((struct list_4b3fe0*)d2_RadioGroupItems)[lst].items[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel]);
+		}
+		if (d2_DialogButtonAction != -1 && ((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel != -1 &&
+			d2_CurrentElementId == ((struct list_4b3fe0*) d2_RadioGroupItems)[lst]
+									   .items[((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel]) {
+			e = MISSION_OBJECT(((struct list_4b3fe0*) d2_RadioGroupItems)[lst]
+								   .items[((struct list_4b3fe0*) d2_RadioGroupItems)[lst].sel]);
 			if (d2_ShowMissionBriefingDialog(*e, main_LoopFlags) != 0) {
 				result = *e;
 				d2_DialogCloseRequested = 1;

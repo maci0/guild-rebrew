@@ -47,8 +47,15 @@ void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int u
 		g_10529c0 = ((g_1043298 + 0xffff) >> 16) - leftInt;
 		if (g_10529c0 > 0) {
 			cb((((leftInt << 16) - g_1043290) * g_10529cc >> 16) + g_1042a20,
-			   g_10529cc, mode, g_10529c0, g_1042580 + leftInt, g_1040624,
-			   leftInt, i + startY, stride, g_1040620);
+			   g_10529cc,
+			   mode,
+			   g_10529c0,
+			   g_1042580 + leftInt,
+			   g_1040624,
+			   leftInt,
+			   i + startY,
+			   stride,
+			   g_1040620);
 		}
 		g_1043290 = g_1043290 + g_1042a1c;
 		g_1043298 = g_1043298 + g_1042a2c;

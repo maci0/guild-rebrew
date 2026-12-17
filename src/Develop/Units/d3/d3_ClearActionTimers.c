@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	float speed;
 	int ticks;
 	int handle;

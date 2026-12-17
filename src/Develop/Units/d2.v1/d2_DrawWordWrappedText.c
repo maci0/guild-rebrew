@@ -1,14 +1,18 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char* d2_CurrentFontBank;
 extern char* d2_BlackTexture;
 extern int d2_LastTextWidth;
 extern int d2_LastTextHeight;
 extern int d2_LastTextMinX;
 extern int d2_LastTextMinY;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_DefaultFontSpacing;
 
 int d2_FindResourceByName(char* name);

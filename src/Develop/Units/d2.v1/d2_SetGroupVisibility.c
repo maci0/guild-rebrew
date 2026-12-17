@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 typedef struct Obj {
@@ -22,11 +23,15 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00471a30 */
 /* ADDRESS: GOLDDE 0x00464f30 */
@@ -37,12 +42,12 @@ void d2_SetGroupVisibility(int k, int flag)
 	int i;
 	int j;
 
-	o = &((Obj*)d2_Forms)[k];
+	o = &((Obj*) d2_Forms)[k];
 	if (o->used) {
 		for (i = 0; i < o->count; i++) {
-			w = &((D2_WIN*)d2_Windows)[o->wins[i]];
+			w = &((D2_WIN*) d2_Windows)[o->wins[i]];
 			for (j = 0; j < w->count; j++) {
-				(*&((D2_CONTROL_TL*)d2_Controls)[w->children[j]].disabled) = (flag == 0);
+				(*&((D2_CONTROL_TL*) d2_Controls)[w->children[j]].disabled) = (flag == 0);
 			}
 		}
 		o->shown = flag;

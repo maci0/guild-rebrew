@@ -12,15 +12,18 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 Rec21c* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 int atoi(char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int);
-
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049db20 */
@@ -38,7 +41,7 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 	int t;
 	unsigned short w;
 	Rec21c* r;
-	int (* test)(int);
+	int (*test)(int);
 
 	score[0] = -10000000;
 	score[1] = -10000000;
@@ -62,6 +65,7 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 
 		n = 0x200;
 		dst = (int) buf;
+		/* clang-format off */
 		__asm {
 		mov edi, dst
 		mov ebx, n
@@ -79,6 +83,7 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 		add ecx, ebx
 		rep stosb
 		}
+		/* clang-format on */
 	}
 	{
 		int p;
@@ -90,9 +95,11 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 		}
 		if (sel == 0) {
 			test = (int (*)(int)) gm_IsSlotActivePerson;
-		} else if (sel == 1) {
+		}
+		else if (sel == 1) {
 			test = gm_IsSlotNpcPerson;
-		} else {
+		}
+		else {
 			test = gm_IsSlotPlayerPerson;
 		}
 	}
@@ -106,10 +113,11 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 	for (i = 0; i < 768; i++) {
 		if (test(i) != 0) {
 			v = gm_CalcPersonWealth(i);
-			if (v > score[4] && hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id)) != 0) {
+			if (v > score[4] &&
+				hst_IsCandidateUnlisted((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id)) != 0) {
 				score[4] = v;
 				found |= 1;
-				ids[4] = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index);
+				ids[4] = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index);
 				for (k = 3; k >= 0; k--) {
 					if (score[k + 1] > score[k]) {
 						t = score[k];
@@ -126,7 +134,7 @@ int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 	if (found == 0) {
 		return 0;
 	}
-	r = (Rec21c*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
+	r = (Rec21c*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
 	if (mode == 0) {
 		pairs[idx * 2 + 1] = r->key;
 	}

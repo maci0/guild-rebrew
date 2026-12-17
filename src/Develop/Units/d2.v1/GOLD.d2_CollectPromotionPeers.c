@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
+/* clang-format on */
 int d2_BuildPersonStatusDesc(void* sel);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
@@ -53,8 +55,12 @@ int d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* results,
 					*(char**) out = ent;
 					*(int*) (out + 0x34) = ids[i];
 					d2_BuildPersonStatusDesc(out);
-					*(int*) (out + 0x30) = gm_MatchesTargetFilter(*(unsigned short*) entity,
-						*(unsigned short*) *(char**) out, query, 0);
+					*(int*) (out + 0x30) = gm_MatchesTargetFilter(
+						*(unsigned short*) entity,
+						*(unsigned short*) *(char**) out,
+						(unsigned char*) query,
+						0
+					);
 					count++;
 					out += 0x38;
 					if ((unsigned int) count >= capacity) {

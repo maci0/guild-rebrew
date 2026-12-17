@@ -1,15 +1,18 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+/* clang-format on */
 char* d3sm_GetObjectSuperMap(char*);
 int d3_GetContextIndex(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 void d3_SelectSceneContext(int, int);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-
 
 /* Steps a walk-to-exit event: queues a walk to the room's exit cell. */
 /* ADDRESS: GOLD 0x0040a9c0 */
@@ -47,7 +50,7 @@ void ch_RunWalkToRandomDummy(char* ev)
 			walk->f_144 = pos[0];
 			walk->f_148 = pos[1];
 			walk->f_14c = pos[2];
-			strcpy(((char *) walk) + 0x70, "Walk2RndDummy");
+			strcpy(((char*) walk) + 0x70, "Walk2RndDummy");
 		}
 	}
 	ch_RemoveQueueEntry(ev);

@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
 #include "Develop/Units/Error/error_message.h"
 
 #include <string.h>
+/* clang-format on */
 extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
 
 unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);

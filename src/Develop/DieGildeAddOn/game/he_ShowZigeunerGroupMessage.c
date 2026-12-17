@@ -1,10 +1,14 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char* g_14b5a08;
 extern char* g_14b5a14;
 extern char* g_14b5a18;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);

@@ -1,12 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern float flt_inv_60;
 extern double dbl_75_0;
 extern double dbl_25_0;
-
 
 char* gm_LookupEntityRecordById(int);
 

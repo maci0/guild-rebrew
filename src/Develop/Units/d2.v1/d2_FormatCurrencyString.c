@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+/* clang-format on */
 
 int gm_AmountToUnits(int, unsigned char);
 char* itoa(int, char*, int);

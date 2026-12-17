@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -10,8 +11,9 @@ typedef struct {
 	char pad2[0x280];
 } Obj;
 
-
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x005ab020 */
@@ -21,11 +23,11 @@ void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 
 	idx = d2_ShowTxt(x, y, (char*) text, *(int*) &d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-	*(int*) ((D2_CONTROL_GOLD*)d2_Controls)[idx].unk_060 = 0;
-	((D2_CONTROL_GOLD*)d2_Controls)[idx].width = d;
+	*(int*) ((D2_CONTROL_GOLD*) d2_Controls)[idx].unk_060 = 0;
+	((D2_CONTROL_GOLD*) d2_Controls)[idx].width = d;
 #else
-	((D2_CONTROL_TL*)d2_Controls)[idx].value_070 = 0;
-	((D2_CONTROL_TL*)d2_Controls)[idx].width = d;
+	((D2_CONTROL_TL*) d2_Controls)[idx].value_070 = 0;
+	((D2_CONTROL_TL*) d2_Controls)[idx].width = d;
 #endif
 	d2_SetElementFont(idx, e);
 }

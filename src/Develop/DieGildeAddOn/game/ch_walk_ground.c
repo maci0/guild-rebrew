@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3sm_map_record.h"
+/* clang-format on */
 char* d3sm_GetObjectSuperMap(char*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(int, float*, int, int*, int*, float*);
 int d3_GetContextIndex(int);
 void d3_SetNodePosition(char*, float*);
-
 
 /* Eases a character's height towards the ground of its map cell; returns
  * the cell type. */
@@ -35,7 +36,14 @@ int ch_AdjustHeightToGround(char* ev)
 			if ((cell != 0 && cell != 0xd) || *(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 				node = *(char**) (obj + 0x34);
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
-					d3_GetFloorHeight(*(int*) (*(char**) (obj + 0x88) + 0xac), (float*) (node + 0x4c), 1, &col, &row, &ground);
+					d3_GetFloorHeight(
+						*(int*) (*(char**) (obj + 0x88) + 0xac),
+						(float*) (node + 0x4c),
+						1,
+						&col,
+						&row,
+						&ground
+					);
 					if (cell == 0 || cell == 0xd || !(ground - height < -5.0)) {
 						height = ground;
 					}
@@ -64,7 +72,6 @@ typedef struct PairRun {
 	PathPt* pts;
 } PairRun;
 
-
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDE 0x00406900 */
 int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
@@ -79,7 +86,8 @@ int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 	i = 1;
 	if (flags != 0 && (flags[4] & 0x10) != 0) {
 		step = 2;
-	} else {
+	}
+	else {
 		step = (12.0f / *(float*) (scale + 0x10) + 0.5f);
 		if (step < i) {
 			step = i;

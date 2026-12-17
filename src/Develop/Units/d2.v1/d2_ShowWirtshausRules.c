@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_locations_Wirtshaus_WS_regeln[];
 
 int d2_LoadForm(int, int, char*);

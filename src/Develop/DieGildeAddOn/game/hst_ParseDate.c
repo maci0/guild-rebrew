@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
+/* clang-format on */
 extern char gm_CityDisplayNames[];
 
 int sprintf(char*, const char*, ...);
@@ -23,13 +25,14 @@ typedef struct Parts {
  */
 
 /* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-static __inline void fill0(char* d, int n)
+__inline static void fill0(char* d, int n)
 {
 	char* dd;
 	int nn;
 
 	nn = n;
 	dd = d;
+	/* clang-format off */
 	__asm {
 		mov edi, dd
 		mov ebx, nn
@@ -47,10 +50,11 @@ static __inline void fill0(char* d, int n)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 }
 
 /* block-copy prelude, see archived docs/codegen-walls.md section 6b */
-static __inline void copy0(char* d, char* s, int n)
+__inline static void copy0(char* d, char* s, int n)
 {
 	char* dd;
 	char* sp_;
@@ -59,6 +63,7 @@ static __inline void copy0(char* d, char* s, int n)
 	nn = n;
 	sp_ = s;
 	dd = d;
+	/* clang-format off */
 	__asm {
 		mov edi, dd
 		mov esi, sp_
@@ -76,8 +81,8 @@ static __inline void copy0(char* d, char* s, int n)
 		add ecx, ebx
 		rep movsb
 	}
+	/* clang-format on */
 }
-
 
 /* ADDRESS: GOLDTL 0x004b3010 */
 /* ADDRESS: GOLDDE 0x004a1330 */
@@ -129,32 +134,34 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				break;
 			}
 			strncpy(buf, src, 0x17c0);
-		} else {
+		}
+		else {
 			strcpy(buf, (char*) key);
 		}
 		if (strlen(buf) == 0xa) {
-		copy0((char*) tmp, buf, 2);
-		a = atoi(tmp);
-		copy0((char*) tmp, buf + 3, 2);
-		b = atoi(tmp);
-		copy0((char*) tmp, buf + 6, 4);
-		c = atoi(tmp);
-		val = atoi(tmp);
-		if (a == 0) {
-			a = 1;
-			mode = 1;
-		}
-		if (b == 0) {
-			b = 1;
-			mode = 2;
-		}
-		*out = val - 0x578;
-		if ((flags & 4) != 0) {
-			int n6;
-			char* s6;
+			copy0((char*) tmp, buf, 2);
+			a = atoi(tmp);
+			copy0((char*) tmp, buf + 3, 2);
+			b = atoi(tmp);
+			copy0((char*) tmp, buf + 6, 4);
+			c = atoi(tmp);
+			val = atoi(tmp);
+			if (a == 0) {
+				a = 1;
+				mode = 1;
+			}
+			if (b == 0) {
+				b = 1;
+				mode = 2;
+			}
+			*out = val - 0x578;
+			if ((flags & 4) != 0) {
+				int n6;
+				char* s6;
 
-			n6 = strlen(buf);
-			s6 = buf;
+				n6 = strlen(buf);
+				s6 = buf;
+				/* clang-format off */
 			__asm {
 				mov edi, text
 				mov esi, s6
@@ -172,24 +179,45 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				add ecx, ebx
 				rep movsb
 			}
-		} else if ((flags & 2) != 0) {
-			switch (mode) {
-			case 2:
-				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_YEAR, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, c);
-				break;
-			case 1:
-				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_MONTH, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, b + 0x4f, c);
-				break;
-			case 0:
-				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_DAY, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, a, b + 0x4f, c);
-				break;
+				/* clang-format on */
 			}
-		}
-		if ((flags & 1) != 0) {
-			int n7;
-			char* s8;
+			else if ((flags & 2) != 0) {
+				switch (mode) {
+				case 2:
+					io_FormatTextBuffer(
+						text,
+						(char*) HST_DATE_FORMAT_YEAR,
+						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
+						c
+					);
+					break;
+				case 1:
+					io_FormatTextBuffer(
+						text,
+						(char*) HST_DATE_FORMAT_MONTH,
+						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
+						b + 0x4f,
+						c
+					);
+					break;
+				case 0:
+					io_FormatTextBuffer(
+						text,
+						(char*) HST_DATE_FORMAT_DAY,
+						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
+						a,
+						b + 0x4f,
+						c
+					);
+					break;
+				}
+			}
+			if ((flags & 1) != 0) {
+				int n7;
+				char* s8;
 
-			n7 = 0x10;
+				n7 = 0x10;
+				/* clang-format off */
 			__asm {
 				mov edi, HST_DATE_CACHE_ADDRESS
 				mov ebx, n7
@@ -207,8 +235,10 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				add ecx, ebx
 				rep stosb
 			}
-			n7 = 0xa;
-			s8 = buf;
+				/* clang-format on */
+				n7 = 0xa;
+				s8 = buf;
+				/* clang-format off */
 			__asm {
 				mov edi, HST_DATE_CACHE_ADDRESS
 				mov esi, s8
@@ -226,8 +256,9 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				add ecx, ebx
 				rep movsb
 			}
-		}
-		return 1;
+				/* clang-format on */
+			}
+			return 1;
 		}
 		sprintf(buf, (char*) HST_DATE_DIAGNOSTIC, key - hst_HistoryTextBase);
 	} while (0);

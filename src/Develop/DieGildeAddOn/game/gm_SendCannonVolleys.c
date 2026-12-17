@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 extern unsigned char gm_ActiveTownIndex;
 
@@ -17,8 +19,16 @@ int cm_SendAdjustResourceSlots(void*);
 /* ADDRESS: GOLD 0x004eeb70 */
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDE 0x004dcd40 */
-int gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload,
-	unsigned int* secondPayload, unsigned int* thirdPayload, float priority, int hpDelta, unsigned int goldCost)
+int gm_SendCannonVolleys(
+	char* building,
+	char* payer,
+	unsigned int* firstPayload,
+	unsigned int* secondPayload,
+	unsigned int* thirdPayload,
+	float priority,
+	int hpDelta,
+	unsigned int goldCost
+)
 {
 	float prio;
 	unsigned int need_start;
@@ -34,11 +44,11 @@ int gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload
 	if (building == 0) {
 		goto bad;
 	}
-	if ((rec = (char*) gm_FindSlot170Entry(*(int*) (building + 1))) != 0
-		&& !(*(unsigned char*) (rec + 4) & 2)) {
+	if ((rec = (char*) gm_FindSlot170Entry(*(int*) (building + 1))) != 0 && !(*(unsigned char*) (rec + 4) & 2)) {
 		if (thirdPayload != 0) {
 			need_start = 2;
-		} else if (secondPayload != 0) {
+		}
+		else if (secondPayload != 0) {
 			need_start = 1;
 		}
 		memset(pkt, 0, sizeof(pkt));
@@ -47,7 +57,7 @@ int gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload
 			gm_ModifyHealth(*(int*) (payer + 4), -hpDelta);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = *(unsigned int*)&prio;
+			pkt[1] = *(unsigned int*) &prio;
 			pkt[2] = need_start;
 			ok = 0;
 			memcpy(&pkt[3], firstPayload, 0x1a * 4);
@@ -61,7 +71,7 @@ int gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload
 				ok = 0;
 			}
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = *(unsigned int*)&prio;
+			pkt[1] = *(unsigned int*) &prio;
 			pkt[2] = need_start;
 			memcpy(&pkt[3], secondPayload, 0x1a * 4);
 			prio = 0.0f;
@@ -73,7 +83,7 @@ int gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload
 				cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			}
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = *(unsigned int*)&prio;
+			pkt[1] = *(unsigned int*) &prio;
 			pkt[2] = need_start;
 			memcpy(&pkt[3], thirdPayload, 0x1a * 4);
 			ret = cm_SendAdjustResourceSlots(pkt);

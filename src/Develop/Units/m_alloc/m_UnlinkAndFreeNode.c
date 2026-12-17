@@ -1,6 +1,8 @@
 /* m_UnlinkAndFreeNode -- unlink a from 0x38/0x3c chain; free; return 1. */
 
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x004bd9b0 */
 /* ADDRESS: GOLDTL 0x004be250 */
@@ -20,4 +22,3 @@ int m_UnlinkAndFreeNode(char* a)
 	m_FreeTracked((int) a);
 	return 1;
 }
-

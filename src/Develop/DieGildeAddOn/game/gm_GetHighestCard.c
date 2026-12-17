@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Card_1007ce0 Card;
 /* SIZE 0x10 */
 
@@ -34,7 +36,8 @@ int gm_GetHighestCard(int* hand, int skipFirstTwo)
 			best = hand[i];
 			rank = gm_CardGameSlots[best].rank;
 			suit = gm_CardGameSlots[best].suit;
-		} else if (gm_CardGameSlots[hand[i]].rank == rank && gm_CardGameSlots[hand[i]].suit > suit) {
+		}
+		else if (gm_CardGameSlots[hand[i]].rank == rank && gm_CardGameSlots[hand[i]].suit > suit) {
 			best = hand[i];
 			suit = gm_CardGameSlots[best].suit;
 		}

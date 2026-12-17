@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char d2_KanoneFireKeyPending;
 
 /* ADDRESS: GOLDDE 0x0056dc50 */

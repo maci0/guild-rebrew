@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 
 #pragma pack(2)
 /* SIZE 0xe */
@@ -29,8 +31,9 @@ struct msg {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
@@ -51,7 +54,7 @@ void he_TriggerCathedralEvent(void)
 			}
 		}
 		m.b4 = 0x22;
-		m.f8 = (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[e->slot_index.u16])->entity_id;
+		m.f8 = (&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16])->entity_id;
 		m.fc = e->entity_id.s32;
 		m.b36 = 2;
 		m.b58 = 1;

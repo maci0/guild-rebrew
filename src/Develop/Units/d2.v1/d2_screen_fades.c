@@ -1,5 +1,8 @@
+/* clang-format off */
 #include "client_sprites.h"
-extern volatile int tb_TimerTicks; extern char d2_ScreenSurface[];
+/* clang-format on */
+extern volatile int tb_TimerTicks;
+extern char d2_ScreenSurface[];
 
 typedef struct Fade Fade;
 
@@ -27,18 +30,20 @@ void d2_UpdateScreenFade(Fade* t)
 	float elapsed;
 	float v;
 
-	elapsed = (((unsigned int)tb_TimerTicks) - t->start);
-	if (((unsigned int)tb_TimerTicks) - t->last > 3) {
+	elapsed = (((unsigned int) tb_TimerTicks) - t->start);
+	if (((unsigned int) tb_TimerTicks) - t->last > 3) {
 		elapsed = (float) (int) (t->last + 3) - (int) t->start;
 	}
 	if (t->flags & 1) {
 		v = elapsed / t->duration;
-	} else if (t->flags & 2) {
+	}
+	else if (t->flags & 2) {
 		v = 1.0f - elapsed / t->duration;
 	}
 	if (!(v > 0.0f)) {
 		v = 0.0f;
-	} else if (!(v < 1.0f)) {
+	}
+	else if (!(v < 1.0f)) {
 		v = 1.0f;
 	}
 	if (t->link != 0) {

@@ -1,8 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
+/* clang-format on */
 
 #pragma pack(push, 2)
-
 
 /* SIZE 0xe */
 #pragma pack(pop)
@@ -24,20 +24,22 @@ typedef struct {
 } Ent;
 /* SIZE 0xbc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
-void he_FreeAction(Ent *);
+void he_FreeAction(Ent*);
 int cm_GetCommandStatus(int);
 int cm_GetCommandResult(int);
 void amt_PurchaseOfficeApplication(int, int);
-void gm_AddTime(GAME_TIMESTAMP *, int, int, int);
-int cm_SendSetHE(int, Ent *);
+void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
+int cm_SendSetHE(int, Ent*);
 int amt_SpawnOfficeCandidate(int);
 short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x00540f50 */
-void he_RunDailyCouncilEvent(Ent *e)
+void he_RunDailyCouncilEvent(Ent* e)
 {
 	int n;
 	int r;
@@ -90,11 +92,13 @@ void he_RunDailyCouncilEvent(Ent *e)
 				r = cm_GetCommandResult(e->b4);
 				amt_PurchaseOfficeApplication(r, e->ac);
 				e->b4 = -1;
-			} else if (r == 2) {
+			}
+			else if (r == 2) {
 				e->b4 = -1;
 				n++;
 			}
-		} else {
+		}
+		else {
 			n++;
 		}
 		if (e->b8 != -1) {
@@ -104,15 +108,17 @@ void he_RunDailyCouncilEvent(Ent *e)
 				r = cm_GetCommandResult(e->b8);
 				amt_PurchaseOfficeApplication(r, e->ac);
 				e->b8 = -1;
-			} else if (r == 2) {
+			}
+			else if (r == 2) {
 				e->b8 = -1;
 				n++;
 			}
-		} else {
+		}
+		else {
 			n++;
 		}
 		if (n == 2) {
-			e->t = (*(GAME_TIMESTAMP*)&gm_GameTime);
+			e->t = (*(GAME_TIMESTAMP*) &gm_GameTime);
 			gm_AddTime(&e->t, 0, 5, 0);
 			e->wait = cm_SendSetHE(0, e);
 			return;
@@ -121,6 +127,6 @@ void he_RunDailyCouncilEvent(Ent *e)
 	default:
 		return;
 	}
-	e->t = (*(GAME_TIMESTAMP*)&gm_GameTime);
+	e->t = (*(GAME_TIMESTAMP*) &gm_GameTime);
 	e->wait = cm_SendSetHE(1, e);
 }

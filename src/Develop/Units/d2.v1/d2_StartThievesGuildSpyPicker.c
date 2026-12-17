@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -16,7 +17,6 @@ typedef struct {
 	int pad[14];
 	int id;
 } Req;
-
 
 int d2_CheckOwnerBlocked(unsigned char*);
 void d2_InitPlayerBar(unsigned char*, int);
@@ -37,7 +37,7 @@ void d2_StartThievesGuildSpyPicker(unsigned char* building)
 			d2_InitPlayerBar(building, 0);
 			req.id = 0x727;
 			req.kind = 7;
-			if (*(char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building].category == 0x13) {
+			if (*(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 0x13) {
 				req.c = 0x90010;
 				req.d = 0;
 			}

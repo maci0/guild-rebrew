@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern char gm_GameTicks[];
 extern float flt_inv_32767;
+/* clang-format off */
 #include <stdlib.h>
+/* clang-format on */
 
 typedef struct D3_FLICKER_ANIM {
 	char pad0[0x24];
@@ -58,7 +62,8 @@ void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 		if (a->start == 0) {
 			f = rand() * *&flt_inv_32767 * s;
 			o->prev = f + f - s + 1.0f;
-		} else {
+		}
+		else {
 			o->prev = o->next;
 		}
 		f = rand() * *&flt_inv_32767 * s;
@@ -66,7 +71,7 @@ void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 		o->anim->start = now;
 		t = 0;
 	}
-	f = (float)t / (float)period;
+	f = (float) t / (float) period;
 	o->anim->value = f * o->next + (1.0f - f) * o->prev;
 }
 

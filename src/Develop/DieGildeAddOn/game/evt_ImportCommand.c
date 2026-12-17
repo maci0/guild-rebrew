@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <stdarg.h>
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x4c */
 struct cmd_429ed0 {
@@ -12,9 +14,10 @@ struct cmd_429ed0 {
 
 extern void* evt_CommandEntryTable;
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 int evt_FindCommand(const char*);
-
 
 /* evt_ImportCommand: registers a script command with its argument types. */
 /* ADDRESS: GOLDTL 0x00429ed0 */
@@ -35,7 +38,7 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 		return 0;
 	}
 	for (; i < 0x100; i++) {
-		if (((struct cmd_429ed0*)evt_CommandEntryTable)[i].fn == 0) {
+		if (((struct cmd_429ed0*) evt_CommandEntryTable)[i].fn == 0) {
 			break;
 		}
 	}
@@ -43,14 +46,14 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 		ReportClientMessage("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
-	((struct cmd_429ed0*)evt_CommandEntryTable)[i].fn = fn;
-	((struct cmd_429ed0*)evt_CommandEntryTable)[i].nargs = nargs;
-	((struct cmd_429ed0*)evt_CommandEntryTable)[i].flags = flags;
+	((struct cmd_429ed0*) evt_CommandEntryTable)[i].fn = fn;
+	((struct cmd_429ed0*) evt_CommandEntryTable)[i].nargs = nargs;
+	((struct cmd_429ed0*) evt_CommandEntryTable)[i].flags = flags;
 	va_start(ap, nargs);
 	for (k = 0; k < nargs; k++) {
-		((struct cmd_429ed0*)evt_CommandEntryTable)[i].types[k] = va_arg(ap, int);
+		((struct cmd_429ed0*) evt_CommandEntryTable)[i].types[k] = va_arg(ap, int);
 	}
 	va_end(ap);
-	strcpy(((struct cmd_429ed0*)evt_CommandEntryTable)[i].name, name);
+	strcpy(((struct cmd_429ed0*) evt_CommandEntryTable)[i].name, name);
 	return 1;
 }

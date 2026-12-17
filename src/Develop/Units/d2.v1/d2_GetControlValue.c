@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 typedef struct Slot {
 	int id;
@@ -60,9 +61,9 @@ int d2_GetControlValue(int slot)
 	Slot* s;
 	char* d;
 
-	s = (Slot*)&((D2_CONTROL_TL*)d2_Controls)[slot];
-	if ((*&((D2_CONTROL_TL*)s)->kind) == 0x41) {
-		d = (*(char**)&((D2_CONTROL_TL*)s)->data);
+	s = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
+	if ((*&((D2_CONTROL_TL*) s)->kind) == 0x41) {
+		d = (*(char**) &((D2_CONTROL_TL*) s)->data);
 		if (*(int*) (d + 0x28) & 0x10) {
 			return *(int*) (d + 0x14c);
 		}
@@ -73,11 +74,11 @@ int d2_GetControlValue(int slot)
 			return *(int*) (d + 0x12c);
 		}
 	}
-	if ((*&((D2_CONTROL_TL*)s)->value_058)) {
-		return (*&((D2_CONTROL_TL*)s)->value_038);
+	if ((*&((D2_CONTROL_TL*) s)->value_058)) {
+		return (*&((D2_CONTROL_TL*) s)->value_038);
 	}
-	if ((*&((D2_CONTROL_TL*)s)->kind) == 0x45) {
-		return (int) (*(char**)&((D2_CONTROL_TL*)s)->payload.fields.value_08c);
+	if ((*&((D2_CONTROL_TL*) s)->kind) == 0x45) {
+		return (int) (*(char**) &((D2_CONTROL_TL*) s)->payload.fields.value_08c);
 	}
 	return -1;
 }

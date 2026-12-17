@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 void* gm_FindBuildingOwner(void*);
-void  io_FormatTextBuffer(void*, int, ...);
-int   d2_ShowModalMessageBox(void*, int);
+void io_FormatTextBuffer(void*, int, ...);
+int d2_ShowModalMessageBox(void*, int);
 
 /* ADDRESS: GOLDDE 0x0050f270 */
 int d2_CheckOwnerBlocked(void* entity)

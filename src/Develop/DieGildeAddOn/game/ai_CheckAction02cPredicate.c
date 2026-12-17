@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int n);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
@@ -29,7 +31,8 @@ int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, c
 	do {
 		if (d[i] >= threshold) {
 			p = gm_LookupEntityRecordById(ids[i]);
-			if (p && p->entity_state.c != 0xf && p->health.c && p->f_166.c != 0xd && p->f_166.c != 0x1b && p->f_166.c != 0xf && p->f_166.c != 0x15) {
+			if (p && p->entity_state.c != 0xf && p->health.c && p->f_166.c != 0xd && p->f_166.c != 0x1b &&
+				p->f_166.c != 0xf && p->f_166.c != 0x15) {
 				out[0] = 7;
 				*(int*) (out + 4) = p->entity_id.s32;
 				return 1;

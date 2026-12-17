@@ -60,7 +60,8 @@ int d2_DrawAnimatedSprite(void)
 		frame = *(int*) ((char*) sprite + 0x4c);
 		frame += *(int*) ((char*) sprite + 0x44);
 		if (frame > *(int*) 0xfb9068) {
-			((void (*)(int, int, int, int)
+			((
+				void (*)(int, int, int, int)
 			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
 			cx = *(int*) 0xfb9068;
 		}
@@ -79,7 +80,8 @@ int d2_DrawAnimatedSprite(void)
 		frame = *(int*) ((char*) sprite + 0x50);
 		frame += *(int*) ((char*) sprite + 0x48);
 		if (frame > *(int*) 0xfb906c) {
-			((void (*)(int, int, int, int)
+			((
+				void (*)(int, int, int, int)
 			) 0x468ea0)(cx, *(int*) 0xfb906c, (short) *(short*) 0xfb9072 - cx, frame - *(int*) 0xfb906c);
 		}
 		((void (*)(int*)) 0x476850)(sprite);
@@ -92,7 +94,8 @@ int d2_DrawAnimatedSprite(void)
 			*sprite = flags | 4;
 		}
 		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > *(int*) 0xfb9068) {
-			((void (*)(int, int, int, int)
+			((
+				void (*)(int, int, int, int)
 			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
 		}
 		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > *(int*) 0xfb906c) {

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <stdlib.h>
+/* clang-format on */
 
 typedef struct DiamondCell {
 	int val;
@@ -7,8 +9,18 @@ typedef struct DiamondCell {
 
 /* ADDRESS: GOLDTL 0x00455f80 */
 /* ADDRESS: GOLDDE 0x0044b740 */
-void d3_FillDiamondAreaIfHeight(int value, int unused, int storeval, int count,
-	unsigned char* p, DiamondCell* base, int centerX, int centerY, int stride, int areaRadius)
+void d3_FillDiamondAreaIfHeight(
+	int value,
+	int unused,
+	int storeval,
+	int count,
+	unsigned char* p,
+	DiamondCell* base,
+	int centerX,
+	int centerY,
+	int stride,
+	int areaRadius
+)
 {
 	int v;
 	int n;

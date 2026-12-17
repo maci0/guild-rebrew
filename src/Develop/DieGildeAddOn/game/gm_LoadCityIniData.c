@@ -1,11 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int crt_CtypeTablePtr;
 extern int crt_MbCurMax;
+/* clang-format off */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 extern char str_empty[];
 
@@ -110,9 +114,11 @@ int gm_LoadCityIniData(char* name, int idx)
 			}
 			if (k == 0) {
 				q[-1] = (unsigned char) gm_FindGebaeudePrototypeByName((tok + 3));
-			} else if (k == 1) {
+			}
+			else if (k == 1) {
 				q[0] = (unsigned char) atoi(tok);
-			} else {
+			}
+			else {
 				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_FindObjektPrototypeByName((tok + 3));
 			}
 			tok = strtok(0, ",");
@@ -142,7 +148,7 @@ int gm_LoadCityIniData(char* name, int idx)
 				break;
 			}
 			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
-			    : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
+									  : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
@@ -161,7 +167,7 @@ int gm_LoadCityIniData(char* name, int idx)
 				break;
 			}
 			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
-			    : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
+									  : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));

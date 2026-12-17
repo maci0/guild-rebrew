@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {

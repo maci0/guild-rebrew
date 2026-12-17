@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 #pragma intrinsic(memset)
 
 extern int d2_DialogCloseRequested;
@@ -11,12 +13,16 @@ void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
 int d2_GetControlValue(int);
 int d2_GetWindowListItem(int, int, int);
+/* clang-format off */
 #include "d2_gui.h"
+/* clang-format on */
 void d2_SetElementEnabled(int, int);
 void d2_SetForm(int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 int io_AppendText(char*, ...);
 int d2_CheckActionBlocker(char*, int);
 void cm_StepCommandQueue(void);

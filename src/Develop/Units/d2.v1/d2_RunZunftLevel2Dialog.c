@@ -18,15 +18,19 @@ typedef struct {
 
 #define MAX5AA1(a, b) ((a) > (b) ? (a) : (b))
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern float flt_160_0;
 extern char str_LOCATIONS_ZUNFTHAUS_LEVEL2[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int gm_CheckEntityStock(ZUNFT_ENTITY_VIEW*, int, unsigned char);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -50,8 +54,17 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 	int t;
 	int w1;
 
-	cost = (int) MAX5AA1(gm_CalcPersonWealth((*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_index)) * 0.01f, flt_160_0);
-	if (gm_CheckEntityStock(((ZUNFT_ENTITY_VIEW*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), cost, gm_ActiveTownIndex) == 0) {
+	cost = (int) MAX5AA1(
+		gm_CalcPersonWealth(
+			(*(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_index)
+		) * 0.01f,
+		flt_160_0
+	);
+	if (gm_CheckEntityStock(
+			((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+			cost,
+			gm_ActiveTownIndex
+		) == 0) {
 		return 0;
 	}
 	h = d2_LoadForm(0, 0, str_LOCATIONS_ZUNFTHAUS_LEVEL2);
@@ -62,10 +75,11 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x165f));
 	d2_SetForm(h, 2);
-	if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
-		name = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
-	} else {
-		name = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
+	if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
+		name = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
+	}
+	else {
+		name = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
 	}
 	t = io_AppendText((char*) (0x1660), name, 5, cost, *(unsigned short*) (target + 0x27), target);
 	w1 = d2_GetWindowListItem(h, 2, t);
@@ -76,13 +90,22 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == w1 && gm_CheckEntityStock(((ZUNFT_ENTITY_VIEW*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), cost, gm_ActiveTownIndex) != 0) {
+			if (d2_CurrentElementId == w1 &&
+				gm_CheckEntityStock(
+					((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+					cost,
+					gm_ActiveTownIndex
+				) != 0) {
 				req.kind = 2;
 				req.who = *(int*) (target + 1);
 				req.cost = cost;
-				gm_ExecZunftAufruhr(((ZUNFT_ENTITY_VIEW*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), &req);
+				gm_ExecZunftAufruhr(
+					((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+					&req
+				);
 				d2_DialogCloseRequested = 2;
-			} else if (d2_CurrentElementId == w2) {
+			}
+			else if (d2_CurrentElementId == w2) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

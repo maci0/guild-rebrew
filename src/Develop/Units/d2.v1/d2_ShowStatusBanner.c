@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 extern volatile int gm_GameTicks;
 
 #ifdef REBREW_GOLD
@@ -8,7 +10,6 @@ extern volatile int gm_GameTicks;
 #define VA_6A251C 0x6a251c
 #define VA_7E5FC0 0x7e5fc0
 #endif
-
 
 #if defined(REBREW_GOLDDE)
 #define STATUS_BANNER_TEXT 0x78e100

@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "client_sprites.h"
-
+/* clang-format on */
 
 void d2_ReleaseOverlaySprite(int);
 

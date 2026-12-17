@@ -1,7 +1,5 @@
 extern float d3_UnitAxisVectors[3];
 
-
-
 void d3_TransformDirection(int, void*, void*);
 
 /* ADDRESS: GOLDDE 0x0056dc00 */

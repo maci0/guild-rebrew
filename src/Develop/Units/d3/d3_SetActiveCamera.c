@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
-
-
+/* clang-format on */
 
 void d3_InvalidateSceneRenderCache(unsigned char);
 

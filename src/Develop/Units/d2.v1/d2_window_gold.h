@@ -6,10 +6,10 @@
 #pragma pack(push, 1)
 /* SIZE 0x3c4 */
 typedef struct D2_WINDOW_GOLD {
-    unsigned char pad_0[0x18]; /* +0x000 */
-    int *f_18; /* +0x018 */
-    short f_1c; /* +0x01c */
-    unsigned char pad_1e[0x3a6]; /* +0x01e */
+	unsigned char pad_0[0x18];   /* +0x000 */
+	int* f_18;                   /* +0x018 */
+	short f_1c;                  /* +0x01c */
+	unsigned char pad_1e[0x3a6]; /* +0x01e */
 } D2_WINDOW_GOLD;
 #pragma pack(pop)
 

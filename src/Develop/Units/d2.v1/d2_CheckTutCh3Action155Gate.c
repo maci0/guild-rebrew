@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int* d2_TutorialState;
-
 
 /* ADDRESS: GOLDDE 0x00565710 */
 int d2_CheckTutCh3Action155Gate(int* m)

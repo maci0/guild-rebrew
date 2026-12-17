@@ -15,13 +15,16 @@ int gm_HasEntityTypes13AndOptionalOwnership(int key)
 	stat12 s;
 
 	gm_SummarizeEntityOwnership(key, 0x13, &s);
-	if (s.f < flt_1_0)
+	if (s.f < flt_1_0) {
 		return 0;
+	}
 	gm_SummarizeEntityOwnership(key, 4, &s);
-	if (s.n > 0 && s.f < flt_1_0)
+	if (s.n > 0 && s.f < flt_1_0) {
 		return 0;
+	}
 	gm_SummarizeEntityOwnership(key, 0x10, &s);
-	if (s.n > 0 && s.f < flt_1_0)
+	if (s.n > 0 && s.f < flt_1_0) {
 		return 0;
+	}
 	return 1;
 }

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
-
+/* clang-format on */
 
 typedef struct PathRec {
 	char name[0x40];
@@ -24,7 +25,6 @@ void d3_SetNodePosition(int obj, float* v);
 void d3_SetObjectRotation(int obj, float* v);
 int strcmp(const char* a, const char* b);
 char* strcpy(char* a, const char* b);
-
 
 /* Inferred name: blends bound object animation tracks into child poses. */
 void d3_UpdateObjectTrackPose(int obj)

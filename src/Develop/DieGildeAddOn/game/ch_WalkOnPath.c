@@ -1,14 +1,18 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 #include <stdio.h>
+/* clang-format on */
 
 /* Character task fields used by this body. */
-extern int ch_UpdateTime;    /* game tick counter */
-extern char ch_SceneDebugSwitch;   /* scene debug switch */
+extern int ch_UpdateTime;        /* game tick counter */
+extern char ch_SceneDebugSwitch; /* scene debug switch */
 
 /* Shared float pool reached through raw .rdata addresses. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern double dbl_1_0_alt;
 extern float flt_0_7;
 extern float flt_1_7;
@@ -17,17 +21,21 @@ extern float g_6629b4;
 extern float flt_2_5;
 extern float ch_GameWalkSpeedScale;
 
-extern char str_s_s_4[]; /* "%s_%s" */
+extern char str_s_s_4[];          /* "%s_%s" */
 extern char str_bewegung_gehen[]; /* "bewegung/gehen" */
 
 int d3sm_GetObjectSuperMap(char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 int ch_AdjustHeightToGround(char*);
 int ch_StartWalkAnimation(char*, int);
 int ch_UpdateWalkOnPath(char*, int);
 void d3_FreeObjectAnimation(void*);
 void d3_SetNodePosition(char*, int*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040a600 */
 /* ADDRESS: GOLDDE 0x00409500 */
@@ -72,8 +80,10 @@ void ch_WalkOnPath(char* obj)
 		vfs_ToSlashes(buf);
 		anim = *(char**) (inst + 0x70);
 		if (anim != 0) {
-			d3_RemoveObjectAnimation(*(char**) (*(char**) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4,
-			             *(char**) (anim + 0x68));
+			d3_RemoveObjectAnimation(
+				*(char**) (*(char**) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4,
+				*(char**) (anim + 0x68)
+			);
 		}
 		*(char**) (inst + 0x70) = 0;
 		ch_AdjustHeightToGround(obj);
@@ -114,12 +124,12 @@ void ch_WalkOnPath(char* obj)
 		if (*(unsigned int*) (obj + 0x160) & 0x40) {
 			anim = *(char**) (inst + 0x70);
 			if (anim != 0 && (anim[0x6d] & 0x20) != 0) {
-				d3_RemoveObjectAnimation(*(char**) (*(char**) (inst + 0x34) + 0x1ec) + 0xf4,
-				             *(char**) (anim + 0x68));
+				d3_RemoveObjectAnimation(*(char**) (*(char**) (inst + 0x34) + 0x1ec) + 0xf4, *(char**) (anim + 0x68));
 				d3_FreeObjectAnimation(*(char**) (inst + 0x34));
 				*(int*) (inst + 0x78) = 0;
 				*(unsigned int*) (obj + 0x160) &= ~0x40;
-			} else {
+			}
+			else {
 				if (*(char**) (inst + 0x70) != 0) {
 					return;
 				}
@@ -142,8 +152,7 @@ void ch_WalkOnPath(char* obj)
 			if (!ch_StartWalkAnimation(obj, res)) {
 				return;
 			}
-		_Lj9:
-			;
+		_Lj9:;
 		}
 		if (*(int*) (obj + 0x104) == 0) {
 			if (*(char**) (inst + 0x70) == 0) {
@@ -172,8 +181,7 @@ void ch_WalkOnPath(char* obj)
 		if (*(int*) (obj + 0xf4) != 0 && !ch_UpdateWalkOnPath(obj, res)) {
 			return;
 		}
-		if (*(int*) (obj + 0xf4) == 0 &&
-		    (*(unsigned int*) (obj + 0x160) & 0x10) != 0) {
+		if (*(int*) (obj + 0xf4) == 0 && (*(unsigned int*) (obj + 0x160) & 0x10) != 0) {
 			anim = *(char**) (inst + 0x70);
 			if (anim != 0 && (anim[0x74] & 8) != 0) {
 				ch_FinishAni(inst);
@@ -195,31 +203,22 @@ void ch_WalkOnPath(char* obj)
 			return;
 		}
 		speed = flt_0_7;
-		if (*(int*) (inst + 0x2c) == -1 &&
-		    *(int*) (*(char**) (inst + 0x34) + CH_WALK_MODEL_FIELD) != 0) {
+		if (*(int*) (inst + 0x2c) == -1 && *(int*) (*(char**) (inst + 0x34) + CH_WALK_MODEL_FIELD) != 0) {
 			speed = ch_GameWalkSpeedScale;
 		}
 		if (*(unsigned int*) (inst + 4) & 8) {
 			if (cell != 0xb && cell != 6) {
-				*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
-				                            *(float*) (inst + 0x1a4)) * speed) *
-				                          flt_1_7;
+				*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_1_7;
 				return;
 			}
-			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
-			                            *(float*) (inst + 0x1a4)) * speed) *
-			                          flt_1_9;
+			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_1_9;
 			return;
 		}
 		if (cell != 0xb && cell != 6) {
-			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
-			                            *(float*) (inst + 0x1a4)) * speed) *
-			                          g_6629b4;
+			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * g_6629b4;
 			return;
 		}
-		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
-		                            *(float*) (inst + 0x1a4)) * speed) *
-		                          flt_2_5;
+		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_2_5;
 	}
 #undef CH_WALK_MODEL_FIELD
 #if defined(REBREW_GOLD)
@@ -238,152 +237,12 @@ void ch_WalkOnPath(char* obj)
 }
 char ch_SceneDebugSwitch = 0;
 unsigned char _dpad_6b5c28[148] = {
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };

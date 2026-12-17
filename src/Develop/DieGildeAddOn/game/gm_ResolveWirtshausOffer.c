@@ -1,7 +1,9 @@
 /* SIZE 0x58 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct Deal {
 	int price;
 	int tax;
@@ -25,7 +27,9 @@ extern unsigned char gm_WirtshausGuestScratch[];
 
 double log10(double x);
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int gm_AmountToUnits(int a, unsigned char k);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
 float gm_RandomFloat01(void);
@@ -68,7 +72,8 @@ int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 		o->buyer = gm_WirtshausGuestScratch;
 		o->buyer_id = k;
 		d->f_58 = gm_RandomFloat01() * 0.11f + d->f_58 + 0.2f;
-	} else {
+	}
+	else {
 		o->buyer = e;
 		o->buyer_id = 0xffff;
 		o->seller = gm_WirtshausGuestScratch;

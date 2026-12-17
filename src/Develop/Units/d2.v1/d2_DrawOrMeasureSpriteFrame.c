@@ -1,10 +1,12 @@
+/* clang-format off */
 #include <stdio.h>
 #include <stdlib.h>
+/* clang-format on */
 
-extern int shp_SuppressDraw; /* 0x00f8a630 */
-extern int d2_RenderSurfaceWidth; /* 0x005fed64 */
-extern short d2_LastDrawnShapeWidth; /* 0x006f044c */
-extern short d2_LastDrawnShapeHeight; /* 0x006f044e */
+extern int shp_SuppressDraw;                                        /* 0x00f8a630 */
+extern int d2_RenderSurfaceWidth;                                   /* 0x005fed64 */
+extern short d2_LastDrawnShapeWidth;                                /* 0x006f044c */
+extern short d2_LastDrawnShapeHeight;                               /* 0x006f044e */
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[]; /* 0x005feea8 */
 
 int d2_DrawScaledRemappedRleSprite(int x, int y, char* surface, char* e, int s);
@@ -37,7 +39,8 @@ int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned c
 			if (scale < 0) {
 				if (alt != 0) {
 					r = d2_DrawScaledRemappedRleSprite(x, y, context, e, abs(scale));
-				} else {
+				}
+				else {
 					r = d2_DrawScaledRleSprite(x, y, context, e, abs(scale));
 				}
 			}

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef int (__stdcall *DDSURFACE_GETDESC_FN)(void *, int *);
+/* clang-format on */
+typedef int(__stdcall* DDSURFACE_GETDESC_FN)(void*, int*);
 
 struct DDSURFACE_VTBL {
 	char pad[0x58];
@@ -7,20 +9,20 @@ struct DDSURFACE_VTBL {
 };
 
 struct DDSURFACE_OBJ {
-	struct DDSURFACE_VTBL *vtbl;
+	struct DDSURFACE_VTBL* vtbl;
 };
 
-
 /* ADDRESS: GOLD 0x00479110 */
-int d2_QuerySurfaceDesc(char *parent, int *out)
+int d2_QuerySurfaceDesc(char* parent, int* out)
 {
-	struct DDSURFACE_OBJ *obj;
+	struct DDSURFACE_OBJ* obj;
 	int result;
 
-	if (*(int *) (parent + 0x20) == 0)
+	if (*(int*) (parent + 0x20) == 0) {
 		return 0;
+	}
 	*out = 0x7c;
-	obj = *(struct DDSURFACE_OBJ **) (parent + 0x20);
+	obj = *(struct DDSURFACE_OBJ**) (parent + 0x20);
 	result = obj->vtbl->fn(obj, out);
 	return result == 0;
 }

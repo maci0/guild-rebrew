@@ -1,6 +1,5 @@
 extern char str_uxuxuxu[];
 
-
 int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDDE 0x00418f90 */

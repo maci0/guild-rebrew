@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 int io_FormatTextBuffer(char*, char*, int);
 
@@ -33,8 +35,7 @@ int gm_DispatchVerhoerAction(int actor, int req)
 		return res | 2;
 	}
 	if (mode == 4 || mode == 2) {
-		if ((*(int*) (actor + 0x1c8) & 0x100) == 0 ||
-		    *(int**) (req + 0x21c) == 0) {
+		if ((*(int*) (actor + 0x1c8) & 0x100) == 0 || *(int**) (req + 0x21c) == 0) {
 			return 1;
 		}
 		target = *(int**) (req + 0x21c);
@@ -46,7 +47,8 @@ int gm_DispatchVerhoerAction(int actor, int req)
 		}
 		if (mode == 4) {
 			res = gm_HandleVerhoer(actor, req);
-		} else if (*(char*) (actor + 2) == 6) {
+		}
+		else if (*(char*) (actor + 2) == 6) {
 			io_FormatTextBuffer((char*) (req + 0x14), "%s", 0x1e0d);
 		}
 		return res | 0xa;

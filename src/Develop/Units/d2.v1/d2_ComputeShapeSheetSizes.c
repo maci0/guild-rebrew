@@ -1,9 +1,12 @@
+/* clang-format off */
 #include <math.h>
 #include <string.h>
+/* clang-format on */
 
 extern int d2_MaxTextureSize;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047a570 */
 /* ADDRESS: GOLDDE 0x00469560 */
@@ -37,7 +40,10 @@ int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOu
 	i = n;
 	size = 0;
 	do {
-		if (i <= 0) break; i >>= 1;
+		if (i <= 0) {
+			break;
+		}
+		i >>= 1;
 		size++;
 	} while (size < 0x18);
 	size--;
@@ -51,8 +57,7 @@ int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOu
 	if (d2_MaxTextureSize < size) {
 		size = d2_MaxTextureSize;
 	}
-	if ((float) n / (float) size < 0.9f && size > 0x40 && allowSplit != 0
-	    && size / 2 > cellW && size / 2 > cellH) {
+	if ((float) n / (float) size < 0.9f && size > 0x40 && allowSplit != 0 && size / 2 > cellW && size / 2 > cellH) {
 		size >>= 1;
 	}
 	cols = size / cellW;

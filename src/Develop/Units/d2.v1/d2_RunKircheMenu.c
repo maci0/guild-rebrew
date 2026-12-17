@@ -3,8 +3,10 @@ extern int g_14ab954;
 extern int g_14ab8f4;
 extern int g_14ab918;
 extern int g_14ab934;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 extern char io_LastKeyScancode;
 extern int gm_AllEntitiesControllable;
@@ -34,7 +36,8 @@ void d2_RunKircheMenu(char* e, int msg)
 		if (*(unsigned short*) (e + 0x27) != gm_LocalPlayerSlot && *(unsigned short*) (e + 0x27) != 0xffff) {
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xf2) != 0) {
 				beicht = RegisterStatusText("ob_KIRCHE_BEICHTSTUHLRAUM", g_14ab918, 0x16);
-			} else {
+			}
+			else {
 				beicht = 0;
 			}
 			spende = RegisterStatusText("ob_SPENDENKAESTCHEN", g_14ab934, 0x16);
@@ -44,7 +47,8 @@ void d2_RunKircheMenu(char* e, int msg)
 			if (d2_SelectedEntityUiFlags & 0x200) {
 				if (sv_ClickedObjekt == predigt) {
 					d2_RunChurchSermonDialog(e);
-				} else if (sv_ClickedObjekt == weih) {
+				}
+				else if (sv_ClickedObjekt == weih) {
 					d2_RunTaufeDialog(e, msg);
 				}
 			}
@@ -59,7 +63,8 @@ void d2_RunKircheMenu(char* e, int msg)
 					d2_RunTaufeDialog(e, msg);
 				}
 			}
-		} else if (io_LastKeyScancode == 0x30 && gm_AllEntitiesControllable != 0) {
+		}
+		else if (io_LastKeyScancode == 0x30 && gm_AllEntitiesControllable != 0) {
 			d2_OpenBeichteDialog(e);
 		}
 	}

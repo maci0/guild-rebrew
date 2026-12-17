@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_d3d.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define d3_OWNER_OFFSET 0x10
@@ -23,34 +25,34 @@
 /* ADDRESS: GOLDDE 0x0043b6c0 */
 void d3_PrecacheObjectTextures(char* object)
 {
-    char* context;
-    char* owner;
-    unsigned char** table;
-    unsigned char* texture;
-    void* resource;
-    int count;
-    int i;
+	char* context;
+	char* owner;
+	unsigned char** table;
+	unsigned char* texture;
+	void* resource;
+	int count;
+	int i;
 
-    context = ((D3_OBJECT*) object)->kontext;
-    if (context != 0) {
-        owner = *(char**) (context + d3_OWNER_OFFSET);
-        if (owner != 0) {
-            count = *(int*) (owner + d3_COUNT_OFFSET);
-            table = *(unsigned char***) (context + d3_TABLE_OFFSET);
-            for (i = 0; i < count; i++) {
-                texture = table[i];
-                if (texture != 0) {
-                    resource = *(void**) (texture + d3_RESOURCE_OFFSET);
-                    if (resource != 0 && !(texture[d3_FLAG_OFFSET] & d3_FLAG_BIT)) {
+	context = ((D3_OBJECT*) object)->kontext;
+	if (context != 0) {
+		owner = *(char**) (context + d3_OWNER_OFFSET);
+		if (owner != 0) {
+			count = *(int*) (owner + d3_COUNT_OFFSET);
+			table = *(unsigned char***) (context + d3_TABLE_OFFSET);
+			for (i = 0; i < count; i++) {
+				texture = table[i];
+				if (texture != 0) {
+					resource = *(void**) (texture + d3_RESOURCE_OFFSET);
+					if (resource != 0 && !(texture[d3_FLAG_OFFSET] & d3_FLAG_BIT)) {
 #ifdef REBREW_GOLD
-                        d3d_PrecacheTexture(resource);
+						d3d_PrecacheTexture(resource);
 #else
-                        ((int (__stdcall*)(void*)) (*(void***) resource)[9])(resource);
+						((int(__stdcall*)(void*))(*(void***) resource)[9])(resource);
 #endif
-                        table[i][d3_FLAG_OFFSET] |= d3_FLAG_BIT;
-                    }
-                }
-            }
-        }
-    }
+						table[i][d3_FLAG_OFFSET] |= d3_FLAG_BIT;
+					}
+				}
+			}
+		}
+	}
 }

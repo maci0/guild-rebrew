@@ -1,11 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
+/* clang-format on */
 extern int d3_SelectionBoxStartX;
 extern int d3_SelectionBoxStartY;
 extern int d3_SelectionBoxEndX;
 extern int d3_SelectionBoxEndY;
-
 
 /* ADDRESS: GOLDDE 0x0051d480 */
 void d3_DrawSelectionBox(void)

@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <stdlib.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 typedef struct {
 	char pad0[0x18];
@@ -11,7 +13,6 @@ typedef struct {
 	char pad84[0x270];
 } D2_ELEMENT_SCALE_SLOT;
 /* SIZE 0x2f4 */
-
 
 int d2_GetElementResourceSize(int, int*, int*);
 
@@ -66,15 +67,15 @@ void d2_SetElementScale(int id, int scale)
 	}
 	w0 = w;
 	h0 = h;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_080) = scale;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].value_080) = scale;
 	if (scale > 1) {
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 * scale;
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 * scale;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 * scale;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 * scale;
 	}
 	if (scale < -1) {
 		n = abs(scale);
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 / n;
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 / n;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = h0 / n;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = w0 / n;
 	}
 }
 #endif

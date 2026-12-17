@@ -18,7 +18,6 @@ struct PATH_CELL_REF {
 unsigned short RunForwardPathSearch(char*, int, int, int, int, int);
 unsigned short RunBidirectionalPathSearch(char*, int, int, int, int, int);
 
-
 /* Finds a path on a map and unrolls it into the caller's cell list. */
 /* ADDRESS: GOLDTL 0x00421350 */
 /* ADDRESS: GOLDDE 0x0041e220 */
@@ -40,7 +39,8 @@ unsigned short FindPath(struct path_421350* path, char* map, int x0, int y0, int
 				path->n++;
 			}
 		}
-	} else {
+	}
+	else {
 		r = RunBidirectionalPathSearch(map, x0, y0, x1, y1, flags);
 		if (r != 0xffff) {
 			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {

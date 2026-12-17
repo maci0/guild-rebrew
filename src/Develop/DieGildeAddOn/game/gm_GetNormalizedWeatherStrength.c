@@ -4,7 +4,6 @@ void d3_ClampNormalizeFloat(int value);
 
 #else
 
-
 extern float g_6ad634;
 
 float d3_ClampNormalizeFloat(float x);
@@ -15,8 +14,8 @@ float d3_ClampNormalizeFloat(float x);
 /* ADDRESS: GOLD 0x005dbd70 */
 void gm_GetNormalizedWeatherStrength(void)
 {
-    extern int g_0062de6c;
-    d3_ClampNormalizeFloat(g_0062de6c);
+	extern int g_0062de6c;
+	d3_ClampNormalizeFloat(g_0062de6c);
 }
 
 #else

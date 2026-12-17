@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	char pad0[0x18];
 	int x18;
 	int x1c;
@@ -32,7 +33,9 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int sprintf(char*, const char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #define D2_CTRL_F5C(h) (D2_CTRL_ARR[(h)].value_04c)
@@ -70,7 +73,8 @@ void d2_PopulateNetLobbyPlayerList(void)
 			d2_LobbyPlayerSlotButtons[i] = h;
 			if (p == d2_LobbyLocalPlayerEntry) {
 				d2_NetLobbySelectedPlayerIdx = i;
-			} else {
+			}
+			else {
 				D2_CTRL_F5C(h) = 1;
 				D2_CTRL_FLAGS(h) = 3;
 			}

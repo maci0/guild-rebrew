@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_Locations_Domizil_skill[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+/* clang-format on */
 
 char* ahm_GetWorkshopOwner(char*);
 int d2_LoadForm(int, int, char*);
@@ -51,13 +55,15 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
 				result = 1;
 				he_CancelErforschenActions(a);
 				ahm_SendFireCommand(p);
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == b2) {
+			}
+			else if (d2_CurrentElementId == b2) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

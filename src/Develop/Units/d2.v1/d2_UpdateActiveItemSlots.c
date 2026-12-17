@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/special_object_offer.h"
+/* clang-format on */
 extern int d2_InventoryPanelEntity;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_InventoryPanelWindowId;
 extern char* g_14b52c4;
 extern int d2_ObjektNameTable[];
@@ -15,11 +19,13 @@ int d2_GetControlValue(int handle);
 void d2_SetElementEnabled(int handle, int value);
 int d2_AddWindowField(int x, int y, int id, int group, char* name);
 int sprintf(char* buf, char* fmt, ...);
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 #define ADDR_776C60 ((int) d2_InventoryItemButtons)
-#define ADDR_776C64 ((int) ((char *)d2_InventoryItemButtons + 0x04))
-#define ADDR_776C94 ((int) ((char *)d2_InventoryItemButtons + 0x34))
+#define ADDR_776C64 ((int) ((char*) d2_InventoryItemButtons + 0x04))
+#define ADDR_776C94 ((int) ((char*) d2_InventoryItemButtons + 0x34))
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
-
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 
@@ -12,40 +13,43 @@ extern float g_5ebb9c;
 extern double g_5eb838;
 extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
-float d3_SignedPlanarAngle(float *a, float *b)
+float d3_SignedPlanarAngle(float* a, float* b)
 {
-    float first[4];
-    float second[4];
-    float opposite[4];
-    float cr[3];
-    float orientation;
-    float *secondY = &second[1];
-    float *secondZ = &second[2];
+	float first[4];
+	float second[4];
+	float opposite[4];
+	float cr[3];
+	float orientation;
+	float* secondY = &second[1];
+	float* secondZ = &second[2];
 
-    first[0] = a[0];
-    first[2] = a[2];
-    *secondY = 0.0f;
-    first[1] = 0.0f;
-    second[0] = b[0];
-    *secondZ = b[2];
-    d3_NormalizeVector(first);
-    d3_NormalizeVector(second);
-    if (CompareVector3WithinTolerance(first, second, 1.0e-7f))
-        return g_5eb788;
+	first[0] = a[0];
+	first[2] = a[2];
+	*secondY = 0.0f;
+	first[1] = 0.0f;
+	second[0] = b[0];
+	*secondZ = b[2];
+	d3_NormalizeVector(first);
+	d3_NormalizeVector(second);
+	if (CompareVector3WithinTolerance(first, second, 1.0e-7f)) {
+		return g_5eb788;
+	}
 
-    opposite[0] = -second[0];
-    opposite[1] = -second[1];
-    opposite[2] = -second[2];
-    if (CompareVector3WithinTolerance(first, opposite, 1.0e-7f))
-        return g_5eb7d8;
+	opposite[0] = -second[0];
+	opposite[1] = -second[1];
+	opposite[2] = -second[2];
+	if (CompareVector3WithinTolerance(first, opposite, 1.0e-7f)) {
+		return g_5eb7d8;
+	}
 
-    cr[0] = second[2] * first[1] - second[1] * first[2];
-    cr[1] = second[0] * first[2] - second[2] * first[0];
-    cr[2] = second[1] * first[0] - second[0] * first[1];
-    orientation = g_5ebb94 * cr[0] + g_5ebb98 * cr[1] + g_5ebb9c * cr[2];
-    if (orientation > g_5eb788)
-        return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
-    return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - g_5eb838;
+	cr[0] = second[2] * first[1] - second[1] * first[2];
+	cr[1] = second[0] * first[2] - second[2] * first[0];
+	cr[2] = second[1] * first[0] - second[0] * first[1];
+	orientation = g_5ebb94 * cr[0] + g_5ebb98 * cr[1] + g_5ebb9c * cr[2];
+	if (orientation > g_5eb788) {
+		return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
+	}
+	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - g_5eb838;
 }
 #else
 extern double dbl_two_pi;

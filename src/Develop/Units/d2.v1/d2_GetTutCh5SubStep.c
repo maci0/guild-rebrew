@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 extern int* d2_TutorialState;
 
@@ -10,12 +11,11 @@ int d2_GetTutCh5SubStep(void)
 	unsigned short k;
 	int v;
 
-	p = ((unsigned short*)sv_SelectedBuilding);
+	p = ((unsigned short*) sv_SelectedBuilding);
 	if (p != 0) {
 		k = *p;
 		v = k;
-		if (v >= 0x92 && (v <= 0x97 || v == 0x2db) &&
-		    *(int*) ((int) d2_TutorialState + 0x38) == 0) {
+		if (v >= 0x92 && (v <= 0x97 || v == 0x2db) && *(int*) ((int) d2_TutorialState + 0x38) == 0) {
 			return k != 0x92;
 		}
 	}

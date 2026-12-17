@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
 struct msg {
@@ -20,11 +22,23 @@ struct msg {
 	char pad9d[0x5b];
 };
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 int cm_SendRawEntityPacket(struct msg*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0052c500 */
-int he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags, int value, int x, int y, char* name, char* text2)
+int he_MessageBoxQuickjump(
+	int id,
+	int arg,
+	char* text1,
+	unsigned char flags,
+	int value,
+	int x,
+	int y,
+	char* name,
+	char* text2
+)
 {
 	struct msg m;
 	char text[0x1fa0];
@@ -38,7 +52,8 @@ int he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags, in
 	if (name != 0) {
 		if (strlen(name) + 1 > 0x30) {
 			ReportClientMessage("he_MessageBoxQuickjump(): contactname is too long!");
-		} else {
+		}
+		else {
 			strcpy(m.name, name);
 		}
 	}

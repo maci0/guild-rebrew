@@ -1,36 +1,39 @@
 typedef struct {
-	int res_x;              /* 0x00 */
-	int res_y;              /* 0x04 */
-	int res_depth;          /* 0x08 */
-	int use_triple;         /* 0x0c */
-	int windowed;           /* 0x10 */
-	int max_polys;          /* 0x14 */
-	int max_textures;       /* 0x18 */
-	int max_mipmaps;        /* 0x1c */
-	int z_buffer_depth;     /* 0x20 */
-	int static_tex_fourcc;  /* 0x24 */
-	int pad28;              /* 0x28 */
-	int floortex_divider;   /* 0x2c */
-	int pad30[3];           /* 0x30 */
-	float window_width;     /* 0x3c */
-	float window_height;    /* 0x40 */
-	float window_x_offset;  /* 0x44 */
-	float window_y_offset;  /* 0x48 */
-	float window_near_z;    /* 0x4c */
-	float window_far_z;     /* 0x50 */
-	float viewdistance;     /* 0x54 */
+	int res_x;             /* 0x00 */
+	int res_y;             /* 0x04 */
+	int res_depth;         /* 0x08 */
+	int use_triple;        /* 0x0c */
+	int windowed;          /* 0x10 */
+	int max_polys;         /* 0x14 */
+	int max_textures;      /* 0x18 */
+	int max_mipmaps;       /* 0x1c */
+	int z_buffer_depth;    /* 0x20 */
+	int static_tex_fourcc; /* 0x24 */
+	int pad28;             /* 0x28 */
+	int floortex_divider;  /* 0x2c */
+	int pad30[3];          /* 0x30 */
+	float window_width;    /* 0x3c */
+	float window_height;   /* 0x40 */
+	float window_x_offset; /* 0x44 */
+	float window_y_offset; /* 0x48 */
+	float window_near_z;   /* 0x4c */
+	float window_far_z;    /* 0x50 */
+	float viewdistance;    /* 0x54 */
 } D3dRegCfg_44c940;
 /* SIZE 0x58 */
 
 int io_OpenRegistryKey(const char* sub, int mode);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_input.h"
+/* clang-format on */
 int io_ReadRegistryString(int h, const char* name, char* out);
 int io_TryReadRegistryFloat(int h, const char* name, float* out);
 void io_CloseRegistryKey(int h);
 int strcmpi(const char* a, const char* b);
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* Reads the Direct3D screen and window options from the registry over the
  * defaults. */
@@ -46,6 +49,7 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 		n = sizeof(D3dRegCfg_44c940);
 		/* align-up block copy: recorded C probes did not emit it
 		 * (archived docs/codegen-walls.md 6b) */
+		/* clang-format off */
 		__asm {
 			mov edi, cfg
 			mov esi, def
@@ -63,13 +67,15 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	h = io_OpenRegistryKey(key, 1);
 	if (h != -1) {
 		v = io_ReadRegistryDword(h, "d3_registry_version");
 		if (v != 3) {
 			io_CloseRegistryKey(h);
-		} else {
+		}
+		else {
 			io_TryReadRegistryDword(h, "d3_screen_res_x", &cfg->res_x);
 			io_TryReadRegistryDword(h, "d3_screen_res_y", &cfg->res_y);
 			io_TryReadRegistryDword(h, "d3_screen_res_depth", &cfg->res_depth);
@@ -88,9 +94,11 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 			if (io_ReadRegistryString(h, "d3io_LODMode", mode) != 0) {
 				if (strcmpi(mode, "d3io_LOD_SWITCH") == 0) {
 					d3_LODMode = 1;
-				} else if (strcmpi(mode, "d3io_LOD_LOW") == 0) {
+				}
+				else if (strcmpi(mode, "d3io_LOD_LOW") == 0) {
 					d3_LODMode = 2;
-				} else if (strcmpi(mode, "d3io_LOD_HIGH") == 0) {
+				}
+				else if (strcmpi(mode, "d3io_LOD_HIGH") == 0) {
 					d3_LODMode = 4;
 				}
 			}

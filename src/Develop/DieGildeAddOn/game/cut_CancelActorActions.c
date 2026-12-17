@@ -1,7 +1,5 @@
 extern int cut_CombatCancelledEntity;
 
-
-
 int gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, int);
 void d2_ShowStatusBanner(char* a);

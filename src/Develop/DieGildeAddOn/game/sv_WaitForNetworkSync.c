@@ -1,8 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14a5508;
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 int cm_RequestSysMessage(int, char*);

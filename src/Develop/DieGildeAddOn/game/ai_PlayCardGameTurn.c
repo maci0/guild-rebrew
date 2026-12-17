@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern Card_1007ce0 gm_CardGameSlots[24];
 
@@ -75,20 +77,24 @@ void ai_PlayCardGameTurn(void)
 			if (pairs == 1) {
 				if (gm_CardGameSlots[*(int*) (seat + 8)].rank != best_row) {
 					move = 0;
-				} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row) {
+				}
+				else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row) {
 					break;
-				} else {
+				}
+				else {
 					move = 1;
 				}
-			} else if (pairs == 2) {
-				if (gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row
-				    || gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row2) {
-					if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row
-					    || gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row2) {
+			}
+			else if (pairs == 2) {
+				if (gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row ||
+					gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row2) {
+					if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row ||
+						gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row2) {
 						break;
 					}
 					move = 1;
-				} else {
+				}
+				else {
 					move = 0;
 				}
 			}
@@ -96,9 +102,11 @@ void ai_PlayCardGameTurn(void)
 		case 2:
 			if (gm_CardGameSlots[*(int*) (seat + 8)].suit != best_col) {
 				move = 0;
-			} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].suit == best_col) {
+			}
+			else if (gm_CardGameSlots[*(int*) (seat + 0xc)].suit == best_col) {
 				break;
-			} else {
+			}
+			else {
 				move = 1;
 			}
 			break;
@@ -106,7 +114,8 @@ void ai_PlayCardGameTurn(void)
 			if (pairs == 1) {
 				if (gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row) {
 					move = 0;
-				} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank != best_row) {
+				}
+				else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank != best_row) {
 					move = 1;
 				}
 			}

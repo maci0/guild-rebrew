@@ -11,11 +11,13 @@
  * step, +0x8030 vertex step.
  */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 #define MATERIALS 8
 #define MASK_LIMIT 0x100
@@ -168,6 +170,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				}
 				cells = t->H * t->H;
 				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+				/* clang-format off */
 				__asm {
 					mov edi, cand
 					mov ebx, cells
@@ -185,6 +188,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					add ecx, ebx
 					rep stosb
 				}
+				/* clang-format on */
 				limitY = t->H * y1;
 				if (limitY > t->W - 1) {
 					limitY = t->W - 1;
@@ -236,6 +240,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					v0 = count;
 					cells = t->H * t->H;
 					/* align-up copy prelude, see archived docs/codegen-walls.md section 6b */
+					/* clang-format off */
 					__asm {
 						mov edi, bestmap
 						mov esi, cand
@@ -253,6 +258,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						add ecx, ebx
 						rep movsb
 					}
+					/* clang-format on */
 				}
 			}
 			off = (x + y * MATERIALS) * REGION_STRIDE;
@@ -307,6 +313,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				}
 				cells = t->H * t->H;
 				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+				/* clang-format off */
 				__asm {
 					mov edi, map
 					mov ebx, cells
@@ -324,6 +331,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					add ecx, ebx
 					rep stosb
 				}
+				/* clang-format on */
 				limitY2 = t->H * y1;
 				if (limitY2 > t->W - 1) {
 					limitY2 = t->W - 1;
@@ -340,8 +348,10 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 							map[(row - t->H * y) * t->H + (col - t->H * x)] = 1;
 							count1++;
 						}
-						else if (p[0] == i || p[1] == i || t->mat[(row + 1) * t->W + col] == i ||
-								 t->mat[(row + 1) * t->W + col + 1] == i) {
+						else if (
+							p[0] == i || p[1] == i || t->mat[(row + 1) * t->W + col] == i ||
+							t->mat[(row + 1) * t->W + col + 1] == i
+						) {
 							map[(row - t->H * y) * t->H + (col - t->H * x)] = 2;
 							count2++;
 						}
@@ -351,6 +361,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					n = count1 * 4;
 					fill = -1;
 					len = (t->H + 1) * (t->H + 1) * 4;
+					/* clang-format off */
 					__asm {
 						mov edi, idx
 						mov eax, fill
@@ -373,6 +384,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						add ecx, ebx
 						rep stosb
 					}
+					/* clang-format on */
 					for (row = 0; row < t->H; row++)
 					{
 						for (col = 0; col < t->H; col++) {
@@ -509,6 +521,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					nn = count2 * 4;
 					fill = -1;
 					len = (t->H + 1) * (t->H + 1) * 4;
+					/* clang-format off */
 					__asm {
 						mov edi, idx
 						mov eax, fill
@@ -531,6 +544,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						add ecx, ebx
 						rep stosb
 					}
+					/* clang-format on */
 					for (row = 0; row < t->H; row++)
 					{
 						for (col = 0; col < t->H; col++) {

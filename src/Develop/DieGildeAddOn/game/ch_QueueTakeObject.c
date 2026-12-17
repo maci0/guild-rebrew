@@ -1,9 +1,13 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 void ch_TakingObject(CH_ACTION* t);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 /* Native Gold loads the source model name at104; TL uses40c. */

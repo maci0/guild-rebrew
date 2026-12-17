@@ -43,31 +43,32 @@ int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y)
  * height range scaled back through the tile map. */
 
 typedef struct GOLDTL_TileMap {
-	int stride;                 /* 0x00, cells per row */
+	int stride; /* 0x00, cells per row */
 	char pad_04[0x0c];
-	unsigned char* cells;       /* 0x10 */
+	unsigned char* cells; /* 0x10 */
 #if defined(REBREW_GOLD)
 	char unknown_14[0x7c];
 #else
 	char pad_14[0x3c];
 #endif
-	float base_x;               /* 0x50 */
-	float base_y;               /* 0x54 */
-	float base_z;               /* 0x58 */
+	float base_x; /* 0x50 */
+	float base_y; /* 0x54 */
+	float base_z; /* 0x58 */
 	char pad_5c[0x04];
-	float cell_x;               /* 0x60 */
+	float cell_x; /* 0x60 */
 	char pad_64[0x14];
-	float cell_z;               /* 0x78 */
+	float cell_z; /* 0x78 */
 	char pad_7c[0x08];
-	float height_scale;         /* 0x84 */
+	float height_scale; /* 0x84 */
 } GOLDTL_TileMap;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float flt_1;
 #if defined(REBREW_GOLD)
 #define flt_1_0 flt_1
 #endif
-
 
 /* ADDRESS: GOLDTL 0x00413870 */
 /* ADDRESS: GOLDDE 0x00411e20 */

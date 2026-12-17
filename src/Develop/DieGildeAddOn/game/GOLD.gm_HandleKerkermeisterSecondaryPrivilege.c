@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 void d2_ShowPrivilegMessage(char* x, int mode, int y);
@@ -20,7 +22,7 @@ int gm_HandleKerkermeisterSecondaryPrivilege(unsigned char* entity, int* context
 		return 2;
 	}
 	if (*context == 1 && entity[2] == 6) {
-		io_FormatTextBuffer((char*)context + 0x14, (int)"%s", 0x1dbd);
+		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1dbd);
 	}
 	return 2;
 }

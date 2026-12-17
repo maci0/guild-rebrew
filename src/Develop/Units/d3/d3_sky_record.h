@@ -5,16 +5,16 @@
 #pragma pack(push, 1)
 /* SIZE 0x390 */
 typedef struct D3_SKY_RECORD {
-    unsigned char pad_0[0x8]; /* +0x000 */
-    int f_8; /* +0x008 */
-    unsigned char pad_c[0xc]; /* +0x00c */
-    int f_18; /* +0x018 */
-    int f_1c; /* +0x01c */
-    int f_20; /* +0x020 */
-    int f_24; /* +0x024 */
-    int f_28; /* +0x028 */
-    int f_2c; /* +0x02c */
-    unsigned char pad_30[0x360]; /* +0x030 */
+	unsigned char pad_0[0x8];    /* +0x000 */
+	int f_8;                     /* +0x008 */
+	unsigned char pad_c[0xc];    /* +0x00c */
+	int f_18;                    /* +0x018 */
+	int f_1c;                    /* +0x01c */
+	int f_20;                    /* +0x020 */
+	int f_24;                    /* +0x024 */
+	int f_28;                    /* +0x028 */
+	int f_2c;                    /* +0x02c */
+	unsigned char pad_30[0x360]; /* +0x030 */
 } D3_SKY_RECORD;
 #pragma pack(pop)
 

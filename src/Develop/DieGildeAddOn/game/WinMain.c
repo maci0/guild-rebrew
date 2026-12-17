@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/net/net.h"
 
 #include <stdio.h>
+/* clang-format on */
 
 typedef struct {
 	int image;
@@ -20,12 +22,16 @@ typedef struct {
 } Window;
 
 extern unsigned char main_ResolutionIndex;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 
 void txt_OpenText(char*, int);
 int txt_LoadTextFileDefinition(char*);
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 void txt_ResetHistoryTextBanks(void);
 int d2_LoadForm(int, int, char*);
 void d2_PositionWindow(int, int);
@@ -56,9 +62,11 @@ void d2_ReleaseOverlaySprite(unsigned char*);
 void evt_AllocScriptEngineBuffers(void);
 void evt_GetLoadAndRunGfxScriptFunc(void);
 int main_PumpWindowMessages(void);
+/* clang-format off */
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 typedef struct rec6 {
 	short w[3];
@@ -94,7 +102,7 @@ extern char str_patrizier_MANN2[16];
 /* ADDRESS: GOLD 0x0053cf50 */
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
 {
-    return 0;
+	return 0;
 }
 #else
 extern char str_BERUF[8];

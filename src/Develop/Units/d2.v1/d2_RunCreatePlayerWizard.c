@@ -1,14 +1,16 @@
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
 extern char d2_PlayerProfession;
 
-
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 void d2_RunChoosePlayerDialog(int, int);
 void d2_ShowChooseProfessionDialog(int);

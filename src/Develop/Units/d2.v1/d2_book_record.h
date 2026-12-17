@@ -5,22 +5,22 @@
 #pragma pack(push, 1)
 /* SIZE 0x274 */
 typedef struct D2_BOOK_RECORD {
-    char *f_0; /* +0x000 */
-    union { /* +0x004 */
-        char *p;
-        int s32;
-    } f_4;
-    unsigned char pad_8[0x220]; /* +0x008 */
-    int f_228; /* +0x228 */
-    unsigned char pad_22c[0x4]; /* +0x22c */
-    int f_230; /* +0x230 */
-    unsigned char pad_234[0x34]; /* +0x234 */
-    int f_268; /* +0x268 */
-    int f_26c; /* +0x26c */
-    char f_270; /* +0x270 */
-    char f_271; /* +0x271 */
-    char f_272; /* +0x272 */
-    unsigned char pad_273[0x1]; /* +0x273 */
+	char* f_0; /* +0x000 */
+	union {    /* +0x004 */
+		char* p;
+		int s32;
+	} f_4;
+	unsigned char pad_8[0x220];  /* +0x008 */
+	int f_228;                   /* +0x228 */
+	unsigned char pad_22c[0x4];  /* +0x22c */
+	int f_230;                   /* +0x230 */
+	unsigned char pad_234[0x34]; /* +0x234 */
+	int f_268;                   /* +0x268 */
+	int f_26c;                   /* +0x26c */
+	char f_270;                  /* +0x270 */
+	char f_271;                  /* +0x271 */
+	char f_272;                  /* +0x272 */
+	unsigned char pad_273[0x1];  /* +0x273 */
 } D2_BOOK_RECORD;
 #pragma pack(pop)
 

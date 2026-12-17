@@ -7,8 +7,9 @@ typedef struct {
 } rec18;
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 int amt_GetRoleTemplate(int, rec18*);
 unsigned short gm_RandomMod(int);
@@ -30,20 +31,24 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 
 	if (amt_GetRoleTemplate(b->role_flags[1], &r) != 0 && (p = r.id) != 0) {
 		amt_AdjustOfficeHoldersFavor(b, p, -20 - gm_RandomMod(0x10));
-	} else if (b->entity_state != 6 && b->entity_state != 7 && b->entity_state != 5) {
+	}
+	else if (b->entity_state != 6 && b->entity_state != 7 && b->entity_state != 5) {
 		amt_AdjustOfficeHoldersFavor(b, gm_RandomMod(3) + 1, gm_RandomMod(0x10) + 0x14);
-	} else {
+	}
+	else {
 		d = -20 - gm_RandomMod(0x10);
 		for (i = 0; i < 768; i++) {
-			if (i != b->entity_index && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7 ||
-				((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 5)) {
-				cm_RequestCopyEntityData(b->entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, d, 1);
+			if (i != b->entity_index && (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 6 ||
+										 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 7 ||
+										 ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 5)) {
+				cm_RequestCopyEntityData(b->entity_id, ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id, d, 1);
 			}
 		}
 	}
 	if (b == a) {
 		id = 0x41dd;
-	} else {
+	}
+	else {
 		id = 0x41dc;
 	}
 	io_FormatTextBuffer(text1, 0x41df);

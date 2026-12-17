@@ -9,15 +9,18 @@ int gm_CalcEscortCost(int v, int mode)
 	if (v > flt_0_0) {
 		if (v < 32000) {
 			v = 32000;
-		} else if (v > 256000) {
+		}
+		else if (v > 256000) {
 			v = 256000;
 		}
 	}
 	if (mode == 1) {
 		r = (v * 0.05f);
-	} else if (mode == 2) {
+	}
+	else if (mode == 2) {
 		r = (v * 0.1f);
-	} else if (mode == 3) {
+	}
+	else if (mode == 3) {
 		r = (v * 0.15f);
 	}
 	return (r + 0.5);

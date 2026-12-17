@@ -14,7 +14,9 @@ typedef struct VfsEntry {
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_DefaultFontSpacing;
 
 char* d2_GetResourceData(int idx);
@@ -23,7 +25,7 @@ char* d2_GetResourceData(int idx);
 /* ADDRESS: GOLDDE 0x00465a40 */
 char* d2_SelectFont(int idx)
 {
-	if (((VfsEntry*)d2_FileObjTable)[idx].kind != 7) {
+	if (((VfsEntry*) d2_FileObjTable)[idx].kind != 7) {
 		return 0;
 	}
 	d2_CurrentFontBank = d2_GetResourceData(idx);
@@ -31,7 +33,8 @@ char* d2_SelectFont(int idx)
 	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + 8);
 	if (idx == d2_DefaultFont) {
 		d2_DefaultFontSpaceWidth = 8;
-	} else {
+	}
+	else {
 		d2_DefaultFontSpaceWidth = 4;
 		if (idx == d2_DefaultFont + 2) {
 			d2_DefaultFontSpaceWidth = 8;

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x004920b0 */
 /* ADDRESS: GOLDTL 0x00491680 */
@@ -20,7 +22,8 @@ int ai_EvaluateLaw0x12(char* entity, int unused, int* out)
 	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 5 || job == 6) {
 		w = w * 1.5f;
-	} else if (job == 7) {
+	}
+	else if (job == 7) {
 		w = w * 0.9f;
 	}
 	gm_GetLawEntry(0x12, &st);

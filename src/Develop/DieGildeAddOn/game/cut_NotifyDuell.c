@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -23,8 +25,10 @@ typedef struct Cmd {
 	int b;
 } Cmd;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* g_14a9a54;
 extern char* g_14a9a58;
 extern char* g_14a9a5c;
@@ -57,22 +61,50 @@ int cut_NotifyDuell(char* event)
 	}
 	if (b->busy != 0 || a->busy != 0) {
 		if (b->kind == 6 || b->kind == 7) {
-			he_PostEntityMessage((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[b->id].entity_id), -1, g_14a9a5c, 0, 0x5ec, 0);
+			he_PostEntityMessage(
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[b->id].entity_id),
+				-1,
+				g_14a9a5c,
+				0,
+				0x5ec,
+				0
+			);
 		}
 		if (a->kind == 6 || a->kind == 7) {
-			he_PostEntityMessage((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[a->id].entity_id), -1, g_14a9a5c, 0, 0x5ec, 0);
+			he_PostEntityMessage(
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[a->id].entity_id),
+				-1,
+				g_14a9a5c,
+				0,
+				0x5ec,
+				0
+			);
 		}
 		return 0;
 	}
 	if (gm_GetEntityHealthRatio((char*) a) <= 0.0f) {
 		if (b->kind == 6 || b->kind == 7) {
-			he_PostEntityMessage((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[b->id].entity_id), -1, g_14a9a58, 0, 0x5ec, 0);
+			he_PostEntityMessage(
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[b->id].entity_id),
+				-1,
+				g_14a9a58,
+				0,
+				0x5ec,
+				0
+			);
 		}
 		return 0;
 	}
 	if (gm_GetEntityHealthRatio((char*) b) <= 0.0f) {
 		if (a->kind == 6 || a->kind == 7) {
-			he_PostEntityMessage((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[a->id].entity_id), -1, g_14a9a58, 0, 0x5ec, 0);
+			he_PostEntityMessage(
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[a->id].entity_id),
+				-1,
+				g_14a9a58,
+				0,
+				0x5ec,
+				0
+			);
 		}
 		return 0;
 	}

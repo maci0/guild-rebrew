@@ -1,4 +1,4 @@
-extern int * d2_TutorialState;
+extern int* d2_TutorialState;
 /* ADDRESS: GOLD 0x00578410 */
 /* d2_ResetActionSelection: [0x5eec60+0x1c]=0, [0x5eec60+0x20]=-1. */
 

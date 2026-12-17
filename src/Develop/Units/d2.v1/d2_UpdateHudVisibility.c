@@ -1,7 +1,9 @@
 /* SIZE 0x3cc */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 typedef struct {
 	char pad0[0x27c];
 	int panel;
@@ -9,7 +11,9 @@ typedef struct {
 } Slot;
 
 extern int d2_HudVisibleFlag;
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_GroundplanElements[15];
 extern int d2_HudMsgFilterBtnId;
@@ -69,7 +73,7 @@ void d2_UpdateHudVisibility(int show)
 		d2_SetSlotVisibility(d2_HudTreasuryLabelId, show);
 	}
 	if (d2_HudTopBarWindowId != -1) {
-		d2_SetSlotVisibility(((Slot*)d2_Windows)[d2_HudTopBarWindowId].panel, show);
+		d2_SetSlotVisibility(((Slot*) d2_Windows)[d2_HudTopBarWindowId].panel, show);
 	}
 	for (i = 0; i < 15; i++) {
 		if (d2_GroundplanElements[i] != -1) {

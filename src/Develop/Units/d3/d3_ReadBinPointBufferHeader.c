@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad00[0x24];
 	int n;
 	int f28;
@@ -15,10 +14,12 @@ int m_alloc(int flags, const char* name);
 void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 {
 	vfs_ReadDwordTL(stream, &r->n);
-	if (r->n <= 0)
+	if (r->n <= 0) {
 		return;
-	if (r->f30 != 0)
+	}
+	if (r->f30 != 0) {
 		return;
+	}
 	r->f28 = 0;
 	r->f2c = 0;
 	r->f30 = m_alloc(0x60000, "d3_io_b:BGIPointBuffer");

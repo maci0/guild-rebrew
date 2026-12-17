@@ -15,8 +15,8 @@ void d3_RelabelMatchingCells(char* g, int from, int to)
 		c = &(*(Cell**) (g + 0x24))[*(int*) (g + 0x20) * j + 1];
 		for (i = 1; i < *(int*) (g + 0x20) - 1; i++, c++) {
 			if (c->v == from && (c[-*(int*) (g + 0x20)].v == from || c[-*(int*) (g + 0x20)].v == to) &&
-			    (c[*(int*) (g + 0x20)].v == from || c[*(int*) (g + 0x20)].v == to) && (c[-1].v == from || c[-1].v == to) &&
-			    (c[1].v == from || c[1].v == to)) {
+				(c[*(int*) (g + 0x20)].v == from || c[*(int*) (g + 0x20)].v == to) &&
+				(c[-1].v == from || c[-1].v == to) && (c[1].v == from || c[1].v == to)) {
 				c->v = to;
 			}
 		}

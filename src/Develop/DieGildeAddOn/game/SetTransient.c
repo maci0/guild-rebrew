@@ -1,6 +1,5 @@
 extern char evt_CurrentScript[];
 
-
 /* SIZE 0x217 */
 typedef struct {
 	char pad[0x216];
@@ -16,7 +15,11 @@ int SetTransient(S40fe50** a1, char* value)
 
 	obj = *a1;
 	if (obj == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetTransient: Illegal object...");
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			"SetTransient: Illegal object..."
+		);
 		return 0;
 	}
 	obj->b0 = *value;

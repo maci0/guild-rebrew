@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, int);
 void d2_SetOverlayAnimation(int, int);
@@ -38,12 +40,14 @@ int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				gv_SendSetGraveOwner(0, building, itemId, slotIndex);
 				r = 1;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

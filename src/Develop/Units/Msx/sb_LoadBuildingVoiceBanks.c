@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
+/* clang-format on */
 
 /* Loads the worker comment and greeting sound banks for the building type
  * of the given building. */
@@ -65,12 +67,16 @@ void sb_LoadBuildingVoiceBanks(unsigned char* b)
 		else if ((((BUILDING_PROTOTYPE*) t)->category) == 9) {
 			strcpy(greet, "BEGRUESSUNG_LAGERHAUS.sbf");
 		}
-		else if ((((BUILDING_PROTOTYPE*) t)->category) == 0x15 || (((BUILDING_PROTOTYPE*) t)->category) == 0x14 ||
-				 (((BUILDING_PROTOTYPE*) t)->category) == 0x12) {
+		else if (
+			(((BUILDING_PROTOTYPE*) t)->category) == 0x15 || (((BUILDING_PROTOTYPE*) t)->category) == 0x14 ||
+			(((BUILDING_PROTOTYPE*) t)->category) == 0x12
+		) {
 			strcpy(greet, "BEGRUESSUNG_SCHMIEDE_STEIMETZ_TISCHLER.sbf");
 		}
-		else if ((((BUILDING_PROTOTYPE*) t)->category) == 0xb || (((BUILDING_PROTOTYPE*) t)->category) == 0xc ||
-				 (((BUILDING_PROTOTYPE*) t)->category) == 0xd) {
+		else if (
+			(((BUILDING_PROTOTYPE*) t)->category) == 0xb || (((BUILDING_PROTOTYPE*) t)->category) == 0xc ||
+			(((BUILDING_PROTOTYPE*) t)->category) == 0xd
+		) {
 			strcpy(greet, "BEGRUESSUNG_WALDSTUECK_STEINBRUCH_MINE.sbf");
 		}
 		else if ((((BUILDING_PROTOTYPE*) t)->category) == 0x16) {

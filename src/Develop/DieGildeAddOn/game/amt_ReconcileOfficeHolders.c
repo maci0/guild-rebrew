@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
 void* gm_LookupEntityRecordById(int);
@@ -68,23 +70,25 @@ void amt_ReconcileOfficeHolders(void)
 				continue;
 			}
 			q = gm_LookupEntityRecordById(x);
-			if (q == 0)
+			if (q == 0) {
 				goto body;
-			if (q[8] == 0)
+			}
+			if (q[8] == 0) {
 				goto body;
+			}
 			if (q[0x169] == t) {
 				k = q[0x164];
-				if (k >= lo && k <= hi)
+				if (k >= lo && k <= hi) {
 					goto skip;
+				}
 			}
 		body:
-			amt_NotifyOfficeLost(q, (char*)tt);
+			amt_NotifyOfficeLost(q, (char*) tt);
 			v = amt_SendOfficeCommand(out[i].id, 0, 0, 4, 0xff);
 			while (v != -1 && cm_GetCommandStatus(v) == 0) {
 				cm_StepCommandQueue();
 			}
-		skip:
-			;
+		skip:;
 		}
 	}
 	if (he_StartHandlungSearch(1, 0, 0x80) == 0) {

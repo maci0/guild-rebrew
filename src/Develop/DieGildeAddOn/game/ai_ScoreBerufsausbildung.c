@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Unit {
 	unsigned short id;
 	unsigned char kind;
@@ -20,8 +22,15 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 /* ADDRESS: GOLD 0x004a1000 */
 /* ADDRESS: GOLDTL 0x004a0a40 */
 /* ADDRESS: GOLDDE 0x0048f470 */
-int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, unsigned char* actor,
-	int flag, int* firstResult, int* secondResult)
+int ai_ScoreBerufsausbildung(
+	float* s1,
+	float* s2,
+	int idx,
+	unsigned char* actor,
+	int flag,
+	int* firstResult,
+	int* secondResult
+)
 {
 	char* other;
 	Unit* unit;
@@ -48,7 +57,8 @@ int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, unsigned char* actor
 	best = 0;
 	for (i = 0; i < 5; i++) {
 		unit = (Unit*) gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
-		if (unit != 0 && unit->hp > 0 && unit->level + 4 >= unit->need && unit->locked == 0 && he_StartHandlungSearch(2, 2, unit->id, 0, 0x5e) == 0) {
+		if (unit != 0 && unit->hp > 0 && unit->level + 4 >= unit->need && unit->locked == 0 &&
+			he_StartHandlungSearch(2, 2, unit->id, 0, 0x5e) == 0) {
 			if (best == 0 || unit->level > best->level) {
 				best = unit;
 			}

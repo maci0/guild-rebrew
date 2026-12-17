@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
-
 
 /* Finds the first linked object of kind 4, 149, 150 or 151 and reports its
  * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */

@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 int gm_LookupEntityRecordById(int);
 int gm_FindEntityCandidatesInRange(int*, int, int*, int, int, int*);
@@ -22,11 +24,13 @@ int gm_HandleMsg15BoostFavor(int* request)
 	int code;
 
 	ent = (int*) gm_LookupEntityRecordById(*request);
-	if (ent == 0)
+	if (ent == 0) {
 		return 1;
+	}
 	frame[1] = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(ent, 1, &frame[1], 0, 0x42c80000, &frame[0]) == 0)
+	if (gm_FindEntityCandidatesInRange(ent, 1, &frame[1], 0, 0x42c80000, &frame[0]) == 0) {
 		return 0x400;
+	}
 	slot = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + (frame[0] & 0xffff) * 0x21c);
 	code = (gm_RandomMod(4) & 0xffff) * 2 + 4;
 	cm_RequestCopyEntityData(ent[1], slot->entity_id.s32, code, 1);

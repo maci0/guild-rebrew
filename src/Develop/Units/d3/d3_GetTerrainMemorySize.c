@@ -1,21 +1,20 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int used;
 	char pad04[0x1f4 - 0x4];
 } D3_TERRAIN_CELL;
 /* SIZE 0x1f4 */
 
-typedef struct
-{
+typedef struct {
 	char* texture;
 	char pad04[0x158 - 0x4];
 } D3_TERRAIN_PART;
 /* SIZE 0x158 */
 
-struct D3_TERRAIN_TEX
-{
+struct D3_TERRAIN_TEX {
 	int size;
 	int size2;
 	char pad08[0x10 - 0x8];
@@ -33,7 +32,6 @@ struct D3_TERRAIN_TEX
 /* SIZE 0x8038 */
 
 #define PARTS(t) (*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))
-
 
 /* ADDRESS: GOLDTL 0x00459d90 */
 int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)

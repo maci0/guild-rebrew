@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14ad168;
 extern char str_ob_ZIELSCHEIBE[];
 extern char str_contact_NACHT[];
@@ -29,7 +33,7 @@ void d2_RunWachhofRegenMenu(int building)
 			z = RegisterStatusText(str_contact_REGENERATION, g_14ad168, 0x17);
 		}
 		if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0 &&
-		    (sv_ClickedObjekt == x || sv_ClickedObjekt == y || sv_ClickedObjekt == z)) {
+			(sv_ClickedObjekt == x || sv_ClickedObjekt == y || sv_ClickedObjekt == z)) {
 			d2_RunWorkerTrainingDialog(building);
 		}
 	}

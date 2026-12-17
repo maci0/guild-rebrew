@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
 #include "../../DieGildeAddOn/game/game_player.h"
@@ -7,13 +8,18 @@
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 #pragma intrinsic(memset)
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern float flt_6;
 extern float flt_4;
 extern char str_NACHRICHTEN_HS_22[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int d2_LoadForm(short, short, char*);
 void d2_CenterDialogWindows(int);
@@ -44,78 +50,114 @@ extern float flt_500_0;
 /* ADDRESS: GOLDDE 0x005a26e0 */
 int d2_RunPaymentTargetDialog(char* entity)
 {
-    int result;
-    int dlg;
-    int edit;
-    int accept;
-    int cancel;
-    int text_id;
-    int amount;
-    int limit;
-    int command;
-    ENTITY_TABLE_ENTRY* stats;
-    float duration;
-    int ids[6];
-    char text[0x400];
+	int result;
+	int dlg;
+	int edit;
+	int accept;
+	int cancel;
+	int text_id;
+	int amount;
+	int limit;
+	int command;
+	ENTITY_TABLE_ENTRY* stats;
+	float duration;
+	int ids[6];
+	char text[0x400];
 
-    result = 0;
-    if (entity == 0)
-        return 0;
-    dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
-    d2_CenterDialogWindows(dlg);
-    d2_SetOverlayAnimation(0, 0);
-    d2_SetForm(dlg, 1);
-    text_id = io_AppendText((char*) (0x174d), *(unsigned short*)entity, gm_ActiveTownIndex);
-    edit = d2_GetWindowListItem(dlg, 1, text_id);
-    accept = d2_GetWindowListItem(dlg, 1, text_id + 1);
-    amount = gm_CalcPersonWealth(gm_LocalPlayerSlot);
-    amount = (abs(amount + gm_CalcPersonWealth(*(unsigned short*)entity)) * 0.0007843137136660516f);
-    command = gm_AccumulateTyped2(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
-    d2_ClampAmountToRange(amount, command, 0x20, &limit);
-    d2_SetElementValue(edit, gm_AmountToUnits(amount, gm_ActiveTownIndex),
-        gm_AmountToUnits(limit, gm_ActiveTownIndex), gm_AmountToUnits(amount, gm_ActiveTownIndex));
-    cancel = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x174e)));
-    memset(ids, 0xff, sizeof(ids));
-    ids[0] = dlg;
-    ids[1] = 2;
-    ids[2] = 3;
-    ids[3] = 4;
-    ids[4] = 2;
-    ids[5] = 0x10;
-    d2_DrawLawCandidateStatus(ids);
-    d2_DialogButtonAction = -1;
-    do {
-        if (io_RightButtonReleased != 0)
-            d2_DialogCloseRequested = 1;
-        if (d2_DialogButtonAction != -1) {
-            if (d2_CurrentElementId == accept) {
-                amount = d2_GetControlValue(edit);
-                amount = gm_ConvertUnitsToAmount(amount, gm_ActiveTownIndex);
-                if (gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), amount, gm_ActiveTownIndex)) {
-                    stats = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
-                    if (stats != 0)
-                        stats->f_28 += amount;
-                    cm_RequestMoveCredits(*(int*)(entity + 4), *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, amount);
-                    duration = amount * ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
-                        ? flt_6 : flt_4) * flt_500_0;
-                    command = gm_CalcPersonWealth(gm_LocalPlayerSlot);
-                    command += gm_CalcPersonWealth(*(unsigned short*)entity);
-                    command = (duration / command);
-                    command = cm_RequestCopyEntityData(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*)(entity + 4), command, 1);
-                    while (!cm_GetCommandStatus(command))
-                        cm_StepCommandQueue();
-                    if (entity[2] == 6 || entity[2] == 7) {
-                        io_FormatTextBuffer(text, 0x1751, gm_LocalPlayerSlot, amount);
-                        he_PostEntityMessage(*(int*)(entity + 4), -1, text, 0, 0x5fb, str_NACHRICHTEN_HS_22);
-                    }
-                    gm_TryRecordCrime(0x10, 1, *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*)(entity + 4), -1);
-                    d2_DialogCloseRequested = 1;
-                    result = 1;
-                }
-            } else if (d2_CurrentElementId == cancel)
-                d2_DialogCloseRequested = 1;
-        }
-    } while (main_RunFrameLoop((void*)d2_RunPaymentTargetDialog, 0x677c7));
-    d2_DestroyForm(dlg);
-    return result;
+	result = 0;
+	if (entity == 0) {
+		return 0;
+	}
+	dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
+	d2_CenterDialogWindows(dlg);
+	d2_SetOverlayAnimation(0, 0);
+	d2_SetForm(dlg, 1);
+	text_id = io_AppendText((char*) (0x174d), *(unsigned short*) entity, gm_ActiveTownIndex);
+	edit = d2_GetWindowListItem(dlg, 1, text_id);
+	accept = d2_GetWindowListItem(dlg, 1, text_id + 1);
+	amount = gm_CalcPersonWealth(gm_LocalPlayerSlot);
+	amount = (abs(amount + gm_CalcPersonWealth(*(unsigned short*) entity)) * 0.0007843137136660516f);
+	command = gm_AccumulateTyped2(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+	d2_ClampAmountToRange(amount, command, 0x20, &limit);
+	d2_SetElementValue(
+		edit,
+		gm_AmountToUnits(amount, gm_ActiveTownIndex),
+		gm_AmountToUnits(limit, gm_ActiveTownIndex),
+		gm_AmountToUnits(amount, gm_ActiveTownIndex)
+	);
+	cancel = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x174e)));
+	memset(ids, 0xff, sizeof(ids));
+	ids[0] = dlg;
+	ids[1] = 2;
+	ids[2] = 3;
+	ids[3] = 4;
+	ids[4] = 2;
+	ids[5] = 0x10;
+	d2_DrawLawCandidateStatus(ids);
+	d2_DialogButtonAction = -1;
+	do {
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+		if (d2_DialogButtonAction != -1) {
+			if (d2_CurrentElementId == accept) {
+				amount = d2_GetControlValue(edit);
+				amount = gm_ConvertUnitsToAmount(amount, gm_ActiveTownIndex);
+				if (gm_CheckEntityStock(
+						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						amount,
+						gm_ActiveTownIndex
+					)) {
+					stats = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
+						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
+					);
+					if (stats != 0) {
+						stats->f_28 += amount;
+					}
+					cm_RequestMoveCredits(
+						*(int*) (entity + 4),
+						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						gm_ActiveTownIndex,
+						amount
+					);
+					duration =
+						amount *
+						((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
+							 ? flt_6
+							 : flt_4) *
+						flt_500_0;
+					command = gm_CalcPersonWealth(gm_LocalPlayerSlot);
+					command += gm_CalcPersonWealth(*(unsigned short*) entity);
+					command = (duration / command);
+					command = cm_RequestCopyEntityData(
+						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						*(int*) (entity + 4),
+						command,
+						1
+					);
+					while (!cm_GetCommandStatus(command)) {
+						cm_StepCommandQueue();
+					}
+					if (entity[2] == 6 || entity[2] == 7) {
+						io_FormatTextBuffer(text, 0x1751, gm_LocalPlayerSlot, amount);
+						he_PostEntityMessage(*(int*) (entity + 4), -1, text, 0, 0x5fb, str_NACHRICHTEN_HS_22);
+					}
+					gm_TryRecordCrime(
+						0x10,
+						1,
+						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						*(int*) (entity + 4),
+						-1
+					);
+					d2_DialogCloseRequested = 1;
+					result = 1;
+				}
+			}
+			else if (d2_CurrentElementId == cancel) {
+				d2_DialogCloseRequested = 1;
+			}
+		}
+	} while (main_RunFrameLoop((void*) d2_RunPaymentTargetDialog, 0x677c7));
+	d2_DestroyForm(dlg);
+	return result;
 }

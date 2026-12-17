@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_RandomMod(int);
@@ -21,10 +23,12 @@ int gm_HandleMsg01DebitWealth(int* noticeRequest)
 	double d;
 
 	ent = gm_LookupEntityRecordById(*noticeRequest);
-	if (ent == 0)
+	if (ent == 0) {
 		return 1;
-	if (ent->f_166.u8 == 0xe)
+	}
+	if (ent->f_166.u8 == 0xe) {
 		return 0x400;
+	}
 	v = gm_RandomMod(3) & 0xffff;
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(ent->entity_index.s16);

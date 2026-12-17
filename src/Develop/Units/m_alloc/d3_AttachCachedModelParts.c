@@ -1,20 +1,20 @@
-typedef struct
-{
+typedef struct {
 	char b[0x4a4];
 } D3_MODEL_PART;
 /* SIZE 0x4a4 */
 
-typedef struct
-{
+typedef struct {
 	char pad000[0xf4];
 	D3_MODEL_PART parts[3];
 	D3_MODEL_PART extra;
 } D3_MODEL_MESH;
 /* SIZE 0x1384 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 void d3_AddObjectDrawData(char* o);
 void d3_AttachModelPart(char* o, void* part, char* name);

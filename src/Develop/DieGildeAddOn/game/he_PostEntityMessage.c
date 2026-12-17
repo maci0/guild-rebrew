@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xf8 */
 struct msg {
@@ -43,7 +45,8 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 			memcpy(text + len, text2, strlen(text2) + 1);
 			m.flags = flags | 0x10;
 			result = cm_SendRawEntityPacket(&m, len + strlen(text2) + 1, text);
-		} else {
+		}
+		else {
 			result = cm_SendRawEntityPacket(&m, len, text1);
 		}
 		return result;

@@ -1,14 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char b[14];
 } Name14;
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -24,7 +24,6 @@ typedef struct
 	char pad64[0x94];
 } Packet;
 /* SIZE 0xf8 */
-
 
 extern char* g_entity_type_table;
 

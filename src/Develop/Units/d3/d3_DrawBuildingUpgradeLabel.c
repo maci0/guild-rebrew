@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 extern char str_gate[5];
 extern char str_s_s[6];
 
@@ -47,7 +49,8 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 
 	if ((int) d2_InteriorBuilding != 0) {
 		ownerRec = (char*) d2_InteriorBuilding;
-	} else {
+	}
+	else {
 		if (d2_VisitedBuilding == 0) {
 			return;
 		}
@@ -59,12 +62,13 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	strcpy(key, sceneNode + 0x10);
 	if ((int) d2_InteriorBuilding != 0) {
 		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 6);
-	} else {
+	}
+	else {
 		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
 	}
 	while (item != 0) {
-		ware = (UpgradeWareRecord *) lpObjektePROT + *item;
-		if (strcmpi(key, (char *) ware + 1) == 0) {
+		ware = (UpgradeWareRecord*) lpObjektePROT + *item;
+		if (strcmpi(key, (char*) ware + 1) == 0) {
 			hit = item;
 			goto found;
 		}
@@ -80,17 +84,24 @@ found:
 	}
 	if (*hit == 0xfd) {
 		if ((int) sv_SelectedBuilding != 0) {
-			sprintf(value, str_s_s,
+			sprintf(
+				value,
+				str_s_s,
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + UPGRADE_TYPE_NAMES),
-				*(char**) UPGRADE_14A5530);
-		} else {
-			sprintf(value, str_s_s,
-				*(char**) (UPGRADE_BUILDING_NAMES + *(unsigned char*) ownerRec * 0x38),
-				*(char**) UPGRADE_14A5530);
+				*(char**) UPGRADE_14A5530
+			);
 		}
-	} else {
-		sprintf(value, str_s_s,
-			*(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
+		else {
+			sprintf(
+				value,
+				str_s_s,
+				*(char**) (UPGRADE_BUILDING_NAMES + *(unsigned char*) ownerRec * 0x38),
+				*(char**) UPGRADE_14A5530
+			);
+		}
+	}
+	else {
+		sprintf(value, str_s_s, *(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 #if defined(REBREW_GOLD)
@@ -99,8 +110,7 @@ found:
 		d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, value, 0x28);
 		d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 #else
-		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60,
-			d2_ScreenSurface, value, 0x28);
+		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60, d2_ScreenSurface, value, 0x28);
 #endif
 	}
 }

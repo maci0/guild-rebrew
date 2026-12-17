@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char b[0x2d];
 } S2d;
 /* SIZE 0x2d */

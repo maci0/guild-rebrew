@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 #pragma pack(push, 2)
 /* SIZE 0xe */
-
 
 #pragma pack(pop)
 
@@ -17,7 +18,9 @@ typedef struct {
 	int task;
 } Action2cCandidate;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
@@ -90,7 +93,7 @@ int d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2c
 	}
 	for (t = he_StartHandlungSearch(1, 0, 0x2c); t != 0; t = he_fn_Handlung()) {
 		found = 0;
-		if (*(int*) (((char *) t) + 0xc5) - (*(GAME_TIMESTAMP*)&gm_GameTime).unit_0 > mindays) {
+		if (*(int*) (((char*) t) + 0xc5) - (*(GAME_TIMESTAMP*) &gm_GameTime).unit_0 > mindays) {
 			continue;
 		}
 		if ((ps[0] = gm_LookupEntityRecordById(t->f_ac.s32)) == 0) {
@@ -137,7 +140,7 @@ int d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2c
 		if (!found) {
 			continue;
 		}
-		mindays = *(int*) (((char *) t) + 0xc5) - (*(GAME_TIMESTAMP*)&gm_GameTime).unit_0;
+		mindays = *(int*) (((char*) t) + 0xc5) - (*(GAME_TIMESTAMP*) &gm_GameTime).unit_0;
 		o = out;
 		for (i = 0, k = 0; i < 6 && (unsigned int) i < max; i++) {
 			if (ps[i] != 0) {

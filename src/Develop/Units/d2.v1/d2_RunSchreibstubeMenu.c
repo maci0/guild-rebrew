@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ad1d8;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
@@ -39,13 +43,17 @@ void d2_RunSchreibstubeMenu(char* e)
 		if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 			if (sv_ClickedObjekt == personal) {
 				d2_ShowPersonalbuch(e, "ob_PERSONALBUCH");
-			} else if (sv_ClickedObjekt == lager) {
+			}
+			else if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
-			} else if (sv_ClickedObjekt == prod) {
+			}
+			else if (sv_ClickedObjekt == prod) {
 				d2_RunProduktionDialog(e);
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == meister) {
+			}
+			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog(e);
 			}
 		}

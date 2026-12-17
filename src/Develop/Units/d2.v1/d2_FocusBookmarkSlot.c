@@ -1,7 +1,9 @@
 /* SIZE 0xc */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef Slot_779d00 Slot;
 
 extern Slot_779d00 main_CameraBookmarks[];

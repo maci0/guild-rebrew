@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
+/* clang-format on */
 
 typedef struct BmpInfo {
 	int size;
@@ -16,8 +18,10 @@ typedef struct BmpInfo {
 } BmpInfo;
 
 extern char s_6750e8[];
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 
 typedef struct TexDesc {
 	int pad0;
@@ -82,7 +86,8 @@ void* d2_LoadBmp24Surface(const char* name)
 	d.bpp = 0x18;
 	if (w <= d2_MaxBmpTextureSize && h <= d2_MaxBmpTextureSize) {
 		t = d2_CreateSurface(&d, 2);
-	} else {
+	}
+	else {
 		t = d2_CreateSurface(&d, 0x22);
 	}
 	if (!t) {

@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004b0770 */
 /* ADDRESS: GOLD 0x004c23f0 */

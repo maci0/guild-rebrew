@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004907c0 */
 /* ADDRESS: GOLDDE 0x0047f670 */
@@ -12,7 +14,8 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 	if (entity[0xc] == 0 && st.value == 1) {
 		if (*(float*) (entity + 0x1d0) < 0.4f) {
 			*out = 2;
-		} else {
+		}
+		else {
 			*out = 0;
 		}
 		return 1;
@@ -20,7 +23,8 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 	if (entity[0xc] == 1 && st.value == 0) {
 		if (*(float*) (entity + 0x1d0) < 0.4f) {
 			*out = 2;
-		} else {
+		}
+		else {
 			*out = 1;
 		}
 		return 1;

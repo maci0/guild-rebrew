@@ -1,10 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
+/* clang-format on */
 
 #pragma intrinsic(log10)
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int gm_AmountToUnits(int a, unsigned char b);
 
 /* ADDRESS: GOLDTL 0x00493dc0 */

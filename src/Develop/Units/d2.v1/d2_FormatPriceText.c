@@ -1,6 +1,5 @@
 extern char str_1G[];
 
-
 void io_FormatTextBuffer(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00594ad0 */

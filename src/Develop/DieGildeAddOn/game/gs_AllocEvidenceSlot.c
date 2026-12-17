@@ -1,6 +1,7 @@
 /* SIZE 0x8 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
-
+/* clang-format on */
 
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 

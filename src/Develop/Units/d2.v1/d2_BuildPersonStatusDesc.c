@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	char* e;
 	char pad4[0x18];
 	int x1c;
@@ -43,8 +44,7 @@ int d2_BuildPersonStatusDesc(Sel* s)
 	s->x20 = 0;
 	if (SND_TABLE[SND_INDEX * 540 + 9] != e[9] && (*(int*) (e + 0x1c8) & 0x800000)) {
 		for (p = he_StartHandlungSearch(1, 0, 0x6f); p != 0; p = he_fn_Handlung()) {
-			if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
-			    && *(int*) (s->e + 4) == p->f_b0) {
+			if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4) && *(int*) (s->e + 4) == p->f_b0) {
 				s->x20 = 0x6cc;
 				break;
 			}
@@ -53,7 +53,8 @@ int d2_BuildPersonStatusDesc(Sel* s)
 	s->x24 = 0;
 	if (CountMatchingStraftatEntries(*(int*) (s->e + 4), SND_INDEX) > 0) {
 		s->x24 = 0x6cd;
-	} else {
+	}
+	else {
 		for (p = he_StartHandlungSearch(1, 0, 0x18); p != 0; p = he_fn_Handlung()) {
 			if (p->house == SND_INDEX && *(int*) (s->e + 4) == p->f_c4.s32) {
 				s->x24 = 0x6ce;
@@ -63,8 +64,7 @@ int d2_BuildPersonStatusDesc(Sel* s)
 	}
 	s->x28 = 0;
 	for (p = he_StartHandlungSearch(1, 0, 0x45); p != 0; p = he_fn_Handlung()) {
-		if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
-		    && *(int*) (s->e + 4) == p->f_b0) {
+		if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4) && *(int*) (s->e + 4) == p->f_b0) {
 			s->x28 = 0x6cb;
 			break;
 		}

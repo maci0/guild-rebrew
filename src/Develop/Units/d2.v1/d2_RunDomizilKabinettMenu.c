@@ -7,9 +7,11 @@ extern char str_contact_VERGIFTEN[];
 extern char str_contact_SPIONE_AUSSCHALTEN[];
 extern char str_contact_SCHLEICHENDE_LAEHMUNG[];
 extern char str_contact_BEWEISE_FAELSCHEN[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void (*)(int, char*), int);
@@ -43,13 +45,17 @@ void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 		if (sv_ClickedObjekt != 0) {
 			if (*(int*) (msg + 0x1c) != 0) {
 				d2_RunDomizilKabinettDialog(entityId, msg);
-			} else if (sv_ClickedObjekt == k1) {
+			}
+			else if (sv_ClickedObjekt == k1) {
 				d2_RunSpyCabinetDialog(entityId);
-			} else if (sv_ClickedObjekt == k2) {
+			}
+			else if (sv_ClickedObjekt == k2) {
 				d2_ShowCabinetSpyDialog(entityId);
-			} else if (sv_ClickedObjekt == k3) {
+			}
+			else if (sv_ClickedObjekt == k3) {
 				d2_RunSchleichendeLaehmungDialog(entityId);
-			} else if (sv_ClickedObjekt == k4) {
+			}
+			else if (sv_ClickedObjekt == k4) {
 				d2_RunBeweiseFaelschenDialog(entityId);
 			}
 		}

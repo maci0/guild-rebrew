@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -18,7 +19,6 @@ typedef struct {
 	char p10[0x18];
 	pos14_7f4c00 timestamp;
 
-
 	unsigned char flag;
 	char p37[0x21];
 	int v58;
@@ -27,7 +27,9 @@ typedef struct {
 	char p64[0x94];
 } Msg;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 void cm_SendCopyEntityData(Msg*);
@@ -41,8 +43,8 @@ void amt_SendAction0x45(char* owner, char* target, int mode)
 	msg.kind = 0x45;
 	msg.owner = *(int*) (owner + 4);
 	msg.entity = -1;
-	msg.timestamp.a = (*(int*)&gm_GameTime);
-	msg.timestamp.b = (*(int*)&gm_GameTimeHour);
+	msg.timestamp.a = (*(int*) &gm_GameTime);
+	msg.timestamp.b = (*(int*) &gm_GameTimeHour);
 	msg.timestamp.c = gm_GameTimeSliceDword;
 	msg.timestamp.d = gm_GameTimeTailWord;
 	msg.flag = 2;

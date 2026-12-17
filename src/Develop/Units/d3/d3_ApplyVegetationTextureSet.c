@@ -1,7 +1,5 @@
 extern char d3_CurrentSeason;
 
-
-
 int strncmp(const char*, const char*, unsigned int);
 void SelectTextureSet(char*, int, char, int);
 

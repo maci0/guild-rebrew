@@ -1,7 +1,8 @@
 extern char* txt_TextEntries[];
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 int sprintf(char*, const char*, ...);
 int txt_FindEntryIndex(char*);

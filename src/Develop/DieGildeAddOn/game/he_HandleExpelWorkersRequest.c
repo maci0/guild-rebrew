@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e6310 */
@@ -17,7 +19,8 @@ int he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
 			io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1e23);
 			return 2;
 		}
-	} else {
+	}
+	else {
 		result = 1;
 	}
 	return result;

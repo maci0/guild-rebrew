@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int gm_QueuedCommandCount;
 #pragma pack(2)
 typedef struct {
@@ -53,20 +55,18 @@ void gm_UpdateActiveEntities(void)
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
 		}
-		if ((((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind < 10
-		        || ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind == 0x14)
-		    && ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].active != 0) {
+		if ((((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind < 10 ||
+			 ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind == 0x14) &&
+			((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].active != 0) {
 			gm_AgeAndUpdateEntity((char*) &((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i] - 2);
 			v = ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].value;
-			if ((float) v == ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].pos - 1.0f
-			    && ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].flag != 0) {
+			if ((float) v == ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].pos - 1.0f &&
+				((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].flag != 0) {
 				if (((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].b7 == 0) {
-					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id,
-					    "stallbursche_MANN");
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id, "stallbursche_MANN");
 				}
 				else {
-					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id,
-					    "magd_FRAU");
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id, "magd_FRAU");
 				}
 				++gm_QueuedCommandCount;
 			}

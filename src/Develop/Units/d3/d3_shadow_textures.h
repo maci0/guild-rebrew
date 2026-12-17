@@ -1,8 +1,7 @@
 #ifndef D3_SHADOW_TEXTURES_H
 #define D3_SHADOW_TEXTURES_H
 
-typedef struct
-{
+typedef struct {
 	int f00;
 	int f04;
 	unsigned int stamp;

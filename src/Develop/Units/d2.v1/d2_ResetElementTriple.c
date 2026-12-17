@@ -3,7 +3,7 @@
 /* ADDRESS: GOLDDE 0x004acd20 */
 void d2_ResetElementTriple(char* obj)
 {
-    *(int*) obj = -1;
-    *(int*) (obj + 4) = -1;
-    *(int*) (obj + 8) = -1;
+	*(int*) obj = -1;
+	*(int*) (obj + 4) = -1;
+	*(int*) (obj + 8) = -1;
 }

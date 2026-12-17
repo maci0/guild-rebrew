@@ -2,10 +2,10 @@ int* gm_GetEquippedCombatGear(char*);
 
 /* SIZE 0x20 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern s_7e2ac0 he_ActionJobNames[48];
-
-
 
 /* ADDRESS: GOLD 0x00524940 */
 /* ADDRESS: GOLDTL 0x00529800 */

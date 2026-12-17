@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern volatile int tb_TimerInCallback;
 extern volatile int tb_AnimationTicks;
@@ -11,8 +13,13 @@ extern volatile int tb_SlowMotionSubTicks;
 
 typedef void(__stdcall* MM_TIMER_CALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
 
-__declspec(dllimport
-) unsigned int __stdcall timeSetEvent(unsigned int, unsigned int, MM_TIMER_CALLBACK, unsigned long, unsigned int);
+__declspec(dllimport) unsigned int __stdcall timeSetEvent(
+	unsigned int,
+	unsigned int,
+	MM_TIMER_CALLBACK,
+	unsigned long,
+	unsigned int
+);
 
 /* Multimedia timer tick: runs the periodic callbacks and re-arms the
  * one-shot timer. */

@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #pragma pack(push, 2)
-
 
 typedef struct Msg5a2db0 {
 	int pad0;
@@ -22,15 +23,18 @@ typedef struct Msg5a2db0 {
 } Msg5a2db0;
 #pragma pack(pop)
 
+/* clang-format off */
 #include <string.h>
-
+/* clang-format on */
 
 extern char* g_14ab4ec;
 extern char* g_14ab54c;
 extern char* g_14ab5cc;
 extern char* sv_ClickedObjekt;
 extern int main_DebugHotkeysEnabled;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 int main_RunFrameLoop(void*, int);
@@ -39,7 +43,6 @@ void d2_ShowWirtshausDialog(char* e);
 void cm_SendCopyEntityData(Msg5a2db0* m);
 
 #pragma optimize("y", off)
-
 
 /* Runs one contact/office tick per pumped message, resolving the three
  * office markers and dispatching on the active contact. */
@@ -61,9 +64,11 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == p1) {
 				d2_ShowWirtshausDialog(target);
-			} else if (sv_ClickedObjekt == p2) {
+			}
+			else if (sv_ClickedObjekt == p2) {
 				d2_OpenStammtischDialog(target, actor);
-			} else if (sv_ClickedObjekt == p3) {
+			}
+			else if (sv_ClickedObjekt == p3) {
 				d2_OpenDunkleEcke(target, actor);
 			}
 		}
@@ -74,6 +79,7 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 					int fill_len;
 					fill_dst = &m;
 					fill_len = sizeof(m);
+					/* clang-format off */
 					__asm {
 						mov edi, fill_dst
 						mov ebx, fill_len
@@ -91,6 +97,7 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 						add ecx, ebx
 						rep stosb
 					}
+					/* clang-format on */
 				}
 				m.type = 0x74;
 				m.seed = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
@@ -100,7 +107,8 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 				m.target = *(int*) (target + 1);
 				m.from = *(int*) (actor + 2);
 				cm_SendCopyEntityData(&m);
-			} else if (io_LastKeyScancode == 0x17) {
+			}
+			else if (io_LastKeyScancode == 0x17) {
 				d2_OpenDunkleEcke(target, actor);
 			}
 		}

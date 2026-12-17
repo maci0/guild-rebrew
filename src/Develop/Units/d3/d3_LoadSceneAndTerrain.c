@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 /* SIZE 0x8038 */
 struct D3_FLOOR_HEADER {
@@ -12,10 +14,11 @@ struct D3_FLOOR_HEADER {
 extern char tp_ch_PathGrid[];
 extern char d3_FloorDetailStep;
 
-
 void d3_SelectSceneContext(int, int);
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+/* clang-format on */
 int d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
 void d3_TraverseSceneObjects(int, int, int, void*);
 
@@ -44,11 +47,14 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_LoadSceneStream(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
 	d3_SelectSceneContext(1, 0);
 	d3_SelectSceneContext(0, 0);
+	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x80) {
 		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x100, 2);
-	} else if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x40) {
+	}
+	else if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x40) {
 		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x80, 2);
-	} else {
+	}
+	else {
 		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
@@ -74,17 +80,20 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress);
 	d3_SelectSceneContext(1, 0);
 	d3_SelectSceneContext(0, 0);
-	if (((struct D3_FLOOR_HEADER*)d3_CurrentFloor)->kind == 0x80) {
-		(*(int*)tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*)d3_CurrentFloor), 0x100, 2);
-	} else if (((struct D3_FLOOR_HEADER*)d3_CurrentFloor)->kind == 0x40) {
-		(*(int*)tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*)d3_CurrentFloor), 0x80, 2);
-	} else {
-		(*(int*)tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*)d3_CurrentFloor), 0x100, 2);
+	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
+	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x80) {
+		(*(int*) tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*) d3_CurrentFloor), 0x100, 2);
+	}
+	else if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->kind == 0x40) {
+		(*(int*) tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*) d3_CurrentFloor), 0x80, 2);
+	}
+	else {
+		(*(int*) tp_ch_PathGrid) = d3sm_CreateMap(((struct D3_FLOOR_HEADER*) d3_CurrentFloor), 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
-	if (((struct D3_FLOOR_HEADER*)d3_CurrentFloor) != 0) {
-		((struct D3_FLOOR_HEADER*)d3_CurrentFloor)->mode = d3_FloorDetailStep;
+	if (((struct D3_FLOOR_HEADER*) d3_CurrentFloor) != 0) {
+		((struct D3_FLOOR_HEADER*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);

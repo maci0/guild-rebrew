@@ -39,7 +39,8 @@ char d3_RemoveObjectFromCellTree(char* e, Cell* c)
 	}
 	if (prev != 0) {
 		prev->next = l->next;
-	} else {
+	}
+	else {
 		c->head = l->next;
 	}
 	if (c->tail == l) {

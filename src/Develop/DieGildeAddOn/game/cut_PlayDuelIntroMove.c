@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+/* clang-format on */
 typedef struct {
 	char c[0x18];
 } DuelActionAnim;
 /* SIZE 0x18 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int cut_DuelHudFormId;
 extern char* cut_DuelFighterB;
 extern char cut_DuelAccuracyBoostA;
@@ -19,9 +23,10 @@ int io_AppendText(char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 CH_ACTION_RECORD* ch_CreateQueuedAction(char*, void*, int, int, int);
 void cut_ResolveDuelShot(char* task);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int ch_QueuePlayAnimation(char*, const char*, int);
-
 
 /* Duel intro: plays the challenger's opening move chosen by the duel kind. */
 /* ADDRESS: GOLD 0x004de900 */
@@ -50,7 +55,7 @@ void cut_PlayDuelIntroMove(char* e, char* foe)
 			o = ch_CreateQueuedAction(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			o->f_17c.p = foe;
 			o->f_180.p = e;
-			*(DuelActionAnim*) (((char *) o) + 0xf0) = str_kampf_schiessen_pistole;
+			*(DuelActionAnim*) (((char*) o) + 0xf0) = str_kampf_schiessen_pistole;
 			break;
 		case 3:
 			d2_SetForm(cut_DuelHudFormId, 0);
@@ -58,18 +63,22 @@ void cut_PlayDuelIntroMove(char* e, char* foe)
 			if (cut_RandFloat() < a) {
 				if (e[2] == 6 || e[2] == 7) {
 					io_AppendText((char*) (0x10f6), *(unsigned short*) e);
-				} else {
+				}
+				else {
 					io_AppendText((char*) (0x10f7), *(unsigned short*) e);
 				}
 				if (e == cut_DuelFighterB) {
 					cut_DuelDamageReductionA = 1;
-				} else {
+				}
+				else {
 					cut_DuelDamageReductionB = 1;
 				}
-			} else {
+			}
+			else {
 				if (e[2] == 6 || e[2] == 7) {
 					io_AppendText((char*) (0x10f8), *(unsigned short*) e);
-				} else {
+				}
+				else {
 					io_AppendText((char*) (0x10f9), *(unsigned short*) e);
 				}
 			}
@@ -91,19 +100,23 @@ void cut_PlayDuelIntroMove(char* e, char* foe)
 				d2_SetForm(cut_DuelHudFormId, 0);
 				if (foe[2] == 6 || foe[2] == 7) {
 					io_AppendText((char*) (0x10f2), *(unsigned short*) foe);
-				} else {
+				}
+				else {
 					io_AppendText((char*) (0x10f3), *(unsigned short*) foe);
 				}
 				if (e == cut_DuelFighterB) {
 					cut_DuelAccuracyBoostA = 1;
-				} else {
+				}
+				else {
 					cut_DuelAccuracyBoostB = 1;
 				}
-			} else {
+			}
+			else {
 				d2_SetForm(cut_DuelHudFormId, 0);
 				if (foe[2] == 6 || foe[2] == 7) {
 					io_AppendText((char*) (0x10f4), *(unsigned short*) foe);
-				} else {
+				}
+				else {
 					io_AppendText((char*) (0x10f5), *(unsigned short*) foe);
 				}
 			}

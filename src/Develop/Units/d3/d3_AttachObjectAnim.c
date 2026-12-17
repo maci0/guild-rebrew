@@ -1,6 +1,10 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
-typedef struct { unsigned int words[3]; } GOLD_ATTACH_OPTIONS; /* Inferred 12-byte argument record. */
+/* clang-format on */
+typedef struct {
+	unsigned int words[3];
+} GOLD_ATTACH_OPTIONS; /* Inferred 12-byte argument record. */
 unsigned int StripPathAndExt(char*);
 int d3_FindAnimByName(unsigned int);
 void d3_LoadAnimStream(char*, unsigned int, int);
@@ -19,14 +23,17 @@ int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
 	unsigned int id;
 	char* result;
 
-	if (object == 0 || name == 0)
+	if (object == 0 || name == 0) {
 		return 0;
+	}
 	strcpy(key, name);
 	id = StripPathAndExt(key);
-	if (!d3_FindAnimByName(id))
+	if (!d3_FindAnimByName(id)) {
 		d3_LoadAnimStream(name, id, 0);
+	}
 	fillDst = (char*) &options;
 	fillCount = sizeof(options);
+	/* clang-format off */
 	__asm {
 		mov edi, fillDst
 		mov ebx, fillCount
@@ -44,25 +51,46 @@ int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	bytes = (unsigned char*) &options;
-	if (flags & 2) bytes[1] |= 0x10;
-	if (flags & 1) bytes[1] &= 0xef;
-	if (flags & 4) bytes[1] |= 2;
-	if (flags & 0x10) bytes[1] |= 8;
-	if (flags & 0x20) bytes[1] |= 4;
+	if (flags & 2) {
+		bytes[1] |= 0x10;
+	}
+	if (flags & 1) {
+		bytes[1] &= 0xef;
+	}
+	if (flags & 4) {
+		bytes[1] |= 2;
+	}
+	if (flags & 0x10) {
+		bytes[1] |= 8;
+	}
+	if (flags & 0x20) {
+		bytes[1] |= 4;
+	}
 	bytes[8] |= 2;
 	if (*(char**) (object + 0x1ec) != 0 &&
-	    d3_AttachAnimationToContext(*(char**) (object + 0x1ec) + 0xf4, id,
-	        options))
+		d3_AttachAnimationToContext(*(char**) (object + 0x1ec) + 0xf4, id, options)) {
 		return 1;
+	}
 	sprintf(path, "%s%s.oam", *(char**) 0xfba940, name);
 	result = d3_LoadObjectAnimFromFile(path, object, 1);
 	if (result != 0) {
-		if (flags & 2) result[0x2d] |= 0x10;
-		if (flags & 1) result[0x2d] &= 0xef;
-		if (flags & 4) result[0x2d] |= 2;
-		if (flags & 0x10) result[0x2d] |= 8;
-		if (flags & 0x20) result[0x2d] |= 4;
+		if (flags & 2) {
+			result[0x2d] |= 0x10;
+		}
+		if (flags & 1) {
+			result[0x2d] &= 0xef;
+		}
+		if (flags & 4) {
+			result[0x2d] |= 2;
+		}
+		if (flags & 0x10) {
+			result[0x2d] |= 8;
+		}
+		if (flags & 0x20) {
+			result[0x2d] |= 4;
+		}
 		return 1;
 	}
 	return 0;

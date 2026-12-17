@@ -1,11 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004d31d0 */
 /* ADDRESS: GOLD 0x004d2170 */
 /* ADDRESS: GOLDDE 0x004c04c0 */
-int gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int searchRadius,
-	unsigned int* resultColumn, unsigned int* resultRow)
+int gm_FindBestBalancedTile(
+	char* self,
+	int centerColumn,
+	int centerRow,
+	int searchRadius,
+	unsigned int* resultColumn,
+	unsigned int* resultRow
+)
 {
 	char* map;
 	float best;
@@ -17,7 +25,8 @@ int gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int sea
 	int n;
 	int d;
 	int lo;
-	int hi; int row_hi;
+	int hi;
+	int row_hi;
 
 	map = *(char**) (((char*) d3_ActiveScene) + 0xb0);
 	i = 0;
@@ -38,8 +47,12 @@ int gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int sea
 					for (c = lo; c <= hi; c++) {
 						int cell = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * r + c) * 0x1c);
 						if (cell != 0 && cell != 0xd) {
-							f = gm_ScorePositionBalance(self, c, r,
-								(float) searchRadius * *(float*) (map + 0x10) * 2.0f);
+							f = gm_ScorePositionBalance(
+								self,
+								c,
+								r,
+								(float) searchRadius * *(float*) (map + 0x10) * 2.0f
+							);
 							if (f < best) {
 								best = f;
 								*resultColumn = c;

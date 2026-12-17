@@ -1,10 +1,14 @@
+/* clang-format off */
 #include <math.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* SIZE 0x21c */
 typedef struct {
@@ -41,8 +45,10 @@ typedef struct {
 	char fba[6];
 } Game;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern Card_1007ce0 gm_CardGameSlots[24];
 extern Player gm_CardGamePlayers[2];
 extern char* g_14a62d8[];
@@ -70,7 +76,10 @@ int gm_InitCardGame(char* owner, Game* game)
 	gm_CardGameState = (char*) game;
 	memset(game, 0, sizeof(Game));
 	((Game*) gm_CardGameState)->owner = owner;
-	money = gm_AmountToUnits(gm_SumQueryEntryValues(((ENTITY_SLOT*) owner)->linked_list_head, gm_ActiveTownIndex), gm_ActiveTownIndex);
+	money = gm_AmountToUnits(
+		gm_SumQueryEntryValues(((ENTITY_SLOT*) owner)->linked_list_head, gm_ActiveTownIndex),
+		gm_ActiveTownIndex
+	);
 	d = MAXV(10000.0, money);
 	((Game*) gm_CardGameState)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
 	((Game*) gm_CardGameState)->limit = ((Game*) gm_CardGameState)->pot / (gm_RandomMod(3) + 7);
@@ -86,7 +95,8 @@ int gm_InitCardGame(char* owner, Game* game)
 		p = &gm_CardGamePlayers[i];
 		if (i != 0) {
 			p->kind = gm_CardGamePlayers[0].kind == 0;
-		} else {
+		}
+		else {
 			p->kind = gm_RandomMod(2);
 		}
 		p->level = (char) gm_RandomMod(4) + 1;
@@ -107,7 +117,8 @@ int gm_InitCardGame(char* owner, Game* game)
 				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("schneider1_MANN") + 0x639;
 				break;
 			}
-		} else {
+		}
+		else {
 			strncpy(p->name, gm_FemaleNames[gm_RandomMod(0x70)], 0xf);
 			switch (gm_RandomMod(4)) {
 			case 0:

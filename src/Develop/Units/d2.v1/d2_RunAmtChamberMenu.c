@@ -1,15 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char g_14a9de8[];
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6ac994[];
 #if defined(REBREW_GOLD)
-#define CHAMBER_FORM ((char*)0x0062d224)
-#define CHAMBER_TITLES ((int*)0x0143ec88)
+#define CHAMBER_FORM ((char*) 0x0062d224)
+#define CHAMBER_TITLES ((int*) 0x0143ec88)
 #else
 #define CHAMBER_FORM s_6ac994
-#define CHAMBER_TITLES ((int*)g_14a9de8)
+#define CHAMBER_TITLES ((int*) g_14a9de8)
 #endif
 
 int d2_LoadForm(int, int, char*);
@@ -43,10 +47,12 @@ void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 	dlg = d2_LoadForm(0, 0, CHAMBER_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
-	if (textId)
+	if (textId) {
 		io_AppendText((char*) (textId));
-	else
+	}
+	else {
 		io_AppendText((char*) (0xa2));
+	}
 	d2_SetForm(dlg, 1);
 	btn[0] = d2_AddElementToWindow(0x10f, 0x25, 0x599, d2_CurrentWindowId);
 	btn[1] = d2_AddElementToWindow(0x10f, 0x93, 0x58d, d2_CurrentWindowId);
@@ -62,30 +68,37 @@ void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 			d2_Controls[id].f4c = 1;
 			d2_Controls[id].flags = 3;
 #else
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_05c)) = 1;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 3;
 #endif
 		}
 		id = btn[i];
 #if defined(REBREW_GOLD)
 		d2_Controls[id].font = 0x55;
-		d2_ShowCenteredText(CHAMBER_TITLES[btn[i + 7]],
-			d2_Controls[id].x - *(short*)(d2_CurrentWindow + 4) + 0x20,
-			d2_Controls[id].y - *(short*)(d2_CurrentWindow + 6) - 0x19,
-			200, 0x55);
+		d2_ShowCenteredText(
+			CHAMBER_TITLES[btn[i + 7]],
+			d2_Controls[id].x - *(short*) (d2_CurrentWindow + 4) + 0x20,
+			d2_Controls[id].y - *(short*) (d2_CurrentWindow + 6) - 0x19,
+			200,
+			0x55
+		);
 #else
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].font)) = 0x55;
-		d2_ShowCenteredText(*(int*) ((int) &g_14a9de8 + btn[i + 7] * 4),
-			     *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].x)) - *(int*) (d2_CurrentWindow + 4) + 0x20,
-			     *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].y)) - *(int*) (d2_CurrentWindow + 8) - 0x19,
-			     200, 0x55);
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].font)) = 0x55;
+		d2_ShowCenteredText(
+			*(int*) ((int) &g_14a9de8 + btn[i + 7] * 4),
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].x)) - *(int*) (d2_CurrentWindow + 4) + 0x20,
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].y)) - *(int*) (d2_CurrentWindow + 8) - 0x19,
+			200,
+			0x55
+		);
 #endif
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;
 	do {
-		if (io_RightButtonReleased)
+		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
+		}
 		if (d2_DialogButtonAction != -1) {
 			sel = -1;
 			for (i = 0; i < 7; i++) {
@@ -96,7 +109,7 @@ void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 			}
 			if (cb != 0 && sel > -1 && sel < 7) {
 				d2_SetFormVisibility(dlg, 0);
-				((void (*)(int))cb)(btn[sel + 7]);
+				((void (*)(int)) cb)(btn[sel + 7]);
 				d2_SetFormVisibility(dlg, 1);
 			}
 		}

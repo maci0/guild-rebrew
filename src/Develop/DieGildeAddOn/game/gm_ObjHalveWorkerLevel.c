@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct Ent {
 	char pad0[4];
@@ -11,8 +13,10 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int);
 int d2_RunCityScrollMapDialog(int, int*, char*, int, int);
@@ -46,7 +50,8 @@ int gm_ObjHalveWorkerLevel(char* cmd, char* arg)
 			goto end;
 		}
 		ok = 1;
-	} else {
+	}
+	else {
 		obj = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (arg + 4));
 		if (obj == 0) {
 			goto end;
@@ -54,10 +59,19 @@ int gm_ObjHalveWorkerLevel(char* cmd, char* arg)
 		ok = 1;
 	}
 	for (i = 0; i < 768; i++) {
-		if ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == obj) {
-			val = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) % 2 + (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) / 2;
-			cm_BeginPacketFieldDelta((char*) ((Ent*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]), (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id));
-			cm_AppendPacketFieldDelta(1, 1, ((char*) &(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) - cm_PacketDeltaBase), &val);
+		if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_16c) == obj) {
+			val = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].level_1c5) % 2 +
+				  (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].level_1c5) / 2;
+			cm_BeginPacketFieldDelta(
+				(char*) ((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]),
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id)
+			);
+			cm_AppendPacketFieldDelta(
+				1,
+				1,
+				((char*) &(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].level_1c5) - cm_PacketDeltaBase),
+				&val
+			);
 			cm_RequestChangeAttribute();
 		}
 	}

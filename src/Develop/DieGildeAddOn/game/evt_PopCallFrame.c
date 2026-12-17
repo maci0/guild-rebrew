@@ -1,7 +1,11 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xb0 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
+/* clang-format on */
 struct frame_427b40 {
 	char* name;
 	int line;
@@ -23,7 +27,6 @@ struct script_427b40 {
 	int padc2c[3];
 	int result;
 };
-
 
 /* Returns from the current script function to its caller frame; returns 0
  * when the outermost frame ended. */

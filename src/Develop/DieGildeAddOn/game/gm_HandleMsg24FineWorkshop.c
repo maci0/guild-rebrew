@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 typedef struct Cmd {
 	int handle;
 	unsigned short text;
@@ -25,7 +27,6 @@ typedef struct Player {
 } Player;
 /* SIZE 0x2f4 */
 
-
 Ent* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(Ent*, int);
 Obj* he_StartHandlungSearch(int a, int b, int c);
@@ -33,7 +34,9 @@ Obj* he_fn_Handlung(void);
 
 int gm_CheckEntityType(char*);
 unsigned short gm_RandomMod(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
@@ -93,9 +96,15 @@ int gm_HandleMsg24FineWorkshop(Cmd* cmd)
 	gm_ResolveEntityById((void**) (&work), 0, 0, o->shop);
 	if (shop != 0 && work != 0) {
 		if (*shop == 'G') {
-			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*)gm_TownTable)[0].name);
-		} else {
-			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*)gm_TownTable)[((BUILDING_RECORD*) work)->f_65.s32].name, amount);
+			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*) gm_TownTable)[0].name);
+		}
+		else {
+			io_FormatTextBuffer(
+				text,
+				cmd->text + 0x12e7,
+				((Player*) gm_TownTable)[((BUILDING_RECORD*) work)->f_65.s32].name,
+				amount
+			);
 		}
 		he_PostEntityMessage(e->handle, e->handle, text, 0x100 < strlen(text), 0x5ef, 0);
 	}

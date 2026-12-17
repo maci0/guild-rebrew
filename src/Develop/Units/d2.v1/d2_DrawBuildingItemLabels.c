@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 
 #pragma pack(push, 1)
 /* SIZE 0x61 */
@@ -34,7 +36,9 @@ typedef struct {
 } WareName;
 
 extern char* lpObjektePROT;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_ObjektNameTable[];
 
 void* gm_QueryEntities(int, int, int, ...);
@@ -59,54 +63,83 @@ void d2_DrawBuildingItemLabels(void)
 	int y;
 #endif
 
-	if (((Estate*)sv_SelectedBuilding) != 0) {
-		home = ((Estate*)sv_SelectedBuilding)->home;
-	} else {
-		if (((Player*)d2_InteriorBuilding) == 0) {
+	if (((Estate*) sv_SelectedBuilding) != 0) {
+		home = ((Estate*) sv_SelectedBuilding)->home;
+	}
+	else {
+		if (((Player*) d2_InteriorBuilding) == 0) {
 			return;
 		}
-		e = gm_QueryEntities(((Player*)d2_InteriorBuilding)->home, 1, 0, 0xfd);
+		e = gm_QueryEntities(((Player*) d2_InteriorBuilding)->home, 1, 0, 0xfd);
 		if (e != 0) {
 			home = e->home;
-		} else {
-			home = ((Player*)d2_InteriorBuilding)->home;
+		}
+		else {
+			home = ((Player*) d2_InteriorBuilding)->home;
 		}
 	}
 	d2_SelectFont(0x54);
 	for (u = gm_QueryEntities(home, 1, 5); u != 0; u = gm_NextEntityQueryMatch()) {
-		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
-		if (u->model != 0 && w->kind != 6 && w->kind != 2
-			&& d3_GetObjectScreenRect(u->model, r)) {
+		w = &((OBJECT_PROTOTYPE*) lpObjektePROT)[u->slot];
+		if (u->model != 0 && w->kind != 6 && w->kind != 2 && d3_GetObjectScreenRect(u->model, r)) {
 #ifdef REBREW_GOLD
 			y = r[1];
 			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
-			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_DrawWordWrappedText(
+				x,
+				y,
+				0xa0,
+				0x60,
+				d2_ScreenSurface,
+				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				0x28
+			);
 			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 #else
-			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_DrawWordWrappedText(
+				(r[2] - r[0]) / 2 + r[0] - 0x50,
+				r[1],
+				0xa0,
+				0x60,
+				d2_ScreenSurface,
+				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				0x28
+			);
 #endif
 		}
 	}
-	if (((Estate*)sv_SelectedBuilding) != 0) {
-		home = ((Estate*)sv_SelectedBuilding)->home;
-	} else if (((Player*)d2_InteriorBuilding) != 0) {
-		home = ((Player*)d2_InteriorBuilding)->home;
+	if (((Estate*) sv_SelectedBuilding) != 0) {
+		home = ((Estate*) sv_SelectedBuilding)->home;
+	}
+	else if (((Player*) d2_InteriorBuilding) != 0) {
+		home = ((Player*) d2_InteriorBuilding)->home;
 	}
 	for (u = gm_QueryEntities(home, 2, 5, 6); u != 0; u = gm_NextEntityQueryMatch()) {
-		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
-		if (u->model != 0 && (w->kind == 6 || w->kind == 2)
-			&& d3_GetObjectScreenRect(u->model, r)) {
+		w = &((OBJECT_PROTOTYPE*) lpObjektePROT)[u->slot];
+		if (u->model != 0 && (w->kind == 6 || w->kind == 2) && d3_GetObjectScreenRect(u->model, r)) {
 #ifdef REBREW_GOLD
 			y = r[1];
 			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
-			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_DrawWordWrappedText(
+				x,
+				y,
+				0xa0,
+				0x60,
+				d2_ScreenSurface,
+				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				0x28
+			);
 			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 #else
-			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_DrawWordWrappedText(
+				(r[2] - r[0]) / 2 + r[0] - 0x50,
+				r[1],
+				0xa0,
+				0x60,
+				d2_ScreenSurface,
+				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				0x28
+			);
 #endif
 		}
 	}

@@ -12,28 +12,31 @@ typedef float* (*GOLD_BOUNDS_QUERY)(char*, char*, char*);
 /* ADDRESS: GOLD 0x004399e0 */
 Res d3_CalcObjectFrustumMask(char* object, char* model, int context)
 {
-    Res r;
-    char* methods;
-    float* corners;
+	Res r;
+	char* methods;
+	float* corners;
 
-    d3_UpdateObjectCameraTransform(object, (char*)context, 0);
-    if (object[0x211] & 0x20) {
-        r.lo = 0x3f;
-        r.b6 = 0;
-        return r;
-    }
-    corners = 0;
-    if (model != 0 && (methods = *(char**)(model + 0x10)) != 0) {
-        corners = (*(GOLD_BOUNDS_QUERY*)(methods + 0x1f4))(object, model, *(char**)(object + 0x1ec) + 0x48);
-    }
-    if (corners == 0) {
-        r.b6 = 1;
-        return r;
-    }
-    return d3_CalcBoxFrustumMask(corners, (float*)(*(char**)(object + 0x1ec) + 0x88), (float*)(*(char**)(object + 0x1ec) + 0x8c));
+	d3_UpdateObjectCameraTransform(object, (char*) context, 0);
+	if (object[0x211] & 0x20) {
+		r.lo = 0x3f;
+		r.b6 = 0;
+		return r;
+	}
+	corners = 0;
+	if (model != 0 && (methods = *(char**) (model + 0x10)) != 0) {
+		corners = (*(GOLD_BOUNDS_QUERY*) (methods + 0x1f4))(object, model, *(char**) (object + 0x1ec) + 0x48);
+	}
+	if (corners == 0) {
+		r.b6 = 1;
+		return r;
+	}
+	return d3_CalcBoxFrustumMask(
+		corners,
+		(float*) (*(char**) (object + 0x1ec) + 0x88),
+		(float*) (*(char**) (object + 0x1ec) + 0x8c)
+	);
 }
 #else
-
 
 /* SIZE 0x1 */
 typedef struct Res {
@@ -42,7 +45,7 @@ typedef struct Res {
 	unsigned char b7 : 1;
 } Res;
 
-typedef int (* D3_BBOX_QUERY_FN)(char*, char*, int);
+typedef int (*D3_BBOX_QUERY_FN)(char*, char*, int);
 
 Res d3_TestBoxAgainstFrustum(int, char*, char*);
 

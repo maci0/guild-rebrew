@@ -1,11 +1,13 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 void ch_DroppingObject(char* ev);
 
 #if defined(REBREW_GOLD)
-#define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*))0x00405fb0)
+#define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*)) 0x00405fb0)
 #else
 #define CH_DROP_LEFT_CALLBACK ch_DroppingObject
 #endif
@@ -31,12 +33,14 @@ int ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int par
 	t->unbekannt_038 = 1;
 	if (name != 0) {
 		strcpy(t->name, name);
-	} else {
+	}
+	else {
 		t->name[0] = 0;
 	}
 	if (name2 != 0) {
 		strcpy(t->name_2, name2);
-	} else {
+	}
+	else {
 		t->name_2[0] = 0;
 	}
 	return 1;

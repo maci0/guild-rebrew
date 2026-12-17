@@ -1,4 +1,4 @@
-typedef int (__stdcall* D3_VB_RELEASE_FN)(void*);
+typedef int(__stdcall* D3_VB_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
 #if defined(REBREW_GOLDDE)

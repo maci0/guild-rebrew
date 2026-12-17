@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int a;
 	float b;
 	int c;
@@ -106,19 +107,26 @@ found:
 	}
 	if (id == 2) {
 		flags.b4 = r;
-	} else if (id == 3) {
+	}
+	else if (id == 3) {
 		flags.b8 = r;
-	} else if (id == 4) {
+	}
+	else if (id == 4) {
 		flags.b12 = r;
-	} else if (id == 5) {
+	}
+	else if (id == 5) {
 		flags.b14 = r;
-	} else if (id == 6) {
+	}
+	else if (id == 6) {
 		flags.b17 = r;
-	} else if (id == 7) {
+	}
+	else if (id == 7) {
 		flags.b20 = r;
-	} else if (id == 8) {
+	}
+	else if (id == 8) {
 		flags.b23 = r;
-	} else if (id == 9) {
+	}
+	else if (id == 9) {
 		flags.b25 = r;
 	}
 	v = flags;

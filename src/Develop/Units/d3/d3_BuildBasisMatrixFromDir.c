@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+/* clang-format on */
 
 extern float d3_BasisUpY;
 extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
-
 
 /* ADDRESS: GOLDTL 0x00451500 */
 /* ADDRESS: GOLDDE 0x004470e0 */

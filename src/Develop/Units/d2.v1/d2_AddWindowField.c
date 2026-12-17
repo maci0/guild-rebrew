@@ -1,16 +1,18 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
+/* clang-format on */
 extern char str_Too_many_objects_on_window[28];
-
 
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_WIN_FIELD_ENT;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Tex_102d278 D2_WIN_FIELD_TEX;
 /* SIZE 0x160 */
 
@@ -23,17 +25,20 @@ extern char* d2_Controls;
 extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 extern int d2_Windows[96];
 #endif
 #if !defined(REBREW_GOLD)
 void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	char pad00[4];
 	short left;
 	short top;
@@ -87,7 +92,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 	D2_WIN* w;
 	int id;
 
-	w = &((D2_WIN*)d2_Windows)[win];
+	w = &((D2_WIN*) d2_Windows)[win];
 	if (w->active == 0) {
 		return -1;
 	}

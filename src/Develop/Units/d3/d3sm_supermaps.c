@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char d3_Universes[];
 int d3_GetContextIndex(char* p);
 void d3_SelectSceneContext(int a, int b);
@@ -24,7 +26,7 @@ int d3sm_GetObjectSuperMap(char* obj)
 	supermap = *(int*) (scene + 0xb0);
 	if (supermap == 0) {
 		ctx_flags = d3_UniverseStateFlags;
-		if (scene != (*(char**)&d3_ActiveScene)) {
+		if (scene != (*(char**) &d3_ActiveScene)) {
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
@@ -36,7 +38,7 @@ int d3sm_GetObjectSuperMap(char* obj)
 			d3sm_CreateMap(d3_CurrentFloor, *(int*) (*(char**) (obj + 0x88) + 0xb4), 2);
 		scene = *(char**) (obj + 0x88);
 		supermap = *(int*) (scene + 0xb0);
-		if (scene != d3_Universes && (*(char**)&d3_ActiveScene) == scene && supermap != 0) {
+		if (scene != d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
 			ch_BackupGrid(supermap);
 		}
 		if (flags != 0) {
@@ -62,7 +64,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 	supermap = *(int*) (scene + 0xb0);
 	if (supermap == 0) {
 		ctx_flags = d3_UniverseStateFlags;
-		if (scene != (*(char**)&d3_ActiveScene)) {
+		if (scene != (*(char**) &d3_ActiveScene)) {
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
 		if (*(scene + 0x3d5) == 0 && ctx_flags != 0) {
@@ -72,7 +74,7 @@ int d3sm_GetSceneSuperMap(char* scene)
 		}
 		supermap = d3sm_CreateMap(d3_CurrentFloor, *(int*) (scene + 0xb4), 2);
 		*(int*) (scene + 0xb0) = supermap;
-		if (scene != d3_Universes && (*(char**)&d3_ActiveScene) == scene && supermap != 0) {
+		if (scene != d3_Universes && (*(char**) &d3_ActiveScene) == scene && supermap != 0) {
 			ch_BackupGrid(supermap);
 		}
 		if (flags != 0) {

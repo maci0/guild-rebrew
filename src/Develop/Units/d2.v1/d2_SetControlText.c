@@ -1,55 +1,61 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 int d2_GetResourceBankEntry(int, unsigned int);
 int d2_CalcTextWidth(const char*, int);
 int d2_QueryElementResourceSize(int, int*, int*);
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x00473530 */
 void d2_SetControlText(int id, char* text)
 {
-    GuiEnt* entry;
-    char* left;
-    char* right;
-    int idx;
-    int unused;
-    int data;
+	GuiEnt* entry;
+	char* left;
+	char* right;
+	int idx;
+	int unused;
+	int data;
 
-    idx = id;
-    entry = &d2_Controls[idx];
-    if (entry->kind == d2_CONTROL_TEXT_BUTTON) {
-        data = (int) entry->data;
-        left = (char*) d2_GetResourceBankEntry(data, 0);
-        right = (char*) d2_GetResourceBankEntry(data, 1);
-        id = d2_CalcTextWidth(text, d2_DefaultFontId)
-            + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4
-            + ((SHP_SHAPE_HEADER*) left)->f_6.u16;
-        strncpy((char*) entry + 0x7c, text, 0x3f);
-        d2_Controls[idx].w = id;
-        return;
-    }
-    if (!d2_QueryElementResourceSize(id, &id, &unused))
-        id = 0x18;
-    strncpy((char*) &d2_Controls[idx] + 0x7c, text, 0x3f);
-    entry = &d2_Controls[idx];
-    if (*(int*) ((char*) entry + 0x5c) == 0) {
-        d2_Controls[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
-    } else {
-        entry->w = id;
-    }
+	idx = id;
+	entry = &d2_Controls[idx];
+	if (entry->kind == d2_CONTROL_TEXT_BUTTON) {
+		data = (int) entry->data;
+		left = (char*) d2_GetResourceBankEntry(data, 0);
+		right = (char*) d2_GetResourceBankEntry(data, 1);
+		id = d2_CalcTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4 +
+			 ((SHP_SHAPE_HEADER*) left)->f_6.u16;
+		strncpy((char*) entry + 0x7c, text, 0x3f);
+		d2_Controls[idx].w = id;
+		return;
+	}
+	if (!d2_QueryElementResourceSize(id, &id, &unused)) {
+		id = 0x18;
+	}
+	strncpy((char*) &d2_Controls[idx] + 0x7c, text, 0x3f);
+	entry = &d2_Controls[idx];
+	if (*(int*) ((char*) entry + 0x5c) == 0) {
+		d2_Controls[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
+	}
+	else {
+		entry->w = id;
+	}
 }
 #else
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_CTRL_TEXT_ENT;
 /* SIZE 0x2f4 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 D2_SHAPE_ENTRY* d2_GetBankEntry(int p, int i);
 int d2_MeasureTextWidth(char* s, int font);
@@ -80,8 +86,10 @@ void d2_SetControlText(int idx, char* text)
 	}
 	strncpy((char*) (D2_CTRL_TEXT_ENT*) &((D2_CONTROL_TL*) d2_Controls)[idx] + 0x8c, text, 0x3f);
 	if (((D2_CONTROL_TL*) d2_Controls)[idx].value_06c == 0) {
-		((D2_CONTROL_TL*) d2_Controls)[idx].width = d2_MeasureTextWidth(text, ((D2_CONTROL_TL*) d2_Controls)[idx].font) + w + 6;
-	} else {
+		((D2_CONTROL_TL*) d2_Controls)[idx].width =
+			d2_MeasureTextWidth(text, ((D2_CONTROL_TL*) d2_Controls)[idx].font) + w + 6;
+	}
+	else {
 		((D2_CONTROL_TL*) d2_Controls)[idx].width = w;
 	}
 }

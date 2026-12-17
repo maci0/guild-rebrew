@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 typedef struct Cmd {
 	int type;
@@ -8,11 +9,12 @@ typedef struct Cmd {
 	ENTITY_RECORD* target;
 } Cmd;
 
-
 extern char s_6a2f5c[];
 extern char s_6acd38[];
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 int amt_SendAndWaitOfficeCommand(ENTITY_RECORD*, ENTITY_RECORD*, ENTITY_RECORD*);
 void io_FormatTextBuffer(char*, ...);
@@ -48,32 +50,38 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 	pa = 0;
 	if (cmd->type == 3) {
 		rank = ent->role_flags[1];
-	} else if (cmd->type == 4 && cmd->target != 0) {
+	}
+	else if (cmd->type == 4 && cmd->target != 0) {
 		rank = cmd->target->role_flags[1];
-	} else {
+	}
+	else {
 		return 0x60;
 	}
 	if (rank == 15) {
 		want_b = 14;
 		want_a = 13;
-	} else if (rank == 21) {
+	}
+	else if (rank == 21) {
 		want_b = 20;
 		want_a = 19;
-	} else if (rank == 27) {
+	}
+	else if (rank == 27) {
 		want_b = 26;
 		want_a = 25;
-	} else {
+	}
+	else {
 		return 0x20;
 	}
 	for (i = 0; i < 768; i++) {
 		if (left == 0) {
 			break;
 		}
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[1] == want_a) {
-			pa = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[1] == want_a) {
+			pa = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
 			left--;
-		} else if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[1] == want_b) {
-			pb = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
+		}
+		else if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[1] == want_b) {
+			pb = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
 			left--;
 		}
 	}
@@ -102,13 +110,15 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 				if (d2_CheckActionBlocker(ent, 6)) {
 					if (amt_SendAndWaitOfficeCommand(ent, pb, pa)) {
 						io_FormatTextBuffer(text, 0x1dca);
-					} else {
+					}
+					else {
 						io_FormatTextBuffer(text, s_6a2f5c, 0x1dcb);
 					}
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == no) {
+			}
+			else if (d2_CurrentElementId == no) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

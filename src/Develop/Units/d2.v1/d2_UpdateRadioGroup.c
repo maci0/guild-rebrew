@@ -1,13 +1,18 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
+/* clang-format on */
 #if !defined(REBREW_GOLD)
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern int io_MouseWheelDown, io_MouseWheelUp, d2_CurrentElementId, d2_HoverWheelWindow, io_LeftButtonPressed, io_LeftButtonClicked;
+extern int io_MouseWheelDown, io_MouseWheelUp, d2_CurrentElementId, d2_HoverWheelWindow, io_LeftButtonPressed,
+	io_LeftButtonClicked;
 #endif
 void d2_SelectRadioGroup(int, int);
 int io_SetMouseCursorPos(int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;

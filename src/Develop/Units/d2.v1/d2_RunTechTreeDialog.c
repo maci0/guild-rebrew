@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 #include "Develop/client_types.h"
+/* clang-format on */
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 typedef struct {
 	unsigned short f0;
 	int f2;
@@ -18,13 +22,17 @@ extern char* lpObjektePROT;
 extern char* d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
 extern int d2_HudTreasuryCitySlot;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int gm_DifficultyLevel;
 extern int d2_DependencyNodeCount;
 extern int io_RightButtonReleased;
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char g_7f3f24[];
 extern char* g_14a5398;
 extern char s_6aa330[];
@@ -143,7 +151,8 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							*(int*) (msg + 0x60) = sel;
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
-								*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+								*(int*) ((char*) &(
+											 (ENTITY_RECORD*) gm_EntitySlotTable
 										 )[(unsigned int) *(unsigned short*) (a0 + 0x25)] +
 										 4);
 							*(int*) (msg + 0x5c) = ((HE_MESSAGE_HEADER*) msg)->f_8.s32;
@@ -152,7 +161,8 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
 							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 2;
 							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
-								*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+								*(int*) ((char*) &(
+											 (ENTITY_RECORD*) gm_EntitySlotTable
 										 )[(unsigned int) *(unsigned short*) (a0 + 0x25)] +
 										 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
@@ -167,8 +177,8 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							amount = (n * f);
 							if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
 								if (gm_CheckEntityStock(
-										(char*) &((ENTITY_RECORD*) gm_EntitySlotTable
-										)[(unsigned int) gm_LocalPlayerSlot],
+										(char*) &((ENTITY_RECORD*)
+													  gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot],
 										amount,
 										gm_ActiveTownIndex
 									)) {
@@ -190,13 +200,15 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 								if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
 									cm_RequestMoveCredits(
 										-1,
-										*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+										*(int*) ((char*) &(
+													 (ENTITY_RECORD*) gm_EntitySlotTable
 												 )[(unsigned int) *(unsigned short*) (a0 + 0x27)] +
 												 4),
 										gm_ActiveTownIndex,
 										amount
 									);
-									p = gm_GetEntityTableEntry((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+									p = gm_GetEntityTableEntry((char*) &(
+										(ENTITY_RECORD*) gm_EntitySlotTable
 									)[(unsigned int) gm_LocalPlayerSlot]);
 									if (p) {
 										*(int*) (p + 0x40) += amount;

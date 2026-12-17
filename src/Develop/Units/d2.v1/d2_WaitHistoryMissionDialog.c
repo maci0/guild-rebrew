@@ -1,13 +1,19 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_special_mission[];
 extern int gm_MissionJobs;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char gm_EntitySlotTable[];
 extern int gm_ActiveMissionEntityId;
 extern int main_ExitGameLoopFlag;
 extern signed char gm_SelectedMissionIndex;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 int gm_LookupMissionSpec(int);
 char* d2_LoadForm(int, int, char*);
@@ -44,7 +50,8 @@ void d2_WaitHistoryMissionDialog(int flags)
 		if (gm_ActiveMissionEntityId == -1) {
 			if (main_ExitGameLoopFlag != 0) {
 				r = 3;
-			} else {
+			}
+			else {
 				r = (gm_SelectedMissionIndex != 5) + 1;
 			}
 			d2_DialogCloseRequested = 1;

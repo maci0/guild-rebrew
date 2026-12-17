@@ -2,9 +2,9 @@
 #define ENTITY_CANDIDATE_H
 
 typedef struct ENTITY_CANDIDATE {
-    char *entity;
-    float score;
-    int flags;
+	char* entity;
+	float score;
+	int flags;
 } ENTITY_CANDIDATE;
 /* SIZE 0x0c */
 

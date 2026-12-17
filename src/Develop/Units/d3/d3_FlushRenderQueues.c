@@ -19,7 +19,8 @@ void d3_FlushRenderQueues(void)
 	if (flag != 0) {
 		d3_RadixSortRenderEntries(g_fc2dcc, 1);
 		d3_RenderSortedTrianglesHW();
-	} else {
+	}
+	else {
 		d3_RadixSortRenderEntries(g_fc2dcc, 0);
 		d3_RenderSortedTrianglesSW();
 	}

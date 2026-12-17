@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 extern int g_14abd70;
 

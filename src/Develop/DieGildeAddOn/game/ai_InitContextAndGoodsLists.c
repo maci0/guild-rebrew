@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+/* clang-format on */
 
 extern int ai_NextTurnEntityIndex;
 extern GAME_TIMESTAMP ai_LastTurnTimestamp;
@@ -26,8 +28,9 @@ int ai_InitContextAndGoodsLists(void)
 	ai_LastTurnTimestamp.unit_0 = 0;
 	sim_SetSyncParams(&ai_LastTurnTimestamp, 6, 0, 0);
 	ai_TurnCarryAccumulator = 0;
-	if (!am_InitMethods())
+	if (!am_InitMethods()) {
 		return 0;
+	}
 	g_100e774 = 0;
 	g_100e730 = 0;
 	g_100e764 = 0x154;

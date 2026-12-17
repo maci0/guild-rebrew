@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/Units/d3/client_lighting.h"
 
 #include "Develop/Units/d3/object_kinds.h"
+/* clang-format on */
 /* ADDRESS: GOLDDE 0x0043b100 */
 char d3_SetSubObjectVisibleCallback(char* o, char on)
 {
@@ -19,7 +21,8 @@ char d3_SetSubObjectVisibleCallback(char* o, char on)
 			}
 			*(int*) (o + 0x218) = *(int*) (o + 0x21c);
 		}
-	} else if (*(int*) (o + 0x218) != d3_OBJECT_HIDDEN) {
+	}
+	else if (*(int*) (o + 0x218) != d3_OBJECT_HIDDEN) {
 		*(int*) (o + 0x21c) = *(int*) (o + 0x218);
 		*(int*) (o + 0x218) = d3_OBJECT_HIDDEN;
 	}

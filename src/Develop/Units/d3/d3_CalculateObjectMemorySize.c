@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-
+/* clang-format on */
 
 /* Sums into *size the bytes the parts of o selected by flags occupy. */
 /* ADDRESS: GOLDTL 0x00459ea0 */
@@ -28,7 +29,7 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 				*size += 0x1640;
 				for (i = 0; i < *(unsigned char*) (o->zeichendaten.p + 0x163c); i++) {
 					if (*(int*) (o->zeichendaten.p + i * 0x4a4 + 0x410) != 0 &&
-					    (p = *(char**) (o->zeichendaten.p + i * 0x4a4 + 0x40c)) != 0) {
+						(p = *(char**) (o->zeichendaten.p + i * 0x4a4 + 0x40c)) != 0) {
 						*size += *(int*) (p + 0x1e4) * 4;
 					}
 				}
@@ -61,12 +62,11 @@ unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int fl
 				for (i = 0; i < *(unsigned char*) (o->zeichendaten.p + 0x163c); i++) {
 					n = 0;
 					if ((p = *(char**) (o->zeichendaten.p + i * 0x4a4 + 0x40c)) != 0 &&
-					    *(int*) (o->zeichendaten.p + i * 0x4a4 + 0x410) != 0) {
+						*(int*) (o->zeichendaten.p + i * 0x4a4 + 0x410) != 0) {
 						n = *(int*) (p + 0x1e4);
 					}
 					for (j = 0; j < n; j++) {
-						*size += d3_GetTextureMemorySize(
-							(*(char***) (o->zeichendaten.p + i * 0x4a4 + 0x410))[j], 1);
+						*size += d3_GetTextureMemorySize((*(char***) (o->zeichendaten.p + i * 0x4a4 + 0x410))[j], 1);
 					}
 				}
 			}

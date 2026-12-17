@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x10 */
 typedef struct {
@@ -62,7 +64,7 @@ Slot4cf450* cut_SpawnBombThrow(float* pos, int x, int y)
 	d[0] = 0.0f;
 	d[1] = 0.0f;
 	d[2] = 0.0f;
-	map = ((Game4cf450*)d3_ActiveScene)->map;
+	map = ((Game4cf450*) d3_ActiveScene)->map;
 	for (i = 0; i < 32; i++) {
 		if (cut_BombThrowSlots[i].obj == 0) {
 			goto found;
@@ -91,6 +93,7 @@ found:
 
 		n = 12;
 		dst = (int) &fl;
+		/* clang-format off */
 		__asm {
 		mov edi, dst
 		mov ebx, n
@@ -108,6 +111,7 @@ found:
 		add ecx, ebx
 		rep stosb
 		}
+		/* clang-format on */
 	}
 	fl.a = 1;
 	fl.b = 1;

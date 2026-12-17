@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 int ch_FinishAnimation(CH_ACTION* t);
-
 
 /* ADDRESS: GOLDDE 0x00405760 */
 void ch_RunStandUpAnimation(CH_ACTION* t)

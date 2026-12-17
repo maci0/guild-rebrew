@@ -16,7 +16,8 @@ void d3_SetupRightEdgeStep(int topIdx, int botIdx)
 	x0 = d3_RasterVertexX[topIdx];
 	if (dy < 0x10000) {
 		slope = (d3_RasterVertexX[botIdx] - x0 * (0x40000000 / dy)) >> 14;
-	} else {
+	}
+	else {
 		slope = (((__int64) d3_RasterVertexX[botIdx] - x0) * 0x10000 / dy);
 	}
 	d3_RasterRightXStep = slope;

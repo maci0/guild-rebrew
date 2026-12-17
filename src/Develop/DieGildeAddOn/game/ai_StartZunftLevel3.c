@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 int amt_CheckHighOfficeEligibility(char* e);
 
 /* ADDRESS: GOLD 0x004a0890 */
@@ -34,9 +36,11 @@ int ai_StartZunftLevel3(int a1, char* e, int a3, char* out)
 	}
 	if (c == 0x20) {
 		r = ai_SelectZunftPrivilege0x20Target(e);
-	} else if (c == 0x1f || c == 0x21) {
+	}
+	else if (c == 0x1f || c == 0x21) {
 		r = ai_SelectZunftPrivilegeGroup(e);
-	} else {
+	}
+	else {
 		return 0;
 	}
 	if (!r) {

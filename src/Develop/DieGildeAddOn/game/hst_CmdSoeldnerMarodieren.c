@@ -1,14 +1,17 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+/* clang-format on */
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDE 0x0049fb40 */
@@ -18,7 +21,7 @@ int hst_CmdSoeldnerMarodieren(void)
 	char m[0xf8];
 	int i;
 
-	st = (*(GAME_TIMESTAMP*)&gm_GameTime);
+	st = (*(GAME_TIMESTAMP*) &gm_GameTime);
 	memset(m, 0, sizeof(m));
 	*(int*) ((char*) &st + 6) = 0;
 	for (i = 0; i < 0x300; i++) {

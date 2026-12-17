@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
+/* clang-format on */
 
 /* DATA TODO: native .data tables 0x875360 (25 dwords, item kind to building
  * index), 0x919f80 (732 dwords, per item best building index). */

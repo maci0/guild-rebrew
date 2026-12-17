@@ -1,11 +1,15 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
 
 extern char s_6a3bd4[];
@@ -27,7 +31,9 @@ int io_AppendText(char*, ...);
 void d2_InitWindowBounds(int);
 void d2_DrawSegmentedBar(int, int, int, int);
 int main_RunFrameLoop(void*, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
@@ -43,18 +49,18 @@ extern char str_s_N[];
 #define s_6a3bd4 str_menu_choosecharacter_talent
 #define s_6a3bcc str_C_A
 #define s_6a3bc4 str_s_N
-#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
-#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
-#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].hidden)
-#define TALENT_CONTROL_STATE(id) (*(int*)(d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
-#define TALENT_WINDOW_WIDTH (*(short*)(d2_CurrentWindow + 8))
+#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
+#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
+#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].hidden)
+#define TALENT_CONTROL_STATE(id) (*(int*) (d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
+#define TALENT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
 #define TALENT_ACCEPT_ACTION 0
 #else
-#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
-#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
-#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_TL*)d2_Controls)[id].disabled)
-#define TALENT_CONTROL_STATE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_060)
-#define TALENT_WINDOW_WIDTH (*(int*)(d2_CurrentWindow + 0xc))
+#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
+#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
+#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_TL*) d2_Controls)[id].disabled)
+#define TALENT_CONTROL_STATE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_060)
+#define TALENT_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
 #define TALENT_ACCEPT_ACTION 2
 #endif
 extern char d2_MenuPlayerSetup[];

@@ -1,5 +1,7 @@
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x0042e770 */
 int txt_FindEntryIndex(char* name)
@@ -20,7 +22,6 @@ int txt_FindEntryIndex(char* name)
 }
 #else
 extern char txt_TextRecords[][0x50];
-
 
 /* ADDRESS: GOLDTL 0x0042dc90 */
 /* ADDRESS: GOLDDE 0x00427a60 */

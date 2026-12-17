@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* SIZE 0xc4 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 struct unit {
 	char pad0[8];
 	unsigned short house;
@@ -20,8 +24,9 @@ struct unit {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -49,6 +54,16 @@ void he_StartGebaeudeReparieren(struct unit* u)
 	u->p44 = gm_GameTime;
 	gm_AddTime(&u->p52, 0, 10, 0);
 	u->pb8 = u->p52;
-	h = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[u->house]);
-	gm_AddTime(&u->pb8, 0, (10.0 * (h->mode >= 9 ? 0.4f : h->mode == 8 ? 0.6f : h->mode == 7 ? 0.8f : 1.0f) * u->dist), 0);
+	h = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[u->house]);
+	gm_AddTime(
+		&u->pb8,
+		0,
+		(10.0 *
+		 (h->mode >= 9   ? 0.4f
+		  : h->mode == 8 ? 0.6f
+		  : h->mode == 7 ? 0.8f
+						 : 1.0f) *
+		 u->dist),
+		0
+	);
 }

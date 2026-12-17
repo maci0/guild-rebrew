@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -14,7 +16,9 @@ typedef struct {
 } Req;
 
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(Req*, char*, int, int);
@@ -37,7 +41,7 @@ int gm_ObjCreateMutualRivalry(char* e, char* request)
 		memset(&req, 0, sizeof(req));
 		memset(&req.pad[2], -1, 0x20);
 		io_FormatTextBuffer(text, 0x9c);
-		req.c = (*(int*)&gm_TargetPersonTypeMask);
+		req.c = (*(int*) &gm_TargetPersonTypeMask);
 		req.a = 0;
 		req.size = 0x400;
 		req.kind = 6;
@@ -50,7 +54,8 @@ int gm_ObjCreateMutualRivalry(char* e, char* request)
 		*(short*) &req.pad[2] = ((ENTITY_SLOT*) a)->entity_index.s16;
 		io_FormatTextBuffer(text, 0x9e);
 		b = d2_OpenTargetPicker(&req, text, 0, 0);
-	} else {
+	}
+	else {
 		a = gm_LookupEntityRecordById(*(int*) (request + 4));
 		b = gm_LookupEntityRecordById(*(int*) (request + 8));
 		if (a == 0) {

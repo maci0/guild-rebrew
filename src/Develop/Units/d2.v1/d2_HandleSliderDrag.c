@@ -11,19 +11,23 @@ typedef struct D2_SLIDER_STATE {
 /* SIZE 0x130 */
 
 extern D2_SLIDER_STATE* tp_d2_SelectedControl; /* 0x006ed9dc */
-extern int io_LeftButtonDragLock; /* 0x0146739c */
-extern int io_LeftButtonHeld; /* 0x01467390 */
-extern int d2_ActiveDragState; /* 0x006ed9f4 */
-extern int io_MouseTopBound; /* 0x006310b4 */
-extern int io_MouseBottomBound; /* 0x005f323c */
-extern int d2_SavedMouseTopBound; /* 0x00f8a66c */
-extern int d2_SavedMouseBottomBound; /* 0x00f8a664 */
+extern int io_LeftButtonDragLock;              /* 0x0146739c */
+extern int io_LeftButtonHeld;                  /* 0x01467390 */
+extern int d2_ActiveDragState;                 /* 0x006ed9f4 */
+extern int io_MouseTopBound;                   /* 0x006310b4 */
+extern int io_MouseBottomBound;                /* 0x005f323c */
+extern int d2_SavedMouseTopBound;              /* 0x00f8a66c */
+extern int d2_SavedMouseBottomBound;           /* 0x00f8a664 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_cursor.h"
-extern int d2_SliderDragStartValue; /* 0x006ed9c4 */
+/* clang-format on */
+extern int d2_SliderDragStartValue;  /* 0x006ed9c4 */
 extern int d2_SliderDragStartMouseX; /* 0x006ed9e8 */
 extern int d2_SliderDragStartMouseY; /* 0x006ed9ec */
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_UpdateSpinValue(D2_SLIDER_STATE* p, int v, int a3, int a4);
 
 void d2_HandleSliderDrag(void)

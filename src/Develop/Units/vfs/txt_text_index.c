@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/vfs/txt_text_entries.h"
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 
 extern char txt_TextSourceDir[];
 
@@ -51,8 +53,9 @@ void txt_GenerateTextIndexHeader(void)
 	} while (c != 0);
 	strcat(path, "a_obj.h");
 	in = fopen(path, "rt");
-	if (in == 0)
+	if (in == 0) {
 		return;
+	}
 	while (!feof(in)) {
 		memset(line, 0, sizeof(line));
 		memset(name, 0, sizeof(name));
@@ -61,16 +64,19 @@ void txt_GenerateTextIndexHeader(void)
 		p = strstr(line, "ob_");
 		if (p != 0) {
 			q = strchr(line, ',');
-			if (q == 0)
+			if (q == 0) {
 				q = line + strlen(line);
+			}
 			len = q - p;
 			memcpy(name, p + 2, len - 2);
 			name[len] = 0;
-			if (strcmp(name, "_NULL") == 0)
+			if (strcmp(name, "_NULL") == 0) {
 				strcpy(name, "_OB_NULL");
+			}
 			value = txt_FindLabelIndex(name);
-			if (value == -1)
+			if (value == -1) {
 				printf("Textlabel nicht gefunden: %s", name);
+			}
 			sprintf(tmp, "#define %s %i", name, value);
 			fputs(tmp, out);
 		}
@@ -84,8 +90,9 @@ void txt_GenerateTextIndexHeader(void)
 	} while (c != 0);
 	strcat(path, "a_geb.h");
 	in = fopen(path, "rt");
-	if (in == 0)
+	if (in == 0) {
 		return;
+	}
 	while (!feof(in)) {
 		memset(line, 0, sizeof(line));
 		memset(name, 0, sizeof(name));
@@ -94,16 +101,19 @@ void txt_GenerateTextIndexHeader(void)
 		p = strstr(line, "gb_");
 		if (p != 0) {
 			q = strchr(line, ',');
-			if (q == 0)
+			if (q == 0) {
 				q = line + strlen(line);
+			}
 			len = q - p;
 			memcpy(name, p + 2, len - 2);
 			name[len] = 0;
-			if (strcmp(name, "_NULL") == 0)
+			if (strcmp(name, "_NULL") == 0) {
 				strcpy(name, "_GB_NULL");
+			}
 			value = txt_FindLabelIndex(name);
-			if (value == -1)
+			if (value == -1) {
 				printf("Textlabel nicht gefunden: %s", name);
+			}
 			sprintf(tmp, "#define %s %i", name, value);
 			fputs(tmp, out);
 		}

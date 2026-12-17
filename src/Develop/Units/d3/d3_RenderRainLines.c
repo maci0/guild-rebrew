@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+/* clang-format on */
 typedef struct Device Device;
 typedef struct VBuf VBuf;
 
@@ -14,29 +16,29 @@ typedef struct {
 
 /* SIZE 0x14c */
 typedef struct {
-	void *m[70];
-	long (__stdcall *DrawPrimitive)(Device *self, int type, unsigned int start, unsigned int count);
-	void *m71[5];
-	long (__stdcall *SetVertexShader)(Device *self, unsigned int fvf);
-	void *m77[6];
-	long (__stdcall *SetStreamSource)(Device *self, unsigned int n, VBuf *vb, unsigned int stride);
+	void* m[70];
+	long(__stdcall* DrawPrimitive)(Device* self, int type, unsigned int start, unsigned int count);
+	void* m71[5];
+	long(__stdcall* SetVertexShader)(Device* self, unsigned int fvf);
+	void* m77[6];
+	long(__stdcall* SetStreamSource)(Device* self, unsigned int n, VBuf* vb, unsigned int stride);
 } DeviceVtbl;
 
 /* SIZE 0x4 */
 struct Device {
-	DeviceVtbl *vtbl;
+	DeviceVtbl* vtbl;
 };
 
 /* SIZE 0x34 */
 typedef struct {
-	void *m[11];
-	long (__stdcall *Lock)(VBuf *self, unsigned int off, unsigned int size, Vertex **out, unsigned int flags);
-	long (__stdcall *Unlock)(VBuf *self);
+	void* m[11];
+	long(__stdcall* Lock)(VBuf* self, unsigned int off, unsigned int size, Vertex** out, unsigned int flags);
+	long(__stdcall* Unlock)(VBuf* self);
 } VBufVtbl;
 
 /* SIZE 0x4 */
 struct VBuf {
-	VBufVtbl *vtbl;
+	VBufVtbl* vtbl;
 };
 
 /* SIZE 0x28 */
@@ -56,7 +58,7 @@ typedef struct {
 	char pad4[4];
 	int count0;
 	int count1;
-	Seg *segs;
+	Seg* segs;
 	float a0;
 	float b0;
 	float a;
@@ -70,25 +72,25 @@ typedef struct {
 	unsigned int u1;
 } Lines;
 
-extern VBuf *d3_RainVertexBuffer;
+extern VBuf* d3_RainVertexBuffer;
 
-void d3_UpdateRain(Lines *, float);
+void d3_UpdateRain(Lines*, float);
 void d3_BeginScenePass(int, int, int);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 void d3_EndScenePass(void);
 
 /* ADDRESS: GOLDDE 0x00414170 */
-void d3_RenderRainLines(Lines *l)
+void d3_RenderRainLines(Lines* l)
 {
 	int span;
 	int rem;
 	float dt;
-	Vertex *buf;
+	Vertex* buf;
 	unsigned int color;
 	int c1;
 	int c2;
 	float z;
-	Seg *s;
+	Seg* s;
 	int i;
 	int k;
 	int n;
@@ -100,7 +102,8 @@ void d3_RenderRainLines(Lines *l)
 	if (l->t0 != l->t1) {
 		if ((unsigned int) gm_GameTicks >= l->t1) {
 			l->count = l->count1;
-		} else {
+		}
+		else {
 			span = l->t1 - l->t0;
 			rem = l->t1 - (unsigned int) gm_GameTicks;
 			l->count = (span - rem) * l->count1 / span + l->count0 * rem / span;
@@ -110,7 +113,8 @@ void d3_RenderRainLines(Lines *l)
 		if ((unsigned int) gm_GameTicks >= l->u1) {
 			l->a = l->a1;
 			l->b = l->b1;
-		} else {
+		}
+		else {
 			span = l->u1 - l->u0;
 			rem = l->u1 - (unsigned int) gm_GameTicks;
 			l->a = rem * l->a0 / span + (span - rem) * l->a1 / span;
@@ -125,8 +129,8 @@ void d3_RenderRainLines(Lines *l)
 	d3_UpdateRain(l, dt);
 	d3_BeginScenePass(0, 0, 0);
 	d3_SetRenderMaterialState(0x80, 0, 0, 0, 0);
-	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x44);
-	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, d3_RainVertexBuffer, 0x14);
+	((Device*) d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x44);
+	((Device*) d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, d3_RainVertexBuffer, 0x14);
 	n = l->count;
 	fade = 1.0f - n * 0.0005f;
 	c1 = (128.0f * fade);
@@ -153,13 +157,13 @@ void d3_RenderRainLines(Lines *l)
 		k++;
 		if (k >= 0x80) {
 			d3_RainVertexBuffer->vtbl->Unlock(d3_RainVertexBuffer);
-			((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
+			((Device*) d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
 			k = 0;
 		}
 	}
 	if (k != 0) {
 		d3_RainVertexBuffer->vtbl->Unlock(d3_RainVertexBuffer);
-		((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
+		((Device*) d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
 	}
 	d3_EndScenePass();
 }

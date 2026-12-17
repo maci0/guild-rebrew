@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char* d2_SelectedRoutePointObj;
 
 struct CITY_MAP_SLOT {
@@ -16,7 +18,6 @@ struct CITY_MAP_PANEL {
 };
 /* SIZE 0x27a8 */
 
-
 /* ADDRESS: GOLDTL 0x004bfca0 */
 /* ADDRESS: GOLDDE 0x004ad820 */
 void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
@@ -33,16 +34,17 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 				d2_Controls[panel->slots[i].id].flags |= 1;
 				d2_Controls[panel->slots[i].id].f2c = 0;
 #else
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].flags_1d0)) |= 1;
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].value_03c)) = 0;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) |= 1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 0;
 #endif
-			} else {
+			}
+			else {
 #ifdef REBREW_GOLD
 				d2_Controls[panel->slots[i].id].flags &= ~1;
 				d2_Controls[panel->slots[i].id].f2c = 1;
 #else
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].value_03c)) = 1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
+				*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 1;
 #endif
 			}
 		}
@@ -57,8 +59,8 @@ void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 					d2_Controls[panel->slots[i].id].f2c = 1;
 					d2_Controls[panel->slots[i].id].flags &= ~1;
 #else
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].value_03c)) = 1;
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
+					*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].value_03c)) = 1;
+					*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[panel->slots[i].id].flags_1d0)) &= ~1;
 #endif
 					*p++ = panel->slots[i].obj;
 					break;

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d3_InvalidateSubTreeFlags(char* p, int a);
 
@@ -13,7 +15,8 @@ char d3_ToggleObjectHighlightCallback(char* a, char on)
 			d3_InvalidateSubTreeFlags(a, 0);
 			return 1;
 		}
-	} else if (*(int*) (a + 0x218) == 6) {
+	}
+	else if (*(int*) (a + 0x218) == 6) {
 		*(int*) (a + 0x218) = 5;
 		d3_InvalidateSubTreeFlags(a, 0);
 	}

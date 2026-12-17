@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004809b0 */
 int ai_EvaluateLaw0x16(char* e, int unused, int* out)
@@ -22,7 +24,8 @@ int ai_EvaluateLaw0x16(char* e, int unused, int* out)
 	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
 	if (job == 11 || job == 12) {
 		x = m * 1.1f;
-	} else {
+	}
+	else {
 		x = m * 0.9f;
 	}
 	gm_GetLawEntry(0x16, &info);

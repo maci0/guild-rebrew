@@ -1,21 +1,27 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_35.h"
+/* clang-format on */
 #pragma intrinsic(memset)
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 extern char str_misc_perga_rolle[];
 
@@ -53,12 +59,19 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 	if (*obj == gm_LocalPlayerSlot) {
 		return 0;
 	}
-	if (he_CountEntityActions(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), obj, &cnt) == 0) {
+	if (he_CountEntityActions(
+			(unsigned short*) ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+			(char*) obj,
+			&cnt
+		) == 0) {
 		io_FormatTextBuffer(text, 0x190f, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	if (he_HasNoActiveAction0x88(obj, ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])) == 0) {
+	if (he_HasNoActiveAction0x88(
+			obj,
+			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
+		) == 0) {
 		io_FormatTextBuffer(text, 0x409f, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
@@ -68,7 +81,8 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	if (d2_CheckActionBlocker(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1) == 0) {
+	if (d2_CheckActionBlocker(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1) ==
+		0) {
 		return 0;
 	}
 	d = d2_LoadForm(0, 0, str_misc_perga_rolle);
@@ -90,22 +104,25 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction ==
+			if (
+				d2_DialogButtonAction ==
 #if defined(REBREW_GOLD)
-                0
+				0
 #else
-                2
+				2
 #endif
-            ) {
+			) {
 				char ev[0xf8];
 
 				gm_StartFilteredEntitySearch(1, 5, 0xa);
 				ev[4] = 0x35;
 				ev[0x36] = 2;
-				((HE_MESSAGE_HEADER*) ev)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-				((HE_MESSAGE_HEADER*) ev)->f_c.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-				((HE_MESSAGE_35*) ev)->f_58 = (*(int*)&gm_GameTime);
-				((HE_MESSAGE_35*) ev)->f_5c = (*(int*)&gm_GameTimeHour);
+				((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
+					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_HEADER*) ev)->f_c.s32 =
+					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_35*) ev)->f_58 = (*(int*) &gm_GameTime);
+				((HE_MESSAGE_35*) ev)->f_5c = (*(int*) &gm_GameTimeHour);
 				((HE_MESSAGE_35*) ev)->f_60 = gm_GameTimeSliceDword;
 				((HE_MESSAGE_35*) ev)->f_64 = gm_GameTimeTailWord;
 				ev[0x6d] = gm_RandomMod(0x1d);

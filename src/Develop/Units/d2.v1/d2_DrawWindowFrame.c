@@ -1,6 +1,7 @@
 /* SIZE 0x3c4 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
-
+/* clang-format on */
 
 extern int d2_CurrentWindowId;
 extern unsigned char* d2_VisitedBuilding;
@@ -15,14 +16,16 @@ void d2_DrawWindowFrame(int wnd, int page, int icon)
 	d2_AddElementToWindow(0x257, 9, 0x520, wnd);
 	if (icon != 0) {
 		d2_AddElementToWindow(0xb, 9, icon, wnd);
-	} else {
+	}
+	else {
 		p = d2_VisitedBuilding;
 		if (p == 0) {
 			p = d2_InteriorBuilding;
 		}
 		if (p == 0) {
 			d2_AddElementToWindow(0xb, 9, 0x520, wnd);
-		} else {
+		}
+		else {
 			d2_AddElementToWindow(0xb, 9, *p + 0x427, wnd);
 		}
 	}
@@ -32,9 +35,11 @@ void d2_DrawWindowFrame(int wnd, int page, int icon)
 	}
 	if (p == 0) {
 		d2_AddElementToWindow(0x257, 9, 0x444, wnd);
-	} else if (page != 0x73b) {
+	}
+	else if (page != 0x73b) {
 		d2_AddElementToWindow(0x257, 9, *p + 0x427, wnd);
-	} else {
+	}
+	else {
 		d2_AddElementToWindow(0x1eb, 9, 0x520, wnd);
 		d2_AddElementToWindow(0x1eb, 9, *p + 0x427, wnd);
 	}
@@ -43,7 +48,8 @@ void d2_DrawWindowFrame(int wnd, int page, int icon)
 		d2_AddElementToWindow(0, 0x190, page + 1, wnd);
 		d2_AddElementToWindow(0, 0x4d, page + 2, wnd);
 		d2_AddElementToWindow(0x247, 0x4d, page + 3, wnd);
-	} else {
+	}
+	else {
 		d2_AddElementToWindow(0, 0, 0x73b, wnd);
 		d2_AddElementToWindow(0, 0x43, 0x73d, wnd);
 		d2_AddElementToWindow(0x1f7, 0x43, 0x73e, wnd);

@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
-
-
+/* clang-format on */
 
 /* SIZE 0x1 */
 typedef struct Res {
@@ -44,7 +44,8 @@ void d3_UpdateFrustumCellVisibility(Cell* c, char* e, int v)
 				*(int*) (*(char**) (l->e + 0x1ec) + 0xb0) = v;
 			}
 		}
-	} else if (r.lo) {
+	}
+	else if (r.lo) {
 		for (i = 0; i < 4; i++) {
 			if (c->child[i] != 0) {
 				d3_UpdateFrustumCellVisibility(c->child[i], e, v);

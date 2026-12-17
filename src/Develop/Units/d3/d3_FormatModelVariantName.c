@@ -1,8 +1,10 @@
 extern char str_fmt_s_i[];
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int d3_AppendVfsAssetPath(char*, char*);
 
@@ -33,7 +35,8 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 					if (altName != 0 && val != 0) {
 						sprintf(val, (char*) &str_fmt_s_i, (char*) altName, i - 1);
 					}
-				} else {
+				}
+				else {
 					strcpy(key, baseName);
 					if (altName != 0 && val != 0) {
 						strcpy(val, (char*) altName);
@@ -49,10 +52,12 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 		if (altName != 0 && val != 0) {
 			strcpy(val, (char*) altName);
 		}
-	} else {
+	}
+	else {
 		if ((d3_LODMode & 0x7f) == 2) {
 			i = 2 - mode;
-		} else {
+		}
+		else {
 			i = mode;
 		}
 		sprintf(key, (char*) &str_fmt_s_i, baseName, i - 1);

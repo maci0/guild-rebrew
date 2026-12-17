@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int id;
 	char pad4[4];
 	unsigned char type;
@@ -15,7 +14,9 @@ typedef struct
 } Ent114;
 /* SIZE 0x114 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void* cut_FindCutsceneById(unsigned int);
 
@@ -27,9 +28,9 @@ void* cut_FindLowestIdFlaggedCutscene(void)
 
 	best = -1;
 	for (i = 0; i < 96; i++) {
-		if (((Ent114*)cut_Cutscenes)[i].active != 0 && ((Ent114*)cut_Cutscenes)[i].id != -1 && (((Ent114*)cut_Cutscenes)[i].flags & 1) != 0 &&
-		    best >= (unsigned int) ((Ent114*)cut_Cutscenes)[i].id) {
-			best = ((Ent114*)cut_Cutscenes)[i].id;
+		if (((Ent114*) cut_Cutscenes)[i].active != 0 && ((Ent114*) cut_Cutscenes)[i].id != -1 &&
+			(((Ent114*) cut_Cutscenes)[i].flags & 1) != 0 && best >= (unsigned int) ((Ent114*) cut_Cutscenes)[i].id) {
+			best = ((Ent114*) cut_Cutscenes)[i].id;
 		}
 	}
 	if (best != (unsigned int) -1) {

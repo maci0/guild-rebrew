@@ -1,5 +1,7 @@
 /* SIZE 0x85 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	char pad0[4];
 	int id;
@@ -8,8 +10,10 @@ typedef struct {
 } Figure;
 
 extern int cm_StartingBonusChoices[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 
 unsigned short gm_RandomMod(int);
 int cm_PollCommandQueue(void);
@@ -65,9 +69,19 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 			start = (step + start) % size;
 		}
 		ids[i] = cm_RequestAllocSpieler(5, -1, -1, 0x10, -1, face, 0, 2);
-		cm_RequestMoveCredits(-2, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(price[cm_StartingBonusChoices[i]], (*(char*)&gm_ActiveTownIndex)));
+		cm_RequestMoveCredits(
+			-2,
+			-1,
+			(*(char*) &gm_ActiveTownIndex),
+			gm_ConvertUnitsToAmount(price[cm_StartingBonusChoices[i]], (*(char*) &gm_ActiveTownIndex))
+		);
 		if (gm_BonusStartEnabled != 0) {
-			cm_RequestMoveCredits(-2, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(gm_RandomMod(5000) + 5000, (*(char*)&gm_ActiveTownIndex)));
+			cm_RequestMoveCredits(
+				-2,
+				-1,
+				(*(char*) &gm_ActiveTownIndex),
+				gm_ConvertUnitsToAmount(gm_RandomMod(5000) + 5000, (*(char*) &gm_ActiveTownIndex))
+			);
 		}
 	}
 	cm_EndCommandSync();

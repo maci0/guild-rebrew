@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
-
+/* clang-format on */
 
 unsigned int vfs_fwrite(void*, int, int, int);
 

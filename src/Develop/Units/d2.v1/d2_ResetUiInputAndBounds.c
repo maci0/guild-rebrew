@@ -1,8 +1,11 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_empty[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 void d2_SetOverlayAnimation(int, int);
 

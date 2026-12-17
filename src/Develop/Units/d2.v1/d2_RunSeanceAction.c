@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+/* clang-format on */
 typedef struct {
 	int v[0x11];
 } SEANCE_TARGET_REC;
@@ -29,9 +31,11 @@ typedef struct {
 	int selected;
 } Dialog_58ee70;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern unsigned char g_slot_table[];
 extern int g_14b5650;
 extern int g_14b5674;
@@ -59,7 +63,13 @@ void d2_RunSeanceAction(char* e)
 	int r;
 	unsigned char v;
 
-	rec = FindSlotEntryFiltered((int) (g_slot_table + gm_LocalPlayerSlot * 0x21c), e, 0, (void*) SEANCE_SLOT_PREDICATE, 0xff);
+	rec = FindSlotEntryFiltered(
+		(int) (g_slot_table + gm_LocalPlayerSlot * 0x21c),
+		e,
+		0,
+		(void*) SEANCE_SLOT_PREDICATE,
+		0xff
+	);
 	if (rec != 0) {
 		dlg.rec_id = rec->f_0;
 		dlg.rec = (char*) rec;
@@ -90,7 +100,8 @@ void d2_RunSeanceAction(char* e)
 			}
 		}
 		d3_EndCameraAndUiMode();
-	} else {
+	}
+	else {
 		d2_ShowModalMessageBox(g_14b5674, 0);
 	}
 }

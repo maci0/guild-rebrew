@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define VA_507910 0x5048e0
@@ -53,7 +55,6 @@ typedef struct {
 	char pad1[0x24c];
 } Ent;
 
-
 /* Lives in this file because it must see gm_MapBuildingCatToGuildSlot above it: msvc6 then
  * knows the callee leaves edx alone and keeps k there across the call. */
 /* ADDRESS: GOLD 0x0050cd40 */
@@ -63,7 +64,7 @@ float gm_GetHireWage(unsigned char* p, int k, int a, int b)
 {
 	int c;
 
-	c = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[k].category);
+	c = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k].category);
 	if (c != 10 && c != 11 && c != 12) {
 		return gm_GetTypeWageBase(p, k, a, b) * 3.0f;
 	}

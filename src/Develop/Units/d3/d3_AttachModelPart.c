@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 /* SIZE 0x288 */
 typedef struct {
@@ -62,7 +64,7 @@ void* d3_SelectObjectLod(Ent*);
  * found; recorded C copy probes did not emit the prelude
  * (archived docs/codegen-walls.md section 6b).
  */
-static __inline void copy0(void* dst, void* src, int size)
+__inline static void copy0(void* dst, void* src, int size)
 {
 	void* d;
 	void* s;
@@ -71,6 +73,7 @@ static __inline void copy0(void* dst, void* src, int size)
 	n = size;
 	s = src;
 	d = dst;
+	/* clang-format off */
 	__asm {
 		mov edi, d
 		mov esi, s
@@ -88,6 +91,7 @@ static __inline void copy0(void* dst, void* src, int size)
 		add ecx, ebx
 		rep movsb
 	}
+	/* clang-format on */
 }
 
 /* ADDRESS: GOLDTL 0x00449ba0 */

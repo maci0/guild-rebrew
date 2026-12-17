@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -12,7 +14,6 @@ typedef struct Ent {
 	char pad167[0x21c - 0x167];
 } Ent;
 /* SIZE 0x21c */
-
 
 int gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
@@ -35,9 +36,9 @@ int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 	r = gm_RandomMod(0x300) & 0xffff;
 	n = 0x300;
 	while (n != 0) {
-		if (r != ent->id && ((Ent*)gm_EntitySlotTable)[r].id != 0xffff && ((Ent*)gm_EntitySlotTable)[r].kind < 10 &&
-		    ((Ent*)gm_EntitySlotTable)[r].side != ent->side && ((Ent*)gm_EntitySlotTable)[r].ready != 0) {
-			picks[0] = &((Ent*)gm_EntitySlotTable)[r];
+		if (r != ent->id && ((Ent*) gm_EntitySlotTable)[r].id != 0xffff && ((Ent*) gm_EntitySlotTable)[r].kind < 10 &&
+			((Ent*) gm_EntitySlotTable)[r].side != ent->side && ((Ent*) gm_EntitySlotTable)[r].ready != 0) {
+			picks[0] = &((Ent*) gm_EntitySlotTable)[r];
 			break;
 		}
 		n--;
@@ -46,9 +47,9 @@ int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 	r = gm_RandomMod(0x300) & 0xffff;
 	m = 0x300;
 	while (m != 0) {
-		if (r != ent->id && r != picks[0]->id && ((Ent*)gm_EntitySlotTable)[r].id != 0xffff &&
-		    ((Ent*)gm_EntitySlotTable)[r].kind < 10 && ((Ent*)gm_EntitySlotTable)[r].side != ent->side) {
-			picks[1] = &((Ent*)gm_EntitySlotTable)[r];
+		if (r != ent->id && r != picks[0]->id && ((Ent*) gm_EntitySlotTable)[r].id != 0xffff &&
+			((Ent*) gm_EntitySlotTable)[r].kind < 10 && ((Ent*) gm_EntitySlotTable)[r].side != ent->side) {
+			picks[1] = &((Ent*) gm_EntitySlotTable)[r];
 			break;
 		}
 		m--;
@@ -57,9 +58,9 @@ int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 	r = gm_RandomMod(0x300) & 0xffff;
 	m = 0x300;
 	while (m != 0) {
-		if (r != ent->id && r != picks[0]->id && r != picks[1]->id && ((Ent*)gm_EntitySlotTable)[r].id != 0xffff &&
-		    ((Ent*)gm_EntitySlotTable)[r].kind < 10 && ((Ent*)gm_EntitySlotTable)[r].side != ent->side) {
-			picks[2] = &((Ent*)gm_EntitySlotTable)[r];
+		if (r != ent->id && r != picks[0]->id && r != picks[1]->id && ((Ent*) gm_EntitySlotTable)[r].id != 0xffff &&
+			((Ent*) gm_EntitySlotTable)[r].kind < 10 && ((Ent*) gm_EntitySlotTable)[r].side != ent->side) {
+			picks[2] = &((Ent*) gm_EntitySlotTable)[r];
 			break;
 		}
 		m--;
@@ -76,8 +77,7 @@ int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 	}
 	if (ent->kind == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
-		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, picks[0]->id, picks[1]->id,
-		    picks[2]->id);
+		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, picks[0]->id, picks[1]->id, picks[2]->id);
 		d2_ShowUseObjDialog(text);
 	}
 	return 1;

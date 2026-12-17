@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0xf8 */
 typedef struct HE_MESSAGE_0D {
-    unsigned char pad_0[0x8]; /* +0x000 */
-    int f_8; /* +0x008 */
-    int f_c; /* +0x00c */
-    unsigned char pad_10[0x18]; /* +0x010 */
-    int f_28; /* +0x028 */
-    int f_2c; /* +0x02c */
-    int f_30; /* +0x030 */
-    unsigned short f_34; /* +0x034 */
-    unsigned char pad_36[0x22]; /* +0x036 */
-    int f_58; /* +0x058 */
-    int f_5c; /* +0x05c */
-    int f_60; /* +0x060 */
-    unsigned char pad_64[0x94]; /* +0x064 */
+	unsigned char pad_0[0x8];   /* +0x000 */
+	int f_8;                    /* +0x008 */
+	int f_c;                    /* +0x00c */
+	unsigned char pad_10[0x18]; /* +0x010 */
+	int f_28;                   /* +0x028 */
+	int f_2c;                   /* +0x02c */
+	int f_30;                   /* +0x030 */
+	unsigned short f_34;        /* +0x034 */
+	unsigned char pad_36[0x22]; /* +0x036 */
+	int f_58;                   /* +0x058 */
+	int f_5c;                   /* +0x05c */
+	int f_60;                   /* +0x060 */
+	unsigned char pad_64[0x94]; /* +0x064 */
 } HE_MESSAGE_0D;
 #pragma pack(pop)
 

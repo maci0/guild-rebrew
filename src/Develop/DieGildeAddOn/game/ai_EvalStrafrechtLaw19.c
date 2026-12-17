@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00480d70 */
 int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
@@ -22,7 +24,8 @@ int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 	axis_evil = (*(float*) (actor + 0x10c) - 2.0) * *(float*) (actor + 0x114);
 	if (job == 12) {
 		weight = skill_val * 1.3f;
-	} else {
+	}
+	else {
 		weight = skill_val * 0.9f;
 	}
 	gm_GetLawEntry(0x19, &info);

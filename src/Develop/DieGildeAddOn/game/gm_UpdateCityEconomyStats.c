@@ -1,15 +1,17 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char gm_CityStatsBuffer[];
 extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
 extern unsigned char gm_CitySkillAverages[16];
 #define ECO_STATS_BASE ((int) gm_CityStatsBuffer)
 #define ECO_FIELD_EC14 ((int) &gm_CityPopulationSlope)
-#define ECO_TIME_BASE  ((int) gm_LastCityPopTime)
-#define ECO_AVG_BASE   ((int) gm_CitySkillAverages)
-#define ECO_AVG_5      ((int) (gm_CitySkillAverages + 5))
+#define ECO_TIME_BASE ((int) gm_LastCityPopTime)
+#define ECO_AVG_BASE ((int) gm_CitySkillAverages)
+#define ECO_AVG_5 ((int) (gm_CitySkillAverages + 5))
 #define ECO_SLOT_START ((int) (gm_EntitySlotTable + 2))
-#define ECO_SLOT_END   ((int) (gm_EntitySlotTable + 2 + 0x65400))
+#define ECO_SLOT_END ((int) (gm_EntitySlotTable + 2 + 0x65400))
 
 /* ADDRESS: GOLDTL 0x004fb4e0 */
 /* ADDRESS: GOLDDE 0x004e71f0 */

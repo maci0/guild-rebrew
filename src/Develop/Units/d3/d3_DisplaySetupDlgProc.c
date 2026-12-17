@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <windows.h>
+/* clang-format on */
 extern char str_i_x_i_x_i_s[18];
 extern char str_s_s_i_i_i_i[20];
 extern char d3_DisplaySetupAdapterCombo[];

@@ -1,10 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+/* clang-format on */
 #pragma intrinsic(memcpy, memset)
-
 
 /* ADDRESS: GOLD 0x004c4a20 */
 /* ADDRESS: GOLDTL 0x004c53e0 */
@@ -15,5 +16,5 @@ void cm_SendChangeDesire(void)
 
 	buf[0] = cmdt_CHANGE_DESIRE;
 	memcpy(buf + 0x10, &cm_SecondaryPacketDelta, sizeof(cm_SecondaryPacketDelta));
-	cm_EnqueueClientPacket((struct pkt99*)buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

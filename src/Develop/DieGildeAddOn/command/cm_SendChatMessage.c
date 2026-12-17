@@ -1,7 +1,8 @@
 
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	int sender_id;
@@ -19,9 +20,11 @@ typedef struct {
 } CHAT_MSG;
 /* SIZE 0x9c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x004cd6e0 */
 /* ADDRESS: GOLDTL 0x004ce2a0 */

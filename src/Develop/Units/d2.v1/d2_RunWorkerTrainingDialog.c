@@ -1,18 +1,20 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -31,15 +33,13 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	unsigned char x0;
 	char pad1[0x24c];
 } Shop;
 /* SIZE 0x24d */
 
-typedef struct
-{
+typedef struct {
 	unsigned short x0;
 	char pad2[2];
 	int x4;
@@ -56,9 +56,13 @@ extern char* d2_CurrentWindow;
 extern int gm_GameTicks;
 extern int io_RightButtonReleased;
 extern int g_14abc44;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char* sv_SelectedBuilding;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
@@ -67,7 +71,9 @@ extern char s_6ac79c[];
 extern char s_6ac7dc[];
 extern char s_6ac7ec[];
 extern char s_6ac7fc[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 void d2_SetBackgroundTexture(const char*, int);

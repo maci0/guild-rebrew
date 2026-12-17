@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
+/* clang-format on */
 extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
@@ -19,19 +21,48 @@ typedef struct {
 	int bottom;
 } MOVIE_RECT;
 
+/* MSVC keeps the native prototypes; clang-tidy reads the SDK declarations. */
+#ifndef __clang__
 __declspec(dllimport) int __stdcall IsWindow(void*);
 __declspec(dllimport) int __stdcall GetClientRect(void*, MOVIE_RECT*);
-__declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int, unsigned long, const char*, int, unsigned short*, int);
+#endif
+__declspec(dllimport) int __stdcall MultiByteToWideChar(
+	unsigned int,
+	unsigned long,
+	const char*,
+	int,
+	unsigned short*,
+	int
+);
+#ifndef __clang__
 __declspec(dllimport) HCURSOR __stdcall LoadCursorA(void*, const char*);
 __declspec(dllimport) short __stdcall RegisterClassExA(const void*);
-__declspec(dllimport) HWND __stdcall CreateWindowExA(unsigned long, const char*, const char*, unsigned long, int, int, int, int, void*, void*, void*, void*);
+__declspec(dllimport) HWND __stdcall CreateWindowExA(
+	unsigned long,
+	const char*,
+	const char*,
+	unsigned long,
+	int,
+	int,
+	int,
+	int,
+	void*,
+	void*,
+	void*,
+	void*
+);
+#endif
 __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall ShowCursor(int);
+#ifndef __clang__
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
+#endif
 
 extern short main_MovieWindowClassAtom;
 extern int main_NextVideoId;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_empty[];
 
 LRESULT CALLBACK VideoWindowProc(HWND, UINT, WPARAM, LPARAM);
@@ -159,24 +190,24 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				}
 				pbasic = (Com**) (v + 0x128);
 				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**)
-					) filter->vt)(filter, (void*) ADDR_66F900, (void**) pbasic) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void**))
+						  filter->vt)(filter, (void*) ADDR_66F900, (void**) pbasic) < 0) {
 					goto fail;
 				}
 				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**)
-					) filter->vt)(filter, (void*) ADDR_66F920, (void**) (v + 0x12c)) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void**))
+						  filter->vt)(filter, (void*) ADDR_66F920, (void**) (v + 0x12c)) < 0) {
 					goto fail;
 				}
 				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**)
-					) filter->vt)(filter, (void*) ADDR_66F960, (void**) (v + 0x120)) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void**))
+						  filter->vt)(filter, (void*) ADDR_66F960, (void**) (v + 0x120)) < 0) {
 					goto fail;
 				}
 				filter = *pgraph;
 				pevent = (Com**) (v + 0x124);
-				if ((*(long(__stdcall**)(Com*, void*, void**)
-					) filter->vt)(filter, (void*) ADDR_66F940, (void**) pevent) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void**))
+						  filter->vt)(filter, (void*) ADDR_66F940, (void**) pevent) < 0) {
 					goto fail;
 				}
 				MultiByteToWideChar(0, 2, name, (int) strlen(name) + 1, wname, 0x104);
@@ -186,8 +217,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 				}
 				graph = *pgraph;
 				pwindow = (Com**) (v + 0x130);
-				if ((*(long(__stdcall**)(Com*, void*, void**)
-					) graph->vt)(graph, (void*) ADDR_66F910, (void**) pwindow) < 0) {
+				if ((*(long(__stdcall**)(Com*, void*, void**))
+						  graph->vt)(graph, (void*) ADDR_66F910, (void**) pwindow) < 0) {
 					goto fail;
 				}
 				if ((*(long(__stdcall**)(Com*, void*))((*pwindow)->vt + 0x74 / 4))(*pwindow, *(void**) (v + 0x114)) <
@@ -198,7 +229,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					goto fail;
 				}
 				if (flags & 2) {
-					GetClientRect(hwnd, &rc);
+					GetClientRect(hwnd, (void*) &rc);
 					if (flags & 4) {
 						filter = *pbasic;
 						if ((*(long(__stdcall**)(Com*, int*, int*))(filter->vt + 0x88 / 4))(filter, &vw, &vh) < 0) {
@@ -216,7 +247,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						rc.right = x + w;
 						rc.bottom = y + h;
 						if (flags & 1) {
-							GetClientRect(hwnd, &client);
+							GetClientRect(hwnd, (void*) &client);
 							rc.left = (client.right - client.left >> 1) - (rc.right - rc.left >> 1);
 							rc.top = (client.bottom - client.top >> 1) - (rc.bottom - rc.top >> 1);
 						}
@@ -228,7 +259,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						}
 						scaled = ((double) (w * vh) / (double) vw);
 						if (flags & 1) {
-							GetClientRect(hwnd, &client);
+							GetClientRect(hwnd, (void*) &client);
 							rc.left = (client.right - client.left >> 1) - (w >> 1);
 							rc.top = (client.bottom - client.top >> 1) - (scaled >> 1);
 							rc.right = w + rc.left;
@@ -243,7 +274,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					}
 				}
 				else {
-					GetClientRect(hwnd, &rc);
+					GetClientRect(hwnd, (void*) &rc);
 					filter = *pbasic;
 					if ((*(long(__stdcall**)(Com*, int*, int*))(filter->vt + 0x88 / 4))(filter, &vw, &vh) < 0) {
 						goto fail;

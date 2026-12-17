@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ad268;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
@@ -31,42 +35,51 @@ void d2_RunTutorialSchmiedeHud(char* e)
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			if (d2_IsTutorialActionAllowed(0x20) == 1) {
 				prod = RegisterStatusText("contact_PRODUKTION_SCHMIEDEN", g_14ad268, 0x13);
-			} else {
+			}
+			else {
 				prod = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x80) == 1) {
 				meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
-			} else {
+			}
+			else {
 				meister = 0;
 			}
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			if (d2_IsTutorialActionAllowed(0x10) == 1) {
 				lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			} else {
+			}
+			else {
 				lager = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x100) == 1) {
 				transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			} else {
+			}
+			else {
 				transport = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x40) == 1) {
 				personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
-			} else {
+			}
+			else {
 				personal = 0;
 			}
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));
-			} else if (sv_ClickedObjekt == prod) {
+			}
+			else if (sv_ClickedObjekt == prod) {
 				d2_RunProduktionDialog(e);
-			} else if (sv_ClickedObjekt == transport) {
+			}
+			else if (sv_ClickedObjekt == transport) {
 				d2_OpenTransportPanel(e);
-			} else if (sv_ClickedObjekt == personal) {
+			}
+			else if (sv_ClickedObjekt == personal) {
 				d2_ShowPersonalbuch(e, "ob_PERSONALBUCH");
-			} else if (sv_ClickedObjekt == meister) {
+			}
+			else if (sv_ClickedObjekt == meister) {
 				d2_OpenMeisterbriefDialog(e);
 			}
 		}

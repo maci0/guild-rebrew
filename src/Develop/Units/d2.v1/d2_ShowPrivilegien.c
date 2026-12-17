@@ -1,34 +1,36 @@
 /* Handler control block handed to the privilege callbacks. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Query {
-	int kind;              /* 0x000 */
-	char pad4[0x10];       /* 0x004 */
-	char name[0x208];      /* 0x014 */
-	char* p;               /* 0x21c */
+	int kind;         /* 0x000 */
+	char pad4[0x10];  /* 0x004 */
+	char name[0x208]; /* 0x014 */
+	char* p;          /* 0x21c */
 } Query;
 /* SIZE 0x220 */
 
 /* House record in the g_7f4ca0 slot table. */
 typedef struct House {
-	char pad0[4];                /* 0x000 */
-	int f4;                      /* 0x004 */
-	char pad8[0x1b1 - 8];        /* 0x008 */
-	unsigned char f1b1;          /* 0x1b1 */
-	char pad1b2[0x1c8 - 0x1b2];  /* 0x1b2 */
-	int f1c8;                    /* 0x1c8 */
-	char pad1cc[0x21c - 0x1cc];  /* 0x1cc */
+	char pad0[4];               /* 0x000 */
+	int f4;                     /* 0x004 */
+	char pad8[0x1b1 - 8];       /* 0x008 */
+	unsigned char f1b1;         /* 0x1b1 */
+	char pad1b2[0x1c8 - 0x1b2]; /* 0x1b2 */
+	int f1c8;                   /* 0x1c8 */
+	char pad1cc[0x21c - 0x1cc]; /* 0x1cc */
 } House;
 /* SIZE 0x21c */
 
 /* Display record in the g_1015ea0 table. */
 typedef struct Slot {
-	char pad0[0x4c];             /* 0x000 */
-	int f4c;                     /* 0x04c */
-	char pad50[0x60 - 0x50];     /* 0x050 */
-	int f60;                     /* 0x060 */
-	char pad64[0x2f4 - 0x64];    /* 0x064 */
+	char pad0[0x4c];          /* 0x000 */
+	int f4c;                  /* 0x04c */
+	char pad50[0x60 - 0x50];  /* 0x050 */
+	int f60;                  /* 0x060 */
+	char pad64[0x2f4 - 0x64]; /* 0x064 */
 } Slot;
 /* SIZE 0x2f4 */
 
@@ -36,9 +38,13 @@ typedef struct Slot {
 extern char* d2_Controls;
 #endif
 extern char str_dollar_A[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern volatile int gm_GameTicks;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_TutorialAllowsFlag(int);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -57,10 +63,14 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int main_RunFrameLoop(void*, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char str_dollar_A[3];
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #define ADDR_1016198 ((int) ((char*) d2_Windows + 0x248))
 #define PRIV_WINDOW_STRIDE 0x3c4
 #define PRIV_WINDOW_FIRST ((int) ((char*) d2_Windows + 0x244))
@@ -134,7 +144,7 @@ void d2_ShowPrivilegien(void)
 	do {
 		count = 0;
 		if (now <= (unsigned) gm_GameTicks || changed) {
-			now = (unsigned)gm_GameTicks + 500;
+			now = (unsigned) gm_GameTicks + 500;
 			prev = ptr;
 			if (((((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f1c8) & 0x100) != 0 || ptr != 0) {
 				e = he_StartHandlungSearch(1, 0, 0x45);
@@ -148,14 +158,15 @@ void d2_ShowPrivilegien(void)
 				ptr = 0;
 			}
 		have:
-			q.p = (char *) ptr;
+			q.p = (char*) ptr;
 			if (ptr != prev || (ptr == 0 && (q.kind == 2 || sel != -1))) {
 				changed = 1;
 				mode = 2;
 			}
 			if (mode == 2) {
 				q.kind = 1;
-			} else {
+			}
+			else {
 				q.kind = 2;
 			}
 			for (i = 0; i < 0x3a; i++) {
@@ -178,17 +189,19 @@ void d2_ShowPrivilegien(void)
 					io_AppendText((char*) (0x1cdd));
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 3);
-						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText((char*) (0x1cdc), ptr->entity_index.u16));
+						sel =
+							d2_GetWindowListItem((int) dlg, 3, io_AppendText((char*) (0x1cdc), ptr->entity_index.u16));
 					}
-				} else if (mode == 10) {
+				}
+				else if (mode == 10) {
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 1);
-						io_AppendText((char *) (0x1cde));
+						io_AppendText((char*) (0x1cde));
 						d2_SetForm((int) dlg, 3);
-						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText((char *) (0x1cdb), ptr->entity_index.u16));
-					} else {
+						sel =
+							d2_GetWindowListItem((int) dlg, 3, io_AppendText((char*) (0x1cdb), ptr->entity_index.u16));
+					}
+					else {
 						d2_SetForm((int) dlg, 1);
 						io_AppendText((char*) (0x1cdd));
 						mode = 2;
@@ -204,15 +217,14 @@ void d2_ShowPrivilegien(void)
 						if (count) {
 							io_AppendText("$A");
 						}
-						keys[i] = d2_GetWindowListItem((int) dlg, 2,
-							io_AppendText((char*) ((int) fmt), q.name));
+						keys[i] = d2_GetWindowListItem((int) dlg, 2, io_AppendText((char*) ((int) fmt), q.name));
 						count++;
-					} else if (mode == 2 && r == 9) {
+					}
+					else if (mode == 2 && r == 9) {
 						if (count) {
 							io_AppendText("$A");
 						}
-						h = d2_GetWindowListItem((int) dlg, 2,
-							io_AppendText((char*) ((int) fmt), q.name));
+						h = d2_GetWindowListItem((int) dlg, 2, io_AppendText((char*) ((int) fmt), q.name));
 						keys[i] = -1;
 						PRIV_DISABLED = 1;
 						PRIV_VALUE = 1;
@@ -225,7 +237,8 @@ void d2_ShowPrivilegien(void)
 					d2_SetForm((int) dlg, 4);
 					io_AppendText((char*) ((int) str_dollar_C));
 					d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);
-				} else {
+				}
+				else {
 					d2_SetForm((int) dlg, 4);
 					io_AppendText((char*) ((int) str_dollar_C));
 				}
@@ -235,7 +248,8 @@ void d2_ShowPrivilegien(void)
 			if (d2_CurrentElementId == sel) {
 				changed = 1;
 				mode = (mode == 2) ? 10 : 2;
-			} else {
+			}
+			else {
 				for (i = 0; i < 0x3a; i++) {
 					if (d2_CurrentElementId == keys[i]) {
 						d2_SetFormVisibility((int) dlg, 0);

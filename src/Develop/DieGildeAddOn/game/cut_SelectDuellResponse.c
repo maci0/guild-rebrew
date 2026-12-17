@@ -8,17 +8,23 @@ void cut_SelectDuellResponse(char* state)
 	int r;
 
 	if (cut_DuelTurnCounter == 0) {
-		if (cut_RandMod(10) > 7)
+		if (cut_RandMod(10) > 7) {
 			state[0x94] = 1;
-		else
+		}
+		else {
 			state[0x94] = 0;
-	} else {
+		}
+	}
+	else {
 		r = cut_RandMod(100);
-		if (r > 50)
+		if (r > 50) {
 			state[0x94] = 4;
-		else if (r > 15)
+		}
+		else if (r > 15) {
 			state[0x94] = 2;
-		else
+		}
+		else {
 			state[0x94] = 3;
+		}
 	}
 }

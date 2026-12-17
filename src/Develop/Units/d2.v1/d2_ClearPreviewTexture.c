@@ -1,10 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern int d2_CityMapPreviewSurface;
 #ifdef REBREW_GOLD
 int d2_DestroySurface(char* surface);
 #endif
-
-
 
 /* ADDRESS: GOLDDE 0x005a9f30 */
 void d2_ClearPreviewTexture(void)

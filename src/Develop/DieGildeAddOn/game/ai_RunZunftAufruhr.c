@@ -1,6 +1,5 @@
 void gm_ExecZunftAufruhr(int, int*);
 
-
 /* ADDRESS: GOLD 0x004a01f0 */
 /* ADDRESS: GOLDTL 0x0049fc30 */
 /* ADDRESS: GOLDDE 0x0048e660 */

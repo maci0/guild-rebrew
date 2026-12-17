@@ -17,28 +17,42 @@ int evt_InvokeExternalCommand(char* ctx)
 	*(int*) (*(char**) &evt_CurrentScript + 0xc60) = 0;
 	switch (*(int*) (cb + 0x20)) {
 	case 0:
-		result = ((int (*) (void)) * (void**) (cb + 0x44))();
+		result = ((int (*)(void)) * (void**) (cb + 0x44))();
 		break;
 	case 1:
-		result = ((int (*) (void*)) * (void**) (cb + 0x44))(ctx + 0xc64);
+		result = ((int (*)(void*)) * (void**) (cb + 0x44))(ctx + 0xc64);
 		break;
 	case 2:
-		result = ((int (*) (void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68);
+		result = ((int (*)(void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68);
 		break;
 	case 3:
-		result = ((int (*) (void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c);
+		result = ((int (*)(void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c);
 		break;
 	case 4:
-		result = ((int (*) (void*, void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70);
+		result =
+			((int (*)(void*, void*, void*, void*)) *
+			 (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70);
 		break;
 	case 5:
-		result = ((int (*) (void*, void*, void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70, ctx + 0xc74);
+		result =
+			((int (*)(void*, void*, void*, void*, void*)) *
+			 (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70, ctx + 0xc74);
 		break;
 	case 6:
-		result = ((int (*) (void*, void*, void*, void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70, ctx + 0xc74, ctx + 0xc78);
+		result =
+			((int (*)(void*, void*, void*, void*, void*, void*)) *
+			 (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70, ctx + 0xc74, ctx + 0xc78);
 		break;
 	case 7:
-		result = ((int (*) (void*, void*, void*, void*, void*, void*, void*)) * (void**) (cb + 0x44))(ctx + 0xc64, ctx + 0xc68, ctx + 0xc6c, ctx + 0xc70, ctx + 0xc74, ctx + 0xc78, ctx + 0xc7c);
+		result = ((int (*)(void*, void*, void*, void*, void*, void*, void*)) * (void**) (cb + 0x44))(
+			ctx + 0xc64,
+			ctx + 0xc68,
+			ctx + 0xc6c,
+			ctx + 0xc70,
+			ctx + 0xc74,
+			ctx + 0xc78,
+			ctx + 0xc7c
+		);
 		break;
 	default:
 		goto done;
@@ -53,7 +67,8 @@ done:
 			}
 			*(int*) (ctx + 0xc64 + i * 4) = 0;
 		}
-	} else {
+	}
+	else {
 		*(char**) (ctx + 0xc5c) = cb;
 	}
 	*(int*) &evt_WaitingScriptTask = 0;

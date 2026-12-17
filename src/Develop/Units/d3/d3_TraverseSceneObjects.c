@@ -1,12 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* Walks a scene subtree and calls cb for every node whose type matches the
  * flags; flag 0x200 limits the walk to the given node. */
 /* ADDRESS: GOLDTL 0x00437ac0 */
 /* ADDRESS: GOLDDE 0x00430d10 */
-char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (* cb)(char*))
+char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (*cb)(char*))
 {
 	char* n;
 
@@ -29,12 +30,13 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 				break;
 			}
 		} while (!(node[0x214] & 1));
-	} else {
-		if (scene == ((char*)d3_ActiveScene)) {
-			*(int*) (scene + 0x80) = (*(int*)&d3_ObjectListHead);
-			*(int*) (scene + 0x84) = (*(int*)&d3_SceneRootSentinelTail);
-			*(int*) (scene + 0xa4) = (*(int*)&d3_SceneRenderListHead);
-			*(int*) (scene + 0xa8) = (*(int*)&d3_SceneRenderListTail);
+	}
+	else {
+		if (scene == ((char*) d3_ActiveScene)) {
+			*(int*) (scene + 0x80) = (*(int*) &d3_ObjectListHead);
+			*(int*) (scene + 0x84) = (*(int*) &d3_SceneRootSentinelTail);
+			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHead);
+			*(int*) (scene + 0xa8) = (*(int*) &d3_SceneRenderListTail);
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneObjectSentinel; n = *(char**) (n + 0x1f4)) {
 			d3_TraverseSceneObjects(scene, n, flags, cb);

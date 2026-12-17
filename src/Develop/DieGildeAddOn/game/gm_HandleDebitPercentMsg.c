@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_RandomMod(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
@@ -32,7 +36,6 @@ int gm_HandleDebitPercentMsg(void* noticeRequest)
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, r);
 	cm_RequestTransferCurrencyNoKill(*(int*) noticeRequest, -1, gm_ActiveTownIndex, r);
 	len = strlen(buf);
-	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,
-	    0x100 < len, 0x603, 0);
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < len, 0x603, 0);
 	return 0;
 }

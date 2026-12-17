@@ -27,16 +27,19 @@ char* txt_GetPackedStringEntry(char* entries, int index, char mode)
 		}
 		p++;
 		i++;
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (i == 4) {
 			alt = p;
-		} else if (i == 6 && *p != 0) {
+		}
+		else if (i == 6 && *p != 0) {
 			alt = p;
 		}
 	}
 	if (*p == 0) {
 		if (mode == 4) {
 			p = entries;
-		} else if (mode == 8) {
+		}
+		else if (mode == 8) {
 			p = alt;
 		}
 	}

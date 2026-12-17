@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdlib.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 
 extern __int64 gm_TargetPersonTypeMask;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(int*, char*, int, int);
@@ -36,7 +40,7 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 		memset(desc, 0, sizeof(desc));
 		memset(desc + 7, 0xff, 8 * sizeof(int));
 		io_FormatTextBuffer(name, 0x9c);
-		desc[2] = (*(int*)&gm_TargetPersonTypeMask);
+		desc[2] = (*(int*) &gm_TargetPersonTypeMask);
 		desc[0] = 1;
 		desc[1] = 0x400;
 		desc[4] = 6;
@@ -46,7 +50,8 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 			goto end;
 		}
 		ok = 1;
-	} else {
+	}
+	else {
 		obj = gm_LookupEntityRecordById(arg[1]);
 		if (obj == 0) {
 			goto end;
@@ -56,8 +61,9 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 	twice = gm_HasActiveSpecialObject(ent, 0x2c5) != 0;
 	n = 0;
 	for (i = 0; i < 29; i++) {
-		if (((GM_LAW_ENTRY*)gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*)gm_LawEntries)[i].comparison && ((GM_LAW_ENTRY*)gm_LawEntries)[i].value) {
-			list[n++] = ((GM_LAW_ENTRY*)gm_LawEntries)[i].id;
+		if (((GM_LAW_ENTRY*) gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*) gm_LawEntries)[i].comparison &&
+			((GM_LAW_ENTRY*) gm_LawEntries)[i].value) {
+			list[n++] = ((GM_LAW_ENTRY*) gm_LawEntries)[i].id;
 		}
 	}
 	if (n == 0) {
@@ -66,18 +72,38 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 		return 0;
 	}
 	r = rand() % n;
-	gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
-	    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
+	gm_TryRecordCrime(
+		list[r],
+		1,
+		((ENTITY_SLOT*) obj)->entity_id.s32,
+		*(int*) (ent + 4),
+		*(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1
+	);
 	r = rand() % n;
-	gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
-	    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
+	gm_TryRecordCrime(
+		list[r],
+		1,
+		((ENTITY_SLOT*) obj)->entity_id.s32,
+		*(int*) (ent + 4),
+		*(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1
+	);
 	if (twice) {
 		r = rand() % n;
-		gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
-		    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
+		gm_TryRecordCrime(
+			list[r],
+			1,
+			((ENTITY_SLOT*) obj)->entity_id.s32,
+			*(int*) (ent + 4),
+			*(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1
+		);
 		r = rand() % n;
-		gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
-		    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
+		gm_TryRecordCrime(
+			list[r],
+			1,
+			((ENTITY_SLOT*) obj)->entity_id.s32,
+			*(int*) (ent + 4),
+			*(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1
+		);
 	}
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xfff);

@@ -25,31 +25,27 @@ typedef struct {
 	unsigned short tile;
 	char pad_4[0x24 - 4];
 	int count;
-	int **lists;
+	int** lists;
 	int count2;
-	int *cells;
+	int* cells;
 	int size;
 } D2_SPRITE;
 
 typedef struct {
 	float u;
 	float v;
-	D2_TEX *tex;
+	D2_TEX* tex;
 } D2_SPRITE_CELL;
 
-void d2_SetQuadVertexColor(D2_QUAD *q, unsigned char r, unsigned char g,
-                          unsigned char b);
-int d2_QueueScaledQuad(int x, int y, char *sprite, float scale);
-D2_QUAD *d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
-                                 void *src);
-D2_QUAD *d2_QueueClippedTexturedQuad(float u, float v, int w, int h,
-                                 D2_TEX *tex, int x, int y);
+void d2_SetQuadVertexColor(D2_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
+int d2_QueueScaledQuad(int x, int y, char* sprite, float scale);
+D2_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, void* src);
+D2_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, D2_TEX* tex, int x, int y);
 
 /* ADDRESS: GOLDTL 0x0047bdd0 */
-int d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
-                         unsigned char r, unsigned char g, unsigned char b)
+int d2_DrawTintedSprite(int x, int y, D2_SPRITE* sprite, float scale, unsigned char r, unsigned char g, unsigned char b)
 {
-	D2_QUAD *q;
+	D2_QUAD* q;
 	int tile;
 	int whole;
 	int count;
@@ -59,50 +55,61 @@ int d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
 
 	count = sprite->count;
 	if (count == 1 && sprite->count2 == 1) {
-		q = (D2_QUAD *) d2_QueueScaledQuad(x, y, (char *) sprite, scale);
+		q = (D2_QUAD*) d2_QueueScaledQuad(x, y, (char*) sprite, scale);
 		if (q) {
 			d2_SetQuadVertexColor(q, r, g, b);
 			return (int) q;
 		}
-	} else {
+	}
+	else {
 		whole = sprite->size;
-		if (whole >= *(int *) ((char *) *sprite->lists + 4)) {
-			tile = *(int *) ((char *) *sprite->lists + 4);
+		if (whole >= *(int*) ((char*) *sprite->lists + 4)) {
+			tile = *(int*) ((char*) *sprite->lists + 4);
 			n = ((float) sprite->tile / (float) tile + 0.99f);
 			i = 0;
 			if (count > 0) {
 				do {
 					q = d2_QueueTexturedQuad(
-					    (i % n) * tile + x, (i / n) * tile + y, tile,
-					    tile, *(int *) ((char *) sprite->lists[i] + 0x20),
-					    0);
-					if (q)
+						(i % n) * tile + x,
+						(i / n) * tile + y,
+						tile,
+						tile,
+						*(int*) ((char*) sprite->lists[i] + 0x20),
+						0
+					);
+					if (q) {
 						d2_SetQuadVertexColor(q, r, g, b);
+					}
 					i++;
 				} while (i < sprite->count);
 				return (int) q;
 			}
 			goto ret_y;
-		} else {
+		}
+		else {
 			n = ((float) sprite->tile / (float) whole + 0.99f);
 			i = 0;
 			if (sprite->count2 > 0) {
 				off = 0;
 				do {
 					q = d2_QueueClippedTexturedQuad(
-					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->u,
-					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->v,
-					    sprite->size, sprite->size,
-					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->tex,
-					    (i % n) * sprite->size + x,
-					    (i / n) * sprite->size + y);
-					if (q)
+						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->u,
+						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->v,
+						sprite->size,
+						sprite->size,
+						((D2_SPRITE_CELL*) ((char*) sprite->cells + off))->tex,
+						(i % n) * sprite->size + x,
+						(i / n) * sprite->size + y
+					);
+					if (q) {
 						d2_SetQuadVertexColor(q, r, g, b);
+					}
 					i++;
 					off += 0xc;
 				} while (i < sprite->count2);
-			} else {
-ret_y:
+			}
+			else {
+			ret_y:
 				return y;
 			}
 		}

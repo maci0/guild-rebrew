@@ -9,8 +9,10 @@ struct OWNER_406e70 {
 	unsigned char f8c;
 };
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x004062d0 */
 /* ADDRESS: GOLDTL 0x00406e70 */
@@ -31,7 +33,8 @@ void ch_ExecuteAttachAnimation(char* task)
 			owner->f70->f6d |= 0x10;
 			return;
 		}
-	} else {
+	}
+	else {
 		ani = owner->f70;
 		if (ani == 0 || (ani->f6d & 0x20) == 0) {
 			return;

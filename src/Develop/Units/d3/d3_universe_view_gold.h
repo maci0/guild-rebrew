@@ -6,38 +6,38 @@
 #pragma pack(push, 1)
 /* SIZE 0x3e0 */
 typedef struct D3_UNIVERSE_VIEW_GOLD {
-    unsigned char pad_0[0x80]; /* +0x000 */
-    char *f_80; /* +0x080 */
-    char *f_84; /* +0x084 */
-    char *f_88; /* +0x088 */
-    int f_8c; /* +0x08c */
-    int f_90; /* +0x090 */
-    float f_94; /* +0x094 */
-    int f_98; /* +0x098 */
-    int f_9c; /* +0x09c */
-    int f_a0; /* +0x0a0 */
-    void *f_a4; /* +0x0a4 */
-    void *f_a8; /* +0x0a8 */
-    int f_ac; /* +0x0ac */
-    int f_b0; /* +0x0b0 */
-    int f_b4; /* +0x0b4 */
-    int f_b8; /* +0x0b8 */
-    float f_bc; /* +0x0bc */
-    float f_c0; /* +0x0c0 */
-    float f_c4; /* +0x0c4 */
-    int f_c8; /* +0x0c8 */
-    int f_cc; /* +0x0cc */
-    int f_d0; /* +0x0d0 */
-    int f_d4; /* +0x0d4 */
-    int f_d8; /* +0x0d8 */
-    int f_dc; /* +0x0dc */
-    unsigned char pad_e0[0x2ec]; /* +0x0e0 */
-    int f_3cc; /* +0x3cc */
-    int f_3d0; /* +0x3d0 */
-    unsigned char pad_3d4[0x4]; /* +0x3d4 */
-    int f_3d8; /* +0x3d8 */
-    char f_3dc; /* +0x3dc */
-    unsigned char pad_3dd[0x3]; /* +0x3dd */
+	unsigned char pad_0[0x80];   /* +0x000 */
+	char* f_80;                  /* +0x080 */
+	char* f_84;                  /* +0x084 */
+	char* f_88;                  /* +0x088 */
+	int f_8c;                    /* +0x08c */
+	int f_90;                    /* +0x090 */
+	float f_94;                  /* +0x094 */
+	int f_98;                    /* +0x098 */
+	int f_9c;                    /* +0x09c */
+	int f_a0;                    /* +0x0a0 */
+	void* f_a4;                  /* +0x0a4 */
+	void* f_a8;                  /* +0x0a8 */
+	int f_ac;                    /* +0x0ac */
+	int f_b0;                    /* +0x0b0 */
+	int f_b4;                    /* +0x0b4 */
+	int f_b8;                    /* +0x0b8 */
+	float f_bc;                  /* +0x0bc */
+	float f_c0;                  /* +0x0c0 */
+	float f_c4;                  /* +0x0c4 */
+	int f_c8;                    /* +0x0c8 */
+	int f_cc;                    /* +0x0cc */
+	int f_d0;                    /* +0x0d0 */
+	int f_d4;                    /* +0x0d4 */
+	int f_d8;                    /* +0x0d8 */
+	int f_dc;                    /* +0x0dc */
+	unsigned char pad_e0[0x2ec]; /* +0x0e0 */
+	int f_3cc;                   /* +0x3cc */
+	int f_3d0;                   /* +0x3d0 */
+	unsigned char pad_3d4[0x4];  /* +0x3d4 */
+	int f_3d8;                   /* +0x3d8 */
+	char f_3dc;                  /* +0x3dc */
+	unsigned char pad_3dd[0x3];  /* +0x3dd */
 } D3_UNIVERSE_VIEW_GOLD;
 #pragma pack(pop)
 

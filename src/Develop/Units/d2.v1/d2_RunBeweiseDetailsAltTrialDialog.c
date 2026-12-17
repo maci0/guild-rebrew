@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <string.h>
+/* clang-format on */
 #pragma intrinsic(memset)
 
 /* Preserves declaration order required for the native instruction sequence. */
@@ -14,14 +16,18 @@ typedef struct {
 	int pad[4];
 } D2_ALT_TRIAL_CRIME_KIND;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern D2_ALT_TRIAL_CRIME_KIND g_14aa314[];
 extern char str_privillegien_Beweise_Details[];
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int d2_CurrentElementId;
 
 int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
@@ -33,8 +39,10 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowWrappedText(int, int, int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
@@ -63,7 +71,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	if (*subject == 0xffff) {
 		return 0;
 	}
-	n = gs_CollectEvidenceIndicesForTarget(((ENTITY_SLOT*)subject)->entity_id.s32, list, *viewer);
+	n = gs_CollectEvidenceIndicesForTarget(((ENTITY_SLOT*) subject)->entity_id.s32, list, *viewer);
 	if (n < 1) {
 		return 0;
 	}

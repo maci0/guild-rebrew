@@ -1,15 +1,17 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 
 #include <string.h>
-
+/* clang-format on */
 
 /* SIZE 0xe */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -26,9 +28,11 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 void io_FormatTextBuffer(void*, int, ...);
@@ -54,7 +58,8 @@ int d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int 
 		pkt.name = (*&gm_GameTime);
 		if (entry != 0) {
 			pkt.x60 = entry->entity_id.s32;
-		} else {
+		}
+		else {
 			pkt.x60 = -1;
 		}
 		pkt.x58 = ((ENTITY_SLOT*) worker)->entity_id.s32;

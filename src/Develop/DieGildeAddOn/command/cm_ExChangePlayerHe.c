@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 /* Literal: invalid sp id message for ReportClientMessage. */
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];

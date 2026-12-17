@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef Pt5d36_99ec2c Pt5d36;
 /* SIZE 0x14 */
 
@@ -8,7 +10,9 @@ typedef struct {
 /* SIZE 0x28 */
 
 extern Pt5d36_99ec2c g_99ec2c[16];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d2_DrawLine(int, int, int, int, int, int, int);
 
@@ -55,6 +59,14 @@ int d2_DrawHistoryGraph(Arg5d36 s, int w, int h)
 		d2_DrawLine(x0, (by - g_99ec2c[i].v * sy), x1, (by - g_99ec2c[i + 1].v * sy), 0x33, 0x33, 0x33);
 		x0 = x1;
 	}
-	d2_DrawLine(step * 15 + 0x2d, (int) (by - g_99ec2c[15].v * sy), step * 16 + 0x2d, (by - gm_CityPopulation * sy), 0x33, 0x33, 0x33);
+	d2_DrawLine(
+		step * 15 + 0x2d,
+		(int) (by - g_99ec2c[15].v * sy),
+		step * 16 + 0x2d,
+		(by - gm_CityPopulation * sy),
+		0x33,
+		0x33,
+		0x33
+	);
 	return m;
 }

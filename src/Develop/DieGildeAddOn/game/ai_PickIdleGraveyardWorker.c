@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -11,7 +13,6 @@ typedef struct Ent {
 	char pad181[0x21c - 0x181];
 } Ent;
 /* SIZE 0x21c */
-
 
 unsigned short gm_RandomMod(int n);
 
@@ -28,13 +29,15 @@ Ent* ai_PickIdleGraveyardWorker(int owner)
 		if (n >= 8) {
 			break;
 		}
-		if (((Ent*)gm_EntitySlotTable)[i].id != 0xffff && ((Ent*)gm_EntitySlotTable)[i].kind == 0x14 && ((Ent*)gm_EntitySlotTable)[i].owner == owner && ((Ent*)gm_EntitySlotTable)[i].age > 0
-		    && ((Ent*)gm_EntitySlotTable)[i].task != 0x88 && ((Ent*)gm_EntitySlotTable)[i].task != 0x90 && ((Ent*)gm_EntitySlotTable)[i].task != 0x89 && ((Ent*)gm_EntitySlotTable)[i].task != 0x8a) {
+		if (((Ent*) gm_EntitySlotTable)[i].id != 0xffff && ((Ent*) gm_EntitySlotTable)[i].kind == 0x14 &&
+			((Ent*) gm_EntitySlotTable)[i].owner == owner && ((Ent*) gm_EntitySlotTable)[i].age > 0 &&
+			((Ent*) gm_EntitySlotTable)[i].task != 0x88 && ((Ent*) gm_EntitySlotTable)[i].task != 0x90 &&
+			((Ent*) gm_EntitySlotTable)[i].task != 0x89 && ((Ent*) gm_EntitySlotTable)[i].task != 0x8a) {
 			list[n++] = i;
 		}
 	}
 	if (n < 2) {
 		return 0;
 	}
-	return &((Ent*)gm_EntitySlotTable)[list[gm_RandomMod(n)]];
+	return &((Ent*) gm_EntitySlotTable)[list[gm_RandomMod(n)]];
 }

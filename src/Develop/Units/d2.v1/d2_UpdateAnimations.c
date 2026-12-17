@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_shape_bank.h"
+/* clang-format on */
 extern volatile int tb_AnimationTicks;
 extern int d2_AnimLastTick;
 
@@ -49,7 +51,7 @@ void d2_UpdateAnimations(void)
 		}
 		p[1] += (char) delta;
 		frames = obj + *(int*) (obj + 0x3e);
-		frame_count = &((D2_SHAPE_BANK*)obj)->f_43;
+		frame_count = &((D2_SHAPE_BANK*) obj)->f_43;
 		if ((unsigned char) p[1] <= (unsigned char) frames[*(signed char*) p * 8 + 1]) {
 			continue;
 		}
@@ -93,7 +95,8 @@ void d2_UpdateAnimations(void)
 				d2_FreeAnimationSlot(index);
 			}
 			flag = 0;
-		} else if (flag != 0) {
+		}
+		else if (flag != 0) {
 			*(unsigned short*) (p + 2) = (unsigned char) frames[c * 8];
 		}
 	}
@@ -160,7 +163,8 @@ void d2_UpdateAnimations(void)
 				d2_ClearAnimationSlot(index);
 			}
 			ebp = 0;
-		} else if (ebp != 0) {
+		}
+		else if (ebp != 0) {
 			d2_AnimationSlots[index].cur = d2_AnimationSlots[index].frame;
 		}
 		obj = d2_AnimationSlots[index].obj;

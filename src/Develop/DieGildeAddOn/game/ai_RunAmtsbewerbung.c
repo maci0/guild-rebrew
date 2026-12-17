@@ -1,6 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
-
+/* clang-format on */
 
 int amt_ApplyForOffice(int, int);
 

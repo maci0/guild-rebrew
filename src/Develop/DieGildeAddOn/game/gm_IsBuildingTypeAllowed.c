@@ -1,15 +1,19 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 typedef struct Loc {
-	unsigned char kind;      /* 0x000 */
+	unsigned char kind; /* 0x000 */
 	char pad1[0x0c];
-	unsigned char xd;        /* 0x00d */
-	char pad_e[0x158];       /* 0x00e..0x165 */
-	unsigned char x166;      /* 0x166 */
-	char pad167[0xbc];       /* 0x167..0x222 */
-	unsigned char list[6];   /* 0x223 */
-	char pad229[0x24];       /* 0x229..0x24c */
+	unsigned char xd;      /* 0x00d */
+	char pad_e[0x158];     /* 0x00e..0x165 */
+	unsigned char x166;    /* 0x166 */
+	char pad167[0xbc];     /* 0x167..0x222 */
+	unsigned char list[6]; /* 0x223 */
+	char pad229[0x24];     /* 0x229..0x24c */
 } Loc;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif

@@ -12,9 +12,11 @@
 #define OBJEKT_SCENE_STRIDE 0x3dc
 #endif
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern unsigned int d3_LastSceneScriptTick;
 void init_LoadObjektScene(int);
 void d3_SelectSceneContext(int, int);
@@ -65,23 +67,23 @@ void d2_EnterObjektInterior(void* objMessage)
 	save[6] = *(int*) &d3_CameraTargetRotZ;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
-	v1 = *(char*) (*(unsigned short*) objMessage + (unsigned long)&init_SceneContextIndices);
+	v1 = *(char*) (*(unsigned short*) objMessage + (unsigned long) &init_SceneContextIndices);
 	if (v1 != (char) 0xfe) {
 		if (v1 == (char) 0xff || *(char*) ((int) v1 * OBJEKT_SCENE_STRIDE + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
 			d2_SuppressOverlay = 1;
 			init_LoadObjektScene(*(unsigned short*) objMessage);
 			d2_SuppressOverlay = 0;
 		}
-		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*)objMessage;
-		d3_SelectSceneContext(*(char*) (*(unsigned short*)objMessage + (unsigned long)&init_SceneContextIndices), 0);
+		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*) objMessage;
+		d3_SelectSceneContext(*(char*) (*(unsigned short*) objMessage + (unsigned long) &init_SceneContextIndices), 0);
 		d3_InitUniverse(3);
-		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*)objMessage);
+		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*) objMessage);
 		d3_SetupInteriorScene(*(void**) &d2_InteriorBuilding, objMessage);
 		if (*(void**) &d3_ActiveScene != 0) {
 			t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 			if (t != 0 && *(void**) ((char*) t + 0x210) != 0) {
-				((void (*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x210))
-					(*(void**) &d3_ActiveScene, 4, (char*) t + 0x214, 0);
+				((void (*)(void*, int, void*, void*)) *
+				 (void**) ((char*) t + 0x210))(*(void**) &d3_ActiveScene, 4, (char*) t + 0x214, 0);
 			}
 		}
 		sub = *&evt_LastGfxScriptId;
@@ -99,7 +101,7 @@ void d2_EnterObjektInterior(void* objMessage)
 		d3_CameraVerticalStep = 0;
 	}
 	*(char*) &d3snd_AmbientEnabled = 0;
-	switch (*(unsigned short*)objMessage) {
+	switch (*(unsigned short*) objMessage) {
 	case 0x2d:
 		d2_RunWorkshopBookHud(*(void**) &d2_InteriorBuilding);
 		break;
@@ -159,8 +161,8 @@ void d2_EnterObjektInterior(void* objMessage)
 	if (*(void**) &d3_ActiveScene != 0) {
 		t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 		if (t != 0 && *(void**) ((char*) t + 0x294) != 0) {
-			((void (*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x294))
-				(*(void**) &d3_ActiveScene, 5, (char*) t + 0x298, 0);
+			((void (*)(void*, int, void*, void*)) *
+			 (void**) ((char*) t + 0x294))(*(void**) &d3_ActiveScene, 5, (char*) t + 0x298, 0);
 		}
 	}
 	if (*&evt_LastGfxScriptId != -1) {
@@ -172,7 +174,8 @@ void d2_EnterObjektInterior(void* objMessage)
 	*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = 0xfd;
 	*&evt_ActiveContextId = 0;
 	ch_RenderSceneId = *(int*) (*(int*) &d2_InteriorBuilding + 1);
-	ch_RenderSectorId = *(int*) ((char*) gm_QueryEntities(*(int*) (*(int*) &d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd) + 2);
+	ch_RenderSectorId =
+		*(int*) ((char*) gm_QueryEntities(*(int*) (*(int*) &d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd) + 2);
 	main_BaseFrameLoopDepth = main_FrameLoopDepth;
 	d3_CameraVerticalStep = saved68c;
 	*(int*) &d3_SavedCameraPos = save[0];

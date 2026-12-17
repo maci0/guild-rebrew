@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+/* clang-format on */
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x10];
 	int x10;
 	int x14;
@@ -12,19 +13,25 @@ typedef struct
 } Item;
 /* SIZE 0x38 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern int d2_OfficeTitleText;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #define OFFICE_WINDOWS d2_Windows
-#define OFFICE_TITLE (*(int*)0x0143fc68)
+#define OFFICE_TITLE (*(int*) 0x0143fc68)
 #define OFFICE_NAMES amt_OfficeNames
 #else
-#define OFFICE_WINDOWS ((D2_WIN*)d2_Windows)
+#define OFFICE_WINDOWS ((D2_WIN*) d2_Windows)
 #define OFFICE_TITLE d2_OfficeTitleText
 #define OFFICE_NAMES amt_OfficeNames
 #endif
@@ -67,8 +74,8 @@ int d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm
 	d2_Windows[d2_CurrentWindowId].scroll = y;
 	d2_Windows[d2_CurrentWindowId].step = 0x70;
 #else
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 #endif
 	return 1;
 }

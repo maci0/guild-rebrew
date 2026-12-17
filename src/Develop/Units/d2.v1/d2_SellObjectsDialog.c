@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-
+/* clang-format on */
 
 float eval_ObjektPreis2Credits(int, char);
 void io_FormatTextBuffer(char*, int, ...);
@@ -48,6 +49,11 @@ void d2_SellObjectsDialog(int n, char** items)
 		for (i = 0; i < n; i++) {
 			gm_RemoveClientEntityLink(items[i]);
 		}
-		cm_RequestMoveCredits((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, -1, (*(char*)&gm_ActiveTownIndex), price);
+		cm_RequestMoveCredits(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id,
+			-1,
+			(*(char*) &gm_ActiveTownIndex),
+			price
+		);
 	}
 }

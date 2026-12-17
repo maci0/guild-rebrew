@@ -21,7 +21,6 @@ void ch_Updatelowpoly(char* obj);
 
 int ch_MoveCharacter2Universe(char* obj, void* universe);
 
-
 /* Reconstructed model byte view and floating-point position contracts. */
 int ch_CreateMesh(char* model, char* resource, float* position);
 char* ch_CreateAtPosition(char* resource, float* position);

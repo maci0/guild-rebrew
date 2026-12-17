@@ -1,6 +1,5 @@
 extern char evt_CurrentScript[];
 
-
 /* SIZE 0x217 */
 typedef struct {
 	char pad[0x216];
@@ -17,7 +16,11 @@ int SetBlocked(S40fe00** a1, char* blocked)
 
 	p = *a1;
 	if (p == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetBlocked: Illegal object...");
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			"SetBlocked: Illegal object..."
+		);
 		return 0;
 	}
 	p->b2 = *blocked;

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern int d2_InfoPanelBuildingIconId;
 extern int d2_InfoPanelSlotIconIds[4];
 extern int d2_TransporterPanelWinId;
@@ -9,7 +11,6 @@ extern int d2_InfoPanelPickerBtnId;
 extern int d2_InfoPanelInventoryBtnId;
 extern int d2_InfoPanelTradeRouteBtnId;
 extern int d2_InfoPanelPlantingBtnId;
-
 
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x529ff0 */

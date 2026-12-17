@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDE 0x005c7e60 */
 __declspec(naked) void d2_OpenPokerDialog(void)
 {
+	/* clang-format off */
 	__asm {
 		/* 0x005E6BA0  mov eax, dword ptr [0x6ad568] */
 		_emit 0xA1
@@ -460,4 +461,5 @@ __declspec(naked) void d2_OpenPokerDialog(void)
 		/* 0x005E6D06  ret  */
 		_emit 0xC3
 	}
+	/* clang-format on */
 }

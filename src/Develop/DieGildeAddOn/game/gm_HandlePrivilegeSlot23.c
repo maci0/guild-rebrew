@@ -1,12 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern void io_FormatTextBuffer(char *buf, int id, ...);
+/* clang-format on */
+extern void io_FormatTextBuffer(char* buf, int id, ...);
 
 /* ADDRESS: GOLD 0x004f6270 */
 /* ADDRESS: GOLDTL 0x004f8660 */
 /* ADDRESS: GOLDDE 0x004e4440 */
-int gm_HandlePrivilegeSlot23(char *obj, int *msg)
+int gm_HandlePrivilegeSlot23(char* obj, int* msg)
 {
 	if (*msg != 3 && *msg != 1) {
 		return 1;
@@ -23,7 +25,7 @@ int gm_HandlePrivilegeSlot23(char *obj, int *msg)
 		return 2;
 	}
 	if (*msg == 1 && obj[2] == 6) {
-		io_FormatTextBuffer((char *) msg + 0x14, (int) &str_fmt_s, 0x1da3);
+		io_FormatTextBuffer((char*) msg + 0x14, (int) &str_fmt_s, 0x1da3);
 	}
 	return 2;
 }

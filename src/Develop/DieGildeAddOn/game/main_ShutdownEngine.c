@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 void main_SetScreensaverActive(int v);
 
 /* ADDRESS: GOLDTL 0x00538220 */
@@ -10,9 +12,11 @@ void main_ShutdownEngine(void)
 	main_ShutdownSubsystems();
 	main_ShutdownClientSubsystems();
 	main_DestroyGameWindow();
-	if (*(int*) &main_IsWindowsNT != 0)
+	if (*(int*) &main_IsWindowsNT != 0) {
 		return;
-	if (*(int*) &main_ScreensaverWasActive == 0)
+	}
+	if (*(int*) &main_ScreensaverWasActive == 0) {
 		return;
+	}
 	main_SetScreensaverActive(1);
 }

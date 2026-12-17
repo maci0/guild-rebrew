@@ -1,10 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 extern int* d2_TutorialState;
-
 
 /* ADDRESS: GOLDDE 0x005657e0 */
 int d2_CheckTutCh3Cat0aBuildGate(int* m)
@@ -14,7 +14,7 @@ int d2_CheckTutCh3Cat0aBuildGate(int* m)
 		return 1;
 	}
 	if (d2_TutorialState[14] >= 1 && m[1] != 0 && m[0] == 0x24) {
-		if (((char) ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) m[1]].category) == 0xa) {
+		if (((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) m[1]].category) == 0xa) {
 			d2_TutorialState[14] = 2;
 			return 1;
 		}

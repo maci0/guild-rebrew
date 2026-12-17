@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef int (__stdcall* D2_COM_RELEASE_FN)(void*);
+/* clang-format on */
+typedef int(__stdcall* D2_COM_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
 

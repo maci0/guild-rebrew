@@ -3,12 +3,14 @@
  * tries the current goods record, then walks the building table in random
  * order looking for a producer that can start.
  */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <stdio.h>
 #include <string.h>
+/* clang-format on */
 typedef struct {
 	char pad0[0x16c];
 	int x16c; /* +0x16c: shared building state */
@@ -17,8 +19,10 @@ typedef struct {
 	int pad1b8;
 	unsigned short id; /* +0x1bc: current goods record id */
 } Bld;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
+/* clang-format on */
 
 typedef struct {
 	char pad0[0x1c];
@@ -43,7 +47,9 @@ extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 extern int ai_ResourceCount;        /* ware count */
 extern int ai_ProductionGoodsCount; /* building count */
 extern LightState ai_MeisterDebugState;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -67,7 +73,9 @@ int gm_eval_SlotVoll(int, int, int);
 unsigned short gm_RandomMod(unsigned short);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(Bld*, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void ai_CancelBlockedActions(Bld*, int);
 void ai_DispatchMeisterAction(Req*);
 void ai_MeisterCollectTrans(Bld*);

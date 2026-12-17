@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 char* gm_LookupEntityRecordById(int);
 float gm_GetEntityAge(int);
 int gm_CalcPersonWealth(unsigned short);

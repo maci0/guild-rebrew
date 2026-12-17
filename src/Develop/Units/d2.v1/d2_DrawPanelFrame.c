@@ -1,9 +1,11 @@
 /* SIZE 0x3cc */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 
 void d2_AddElementToWindow(int, int, int, int);
@@ -16,26 +18,30 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 	d2_AddElementToWindow(0x257, 9, 0x520, wnd);
 	if (icon != 0) {
 		d2_AddElementToWindow(0xb, 9, icon, wnd);
-	} else {
-		p = ((unsigned char*)d2_VisitedBuilding);
+	}
+	else {
+		p = ((unsigned char*) d2_VisitedBuilding);
 		if (p == 0) {
 			p = d2_InteriorBuilding;
 		}
 		if (p == 0) {
 			d2_AddElementToWindow(0xb, 9, 0x520, wnd);
-		} else {
+		}
+		else {
 			d2_AddElementToWindow(0xb, 9, *p + 0x427, wnd);
 		}
 	}
-	p = ((unsigned char*)d2_VisitedBuilding);
+	p = ((unsigned char*) d2_VisitedBuilding);
 	if (p == 0) {
 		p = d2_InteriorBuilding;
 	}
 	if (p == 0) {
 		d2_AddElementToWindow(0x257, 9, 0x444, wnd);
-	} else if (page != 0x73b) {
+	}
+	else if (page != 0x73b) {
 		d2_AddElementToWindow(0x257, 9, *p + 0x427, wnd);
-	} else {
+	}
+	else {
 		d2_AddElementToWindow(0x1eb, 9, 0x520, wnd);
 		d2_AddElementToWindow(0x1eb, 9, *p + 0x427, wnd);
 	}
@@ -44,14 +50,15 @@ void d2_DrawPanelFrame(int wnd, int page, int icon)
 		d2_AddElementToWindow(0, 0x190, page + 1, wnd);
 		d2_AddElementToWindow(0, 0x4d, page + 2, wnd);
 		d2_AddElementToWindow(0x247, 0x4d, page + 3, wnd);
-	} else {
+	}
+	else {
 		d2_AddElementToWindow(0, 0, 0x73b, wnd);
 		d2_AddElementToWindow(0, 0x43, 0x73d, wnd);
 		d2_AddElementToWindow(0x1f7, 0x43, 0x73e, wnd);
 		d2_AddElementToWindow(0, 0x1a8, 0x73c, wnd);
 	}
-	((int*) ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8)[0] = 0x18;
-	((int*) ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8)[1] = 0x18;
-	((int*) ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8)[2] = 0x18;
-	((int*) ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8)[3] = 0x18;
+	((int*) ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8)[0] = 0x18;
+	((int*) ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8)[1] = 0x18;
+	((int*) ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8)[2] = 0x18;
+	((int*) ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8)[3] = 0x18;
 }

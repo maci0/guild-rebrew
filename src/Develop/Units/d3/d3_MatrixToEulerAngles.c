@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004475b0 */
 void d3_MatrixToEulerAngles(float* m, float* e)
@@ -10,7 +12,8 @@ void d3_MatrixToEulerAngles(float* m, float* e)
 		e[0] = (atan2(m[9], m[10]));
 		e[1] = (atan2(-m[8], c));
 		e[2] = (atan2(m[4], m[0]));
-	} else {
+	}
+	else {
 		e[0] = (atan2(-m[6], m[5]));
 		e[1] = (atan2(-m[8], c));
 		e[2] = 0.0f;

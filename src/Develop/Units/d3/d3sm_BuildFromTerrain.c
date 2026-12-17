@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDE 0x0044f460 */
@@ -69,14 +71,15 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				sum = 0;
 				for (yy = y0; yy < endy; yy++) {
 					for (xx = x0; xx < endx; xx++) {
-						sum += (int) (((float) ((unsigned char*) text[4])[yy * width + xx]
-						    * *(float*) ((char*) text + 0x84)
-						    + *(float*) ((char*) text + 0x54)
-						    - *(float*) (fmt + 1)) * ratio);
+						sum += (int) (((float) ((unsigned char*) text[4])[yy * width + xx] *
+										   *(float*) ((char*) text + 0x84) +
+									   *(float*) ((char*) text + 0x54) - *(float*) (fmt + 1)) *
+									  ratio);
 					}
 				}
 				((unsigned char*) fmt[10])[outrow + r] = (sum / div);
 				/* Reviewed native histogram fill at 0x45a4de-0x45a4fe. */
+				/* clang-format off */
 				__asm {
 					mov edi, fill
 					mov ebx, cells
@@ -94,7 +97,9 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 					add ecx, ebx
 					rep stosb
 				}
-				for (yy = y0; yy < endy; yy++) {
+				/* clang-format on */
+				for (yy = y0; yy < endy; yy++)
+				{
 					for (xx = x0; xx < endx; xx++) {
 						widths[d3sm_GetCellMaterial(xx, yy, text)]++;
 					}
@@ -122,11 +127,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 	for (y = 0; y < width; y++) {
 		for (x = 0; x < width; x++) {
 			dst = outrow + x * lines;
-			((unsigned char*) fmt[10])[dst] = (int)
-			    (((float) ((unsigned char*) text[4])[srcrow + x]
-			    * *(float*) ((char*) text + 0x84)
-			    + *(float*) ((char*) text + 0x54)
-			    - *(float*) (fmt + 1)) * ratio);
+			((unsigned char*) fmt[10])[dst] =
+				(int) (((float) ((unsigned char*) text[4])[srcrow + x] * *(float*) ((char*) text + 0x84) +
+						*(float*) ((char*) text + 0x54) - *(float*) (fmt + 1)) *
+					   ratio);
 			*(int*) ((char*) fmt[9] + dst * 0x1c) = d3sm_GetCellMaterial(x, y, text);
 		}
 		srcrow += width;
@@ -150,9 +154,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				avg = (int) (a + b + c + d) / 4;
 				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + b)) / 5U);
 				dst = (y0 + half) * count + x0;
-				((unsigned char*) fmt[10])[dst] = ((avg + 2U *
-				    ((unsigned int) ((unsigned char*) fmt[10])[row_b + x0]
-				    + (unsigned int) ((unsigned char*) fmt[10])[src])) / 5U);
+				((unsigned char*) fmt[10])[dst] =
+					((avg + 2U * ((unsigned int) ((unsigned char*) fmt[10])[row_b + x0] +
+								  (unsigned int) ((unsigned char*) fmt[10])[src])) /
+					 5U);
 				((unsigned char*) fmt[10])[dst + half] = avg;
 				*(int*) ((char*) fmt[9] + (src + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
 				*(int*) ((char*) fmt[9] + dst * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);

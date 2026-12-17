@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+/* clang-format on */
 
 /* shortcut: native views remain until Gold storage ownership is bound. */
 #define d3_SKY_VIEWPORT ((int*) 0xfc2930)
@@ -17,8 +19,8 @@ void d3_ResetSkyDomeVertices(register char* sky, char flags)
 	int viewport_width, viewport_height;
 	int row, column;
 	int sample;
-	float(*dome_samples)[4];
-	float(*vertices)[8];
+	float (*dome_samples)[4];
+	float (*vertices)[8];
 
 	if (sky == 0) {
 		return;
@@ -32,8 +34,8 @@ void d3_ResetSkyDomeVertices(register char* sky, char flags)
 	viewport_height = d3_SKY_VIEWPORT[3] - d3_SKY_VIEWPORT[1];
 	column_step = (float) viewport_width * 0.14285715f;
 	row_step = (float) viewport_height * 0.2f;
-	vertices = (float(*)[8]) sky;
-	dome_samples = (float(*)[4])(sky + 0x600);
+	vertices = (float (*)[8]) sky;
+	dome_samples = (float (*)[4])(sky + 0x600);
 	screen_y = d3_SKY_VIEWPORT[1];
 	for (row = 0; row < 6; row++) {
 		row_fraction = (float) row * 0.2f;

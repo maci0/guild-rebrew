@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	unsigned int x8;

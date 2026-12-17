@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int sv_ClickedObjekt;
 extern int g_14ab9d0;
 extern char str_ob_KERKERPLAN[];
@@ -40,7 +44,7 @@ void d2_PauseGameLoop(void)
 	flags = (main_LoopFlags & ~0x2000) | 0x100000;
 	tb_TimerPaused = 1;
 	d2_ShowStatusBanner(str_Pause);
-	(*(unsigned char*)&gm_InWorldHud) = 0;
+	(*(unsigned char*) &gm_InWorldHud) = 0;
 	while (main_RunFrameLoop(0, flags) != 0) {
 		if (io_LastKeyScancode == 0x39) {
 			break;
@@ -48,5 +52,5 @@ void d2_PauseGameLoop(void)
 	}
 	d2_ShowStatusBanner(str_empty);
 	tb_TimerPaused = 0;
-	(*(unsigned char*)&gm_InWorldHud) = 1;
+	(*(unsigned char*) &gm_InWorldHud) = 1;
 }

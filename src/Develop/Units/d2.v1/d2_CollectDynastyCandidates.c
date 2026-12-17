@@ -1,40 +1,42 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 extern unsigned char g_entity_base[];
 
 /* One 0x21c-byte record of the 0x7f4ca0 entity table. Only the fields this
  * body reads are named; the rest stays padding. */
 typedef struct Ent {
-	unsigned short id;        /* 0x00 */
-	unsigned char kind;       /* 0x02 */
-	char pad3;                /* 0x03 */
-	int key;                  /* 0x04 */
-	char pad8;                /* 0x08 */
-	unsigned char b9;         /* 0x09 */
+	unsigned short id;  /* 0x00 */
+	unsigned char kind; /* 0x02 */
+	char pad3;          /* 0x03 */
+	int key;            /* 0x04 */
+	char pad8;          /* 0x08 */
+	unsigned char b9;   /* 0x09 */
 	char padA[0x50 - 0xa];
-	unsigned short w50;       /* 0x50 */
+	unsigned short w50; /* 0x50 */
 	char pad52[0x58 - 0x52];
-	unsigned char b58;        /* 0x58 */
+	unsigned char b58; /* 0x58 */
 	char pad59[0x5c - 0x59];
-	int sel[8];               /* 0x5c */
+	int sel[8]; /* 0x5c */
 	char pad7c[0x21c - 0x7c];
 } Ent;
 /* SIZE 0x21c */
 
 /* One 0x38-byte result row. */
 typedef struct Row {
-	Ent* ent;                 /* 0x00 */
+	Ent* ent; /* 0x00 */
 	char pad4[0x2c - 4];
-	int cls;                  /* 0x2c */
-	int val;                  /* 0x30 */
-	char pad34[4];            /* 0x34 */
+	int cls;       /* 0x2c */
+	int val;       /* 0x30 */
+	char pad34[4]; /* 0x34 */
 } Row;
 /* SIZE 0x38 */
 
 /* Iterator node returned by he_StartHandlungSearch / he_fn_Handlung. */
 typedef struct Node {
 	char pad0[0xac];
-	int keyac;                /* 0xac */
-	int b0;                   /* 0xb0 */
+	int keyac; /* 0xac */
+	int b0;    /* 0xb0 */
 } Node;
 /* SIZE 0xb4 */
 
@@ -45,7 +47,6 @@ Node* he_fn_Handlung(void);
 Node* he_StartHandlungSearch(int, int, int);
 
 extern unsigned char g_slot_table[];
-
 
 #define DYNASTY_TABLE g_slot_table
 #define DYNASTY_TABLE_END g_entity_base

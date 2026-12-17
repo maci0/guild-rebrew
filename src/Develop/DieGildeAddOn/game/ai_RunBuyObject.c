@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -12,7 +14,6 @@ typedef struct Msg {
 	float f;
 } Msg;
 /* SIZE 0x18 */
-
 
 char* gm_FindRecordById(int);
 char* gm_SearchTable67(int);
@@ -38,13 +39,15 @@ int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 			return 0;
 		}
 		id = *(int*) (r + 2);
-	} else if (ev->type == 4) {
+	}
+	else if (ev->type == 4) {
 		r = gm_SearchTable67(ev->a);
 		if (r == 0) {
 			return 0;
 		}
 		id = *(int*) (r + 1);
-	} else if (ev->type == 7) {
+	}
+	else if (ev->type == 7) {
 		r = gm_LookupEntityRecordById(ev->a);
 		if (r == 0) {
 			return 0;

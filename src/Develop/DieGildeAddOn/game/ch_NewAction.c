@@ -1,10 +1,11 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0040afa0 */
 CH_ACTION* ch_NewAction(char* e)
@@ -20,7 +21,8 @@ CH_ACTION* ch_NewAction(char* e)
 	memset(t, 0, sizeof(CH_ACTION));
 	if (*(CH_ACTION**) (e + 0x128) == 0) {
 		*(CH_ACTION**) (e + 0x128) = t;
-	} else {
+	}
+	else {
 		p = *(CH_ACTION**) (e + 0x128);
 		while (p->naechste != 0) {
 			p = p->naechste;

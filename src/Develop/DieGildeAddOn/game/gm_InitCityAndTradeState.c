@@ -1,9 +1,12 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <windows.h>
+/* clang-format on */
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -26,8 +29,10 @@ typedef struct {
 } Player;
 #pragma pack(pop)
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 extern int gm_TradeRouteInitGateFlag;
 
 extern unsigned char gm_PlayerCount;
@@ -54,14 +59,14 @@ int gm_InitCityAndTradeState(int variant)
 	gm_InitCityOfficialsAndCitizens(0);
 	if (gm_TradeRouteInitGateFlag != 0) {
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6) {
 				gm_InitCivicBuildings(i);
 				break;
 			}
 		}
 	}
 	k = variant;
-	if (((Variant*)gm_TownTable)[k].count - gm_PlayerCount > 0) {
+	if (((Variant*) gm_TownTable)[k].count - gm_PlayerCount > 0) {
 		wares[0] = 0x18;
 		wares[1] = 0x27;
 		wares[2] = 0x33;
@@ -70,13 +75,14 @@ int gm_InitCityAndTradeState(int variant)
 		wares[5] = 0x4b;
 		wares[6] = 0x12;
 		wares[7] = 6;
-		if ((*(signed char*)&gm_ClientModeFlags) & 0x80) {
+		if ((*(signed char*) &gm_ClientModeFlags) & 0x80) {
 			p = wares;
 			variant = sizeof(wares);
 			/*
 			 * The reference zero-fills with the hand-written block-fill
 			 * prelude no msvc6 C spelling emits (docs/codegen-walls.md 6b).
 			 */
+			/* clang-format off */
 			__asm {
 				mov edi, p
 				mov ebx, variant
@@ -94,12 +100,15 @@ int gm_InitCityAndTradeState(int variant)
 				add ecx, ebx
 				rep stosb
 			}
+			/* clang-format on */
 			wares[0] = 0x12;
-		} else {
+		}
+		else {
 			for (i = 0; i < 768; i++) {
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
+					((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7) {
 					for (j = 0; j < 8; j++) {
-						if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].stat_category == wares[j]) {
+						if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category == wares[j]) {
 							wares[j] = 0;
 							break;
 						}
@@ -107,14 +116,14 @@ int gm_InitCityAndTradeState(int variant)
 				}
 			}
 		}
-		cm_DistributeStartingWares(((Variant*)gm_TownTable)[k].count - gm_PlayerCount, 8, wares);
+		cm_DistributeStartingWares(((Variant*) gm_TownTable)[k].count - gm_PlayerCount, 8, wares);
 	}
 	gm_InitStartingEntitiesAndRelations();
 	pl = gm_GetGuildHall(1);
 	if (pl != 0) {
 		u = gm_QueryEntities(pl->home, 2, 6, 0, 0x115);
 		if (u != 0) {
-			cm_RequestTransferCurrencyNoKill(u->id, -1, (*(char*)&gm_ActiveTownIndex), 0x75300);
+			cm_RequestTransferCurrencyNoKill(u->id, -1, (*(char*) &gm_ActiveTownIndex), 0x75300);
 		}
 	}
 	return 1;

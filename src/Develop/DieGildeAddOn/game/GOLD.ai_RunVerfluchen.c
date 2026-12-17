@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 extern char g_6f1bc5;
 extern int g_770ae0;
@@ -15,7 +17,7 @@ int ai_RunVerfluchen(char* actor, char* action)
 	char msg[0xf8];
 
 	cm_RequestChangeBits(*(int*) (actor + 4), 0x1cc, 4, 0x10, 0);
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*)&g_6f1bc5), -*(int*) (action + 0x10));
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*) &g_6f1bc5), -*(int*) (action + 0x10));
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x9d;
 	*(int*) (msg + 8) = *(int*) (actor + 4);

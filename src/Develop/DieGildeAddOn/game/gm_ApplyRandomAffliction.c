@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 unsigned short gm_RandomMod(int);
 int gm_GetKindRecord(int, int*);
 void cm_BeginPacketFieldDelta(unsigned short*, int);
@@ -77,13 +79,17 @@ unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext)
 	}
 	n = ((float) value * *(float*) &avail[1]);
 	flags = *(AFFLICTION_FLAGS*) ((char*) objectContext + 0x2c);
+	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 	if (id == 5) {
 		flags.b23 = value;
-	} else if (id == 6) {
+	}
+	else if (id == 6) {
 		flags.b17 = value;
-	} else if (id == 7) {
+	}
+	else if (id == 7) {
 		flags.b20 = value;
-	} else if (id == 8) {
+	}
+	else if (id == 8) {
 		flags.b23 = value;
 	}
 	v = flags;

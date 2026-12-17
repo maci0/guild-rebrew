@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int used;
 	int x4;
 	int x8;
@@ -9,7 +8,9 @@ typedef struct
 } Player35c;
 /* SIZE 0x35c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void* gm_LookupEntityRecordById(int);
 
@@ -20,8 +21,9 @@ int cut_AreAllPlayersReady(unsigned char* a1)
 
 	r = 1;
 	for (i = 0; i < a1[0x30]; i++) {
-		if (((Player35c*)cut_ParticipantSlots)[i].used != 0 && ((Player35c*)cut_ParticipantSlots)[i].x10 != -1 && gm_LookupEntityRecordById(((Player35c*)cut_ParticipantSlots)[i].x10) != 0 &&
-		    ((Player35c*)cut_ParticipantSlots)[i].x4 == 0) {
+		if (((Player35c*) cut_ParticipantSlots)[i].used != 0 && ((Player35c*) cut_ParticipantSlots)[i].x10 != -1 &&
+			gm_LookupEntityRecordById(((Player35c*) cut_ParticipantSlots)[i].x10) != 0 &&
+			((Player35c*) cut_ParticipantSlots)[i].x4 == 0) {
 			r = 0;
 			break;
 		}

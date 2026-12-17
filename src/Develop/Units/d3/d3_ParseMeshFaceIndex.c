@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad00[0x18];
 	int a;
 	int b;
@@ -8,8 +7,7 @@ typedef struct
 } D3_MESH_FACE_REC;
 /* SIZE 0x38 */
 
-typedef struct
-{
+typedef struct {
 	char pad00[0x18];
 	int n;
 	int pad1c;

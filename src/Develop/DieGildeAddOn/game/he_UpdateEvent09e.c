@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct Node {
 	char pad0[0x52];
 	char f52[0x1e];
@@ -28,16 +30,12 @@ void he_UpdateEvent09e(Node* o)
 	n = o->f70;
 	if (n == -1 || n == -2) {
 		goto cleanup;
-
-
 	}
 	o->f70 = n + 1;
 	a = gm_LookupEntityRecordById(o->fb0);
 	b = gm_LookupEntityRecordById(o->fac);
 	if (a == 0) {
 		goto cleanup;
-
-
 	}
 	h = a->f_194.s32;
 	if (h != 0) {
@@ -54,5 +52,6 @@ void he_UpdateEvent09e(Node* o)
 		gm_AddTime(o->f52, 0x18, 0, 0);
 		return;
 	}
-cleanup: he_FreeAction(o);
+cleanup:
+	he_FreeAction(o);
 }

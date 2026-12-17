@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-
+/* clang-format on */
 
 /* Gold counterpart of d2_NormalizeWindowButtonWidths (GOLDTL 0x0046c4e0):
  * widens every button (kind 9) of the window to the widest one plus 8, at least 0x80. */

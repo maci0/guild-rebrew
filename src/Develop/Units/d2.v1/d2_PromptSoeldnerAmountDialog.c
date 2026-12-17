@@ -1,14 +1,17 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	char pad[0x21c];
 } Player;
 /* SIZE 0x21c */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
 extern int d2_SoeldnerMessageText;
 extern char s_68d704[];
@@ -18,7 +21,9 @@ int d2_LoadForm(int, int, char*);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int gm_AccumulateTyped2(Player*);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_CenterDialogWindows(int);
 int main_RunFrameLoop(void*, int);
 int d2_ShowModalMessageBox(int, int);
@@ -34,7 +39,7 @@ void d2_DestroyForm(int);
 #define SOELDNER_ACCEPT 0
 #else
 #define SOELDNER_FORM s_68d704
-#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SOELDNER_LOOP main_LoopFlags
 #define SOELDNER_MESSAGE d2_SoeldnerMessageText
 #define SOELDNER_KEY io_LastKeyScancode
@@ -53,11 +58,11 @@ int d2_PromptSoeldnerAmountDialog(void)
 
 	r = 0;
 	timer = SOELDNER_LOOP;
-	if (gm_CheckEntityStock(SOELDNER_PLAYER, 0x140, (*(char*)&gm_ActiveTownIndex)) == 0) {
+	if (gm_CheckEntityStock(SOELDNER_PLAYER, 0x140, (*(char*) &gm_ActiveTownIndex)) == 0) {
 		return 0;
 	}
 	dlg = d2_LoadForm(0, 0, SOELDNER_FORM);
-	ctl = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1a34), (unsigned char) (*(char*)&gm_ActiveTownIndex)));
+	ctl = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1a34), (unsigned char) (*(char*) &gm_ActiveTownIndex)));
 	v = gm_AccumulateTyped2(SOELDNER_PLAYER);
 	if (v >= 0x12c0) {
 		v = 0x12c0;

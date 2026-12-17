@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -9,8 +11,6 @@ typedef struct Msg {
 	float f;
 } Msg;
 /* SIZE 0x18 */
-
-
 
 /* ADDRESS: GOLD 0x00490820 */
 /* ADDRESS: GOLDTL 0x0048fdd0 */

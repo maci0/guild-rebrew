@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern int he_GraveSlotTextIds[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, int);
 void d2_SetOverlayAnimation(int, int);
@@ -42,7 +46,8 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 	d2_SetForm(dlg, 1);
 	if (*(unsigned short*) (entity + 0x27) == gm_LocalPlayerSlot) {
 		io_AppendText((char*) (0x4115), 0x4112, entity, he_GraveSlotTextIds[choice]);
-	} else {
+	}
+	else {
 		io_AppendText((char*) (0x4114), 0x4112, he_GraveSlotTextIds[choice], cost);
 	}
 	d2_SetForm(dlg, 2);
@@ -53,10 +58,22 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
-				if (cost == 0 || gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), cost, (*(char*)&gm_ActiveTownIndex)) != 0) {
-					h = gv_SendMoveSlotEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), choice, entity, a2, a3, cost);
+				if (cost == 0 || gm_CheckEntityStock(
+									 ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+									 cost,
+									 (*(char*) &gm_ActiveTownIndex)
+								 ) != 0) {
+					h = gv_SendMoveSlotEntry(
+						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						choice,
+						entity,
+						a2,
+						a3,
+						cost
+					);
 					while (h != -1 && (s = cm_GetCommandStatus(h)) == 0) {
 						main_RunFrameLoop((void*) s, 0x20007);
 					}
@@ -64,12 +81,14 @@ int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 					if (cm_GetCommandStatus(h) == 2) {
 						io_FormatTextBuffer(buf, 0x411b, 0x4112, he_GraveSlotTextIds[choice]);
 						d2_ShowModalMessageBox(buf, 0x100);
-					} else {
+					}
+					else {
 						d2_DialogCloseRequested = 1;
 						r = 1;
 					}
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memset)
 
@@ -23,8 +25,7 @@ int gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 	if (*command == 3) {
 		if (*(unsigned char*) (entity + 2) == sep) {
 			memset(buf, 0, 0x400);
-			io_FormatTextBuffer(buf, 0x1dbe,
-				*(unsigned char*) (entity + 9) ? 0x28c : 0x264);
+			io_FormatTextBuffer(buf, 0x1dbe, *(unsigned char*) (entity + 9) ? 0x28c : 0x264);
 			d2_ShowPrivilegMessage(buf, 1, (char*) 0x657c7);
 			return 2;
 		}

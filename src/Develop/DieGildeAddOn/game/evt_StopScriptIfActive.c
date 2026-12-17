@@ -1,7 +1,5 @@
 extern int cut_SkipMode;
 
-
-
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(void*);
 
@@ -10,7 +8,7 @@ void evt_StopScriptIfActive(int scriptId)
 {
 	void* p;
 
-	if (*(int*) ((char*)&cut_SkipMode) != 0) {
+	if (*(int*) ((char*) &cut_SkipMode) != 0) {
 		return;
 	}
 	p = (void*) evt_FindScriptById(scriptId);

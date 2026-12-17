@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* SIZE 0xf8 */
@@ -21,8 +23,9 @@ struct msg {
 };
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);
@@ -41,7 +44,7 @@ void he_RestartMarktSupervisor(void)
 	m.b4 = 0x3b;
 	m.fc = -1;
 	m.b36 = 1;
-	m.f8 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+	m.f8 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 	m.pos = gm_GameTime;
 	cm_SendCopyEntityData(&m);
 }

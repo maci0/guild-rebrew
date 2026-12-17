@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int *d2_TutorialState;
+/* clang-format on */
+extern int* d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_empty[];
 
 int sb_CheckVoicePlaying(int);
@@ -20,7 +24,10 @@ void d2_ShowTutorialStep(void);
 /* ADDRESS: GOLDDE 0x00563e90 */
 int d2_StepTutorialStateMachine(void)
 {
-	void (*cb)(int); int* cues; unsigned int deadline; int cue_ready;
+	void (*cb)(int);
+	int* cues;
+	unsigned int deadline;
+	int cue_ready;
 	unsigned int cue_time;
 	unsigned int start_time;
 	unsigned int current_time;
@@ -31,17 +38,17 @@ int d2_StepTutorialStateMachine(void)
 	if (d2_TutorialState[6] == 0) {
 		return -4;
 	}
-	if (*(int *)(d2_TutorialState[7] + 0x74) == 0) {
+	if (*(int*) (d2_TutorialState[7] + 0x74) == 0) {
 		return -4;
 	}
-	if (tp_d2_ActiveHudSlot == *(int *)(d2_TutorialState[7] + 0x74) && d2_TutorialState[0] != 2) {
+	if (tp_d2_ActiveHudSlot == *(int*) (d2_TutorialState[7] + 0x74) && d2_TutorialState[0] != 2) {
 		if (d3_CameraAnimating != 0 || d2_InsideBuildingActive != 0) {
 			goto ret0;
 		}
 		d2_SetOverlayAnimation(0, 0);
 		d2_TutorialState[0] = 3;
 	}
-	if (tp_d2_ActiveHudSlot != *(int *)(d2_TutorialState[7] + 0x74)) {
+	if (tp_d2_ActiveHudSlot != *(int*) (d2_TutorialState[7] + 0x74)) {
 		d2_TutorialState[0] = d2_TutorialState[1];
 	}
 	if (d2_TutorialState[0xc] == 1 && d2_TutorialState[0] != 9) {
@@ -70,23 +77,25 @@ int d2_StepTutorialStateMachine(void)
 		d2_TutorialState[0xe] = 0;
 		d2_TutorialState[0xf] = 0;
 		d2_TutorialState[0] = 2;
-		if (*(int *)(d2_TutorialState[6] + 8) == 1 || *(int *)(d2_TutorialState[6] + 8) == 2) {
+		if (*(int*) (d2_TutorialState[6] + 8) == 1 || *(int*) (d2_TutorialState[6] + 8) == 2) {
 			d2_TutorialState[1] = 4;
 			d2_TutorialState[0xb] = 0;
-		} else {
+		}
+		else {
 			d2_TutorialState[1] = 0xb;
 			d2_TutorialState[0xb] = 1;
 		}
-		if (*(int *)(d2_TutorialState[6] + 8) == 2) {
+		if (*(int*) (d2_TutorialState[6] + 8) == 2) {
 			d2_TutorialState[0xf] = 1;
 		}
-		if (*(int *)(d2_TutorialState[6] + 0x38) != 0) {
+		if (*(int*) (d2_TutorialState[6] + 0x38) != 0) {
 			d2_DispatchTutorialInput(2, 0, 0, 0);
 		}
 		d2_TutorialState[0x14] = 0;
-		if (*(int *)(d2_TutorialState[6] + 0x64) == 0) {
+		if (*(int*) (d2_TutorialState[6] + 0x64) == 0) {
 			d2_TutorialState[0x16] = 0;
-		} else {
+		}
+		else {
 			d2_TutorialState[0x16] = 1;
 		}
 		d2_TutorialState[0x15] = 0;
@@ -96,7 +105,7 @@ int d2_StepTutorialStateMachine(void)
 		if (cb != 0) {
 			cb(0);
 		}
-		d2_HighlightSelectedControl(*(int *)(d2_TutorialState[7] + 0x74));
+		d2_HighlightSelectedControl(*(int*) (d2_TutorialState[7] + 0x74));
 		d2_SetOverlayAnimation(0, 0);
 		return 0;
 	case 2:
@@ -115,21 +124,22 @@ int d2_StepTutorialStateMachine(void)
 		}
 		d2_TutorialState[0] = d2_TutorialState[1];
 		goto ret0;
-ret0:
+	ret0:
 		d2_HighlightSelectedControl(0);
 		return 0;
 	case 4:
-		if (*(int *)(d2_TutorialState[6] + 0x40) == 3) {
+		if (*(int*) (d2_TutorialState[6] + 0x40) == 3) {
 			d2_DispatchTutorialInput(0, 0, 0, 0);
 			return 0;
 		}
-		if (((unsigned int) gm_GameTicks) > *(int *)(d2_TutorialState[6] + 0x2c) + d2_TutorialState[2]) {
+		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x2c) + d2_TutorialState[2]) {
 			d2_TutorialState[2] = ((unsigned int) gm_GameTicks);
-			if (d2_TutorialState[10] == 0 && *(int *)(d2_TutorialState[6] + 0x14) != 0) {
+			if (d2_TutorialState[10] == 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {
 				d2_TutorialState[10] = 1;
 				d2_ShowTutorialInlineForm();
 			}
-		} else {
+		}
+		else {
 			if (((unsigned int) gm_GameTicks) > d2_TutorialState[2] + 0x238) {
 				if (d2_TutorialState[10] != 1) {
 					return 0;
@@ -149,7 +159,7 @@ ret0:
 		d2_TutorialState[10] = 0;
 		d2_HideTutorialHint();
 		d2_TutorialState[0xf] = 2;
-		if (*(unsigned int *)(d2_TutorialState[6] + 0x50) <= 0) {
+		if (*(unsigned int*) (d2_TutorialState[6] + 0x50) <= 0) {
 			goto label7;
 		}
 		d2_TutorialState[0x10] = 0;
@@ -157,13 +167,13 @@ ret0:
 		d2_TutorialState[1] = 6;
 		d2_ShowTutorialStep();
 		return 0;
-label7:
+	label7:
 		d2_TutorialState[0] = 7;
 		d2_TutorialState[1] = 7;
 		return 0;
 	case 6:
 		start_time = d2_TutorialState[3];
-		cues = *(int**)(d2_TutorialState[6] + 0x58);
+		cues = *(int**) (d2_TutorialState[6] + 0x58);
 		cue_time = cues[d2_TutorialState[0x10] * 4];
 		current_time = gm_GameTicks;
 		deadline = cue_time + start_time;
@@ -175,7 +185,7 @@ label7:
 		}
 		d2_TutorialState[0x10] = d2_TutorialState[0x10] + 1;
 		d2_TutorialState[2] = ((unsigned int) gm_GameTicks);
-		if ((unsigned int)d2_TutorialState[0x10] < *(unsigned int *)(d2_TutorialState[6] + 0x50)) {
+		if ((unsigned int) d2_TutorialState[0x10] < *(unsigned int*) (d2_TutorialState[6] + 0x50)) {
 			d2_TutorialState[3] = ((unsigned int) gm_GameTicks);
 			d2_ShowTutorialStep();
 			return 0;
@@ -187,13 +197,14 @@ label7:
 		d2_TutorialState[0x14] = 0;
 		d2_ShowTutorialStep();
 		tb_TimerPaused = 0;
-		if (*(int *)(d2_TutorialState[6] + 0x4c) != 0) {
+		if (*(int*) (d2_TutorialState[6] + 0x4c) != 0) {
 			d2_TutorialState[0] = 9;
 			d2_TutorialState[1] = 9;
-		} else {
+		}
+		else {
 			d2_TutorialState[0] = 0xa;
 			d2_TutorialState[1] = 0xa;
-			d2_TutorialState[0xb] = (*(int *)(d2_TutorialState[6] + 0x24) == 0);
+			d2_TutorialState[0xb] = (*(int*) (d2_TutorialState[6] + 0x24) == 0);
 		}
 		return 0;
 	case 9:
@@ -202,7 +213,7 @@ label7:
 			d2_TutorialState[10] = 0;
 			d2_HideTutorialHint();
 		}
-		if (d2_TutorialState[0xc] == 0 && *(int *)(d2_TutorialState[6] + 0x1c) != 0) {
+		if (d2_TutorialState[0xc] == 0 && *(int*) (d2_TutorialState[6] + 0x1c) != 0) {
 			d2_TutorialState[0xc] = 1;
 			d2_ShowTutorialStepMessage();
 			d2_UpdateTutorialArrow(0);
@@ -218,7 +229,7 @@ label7:
 			d2_TutorialState[10] = 0;
 			d2_HideTutorialHint();
 		}
-		if (((unsigned int) gm_GameTicks) > *(int *)(d2_TutorialState[6] + 0x44) + d2_TutorialState[3]) {
+		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x44) + d2_TutorialState[3]) {
 			d3_EndCameraAndUiMode();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xb;
@@ -228,18 +239,18 @@ label7:
 		if (d2_TutorialState[0xb] != 0) {
 			break;
 		}
-		if (*(int *)(d2_TutorialState[6] + 0x24) == 0) {
+		if (*(int*) (d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(int *)(*(int *)(d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
-		if (*(int *)(d2_TutorialState[6] + 0x28) != 0) {
+		d2_ShowStatusBanner(*(int*) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
+		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
 					sb_StopVoice(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int *)(d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -250,7 +261,7 @@ label7:
 			d2_TutorialState[10] = 0;
 			d2_HideTutorialHint();
 		}
-		if (((unsigned int) gm_GameTicks) > *(int *)(d2_TutorialState[6] + 0x30) + d2_TutorialState[3]) {
+		if (((unsigned int) gm_GameTicks) > *(int*) (d2_TutorialState[6] + 0x30) + d2_TutorialState[3]) {
 			d3_EndCameraAndUiMode();
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xc;
@@ -260,18 +271,18 @@ label7:
 		if (d2_TutorialState[0xb] != 0) {
 			break;
 		}
-		if (*(int *)(d2_TutorialState[6] + 0x24) == 0) {
+		if (*(int*) (d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(int *)(*(int *)(d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
-		if (*(int *)(d2_TutorialState[6] + 0x28) != 0) {
+		d2_ShowStatusBanner(*(int*) (*(int*) (d2_TutorialState[6] + 0x24) * 4 + (int) txt_TextEntries));
+		if (*(int*) (d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
 					sb_StopVoice(d2_TutorialState[5], 0);
 				}
 				d2_TutorialState[5] = 0;
 			}
-			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int *)(d2_TutorialState[6] + 0x28), -1);
+			d2_TutorialState[5] = d3snd_PlaySoundEffect(-7, 0, *(int*) (d2_TutorialState[6] + 0x28), -1);
 		}
 		d2_TutorialState[0xb] = 1;
 		d2_ShowTutorialPage();
@@ -286,10 +297,10 @@ label7:
 		if (cb != 0) {
 			cb(1);
 		}
-		d2_TutorialState[6] = *(int *)(d2_TutorialState[6] + 0x70);
+		d2_TutorialState[6] = *(int*) (d2_TutorialState[6] + 0x70);
 		d2_TutorialState[0] = 1;
 		d2_TutorialState[1] = 1;
-		d2_ShowStatusBanner((int)(void *)str_empty);
+		d2_ShowStatusBanner((int) (void*) str_empty);
 		break;
 	default:
 		break;

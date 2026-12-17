@@ -1,8 +1,14 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern char* lpGebaeudePROT;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int io_RightButtonReleased;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 
 #ifdef REBREW_GOLD
 #define VA_5BDFC0 0x5b2680
@@ -23,32 +29,36 @@ void d2_DestroyForm(int);
 int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB)
 {
 	int btn;
-	BUILDING_PROTOTYPE *info;
+	BUILDING_PROTOTYPE* info;
 	int dlg;
 	int x_dlg = -1;
 	int y_dlg = -1;
 	int handled = 0;
 	int r;
 
-	info = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*building];
+	info = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 	dlg = d2_LoadForm(0, 0, "Handel\\Handel_Lager_Neuer_Slot");
 	d2_CenterDialogWindows(dlg);
 	io_AppendText((char*) (0x10b));
 	if (*room != 0x116) {
 		if (slotCountA >= (int) (unsigned char) ((char) info->dimension_240)) {
 			io_AppendText((char*) (0x110));
-		} else {
+		}
+		else {
 			btn = io_AppendText((char*) (0x10c), 0x1f40);
 			x_dlg = d2_GetWindowListItem(dlg, 0, btn);
 		}
 		if (slotCountB >= (int) (unsigned char) ((char) info->dimension_241)) {
 			io_AppendText((char*) (0x111));
-		} else {
+		}
+		else {
 			y_dlg = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x10d), 0x1f40));
 		}
-	} else if (slotCountA >= (int) (unsigned char) ((char) info->dimension_242)) {
+	}
+	else if (slotCountA >= (int) (unsigned char) ((char) info->dimension_242)) {
 		io_AppendText((char*) (0x111));
-	} else {
+	}
+	else {
 		x_dlg = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x10e), 0x1f40));
 	}
 	io_AppendText((char*) (0x10f), 1);
@@ -57,10 +67,12 @@ int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slot
 			if (d2_CurrentElementId == x_dlg) {
 				handled = 1;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_CurrentElementId == y_dlg) {
+			}
+			else if (d2_CurrentElementId == y_dlg) {
 				handled = 2;
 				d2_DialogCloseRequested = 1;
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

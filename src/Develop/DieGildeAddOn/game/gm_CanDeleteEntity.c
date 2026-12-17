@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	unsigned short id;
 	unsigned char x2;
 	char pad3;
@@ -14,10 +15,8 @@ typedef struct
 } Ent21c;
 /* SIZE 0x21c */
 
-
 #pragma pack(push, 1)
-typedef struct
-{
+typedef struct {
 	int id;
 	char p4[0xe];
 	int x12;
@@ -28,7 +27,9 @@ typedef struct
 /* SIZE 0x2d */
 #pragma pack(pop)
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 
 /* ADDRESS: GOLDDE 0x004f5790 */
@@ -47,15 +48,18 @@ int gm_CanDeleteEntity(unsigned char* p)
 	for (i = 0; i < 768; i++) {
 		found = 0;
 		cnt = 0;
-		if (((Ent21c*)gm_EntitySlotTable)[i].x4 != id && (((Ent21c*)gm_EntitySlotTable)[i].x2 == 6 || ((Ent21c*)gm_EntitySlotTable)[i].x2 == 7)) {
-			if (((Ent21c*)gm_EntitySlotTable)[i].x5c == id || ((Ent21c*)gm_EntitySlotTable)[i].x60 == id || ((Ent21c*)gm_EntitySlotTable)[i].x64 == id) {
+		if (((Ent21c*) gm_EntitySlotTable)[i].x4 != id &&
+			(((Ent21c*) gm_EntitySlotTable)[i].x2 == 6 || ((Ent21c*) gm_EntitySlotTable)[i].x2 == 7)) {
+			if (((Ent21c*) gm_EntitySlotTable)[i].x5c == id || ((Ent21c*) gm_EntitySlotTable)[i].x60 == id ||
+				((Ent21c*) gm_EntitySlotTable)[i].x64 == id) {
 				return 0;
 			}
 			for (j = 0; j < 5; j++) {
-				if (((Ent21c*)gm_EntitySlotTable)[i].x68[j] == id) {
+				if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] == id) {
 					found |= 1;
 					cnt++;
-				} else if (((Ent21c*)gm_EntitySlotTable)[i].x68[j] != -1) {
+				}
+				else if (((Ent21c*) gm_EntitySlotTable)[i].x68[j] != -1) {
 					cnt++;
 				}
 			}
@@ -68,7 +72,7 @@ int gm_CanDeleteEntity(unsigned char* p)
 		return 1;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Rec2d*)cm_CrimeRecords)[i].x12 == id && ((Rec2d*)cm_CrimeRecords)[i].x25 != 0) {
+		if (((Rec2d*) cm_CrimeRecords)[i].x12 == id && ((Rec2d*) cm_CrimeRecords)[i].x25 != 0) {
 			return 0;
 		}
 	}

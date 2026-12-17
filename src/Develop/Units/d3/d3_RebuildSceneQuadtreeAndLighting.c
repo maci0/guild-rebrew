@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
 void d3_FreeQuadtreeNode(int);
 int d3_BuildSceneQuadtree(int, int, int, int);
+/* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004ff8a0 */
 /* ADDRESS: GOLD 0x005116e0 */

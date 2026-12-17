@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #pragma pack(push, 1)
 /* SIZE 0x69 */
 typedef struct {
@@ -23,7 +25,9 @@ typedef struct {
 	char pad2ec[8];
 } Variant;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 
 Estate* gm_StartFilteredEntitySearch(int, int, int);
 Shop* gm_QueryEntities(int, int, int, int, int);
@@ -54,7 +58,7 @@ void gm_InitializeShopInventory(void)
 		if (w != 0) {
 			count = 0;
 			for (i = 0; i < 16; i++) {
-				if (((Variant*)gm_TownTable)[kind].buy[i] != 0) {
+				if (((Variant*) gm_TownTable)[kind].buy[i] != 0) {
 					count++;
 				}
 			}
@@ -63,11 +67,11 @@ void gm_InitializeShopInventory(void)
 			count = 4;
 			cm_AppendPacketFieldDelta(4, 1, (char*) w - cm_PacketDeltaBase + 0xe, &count);
 			cm_RequestChangeAttribute();
-			p = ((Variant*)gm_TownTable)[kind].buy;
+			p = ((Variant*) gm_TownTable)[kind].buy;
 			for (i = 16; i != 0; i--) {
 				if (*p != 0) {
-					cm_SendSellObjekt(w->id, -1, *p, 1, (*(char*)&gm_ActiveTownIndex), 0);
-					cm_SendSellObjekt(-1, w->id, *p, 1, (*(char*)&gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(w->id, -1, *p, 1, (*(char*) &gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(-1, w->id, *p, 1, (*(char*) &gm_ActiveTownIndex), 0);
 				}
 				p++;
 			}
@@ -76,7 +80,7 @@ void gm_InitializeShopInventory(void)
 		if (w != 0) {
 			count = 0;
 			for (i = 0; i < 16; i++) {
-				if (((Variant*)gm_TownTable)[kind].sell[i] != 0) {
+				if (((Variant*) gm_TownTable)[kind].sell[i] != 0) {
 					count++;
 				}
 			}
@@ -85,11 +89,11 @@ void gm_InitializeShopInventory(void)
 			count = 4;
 			cm_AppendPacketFieldDelta(4, 1, (char*) w - cm_PacketDeltaBase + 0xe, &count);
 			cm_RequestChangeAttribute();
-			p = ((Variant*)gm_TownTable)[kind].sell;
+			p = ((Variant*) gm_TownTable)[kind].sell;
 			for (i = 16; i != 0; i--) {
 				if (*p != 0) {
-					cm_SendSellObjekt(w->id, -1, *p, 1, (*(char*)&gm_ActiveTownIndex), 0);
-					cm_SendSellObjekt(-1, w->id, *p, 1, (*(char*)&gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(w->id, -1, *p, 1, (*(char*) &gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(-1, w->id, *p, 1, (*(char*) &gm_ActiveTownIndex), 0);
 				}
 				p++;
 			}

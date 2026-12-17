@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -18,7 +20,9 @@ typedef struct {
 	unsigned char* data;
 } Map5b52;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int ch_UpdateCharactersEnabled;
 extern char str_misc_ShowSupermap[];
 
@@ -72,10 +76,11 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 								v = 0xff;
 							}
 							if (type == 12) {
-							d2_Plot(x, y, 0, v, 0);
-						} else {
-							d2_Plot(x, y, 0x60, v, 0);
-						}
+								d2_Plot(x, y, 0, v, 0);
+							}
+							else {
+								d2_Plot(x, y, 0x60, v, 0);
+							}
 						}
 						else {
 							d2_Plot(x, y, pal[c].r, pal[c].g, pal[c].b);

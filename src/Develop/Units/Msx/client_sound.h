@@ -2,7 +2,9 @@
 #ifndef CLIENT_SOUND_H
 #define CLIENT_SOUND_H
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* Positional sound record, reconstructed from shared users.
  * Size 0x54 on the Win32 targets. The constructor copies 50 name bytes;
@@ -11,15 +13,15 @@
  * +0x40 volume, +0x44 playback control, +0x48 range,
  * +0x4c replay control, +0x50 voice retention control. */
 typedef struct SOUND_SOURCE {
-    char name[0x32];
-    char* voice;
-    char* objekt;
-    int idleCounter;
-    int volume;
-    int playbackControl;
-    float range;
-    int replay;
-    int keepVoice;
+	char name[0x32];
+	char* voice;
+	char* objekt;
+	int idleCounter;
+	int volume;
+	int playbackControl;
+	float range;
+	int replay;
+	int keepVoice;
 } SOUND_SOURCE;
 
 extern int d3snd_SourceCount;

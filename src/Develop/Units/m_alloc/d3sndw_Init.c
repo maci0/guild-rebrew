@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <math.h>
+/* clang-format on */
 
 extern unsigned short d3sndw_SlotCount;
 extern char str_d3sndw_Init[];
@@ -27,6 +29,7 @@ int d3sndw_Init(unsigned short n)
 			d3sndw_SlotWaterIds = m_alloc(size, str_d3sndw_Init);
 			if (d3sndw_SlotWaterIds != 0) {
 				len = size;
+				/* clang-format off */
 				__asm {
 					mov edi, d3sndw_SlotWaterIds
 					mov ebx, len
@@ -44,11 +47,13 @@ int d3sndw_Init(unsigned short n)
 					add ecx, ebx
 					rep stosb
 				}
+				/* clang-format on */
 				d3sndw_SlotStates = m_alloc(size, str_d3sndw_Init);
 				if (d3sndw_SlotStates != 0) {
 					a = 0;
 					step = 6.2831855f / (float) cnt;
 					len2 = size;
+					/* clang-format off */
 					__asm {
 						mov edi, d3sndw_SlotStates
 						mov ebx, len2
@@ -66,7 +71,9 @@ int d3sndw_Init(unsigned short n)
 						add ecx, ebx
 						rep stosb
 					}
-					for (i = 0; i < n; i++) {
+					/* clang-format on */
+					for (i = 0; i < n; i++)
+					{
 						d3snd_ProbeSinTable[i] = sin(a);
 						a += step;
 					}

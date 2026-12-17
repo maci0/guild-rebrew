@@ -1,9 +1,14 @@
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short* gm_NextEntityQueryMatch(void);
 void* gm_QueryEntities(int, int, ...);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int* d2_SelectedItem;
-extern char* d2_SelectedBuilding; extern char* d3_FocusedEntityObject; extern char sv_SelectionGuardFlag; extern int sv_SelectionClearedFlag;
+extern char* d2_SelectedBuilding;
+extern char* d3_FocusedEntityObject;
+extern char sv_SelectionGuardFlag;
+extern int sv_SelectionClearedFlag;
 /* ADDRESS: GOLDTL 0x00530510 */
 /* ADDRESS: GOLD 0x0052ade0 */
 /* ADDRESS: GOLDDE 0x00518e90 */
@@ -23,7 +28,8 @@ void sv_ResetSelectionState(void)
 		if (entity == 0) {
 			entity = gm_StartFilteredEntitySearch(1, 0, 0x44);
 		}
-	} else {
+	}
+	else {
 		if (d2_InteriorBuilding == 0) {
 			return;
 		}
@@ -39,7 +45,7 @@ void sv_ResetSelectionState(void)
 	}
 	do {
 		id = *entity;
-		if ((unsigned char)g_item_def_table[id * 65] == 0x1d) {
+		if ((unsigned char) g_item_def_table[id * 65] == 0x1d) {
 			*(int*) ((char*) entity + 0x20) &= 0xfffffffd;
 		}
 	} while ((entity = gm_NextEntityQueryMatch()) != 0);

@@ -1,10 +1,10 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+/* clang-format on */
 
 #pragma pack(push, 2)
 /* SIZE 0xe */
-
 
 #pragma pack(pop)
 
@@ -32,9 +32,10 @@ typedef struct {
 } Unit;
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x88 */
 typedef struct {
@@ -43,7 +44,6 @@ typedef struct {
 	char pad60[0x24];
 	int event;
 } Order;
-
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -71,18 +71,34 @@ void gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
 
 	s = gm_StartFilteredEntitySearch(1, 1, search);
 	u = gm_LookupEntityRecordById(buyer);
-	office = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[s->office];
+	office = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[s->office];
 	cm_SendLogAction("buy_building");
 	if (s->slot != 0xffff) {
 		io_FormatTextBuffer(msg, 0x17e6, s, u->slot, price);
-		he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[s->slot].entity_id, -1, msg, 0, 0x5ff, s->id, -1, 0, "_NACHRICHTEN_HS_30");
-		cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_EntitySlotTable)[s->slot].entity_id, buyer, (*(char*)&gm_ActiveTownIndex), price);
+		he_MessageBoxQuickjump(
+			((ENTITY_RECORD*) gm_EntitySlotTable)[s->slot].entity_id,
+			-1,
+			msg,
+			0,
+			0x5ff,
+			s->id,
+			-1,
+			0,
+			"_NACHRICHTEN_HS_30"
+		);
+		cm_RequestTransferCurrencyNoKill(
+			((ENTITY_RECORD*) gm_EntitySlotTable)[s->slot].entity_id,
+			buyer,
+			(*(char*) &gm_ActiveTownIndex),
+			price
+		);
 		cm_SendSetGebBesitzer(s->id, u->id, u->id);
 		if (notify != 0 && office->category == 2) {
 			cm_RequestSetWohnsitz(u->id, s->id);
 		}
-	} else {
-		cm_RequestMoveCredits(-1, buyer, (*(char*)&gm_ActiveTownIndex), price);
+	}
+	else {
+		cm_RequestMoveCredits(-1, buyer, (*(char*) &gm_ActiveTownIndex), price);
 		cm_SendSetGebBesitzer(s->id, u->id, u->id);
 		if (notify != 0 && office->category == 2) {
 			cm_RequestSetWohnsitz(u->id, s->id);

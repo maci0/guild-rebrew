@@ -7,10 +7,12 @@ void gm_ComputeCannonShotStats(int value, int* out)
 	int i;
 	int v;
 
-	if (value < 4 && value > 0)
+	if (value < 4 && value > 0) {
 		goto keep;
-	if (value >= 4)
+	}
+	if (value >= 4) {
 		goto big;
+	}
 	v = 0;
 	goto body;
 big:
@@ -22,7 +24,8 @@ body:
 	out[0] = v;
 	out[1] = v + 2;
 
-	for (i = 1; i <= 3; i++) { p = (float) v * 0.25f + 1.0f;
+	for (i = 1; i <= 3; i++) {
+		p = (float) v * 0.25f + 1.0f;
 		out[i + 1] = ((500.0f * ((float) i * p)) * 32.0f);
 		out[i + 4] = ((700.0f * ((float) i * p)) * 32.0f);
 	}

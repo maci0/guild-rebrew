@@ -1,8 +1,10 @@
+/* clang-format off */
 #include <math.h>
 #include <float.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern double dbl_0_0;
 extern float flt_1;
 void d3_TransformPointToView(char*, char*, float*, float*);

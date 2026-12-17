@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <math.h>
 #include "Develop/Units/d3/client_scene_transform.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00451840 */
 /* ADDRESS: GOLDDE 0x00447420 */

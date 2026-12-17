@@ -1,7 +1,8 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 extern char str_comment_end[];
-
 
 /* ADDRESS: GOLD 0x004282a0 */
 /* ADDRESS: GOLDTL 0x00426ac0 */

@@ -1,8 +1,9 @@
 extern int main_LanguageId;
 extern char str_GERMAN[5][64];
 
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x005072b0 */
 int main_SetLanguageByName(char* s)

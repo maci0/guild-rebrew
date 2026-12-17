@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int a;
 	int size;
 	int c;
@@ -9,11 +8,13 @@ typedef struct
 } Req;
 /* SIZE 0x50 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
 extern int g_14b5bc0;
 extern char* g_14b5bc8;
@@ -34,13 +35,14 @@ void d2_SelectPlauschTarget(void)
 	Req* p;
 	int n;
 
-	if ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc) & 0x20000) {
+	if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc) & 0x20000) {
 		d2_ShowModalMessageBox(g_14b5bc0, 4);
 		return;
 	}
-	if (d2_CheckActionBlocker(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1)) {
+	if (d2_CheckActionBlocker(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1)) {
 		n = 0x50;
 		p = &req;
+		/* clang-format off */
 		__asm {
 			mov edi, p
 			mov ebx, n
@@ -58,6 +60,7 @@ void d2_SelectPlauschTarget(void)
 			add ecx, ebx
 			rep stosb
 		}
+		/* clang-format on */
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;

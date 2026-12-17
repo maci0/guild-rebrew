@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3sm_map_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
+/* clang-format on */
 extern char str_d3_sm_Create[13];
 extern char str_d3_sm_CreateHeight[19];
 extern char str_d3_sm_CreateEntries[20];
@@ -20,8 +22,10 @@ char* d3sm_CreateMap(int* floor, int n, int mode)
 		((D3SM_MAP_RECORD*) map)->f_20 = abs(n);
 		((D3SM_MAP_RECORD*) map)->f_28.vp = m_alloc(abs(n) * abs(n), str_d3_sm_CreateHeight);
 		if (n > 0) {
-			((D3SM_MAP_RECORD*) map)->f_24.vp =
-				m_alloc(((D3SM_MAP_RECORD*) map)->f_20 * ((D3SM_MAP_RECORD*) map)->f_20 * 0x1c, str_d3_sm_CreateEntries);
+			((D3SM_MAP_RECORD*) map)->f_24.vp = m_alloc(
+				((D3SM_MAP_RECORD*) map)->f_20 * ((D3SM_MAP_RECORD*) map)->f_20 * 0x1c,
+				str_d3_sm_CreateEntries
+			);
 		}
 		else {
 			((D3SM_MAP_RECORD*) map)->f_24.vp = 0;

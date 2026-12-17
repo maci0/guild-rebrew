@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+/* clang-format on */
 extern float flt_0_015;
 
 char* gm_LookupEntityRecordById(int);
@@ -82,7 +84,8 @@ int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 			}
 			rnd = (rnd + 1) % 0x10;
 		}
-	} else if (*(unsigned char*) (ent + 0x164) != 0) {
+	}
+	else if (*(unsigned char*) (ent + 0x164) != 0) {
 		idx = gm_MapEntityStatRange(*(unsigned char*) (ent + 0x164));
 	}
 	*out1 = 7;

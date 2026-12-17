@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
 #include <stdio.h>
 
 #include "Develop/Units/d3/d3_animation.h"
-
+/* clang-format on */
 
 /* Loads a character's motion into its motion slot and takes a reference. */
 /* ADDRESS: GOLD 0x00403b00 */
@@ -29,7 +30,8 @@ char* ch_LoadCharacterMotion(char* obj, char* name, char slot)
 	}
 	if (ani_obj == 0) {
 		*(char**) (obj + 0x80) = d3_LoadAnimStream(path, ani, looped);
-	} else {
+	}
+	else {
 		*(char**) (obj + 0x80) = ani_obj;
 	}
 	if (*(char**) (obj + 0x80) == 0) {

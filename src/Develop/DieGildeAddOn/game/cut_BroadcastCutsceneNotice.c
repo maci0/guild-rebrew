@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void* gm_SearchTable67(int id);
 void io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
 ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
@@ -26,10 +28,11 @@ int cut_BroadcastCutsceneNotice(char* cutscene)
 	}
 	io_FormatTextBuffer(buf, 0x3fd9, info, *(int*) (cutscene + 0x80));
 	if ((gm_ClientModeFlags & 4)) {
-        strcat(buf, g_14a9a20);
-    } else {
-        strcat(buf, g_14a9a1c);
-    }
+		strcat(buf, g_14a9a20);
+	}
+	else {
+		strcat(buf, g_14a9a1c);
+	}
 	for (i = 0; i < *(unsigned char*) (cutscene + 0x30); i++) {
 		player = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));
 		if (player != 0 && (player->entity_state.u8 == 6 || player->entity_state.u8 == 7)) {

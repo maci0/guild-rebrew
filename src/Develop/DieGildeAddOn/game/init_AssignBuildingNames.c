@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern unsigned char* lpGebaeudeINST;
 extern char str_empty[];
 extern char str_Building_name_too_long_s[27];

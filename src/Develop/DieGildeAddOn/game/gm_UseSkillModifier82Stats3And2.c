@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct {
 	int a;
 	int size;
@@ -31,7 +35,6 @@ struct msg {
 	int f64;
 	char pad68[0x90];
 };
-
 
 unsigned char* gm_LookupEntityRecordById(int);
 void cm_SendCopyEntityData(struct msg*);
@@ -78,10 +81,12 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
-		} else {
+		}
+		else {
 			result = 0;
 		}
-	} else {
+	}
+	else {
 		e = gm_LookupEntityRecordById(request[1]);
 		if (e != 0) {
 			struct msg m;
@@ -101,7 +106,8 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
-		} else {
+		}
+		else {
 			result = 0;
 		}
 	}

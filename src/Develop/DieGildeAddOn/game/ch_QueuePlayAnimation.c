@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 void ch_ExecPlayAnimation(CH_ACTION* t);
 

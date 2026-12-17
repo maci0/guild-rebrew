@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -32,7 +36,7 @@ void d2_ShowOptionsMenu(void)
 	b3 = d2_AddMenuOptionButton(3, g_14ac4a0, d2_CurrentWindowId);
 	p = d2_CreateRadioGroup(3, b1, b2, b3);
 	while (main_RunFrameLoop(d2_ShowOptionsMenu, 0x24087) != 0) {
-		if (io_RightButtonReleased != 0 || (*(unsigned char*)&io_LastKeyScancode) == 1) {
+		if (io_RightButtonReleased != 0 || (*(unsigned char*) &io_LastKeyScancode) == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		d2_UpdateRadioGroup(p);
@@ -41,11 +45,13 @@ void d2_ShowOptionsMenu(void)
 				d2_SetFormVisibility(h, 0);
 				d2_ShowGameOptions();
 				d2_SetFormVisibility(h, 1);
-			} else if (d2_CurrentElementId == b2) {
+			}
+			else if (d2_CurrentElementId == b2) {
 				d2_SetFormVisibility(h, 0);
 				d2_ShowGraphicsOptions();
 				d2_SetFormVisibility(h, 1);
-			} else if (d2_CurrentElementId == b3) {
+			}
+			else if (d2_CurrentElementId == b3) {
 				d2_SetFormVisibility(h, 0);
 				d2_ShowSoundOptions();
 				d2_SetFormVisibility(h, 1);

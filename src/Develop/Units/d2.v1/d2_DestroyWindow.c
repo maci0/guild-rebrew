@@ -1,14 +1,17 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int i[0x3cc / 4];
 } D2_WINDOW_REC;
 /* SIZE 0x3cc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_OpenWindowCount;
 
@@ -25,7 +28,7 @@ int d2_DestroyWindow(int win)
 	if (win > 0x60) {
 		return 0;
 	}
-	w = &((D2_WINDOW_REC*)d2_Windows)[win];
+	w = &((D2_WINDOW_REC*) d2_Windows)[win];
 	if (w->i[0x290 / 4] == 0) {
 		return 0;
 	}

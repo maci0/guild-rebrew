@@ -6,8 +6,10 @@ typedef struct Vert {
 	float rest[3];
 } Vert;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 
 char* strtok(char*, char*);
 double atof(char*);
@@ -30,4 +32,3 @@ void d3_ParseMeshVertices(void* r, char* o)
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

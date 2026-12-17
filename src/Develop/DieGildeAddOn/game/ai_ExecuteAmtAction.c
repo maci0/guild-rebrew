@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 typedef struct Query {
 	int kind;
 	int a;

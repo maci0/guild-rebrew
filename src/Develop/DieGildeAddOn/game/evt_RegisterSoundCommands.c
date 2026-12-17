@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int evt_SoundVarW2;
 extern int evt_SoundVarW1;
 extern int evt_SoundVarM3;
@@ -8,16 +10,21 @@ extern int evt_SoundVarHS;
 extern int evt_SoundVarNone;
 extern int evt_SoundVarVar;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int KillSampleBank();
 int PlaySampleHandle();
 int PlaySample();
+/* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
+/* clang-format on */
 int StopSample();
 int GetSampleBankHandle();
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+/* clang-format on */
 void evt_RegisterVariable(const char*, void*, ...);
-
 
 /* Registers the sound script commands and constants. */
 /* ADDRESS: GOLDTL 0x00411130 */

@@ -1,9 +1,11 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004059f0 */
 CH_ACTION* ch_UseGate(char* e, const char* name, const char* name2, int a, int b, int c)

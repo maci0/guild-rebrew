@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 BUILDING_RECORD* gm_SearchTable67(int);

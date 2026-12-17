@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int x0;
 	char pad4[0x14];
 	int x18;
@@ -11,9 +10,11 @@ typedef struct
 
 extern int g_14b5780;
 extern int g_14b5784;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetElementEnabled(int, int);
@@ -38,14 +39,16 @@ void d2_RunRentAGraveMenu(char* input, Req* s)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				d2_SetFormVisibility(s->x0, 0);
 				if (d2_ShowGraveyardConfirm(input, s->x20, s->x24) == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetFormVisibility(s->x0, 1);
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_SetFormVisibility(s->x0, 0);
 				if (d2_RunRentGraveDialog(input, s->x20, s->x24) == 1) {
 					d2_DialogCloseRequested = 1;

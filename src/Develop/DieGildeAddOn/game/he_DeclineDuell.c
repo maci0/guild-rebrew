@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	int v[6];
 } Row_54f4a0;
@@ -32,7 +34,8 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 	if (firstEntity->entity_state.c == 6 || firstEntity->entity_state.c == 7) {
 		if (secondEntity->gender.u8 != 0) {
 			textId = 0x1d69;
-		} else {
+		}
+		else {
 			textId = 0x1d68;
 		}
 		io_FormatTextBuffer(buf, 0x1d81, secondEntity->entity_index.u16, secondEntity->entity_index.u16, textId);
@@ -41,14 +44,18 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 		cm_RequestChangeBits(secondEntity->entity_id.s32, 0x1c8, 4, 0, 0x400);
 	}
 	if (secondEntity->f_166.u8 != 0) {
-		if (srv_GetEntityOfficeSlot((unsigned char *) secondEntity, &role, &slot) != 0) {
+		if (srv_GetEntityOfficeSlot((unsigned char*) secondEntity, &role, &slot) != 0) {
 			ret = role.v[1];
 		}
 		else {
 			ret = gm_RandomMod(3) + 1;
 		}
 	}
-	amt_AdjustOfficeHoldersFavor((unsigned char *) secondEntity, ret, -9 - (int) (gm_GetEntitySkill((char *) firstEntity, 4) * 8.0f) - (gm_RandomMod(8) & 0xffff));
+	amt_AdjustOfficeHoldersFavor(
+		(unsigned char*) secondEntity,
+		ret,
+		-9 - (int) (gm_GetEntitySkill((char*) firstEntity, 4) * 8.0f) - (gm_RandomMod(8) & 0xffff)
+	);
 	cm_RequestCopyEntityData(firstEntity->entity_id.s32, secondEntity->entity_id.s32, -0x14, 1);
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 	cm_SendSetHE(-1, a0);

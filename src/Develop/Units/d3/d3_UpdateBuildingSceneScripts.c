@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -5,11 +6,15 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "../../DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 extern volatile int gm_GameTicks;
 extern char* lpObjektePROT;
 #endif
-typedef struct JobProto { unsigned char kind; unsigned char rest[0x24c]; } JobProto;
+typedef struct JobProto {
+	unsigned char kind;
+	unsigned char rest[0x24c];
+} JobProto;
 extern unsigned int d3_LastSceneScriptTick;
 
 extern float gm_BuildingCloseHours[];
@@ -62,14 +67,14 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 
 	itemdef = 0;
 	if (sv_SelectedBuilding != 0 && *(unsigned short*) sv_SelectedBuilding != 0xfd) {
-		itemdef = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) sv_SelectedBuilding]);
+		itemdef = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) sv_SelectedBuilding]);
 	}
-	type_row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
-	if ((unsigned int)gm_GameTicks > d3_LastSceneScriptTick + 500) {
+	type_row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
+	if ((unsigned int) gm_GameTicks > d3_LastSceneScriptTick + 500) {
 		if (d3_ActiveScene != 0) {
 			info = *(char**) (d3_ActiveScene + 0x3c8);
 			if (info != 0 && *(int*) (info + 0x318) != 0) {
-				((void (*) (int, int, int, int)) *(int*) (info + 0x318)) (d3_ActiveScene, 6, (int) (info + 0x31c), 0);
+				((void (*)(int, int, int, int)) * (int*) (info + 0x318))(d3_ActiveScene, 6, (int) (info + 0x31c), 0);
 			}
 		}
 		d3_LastSceneScriptTick = gm_GameTicks;
@@ -78,22 +83,22 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 	i = 0;
 	do {
 		ent = ch_ContextCharacters[i];
-		if (ent != 0 && (info = *(char**) (ent + 0x184)) != 0
-		    && *(int*) (info + 0x2c) == *(int*) (building + 1)
-		    && *(unsigned char*) (ent + 8) > 0
-		    && *(int*) (info + 0x88) == d3_ActiveScene) {
+		if (ent != 0 && (info = *(char**) (ent + 0x184)) != 0 && *(int*) (info + 0x2c) == *(int*) (building + 1) &&
+			*(unsigned char*) (ent + 8) > 0 && *(int*) (info + 0x88) == d3_ActiveScene) {
 			mode = 0;
 			job[0] = 0;
 			r = he_FindActionMetaName(ent, (int) building, job);
 			if (r != 0) {
 				if (type_row->category == 0x0d) {
 					if (sv_SelectedBuilding != 0) {
-						if (*(unsigned short*) sv_SelectedBuilding == 0x37
-						    && *(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2)) {
+						if (*(unsigned short*) sv_SelectedBuilding == 0x37 &&
+							*(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2)) {
 							mode = 1;
 						}
-						else if (*(unsigned short*) sv_SelectedBuilding == 0xfd
-						         && *(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2)) {
+						else if (
+							*(unsigned short*) sv_SelectedBuilding == 0xfd &&
+							*(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2)
+						) {
 							p = *(char**) (ent + 0x17c);
 							mode = 1;
 							if (p != 0 && *(int*) (p + 0xc8) != 0) {
@@ -110,8 +115,8 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					}
 				}
 				else {
-					if (type_row->category == 8 && *(unsigned short*) sv_SelectedBuilding == 0xdd
-					    && ent[0x180] == 0x15) {
+					if (type_row->category == 8 && *(unsigned short*) sv_SelectedBuilding == 0xdd &&
+						ent[0x180] == 0x15) {
 						mode = 1;
 					}
 					else {
@@ -124,24 +129,28 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 				}
 			}
 			else {
-				if (type_row->category == 0x16 && sv_SelectedBuilding != 0 && *(unsigned short*) sv_SelectedBuilding == 0x120
-				    && *(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2)
-				    && (*(unsigned int*) (ent + 0x1c8) & 0x1000) == 0) {
+				if (type_row->category == 0x16 && sv_SelectedBuilding != 0 &&
+					*(unsigned short*) sv_SelectedBuilding == 0x120 &&
+					*(int*) (*(char**) (ent + 0x184) + 0x30) == *(int*) (sv_SelectedBuilding + 2) &&
+					(*(unsigned int*) (ent + 0x1c8) & 0x1000) == 0) {
 					strcpy(job, "besucher");
 					mode = 1;
 				}
-				else if (type_row->category == 1 && *(char**) (ent + 0x170) == (char*) building
-				         && (*(unsigned int*) (ent + 0x1c8) & 0x1000) == 0) {
+				else if (
+					type_row->category == 1 && *(char**) (ent + 0x170) == (char*) building &&
+					(*(unsigned int*) (ent + 0x1c8) & 0x1000) == 0
+				) {
 					strcpy(job, "bewohner");
 					mode = 1;
 				}
-				else if (ent[0x180] == 0 && *(char**) (ent + 0x16c) == (char*) building
-				         && *(int*) (*(char**) (ent + 0x184) + 0x28) == -1) {
+				else if (
+					ent[0x180] == 0 && *(char**) (ent + 0x16c) == (char*) building &&
+					*(int*) (*(char**) (ent + 0x184) + 0x28) == -1
+				) {
 					if (ent[0x164]) {
 						strcpy(job, "meister");
 					}
-					else if (ent[0x165] == 0x1c
-					         && (*(unsigned char*) (ent + 0x1b4) & 1)) {
+					else if (ent[0x165] == 0x1c && (*(unsigned char*) (ent + 0x1b4) & 1)) {
 						strcpy(job, "faulenzen");
 					}
 					else {
@@ -150,8 +159,8 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					mode = 1;
 				}
 			}
-			if (ent[0x165] == 0x1c && (*(unsigned char*) (ent + 0x1b4) & 1)
-			    && *(int*) (*(char**) (ent + 0x184) + 0x28) == -1) {
+			if (ent[0x165] == 0x1c && (*(unsigned char*) (ent + 0x1b4) & 1) &&
+				*(int*) (*(char**) (ent + 0x184) + 0x28) == -1) {
 				strcpy(job, "faulenzen");
 				mode = 1;
 			}
@@ -168,10 +177,9 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					}
 					for (j = 0; j < 32; j++) {
 						info2 = ch_ContextCharacters[j];
-						if (info2 != 0 && (info2 = *(char**) (info2 + 0x184)) != 0
-						    && (id = *(int*) (info2 + 0x28)) != -1
-						    && (h = evt_FindScriptById(id)) != 0
-						    && (s = strstr(h, job)) != 0) {
+						if (info2 != 0 && (info2 = *(char**) (info2 + 0x184)) != 0 &&
+							(id = *(int*) (info2 + 0x28)) != -1 && (h = (char*) evt_FindScriptById(id)) != 0 &&
+							(s = strstr(h, job)) != 0) {
 							n = strlen(job);
 							c = s[n] - '0';
 							if (c < 0 || c > 9) {
@@ -189,24 +197,24 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 					}
 					if (ent[0x180] == 0x16) {
 						strcpy(name, "Training_Allgemein");
-					} else {
+					}
+					else {
 						if (itemdef == 0) {
 							init_GetGebaeudeSceneName(*building, name);
-						} else {
+						}
+						else {
 							strcpy(name, itemdef + 1);
 						}
 					}
-					sprintf(path, "%slocations\\%s\\%s%i_%s.esc", "x:\\engine\\gfx\\scripts\\",
-					        name, job, k, name);
+					sprintf(path, "%slocations\\%s\\%s%i_%s.esc", "x:\\engine\\gfx\\scripts\\", name, job, k, name);
 					if (!vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
-						sprintf(path, "%slocations\\%s\\%s0_%s.esc", "x:\\engine\\gfx\\scripts\\",
-						        name, job, name);
+						sprintf(path, "%slocations\\%s\\%s0_%s.esc", "x:\\engine\\gfx\\scripts\\", name, job, name);
 					}
 					if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 						sprintf(sp, "sp_%i", *(int*) (ent + 4));
 						script = evt_LoadScript(path);
 						if (script != 0) {
-							evt_CallScriptFunction((char *) script, 1, sp);
+							evt_CallScriptFunction((char*) script, 1, sp);
 							script->f_c94 = (int) info;
 							*(int*) (info + 0x28) = script->f_100;
 						}
@@ -215,24 +223,22 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 			}
 			else {
 				stop = 0;
-				if (*(char**) (ent + 0x16c) == (char*) building
-				    && (info = *(char**) (ent + 0x184)) != 0
-				    && (id = *(int*) (info + 0x28)) != -1) {
-					if (ent[0x180] == 0
-					    || (float) (gm_GameTime.b & 0xffff) > gm_BuildingCloseHours[hour]) {
+				if (*(char**) (ent + 0x16c) == (char*) building && (info = *(char**) (ent + 0x184)) != 0 &&
+					(id = *(int*) (info + 0x28)) != -1) {
+					if (ent[0x180] == 0 || (float) (gm_GameTime.b & 0xffff) > gm_BuildingCloseHours[hour]) {
 						stop = 1;
 					}
 					p = *(char**) (ent + 0x17c);
 					if ((p != 0 && *p == 4 && *(int*) (p + 0xc8) != 0) || stop) {
 						hit = 0;
-						h = evt_FindScriptById(id);
+						h = (char*) evt_FindScriptById(id);
 						if (h != 0) {
 							for (j = 0; j < 48; j++) {
 								if (hit) {
 									break;
 								}
-								if (he_ActionJobNames[j].key != 0 && *(char*) he_ActionJobNames[j].pad != 0
-								    && strstr(h, (char*) he_ActionJobNames[j].pad) != 0) {
+								if (he_ActionJobNames[j].key != 0 && *(char*) he_ActionJobNames[j].pad != 0 &&
+									strstr(h, (char*) he_ActionJobNames[j].pad) != 0) {
 									hit = 1;
 								}
 							}

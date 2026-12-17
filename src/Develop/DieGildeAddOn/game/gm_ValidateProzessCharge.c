@@ -16,7 +16,8 @@ int gm_ValidateProzessCharge(char* a1, unsigned int kind)
 		if (a1[0x166] == 0) {
 			result = -4;
 		}
-	} else if (kind == 7) {
+	}
+	else if (kind == 7) {
 		if (a1[0xd] == 0) {
 			result = -4;
 		}

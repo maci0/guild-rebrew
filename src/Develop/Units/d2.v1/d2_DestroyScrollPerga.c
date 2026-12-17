@@ -2,8 +2,6 @@ extern int d2_ScrollPergaForm;
 int d2_ScrollPergaTopElem = 0xffffffff;
 int d2_ScrollPergaBottomElem = 0xffffffff;
 
-
-
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0051de50 */

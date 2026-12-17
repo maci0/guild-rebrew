@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char d3_AnimListSentinel[];
 #define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
 #if defined(REBREW_GOLDDE)
@@ -26,16 +28,14 @@ extern int d3_CurrentContextIndex;
 extern char* d3_ActiveCamera;
 extern char d3_Initialized;
 
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, void*), void* ctx);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 void d3_IncrementScenePass(int mode);
-
 
 typedef struct {
 	char* node;
 	char pad[0x3d8];
 } D3_SCENE_CTX_ENTRY;
 /* SIZE 0x3dc */
-
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043e4d0 */
@@ -80,7 +80,13 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 					node = entry->node;
 					if (node != 0 && node != d3_SceneObjectSentinel) {
 						do {
-							d3_VisitSceneObjects((char*) d3_ActiveScene, node, fl, d3_UpdateSceneObjectAnimCallback, (void*) (now | 0x80000000));
+							d3_VisitSceneObjects(
+								(char*) d3_ActiveScene,
+								node,
+								fl,
+								d3_UpdateSceneObjectAnimCallback,
+								(void*) (now | 0x80000000)
+							);
 							node = *(char**) (node + 0x1f4);
 						} while (node != d3_SceneObjectSentinel);
 					}

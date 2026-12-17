@@ -1,15 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 typedef struct Query {
 	int kind;
 	char pad4[0x220 - 4];
 } Query;
 /* SIZE 0x220 */
-
 
 int gm_CheckPrivilege(int k, char* e, Query* q);
 int gm_CanBuildBuildingType(int k, int id);
@@ -29,10 +30,10 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 		return 0;
 	}
 	k = *(int*) (cmd + 4);
-	t = ((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[k]);
+	t = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k]);
 	if (t[0] == 2) {
 		if (*(unsigned char**) (e + 0x170) != 0) {
-			t2 = ((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[**(unsigned char**) (e + 0x170)]);
+			t2 = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (e + 0x170)]);
 			if (t2[0x247] >= t[0x247] && t2[0] == 2) {
 				return 0;
 			}
@@ -42,23 +43,27 @@ int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out,
 			if (r != 2 && r != 4) {
 				return 0;
 			}
-		} else if (k == 5) {
+		}
+		else if (k == 5) {
 			r = gm_CheckPrivilege(5, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
-		} else if (k == 6) {
+		}
+		else if (k == 6) {
 			r = gm_CheckPrivilege(9, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
-		} else if (k == 7) {
+		}
+		else if (k == 7) {
 			r = gm_CheckPrivilege(0xc, e, &q);
 			if (r != 2 && r != 4) {
 				return 0;
 			}
 		}
-	} else if (gm_CanBuildBuildingType(k, *(unsigned short*) e) == 0) {
+	}
+	else if (gm_CanBuildBuildingType(k, *(unsigned short*) e) == 0) {
 		return 0;
 	}
 	if (want == 0) {

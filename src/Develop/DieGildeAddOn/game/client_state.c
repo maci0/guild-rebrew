@@ -11,22 +11,23 @@ extern char io_NetSyncStateShort0[];
 extern char io_NetSyncStateShort2[];
 extern char io_NetSyncStateShort4[];
 extern int io_ActiveInputState[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 struct IO_CURSOR_STATE {
 	int v[0x13];
 };
-
 
 /* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */
 /* ADDRESS: GOLDDE 0x00411110 */
 void io_SetMouseCursorPos(int x, int y)
 {
-	((short*)io_PolledCursorState)[0] = x;
-	((short*)io_PolledCursorState)[1] = y;
-	((short*)io_ActiveInputState)[0] = x;
-	((short*)io_ActiveInputState)[1] = y;
+	((short*) io_PolledCursorState)[0] = x;
+	((short*) io_PolledCursorState)[1] = y;
+	((short*) io_ActiveInputState)[0] = x;
+	((short*) io_ActiveInputState)[1] = y;
 	(&io_ActiveCursorX)[0] = x;
 	(&io_ActiveCursorX)[1] = y;
 	if (CursorOsBypass == 0) {
@@ -39,7 +40,7 @@ void io_SetMouseCursorPos(int x, int y)
 void io_ResetInputToCursor(void)
 {
 	io_PollMouseInput();
-	(*(struct IO_CURSOR_STATE*)&io_ActiveCursorX) = (*(struct IO_CURSOR_STATE*)io_PolledCursorState);
+	(*(struct IO_CURSOR_STATE*) &io_ActiveCursorX) = (*(struct IO_CURSOR_STATE*) io_PolledCursorState);
 	io_PollKeyboardInput();
 }
 

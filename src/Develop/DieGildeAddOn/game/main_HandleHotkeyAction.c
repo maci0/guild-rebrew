@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int io_OptGameSpeed;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 extern int g_14a5538;
@@ -39,13 +43,16 @@ void main_HandleHotkeyAction(void)
 				gm_ApplyGameSettings();
 			}
 		}
-	} else if (gm_ClientModeFlags & 0x10) {
+	}
+	else if (gm_ClientModeFlags & 0x10) {
 		if (io_LastKeyScancode == 0x4e) {
 			cm_RequestIncreaseGameSpeed();
-		} else if (io_LastKeyScancode == 0x4a) {
+		}
+		else if (io_LastKeyScancode == 0x4a) {
 			cm_SendDecreaseGameSpeed();
 		}
-	} else if (io_LastKeyScancode == 0x4e || io_LastKeyScancode == 0x4a) {
+	}
+	else if (io_LastKeyScancode == 0x4e || io_LastKeyScancode == 0x4a) {
 		d2_ShowStatusBanner(g_14a5538);
 	}
 }

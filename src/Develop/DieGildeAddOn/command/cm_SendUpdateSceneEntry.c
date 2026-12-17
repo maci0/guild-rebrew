@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -5,6 +6,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 #include <string.h>
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 

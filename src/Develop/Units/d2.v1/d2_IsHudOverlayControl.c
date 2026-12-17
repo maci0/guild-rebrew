@@ -1,7 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_HudUnusedBtnId;
 extern int d2_HudTreasuryLabelId;
-
 
 /* ADDRESS: GOLDTL 0x00527240 */
 int d2_IsHudOverlayControl(int x)

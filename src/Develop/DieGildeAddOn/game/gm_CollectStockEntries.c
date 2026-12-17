@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0xb8 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+/* clang-format on */
 typedef struct {
 	int max;
 	int n;
@@ -45,19 +49,20 @@ int gm_CollectStockEntries(char* o, Stock* out, int producers)
 			return 0;
 		}
 		out->max = (unsigned char) b[0x1c];
-	} else {
+	}
+	else {
 		out->max = (unsigned char) b[0x1d];
 		if (((OBJECT_INSTANCE*) b)->type.u16 == 0x116) {
 			out->max = out->max > (unsigned char) b[0x1c] ? out->max : (unsigned char) b[0x1c];
 		}
 	}
 	for (e = gm_QueryEntities(((OBJECT_INSTANCE*) b)->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
-		rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*e]);
+		rec = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*e]);
 		if ((*rec == 0x17 && producers) || (*rec != 0x17 && !producers)) {
 			out->vals[out->n] = gm_GetMsgField(b, e);
-		out->caps[out->n] = gm_GetStorageSlotCapacity(b, *e);
-		out->ids[out->n] = *e;
-		out->n++;
+			out->caps[out->n] = gm_GetStorageSlotCapacity(b, *e);
+			out->ids[out->n] = *e;
+			out->n++;
 		}
 	}
 	out->store = b;

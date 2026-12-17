@@ -85,10 +85,12 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x39;
 	case 0x16:
 	case 0x17:
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (*cmd_payload == 0x16) {
 			total_size = 0x15;
 			cursor = cmd_payload + 0x15;
-		} else {
+		}
+		else {
 			total_size = 0x15;
 			cursor = cmd_payload + 0x15;
 		}

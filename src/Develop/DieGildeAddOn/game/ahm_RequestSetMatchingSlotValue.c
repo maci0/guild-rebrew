@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+/* clang-format on */
 typedef struct {
 
 	int tag;
@@ -12,7 +14,9 @@ typedef struct {
 	int x14;
 } Msg18F;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int ahm_CheckFlag(void* p);
 int ahm_FindRecipeSlot(void* p, int id);
@@ -36,9 +40,11 @@ int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
 	m.id = id;
 	if ((positive = fraction > 0.0f) && fraction < 1.0f) {
 		m.f = fraction;
-	} else if (!positive) {
+	}
+	else if (!positive) {
 		m.f = 0.0f;
-	} else {
+	}
+	else {
 		m.f = 1.0f;
 	}
 	return cm_RequestAhmCommand(&m);

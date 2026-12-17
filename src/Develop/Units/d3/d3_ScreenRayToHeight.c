@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 void d3_TransposeMatrix4x4(int* src, int* dst);
 #else

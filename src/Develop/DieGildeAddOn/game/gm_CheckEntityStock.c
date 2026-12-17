@@ -1,6 +1,6 @@
 int gm_QueryEntitySum(int, int);
 void io_FormatTextBuffer(void*, int, ...);
-int  d2_ShowModalMessageBox(void*, int);
+int d2_ShowModalMessageBox(void*, int);
 
 /* ADDRESS: GOLDDE 0x0050f2d0 */
 int gm_CheckEntityStock(void* entity, int amount, int item_id)

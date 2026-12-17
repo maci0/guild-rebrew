@@ -1,22 +1,23 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
+/* clang-format on */
 extern char str_Too_many_objects_on_window[28];
-
 
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_INPUT_ICON_ENT;
 /* SIZE 0x2f4 */
 
-typedef struct
-{
+typedef struct {
 	int i[0x160 / 4];
 } D2_INPUT_ICON_TEX;
 /* SIZE 0x160 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
@@ -27,17 +28,22 @@ extern Tex_102d278 g_102d278[];
 extern Tex_102d278 g_fa6158[];
 extern char s_67d420[];
 
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
+/* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 #endif
 #if !defined(REBREW_GOLD)
 void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	char pad00[4];
 	short left;
 	short top;
@@ -87,7 +93,8 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 	*(short*) ((char*) &d2_Controls[id] + 0x1e) = par->left;
 	*(short*) ((char*) &d2_Controls[id] + 0x20) = (par->left + par->width);
 	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = par->f27c;
-	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &d2_Controls[id] + 0x10) - par->f12 + par->width;
+	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0x24 / 4] =
+		par->left - *(short*) ((char*) &d2_Controls[id] + 0x10) - par->f12 + par->width;
 	par->children[par->count] = id;
 	par->count++;
 	return id;
@@ -95,7 +102,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 	D2_WIN* par;
 	int id;
 
-	par = &((D2_WIN*)d2_Windows)[win];
+	par = &((D2_WIN*) d2_Windows)[win];
 	if (par->active == 0) {
 		return -1;
 	}
@@ -111,8 +118,9 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 	((D2_CONTROL_TL*) d2_Controls)[id].clip_bottom = par->height + par->top;
 	((D2_CONTROL_TL*) d2_Controls)[id].clip_left = par->left;
 	((D2_CONTROL_TL*) d2_Controls)[id].clip_right = par->width + par->left;
-	((D2_INPUT_ICON_TEX*)g_102d278)[((D2_CONTROL_TL*) d2_Controls)[id].value_088].i[0] = (*(int*) &par->pad280[12]);
-	((D2_INPUT_ICON_TEX*)g_102d278)[((D2_CONTROL_TL*) d2_Controls)[id].value_088].i[0x24 / 4] = par->width - ((D2_CONTROL_TL*) d2_Controls)[id].x - (*(int*) &par->pad14[8]) + par->left;
+	((D2_INPUT_ICON_TEX*) g_102d278)[((D2_CONTROL_TL*) d2_Controls)[id].value_088].i[0] = (*(int*) &par->pad280[12]);
+	((D2_INPUT_ICON_TEX*) g_102d278)[((D2_CONTROL_TL*) d2_Controls)[id].value_088].i[0x24 / 4] =
+		par->width - ((D2_CONTROL_TL*) d2_Controls)[id].x - (*(int*) &par->pad14[8]) + par->left;
 	par->children[par->count] = id;
 	par->count++;
 	return id;

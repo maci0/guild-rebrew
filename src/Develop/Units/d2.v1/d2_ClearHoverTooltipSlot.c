@@ -8,7 +8,8 @@ void d2_ClearHoverTooltipSlot(int value)
 	int i;
 	int cursor;
 
-	for (i = 0, cursor = (int) d2_HoverTooltipSlots; cursor < (int) d2_HoverTooltipSlots + 0x4300; cursor += 0x10c, i++) {
+	for (i = 0, cursor = (int) d2_HoverTooltipSlots; cursor < (int) d2_HoverTooltipSlots + 0x4300;
+		 cursor += 0x10c, i++) {
 		if (*(int*) cursor == value) {
 			*(int*) ((int) d2_HoverTooltipSlots + i * 268) = 0;
 			return;

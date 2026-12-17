@@ -1,3 +1,4 @@
+/* clang-format off */
 #include "../Error/error.h"
 #include "../m_alloc/m_alloc.h"
 
@@ -7,13 +8,12 @@
 #include <windows.h>
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
+/* clang-format on */
 
 #pragma intrinsic(memcpy, memset)
 
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
-
-
 
 int d3_RemoveObjectAnim(int);
 

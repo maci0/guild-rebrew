@@ -1,5 +1,7 @@
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 void d3_LerpVec3(float*, float*, float, float*);
 float d3_SignedPlanarAngle(float*, float*);
@@ -72,7 +74,8 @@ void d3_RebuildSkyDomeMesh(int self)
 			u = (vp[0] - *(float*) (p + 0xab8)) * *(float*) (p + 0xabc);
 			if (u >= 0.0f && u > 255.0f) {
 				u = 255.0f;
-			} else if (u < 0.0f) {
+			}
+			else if (u < 0.0f) {
 				u = 0.0f;
 			}
 			cell[0] = (unsigned char) (int) u;
@@ -104,7 +107,9 @@ void d3_RebuildSkyDomeMesh(int self)
 #else
 extern float d3_FrustumCornerRays[];
 extern const float d3_UnitAxisVectors[3];
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 extern char* d3_ActiveCamera;
 
@@ -211,8 +216,8 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	index_count = 0;
 	index_buffer = *(void**) (sky + 4);
 	buffer_vtable = *(void***) index_buffer;
-	((void(__stdcall*)(void*, unsigned int, unsigned int, void**, unsigned int)
-	) buffer_vtable[11])(index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
+	((void(__stdcall*)(void*, unsigned int, unsigned int, void**, unsigned int))
+		 buffer_vtable[11])(index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
 	indices = locked_indices;
 	alpha_cell = sky + 0x60;
 	sample_index = 0;
@@ -244,4 +249,3 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	*(int*) (sky + 0x10) = index_count;
 }
 #endif
-

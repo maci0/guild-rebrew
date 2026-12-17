@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern char* d2_SelectedPerson;
 extern char* sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
@@ -38,19 +40,22 @@ extern char* sv_SelectedCharacter;
 extern int main_FrameLoopDepth;
 extern int d2_CameraUiFrameLoopDepth;
 extern int g_6b5c48;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 extern char s_6a3004[];
 extern char s_6a301c[];
 extern int d3_CameraAnimDuration;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern char* d3_FindSceneObject(int, int, int, char*);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern void sv_ClearObjectSelection(void);
 extern void d3snd_PlayObjectClickSound(char*);
 extern void sv_ResetSelectionState(void);
 
-typedef int (* Fn_5305d0)(char*, int, char*, int);
-
+typedef int (*Fn_5305d0)(char*, int, char*, int);
 
 /* Aktualisiert die Szenenauswahl aus den Quickjump-Kontaktfeldern; die
  * Auswahl wird auf die Objektliste abgebildet und neu gezeichnet. */

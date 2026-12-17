@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_input.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00410770 */
 void io_ShutdownInput(void)
@@ -10,7 +11,8 @@ void io_ShutdownInput(void)
 	if (io_KeyboardDevice != 0) {
 		io_KeyboardDevice->vtbl->Release(io_KeyboardDevice);
 		io_MouseDevice = 0;
-	} else if (io_MouseDevice != 0) {
+	}
+	else if (io_MouseDevice != 0) {
 		io_MouseDevice->vtbl->Release(io_MouseDevice);
 		io_MouseDevice = 0;
 	}

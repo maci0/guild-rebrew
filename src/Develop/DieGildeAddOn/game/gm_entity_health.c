@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	char pad2[6];
 	unsigned char x8;
@@ -13,7 +12,6 @@ typedef struct
 	int x24;
 } ENTITY_HEALTH_OBJ;
 /* SIZE 0x28 */
-
 
 /* ADDRESS: GOLDDE 0x004eaa00 */
 float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
@@ -30,16 +28,15 @@ float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 	x = p->xa;
 	if (x <= p->f20) {
 		v = x * ((p->f1c - p->f10) / p->f20) + p->f10;
-	} else {
+	}
+	else {
 		v = p->f1c;
 	}
 	v += p->x24;
 	return (v > 0.0 ? v : 0.0);
 }
 
-
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	char p2[6];
 	char active;
@@ -52,7 +49,6 @@ typedef struct
 	float max;
 } ENTITY_HEALTH_VIEW;
 /* SIZE 0x24 */
-
 
 /* ADDRESS: GOLDDE 0x004eaa70 */
 float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
@@ -74,7 +70,6 @@ float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 
 extern float flt_0_0;
 
-
 /* ADDRESS: GOLDTL 0x004ff040 */
 /* ADDRESS: GOLDDE 0x004eaac0 */
 float gm_GetEntityHealthRatio(char* ent)
@@ -89,8 +84,9 @@ float gm_GetEntityHealthRatio(char* ent)
 	return gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) bar) / gm_GetEntityMaxHealth(bar);
 }
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 /* Named float addends: the two rounding stores die late and leave the
  * reference's fxch; fxch before faddp. */
@@ -102,7 +98,7 @@ float gm_CalcEntityHealthScore(unsigned short id)
 	float a;
 	float b;
 
-	p = (ENTITY_HEALTH_VIEW*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]));
+	p = (ENTITY_HEALTH_VIEW*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]));
 	if (p->active == 1 || p->active == 0) {
 		return flt_0_0;
 	}

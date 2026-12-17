@@ -1,5 +1,7 @@
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 
 extern char* lpObjektePROT;
 
@@ -15,7 +17,6 @@ void hst_SplitFormatPrefix(char*, char*, int*, char**);
 int atoi(char*);
 int gm_AmountToUnits(int, unsigned char);
 void io_FormatTextBuffer(void*, int, ...);
-
 
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x20c) and
  * addresses the 0x200 scratch buffer off ebp; section 13 of
@@ -39,15 +40,17 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 	unsigned short k;
 
 	e = gm_GetGuildHall(1);
-	if (e == 0)
+	if (e == 0) {
 		return 0;
+	}
 	e = gm_QueryEntities(*(int*) ((char*) e + 0x5d), 2, 6, 0, 0x115);
-	if (e == 0)
+	if (e == 0) {
 		return 0;
+	}
 	e = gm_QueryEntities(*(int*) ((char*) e + 0x14), 1, 5);
 	while (e != 0) {
 		k = *(unsigned short*) e;
-		if (((OBJECT_PROTOTYPE *)(*(int*)&lpObjektePROT))[k].kind == 9) {
+		if (((OBJECT_PROTOTYPE*) (*(int*) &lpObjektePROT))[k].kind == 9) {
 			v = *(int*) ((char*) e + 0xe);
 			break;
 		}
@@ -59,6 +62,7 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
 	 * recorded C probes did not emit it.  Reproduced as a block-fill with ordinary
 	 * named operands. */
+	/* clang-format off */
 	__asm {
 		mov edi, p
 		mov ebx, len
@@ -76,15 +80,18 @@ int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 	{
 		int n;
 
 		hst_SplitFormatPrefix(token_text, buf, &n, &p);
 		n = atoi(token_text + n);
-		io_FormatTextBuffer((void*) text_out, (int) buf,
-		    gm_AmountToUnits((((float) n * 0.01f) * (float) v),
-		    gm_ActiveTownIndex),
-		    gm_ActiveTownIndex);
+		io_FormatTextBuffer(
+			(void*) text_out,
+			(int) buf,
+			gm_AmountToUnits((((float) n * 0.01f) * (float) v), gm_ActiveTownIndex),
+			gm_ActiveTownIndex
+		);
 	}
 	return 1;
 }

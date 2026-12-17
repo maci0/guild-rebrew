@@ -1,9 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
 #include <string.h>
+/* clang-format on */
 /* d3_Direct3D8 and d3_DisplayAdapterCount come from d3_object.h.
  * d3_DisplayAdapterTable has no canonical header yet. */
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
@@ -109,14 +111,16 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x47) >= 0) {
 						MODEAT(i2)[2] = 0x47;
 					}
-					else if (((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x4d) >= 0 &&
-							 ((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x4d) >=
-								 0) {
+					else if (
+						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x4d) >= 0 &&
+						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x4d) >= 0
+					) {
 						MODEAT(i2)[2] = 0x4d;
 					}
-					else if (((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) < 0 ||
-							 ((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) >=
-								 0) {
+					else if (
+						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) < 0 ||
+						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) >= 0
+					) {
 						--MODECOUNT;
 						memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
 						i2--;

@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void io_FormatTextBuffer(void* out, int id, ...);
 void d2_ShowPrivilegMessage(void* buf, int a, char* b);
 
@@ -22,8 +24,7 @@ int gm_HandlePrivilege51(char* a0, int* a1)
 	kind = 6;
 	if (*pa == 3) {
 		if (*(unsigned char*) (a0 + 2) == kind) {
-			io_FormatTextBuffer(buf, 0x1e12,
-				*(unsigned char*) (a0 + 9) ? 0x2a0 : 0x278);
+			io_FormatTextBuffer(buf, 0x1e12, *(unsigned char*) (a0 + 9) ? 0x2a0 : 0x278);
 			d2_ShowPrivilegMessage(buf, 0, (char*) 0x657c7);
 			return 2;
 		}

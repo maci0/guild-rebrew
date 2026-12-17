@@ -1,17 +1,20 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
+/* clang-format on */
 extern float d3_UnitAxisVectors[3];
 
 void evt_LogScriptError(char*, int, const char*);
 void d3_TransformPoint(char*, char*, float*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+/* clang-format on */
 void d3_TransformDirection(char*, float*, float*);
 void d3_SetObjectRotation(void*, float*);
 void d3_SetNodePosition(void*, float*);
-
 
 /* CreateCharacterAtDummy(): loads a character at a dummy object, facing
  * along the dummy's forward axis. */
@@ -26,7 +29,11 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 	float pos[4];
 
 	if (*dummy == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "CreateCharacterAtDummy(): invalid dummy");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"CreateCharacterAtDummy(): invalid dummy"
+		);
 		return 0;
 	}
 	d3_TransformPoint(*dummy, *dummy + 0x4c, pos);
@@ -42,8 +49,13 @@ char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 		d3_SetObjectRotation(((CH_CHARACTER_RECORD*) ch)->f_34.vp, rot);
 		d3_SetNodePosition(((CH_CHARACTER_RECORD*) ch)->f_34.vp, pos);
 		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
-	} else {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "CreateCharacterAtDummy(): Could not load character");
+	}
+	else {
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"CreateCharacterAtDummy(): Could not load character"
+		);
 	}
 	return ch;
 }

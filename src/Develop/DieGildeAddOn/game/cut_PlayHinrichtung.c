@@ -1,3 +1,4 @@
+/* clang-format off */
 #include <stdio.h>
 #include <string.h>
 #include "game_data.h"
@@ -5,6 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/Msx/msx.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cut_RandMod(int);
@@ -33,7 +35,6 @@ void cut_PlayHinrichtung(int eventRecord)
 	char* s_dst;
 	char* r_dst;
 
-
 	mode = cut_RandMod(3);
 	ranges[0] = 14000;
 	ranges[1] = 12000;
@@ -58,13 +59,15 @@ void cut_PlayHinrichtung(int eventRecord)
 #else
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + ((int) &str_fmt_s + 0x297b8)));
 #endif
-	} else if (mode == 2) {
+	}
+	else if (mode == 2) {
 #if defined(REBREW_GOLDDE)
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + 0x64cc68));
 #else
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + ((int) &str_fmt_s + 0x296d0)));
 #endif
-	} else {
+	}
+	else {
 #if defined(REBREW_GOLDDE)
 		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + 0x64cb38));
 #else
@@ -77,7 +80,8 @@ void cut_PlayHinrichtung(int eventRecord)
 	}
 	if (q != 0) {
 		id = gm_SelectEntityHeadSet(q->entity_index.u16);
-	} else {
+	}
+	else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(buf, "%s ", id + 4);
@@ -88,7 +92,8 @@ void cut_PlayHinrichtung(int eventRecord)
 	r_dst = buf + strlen(buf);
 	if (r != 0) {
 		id = gm_SelectEntityHeadSet(r->entity_index.u16);
-	} else {
+	}
+	else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(r_dst, "%s ", id + 4);
@@ -96,7 +101,8 @@ void cut_PlayHinrichtung(int eventRecord)
 	s_dst = buf + strlen(buf);
 	if (s != 0) {
 		id = gm_SelectEntityHeadSet(s->entity_index.u16);
-	} else {
+	}
+	else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(s_dst, (char*) &str_fmt_s, id + 4);

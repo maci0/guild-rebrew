@@ -1,11 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int x0;
 	int x4;
 	__int64 mask;
@@ -13,7 +14,6 @@ typedef struct
 	char pad14[0x3c];
 } Query;
 /* SIZE 0x50 */
-
 
 char* gm_LookupEntityRecordById(int);
 int gm_CalcBecircenFavor(char*, char*, int);
@@ -44,7 +44,8 @@ int gm_HandleBecircen(char* e, char* o)
 		cm_RequestModifyHealth(*(int*) (e + 4), -n);
 		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) p)->entity_id.s32, v, 1);
 		return 0x10;
-	} else {
+	}
+	else {
 		Query q;
 		char buf[0x40];
 
@@ -54,7 +55,8 @@ int gm_HandleBecircen(char* e, char* o)
 		q.mask = gm_TargetPersonTypeMask;
 		if (e[9] == 0) {
 			io_FormatTextBuffer(buf, 0x1dae, 0x1daf);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer(buf, 0x1dae, 0x1db0);
 		}
 		if (d2_OpenTargetPicker(&q, buf, 0, (void*) d2_ShowBecircenDialog) != 0) {

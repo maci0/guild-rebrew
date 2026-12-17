@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* SIZE 0xf8 */
@@ -19,9 +21,10 @@ struct msg {
 	char pad5[0x9b];
 };
 
-
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 
 void cm_SendCopyEntityData(struct msg*);
 void io_FormatTextBuffer(char*, int, ...);
@@ -46,7 +49,8 @@ void he_SendZigeunerMsg9f(char* a, char* b)
 	if (b == a) {
 		id = 0x41dd;
 		memcpy(tag, "_NACHRICHTEN_ZIGEUNER_02", 25);
-	} else {
+	}
+	else {
 		id = 0x41dc;
 		memcpy(tag, "_NACHRICHTEN_ZIGEUNER_01", 25);
 	}

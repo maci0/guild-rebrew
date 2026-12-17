@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -14,15 +13,19 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int g_14abab4;
 extern int g_14abaac;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char s_6aa464[];
 
 int he_HasNoActiveAction0x62(char*);
@@ -57,7 +60,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 	if (e == 0) {
 		return 0;
 	}
-	p = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)]);
+	p = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)]);
 	if (he_HasNoActiveAction0x62(e) == 0) {
 		io_FormatTextBuffer(buf, 0x1a92, *(unsigned short*) (e + 0x27), e);
 		d2_ShowModalMessageBox(buf, 0);
@@ -84,15 +87,15 @@ int d2_ConfirmEinbruch(int unused, char* e)
 				pkt.type = 0x3f;
 				pkt.x36 = 1;
 				n = 0;
-				pkt.x8 = (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id;
+				pkt.x8 = (&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id;
 				pkt.x58 = *(int*) (e + 1);
 				pkt.x5c = *(int*) (d2_VisitedBuilding + 1);
 				for (i = 0; i < 8; i++) {
 					pkt.ids[i] = -1;
 				}
 				for (i = 0; i < 768; i++) {
-					if (((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])->unk_17c[12] != 0) {
-						pkt.ids[n] = (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])->entity_id;
+					if (((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])->unk_17c[12] != 0) {
+						pkt.ids[n] = (&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])->entity_id;
 						n++;
 					}
 				}

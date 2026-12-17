@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern int he_StreifeTargetGroup;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 
 /* SIZE 0xf8: stack message sent through cm_SendCopyEntityData */
 typedef struct {
@@ -21,7 +25,9 @@ typedef struct {
 } STREIFE_REDIRECT_MSG;
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void cm_SendCancelCharacterActions(int);
 void ch_StartMovement(int, int, int, int, int, int);
 int cm_SendSetHE(int, char*);

@@ -1,13 +1,11 @@
+/* clang-format off */
 #include "Develop/client_types.h"
-
-
+/* clang-format on */
 
 #pragma pack(push, 2)
 /* SIZE 0xe */
 
-
 #pragma pack(pop)
-
 
 extern pos14_7f4c00 gm_GameTime;
 

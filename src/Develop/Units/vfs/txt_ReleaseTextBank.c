@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
+/* clang-format on */
 extern int txt_TextBankBuffers[];
-
 
 int m_FreeTracked(int);
 

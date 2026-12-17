@@ -8,7 +8,8 @@ int gm_ObjSpendThreeActionPoints(char* e)
 		if (d2_CheckActionBlocker(e, 3) == 0) {
 			return 0;
 		}
-	} else if (*(int*) (e + 0x194) < 3) {
+	}
+	else if (*(int*) (e + 0x194) < 3) {
 		return 0;
 	}
 	gm_ModifyHealth(*(int*) (e + 4), -3);

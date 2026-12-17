@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
+/* clang-format on */
 /* SIZE 0x60 */
-
 
 /* SIZE 0x50 */
 typedef struct BoxVtx {
@@ -8,10 +9,9 @@ typedef struct BoxVtx {
 	char padc[0x44];
 } BoxVtx;
 
-typedef BoxVtx* (* BoxFn)(char* name, char* obj, float* m);
+typedef BoxVtx* (*BoxFn)(char* name, char* obj, float* m);
 
 extern int g_aux_entity_count;
-
 
 int _strnicmp(const char* a, const char* b, int n);
 int strcmpi(const char* a, const char* b);
@@ -48,12 +48,30 @@ char d3_CollectBkBoundingBox(char* name)
 	g_aux_entity_buffer[g_aux_entity_count].hi[1] = v->p[1];
 	g_aux_entity_buffer[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
-		g_aux_entity_buffer[g_aux_entity_count].lo[0] = (double)v[i].p[0] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].lo[0];
-		g_aux_entity_buffer[g_aux_entity_count].lo[1] = (double)v[i].p[1] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].lo[1];
-		g_aux_entity_buffer[g_aux_entity_count].lo[2] = (double)v[i].p[2] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].lo[2];
-		g_aux_entity_buffer[g_aux_entity_count].hi[0] = (double)v[i].p[0] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].hi[0];
-		g_aux_entity_buffer[g_aux_entity_count].hi[1] = (double)v[i].p[1] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].hi[1];
-		g_aux_entity_buffer[g_aux_entity_count].hi[2] = (double)v[i].p[2] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].hi[2];
+		g_aux_entity_buffer[g_aux_entity_count].lo[0] =
+			(double) v[i].p[0] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[0]
+				? v[i].p[0]
+				: g_aux_entity_buffer[g_aux_entity_count].lo[0];
+		g_aux_entity_buffer[g_aux_entity_count].lo[1] =
+			(double) v[i].p[1] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[1]
+				? v[i].p[1]
+				: g_aux_entity_buffer[g_aux_entity_count].lo[1];
+		g_aux_entity_buffer[g_aux_entity_count].lo[2] =
+			(double) v[i].p[2] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[2]
+				? v[i].p[2]
+				: g_aux_entity_buffer[g_aux_entity_count].lo[2];
+		g_aux_entity_buffer[g_aux_entity_count].hi[0] =
+			(double) v[i].p[0] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[0]
+				? v[i].p[0]
+				: g_aux_entity_buffer[g_aux_entity_count].hi[0];
+		g_aux_entity_buffer[g_aux_entity_count].hi[1] =
+			(double) v[i].p[1] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[1]
+				? v[i].p[1]
+				: g_aux_entity_buffer[g_aux_entity_count].hi[1];
+		g_aux_entity_buffer[g_aux_entity_count].hi[2] =
+			(double) v[i].p[2] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[2]
+				? v[i].p[2]
+				: g_aux_entity_buffer[g_aux_entity_count].hi[2];
 	}
 	g_aux_entity_count++;
 	return 1;

@@ -1,10 +1,11 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	__int64 mask;
@@ -12,7 +13,6 @@ typedef struct
 	char pad14[0x3c];
 } Query;
 /* SIZE 0x50 */
-
 
 void io_FormatTextBuffer(void*, int, ...);
 void d2_OpenTargetPicker(Query*, char*, int, void*);

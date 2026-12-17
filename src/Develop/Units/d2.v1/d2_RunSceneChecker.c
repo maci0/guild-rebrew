@@ -1,5 +1,7 @@
 /* SIZE 0x3 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -19,8 +21,10 @@ typedef struct {
 	unsigned char* data;
 } Map5b4f;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern char str_misc_scenechecker[];
 extern char str_ib_Dummies_checken_N[];
 extern char str_ib_Script_Info_N[];
@@ -105,7 +109,7 @@ void d2_RunSceneChecker(void)
 			}
 		}
 		d2_SetForm(d, 1);
-		m = *(Map5b4f**) (((char*)d3_ActiveScene) + 0xb0);
+		m = *(Map5b4f**) (((char*) d3_ActiveScene) + 0xb0);
 		if (m != 0 && frame % 128 == 0) {
 			for (i = 0; i < 256; i++) {
 				pal[i].r = i;

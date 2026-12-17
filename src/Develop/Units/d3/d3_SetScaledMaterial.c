@@ -9,14 +9,13 @@ typedef struct {
 	float power;
 } Material;
 
+/* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-typedef int (__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
-
+/* clang-format on */
+typedef int(__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
 
 extern float d3_DefaultMaterialDiffuseG;
 extern float d3_DefaultMaterialDiffuseB;
-
-
 
 /* ADDRESS: GOLDTL 0x00450b20 */
 /* ADDRESS: GOLDDE 0x00446740 */
@@ -46,5 +45,8 @@ void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint)
 	m.specular[1] = 0.0f;
 	m.specular[0] = 0.0f;
 	m.power = 0.0f;
-	((Material450b20Fn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[4])((d3_Direct3DDevice8), &m);
+	((Material450b20Fn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->before_render_state[4])(
+		(d3_Direct3DDevice8),
+		&m
+	);
 }

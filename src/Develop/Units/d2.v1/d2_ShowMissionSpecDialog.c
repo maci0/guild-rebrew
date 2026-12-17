@@ -1,8 +1,10 @@
 extern char str_special_mission[];
 extern char str_N[];
 extern char str_AUFTRAEGE_VERGABE_HS_2d[];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -33,13 +35,17 @@ void d2_ShowMissionSpecDialog(int a1, int flags)
 	sprintf(buf, str_AUFTRAEGE_VERGABE_HS_2d, *(int*) (r + 0xc));
 	x = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 	while (main_RunFrameLoop(d2_ShowMissionSpecDialog, flags) != 0) {
-		if (io_RightButtonReleased != 0)
+		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		if (d2_DialogButtonAction == 2)
+		}
+		if (d2_DialogButtonAction == 2) {
 			d2_DialogCloseRequested = 1;
+		}
 	}
-	if (h != -1)
+	if (h != -1) {
 		d2_DestroyForm(h);
-	if (sb_CheckVoicePlaying(x) != 0)
+	}
+	if (sb_CheckVoicePlaying(x) != 0) {
 		sb_StopVoice(x, 0x19);
+	}
 }

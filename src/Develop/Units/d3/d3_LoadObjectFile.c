@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern void* vfs_RootDir;
 extern unsigned char d3_MissingLodFlag;
 
@@ -24,7 +26,8 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 	result = 0;
 	if (stream != 0) {
 		s = stream;
-	} else {
+	}
+	else {
 		s = vfs_Tfopen(path, str_rb, vfs_RootDir);
 	}
 	if (s != 0) {
@@ -42,7 +45,8 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 						result = object;
 					}
 				}
-			} else {
+			}
+			else {
 				result = rd_object(s, parent, magic, 1);
 			}
 			if (stream == 0) {
@@ -51,7 +55,8 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 			if (result != 0 && parent != 0) {
 				d3_AttachSceneNode(parent, result);
 			}
-		} else {
+		}
+		else {
 			if (stream == 0) {
 				CloseVfsStream(s);
 			}

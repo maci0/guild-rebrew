@@ -1,8 +1,8 @@
 extern int he_AssassinActionActiveMessage;
 
-
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void d2_ShowModalMessageBox(int, int);
 
 /* ADDRESS: GOLDDE 0x0056f5b0 */

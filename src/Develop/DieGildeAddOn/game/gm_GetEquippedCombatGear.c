@@ -12,8 +12,9 @@ char* gm_GetEquippedCombatGear(char* x)
 	while (e != 0) {
 		r = gm_LookupWeaponSpec(*e);
 		if (r != 0) {
-			if ((*(int*) (r + 0x58) == 1 || *(int*) (r + 0x58) == 2) && *(int*) ((char*) e + 0x20) <= 0)
+			if ((*(int*) (r + 0x58) == 1 || *(int*) (r + 0x58) == 2) && *(int*) ((char*) e + 0x20) <= 0) {
 				return gm_LookupWeaponSpec(0);
+			}
 			return r;
 		}
 		e = gm_NextEntityQueryMatch();

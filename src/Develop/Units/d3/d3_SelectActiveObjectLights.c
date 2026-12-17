@@ -1,5 +1,7 @@
+/* clang-format off */
 #include <math.h>
 #include <stdlib.h>
+/* clang-format on */
 
 typedef struct {
 	float value;
@@ -32,11 +34,12 @@ typedef struct {
 	float w;
 } D3_LIGHT_PROBE_VEC;
 
+/* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef int (__stdcall* D3D8_ENABLE_LIGHT_FN)(D3D_DEVICE_VIEW*, int, int);
-
+/* clang-format on */
+typedef int(__stdcall* D3D8_ENABLE_LIGHT_FN)(D3D_DEVICE_VIEW*, int, int);
 
 extern float d3_DirLightPowerScale;
 extern float d3_PointLightPowerScale;
@@ -44,9 +47,10 @@ extern char d3_DynamicLightSortEnabled;
 
 extern void* d3_DirectionalLightList;
 extern void* d3_SceneLightListHead;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00450e90 */
 /* ADDRESS: GOLDDE 0x00446a70 */
@@ -74,7 +78,8 @@ void d3_SelectActiveObjectLights(float radius, float scale, char* probes, float*
 	d3_LightSortCount = 0;
 	for (light = d3_DirectionalLightList; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].e = (char*) light;
-		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].value = d3_DirLightPowerScale * light->power * scale + 3.402823466e+38F;
+		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].value =
+			d3_DirLightPowerScale * light->power * scale + 3.402823466e+38F;
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].pad = 0;
 		d3_LightSortCount++;
 	}
@@ -108,18 +113,26 @@ void d3_SelectActiveObjectLights(float radius, float scale, char* probes, float*
 			d3_LightSortCount++;
 		}
 	}
-	qsort((D3_LIGHT_SORT_ENTRY*) d3_LightSortList, d3_LightSortCount, 0xc, (int (*)(const void*, const void*)) d3_CompareLightWeightDesc);
+	qsort(
+		(D3_LIGHT_SORT_ENTRY*) d3_LightSortList,
+		d3_LightSortCount,
+		0xc,
+		(int (*)(const void*, const void*)) d3_CompareLightWeightDesc
+	);
 	if (d3_LightSortCount < d3_MaxActiveLights) {
 		n = d3_LightSortCount;
-	} else {
+	}
+	else {
 		n = d3_MaxActiveLights;
 	}
 	for (i = n; i < d3_MaxActiveLights; i++) {
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[8])(d3_Direct3DDevice8, i, 0);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			 ->vtbl->before_render_state[8])(d3_Direct3DDevice8, i, 0);
 	}
 	for (i = 0; i < n; i++) {
 		d3_SetupD3DLight(sign + i, ((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[i].e, scale, dirMat, posMat);
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[8])(d3_Direct3DDevice8, i, 1);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			 ->vtbl->before_render_state[8])(d3_Direct3DDevice8, i, 1);
 	}
 }
 unsigned char _dpad_1041d04[1180];

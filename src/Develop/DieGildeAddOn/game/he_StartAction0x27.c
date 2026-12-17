@@ -1,9 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 void he_FreeAction(char*);
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 char* gm_StartFilteredEntitySearch(int, int, int);
 void gm_GetBuildingTechEffect(char*, int, int);

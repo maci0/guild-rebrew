@@ -1,12 +1,18 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_file_obj.h"
+/* clang-format on */
 #ifndef REBREW_GOLD
 #endif
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+/* clang-format on */
 
 void* gfx_CreateSurface(int* desc, int mode);
 void d2_ClearSurface(void* surf);
@@ -54,7 +60,8 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 		}
 		*(short*) ((char*) &d2_Controls[id] + 0x14) = surfW;
 		*(short*) ((char*) &d2_Controls[id] + 0x16) = (barLength + p0->f_52 * 2);
-	} else if (flags & 2) {
+	}
+	else if (flags & 2) {
 		segs = barLength / p1->f_50;
 		if (barLength % p1->f_50 != 0) {
 			segs++;
@@ -104,7 +111,8 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 			d2_DrawShapeFrame(p1->f_50 * i, 0, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
 			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
 			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52 * 2, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
-		} else if (flags & 1) {
+		}
+		else if (flags & 1) {
 			d2_DrawShapeFrame(0, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
 			d2_DrawShapeFrame(p1->f_50, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
 			d2_DrawShapeFrame(p1->f_50 * 2, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
@@ -132,39 +140,42 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 		f3 = p0->f_50;
 		m = f2 > f3 ? f2 : f3;
 		f1 = p3->f_50;
-		if (m <= f1)
+		if (m <= f1) {
 			m = f1;
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].width)) = m;
+		}
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].width)) = m;
 		v = barLength + p0->f_52 * 2;
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].height)) = v;
-	} else if (flags & 2) {
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].height)) = v;
+	}
+	else if (flags & 2) {
 		f2 = p1->f_52;
 		f3 = p0->f_52;
 		m = f2 > f3 ? f2 : f3;
 		f1 = p3->f_52;
-		if (m <= f1)
+		if (m <= f1) {
 			m = f1;
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].width)) = barLength + p0->f_50 * 2;
+		}
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].width)) = barLength + p0->f_50 * 2;
 		v = m;
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].height)) = v;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].height)) = v;
 	}
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].kind)) = 0x45;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].x)) = x;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].y)) = y;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_008)) = 0;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x08c)) = value;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].payload.fields.value_094)) = maxValue;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].payload.fields.value_098)) = flags;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x090)) = value;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].payload.fields.value_09c)) = barLength;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].payload.fields.value_0a0)) = maxValue / 2;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].payload.fields.value_0a4)) = resourceId;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top)) = 0;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom)) = d2_ScreenHeight;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left)) = 0;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right)) = d2_ViewportWidth;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].data)) = (int) d2_GetResourceData(resourceId);
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].kind)) = 0x45;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_05c)) = 1;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].x)) = x;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].y)) = y;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_008)) = 0;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x08c)) = value;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].payload.fields.value_094)) = maxValue;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].payload.fields.value_098)) = flags;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x090)) = value;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].payload.fields.value_09c)) = barLength;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].payload.fields.value_0a0)) = maxValue / 2;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].payload.fields.value_0a4)) = resourceId;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].clip_top)) = 0;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].clip_bottom)) = d2_ScreenHeight;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].clip_left)) = 0;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].clip_right)) = d2_ViewportWidth;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].data)) = (int) d2_GetResourceData(resourceId);
 	return id;
 #endif
 }

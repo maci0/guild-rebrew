@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "d2_capacity.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 #if defined(REBREW_GOLD)
 typedef D2_CONTROL_GOLD HitObj;
@@ -55,7 +57,7 @@ extern HitObj** d2_ZOrderStack;
 #define HIT_TOP(o) ((o)->f30)
 #define HIT_BOTTOM(o) ((o)->f34)
 #define HIT_HIDDEN(o) ((o)->f4c != 0 || (o)->f48 != 0)
-#define HIT_KIND(o) (*(int*) (((char*)&((D2_CONTROL_TL*) d2_Controls)[(o)->f0].kind)))
+#define HIT_KIND(o) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(o)->f0].kind)))
 #define HIT_VALUE(o) ((o)->f88)
 #endif
 

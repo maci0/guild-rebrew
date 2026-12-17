@@ -1,10 +1,11 @@
 extern char g_14b58c4[];
 extern char sv_ClickedObjekt[];
 
-
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(void*, int, int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00575bc0 */
 void d2_RunFriedhofSeanceMenu(int a)

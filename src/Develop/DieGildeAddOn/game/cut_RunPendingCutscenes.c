@@ -1,10 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+/* clang-format on */
 
 int* cut_FindLowestIdFlaggedCutscene(void);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/cutscene.h"
+/* clang-format on */
 
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 

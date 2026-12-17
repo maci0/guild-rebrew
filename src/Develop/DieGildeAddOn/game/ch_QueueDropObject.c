@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+/* clang-format on */
 
 void ch_DroppingObject(char* ev);
 
@@ -25,12 +27,14 @@ int ch_QueueDropObject(char* e, const char* name, const char* name2, int param)
 	t->unbekannt_038 = 2;
 	if (name != 0) {
 		strcpy(t->name, name);
-	} else {
+	}
+	else {
 		t->name[0] = 0;
 	}
 	if (name2 != 0) {
 		strcpy(t->name_2, name2);
-	} else {
+	}
+	else {
 		t->name_2[0] = 0;
 	}
 	return 1;

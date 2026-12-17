@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -21,7 +23,15 @@ typedef struct F8 {
 /* SIZE 0x8 */
 
 unsigned short gm_RandomMod(int n);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 
 int ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2);
 int ai_PlanGraveyardAction0x90(char* e, char* q, Blk24* b1, Blk24* b2);
@@ -58,7 +68,8 @@ int ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
 	if (gm_CheckStatLevel(((ENTITY_SLOT*) e)->entity_index.u16, 0xd) == 0) {
 		return 0;
 	}
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &targetId) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+			 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &targetId) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);

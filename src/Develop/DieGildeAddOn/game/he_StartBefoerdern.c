@@ -1,10 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 void he_FreeAction(char*);
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);

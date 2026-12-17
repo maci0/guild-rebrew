@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_KATASTROPHE_PEST_HS_0_i[];
-
 
 unsigned short gm_RandomMod(int);
 int sprintf(char*, const char*, ...);

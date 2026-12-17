@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 void he_FreeAction(char*);
 unsigned char* gm_SearchTable67(int);
@@ -27,7 +28,7 @@ void he_StartInitBetrieb(char* o)
 		he_FreeAction(o);
 		return;
 	}
-	t = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*r];
+	t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*r];
 	if (*t != 2) {
 		for (i = 5; i >= 0; i--) {
 			if (t[0x223 + i] != 0) {
@@ -36,7 +37,8 @@ void he_StartInitBetrieb(char* o)
 			}
 		}
 		((HE_ACTION_RECORD*) o)->f_ac.s32 = cm_RequestAssignWorker(r, 1, t[0x230], k);
-	} else {
+	}
+	else {
 		x = gm_GetRangeStatId(gm_RandomMod(12) + 1, 1);
 		((HE_ACTION_RECORD*) o)->f_ac.s32 = cm_RequestAllocSpieler(2, -1, -1, gm_RandomMod(5) + 0x16, -1, x, 0, 2);
 	}

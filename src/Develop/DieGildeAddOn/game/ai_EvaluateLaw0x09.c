@@ -2,8 +2,10 @@ extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
 
 int gm_MapEntityStatRange(int);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+/* clang-format on */
 float gm_GetBuildingLevelRatio(void);
 int gm_GetGuildHall(int);
 int gm_QueryEntities(int, int, int, int, int);
@@ -36,9 +38,11 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 		rangeSpan = law.maximum - law.minimum;
 		if (levelRatio < flt_0_33) {
 			scaledVal = (float) rangeSpan * flt_0_22 + law.minimum;
-		} else if (levelRatio < dbl_0_66) {
+		}
+		else if (levelRatio < dbl_0_66) {
 			scaledVal = (float) rangeSpan * flt_0_44 + law.minimum;
-		} else {
+		}
+		else {
 			scaledVal = (float) rangeSpan * flt_0_66 + law.minimum;
 		}
 		targetVal = scaledVal;

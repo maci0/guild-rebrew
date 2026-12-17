@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 extern volatile int gm_GameTicks;
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern VECTOR3 d3_SceneAmbientColor;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
@@ -23,8 +27,13 @@ void d3_AccumulateObjectLights(char* o, D3_OBJECT_LIGHT_QUERY* q);
 void d3_ApplyMaterialVertexColors(char* o, char* mesh, int zero, unsigned int color);
 char d3_CollectAffectingLights(char* o, void* q);
 char d3_UpdateChildObjectLightCallback(char* o, void* ctx);
-char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-	char (* callback)(char*, void*), void* context);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 
 /* ADDRESS: GOLD 0x00453270 */
 char d3_UpdateObjectLighting(char* o)
@@ -62,11 +71,23 @@ char d3_UpdateObjectLighting(char* o)
 	q.list = 0;
 	q.ref = o;
 	q.flag = ((unsigned char) o[0x210] >> 5) & 1;
-	d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
+	d3_VisitSceneObjectsUntilStopped(
+		*(char**) (o + 0x208),
+		0,
+		10,
+		(char (*)(char*, void*)) d3_CollectAffectingLights,
+		&q
+	);
 	if (q.count > 0) {
 		q.list = m_alloc(q.count * 4, "d3_light:cache");
 		q.count = 0;
-		d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
+		d3_VisitSceneObjectsUntilStopped(
+			*(char**) (o + 0x208),
+			0,
+			10,
+			(char (*)(char*, void*)) d3_CollectAffectingLights,
+			&q
+		);
 		d3_AccumulateObjectLights(o, &q);
 		m_FreeTracked(q.list);
 		q.list = 0;
@@ -98,7 +119,8 @@ char d3_UpdateObjectLighting(char* o)
 			p[0x44] = tmp;
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
-	} else {
+	}
+	else {
 		for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);

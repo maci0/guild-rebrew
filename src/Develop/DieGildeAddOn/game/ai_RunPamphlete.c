@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 void cm_RequestChangeBits(int, int, int, int, int);
-
 
 /* ADDRESS: GOLD 0x0049d270 */
 /* ADDRESS: GOLDTL 0x0049ccb0 */

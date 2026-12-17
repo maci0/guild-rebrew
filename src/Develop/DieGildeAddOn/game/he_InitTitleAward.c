@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-
 
 /* ADDRESS: GOLD 0x00552e80 */
 /* ADDRESS: GOLDTL 0x0055afb0 */

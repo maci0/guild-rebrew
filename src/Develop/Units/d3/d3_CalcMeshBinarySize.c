@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x58 */
 typedef struct Bone {
@@ -23,7 +25,8 @@ int d3_CalcMeshBinarySize(char* mesh, char* obj)
 	n = *(int*) (mesh + 0x1e4);
 	if (n > 0xfe) {
 		sz += *(int*) (mesh + 0x4c) * 52;
-	} else {
+	}
+	else {
 		sz += *(int*) (mesh + 0x4c) * 49;
 	}
 	sz += n * 6;

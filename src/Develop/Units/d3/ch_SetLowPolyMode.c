@@ -1,8 +1,10 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 int d3_GetContextIndex(int p);
 void d3_SelectSceneContext(int a, int b);
 void d3_RemoveObjectAnim(int h);
@@ -17,7 +19,7 @@ void ch_SetLowPolyMode(unsigned char mode)
 	char* e;
 
 	saved = d3_CurrentContextIndex;
-	p = ((char**)ch_CharacterSlots);
+	p = ((char**) ch_CharacterSlots);
 	do {
 		e = *p;
 		if (e != 0) {
@@ -28,13 +30,14 @@ void ch_SetLowPolyMode(unsigned char mode)
 					d3_DestroyObject((D3_OBJECT*) (*(int*) (e + 0x22c)));
 					*(int*) (e + 0x22c) = 0;
 				}
-			} else if ((mode == 0 || mode == 1) && *(int*) (e + 0x22c) == 0) {
+			}
+			else if ((mode == 0 || mode == 1) && *(int*) (e + 0x22c) == 0) {
 				ch_LeaveLowPolyUnchanged(e);
 				ch_Updatelowpoly(e);
 			}
 		}
 		p++;
-	} while ((int) p < (int) (((char**)ch_CharacterSlots) + 0x300));
+	} while ((int) p < (int) (((char**) ch_CharacterSlots) + 0x300));
 	ch_LowPolyMode = 2 - mode;
 	d3_SelectSceneContext(saved, 1);
 }

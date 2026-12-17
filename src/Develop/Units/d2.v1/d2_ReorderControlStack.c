@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "d2_capacity.h"
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 typedef struct D2_STACK_ELEMENT_SLOT {
 	char pad0[0x2f4];
@@ -53,16 +55,20 @@ void d2_ReorderControlStack(int slot)
 
 	free = -1;
 	i = d2_ELEMENT_CAPACITY - 1;
-	s = (D2_STACK_ELEMENT_SLOT*)&((D2_CONTROL_TL*)d2_Controls)[slot];
+	s = (D2_STACK_ELEMENT_SLOT*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	do {
-		if (((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[i] == s) {
+		if (((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[i] == s) {
 			if (free != -1) {
-				((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[free] = ((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[i];
-				memmove(&((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[i], &((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[i + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - i * 4);
+				((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[free] = ((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[i];
+				memmove(
+					&((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[i],
+					&((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[i + 1],
+					(d2_ELEMENT_CAPACITY - 2) * 4 - i * 4
+				);
 			}
 			return;
 		}
-		if (((D2_STACK_ELEMENT_SLOT**)d2_ZOrderStack)[i] != 0 && free == -1) {
+		if (((D2_STACK_ELEMENT_SLOT**) d2_ZOrderStack)[i] != 0 && free == -1) {
 			free = i + 1;
 		}
 		i--;

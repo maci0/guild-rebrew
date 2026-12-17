@@ -5,8 +5,9 @@ typedef struct Tag {
 } Tag;
 /* SIZE 0xc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x00476bf0 */
 /* ADDRESS: GOLDTL 0x00473750 */
@@ -16,13 +17,13 @@ void d2_SetDisplayCounter(int id, int val)
 	int i;
 
 	for (i = 0; i < 6; i++) {
-		if (((Tag*)d2_DisplayCounters)[i].id == id) {
+		if (((Tag*) d2_DisplayCounters)[i].id == id) {
 			break;
 		}
 	}
 	if (i == 6) {
 		for (i = 0; i < 6; i++) {
-			if (((Tag*)d2_DisplayCounters)[i].id == -1) {
+			if (((Tag*) d2_DisplayCounters)[i].id == -1) {
 				break;
 			}
 		}
@@ -30,10 +31,10 @@ void d2_SetDisplayCounter(int id, int val)
 			return;
 		}
 	}
-	((Tag*)d2_DisplayCounters)[i].id = id;
-	((Tag*)d2_DisplayCounters)[i].val = val;
+	((Tag*) d2_DisplayCounters)[i].id = id;
+	((Tag*) d2_DisplayCounters)[i].val = val;
 	if (!val) {
-		((Tag*)d2_DisplayCounters)[i].val = 0;
-		((Tag*)d2_DisplayCounters)[i].id = -1;
+		((Tag*) d2_DisplayCounters)[i].val = 0;
+		((Tag*) d2_DisplayCounters)[i].id = -1;
 	}
 }

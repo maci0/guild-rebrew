@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Slot_779d00 main_CameraBookmarks[];
 
 char* gm_FindBuildingPrimarySlot(char*);
@@ -16,10 +18,10 @@ void d2_SetBookmarkSlotEntity(int idx, char* e)
 			r = gm_SetupEntityQuery(e);
 		}
 	}
-	*(int*) (((char*)main_CameraBookmarks) + 4 + idx * 12) = *(int*) (e + 1);
+	*(int*) (((char*) main_CameraBookmarks) + 4 + idx * 12) = *(int*) (e + 1);
 	if (r != 0) {
-		*(int*) (((char*)main_CameraBookmarks) + 8 + idx * 12) = *(int*) (r + 2);
+		*(int*) (((char*) main_CameraBookmarks) + 8 + idx * 12) = *(int*) (r + 2);
 		return;
 	}
-	*(int*) (((char*)main_CameraBookmarks) + 8 + idx * 12) = -1;
+	*(int*) (((char*) main_CameraBookmarks) + 8 + idx * 12) = -1;
 }

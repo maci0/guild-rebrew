@@ -1,9 +1,13 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* The caller (0x4f56b0) copies 0x2d bytes onto the stack: 11 dwords + 1 byte. */
 /* SIZE 0x2d */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct tag_req_2d {
 	char raw[0x2d];
 } STRAFTAT_TEXT_REQ;
@@ -22,7 +26,8 @@ int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 	p = gm_LookupEntityRecordById(*(int*) ((char*) &s + 0x12));
 	if (p != 0) {
 		w = p->entity_index.u16;
-	} else {
+	}
+	else {
 		w = 0xfffe;
 	}
 	switch (*(int*) ((char*) &s + 0x1c) & 0xff) {

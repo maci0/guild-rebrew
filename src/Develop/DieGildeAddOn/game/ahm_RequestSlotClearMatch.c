@@ -1,8 +1,9 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	int tag;
 	int id;
 	int x8;

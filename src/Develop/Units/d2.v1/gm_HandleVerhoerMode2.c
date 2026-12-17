@@ -1,9 +1,10 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	__int64 mask;
@@ -15,8 +16,10 @@ typedef struct
 extern __int64 gm_TargetPersonTypeMask;
 extern int g_14ac6a0;
 extern int g_14acb94;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 char* gm_LookupEntityRecordById(int);
 int amt_SendAction0x45(char*, char*, int);
@@ -93,7 +96,8 @@ int gm_HandleVerhoerMode2(char* e, char* o)
 				}
 				d2_DialogCloseRequested = 1;
 				r = 0x91;
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

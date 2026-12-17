@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad[0x100];
 	int id;
 	int state;
@@ -9,22 +8,23 @@ typedef struct
 } Obj;
 /* SIZE 0xc98 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int main_RunFrameLoop(int, int);
 
-static __inline int any_pending(void)
+__inline static int any_pending(void)
 {
 	int i;
 
 	for (i = 0; i < 128; i++) {
-		if (((Obj*)evt_ScriptSlots)[i].id != -1 && ((Obj*)evt_ScriptSlots)[i].state == -2) {
+		if (((Obj*) evt_ScriptSlots)[i].id != -1 && ((Obj*) evt_ScriptSlots)[i].state == -2) {
 			return 1;
 		}
 	}
 	return 0;
 }
-
 
 /* ADDRESS: GOLDTL 0x004e4680 */
 /* ADDRESS: GOLDDE 0x004d1070 */

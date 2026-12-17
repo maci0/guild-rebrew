@@ -6,7 +6,7 @@ typedef struct {
 } Msg;
 /* SIZE 0x10 */
 
-typedef void (* MsgFn)(Msg*);
+typedef void (*MsgFn)(Msg*);
 
 typedef struct {
 	char pad0[8];
@@ -39,11 +39,12 @@ typedef struct {
 } Seq;
 /* SIZE 0x54 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern Seq* d2_TutorialState;
 extern volatile unsigned int gm_GameTicks;
-
 
 /* ADDRESS: GOLDDE 0x00564670 */
 void d2_DispatchTutorialInput(int a, int b, int c, int d)
@@ -80,7 +81,8 @@ void d2_DispatchTutorialInput(int a, int b, int c, int d)
 		}
 		if (c == 0) {
 			d2_TutorialState->state = d2_TutorialState->cfg->next;
-		} else {
+		}
+		else {
 			d2_TutorialState->state = 0xb;
 		}
 		d2_TutorialState->want = d2_TutorialState->state;
@@ -103,7 +105,8 @@ void d2_DispatchTutorialInput(int a, int b, int c, int d)
 					d2_TutorialState->arg = b;
 				}
 			}
-		} else if (c == 1 && d2_TutorialState->cfg->key == a) {
+		}
+		else if (c == 1 && d2_TutorialState->cfg->key == a) {
 			d2_TutorialState->want = 4;
 			d2_TutorialState->since = gm_GameTicks;
 			d2_TutorialState->busy = 0;
@@ -144,7 +147,8 @@ void d2_DispatchTutorialInput(int a, int b, int c, int d)
 		d2_TutorialState->state = 0xb;
 		d2_TutorialState->want = 0xb;
 		d2_TutorialState->since = gm_GameTicks;
-	} else {
+	}
+	else {
 		if (d2_TutorialState->want != 4 || d2_TutorialState->cfg->key != a || c != 0) {
 			goto tick;
 		}

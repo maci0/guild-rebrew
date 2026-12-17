@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 typedef struct {
 	unsigned char b0 : 1;
@@ -29,11 +31,12 @@ typedef struct {
 /* SIZE 0xc */
 
 extern int ch_FadeSlots[0x30];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d3_ChangeObjectTransparency(char* node, char* m, Key4_4027b0 k);
 void ch_SetVisible(char* obj, int shown);
-
 
 /* Steps every running fade: writes the alpha key and ends the fade at 0 or 255. */
 /* ADDRESS: GOLDTL 0x004027b0 */
@@ -47,15 +50,16 @@ void ch_UpdateFades(void)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		obj = ((Fade_4027b0*)ch_FadeSlots)[i].obj;
+		obj = ((Fade_4027b0*) ch_FadeSlots)[i].obj;
 		if (obj != 0) {
-			t = ((float) ch_UpdateTime - ((Fade_4027b0*)ch_FadeSlots)[i].start) * 0.02f;
-			if (!((Fade_4027b0*)ch_FadeSlots)[i].fade_in) {
+			t = ((float) ch_UpdateTime - ((Fade_4027b0*) ch_FadeSlots)[i].start) * 0.02f;
+			if (!((Fade_4027b0*) ch_FadeSlots)[i].fade_in) {
 				t = 1.0f - t;
 			}
 			if (!(t > 0.0f)) {
 				t = 0.0f;
-			} else if (!(t < 1.0f)) {
+			}
+			else if (!(t < 1.0f)) {
 				t = 1.0f;
 			}
 			a = t * 255.0f;
@@ -65,7 +69,11 @@ void ch_UpdateFades(void)
 			if (a != 255.0f && a != 0.0f) {
 				d3_ChangeObjectTransparency(*(char**) (obj + 0x34), *(char**) (*(char**) (obj + 0x34) + 0x1cc), k);
 				if (*(char***) (obj + 0x124) != 0) {
-					d3_ChangeObjectTransparency(**(char***) (obj + 0x124), *(char**) (*(char**) (obj + 0x34) + 0x1cc), k);
+					d3_ChangeObjectTransparency(
+						**(char***) (obj + 0x124),
+						*(char**) (*(char**) (obj + 0x34) + 0x1cc),
+						k
+					);
 				}
 			}
 			if (a == 0.0f || a == 255.0f) {
@@ -73,14 +81,19 @@ void ch_UpdateFades(void)
 				k.id = 0xff;
 				d3_ChangeObjectTransparency(*(char**) (obj + 0x34), *(char**) (*(char**) (obj + 0x34) + 0x1cc), k);
 				if (*(char***) (obj + 0x124) != 0) {
-					d3_ChangeObjectTransparency(**(char***) (obj + 0x124), *(char**) (**(char***) (obj + 0x124) + 0x1cc), k);
+					d3_ChangeObjectTransparency(
+						**(char***) (obj + 0x124),
+						*(char**) (**(char***) (obj + 0x124) + 0x1cc),
+						k
+					);
 				}
 				if (a == 0.0f) {
 					ch_SetVisible(obj, 0);
-				} else if (a == 255.0f) {
+				}
+				else if (a == 255.0f) {
 					ch_SetVisible(obj, 1);
 				}
-				((Fade_4027b0*)ch_FadeSlots)[i].obj = 0;
+				((Fade_4027b0*) ch_FadeSlots)[i].obj = 0;
 			}
 		}
 	}

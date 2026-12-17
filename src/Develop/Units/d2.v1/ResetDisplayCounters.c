@@ -1,11 +1,13 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004664c0 */
 void ResetDisplayCounters(void)
 {
-    int i;
-    for (i = 0; i < 6; i++) {
-        d2_DisplayCounters[i].val = 0;
-        d2_DisplayCounters[i].key = -1;
-    }
+	int i;
+	for (i = 0; i < 6; i++) {
+		d2_DisplayCounters[i].val = 0;
+		d2_DisplayCounters[i].key = -1;
+	}
 }

@@ -1,7 +1,6 @@
 #pragma pack(push, 1)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 	int c;

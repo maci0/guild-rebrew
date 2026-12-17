@@ -23,7 +23,8 @@ void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 		out->x = t[0] * *(float*) (ref + 0x18c) + t[1] * *(float*) (ref + 0x19c) + t[2] * *(float*) (ref + 0x1ac);
 		out->y = t[0] * *(float*) (ref + 0x190) + t[1] * *(float*) (ref + 0x1a0) + t[2] * *(float*) (ref + 0x1b0);
 		out->z = t[0] * *(float*) (ref + 0x194) + t[1] * *(float*) (ref + 0x1a4) + t[2] * *(float*) (ref + 0x1b4);
-	} else {
+	}
+	else {
 		d3_TransformPoint(node, point, out);
 	}
 }

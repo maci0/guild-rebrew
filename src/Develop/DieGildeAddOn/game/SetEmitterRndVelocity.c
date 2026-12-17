@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float flt_0_01;
 extern char str_SetEmitterRndVelocity_invalid_handle[];
 int m_is_tracked(void*);
@@ -6,7 +8,9 @@ void evt_LogScriptError(void*, int, char*);
 
 extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+/* clang-format on */
 #define str_SetEmitterRndVelocity_invalid_handle (*(char*) 0x5f2ab8)
 #define m_is_tracked m_is_tracked
 #define EMITTER_RANDOM_VELOCITY 0x84
@@ -25,9 +29,11 @@ int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 
 	p = *emitter;
 	if (!m_is_tracked(p)) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript,
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
-			(char*) &str_SetEmitterRndVelocity_invalid_handle);
+			(char*) &str_SetEmitterRndVelocity_invalid_handle
+		);
 		return 0;
 	}
 	x = (float) *a3 * *(float*) &flt_0_01;

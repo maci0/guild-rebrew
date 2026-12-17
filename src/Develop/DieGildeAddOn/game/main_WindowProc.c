@@ -2,11 +2,13 @@
  * main_CreateWindow).  stdcall, four args; the switch table at 0x538454/0x538464
  * is compiler-generated from the case labels below. */
 
+/* clang-format off */
 #include <windows.h>
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 extern int main_WindowMinimized;
 extern char main_WindowActivated;
@@ -40,8 +42,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		return 0;
 	case WM_GETMINMAXINFO_VALUE:
 		ValidateRect(hWnd, 0);
-		if (d2_ScreenSurface)
+		if (d2_ScreenSurface) {
 			d2_ClearSurface(d2_ScreenSurface);
+		}
 		return 1;
 	case WM_ACTIVATEAPP:
 		/* The two guard exits share one `return 0` epilogue in the target
@@ -49,19 +52,24 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		 * spelled with gotos so the blocks are shared directly instead of
 		 * tail-merged or duplicated. */
 		if (wParam != 0) {
-			if (!main_WindowMinimized)
+			if (!main_WindowMinimized) {
 				goto exit0;
-			if (!main_WindowActivated)
+			}
+			if (!main_WindowActivated) {
 				goto cleared;
+			}
 			hr = d3_TestCooperativeLevel();
-			if (hr == E_FAIL)
+			if (hr == E_FAIL) {
 				goto resume;
+			}
 			hr = d3_TestCooperativeLevel();
-			if (hr == 0)
+			if (hr == 0) {
 				goto resume;
+			}
 			hr = d3_TestCooperativeLevel();
-			if (hr == (int) D3DERR_DEVICELOST_VALUE)
+			if (hr == (int) D3DERR_DEVICELOST_VALUE) {
 				goto teardown;
+			}
 			do {
 				Sleep(250);
 				hr = d3_TestCooperativeLevel();
@@ -85,8 +93,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			main_WindowMinimized = 0;
 			return 0;
 		}
-		if (main_WindowMinimized == 1)
+		if (main_WindowMinimized == 1) {
 			goto exit0;
+		}
 		active = main_WindowActivated;
 		main_WindowMinimized = 1;
 		if (active) {
@@ -103,8 +112,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		ValidateRect(hWnd, 0);
 		return 1;
 	case WM_POWERBROADCAST:
-		if (wParam == 0)
+		if (wParam == 0) {
 			return 0x424D5144;
+		}
 	default:
 		return DefWindowProcA(hWnd, uMsg, wParam, lParam);
 	case WM_PRIVATE_7E7:

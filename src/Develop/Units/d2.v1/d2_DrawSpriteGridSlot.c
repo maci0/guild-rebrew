@@ -10,31 +10,31 @@ extern int g_5fed5c;
 extern int g_6f0458;
 extern int g_5fed60;
 extern int g_5feba8;
-extern char *g_6ed9cc;
+extern char* g_6ed9cc;
 extern unsigned char g_6ed9d0;
 extern int g_5fe73c;
 extern int g_5fe718;
 extern DISPLAY_COUNTER g_f8ab80[];
 extern int g_5fe750;
-extern char *g_6ed918;
+extern char* g_6ed918;
 extern int g_f8f084;
 extern unsigned char g_6ed98c;
 extern unsigned char g_f8a52d[];
-extern char *g_143a51c;
+extern char* g_143a51c;
 
-int d2_LockSurface(char *);
+int d2_LockSurface(char*);
 void d2_SetClipRect(int, int, int, int);
-int d2_DrawShapeFrame(int, int, int, char *, unsigned char);
+int d2_DrawShapeFrame(int, int, int, char*, unsigned char);
 void d2_DrawAnimSlotFrame(int, int);
-int d3_UnlockSurfaceHandle(void *);
+int d3_UnlockSurfaceHandle(void*);
 int d2_SetCurrentFont(int);
-void *d2_GetResourceData(int);
-int d2_DrawOrMeasureSpriteFrame(int, int, char *, char *, unsigned char, char, int);
-int sprintf(char *, const char *, ...);
-int d2_RenderWrappedText(int, int, int, int, char *, char *, int);
+void* d2_GetResourceData(int);
+int d2_DrawOrMeasureSpriteFrame(int, int, char*, char*, unsigned char, char, int);
+int sprintf(char*, const char*, ...);
+int d2_RenderWrappedText(int, int, int, int, char*, char*, int);
 void fcn_00468ea0(int, int, int, int);
 /* ADDRESS: GOLD 0x00476ca0 */
-void d2_DrawSpriteGridSlot(char *obj, int x, int y)
+void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 {
 	int had_surface;
 	int old_x;
@@ -46,15 +46,15 @@ void d2_DrawSpriteGridSlot(char *obj, int x, int y)
 	int px;
 	int py;
 	int font;
-	char *resource;
-	int *entry;
-	char *cur;
+	char* resource;
+	int* entry;
+	char* cur;
 	char label[64];
 
 	if (g_6ed9d4 != 0) {
 		return;
 	}
-	had_surface = *(int *)(obj + 0x34);
+	had_surface = *(int*) (obj + 0x34);
 	if (had_surface == 0 && d2_LockSurface(obj) == 0) {
 		return;
 	}
@@ -62,25 +62,25 @@ void d2_DrawSpriteGridSlot(char *obj, int x, int y)
 	old_y = g_6f045c;
 	old_width = g_5fed5c;
 	old_height = g_5fed60;
-	d2_SetClipRect(0, 0, *(int *)(obj + 4), *(int *)(obj + 8));
+	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (g_5feba8 == -1) {
-		d2_DrawShapeFrame(x, y, (int)obj, g_6ed9cc, g_6ed9d0);
+		d2_DrawShapeFrame(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
 	}
 	else {
-		*(short *)(g_f8a52d + g_5feba8 * 17) = x;
-		*(short *)(g_f8a52d + g_5feba8 * 17 + 2) = y;
-		d2_DrawAnimSlotFrame(g_5feba8, (int)obj);
+		*(short*) (g_f8a52d + g_5feba8 * 17) = x;
+		*(short*) (g_f8a52d + g_5feba8 * 17 + 2) = y;
+		d2_DrawAnimSlotFrame(g_5feba8, (int) obj);
 	}
 	old_font = g_5fe718;
 	d2_SetCurrentFont(g_5fe73c + 1);
 	index = 0;
-	cur = (char *)g_f8ab80;
+	cur = (char*) g_f8ab80;
 	for (;;) {
-		entry = (int *)cur;
+		entry = (int*) cur;
 		if (*entry != -1) {
-			px = x + *(short *)(g_6ed918 + g_5fe750 * 84 + 80) + index % 3 * 26;
+			px = x + *(short*) (g_6ed918 + g_5fe750 * 84 + 80) + index % 3 * 26;
 			py = (g_f8f084 + 26) * (index / 3) + y;
-			resource = (char *)d2_GetResourceData(*entry);
+			resource = (char*) d2_GetResourceData(*entry);
 			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, g_6ed98c, -2, 0)) {
 				font = entry[1];
 				if (*entry >= 0xdf && *entry < 0x3bb) {
@@ -88,8 +88,8 @@ void d2_DrawSpriteGridSlot(char *obj, int x, int y)
 						sprintf(label, "%i", font);
 					}
 					else {
-						char *src;
-						char *s;
+						char* src;
+						char* s;
 						char c;
 						src = g_143a51c;
 						s = src;
@@ -108,7 +108,7 @@ void d2_DrawSpriteGridSlot(char *obj, int x, int y)
 			index++;
 		}
 		cur += 12;
-		if ((int)cur >= 0xf8abc8) {
+		if ((int) cur >= 0xf8abc8) {
 			break;
 		}
 	}

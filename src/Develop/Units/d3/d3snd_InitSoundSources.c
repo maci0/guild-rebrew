@@ -1,19 +1,24 @@
+/* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 /* ADDRESS: GOLD 0x00417650 */
 int d3snd_InitSoundSources(int count)
 {
-    int rc;
+	int rc;
 
-    rc = 0;
-    if (tp_SoundSources != 0)
-        goto fail;
-    if (count != 0)
-        d3snd_SourceCount = count;
-    tp_SoundSources = m_alloc(d3snd_SourceCount * sizeof(SOUND_SOURCE), "d3snd_Init");
-    if (tp_SoundSources != 0) {
-        count = d3snd_SourceCount * sizeof(SOUND_SOURCE);
+	rc = 0;
+	if (tp_SoundSources != 0) {
+		goto fail;
+	}
+	if (count != 0) {
+		d3snd_SourceCount = count;
+	}
+	tp_SoundSources = m_alloc(d3snd_SourceCount * sizeof(SOUND_SOURCE), "d3snd_Init");
+	if (tp_SoundSources != 0) {
+		count = d3snd_SourceCount * sizeof(SOUND_SOURCE);
+		/* clang-format off */
         __asm {
             mov edi, tp_SoundSources
             mov ebx, count
@@ -31,10 +36,11 @@ int d3snd_InitSoundSources(int count)
             add ecx, ebx
             rep stosb
         }
-        goto done;
-    }
+		/* clang-format on */
+		goto done;
+	}
 fail:
-    rc = -1;
+	rc = -1;
 done:
-    return rc;
+	return rc;
 }

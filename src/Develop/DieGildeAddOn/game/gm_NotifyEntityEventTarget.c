@@ -1,11 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern double dbl_5_0;
 extern float flt_100_0;
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
+/* clang-format on */
 
 int gm_RandomMod(int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -14,7 +18,6 @@ int gm_DeductRandomBuildingGood(void*, int*, float);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 void io_FormatTextBuffer(void*, int, int, void*);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
-
 
 /* ADDRESS: GOLD 0x004bab90 */
 /* ADDRESS: GOLDTL 0x004baf60 */
@@ -46,8 +49,17 @@ int gm_NotifyEntityEventTarget(void* request)
 				scaled_val = (cur_scale * flt_100_0);
 				io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, scaled_val, target);
 				len = strlen(buf);
-				he_MessageBoxQuickjump(entity->entity_id.s32, entity->entity_id.s32,
-				    buf, 0x100 < len, 0x603, target->entity_id.s32, -1, 0, 0);
+				he_MessageBoxQuickjump(
+					entity->entity_id.s32,
+					entity->entity_id.s32,
+					buf,
+					0x100 < len,
+					0x603,
+					target->entity_id.s32,
+					-1,
+					0,
+					0
+				);
 				return 0;
 			}
 		}

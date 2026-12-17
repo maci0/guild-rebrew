@@ -1,4 +1,5 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
@@ -6,6 +7,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 
 char* ahm_GetWorkshopOwner(char*);
 int d2_LoadForm(int, int, char*);
@@ -16,7 +18,9 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int gm_AmountToUnits(int, unsigned char);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 int gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
@@ -55,7 +59,12 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	line = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x403a), 0x182, gm_ActiveTownIndex));
-	d2_SetElementValue(line, gm_AmountToUnits(tenth, gm_ActiveTownIndex), gm_AmountToUnits(n, gm_ActiveTownIndex), gm_AmountToUnits(tenth, gm_ActiveTownIndex));
+	d2_SetElementValue(
+		line,
+		gm_AmountToUnits(tenth, gm_ActiveTownIndex),
+		gm_AmountToUnits(n, gm_ActiveTownIndex),
+		gm_AmountToUnits(tenth, gm_ActiveTownIndex)
+	);
 	d2_SetForm(h, 2);
 	s = io_AppendText((char*) (0x403b));
 	ok = d2_GetWindowListItem(h, 2, s);
@@ -71,16 +80,27 @@ int d2_RunDomizilSkillDialog(char* e, int* unused)
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				c = gm_ConvertUnitsToAmount(d2_GetControlValue(line), gm_ActiveTownIndex);
-				if (gm_CheckEntityStock(((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]), c, gm_ActiveTownIndex) != 0) {
+				if (gm_CheckEntityStock(
+						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						c,
+						gm_ActiveTownIndex
+					) != 0) {
 					ahm_SendSetFloatValue(p, (float) c / n * f * 0.75f);
 					r = 1;
 					d2_DialogCloseRequested = 1;
-					cm_RequestMoveCredits(*(int*) (p + 4), (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, gm_ActiveTownIndex, c);
+					cm_RequestMoveCredits(
+						*(int*) (p + 4),
+						(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id,
+						gm_ActiveTownIndex,
+						c
+					);
 				}
-			} else if (d2_CurrentElementId == cancel) {
+			}
+			else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

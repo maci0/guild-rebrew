@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <math.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004cefb0 */
 
@@ -8,7 +10,9 @@ float gm_CalcEntityFlatDistance(char* source, char* target)
 {
 	char* p;
 	float a[2];
-	struct { float z, x; } b;
+	struct {
+		float z, x;
+	} b;
 
 	a[0] = *(float*) (target + 0x4c);
 	a[1] = *(float*) (target + 0x54);

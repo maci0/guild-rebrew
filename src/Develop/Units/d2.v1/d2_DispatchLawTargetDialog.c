@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 int d2_ReturnEmptyLawTargetSelection(char* s);
 int d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4);
 #if defined(REBREW_GOLD)
@@ -18,7 +20,7 @@ int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
 	if (r != 0) {
 #if defined(REBREW_GOLD)
 		/* The native zero-return helper receives an ignored stack argument. */
-		return ((int (*)(char*))am_RunBuergermeisterUpgrade)(p);
+		return ((int (*)(char*)) am_RunBuergermeisterUpgrade)(p);
 #else
 		return d2_ReturnEmptyLawTargetSelection(p);
 #endif

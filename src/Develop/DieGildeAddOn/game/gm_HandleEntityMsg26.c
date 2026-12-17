@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 unsigned short* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(void*, int);
 char* he_StartHandlungSearch(int, int, int);
@@ -11,7 +13,6 @@ int gm_CheckEntityType(char*);
 unsigned short gm_RandomMod(unsigned short);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
-
 
 /* ADDRESS: GOLD 0x004b9420 */
 /* ADDRESS: GOLDTL 0x004b97d0 */
@@ -32,10 +33,12 @@ int gm_HandleEntityMsg26(int* request)
 
 	n = 0;
 	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(request[0]);
-	if (e == 0)
+	if (e == 0) {
 		return 1;
-	if (gm_HasActiveSpecialObject(e, 0x290) != 0)
+	}
+	if (gm_HasActiveSpecialObject(e, 0x290) != 0) {
 		return 0x400;
+	}
 	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
@@ -50,8 +53,9 @@ int gm_HandleEntityMsg26(int* request)
 			}
 		}
 	}
-	if (n == 0)
+	if (n == 0) {
 		return 0x400;
+	}
 	cnt = gm_RandomMod(3) + 2;
 	r = gm_RandomMod(n);
 	s = ss[r];

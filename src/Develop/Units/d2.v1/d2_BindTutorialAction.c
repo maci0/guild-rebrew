@@ -1,12 +1,14 @@
 extern int* d2_TutorialState;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x00566740 */
 int d2_BindTutorialAction(int action)
 {
 	int* p;
 
-	if (*(int*) ((char*)&d2_TutorialActive) == 0) {
+	if (*(int*) ((char*) &d2_TutorialActive) == 0) {
 		return -4;
 	}
 	p = d2_TutorialState;

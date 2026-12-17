@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef void (__stdcall* f)(void*);
-
+/* clang-format on */
+typedef void(__stdcall* f)(void*);
 
 /* ADDRESS: GOLDDE 0x00469270 */
 void d2_ResetRenderToSurface(void)

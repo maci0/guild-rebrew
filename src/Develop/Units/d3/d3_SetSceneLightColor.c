@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 #include "Develop/Units/d3/client_lighting.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0040da60 */
 int d3_SetSceneLightColor(int* a, int* b, int* c)

@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00525e90 */
 /* ADDRESS: GOLDDE 0x0050f150 */

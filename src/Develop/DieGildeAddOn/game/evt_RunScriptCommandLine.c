@@ -1,10 +1,11 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+/* clang-format on */
 
 void evt_CallScriptFunction(char* o, int n, ...);
 int _isctype(int c, int mask);
 int atoi(char* s);
-
 
 /* Native Gold delimiter and CRT character tables. */
 
@@ -48,12 +49,14 @@ void evt_RunScriptCommandLine(char* o, char* line)
 		p = tokens + i * 0x40;
 		if (*(int*) 0x62e3a0 > 1) {
 			num = _isctype(*p, 4);
-		} else {
+		}
+		else {
 			num = *(*(unsigned char**) 0x62e194 + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);
-		} else {
+		}
+		else {
 			values[i] = (unsigned int) (tokens + i * 0x40);
 		}
 	}

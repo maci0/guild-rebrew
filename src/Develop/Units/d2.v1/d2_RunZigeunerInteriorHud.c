@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14b5b94;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int g_14ad0f8;
 extern int g_14b5ab4;
 
@@ -51,15 +55,20 @@ void d2_RunZigeunerInteriorHud(int a)
 			if (d2_SelectedEntityUiFlags & 0x200) {
 				if (sv_ClickedObjekt == zig) {
 					d2_RunRohstoffsuchenDialog(a);
-				} else if (sv_ClickedObjekt == trans) {
+				}
+				else if (sv_ClickedObjekt == trans) {
 					d2_OpenTransportPanel(a);
-				} else if (sv_ClickedObjekt == prod) {
+				}
+				else if (sv_ClickedObjekt == prod) {
 					d2_RunProduktionDialog(a);
-				} else if (sv_ClickedObjekt == lager) {
+				}
+				else if (sv_ClickedObjekt == lager) {
 					d2_ShowLagerOptions(a, 0);
-				} else if (sv_ClickedObjekt == meister) {
+				}
+				else if (sv_ClickedObjekt == meister) {
 					d2_OpenMeisterbriefDialog(a);
-				} else if (sv_ClickedObjekt == betteln) {
+				}
+				else if (sv_ClickedObjekt == betteln) {
 					d2_OpenBlutracheDialog(a);
 				}
 			}

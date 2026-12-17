@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 typedef struct {
 	int a;
 	int size;
@@ -21,7 +25,9 @@ typedef struct {
 	char pada[0x212];
 } House;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 
 void io_FormatTextBuffer(char*, int, ...);
 unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
@@ -48,13 +54,14 @@ int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 		result = 1;
 		req.kind = 6;
 		req.a = 1;
-		req.size = (((House*)gm_EntitySlotTable)[gm_LocalPlayerSlot].b9 ? 1 : 2) | 0x400;
+		req.size = (((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].b9 ? 1 : 2) | 0x400;
 		req.cd = gm_TargetPersonTypeMask;
 		e = d2_OpenTargetPicker(&req, text, 0, 0);
 		if (e == 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		e = gm_LookupEntityRecordById(arg[1]);
 		if (e != 0) {
 			result = 1;

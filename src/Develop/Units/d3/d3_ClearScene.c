@@ -1,7 +1,11 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 void d3_DisposeObject(void*);
 void d3_DestroyEffect(void*);
 void d3_DestroyFloor(void*);
@@ -16,10 +20,12 @@ void d3_ClearScene(void)
 	int copyCount;
 	int offset;
 
-	while (*(void**) 0xfc52f0 != (void*) d3_SceneRootSentinel)
+	while (*(void**) 0xfc52f0 != (void*) d3_SceneRootSentinel) {
 		d3_DisposeObject(*(void**) 0xfc52f0);
-	while (*(void**) 0xfb98f4 != (void*) 0xfb9280)
+	}
+	while (*(void**) 0xfb98f4 != (void*) 0xfb9280) {
 		d3_DestroyEffect(*(void**) 0xfb98f4);
+	}
 	if (d3_CurrentFloor != 0) {
 		d3_DestroyFloor((void*) d3_CurrentFloor);
 		d3_CurrentFloor = 0;
@@ -55,6 +61,7 @@ void d3_ClearScene(void)
 		p[3] = *(unsigned int*) 0x633b20;
 		p[4] = *(unsigned int*) 0x633b24;
 		copyDst = (char*) (p + 5);
+		/* clang-format off */
 		__asm {
 			mov edi, copyDst
 			mov esi, 0xfba960
@@ -72,6 +79,7 @@ void d3_ClearScene(void)
 			add ecx, ebx
 			rep movsb
 		}
+		/* clang-format on */
 	}
 	*(int*) 0x6338c4 = 0;
 	*(int*) 0x6338c0 = 0;

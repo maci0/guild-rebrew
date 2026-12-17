@@ -1,6 +1,8 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 typedef struct {
 	unsigned short* house;
 	char pad4[0x28];

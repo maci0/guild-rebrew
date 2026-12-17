@@ -1,8 +1,12 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char* d2_SelectedBuilding;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 typedef struct {
 	unsigned char kind;
@@ -59,11 +63,14 @@ int gm_DispatchDebugActionKeys(void)
 		}
 		return;
 	case 0x25:
-		e = gm_LookupEntityRecordById(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 0x60));
+		e = gm_LookupEntityRecordById(*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot] +
+											   0x60));
 		if (e != 0) {
 			gm_ApplyEntityHealthDelta(*(unsigned short*) e, -1000);
-		} else {
-			e = gm_LookupEntityRecordById(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 0x60));
+		}
+		else {
+			e = gm_LookupEntityRecordById(*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot] +
+												   0x60));
 			if (e != 0) {
 				gm_ApplyEntityHealthDelta(*(unsigned short*) e, -1000);
 			}
@@ -73,7 +80,7 @@ int gm_DispatchDebugActionKeys(void)
 		if (d2_SelectedBuilding == 0) {
 			return;
 		}
-		ai_StartGraveyardOwner(0, (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0, &b2, &b1);
+		ai_StartGraveyardOwner(0, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 0, &b2, &b1);
 		return;
 	case 0x16:
 		o = d2_SelectedBuilding;
@@ -84,10 +91,10 @@ int gm_DispatchDebugActionKeys(void)
 		if (e == 0) {
 			return;
 		}
-		if (gm_ComputeCannonShot((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], o, (int) e) == 0) {
+		if (gm_ComputeCannonShot((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], o, (int) e) == 0) {
 			return;
 		}
-		ai_FireCannonVolley((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], o);
+		ai_FireCannonVolley((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], o);
 		return;
 	case 0x2f:
 		o = d2_SelectedBuilding;

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 #include <stdlib.h>
 #include <windows.h>
+/* clang-format on */
 
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
@@ -107,7 +109,7 @@ char* vfs_ReadConfigLine(void* stream)
 	while (vfs_fgets(vfs_ConfigLineBuffer, 0x100, stream)) {
 		i = strlen(vfs_ConfigLineBuffer) - 1;
 		while (i > -1 && (vfs_ConfigLineBuffer[i] == '\n' || vfs_ConfigLineBuffer[i] == '\r' ||
-				  vfs_ConfigLineBuffer[i] == '\t' || vfs_ConfigLineBuffer[i] == ' ')) {
+						  vfs_ConfigLineBuffer[i] == '\t' || vfs_ConfigLineBuffer[i] == ' ')) {
 			i--;
 		}
 		if (i < 0) {
@@ -139,13 +141,13 @@ int vfs_ReadByte(void* a, void* b)
 /* ADDRESS: GOLD 0x004011a0 */
 void vfs_ReadCString(void* a0, char* text)
 {
-    char* cursor;
+	char* cursor;
 
-    cursor = text - 1;
-    do {
-        vfs_ReadByte(a0, cursor + 1);
-        cursor = cursor + 1;
-    } while (*cursor != 0);
+	cursor = text - 1;
+	do {
+		vfs_ReadByte(a0, cursor + 1);
+		cursor = cursor + 1;
+	} while (*cursor != 0);
 }
 
 /* ADDRESS: GOLD 0x004011d0 */
@@ -264,10 +266,10 @@ char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f != 0) {
 		vfs_fseek(f, 0xe, 0);
-		vfs_ReadData((char*)&bih, 1, 0x28, f);
+		vfs_ReadData((char*) &bih, 1, 0x28, f);
 		CloseVfsStream(f);
 		if (bih.biPlanes == 1 && (bih.biBitCount == 8 || bih.biBitCount == 0x18) &&
-		    (bih.biCompression == 1 || bih.biCompression == 0)) {
+			(bih.biCompression == 1 || bih.biCompression == 0)) {
 			if (width != 0) {
 				*width = bih.biWidth;
 			}
@@ -311,7 +313,9 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 	int row;
 	int col;
 	int n;
-	unsigned char c0; unsigned char c1; unsigned char c2;
+	unsigned char c0;
+	unsigned char c1;
+	unsigned char c2;
 
 	pixels = 0;
 	pal2 = 0;
@@ -337,12 +341,12 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 	if (bih.biPlanes == 1) {
 		if (bih.biBitCount == 0x18 && bih.biCompression == 0) {
 			bpp24 = 1;
-		} else {
+		}
+		else {
 			bpp24 = 0;
-			if (bih.biBitCount != 8 ||
-			    (bih.biCompression != 1 && bih.biCompression != 0)) {
+			if (bih.biBitCount != 8 || (bih.biCompression != 1 && bih.biCompression != 0)) {
 				CloseVfsStream(f);
-bad_ret:
+			bad_ret:
 				return 0;
 			}
 			if (bih.biClrUsed == 0) {
@@ -384,9 +388,7 @@ have_pixels:
 	if (needpal == 0 || bpp24 != 0) {
 		goto read_pixels;
 	}
-	pal2 = (noflip != 0 || palbuf == 0)
-	    ? (char*) m_alloc(0x300, "!bmp:tLoadBMP4bPal")
-	    : palbuf;
+	pal2 = (noflip != 0 || palbuf == 0) ? (char*) m_alloc(0x300, "!bmp:tLoadBMP4bPal") : palbuf;
 	tmp = m_alloc(0x400, "!bmp:tLoadBMPPal");
 	vfs_fseek(f, 0x36, 0);
 	vfs_ReadData(tmp, 4, bih.biClrUsed, f);
@@ -422,27 +424,27 @@ read_pixels:
 					row += pair[1];
 					break;
 				default:
-					vfs_ReadData(pixels + row * bih.biWidth + col,
-						     pair[1] + (pair[1] & 1), 1, f);
+					vfs_ReadData(pixels + row * bih.biWidth + col, pair[1] + (pair[1] & 1), 1, f);
 					col += pair[1];
 					break;
 				}
-			} else {
-				memset(pixels + row * bih.biWidth + col,
-				       pair[1], pair[0]);
+			}
+			else {
+				memset(pixels + row * bih.biWidth + col, pair[1], pair[0]);
 				col += pair[0];
 			}
 		}
-	} else {
+	}
+	else {
 		vfs_ReadData(pixels, bpr, abs(bih.biHeight), f);
 	}
 	if (bpp24) {
-        for (i = 0; i < abs(bih.biHeight) * bih.biWidth; i++) {
-            c0 = pixels[i * 3];
-            pixels[i * 3] = pixels[i * 3 + 2];
-            pixels[i * 3 + 2] = c0;
-        }
-    }
+		for (i = 0; i < abs(bih.biHeight) * bih.biWidth; i++) {
+			c0 = pixels[i * 3];
+			pixels[i * 3] = pixels[i * 3 + 2];
+			pixels[i * 3 + 2] = c0;
+		}
+	}
 	if (bih.biHeight > 0) {
 		tmp = m_alloc(bpr, "!bmp:tGetBMPFlip");
 		n = abs(bih.biHeight) / 2;
@@ -450,10 +452,11 @@ read_pixels:
 		rowB = pixels + (abs(bih.biHeight) - 1) * bpr;
 		while (n > 0) {
 #if defined(REBREW_GOLD)
-            memcpy(tmp, rowA, bpr);
-            memcpy(rowA, rowB, bpr);
-            memcpy(rowB, tmp, bpr);
+			memcpy(tmp, rowA, bpr);
+			memcpy(rowA, rowB, bpr);
+			memcpy(rowB, tmp, bpr);
 #else
+			/* clang-format off */
             __asm {
                 mov edi, tmp
                 mov esi, rowA
@@ -471,6 +474,8 @@ read_pixels:
                 add ecx, ebx
                 rep movsb
             }
+			/* clang-format on */
+			/* clang-format off */
             __asm {
                 mov edi, rowA
                 mov esi, rowB
@@ -488,6 +493,8 @@ read_pixels:
                 add ecx, ebx
                 rep movsb
             }
+			/* clang-format on */
+			/* clang-format off */
             __asm {
                 mov edi, rowB
                 mov esi, tmp
@@ -505,6 +512,7 @@ read_pixels:
                 add ecx, ebx
                 rep movsb
             }
+			/* clang-format on */
 #endif
 			rowA += bpr;
 			rowB -= bpr;
@@ -523,16 +531,16 @@ close_stream:
 	if (noflip) {
 		n = abs(bih.biHeight) * bpr;
 		for (i = 0; i < n; i++) {
-			buf[i * 3 + 0] = pal2[(unsigned char)pixels[i] * 3 + 0];
-			buf[i * 3 + 1] = pal2[(unsigned char)pixels[i] * 3 + 1];
-			buf[i * 3 + 2] = pal2[(unsigned char)pixels[i] * 3 + 2];
+			buf[i * 3 + 0] = pal2[(unsigned char) pixels[i] * 3 + 0];
+			buf[i * 3 + 1] = pal2[(unsigned char) pixels[i] * 3 + 1];
+			buf[i * 3 + 2] = pal2[(unsigned char) pixels[i] * 3 + 2];
 		}
-	} else {
+	}
+	else {
 		if (pal2 == 0) {
 			pal2 = palbuf;
 		}
-		d3_QuantizeImageOctree(pixels, buf, bih.biWidth, abs(bih.biHeight),
-			     0x100, 1, pal);
+		d3_QuantizeImageOctree(pixels, buf, bih.biWidth, abs(bih.biHeight), 0x100, 1, pal);
 		if (pal2 != 0) {
 			for (i = 0; i < 0x100; i++) {
 				pal2[i * 3 + 0] = pal[i];
@@ -554,7 +562,9 @@ release:
 		rowA = buf + n * 4 - 4;
 		if ((flags & 0x20) == 0x20) {
 			while (n > 0) {
-				c0 = rowB[0]; c1 = rowB[1]; c2 = rowB[2];
+				c0 = rowB[0];
+				c1 = rowB[1];
+				c2 = rowB[2];
 				rowA[0] = c2;
 				rowA[1] = c1;
 				rowA[2] = c0;
@@ -563,9 +573,12 @@ release:
 				rowA -= 4;
 				n--;
 			}
-		} else {
+		}
+		else {
 			while (n > 0) {
-				c0 = rowB[0]; c1 = rowB[1]; c2 = rowB[2];
+				c0 = rowB[0];
+				c1 = rowB[1];
+				c2 = rowB[2];
 				rowA[0] = c0;
 				rowA[1] = c1;
 				rowA[2] = c2;

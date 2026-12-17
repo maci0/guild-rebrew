@@ -1,22 +1,21 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+/* clang-format on */
 
-typedef struct
-{
+typedef struct {
 	int i[0x3cc / 4];
 } D2_FORM_WIN;
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_FORM_ENT;
 /* SIZE 0x2f4 */
 
-typedef struct
-{
+typedef struct {
 	int pad000;
 	int wins[0x60];
 	int count;
@@ -29,8 +28,7 @@ typedef struct
 } D2_FORM_PAGE;
 /* SIZE 0x2bc */
 
-typedef struct
-{
+typedef struct {
 	int f00;
 	int w;
 	int h;
@@ -103,12 +101,12 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 
 	id = d2_LoadForm(x, y, formName);
 	if (id != 0) {
-		p = &((D2_FORM_PAGE*)d2_Forms)[id];
+		p = &((D2_FORM_PAGE*) d2_Forms)[id];
 		for (i = 0; i < p->count; i++) {
-			w = &((D2_FORM_WIN*)d2_Windows)[p->wins[i]];
-			(*&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_048) = 1;
+			w = &((D2_FORM_WIN*) d2_Windows)[p->wins[i]];
+			(*&((D2_CONTROL_TL*) d2_Controls)[w->i[0x27c / 4]].value_048) = 1;
 			for (j = 0; j < w->i[0x2c / 4]; j++) {
-				(*&((D2_CONTROL_TL*)d2_Controls)[((int*) w->i[0x28 / 4])[j]].value_048) = 1;
+				(*&((D2_CONTROL_TL*) d2_Controls)[((int*) w->i[0x28 / 4])[j]].value_048) = 1;
 			}
 		}
 		p->ready = 1;

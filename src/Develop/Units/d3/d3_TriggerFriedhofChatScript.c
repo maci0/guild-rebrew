@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
@@ -39,8 +41,8 @@ void d3_TriggerFriedhofChatScript(void)
 	}
 	for (i = 0; i < 32; i++) {
 		e = ch_ContextCharacters[i];
-		if (e != 0 && e[2] == 0x14 && *(char**) (e + 0x184) != 0
-		    && *(int*) (*(char**) (e + 0x184) + 0x88) == d3_ActiveScene) {
+		if (e != 0 && e[2] == 0x14 && *(char**) (e + 0x184) != 0 &&
+			*(int*) (*(char**) (e + 0x184) + 0x88) == d3_ActiveScene) {
 			list[n++] = e;
 		}
 	}
@@ -58,14 +60,16 @@ void d3_TriggerFriedhofChatScript(void)
 	if (e1 != 0) {
 		if (e1[9] == 1) {
 			va = (*(unsigned int*) (e1 + 4) & 1) + 3;
-		} else {
+		}
+		else {
 			va = *(unsigned int*) (e1 + 4) % 3;
 		}
 	}
 	if (e2 != 0) {
 		if (e2[9] == 1) {
 			vb = (*(unsigned int*) (e2 + 4) & 1) + 3;
-		} else {
+		}
+		else {
 			vb = *(unsigned int*) (e2 + 4) % 3;
 		}
 	}

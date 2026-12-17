@@ -1,7 +1,9 @@
 /* SIZE 0x8 */
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 typedef Pair_99f800 Pair;
 
 /* SIZE 0x21c */
@@ -12,7 +14,6 @@ typedef struct {
 	int owner;
 	char pad8[0x21c - 8];
 } Obj;
-
 
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern char gm_EntitySlotTable[];
@@ -37,9 +38,10 @@ int gs_ClearTargetStraftaten(int target, int max)
 	m = 0;
 	if (p != 0) {
 		for (k = 0; k < 768 && m < 8; k++) {
-			if ((((Obj*)gm_EntitySlotTable)[k].type == 6 || ((Obj*)gm_EntitySlotTable)[k].type == 7) && ((Obj*)gm_EntitySlotTable)[k].owner != target) {
+			if ((((Obj*) gm_EntitySlotTable)[k].type == 6 || ((Obj*) gm_EntitySlotTable)[k].type == 7) &&
+				((Obj*) gm_EntitySlotTable)[k].owner != target) {
 				flag[m] = 0;
-				who[m] = (char*) &((Obj*)gm_EntitySlotTable)[k];
+				who[m] = (char*) &((Obj*) gm_EntitySlotTable)[k];
 				m++;
 			}
 		}
@@ -48,7 +50,8 @@ int gs_ClearTargetStraftaten(int target, int max)
 		if (cm_CrimeRecords[j].target_id == target && cm_CrimeRecords[j].state == 1) {
 			for (k = 0; k < 2048; k++) {
 				for (r = 0; r < m; r++) {
-					if (cm_CrimeEvidenceLinks[k].owner == *(int*) (who[r] + 4) && cm_CrimeEvidenceLinks[k].key == cm_CrimeRecords[j].id) {
+					if (cm_CrimeEvidenceLinks[k].owner == *(int*) (who[r] + 4) &&
+						cm_CrimeEvidenceLinks[k].key == cm_CrimeRecords[j].id) {
 						flag[r] = 1;
 					}
 				}

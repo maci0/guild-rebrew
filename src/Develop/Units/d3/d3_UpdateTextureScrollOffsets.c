@@ -5,7 +5,6 @@ extern float g_10404c4[15];
 extern float g_1040584[15];
 extern float g_1040504[15];
 
-
 /* ADDRESS: GOLDTL 0x0045ccf0 */
 /* ADDRESS: GOLDDE 0x00451ca0 */
 void d3_UpdateTextureScrollOffsets(unsigned int now)
@@ -14,11 +13,11 @@ void d3_UpdateTextureScrollOffsets(unsigned int now)
 	float d;
 	int i;
 
-	if (now - (*(unsigned int*)&d3_TextureScrollLastTick) == 0) {
+	if (now - (*(unsigned int*) &d3_TextureScrollLastTick) == 0) {
 		return;
 	}
-	dt = (now - (*(unsigned int*)&d3_TextureScrollLastTick));
-	(*(unsigned int*)&d3_TextureScrollLastTick) = now;
+	dt = (now - (*(unsigned int*) &d3_TextureScrollLastTick));
+	(*(unsigned int*) &d3_TextureScrollLastTick) = now;
 	for (i = 0; i < 15; i++) {
 		d = dt * d3_TextureScrollSpeeds[i];
 		g_1040544[i] += d;

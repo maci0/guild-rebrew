@@ -1,9 +1,13 @@
+/* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 
+/* clang-format off */
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+/* clang-format on */
 char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDE 0x004c0200 */

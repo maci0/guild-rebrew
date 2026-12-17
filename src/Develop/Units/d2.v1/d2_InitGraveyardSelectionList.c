@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+/* clang-format on */
 
 /* SIZE 0x2f4 */
 struct gadget {
@@ -34,7 +36,9 @@ extern char* d2_Controls;
 extern char* lpObjektePROT;
 extern int d2_GraveSlotIconIds[4];
 extern int d2_GraveSlotObjektIds[4];
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -44,7 +48,9 @@ int d2_AddElementToWindow(short, short, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 #endif
 void d2_SetElementEnabled(int, int);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x28];
@@ -55,7 +61,7 @@ typedef struct D2_CONTROL_TL {
 	char pad50[0x1c0 - 0x50];
 	int flags_1d0;
 	char pad1c4[0x2e8 - 0x1c4];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDE 0x00570cf0 */
@@ -71,18 +77,22 @@ void d2_InitGraveyardSelectionList(char* a, struct seldlg* d)
 		d->ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, d2_GraveSlotIconIds[i], d->font);
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].flags_1d0 = 3;
-		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[d2_GraveSlotObjektIds[i]];
+		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].associated_object =
+			(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_GraveSlotObjektIds[i]];
 	}
 	d2_SetElementEnabled(d->ids[1], (unsigned char) s[0x19]);
 	d2_SetElementEnabled(d->ids[2], (unsigned char) s[0x1a]);
 	d2_SetElementEnabled(d->ids[3], (unsigned char) s[0x1b]);
 	if (d->sel == 3 && s[0x1b] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[3]].value_03c = 1;
-	} else if (d->sel == 2 && s[0x1a] == 1) {
+	}
+	else if (d->sel == 2 && s[0x1a] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[2]].value_03c = 1;
-	} else if (d->sel == 1 && s[0x19] == 1) {
+	}
+	else if (d->sel == 1 && s[0x19] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[1]].value_03c = 1;
-	} else {
+	}
+	else {
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[0]].value_03c = 1;
 		d->sel = 0;
 	}

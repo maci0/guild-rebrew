@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0045a130 */
 int d3_GetAllMeshesMemorySize(void)

@@ -4,9 +4,11 @@ extern float flt_400_0;
 
 void d2_OpenTutorialProgress(void);
 void d2_CloseTutorialProgress(void);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
-#define ELAPSED(t) (((unsigned int)gm_GameTicks) - (t) ? ((unsigned int)gm_GameTicks) - (t) : 0)
+#define ELAPSED(t) (((unsigned int) gm_GameTicks) - (t) ? ((unsigned int) gm_GameTicks) - (t) : 0)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x005663b0 */

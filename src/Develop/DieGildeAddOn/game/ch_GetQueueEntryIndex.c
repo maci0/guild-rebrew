@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0051fd00 */
 /* ADDRESS: GOLDDE 0x00508fd0 */
@@ -8,7 +10,8 @@ unsigned int ch_GetQueueEntryIndex(unsigned int action)
 
 	if (action != 0) {
 		idx = (action - (unsigned int) ch_ActionQueuePool) / 0x194u;
-	} else {
+	}
+	else {
 		idx = 0xffffffffu;
 	}
 	return idx;

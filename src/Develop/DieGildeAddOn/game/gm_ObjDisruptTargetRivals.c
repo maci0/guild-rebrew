@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x50 */
 typedef struct {
@@ -13,14 +15,17 @@ typedef struct {
 } Req;
 
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+/* clang-format on */
 
 extern __int64 gm_TargetPersonTypeMask;
 extern char* g_14a5590;
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
 unsigned char* gm_LookupEntityRecordById(int);
@@ -53,7 +58,8 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 		if (e == 0) {
 			return 0;
 		}
-	} else {
+	}
+	else {
 		e = (ENTITY_RECORD*) gm_LookupEntityRecordById(arg[1]);
 		if (e == 0) {
 			return 0;
@@ -63,11 +69,12 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 	step = gm_RandomSearchSteps[gm_RandomMod(0x10)];
 	n = 3;
 	do {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[start].entity_index != 0xffff && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[start].class_166 &&
-			((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[start]) != obj &&
-			((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[start]) != e) {
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start].class_166 &&
+			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start]) != obj &&
+			((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start]) != e) {
 			n--;
-			picks[n] = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[start]);
+			picks[n] = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start]);
 		}
 		start = (start + step) % 0x300;
 	} while (n != 0);
@@ -76,7 +83,14 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 	}
 	gm_ApplyEntityHealthDelta(e->entity_index, -0x32 - gm_RandomMod(0x40));
 	if (e->entity_state == 6 || e->entity_state == 7) {
-		io_FormatTextBuffer(text, 0x100d, picks[0]->entity_index, picks[0]->entity_index, picks[1]->entity_index, picks[2]->entity_index);
+		io_FormatTextBuffer(
+			text,
+			0x100d,
+			picks[0]->entity_index,
+			picks[0]->entity_index,
+			picks[1]->entity_index,
+			picks[2]->entity_index
+		);
 		he_PostEntityMessage(e->entity_id, -1, text, 1, 0x5fb, 0);
 	}
 	if (picks[0]->entity_state == 6 || picks[0]->entity_state == 7) {
@@ -93,7 +107,14 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 	}
 	arg[4] = 1;
 	if (obj->entity_state == 6) {
-		io_FormatTextBuffer(text2, 0x10a1, e->entity_index, picks[0]->entity_index, picks[1]->entity_index, picks[2]->entity_index);
+		io_FormatTextBuffer(
+			text2,
+			0x10a1,
+			e->entity_index,
+			picks[0]->entity_index,
+			picks[1]->entity_index,
+			picks[2]->entity_index
+		);
 		io_FormatTextBuffer(text, 0xfe8, text2);
 		d2_ShowUseObjDialog(text);
 	}

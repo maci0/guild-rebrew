@@ -1,15 +1,18 @@
 /* Owned (GOLDTL) by src/Develop/Units/d2.v1/d2_AddCouncilSeatMarker.c. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;
 extern int d2_VoteRow2Count;
 
 void d2_ClearWindowChildren(int, int);
 void io_FormatTextBuffer(void*, int, ...);
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 void d2_SetElementFont(int, int);
 void d2_AddElementToWindow(int, int, int, int);
-
 
 /* The positional GOLD twin 0x4d8cb0 is NOT the same build: its first 0xcf bytes
  * match, then the a3 branches drop the reference's `movsx eax,dx` truncation

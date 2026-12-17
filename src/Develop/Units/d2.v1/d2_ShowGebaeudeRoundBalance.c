@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 #pragma pack(push, 1)
 /* SIZE 0x24d */
@@ -26,8 +27,10 @@ typedef struct {
 } Dialog;
 
 extern char* d2_CurrentWindow;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -44,16 +47,17 @@ void d2_ShowGebaeudeRoundBalance(Player* p)
 	Office* o;
 	int box;
 
-	o = (Office*)(lpGebaeudePROT + p->office * sizeof(Office));
+	o = (Office*) (lpGebaeudePROT + p->office * sizeof(Office));
 	box = d2_LoadForm(0x3c, 0, "Runden\\Spielerrunde_Ende_geb");
 	d2_CenterDialogWindows(box);
 	d2_SetForm(box, 1);
-	((Dialog*)d2_CurrentWindow)->style = 0x55;
+	((Dialog*) d2_CurrentWindow)->style = 0x55;
 	gm_GetBuildingTypeCategory(p->office);
-	if (gm_CalcBuildingRoundBalance(p, (unsigned short) (*(int*)&gm_LocalPlayerSlot), st) != 0) {
+	if (gm_CalcBuildingRoundBalance(p, (unsigned short) (*(int*) &gm_LocalPlayerSlot), st) != 0) {
 		if (p->name[0] != 0) {
 			io_AppendText("$A$Z%1s >%s<$2A", p->office * 14 + 0x48e, p->name);
-		} else {
+		}
+		else {
 			io_AppendText("$A$Z%1s$2A", p->office * 14 + 0x48e);
 		}
 		if (st[0] != 0) {
@@ -89,7 +93,8 @@ void d2_ShowGebaeudeRoundBalance(Player* p)
 		if (st[18] != 0) {
 			if (o->kind == 4 || o->kind == 0x10 || o->kind == 0x13) {
 				io_AppendText((char*) 0x2043, st[18]);
-			} else {
+			}
+			else {
 				io_AppendText((char*) 0x2044, st[18]);
 			}
 		}
@@ -98,7 +103,8 @@ void d2_ShowGebaeudeRoundBalance(Player* p)
 		}
 		if (st[20] > 0) {
 			io_AppendText((char*) 0x2046, st[20]);
-		} else if (st[20] < 0) {
+		}
+		else if (st[20] < 0) {
 			io_AppendText((char*) 0x2047, st[20] + st[18]);
 		}
 	}

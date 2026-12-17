@@ -4,8 +4,10 @@ extern float d3_SceneFogEnd;
 extern char d3_InteriorSupermap[];
 extern int d3_ShadowSupermapDepth;
 extern char d3_SceneContextSwitched;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 extern void d3_InitSceneLevel(void*);
 extern void d3_SetNodePosition(int, void*);
@@ -19,7 +21,9 @@ extern int d3_SetFog(int, int, int);
 
 extern char d3_Universes[];
 extern char d3_CurrentLightingPreset[];
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern int d3_MegaCamera;
 extern int d3_DebugSelectedNode;
@@ -70,20 +74,21 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x0043b720 */
 char d3_SelectSceneContext(int contextIndex, char a1)
 {
-	if (contextIndex >= 0x40)
+	if (contextIndex >= 0x40) {
 		return 0;
+	}
 	if (contextIndex != d3_CurrentContextIndex) {
 		CTX_TABLE[d3_CurrentContextIndex].f80 = d3_ObjectListHead;
 		CTX_TABLE[d3_CurrentContextIndex].f84 = d3_SceneRootSentinelTail;
-		if (CTX_TABLE[d3_CurrentContextIndex].f80 == d3_SceneObjectSentinel
-			&& CTX_TABLE[d3_CurrentContextIndex].f84 == d3_SceneObjectSentinel) {
+		if (CTX_TABLE[d3_CurrentContextIndex].f80 == d3_SceneObjectSentinel &&
+			CTX_TABLE[d3_CurrentContextIndex].f84 == d3_SceneObjectSentinel) {
 			CTX_TABLE[d3_CurrentContextIndex].f84 = 0;
 			CTX_TABLE[d3_CurrentContextIndex].f80 = 0;
 		}
 		CTX_TABLE[d3_CurrentContextIndex].fa4 = d3_SceneRenderListHead;
 		CTX_TABLE[d3_CurrentContextIndex].fa8 = d3_SceneRenderListTail;
-		if (CTX_TABLE[d3_CurrentContextIndex].fa4 == d3_SceneRenderListTailSentinel
-			&& CTX_TABLE[d3_CurrentContextIndex].fa8 == d3_SceneRenderListTailSentinel) {
+		if (CTX_TABLE[d3_CurrentContextIndex].fa4 == d3_SceneRenderListTailSentinel &&
+			CTX_TABLE[d3_CurrentContextIndex].fa8 == d3_SceneRenderListTailSentinel) {
 			CTX_TABLE[d3_CurrentContextIndex].fa8 = 0;
 			CTX_TABLE[d3_CurrentContextIndex].fa4 = 0;
 		}
@@ -99,6 +104,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 		{
 			char* cp = CTX_TABLE[d3_CurrentContextIndex].f128;
 			int cn = 0x2a0;
+			/* clang-format off */
 			__asm {
 				mov edi, cp
 				mov esi, offset d3_CurrentLightingPreset
@@ -116,6 +122,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				add ecx, ebx
 				rep movsb
 			}
+			/* clang-format on */
 		}
 		CTX_TABLE[d3_CurrentContextIndex].fd4 = *(int*) ((int) &d3_UniverseStateFlags + 0x4);
 		CTX_TABLE[d3_CurrentContextIndex].fd8 = *(int*) &d3_SceneFogStart;
@@ -123,6 +130,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 		{
 			char* cp = CTX_TABLE[d3_CurrentContextIndex].fe0;
 			int cn = 0x48;
+			/* clang-format off */
 			__asm {
 				mov edi, cp
 				mov esi, offset d3_ActiveFogPalette
@@ -140,26 +148,22 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				add ecx, ebx
 				rep movsb
 			}
+			/* clang-format on */
 		}
 		CTX_TABLE[d3_CurrentContextIndex].f3cc = g_67a37c;
 		CTX_TABLE[d3_CurrentContextIndex].f3d0 = g_67a380;
 		CTX_TABLE[d3_CurrentContextIndex].f88 = d3_MegaCamera;
 		if (d3_MegaCamera != 0) {
-			CTX_TABLE[d3_CurrentContextIndex].f8c =
-				*(int*) (d3_MegaCamera + 0x4c);
-			CTX_TABLE[d3_CurrentContextIndex].f90 =
-				*(int*) (d3_MegaCamera + 0x50);
-			CTX_TABLE[d3_CurrentContextIndex].f94 =
-				*(int*) (d3_MegaCamera + 0x54);
-			CTX_TABLE[d3_CurrentContextIndex].f98 =
-				*(int*) (d3_MegaCamera + 0x84);
-			CTX_TABLE[d3_CurrentContextIndex].f9c =
-				*(int*) (d3_MegaCamera + 0x88);
-			CTX_TABLE[d3_CurrentContextIndex].fa0 =
-				*(int*) (d3_MegaCamera + 0x8c);
+			CTX_TABLE[d3_CurrentContextIndex].f8c = *(int*) (d3_MegaCamera + 0x4c);
+			CTX_TABLE[d3_CurrentContextIndex].f90 = *(int*) (d3_MegaCamera + 0x50);
+			CTX_TABLE[d3_CurrentContextIndex].f94 = *(int*) (d3_MegaCamera + 0x54);
+			CTX_TABLE[d3_CurrentContextIndex].f98 = *(int*) (d3_MegaCamera + 0x84);
+			CTX_TABLE[d3_CurrentContextIndex].f9c = *(int*) (d3_MegaCamera + 0x88);
+			CTX_TABLE[d3_CurrentContextIndex].fa0 = *(int*) (d3_MegaCamera + 0x8c);
 		}
-		if (CTX_TABLE[contextIndex].f80 == 0)
+		if (CTX_TABLE[contextIndex].f80 == 0) {
 			d3_InitSceneLevel(&CTX_TABLE[contextIndex]);
+		}
 		d3_ObjectListHead = CTX_TABLE[contextIndex].f80;
 		d3_SceneRootSentinelTail = CTX_TABLE[contextIndex].f84;
 		d3_SceneRenderListHead = CTX_TABLE[contextIndex].fa4;
@@ -179,6 +183,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 		{
 			int cn = 0x48;
 			char* cp = CTX_TABLE[contextIndex].fe0;
+			/* clang-format off */
 			__asm {
 				mov edi, offset d3_ActiveFogPalette
 				mov esi, cp
@@ -196,10 +201,12 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				add ecx, ebx
 				rep movsb
 			}
+			/* clang-format on */
 		}
 		{
 			char* cp = CTX_TABLE[contextIndex].f128;
 			int cn = 0x2a0;
+			/* clang-format off */
 			__asm {
 				mov edi, offset d3_CurrentLightingPreset
 				mov esi, cp
@@ -217,11 +224,13 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				add ecx, ebx
 				rep movsb
 			}
+			/* clang-format on */
 		}
 		d3_CurrentContextIndex = contextIndex;
 		d3_ActiveScene = (int) &CTX_TABLE[contextIndex];
-		if (d3_DebugSelectedNode == d3_MegaCamera)
+		if (d3_DebugSelectedNode == d3_MegaCamera) {
 			d3_DebugSelectedNode = CTX_TABLE[contextIndex].f88;
+		}
 		d3_MegaCamera = CTX_TABLE[contextIndex].f88;
 		if (d3_MegaCamera != 0) {
 			d3_SetNodePosition(d3_MegaCamera, &CTX_TABLE[contextIndex].f8c);
@@ -243,14 +252,14 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				*(int*) &d3_InteriorSupermap = 0;
 			}
 			d3_RenderedFaceCount = 0;
-			d3_SetFog(CTX_TABLE[contextIndex].fd8,
-				CTX_TABLE[contextIndex].fdc, CTX_TABLE[contextIndex].fd4);
+			d3_SetFog(CTX_TABLE[contextIndex].fd8, CTX_TABLE[contextIndex].fdc, CTX_TABLE[contextIndex].fd4);
 			d3_SceneContextSwitched = 1;
 		}
 		return 1;
 	}
-	if (a1 == 0)
+	if (a1 == 0) {
 		d3_SceneContextSwitched = 1;
+	}
 	return 1;
 }
 #pragma optimize("", on)

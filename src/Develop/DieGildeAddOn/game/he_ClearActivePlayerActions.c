@@ -1,6 +1,8 @@
 extern char* gm_CityEntity;
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 /* SIZE 0xf8 */
@@ -19,7 +21,6 @@ struct msg {
 	char b5c;
 	char pad5[0x9b];
 };
-
 
 char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);

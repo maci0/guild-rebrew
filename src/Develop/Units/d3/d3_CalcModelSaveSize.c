@@ -1,8 +1,8 @@
 /* GOLD twin of GOLDTL d3_CalcMeshBinarySize: the count field sits at 0x1e0, not 0x1e4. */
 
-
-
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x58 */
 typedef struct Bone {
@@ -26,7 +26,8 @@ int d3_CalcModelSaveSize(char* m, char* o)
 	n = *(int*) (m + 0x1e0);
 	if (n > 0xfe) {
 		sz += *(int*) (m + 0x4c) * 52;
-	} else {
+	}
+	else {
 		sz += *(int*) (m + 0x4c) * 49;
 	}
 	sz += n * 6;

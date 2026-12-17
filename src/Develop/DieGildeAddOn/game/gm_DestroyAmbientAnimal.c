@@ -1,12 +1,12 @@
+/* clang-format off */
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
-
+/* clang-format on */
 
 extern int gm_ActiveAmbientAnimalCount;
 
 void ch_DestroyCharacter(char*);
-
 
 /* ADDRESS: GOLD 0x004bbb50 */
 /* ADDRESS: GOLDTL 0x004bc060 */

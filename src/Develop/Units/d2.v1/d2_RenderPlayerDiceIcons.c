@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int d2_ClearWindowChildren(int, int);
 int io_AppendText(char*, ...);

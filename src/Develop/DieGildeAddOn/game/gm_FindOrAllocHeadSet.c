@@ -1,9 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/head_set.h"
-
+/* clang-format on */
 
 /* SIZE 0x44 */
-
-
 
 void gm_ResolveHeadSetIcons(HEAD_SET*);
 
@@ -16,9 +15,11 @@ HEAD_SET* gm_FindOrAllocHeadSet(int which, int key)
 	i = 0;
 	if (which == 0) {
 		base = gm_MaleHeadSets;
-	} else if (which == 1) {
+	}
+	else if (which == 1) {
 		base = gm_FemaleHeadSets;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	for (; i < 0x5f; i++) {

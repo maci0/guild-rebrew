@@ -1,8 +1,11 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char g_7f4e09[];
+/* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+/* clang-format on */
 
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 

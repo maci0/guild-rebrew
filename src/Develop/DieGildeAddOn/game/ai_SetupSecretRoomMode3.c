@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Ent {
 	unsigned short id;
 	char pad2[0x178 - 2];
@@ -6,8 +8,9 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x17c */
 
-
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 int gm_SumQueryEntryValues(int a, unsigned char b);
 
 /* ADDRESS: GOLD 0x0048e9e0 */
@@ -29,11 +32,14 @@ int ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut)
 	thr[2] = (t * 0.02f);
 	if (v > thr[2]) {
 		i = 2;
-	} else if (v > thr[1]) {
+	}
+	else if (v > thr[1]) {
 		i = 1;
-	} else if (v > thr[0]) {
+	}
+	else if (v > thr[0]) {
 		i = 0;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	*(int*) (firstOut + 0x10) = 3;

@@ -1,8 +1,9 @@
+/* clang-format off */
 #include <stdlib.h>
 #include <string.h>
 #include "octree.h"
 #include "Develop/Units/d3/d3_object.h"
-
+/* clang-format on */
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
 /* ADDRESS: GOLD 0x00420e70 */

@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004f9260 */
 int gm_GetBuildingCategorySlot(int buildingType, int* out)
@@ -8,7 +9,7 @@ int gm_GetBuildingCategorySlot(int buildingType, int* out)
 	int r;
 
 	r = 1;
-	switch (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[buildingType].category) {
+	switch (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[buildingType].category) {
 	case 15:
 		*out = 1;
 		break;

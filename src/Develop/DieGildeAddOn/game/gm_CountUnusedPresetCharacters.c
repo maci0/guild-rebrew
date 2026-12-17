@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
-
+/* clang-format on */
 
 int gm_CountUnusedPresetCharacters(void)
 {

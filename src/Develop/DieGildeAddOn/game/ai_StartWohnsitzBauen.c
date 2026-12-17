@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct Cmd {
 	char kind;
 	int f1;
@@ -11,7 +13,6 @@ typedef struct Cmd {
 extern unsigned char* g_entity_ptr;
 extern int gm_ResidenceBuildingMaskLo;
 extern int gm_ResidenceBuildingMaskHi;
-
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT (0x868050) */
 typedef struct {
@@ -120,8 +121,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 									if ((float) (v - p) / (float) v < 0.25f) {
 										request->kind = 0x12;
 										request->f2 = v - p;
-										return ((int (*)(int, short*, int, Cmd*, Cmd*)
-										) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+										return ((int (*)(int, short*, int, Cmd*, Cmd*))
+													ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 									}
 									return 0;
 								}
@@ -143,8 +144,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							if ((float) (need - p) / (float) need < 0.25f) {
 								request->kind = 0x12;
 								request->f2 = need - p;
-								return ((int (*)(int, short*, int, Cmd*, Cmd*)
-								) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+								return ((int (*)(int, short*, int, Cmd*, Cmd*))
+											ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 							}
 						}
 						else {
@@ -164,8 +165,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 						if ((float) (need - p) / (float) need < 0.25f) {
 							request->kind = 0x12;
 							request->f2 = need - p;
-							return ((int (*)(int, short*, int, Cmd*, Cmd*)
-							) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+							return ((int (*)(int, short*, int, Cmd*, Cmd*))
+										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 						}
 						return 0;
 					}
@@ -203,8 +204,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 						if ((float) (v - p) / (float) v < 0.25f) {
 							request->kind = 0x12;
 							request->f2 = v - p;
-							return ((int (*)(int, short*, int, Cmd*, Cmd*)
-							) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+							return ((int (*)(int, short*, int, Cmd*, Cmd*))
+										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 						}
 						return 0;
 					}
@@ -227,8 +228,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 						if ((float) (rem - p) / (float) rem < 0.25f) {
 							request->kind = 0x12;
 							request->f2 = rem - p;
-							return ((int (*)(int, short*, int, Cmd*, Cmd*)
-							) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+							return ((int (*)(int, short*, int, Cmd*, Cmd*))
+										ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 						}
 						return 0;
 					}

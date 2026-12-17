@@ -1,8 +1,12 @@
 /* SIZE 0x14 */
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 typedef GRAPH_SAMPLE Sample;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
+/* clang-format on */
 
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 
@@ -42,5 +46,13 @@ void d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	}
 	prevValue = (CLAMP0(gm_CityHistorySamples[15].b));
 	nextValue = (CLAMP0(cur.b));
-	d2_DrawLine(step * 15 + 0x2d, (base - prevValue * scale), step * 16 + 0x2d, (base - nextValue * scale), 0xee, 0x10, 0x10);
+	d2_DrawLine(
+		step * 15 + 0x2d,
+		(base - prevValue * scale),
+		step * 16 + 0x2d,
+		(base - nextValue * scale),
+		0xee,
+		0x10,
+		0x10
+	);
 }

@@ -7,15 +7,15 @@ typedef struct Sel {
 } Sel;
 /* SIZE 0x38 */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+/* clang-format on */
 
 int amt_CollectOfficeCandidates(int k, int max, char** out);
 int d2_BuildPersonStatusDesc(Sel* s);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-
 
 /* Fills out[] with the entries amt_CollectOfficeCandidates lists for e[0x168], then up to
  * three players whose byte 0x168 matches. Returns the count filled; with
@@ -43,9 +43,10 @@ unsigned int d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)
 		if (m >= 3) {
 			break;
 		}
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != *(unsigned short*) e &&
-		    ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[3] == *(unsigned char*) (e + 0x168)) {
-			pl[m] = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != *(unsigned short*) e &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[3] == *(unsigned char*) (e + 0x168)) {
+			pl[m] = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
 			m++;
 		}
 	}

@@ -1,15 +1,21 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char d2_WindowMetricsView[];
 extern char g_14ac864[];
+/* clang-format off */
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+/* clang-format on */
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 extern int d2_CurrentWindowId;
+/* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 /* SIZE 0xf8 */
 typedef struct {
@@ -121,7 +127,8 @@ int d2_RunErpressungDialog(void* entity, void* request)
 			m.f5c = e->entity_id.s32;
 			cm_SendCopyEntityData(&m);
 			return 0x10;
-		} else {
+		}
+		else {
 			cm_RequestCopyEntityData(*(int*) (p + 4), e->entity_id.s32, -0x1a, 1);
 			return 0x10;
 		}
@@ -129,7 +136,8 @@ int d2_RunErpressungDialog(void* entity, void* request)
 	dlg = d2_LoadForm(0, 0, ERPRESSUNG_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1d55));	d2_SetForm(dlg, 2);
+	io_AppendText((char*) (0x1d55));
+	d2_SetForm(dlg, 2);
 	k = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, k, 0x767);
@@ -162,7 +170,8 @@ int d2_RunErpressungDialog(void* entity, void* request)
 				y += 0x69;
 			} while (--k != 0);
 		}
-	} else {
+	}
+	else {
 		io_AppendText((char*) (0x1d50));
 	}
 	result = 0x20;
@@ -175,9 +184,11 @@ int d2_RunErpressungDialog(void* entity, void* request)
 						if ((*(unsigned int*) (recs[i].p0 + 0x1c8) & 0x200) != 0) {
 							io_FormatTextBuffer(buf, 0x1d52, *(unsigned short*) recs[i].p0);
 							d2_ShowModalMessageBox(buf, 0);
-						} else if (recs[i].x34 < 3) {
+						}
+						else if (recs[i].x34 < 3) {
 							d2_ShowModalMessageBox(ERPRESSUNG_MESSAGE, 0);
-						} else {
+						}
+						else {
 							obj = gm_LookupEntityRecordById(ids[i]);
 							if (gm_HandleErpressung(p, (unsigned char*) obj) != 0) {
 								d2_DialogCloseRequested = 1;

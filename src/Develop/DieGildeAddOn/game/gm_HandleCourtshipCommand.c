@@ -1,14 +1,15 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
 HE_ACTION_RECORD* he_StartHandlungSearch(int mode, int ownerId, int actionType);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void io_FormatTextBuffer(char* buf, int fmt, int arg);
-
 
 /* ADDRESS: GOLD 0x004f4e20 */
 /* ADDRESS: GOLDTL 0x004f7210 */

@@ -1,12 +1,16 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 extern char d2_WindowMetricsView[];
 
+/* clang-format off */
 #include <stdio.h>
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 
 typedef struct {
 	int x0;
@@ -82,21 +86,21 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 	d2_SetForm(dlg, 2);
 	if (count != 0) {
 
-
 		for (i = 0; i < count; i++) {
 			rec = &recs[i];
 			y = 10 + i * 0x69;
-			sprintf(buf, "%i (%i) %s", rec->x2c, rec->x34,
-			    (rec->x2c != 1) + 0x1748);
+			sprintf(buf, "%i (%i) %s", rec->x2c, rec->x34, (rec->x2c != 1) + 0x1748);
 			rec->x10 = 0x32;
 			rec->x14 = y;
 			d2_DrawPersonCard(0x32, y, d2_CurrentWindowId, 0x56, rec, 1);
-			d2_CreateRightAlignedText(buf,
-			    *(int*) ((int) &d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) - 0xf,
-			    y + 0x2d, 200, 0x55);
-
+			d2_CreateRightAlignedText(
+				buf,
+				*(int*) ((int) &d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) - 0xf,
+				y + 0x2d,
+				200,
+				0x55
+			);
 		}
-
 	}
 	else {
 		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);
@@ -110,11 +114,17 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 		else if (d2_DialogButtonAction != -1) {
 			selected = -1;
 			for (i = 0; i < count; i++) {
-				if (d2_CurrentElementId == recs[i].x4) { selected = i; break; }
+				if (d2_CurrentElementId == recs[i].x4) {
+					selected = i;
+					break;
+				}
 			}
-			if (selected > -1)
-				d2_ShowBeweiseDetails((unsigned short*) ((char*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
-				    (unsigned short*) recs[selected].x0);
+			if (selected > -1) {
+				d2_ShowBeweiseDetails(
+					(unsigned short*) ((char*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+					(unsigned short*) recs[selected].x0
+				);
+			}
 		}
 	} while (main_RunFrameLoop((void*) d2_RunOwnBeweiseSichtenDialog, 0x657c7) != 0);
 	d2_DestroyForm(dlg);

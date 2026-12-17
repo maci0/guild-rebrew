@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/Units/d2.v1/control_kinds.h"
+/* clang-format on */
 typedef struct Slot {
 	int id;
 	int used;
@@ -21,15 +23,18 @@ typedef struct Slot {
 	char pad90[0x2f4 - 0x90];
 } Slot;
 /* SIZE 0x2f4 */
+/* clang-format off */
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x3cc */
 
+/* clang-format off */
 #include "Develop/client_types.h"
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* ADDRESS: GOLDTL 0x00472170 */
 /* ADDRESS: GOLDDE 0x00465500 */
 void d2_SetSlotVisibility(int slot, int flag)
@@ -41,7 +46,7 @@ void d2_SetSlotVisibility(int slot, int flag)
 	s = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	((D2_CONTROL_TL*) s)->value_048 = (flag == 0);
 	if (((D2_CONTROL_TL*) s)->kind == d2_CONTROL_WINDOW) {
-		w = &((D2_WIN*)d2_Windows)[((D2_CONTROL_TL*) s)->value_088];
+		w = &((D2_WIN*) d2_Windows)[((D2_CONTROL_TL*) s)->value_088];
 		for (i = 0; i < w->count; i++) {
 			d2_SetSlotVisibility(w->children[i], flag);
 		}

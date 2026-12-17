@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format on */
 unsigned short* gm_LookupEntityRecordById(int);
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
@@ -10,7 +12,6 @@ int gm_CheckEntityType(char*);
 unsigned short gm_RandomMod(unsigned short);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
-
 
 /* ADDRESS: GOLD 0x004b9630 */
 /* ADDRESS: GOLDTL 0x004b99e0 */
@@ -31,8 +32,9 @@ int gm_HandleMsg27PostTradeNews(int* request)
 
 	count = 0;
 	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(request[0]);
-	if (entity == 0)
+	if (entity == 0) {
 		return 1;
+	}
 	for (action = he_StartHandlungSearch(1, 0, 0xf); action != 0 && count < 8; action = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (action + 0xac));
 		if (y != 0 && *(int*) (y + 0xa) == entity->entity_index.u16) {
@@ -47,8 +49,9 @@ int gm_HandleMsg27PostTradeNews(int* request)
 			}
 		}
 	}
-	if (count == 0)
+	if (count == 0) {
 		return 0x400;
+	}
 	days = gm_RandomMod(3) + 2;
 	index = gm_RandomMod(count);
 	action = ss[index];

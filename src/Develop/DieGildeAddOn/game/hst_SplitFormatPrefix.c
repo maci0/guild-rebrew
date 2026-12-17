@@ -1,4 +1,6 @@
+/* clang-format off */
 #include <string.h>
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0049c3a0 */
 void hst_SplitFormatPrefix(char* src, char* out, int* consumed, int* rest)
@@ -15,14 +17,17 @@ void hst_SplitFormatPrefix(char* src, char* out, int* consumed, int* rest)
 	while (*p != 0 && dashes < 2) {
 		if (*p == '-') {
 			dashes++;
-		} else if (*p == '%') {
+		}
+		else if (*p == '%') {
 			if (prev == ' ') {
 				*dst++ = *p;
-			} else {
+			}
+			else {
 				*dst++ = ' ';
 				*dst++ = prev = *p;
 			}
-		} else {
+		}
+		else {
 			prev = *p;
 			*dst++ = *p;
 		}

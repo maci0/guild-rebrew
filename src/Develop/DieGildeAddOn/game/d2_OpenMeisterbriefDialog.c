@@ -1,13 +1,13 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-typedef struct
-{
+/* clang-format on */
+typedef struct {
 	char pad[0x21c];
 } Player;
 /* SIZE 0x21c */
 
-typedef struct
-{
+typedef struct {
 	unsigned char x0;
 	char pad1[0x222];
 	unsigned char lv[6];
@@ -15,11 +15,15 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+/* clang-format on */
 
 void* gm_FindBuildingOwner(unsigned char*);
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 
@@ -37,8 +41,8 @@ void d2_OpenMeisterbriefDialog(unsigned char* obj)
 	if (obj == 0 || gm_LocalPlayerSlot != *(unsigned short*) (obj + 0x27)) {
 		return;
 	}
-	me = &((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
-	t = &((Shop*)lpGebaeudePROT)[obj[0]];
+	me = &((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
+	t = &((Shop*) lpGebaeudePROT)[obj[0]];
 	x = gm_FindBuildingOwner(obj);
 	if (t->x0 == 5 || t->x0 == 9) {
 		mode = 0x40;

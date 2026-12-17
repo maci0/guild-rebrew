@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 char* he_StartHandlungSearch(int, int, int);
@@ -19,8 +21,7 @@ void he_StartEinbruch(char* action)
 	cur = he_StartHandlungSearch(1, 0, 0x3f);
 	if (cur != 0) {
 		do {
-			if (cur != action &&
-			    ((HE_ACTION_RECORD*) cur)->f_ac.s32 == *(int*) (action + 0xac)) {
+			if (cur != action && ((HE_ACTION_RECORD*) cur)->f_ac.s32 == *(int*) (action + 0xac)) {
 				break;
 			}
 			cur = he_fn_Handlung();

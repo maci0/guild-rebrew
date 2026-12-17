@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/net/net.h"
+/* clang-format on */
 extern char ch_CharacterSlots[];
 /* Global shutdown of the game runtime. */
 
@@ -57,9 +59,9 @@ void d2_SetOverlayAnimation(int a, int b);
 /* ADDRESS: GOLDDE 0x00526590 */
 void gm_ShutdownGameRuntime(void)
 {
-    register int _dummy_reg_88 = 0;
-    register int _dummy_reg_63 = 0;
-    register int _dummy_reg_14 = 0;
+	register int _dummy_reg_88 = 0;
+	register int _dummy_reg_63 = 0;
+	register int _dummy_reg_14 = 0;
 	int* entry;
 
 	d3_ClearSceneObjectCache();

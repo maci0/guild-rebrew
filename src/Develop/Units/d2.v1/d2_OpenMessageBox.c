@@ -1,5 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 int d2_LoadForm(int, int, const char*);
 void d2_CenterDialogWindows(int);
@@ -13,9 +14,11 @@ int d2_OpenMessageBox(int a, char flags)
 
 	if (flags & 0x10) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
-	} else if (flags & 0x20) {
+	}
+	else if (flags & 0x20) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
-	} else {
+	}
+	else {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	d2_CenterDialogWindows(h);

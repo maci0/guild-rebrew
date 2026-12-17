@@ -1,5 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -18,7 +20,6 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
-
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004833a0 */
@@ -29,7 +30,8 @@ void gm_UpdateWorkerArrival(Ent* entity)
 	int i;
 
 	found = 0;
-	if ((*(short*)&gm_GameTimeHour) != 7 && (*(short*)&gm_GameTimeHour) != 0xc && (*(short*)&gm_GameTimeHour) != 0x12) {
+	if ((*(short*) &gm_GameTimeHour) != 7 && (*(short*) &gm_GameTimeHour) != 0xc &&
+		(*(short*) &gm_GameTimeHour) != 0x12) {
 		entity->flags &= ~0x1000;
 		return;
 	}
@@ -38,9 +40,11 @@ void gm_UpdateWorkerArrival(Ent* entity)
 	}
 	entity->flags |= 0x1000;
 	for (i = 0; found == 0 && i < 768; i++) {
-		if (((Ent*)gm_EntitySlotTable)[i].id != 0xffff && ((Ent*)gm_EntitySlotTable)[i].home == entity->home && ((Ent*)gm_EntitySlotTable)[i].role == 0x1c && ((Ent*)gm_EntitySlotTable)[i].kind == 0x14
-		    && (((Ent*)gm_EntitySlotTable)[i].flags & 1) && ((Ent*)gm_EntitySlotTable)[i].job && *(int*) (((Ent*)gm_EntitySlotTable)[i].job + 0x2c) == *(int*) (((Ent*)gm_EntitySlotTable)[i].home + 1)) {
-			found = &((Ent*)gm_EntitySlotTable)[i];
+		if (((Ent*) gm_EntitySlotTable)[i].id != 0xffff && ((Ent*) gm_EntitySlotTable)[i].home == entity->home &&
+			((Ent*) gm_EntitySlotTable)[i].role == 0x1c && ((Ent*) gm_EntitySlotTable)[i].kind == 0x14 &&
+			(((Ent*) gm_EntitySlotTable)[i].flags & 1) && ((Ent*) gm_EntitySlotTable)[i].job &&
+			*(int*) (((Ent*) gm_EntitySlotTable)[i].job + 0x2c) == *(int*) (((Ent*) gm_EntitySlotTable)[i].home + 1)) {
+			found = &((Ent*) gm_EntitySlotTable)[i];
 		}
 	}
 	if (found && gm_RandomFloat01() > 0.75f) {

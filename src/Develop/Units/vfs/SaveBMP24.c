@@ -1,18 +1,20 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 
 #include "Develop/Units/vfs/vfs.h"
-
+/* clang-format on */
 
 /* Inferred helper name; original operand-homed assembly is documented in
  * docs/msvc6-allocator.md and the target-scoped source evidence. */
-static __inline void fill0(char* dst, int size)
+__inline static void fill0(char* dst, int size)
 {
 	char* d;
 	int n;
 
 	n = size;
 	d = dst;
+	/* clang-format off */
 	__asm {
 		mov edi, d
 		mov ebx, n
@@ -30,6 +32,7 @@ static __inline void fill0(char* dst, int size)
 		add ecx, ebx
 		rep stosb
 	}
+	/* clang-format on */
 }
 
 /* ADDRESS: GOLDTL 0x00401ed0 */

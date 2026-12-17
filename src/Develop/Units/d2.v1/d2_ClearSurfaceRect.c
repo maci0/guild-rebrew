@@ -15,7 +15,6 @@ typedef struct {
 int d2_LockSurface(Surf*);
 void d2_UnlockSurface(Surf*);
 
-
 /* ADDRESS: GOLDTL 0x004772e0 */
 /* ADDRESS: GOLDDE 0x004690b0 */
 void d2_ClearSurfaceRect(int x, int y, int w, int h, Surf* s)
@@ -34,18 +33,21 @@ void d2_ClearSurfaceRect(int x, int y, int w, int h, Surf* s)
 		for (i = 0; i < h; i++) {
 			memset(s->bits + ((y + i) * s->pitch + x) * 2, 0, w * 2);
 		}
-	} else if (s->bpp == 0x20) {
+	}
+	else if (s->bpp == 0x20) {
 		for (i = 0; i < h; i++) {
 			memset(s->bits + ((y + i) * s->pitch + x) * 4, 0, w * 4);
 		}
-	} else if (s->bpp == 0x18) {
+	}
+	else if (s->bpp == 0x18) {
 		for (i = 0; i < h; i++) {
 			memset(s->bits + ((y + i) * s->pitch + x) * 3, 0, w * 3);
 		}
 	}
 	if (locked) {
 		d2_LockSurface(s);
-	} else {
+	}
+	else {
 		d2_UnlockSurface(s);
 	}
 }

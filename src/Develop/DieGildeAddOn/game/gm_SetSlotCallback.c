@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char data[0x5c];
 	int active;
 	int x60;
@@ -7,8 +6,7 @@ typedef struct
 } Sub68;
 /* SIZE 0x68 */
 
-typedef struct
-{
+typedef struct {
 	int id;
 	int flags;
 	float s[3];
@@ -21,13 +19,14 @@ typedef struct
 } Slot170;
 /* SIZE 0x170 */
 
-typedef struct
-{
+typedef struct {
 	char b[0x38];
 } Set;
 /* SIZE 0x38 */
 
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set gm_CannonTowerSlotStates[8];
 
@@ -49,8 +48,9 @@ void gm_SetSlotCallback(int id, void* fn, void* ctx)
 	if (fn != 0) {
 		slot->fn = fn;
 		slot->ctx = ctx;
-	} else {
+	}
+	else {
 		slot->fn = (void*) gm_NotifyDomizilCallback;
-		slot->ctx = &gm_CannonTowerSlotStates[slot - ((Slot170*)gm_CannonTowers)];
+		slot->ctx = &gm_CannonTowerSlotStates[slot - ((Slot170*) gm_CannonTowers)];
 	}
 }

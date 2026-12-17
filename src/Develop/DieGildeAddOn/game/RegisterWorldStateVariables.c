@@ -2,7 +2,6 @@ extern char str_GILDE_SEASON[13];
 extern char str_GILDE_DISASTER[15];
 extern char str_GILDE_DAYTIME[14];
 
-
 void evt_RegisterVariable(char*, void*, int);
 
 void RegisterWorldStateVariables(void)

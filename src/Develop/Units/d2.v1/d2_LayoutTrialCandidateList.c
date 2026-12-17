@@ -1,11 +1,12 @@
+/* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	unsigned short* x0;
 	char pad4[0xc];
 	int x10;
@@ -39,7 +40,7 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialogId, formId, altFormId);
-	half = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width / 2;
+	half = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width / 2;
 	io_FormatTextBuffer(buf, (int) s_6a9680, *items[0].x0);
 	d2_ShowCenteredText((int) buf, half, 8, half * 2, 0x55);
 	d2_ShowCenteredText(g_14aad98, half, 0x20, half * 2, 0x55);
@@ -52,7 +53,7 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 		d2_CreateRightAlignedText(g_14aad9c[items[i].x2c], 0x14a, i * 0x70 + 0x52 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(n, items);
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
-	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
+	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
 	return 1;
 }

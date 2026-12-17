@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004a2d50 */
 int gm_HasMinOwnedEntityPercent(char* entity, char* spec)
@@ -12,11 +14,13 @@ int gm_HasMinOwnedEntityPercent(char* entity, char* spec)
 	for (i = 0; i < 0x300; i++) {
 		if ((unsigned char) gm_EntityIdField[i * 0x21c - 2] < 10) {
 			total++;
-			if (gm_EntityIdField[i * 0x21c + 8] == entity[0xc])
+			if (gm_EntityIdField[i * 0x21c + 8] == entity[0xc]) {
 				match++;
+			}
 		}
 	}
-	if ((float) match / total * flt_100_0 >= *(int*) (spec + 0x14))
+	if ((float) match / total * flt_100_0 >= *(int*) (spec + 0x14)) {
 		return 1;
+	}
 	return 0;
 }

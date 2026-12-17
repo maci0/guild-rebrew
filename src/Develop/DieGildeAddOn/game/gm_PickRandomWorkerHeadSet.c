@@ -1,10 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/head_set.h"
-
-
+/* clang-format on */
 
 /* SIZE 0x44 */
-
-
 
 unsigned short gm_RandomMod(unsigned short n);
 
@@ -23,5 +21,8 @@ HEAD_SET* gm_PickRandomWorkerHeadSet(void)
 	return 0;
 }
 unsigned char _dpad_693224[4] = {
-    0x00, 0x00, 0x00, 0x00,
+	0x00,
+	0x00,
+	0x00,
+	0x00,
 };

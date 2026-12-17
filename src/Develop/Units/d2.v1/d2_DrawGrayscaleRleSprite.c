@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #if !defined(REBREW_GOLD)
 extern double dbl_0_59;
 #endif
@@ -33,7 +35,6 @@ unsigned int d3_PackSurfaceRgb(unsigned int, unsigned int, unsigned int);
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 short d2_PackColorForPixelFormat(int, int, int);
 #endif
-
 
 /* ADDRESS: GOLD 0x0047b8f0 */
 /* ADDRESS: GOLDTL 0x00478d50 */

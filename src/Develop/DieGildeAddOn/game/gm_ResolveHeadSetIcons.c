@@ -1,11 +1,14 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+/* clang-format on */
 
 /* SIZE 0x44 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/head_set.h"
+/* clang-format on */
 extern char str_s_HEAD_i_ICON_bmp[19];
 extern char str_s_HEAD_i_s_ICON_bmp[22];
-
 
 /* ADDRESS: GOLDTL 0x004fdd70 */
 /* ADDRESS: GOLDDE 0x004e97f0 */
@@ -51,7 +54,6 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 				goto next;
 			}
 		}
-	next:
-		;
+	next:;
 	}
 }

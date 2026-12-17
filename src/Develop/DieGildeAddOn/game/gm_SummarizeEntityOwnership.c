@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+/* clang-format on */
 typedef struct {
 	int a;
 	int n;
@@ -17,21 +19,26 @@ void gm_SummarizeEntityOwnership(unsigned short* key, int kind, stat12* out)
 	int total;
 
 	match = 0;
-	if (kind != 0)
+	if (kind != 0) {
 		e = gm_StartFilteredEntitySearch(1, 5, kind);
-	else
+	}
+	else {
 		e = gm_StartFilteredEntitySearch(1, 6);
+	}
 	total = 0;
 	while (e != 0) {
-		if (e->slot_index.u16 == *key)
+		if (e->slot_index.u16 == *key) {
 			match++;
+		}
 		e = gm_FindNextFilteredEntity();
 		total++;
 	}
 	out->a = match;
 	out->n = total;
-	if (total > 0)
+	if (total > 0) {
 		out->f = (float) match / total;
-	else
+	}
+	else {
 		out->f = 0;
+	}
 }

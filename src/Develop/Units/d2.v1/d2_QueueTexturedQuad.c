@@ -1,5 +1,7 @@
 /* SIZE 0x10 */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 typedef struct {
 	int left;
 	int top;
@@ -7,7 +9,9 @@ typedef struct {
 	int bottom;
 } Rect47bf;
 
+/* clang-format off */
 #include "Develop/Units/d2.v1/render_quad.h"
+/* clang-format on */
 
 void d2_FlushQueuedQuads(int a, int b, int c);
 int d2_BuildQuadVertices(int x, int y, int w, int h, RENDER_QUAD* q);
@@ -38,7 +42,8 @@ RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf*
 	if (src == 0) {
 		rw = w;
 		rh = h;
-	} else {
+	}
+	else {
 		rw = src->right - src->left;
 		rh = src->bottom - src->top;
 	}

@@ -1,5 +1,7 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -26,8 +28,10 @@ struct result {
 	struct rec44 rec;
 };
 
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+/* clang-format on */
 extern int g_14b5650;
 extern int g_14b5654;
 
@@ -67,7 +71,7 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 	out->f10 = **(int**) (s + 0x2c + *(int*) (s + 0x88) * 0xc);
 	p = *(struct rec44**) (s + 0x2c + *(int*) (s + 0x88) * 0xc);
 	out->rec = *p;
-	if ((((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].flags & 8) != 0) {
+	if ((((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags & 8) != 0) {
 		d2_ShowGreenMessageBox(g_14b5650, g_14b5654, 0);
 		return 0;
 	}
@@ -87,17 +91,22 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;
-			} else {
+			}
+			else {
 				if (d2_CurrentElementId == b4) {
-					k = d2_CheckActionBlocker(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 4);
-				} else if (d2_CurrentElementId == b6) {
-					k = d2_CheckActionBlocker(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 6) * 2;
-				} else if (d2_CurrentElementId == b8) {
-					k = d2_CheckActionBlocker(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 8) * 3;
-				} else {
+					k = d2_CheckActionBlocker(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 4);
+				}
+				else if (d2_CurrentElementId == b6) {
+					k = d2_CheckActionBlocker(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 6) * 2;
+				}
+				else if (d2_CurrentElementId == b8) {
+					k = d2_CheckActionBlocker(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 8) * 3;
+				}
+				else {
 					continue;
 				}
 				if (k != 0) {

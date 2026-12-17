@@ -1,7 +1,9 @@
+/* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_capacity.h"
+/* clang-format on */
 #pragma intrinsic(memset)
-extern void * d2_DirtyRects;
+extern void* d2_DirtyRects;
 
 struct D2_DIRTY_OWNER {
 	char pad0[0x190];

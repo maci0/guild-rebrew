@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern float gm_CityPopulationSlope, gm_LastCityPopTime[];
 void gm_CollectOccupancyStats(void*);
 void* memcpy(void* dst, const void* src, unsigned int n);
@@ -37,7 +39,8 @@ void gm_UpdateEconomyStats(void)
 	if (gm_CityPopulation == 0.0f) {
 		gm_TargetCityPopulation = buf.f14;
 		gm_CityPopulation = (buf.f14 * 0.95);
-	} else {
+	}
+	else {
 		gm_TargetCityPopulation = gm_TargetCityPopulation + (buf.f14 - gm_TargetCityPopulation) * 0.5f;
 	}
 	((ECON_STATS*) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;

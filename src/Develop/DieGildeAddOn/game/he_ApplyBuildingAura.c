@@ -1,6 +1,8 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+/* clang-format on */
 /* SIZE 0x58 */
 typedef struct {
 	char pad0[0x4c];
@@ -42,7 +44,9 @@ typedef struct {
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_CityEntity;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+/* clang-format on */
 extern char str_empty[];
 
 int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
@@ -58,14 +62,14 @@ typedef struct {
 	float w;
 } Vec57aa;
 
-static __inline void v3set(Vec57aa* d, float x, float y, float z)
+__inline static void v3set(Vec57aa* d, float x, float y, float z)
 {
 	d->x = x;
 	d->y = y;
 	d->z = z;
 }
 
-static __inline float v3len(Vec57aa* v)
+__inline static float v3len(Vec57aa* v)
 {
 	float l;
 
@@ -90,7 +94,7 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 	Pos57aa* bp;
 	unsigned int lo;
 	unsigned int hi;
-	BUILDING_PROTOTYPE * o;
+	BUILDING_PROTOTYPE* o;
 	int role;
 	int v;
 	int j;
@@ -101,23 +105,26 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 	}
 	if (mode == 2) {
 		range = 1500.0f;
-	} else if (mode == 1) {
+	}
+	else if (mode == 1) {
 		range = 800.0f;
-	} else {
+	}
+	else {
 		range = 400.0f;
 	}
 	v3set(&p, self->pos->x, self->pos->y, self->pos->z);
 	for (i = 0; i < 0x100; i++) {
 		lo = 0;
-		b = &((Bld57aa*)lpGebaeudeINST)[i];
-		o = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[b->office];
+		b = &((Bld57aa*) lpGebaeudeINST)[i];
+		o = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[b->office];
 		hi = 0;
 		if (o->category > 0x1f) {
 			hi = 1 << (o->category - 0x20);
-		} else {
+		}
+		else {
 			lo = 1 << o->category;
 		}
-		if (b->owner == 0xffff || b->owner == *((unsigned short*)gm_CityEntity)) {
+		if (b->owner == 0xffff || b->owner == *((unsigned short*) gm_CityEntity)) {
 			continue;
 		}
 		bp = b->pos;
@@ -131,22 +138,25 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 		dv.x = p.x - q.x;
 		dv.y = p.y - q.y;
 		dv.z = p.z - q.z;
-		house = ((Unit57aa*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[b->owner]);
+		house = ((Unit57aa*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[b->owner]);
 		if ((d = v3len(&dv)) > range) {
 			continue;
 		}
 		for (j = 0; j < 768; j++) {
-			u = ((Unit57aa*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[j]);
+			u = ((Unit57aa*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j]);
 			if (u->id == 0xffff || u->type >= 10 || (u->owner & 3) != side) {
 				continue;
 			}
 			if (u->home != 0 && u->home == b) {
 				role = 3;
-			} else if (u->work != 0 && u->work == b) {
+			}
+			else if (u->work != 0 && u->work == b) {
 				role = 2;
-			} else if (house == u) {
+			}
+			else if (house == u) {
 				role = 1;
-			} else {
+			}
+			else {
 				continue;
 			}
 			v = he_InflictAffliction((ENTITY_SLOT*) u, (1.0f - d / range) * 0.5f + 0.25f, who, (float*) &tmp);
@@ -155,7 +165,8 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 			}
 			if (role == 3) {
 				he_ResolveAccidentOutcome(0, u, house, b, v, tmp);
-			} else if (role == 1 && (u->type == 6 || u->type == 7)) {
+			}
+			else if (role == 1 && (u->type == 6 || u->type == 7)) {
 				io_FormatTextBuffer(buf, 0x163c, v + 0x1632);
 				he_PostEntityMessage(u->owner, -1, buf, 0, 0x5f7, str_empty);
 			}

@@ -1,5 +1,7 @@
 extern int cut_SkipMode;
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern char io_LastKeyScancode;
 
 int main_RunFrameLoop(int, int);
@@ -11,18 +13,22 @@ void evt_WaitAndCancelScript(int id)
 {
 	int r;
 
-	if (cut_SkipMode != 0)
+	if (cut_SkipMode != 0) {
 		return;
+	}
 	if (main_RunFrameLoop(0, 0x7d6c6) != 0) {
 		do {
-			if (io_RightButtonReleased != 0 || io_LastKeyScancode != 0)
+			if (io_RightButtonReleased != 0 || io_LastKeyScancode != 0) {
 				break;
-			if (evt_FindScriptById(id) == 0)
+			}
+			if (evt_FindScriptById(id) == 0) {
 				return;
+			}
 		} while (main_RunFrameLoop(0, 0x7d6c6) != 0);
 	}
 	r = evt_FindScriptById(id);
-	if (r != 0)
+	if (r != 0) {
 		evt_RequestScriptExit(r);
+	}
 	io_ClearInputState();
 }

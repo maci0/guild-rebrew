@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "octree.h"
+/* clang-format on */
 
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
@@ -26,7 +28,8 @@ void d3_ReduceOctreeColors(unsigned int limit)
 		if (d3_OctreeLevels[lvl1][i8].count != 0) {
 			d3_OctreeHeap[1] = d3_OctreeHeap[d3_OctreeHeapSize];
 			d3_OctreeHeapSize--;
-		} else {
+		}
+		else {
 			d3_OctreeHeap[1].lvl = lvl1;
 			d3_OctreeHeap[1].idx = (idx >> 3);
 		}

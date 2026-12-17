@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format on */
 
 /* SIZE 0x21c */
 struct s_7f4ca0 {
@@ -18,7 +19,6 @@ struct s_7f4ca0 {
 	char pad5[0x6a];
 };
 
-
 int gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
 
 void cm_AppendPacketFieldValue(int, int, int, char*);
@@ -33,7 +33,9 @@ void gm_ApplyHourlyEntityUpdates(void)
 	char flag_val;
 
 	i = 0;
-	for (cursor = &((struct s_7f4ca0*)gm_EntitySlotTable)[0].kind; (int) cursor < (int) &((struct s_7f4ca0*)gm_EntitySlotTable)[768].kind; cursor += sizeof(struct s_7f4ca0)) {
+	for (cursor = &((struct s_7f4ca0*) gm_EntitySlotTable)[0].kind;
+		 (int) cursor < (int) &((struct s_7f4ca0*) gm_EntitySlotTable)[768].kind;
+		 cursor += sizeof(struct s_7f4ca0)) {
 		rec = (struct s_7f4ca0*) (cursor - 2);
 		if (rec->id != 0xffff) {
 			if (rec->b164 != 0 || rec->b165 != 0) {

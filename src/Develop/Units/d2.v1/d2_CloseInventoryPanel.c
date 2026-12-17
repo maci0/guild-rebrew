@@ -1,8 +1,9 @@
+/* clang-format off */
 #include "Develop/client_types.h"
+/* clang-format on */
 extern int d2_InventoryPanelWindowId;
 
 /* d2_CloseInventoryPanel -- ResetDisplayCounters(); d2_CloseWindow([0x6abb00]); [0x6abb00]=-1. */
-
 
 int d2_CloseWindow(int);
 

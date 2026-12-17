@@ -1,4 +1,6 @@
+/* clang-format off */
 #include "octree.h"
+/* clang-format on */
 
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
@@ -39,9 +41,12 @@ int d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
 			d3_OctreeHeap[d3_OctreeHeapSize].lvl = 5;
 			d3_OctreeHeap[d3_OctreeHeapSize].idx = i;
 			d3_OctreeLevels[5][i].key = c;
-			d3_OctreeLevels[5][i].r = ((((((i >> 2) & 0x1000 | i & 0x800) >> 2 | i & 0x100) >> 2 | i & 0x20) >> 1 | (i & 4) * 2) + 4) * c;
-			d3_OctreeLevels[5][i].g = (((((i >> 2) & 0x800 | i & 0x400) >> 2 | i & 0x80) >> 2 | (i & 2) << 2 | i & 0x10) + 4) * c;
-			d3_OctreeLevels[5][i].b = (((((i >> 2) & 0x400 | i & 0x200) >> 2 | i & 0x40) >> 1 | ((i & 1) << 2 | i & 8) * 2) + 4) * c;
+			d3_OctreeLevels[5][i].r =
+				((((((i >> 2) & 0x1000 | i & 0x800) >> 2 | i & 0x100) >> 2 | i & 0x20) >> 1 | (i & 4) * 2) + 4) * c;
+			d3_OctreeLevels[5][i].g =
+				(((((i >> 2) & 0x800 | i & 0x400) >> 2 | i & 0x80) >> 2 | (i & 2) << 2 | i & 0x10) + 4) * c;
+			d3_OctreeLevels[5][i].b =
+				(((((i >> 2) & 0x400 | i & 0x200) >> 2 | i & 0x40) >> 1 | ((i & 1) << 2 | i & 8) * 2) + 4) * c;
 			idx = i;
 			for (pp = d3_OctreeLevels + 4; (int) pp >= (int) d3_OctreeLevels; pp--) {
 				bit = idx & 7;

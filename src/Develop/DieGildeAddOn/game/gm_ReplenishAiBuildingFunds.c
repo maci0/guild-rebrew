@@ -1,10 +1,12 @@
 /* SIZE 0x21c */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 int gm_AccumulateTyped2(ENTITY_RECORD*);
@@ -21,21 +23,36 @@ void gm_ReplenishPersonFunds(void)
 	int funds;
 
 	cmd_handle = -1;
-	if ((*(int*)&gm_GameTime) % ((*(int*)&gm_GameTime) / 10 + 1) == 0) {
+	if ((*(int*) &gm_GameTime) % ((*(int*) &gm_GameTime) / 10 + 1) == 0) {
 		limit = (gm_DifficultyLevel * 5 + 20) * 1600;
 		batch_count = 0;
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 5) {
-				funds = gm_AccumulateTyped2(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]));
+			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 5) {
+				funds = gm_AccumulateTyped2(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]));
 				if (funds < limit) {
-					cmd_handle = cm_RequestMoveCredits(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -1, (*(char*)&gm_ActiveTownIndex), limit - funds);
+					cmd_handle = cm_RequestMoveCredits(
+						((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id,
+						-1,
+						(*(char*) &gm_ActiveTownIndex),
+						limit - funds
+					);
 					batch_count++;
 				}
-			} else if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 4
-				|| (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 2 && (*(int*)&gm_GameTime) % 4 == (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id & 3))) {
-				funds = gm_AccumulateTyped2(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]));
+			}
+			else if (
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 4 ||
+				(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type == 2 &&
+				 (*(int*) &gm_GameTime) % 4 == (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id & 3))
+			) {
+				funds = gm_AccumulateTyped2(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]));
 				if (funds < limit) {
-					cmd_handle = cm_RequestMoveCredits(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -1, (*(char*)&gm_ActiveTownIndex), limit - funds);
+					cmd_handle = cm_RequestMoveCredits(
+						((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id,
+						-1,
+						(*(char*) &gm_ActiveTownIndex),
+						limit - funds
+					);
 					batch_count++;
 				}
 			}

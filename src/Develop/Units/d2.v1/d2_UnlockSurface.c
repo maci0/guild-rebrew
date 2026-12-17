@@ -22,19 +22,20 @@ typedef struct {
 	int f3c;
 } d2_UnlockSurface_obj;
 
-
 /* ADDRESS: GOLDTL 0x00476060 */
 /* ADDRESS: GOLDDE 0x00468410 */
 int d2_UnlockSurface(d2_UnlockSurface_obj* o)
 {
-	if (o->f3c == 0)
+	if (o->f3c == 0) {
 		return 0;
+	}
 	if (o->f20 != 0) {
 		o->f20->vtbl->f44(o->f20, 0);
 		o->f1c = 0;
 		o->fc = 0;
 		o->f10 = 0;
-	} else if (o->f24 != 0) {
+	}
+	else if (o->f24 != 0) {
 		o->f24->vtbl->f28(o->f24);
 		o->f1c = 0;
 		o->fc = 0;

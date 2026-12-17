@@ -1,6 +1,7 @@
+/* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 /* ch_ValidateAllCharacterAllocations -- drop every entry of a pointer table. */
-
 
 /* ADDRESS: GOLDTL 0x004e7390 */
 void ch_ValidateAllCharacterAllocations(void)

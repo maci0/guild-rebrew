@@ -62,8 +62,10 @@ void he_RunMarktSupervisor();
 void he_RunEntfuehren();
 void he_InitAction0x3d();
 void he_RunEntfuehrungHostage();
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+/* clang-format on */
 void he_StartEinbruch();
 void he_RunEinbruch();
 void he_InitGebSpionage();
@@ -95,7 +97,7 @@ extern char s_6a6ed8[];
 extern char s_6a6ed0[];
 
 unsigned int he_RegisterHandler(int, unsigned int, unsigned int);
-unsigned int he_RegisterActionMeta(unsigned int, char *, unsigned int, unsigned int, unsigned int);
+unsigned int he_RegisterActionMeta(unsigned int, char*, unsigned int, unsigned int, unsigned int);
 void gm_GenerateShuffledIndices(unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x00570960 */
