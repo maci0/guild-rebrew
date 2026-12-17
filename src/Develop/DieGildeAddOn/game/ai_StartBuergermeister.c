@@ -81,7 +81,7 @@ int ai_StartBuergermeister(
 			}
 		}
 	}
-	if (buf[3] <= (*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) {
+	if (buf[3] > (*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) {
 		if (vals[0] != 0 && ptrs[0] != 0) {
 			e = (unsigned char*) ptrs[0];
 			*(unsigned char*) primary_order = 4;
