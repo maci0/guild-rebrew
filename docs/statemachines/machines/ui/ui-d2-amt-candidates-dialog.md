@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-amt-candidates-dialog.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Amt (office) chamber overview menu](ui-d2-amt-chamber-menu.md)
 
-Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the middle button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.
+Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-amt-candidates-dialog)
 
@@ -26,8 +26,8 @@ stateDiagram-v2
     s1 --> s4: [!((office ＞ 0 && office ＜ 7) || office == 8 || …]
     s1 --> s4: [candidate_count == 0]
     s1 --> s2
-    s2 --> s1: middle-hold [!has_selection && candidate_valid]
-    s2 --> s1: middle-release [has_selection]
+    s2 --> s1: right-hold [!has_selection && candidate_valid]
+    s2 --> s1: right-release [has_selection]
     s2 --> s3: info-click
     s3 --> s1: info-closed
     s2 --> s1: other-click
@@ -54,8 +54,8 @@ stateDiagram-v2
 | 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:117` |
 | 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:120` |
 | 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `gm_GetEntityHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `d2_RunAmtCandidatesDialog.c:222` |
-| 4 | Grid shown | middle-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the middle button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:238` |
-| 5 | Grid shown | middle-release | `has_selection` | Rebuild the grid | The player lets go of the middle button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:252` |
+| 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:238` |
+| 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:252` |
 | 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog.c:266` |
 | 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog.c:277` |
 | 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:277` |
@@ -68,8 +68,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunAmtCandidatesDialog(office) | Another part of the game calls this function, which starts the dialog or menu. |
 | `right-click` | Right mouse button released | io_RightButtonReleased is nonzero. |
-| `middle-hold` | Middle button held over a card | io_MiddleButtonHeld and d2_CurrentElementId is a card's selection element. |
-| `middle-release` | Middle button not held | Player input: middle button not held. |
+| `right-hold` | Right button held over a card | io_MiddleButtonHeld (0x14ce8e8, set by a right button hold longer than 0x0f ticks or a drag of more than 3 pixels) and d2_CurrentElementId is a card's selection element. |
+| `right-release` | Right button not held | Player input: right button not held. |
 | `info-click` | Info element pressed | io_LeftButtonPressed, a button action and d2_CurrentElementId is a card's info element. |
 | `other-click` | Other button action with left press | Player input: other button action with left press. |
 | `info-closed` | d2_ShowAmtInfo returns | The nested dialog ended and control is back in this loop. |
@@ -94,6 +94,6 @@ stateDiagram-v2
 ## Notes
 
 - Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (lines 129-185).
-- A middle hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).
+- A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).
 - GOLD (0x005c1650) centers with d2_CenterTopLevelWindows and frees the form with d2_FreeWindowSlot.
 - The two early returns in the rebuild step leave the loaded form alive.

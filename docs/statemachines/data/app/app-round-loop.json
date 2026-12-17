@@ -450,9 +450,5 @@
     "The loop that advances the clock to hour 0x17 has no bound in the code other than the hour field of the local time copy.",
     "The units of gm_AddTime arguments are not named in this file. The values 0x1e and 0x18 are copied from the code.",
     "main_RundenBeginn skips entities that are not locally simulated in a network game, and kind 7 slots in any network game."
-  ],
-  "findings": [
-    "The C source has the round end condition inverted. Native code at 0x5444e9 skips the round end when main_ExitGameLoopFlag is set and runs it when the flag is clear.",
-    "Native code calls sv_WaitForNetworkSync(0x24087) before gm_RunRoundUpdate when mode bit 0x04 is set (0x5446b1). The C source tests the opposite."
   ]
 }

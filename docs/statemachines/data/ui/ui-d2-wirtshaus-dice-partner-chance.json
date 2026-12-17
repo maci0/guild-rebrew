@@ -1,0 +1,237 @@
+{
+  "id": "ui-d2-wirtshaus-dice-partner-chance",
+  "title": "Wirtshaus dice partner chance",
+  "level": 4,
+  "parent": "ui-d2-wirtshaus-contact-menu",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). Every visit after 11:00 lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one. Nothing in the client or server code raises it, and a new dynasty record starts at 0.0, so the offer test never passes.",
+  "stateVar": "*(float*)(gm_GetEntityTableEntry(player) + 0x5c)",
+  "sources": [
+    {
+      "function": "d2_ShowWirtshausDialog",
+      "module": "GOLDTL",
+      "va": "0x005a1430",
+      "basis": "native"
+    },
+    {
+      "function": "gm_KillAllSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506cd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocClientSpieler",
+      "module": "GOLDTL",
+      "va": "0x0050a7e0",
+      "basis": "native"
+    },
+    {
+      "function": "ls_LoadDynamicEntities",
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "module": "GOLDTL",
+      "va": "0x00522ac0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "chance",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "The float at dynasty record +0x5c times 1000 (0.001 steps). It is the probability that a guest sits at the dice table. gm_KillAllSpieler clears every record to 0 and gm_AllocClientSpieler only sets +0x00 and +0x88 of a new record, so a new dynasty starts at 0."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "min": 0,
+      "max": 999,
+      "doc": "gm_RandomFloat01() times 1000, drawn once when the dialog opens."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 23,
+      "doc": "Game clock hour (word at 0x007f4c04). The offer and both decays need an hour above 11."
+    },
+    {
+      "name": "wealth",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "gm_CalcPersonWealth of the local player converted with gm_AmountToUnits for the active town. The offer needs at least 10000."
+    },
+    {
+      "name": "offered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the guest greets the player (text 0x1876) and the three answers rules (0x1877), play (0x1878) and rather not (0x1879) are listed; 0 when the dialog says the dice table is empty (0x1875)."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowWirtshausDialog()",
+      "doc": "The player clicks contact_WUERFELSPIEL in the tavern and the dice dialog opens."
+    },
+    {
+      "id": "new-game",
+      "label": "gm_KillAllSpieler",
+      "doc": "All characters and dynasty records are cleared before a game is set up."
+    },
+    {
+      "id": "load",
+      "label": "ls_LoadDynamicEntities",
+      "doc": "A savegame of version 0x10014 or later is loaded; the float is read back with the record."
+    }
+  ],
+  "initial": "decide",
+  "states": [
+    {
+      "id": "decide",
+      "label": "Dialog opened",
+      "doc": "The dice dialog shows its title (0x1874) and draws one random number to see whether a guest is at the table."
+    },
+    {
+      "id": "partner",
+      "label": "Guest offers a game",
+      "doc": "A guest greets the player and offers a game of 17; the player can ask for the rules, play or decline. The chance is cut so that the next guest is less likely."
+    },
+    {
+      "id": "empty",
+      "label": "Dice table empty",
+      "doc": "The dialog says the dice table is empty and the player can only leave."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "decide",
+      "to": "partner",
+      "event": "open",
+      "guard": "roll < chance && hour > 11 && wealth >= 10000",
+      "actions": [
+        "offered = 1",
+        "chance = chance * 66 / 100 - 100"
+      ],
+      "doc": "The random draw is below the chance, it is after 11:00 and the player has at least 10000: a guest offers a game. The chance becomes x * 0.66 - 0.1.",
+      "src": "0x005a14ef"
+    },
+    {
+      "from": "decide",
+      "to": "empty",
+      "event": "open",
+      "guard": "hour > 11",
+      "actions": [
+        "offered = 0",
+        "chance = chance * 66 / 100 - 20"
+      ],
+      "doc": "No guest after 11:00: the table is empty and the chance still drops to x * 0.66 - 0.02.",
+      "src": "0x005a15a6"
+    },
+    {
+      "from": "decide",
+      "to": "empty",
+      "event": "open",
+      "actions": [
+        "offered = 0"
+      ],
+      "doc": "Before noon the table is always empty and the chance is left alone.",
+      "src": "0x005a1597"
+    },
+    {
+      "from": "partner",
+      "to": "partner",
+      "event": "open",
+      "guard": "roll < chance && hour > 11 && wealth >= 10000",
+      "actions": [
+        "offered = 1",
+        "chance = chance * 66 / 100 - 100"
+      ],
+      "doc": "A later visit with another successful draw.",
+      "src": "0x005a14ef"
+    },
+    {
+      "from": "partner",
+      "to": "empty",
+      "event": "open",
+      "guard": "hour > 11",
+      "actions": [
+        "offered = 0",
+        "chance = chance * 66 / 100 - 20"
+      ],
+      "doc": "A later visit after 11:00 without a guest.",
+      "src": "0x005a15a6"
+    },
+    {
+      "from": "partner",
+      "to": "empty",
+      "event": "open",
+      "actions": [
+        "offered = 0"
+      ],
+      "doc": "A later visit before noon.",
+      "src": "0x005a1597"
+    },
+    {
+      "from": "empty",
+      "to": "partner",
+      "event": "open",
+      "guard": "roll < chance && hour > 11 && wealth >= 10000",
+      "actions": [
+        "offered = 1",
+        "chance = chance * 66 / 100 - 100"
+      ],
+      "doc": "A later visit with a successful draw. With the chance at 0 or below this never happens.",
+      "src": "0x005a14ef"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "open",
+      "guard": "hour > 11",
+      "actions": [
+        "chance = chance * 66 / 100 - 20"
+      ],
+      "doc": "Another empty visit after 11:00 lowers the chance further; it tends to -0.0588.",
+      "src": "0x005a15a6"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "open",
+      "doc": "Another visit before noon.",
+      "src": "0x005a1597"
+    },
+    {
+      "from": "*",
+      "to": "decide",
+      "event": "new-game",
+      "actions": [
+        "chance = 0",
+        "offered = 0"
+      ],
+      "doc": "A new game clears the dynasty records, so the chance of every dynasty starts at 0.",
+      "src": "spiel.c:4160"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "load",
+      "doc": "The saved chance replaces the current one (savegame version 0x10014 or later; older savegames keep the cleared value).",
+      "src": "loadsave.c:1920"
+    }
+  ],
+  "notes": [
+    "Readers and writers were searched in all GOLDTL functions: the 56 callers of gm_GetEntityTableEntry (0x00509570) were scanned for any float access at +0x5c, every float store to [reg + 0x5c] in the program was listed, and the absolute addresses 0x0085a0fc + n * 0xac (n = 0..15) were scanned. Only d2_ShowWirtshausDialog reads or writes the value; gm_KillAllSpieler clears it with the whole record, ls_SaveDynamicEntities (0x0051f170) writes it and ls_LoadDynamicEntities reads it. The 4 server.dll callers of its gm_GetEntityTableEntry (0x100184e0) do not touch +0x5c, and GOLD (0x0059830f) and GOLDDETL (0x0058636f) have the same four accesses only in d2_ShowWirtshausDialog.",
+    "Consequence of the code as read: with the chance starting at 0.0 and only ever decreasing, gm_RandomFloat01() < chance is never true, so the guest offer and the dice game behind it are unreachable from this dialog. Whether a running game ever holds a positive value (for example from an edited savegame) was not checked.",
+    "Constants read from GOLDTL data: 0.66 at 0x00664178, 0.1 at 0x00662a3c, 0.02 at 0x006628ac. The simulator uses integer thousandths, so its rounding differs slightly from the float arithmetic."
+  ]
+}

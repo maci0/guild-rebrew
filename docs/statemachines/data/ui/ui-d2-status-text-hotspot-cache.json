@@ -1,0 +1,158 @@
+{
+  "id": "ui-d2-status-text-hotspot-cache",
+  "title": "Interior hotspot status text slots",
+  "level": 4,
+  "parent": "app-sv-scene-hover",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.",
+  "stateVar": "d2_StatusTextObjectCache[i].obj",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/RegisterStatusText.c",
+      "function": "RegisterStatusText",
+      "module": "GOLDTL",
+      "va": "0x005338d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c",
+      "function": "d2_ClearStatusTextSlots",
+      "module": "GOLDTL",
+      "va": "0x005338a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSceneObjectCache.c",
+      "function": "d3_ClearSceneObjectCache",
+      "module": "GOLDTL",
+      "va": "0x00533880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawBuildingUpgradeLabels.c",
+      "function": "d2_DrawBuildingUpgradeLabels",
+      "module": "GOLDTL",
+      "va": "0x00532900",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "same_name",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The registered name equals the name stored in this slot."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 32 slots is empty (obj 0)."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindSceneObjectByName(name, 2) finds the object in the current scene."
+    },
+    {
+      "name": "pickable",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The object's pick mask: 1 lets the mouse hover and click it, 0 makes it inert."
+    }
+  ],
+  "events": [
+    {
+      "id": "register",
+      "label": "RegisterStatusText(name, text, cursor)",
+      "doc": "An interior menu declares a clickable object with its hover text and cursor shape."
+    },
+    {
+      "id": "clear",
+      "label": "d2_ClearStatusTextSlots()",
+      "doc": "The interior menu closes and every slot is emptied, with the pick mask reset."
+    },
+    {
+      "id": "clear-cache",
+      "label": "d3_ClearSceneObjectCache()",
+      "doc": "The scene is unloaded; the slots are zeroed without touching the objects."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "obj 0",
+      "value": "0",
+      "doc": "The slot binds nothing."
+    },
+    {
+      "id": "bound",
+      "label": "obj set",
+      "doc": "A scene object of the interior has a hover text and cursor. Hovering it shows the text; the text is also drawn as a label above the object while the object is visible."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "register",
+      "guard": "same_name",
+      "actions": [
+        "pickable = 1"
+      ],
+      "src": "RegisterStatusText.c:38",
+      "doc": "A name already registered is only made pickable again; its old text and cursor stay."
+    },
+    {
+      "from": "empty",
+      "to": "bound",
+      "event": "register",
+      "guard": "free_slot && found",
+      "actions": [
+        "pickable = 1"
+      ],
+      "calls": [
+        "d3_FindSceneObjectByName"
+      ],
+      "src": "RegisterStatusText.c:61",
+      "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "register",
+      "guard": "!free_slot || !found",
+      "src": "RegisterStatusText.c:49",
+      "doc": "With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0."
+    },
+    {
+      "from": "bound",
+      "to": "empty",
+      "event": "clear",
+      "actions": [
+        "pickable = 0"
+      ],
+      "src": "d2_ClearStatusTextSlots.c:27",
+      "doc": "Leaving the interior makes the object inert again and frees the slot."
+    },
+    {
+      "from": "bound",
+      "to": "empty",
+      "event": "clear-cache",
+      "src": "d3_ClearSceneObjectCache.c:25",
+      "doc": "The slot is emptied together with the scene; the object's pick mask is not reset."
+    }
+  ],
+  "notes": [
+    "RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_UpdateSceneHover copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.",
+    "d2_DrawBuildingUpgradeLabels draws the slot text only when the object field +0x1cc is nonzero or +0x218 is zero and the object has a screen rectangle; the GOLD build also marks the text rectangle dirty. The meaning of those two object fields is not established.",
+    "sv_UpdateSceneHover is SIZE_MISMATCH; its loop over the 32 slots was read from C only."
+  ]
+}

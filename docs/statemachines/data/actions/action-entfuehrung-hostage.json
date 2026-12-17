@@ -52,7 +52,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_FindBuildingOwner(building) is not 0 and bit 0 of its byte +0x1b4 is set."
+      "doc": "gm_FindBuildingOwner(building) is not 0 and bit 0 of its byte +0x1b4 is set (see character-script-flag)."
     },
     {
       "name": "ransom_demands",

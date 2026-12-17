@@ -94,6 +94,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290 and GOLDDETL 0x004da6d0 are NEAR_MATCHING and SERVERDE 0x1000b0d0 is RELOC. Unverified remainder: the client only blocks under #if !defined(REBREW_SERVER) (name copy from the tables at 0x14b5908 and 0x14b596c, init_SpawnBuildingCharacter, ch_AssignHeadIcon) were not checked against client disassembly.
+- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290 and GOLDDETL 0x004da6d0 are NEAR_MATCHING and SERVERDE 0x1000b0d0 is RELOC. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The SERVERDE build returns 0xffff for a wrong building type without the log call.
 - The skill factor is ((essence3 / 252) + 1) * 0.5.

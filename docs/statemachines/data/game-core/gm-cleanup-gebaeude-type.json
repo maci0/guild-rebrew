@@ -196,7 +196,7 @@
     }
   ],
   "notes": [
-    "The two slot fields compared in the unlink loop are g_entity_records[0] and [1] with a stride of 0x21c. They are taken to be the workplace pointer (+0x16c) and the home pointer (+0x170) of each slot. The base offset of g_entity_records inside the slot was not checked against the binary.",
+    "The two slot fields compared in the unlink loop are the workplace pointer (+0x16c) and the home pointer (+0x170) of each character slot. The server loop starts at 0x10035a0c and steps 0x21c up to 0x1009ae0c (SERVER 0x100172ae to 0x100172cb); g_slot_table is at 0x100358a0, so the base is slot +0x16c and [eax+4] is +0x170 (rebrew-data.toml entry SERVER.0x10035a0c).",
     "Object records unlinked here keep their type word, see the orphaned state of gm-objekt-lifecycle."
   ]
 }

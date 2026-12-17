@@ -151,7 +151,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free or unchanged.",
-      "src": "lobbycommands.c:355"
+      "src": "lobbycommands.c:356"
     },
     {
       "from": "keep-slot",
@@ -164,7 +164,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record with the old slot is stored and announced. The sender sees its colour jump back.",
-      "src": "lobbycommands.c:355"
+      "src": "lobbycommands.c:356"
     },
     {
       "from": "stored",

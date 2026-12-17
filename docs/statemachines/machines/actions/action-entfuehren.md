@@ -107,11 +107,11 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Entfuehren: create decision (kind 0x3c)](he-start-entfuehren.md): Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the building field +0x65 is occupied, or when the victim's byte +0x1b1 is set. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.
+- [Entfuehren: create decision (kind 0x3c)](he-start-entfuehren.md): Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.
 
 ## Notes
 
-- GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 is NEAR_MATCHING with the same size (2088 bytes); it was not disassembled.
+- GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 is NEAR_MATCHING with the same size (2088 bytes); its disassembly has the same instructions and jump table targets as GOLDTL, ignoring absolute addresses (the two calls to the float-to-integer helper go to that edition's copy, 0x00605618 instead of 0x0064d228). The machine holds for all three editions.
 - The header comment in he_RunEntfuehren.c that speaks of a trade window does not describe this code.
 - The queued kind 0x3d action is action-entfuehrung-hostage.
 - -2 is never written by this function or its start handler; the cancel event covers external writers of -1 and -2.

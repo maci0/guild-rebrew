@@ -52,11 +52,11 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No article pending | `0` | initial | The next noun is inserted bare. |  |
-| Table U, lower case | `1` | normal | The next noun gets an article from table U. From the letter this is probably the indefinite article (unbestimmt); the table contents are data and were not read. |  |
+| Table U, lower case | `1` | normal | The next noun gets the indefinite article from table U (text key _UNBESTIMMTER_ARTIKEL; English "a", plural "some"). |  |
 | Table U, capital | `2` | normal | As state 1, for the start of a sentence. |  |
-| Table B, lower case | `3` | normal | The next noun gets an article from table B, probably the definite article (bestimmt). |  |
+| Table B, lower case | `3` | normal | The next noun gets the definite article from table B (text key _BESTIMMTER_ARTIKEL; English "the"). |  |
 | Table B, capital | `4` | normal | As state 3, for the start of a sentence. |  |
-| Table E, lower case | `5` | normal | The next noun gets an article from table E. What kind of article table E holds is unknown. |  |
+| Table E, lower case | `5` | normal | The next noun gets the possessive pronoun from table E (text key _POSSESIVPRONOMEN_2TER_FALL_PLURAL, the formal second person; English "your"). |  |
 | Table E, capital | `6` | normal | As state 5, for the start of a sentence. |  |
 
 ## Transitions
@@ -103,7 +103,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `number` | input | int | 1 |  | Value of the last integer directive. |
 | `plural` | internal | bool | 0 |  | Local flag at [esp+0x28]: a number that is 0 or above 1 was printed since the last S or s noun. |
-| `table` | output | int | 0 | 0 = none, 1 = io_DirectivePrefixU, 2 = io_DirectivePrefixB, 3 = io_DirectivePrefixE | Article table used for the noun. |
+| `table` | output | int | 0 | 0 = none, 1 = io_DirectivePrefixU, indefinite article, 2 = io_DirectivePrefixB, definite article, 3 = io_DirectivePrefixE, possessive your | Article table used for the noun. |
 | `capital` | output | bool | 0 |  | The first letter of the result is made upper case (only when main_GetLanguage() is 0). |
 
 ## Sources
@@ -114,8 +114,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The six stores of the state value (1 to 6) and the comparisons against 2, 4 and 6 were confirmed in the GoldTL bytes (state at [esp+0x1c]). The rest of the noun handlers is taken from the C source of this SIZE_MISMATCH function and is unverified in detail.
+- The six stores of the state value (1 to 6) and the comparisons against 2, 4 and 6 were confirmed in the GoldTL bytes (state at [esp+0x1c]). For the noun handlers S, s (jump target 0x0051b02b) and G (0x0051c11c) the native calls agree in order with the C: io_SelectDelimitedString for the noun, then for each article table io_SelectDelimitedString, sprintf, io_CopyTrailingDigits and main_GetLanguage, and toupper for the capital forms. Constants and branches beyond the article state were not compared.
 - The store for U at 0x51bdef is written as [esp+0x28] because three arguments are already pushed; it is the same variable as [esp+0x1c] in the other five handlers.
 - In the C source the G handler clears the article state but not the plural flag; the S and s handlers clear both. The machine clears the flag for every article noun.
 - If digits stand directly before the article position they are moved between article and noun (io_CopyTrailingDigits).
-- In the S and s handlers the noun and the article are picked with io_SelectDelimitedString(text, digit, 4 or 8): 4 for s without the plural flag, 8 otherwise. That 4 means singular forms and 8 includes plural forms is inferred, not read from the text data. The G handler always uses 4.
+- In the S and s handlers the noun and the article are picked with io_SelectDelimitedString(text, digit, 4 or 8): 4 for s without the plural flag, 8 otherwise. io_SelectDelimitedString (GOLDTL 0x0042b2f0, EXACT) treats the text as a list of zero terminated strings: mode 4 returns string digit-1 and falls back to string 0 when it is empty; mode 8 returns string digit+3 and falls back to string 4 (string 6 if it is reached and not empty). So 4 reads the first four forms and 8 the next ones. The game's text data confirms the layout: each article and noun entry holds eight zero terminated forms, four singular cases then four plural cases (case 2 is the genitive, e.g. "of the", "of a"; nouns: "Storage Area" then "Storage Areas"). The article tables are views into the text entries (GOLDDETL defines in io_FormatTextBuffer.c:90, (address - txt_TextEntries) / 4): B = texts 0x38..0x3a, U = 0x3b..0x3d, E = 0x3e..0x40, one entry per noun gender kind. Only the English text data was available, where the three gender entries are identical. The G handler always uses 4.

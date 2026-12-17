@@ -47,9 +47,9 @@ stateDiagram-v2
 | 1 | Returned | run |  | AI or human? | The privilege of insult (Beleidigung) is invoked again. |  |  | `gm_RunDuelChallengeAction.c:38` |
 | 2 | AI or human? | automatic | `kind != 6 && kind != 7 && !target_found` | Returned | The AI opponent no longer exists; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` |  | `gm_RunDuelChallengeAction.c:52` |
 | 3 | AI or human? | automatic | `kind != 6 && kind != 7` | Returned | The AI challenger sends the challenge with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points. | `ret = 0x10`<br>returns `0x10` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` | `gm_RunDuelChallengeAction.c:74` |
-| 4 | AI or human? | automatic |  | Opponent picker open | A human challenger is shown the opponent picker. |  | `d2_OpenTargetPicker` | `gm_RunDuelChallengeAction.c:83` |
-| 5 | Opponent picker open | picker-closed | `picked_flag` | Returned | A challenge was issued in the dialog; 0x81 marks the privilege as used. | `ret = 0x81`<br>returns `0x81` |  | `gm_RunDuelChallengeAction.c:85` |
-| 6 | Opponent picker open | picker-closed |  | Returned | The player left without challenging anyone; the privilege stays available. | `ret = 2`<br>returns `2` |  | `gm_RunDuelChallengeAction.c:87` |
+| 4 | AI or human? | automatic |  | Opponent picker open | A human challenger is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm, sends the insult action 0x47 with two random insult texts and takes 2 action points. |  | `d2_OpenTargetPicker` `d2_ShowDuelChallengeDialog` | `gm_RunDuelChallengeAction.c:83` |
+| 5 | Opponent picker open | picker-closed | `picked_flag` | Returned | The picked person is already bound to a duel. The code returns 0x81, which makes the privilege panel rebuild its list. | `ret = 0x81`<br>returns `0x81` |  | `gm_RunDuelChallengeAction.c:85` |
+| 6 | Opponent picker open | picker-closed |  | Returned | Any other outcome, including a challenge sent from the dialog, returns 2: the privilege stays listed as usable. | `ret = 2`<br>returns `2` |  | `gm_RunDuelChallengeAction.c:87` |
 
 ## Events
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 6 | 6 = local player, 7 = other human player | Entity state byte +2: who controls the challenger. |
 | `target_found` | input | bool | 1 |  | AI: the opponent named at request + 0x214 exists. |
-| `picked_flag` | input | bool | 0 |  | Player: the picker returned a person whose +0x1c8 has flag 0x400, which the challenge dialog sets when a challenge was issued. |
+| `picked_flag` | input | bool | 0 |  | Player: the picker returned a person whose +0x1c8 has flag 0x400, the mark of a person bound to a duel. he_AcceptDuell and he_StartDuellCutscene set it on both duellists when a duel is agreed; he_DeclineDuell and he_RunDuellCutscene clear it. |
 | `ret` | output | int | 0 | 2 = no challenge, 16 = 0x10 AI sent, 96 = 0x60 target missing, 129 = 0x81 challenge placed | Return value. |
 
 ## Sources
@@ -72,8 +72,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`gm_RunDuelChallengeAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c) |
+| `d2_ShowDuelChallengeDialog` | C source | RELOC | GOLDTL `0x005d5d70` | [`d2_ShowDuelChallengeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowDuelChallengeDialog.c) |
 
 ## Notes
 
 - NEAR_MATCHING in GOLD and GOLDDETL, RELOC in GoldTL; the GoldTL body is the evidence.
-- That flag 0x400 of +0x1c8 is set by the challenge dialog is inferred from this test; the dialog was not read.
+- The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog.c, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell.c:19-20 and he_StartDuellCutscene.c:72-73 and 144-145, and cleared by he_DeclineDuell.c:43-44 and he_RunDuellCutscene.c:92-126.

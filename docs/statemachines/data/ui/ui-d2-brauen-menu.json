@@ -121,7 +121,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:33"
     },
     {
       "from": "menu",
@@ -132,7 +132,7 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu.c:145"
+      "src": "d2_RunBrauenMenu.c:47"
     },
     {
       "from": "menu",
@@ -143,7 +143,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu.c:148"
+      "src": "d2_RunBrauenMenu.c:50"
     },
     {
       "from": "menu",
@@ -154,7 +154,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu.c:151"
+      "src": "d2_RunBrauenMenu.c:53"
     },
     {
       "from": "menu",
@@ -165,7 +165,7 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu.c:154"
+      "src": "d2_RunBrauenMenu.c:56"
     },
     {
       "from": "menu",
@@ -176,49 +176,49 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunBrauenMenu.c:157"
+      "src": "d2_RunBrauenMenu.c:59"
     },
     {
       "from": "in-personalbuch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     },
     {
       "from": "in-lager",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     },
     {
       "from": "in-meisterbrief",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     },
     {
       "from": "in-produktion",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     },
     {
       "from": "in-transport",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunBrauenMenu.c:132"
+      "src": "d2_RunBrauenMenu.c:34"
     }
   ],
   "notes": [

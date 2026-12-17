@@ -87,7 +87,7 @@ export function machineMarkdown(m: Machine, all: Machine[], report: CoverageRepo
 export function sliceMarkdown(slice: string, list: Machine[], report: CoverageReport): string {
   const sc = report.slices.find((s) => s.slice === slice);
   const L = [`# ${slice}: state machines`, "", "Generated. Do not edit.", "", "[Atlas](../../README.md) · [Coverage](../../coverage.md)", ""];
-  if (sc) L.push(`${sc.machines} machines, ${sc.states} states, ${sc.transitions} transitions. ${sc.ruled} of ${sc.candidates} candidates ruled on.`, "");
+  if (sc) L.push(`${sc.machines} machines, ${sc.states} states, ${sc.transitions} transitions. ${sc.ruled} of ${sc.candidates} source files ruled on.`, "");
   const ids = new Set(list.map((m) => m.id));
   const kids = (id: string): Machine[] => list.filter((m) => m.parent === id).sort((a, b) => a.level - b.level || a.title.localeCompare(b.title));
   const walk = (m: Machine, depth: number): void => {
@@ -117,7 +117,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "",
     "![Atlas](svg/atlas.svg)",
     "",
-    `${report.machines} machines, ${report.states} states, ${report.transitions} transitions. ${report.ruled} of ${report.candidates} candidates ruled on (${report.pct.toFixed(1)}%).`,
+    `${report.machines} machines, ${report.states} states, ${report.transitions} transitions. ${report.ruled} of ${report.candidates} source files and native functions ruled on (${report.pct.toFixed(1)}%).`,
     "",
     "Each machine page has a rendered SVG, a Mermaid chart, and tables of states,",
     "transitions, events, variables and sources. The simulator runs the same",
@@ -144,7 +144,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "",
     "```sh",
     "cd tools/fsm-atlas && bun install --frozen-lockfile",
-    "bun run check    # definitions valid, every candidate file ruled on",
+    "bun run check    # definitions valid, every file ruled on",
     "bun run build    # Markdown, SVG, coverage and tools/fsm-atlas/dist/",
     "```",
     "",
@@ -179,7 +179,7 @@ export function atlasSvg(machines: Machine[], report: CoverageReport): string {
     `<rect width="${W}" height="${H}" rx="10" fill="${T.bg}"/>`,
     `<text class="k" x="32" y="36">Europa 1400 · The Guild Gold · recovered game logic</text>`,
     `<text class="t" x="32" y="72">State machine atlas</text>`,
-    `<text class="s" x="32" y="94">${report.machines} machines · ${report.states} states · ${report.transitions} transitions · ${report.pct.toFixed(1)}% of candidates ruled on</text>`,
+    `<text class="s" x="32" y="94">${report.machines} machines · ${report.states} states · ${report.transitions} transitions · ${report.pct.toFixed(1)}% of the code ruled on</text>`,
   ];
   slices.forEach((s, i) => {
     const x = 32 + (i % cols) * (cw + gap);

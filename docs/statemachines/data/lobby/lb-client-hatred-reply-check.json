@@ -197,7 +197,7 @@
   ],
   "notes": [
     "Addresses: GOLD 0x004f6f10, GOLDTL 0x004f9300, GOLDDETL 0x004e50e0, all RELOC. The name comes from the server function compiled from the same source position (lobbycommands.c:377-422, the #else branch) and is misleading.",
-    "When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (lobbycommands.c:387-389 and 413-415). The text was not looked up.",
+    "When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (lobbycommands.c:387-389 and 413-415). It is the privilege's list entry \"Generate hatred between 2 people\" (key _PA_UNIQUE_HASS_ERZEUGEN_LISTE), read from the game's text data, so the field holds the menu label of the privilege.",
     "Unverified: the caller, the meaning of the modes, of byte +0x166 == 0x18, of flags 0x100 and 0x200 and of the return codes. The machine records the branch structure only.",
     "The machine sits in the lobby slice because its source file is a lobby candidate. It likely belongs to the actions slice."
   ]

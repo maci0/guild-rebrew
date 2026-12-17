@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 272" width="1232" height="272" role="img" aria-labelledby="t d" data-machine="ui-d2-gildenkasse-dialog" data-body="0 74 1232 198">
-<title id="t">Gildenkasse (guild treasury) dialog</title><desc id="d">Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can withdraw money to himself.</desc>
+<title id="t">Gildenkasse (guild treasury) dialog</title><desc id="d">Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can pay money from his own purse into the treasury.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -59,13 +59,13 @@
 <g class="fa-edge" data-i="5">
 <path class="fa-line" d="M893.0,155.0 C922.0,157.0 936.5,157.0 951.7,157.0 C966.8,157.0 982.7,157.0 998.5,157.0 C1014.3,157.0 1030.2,157.0 1045.3,157.0 C1060.5,157.0 1075.0,157.0 1104.0,97.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M893.0,155.0 C922.0,157.0 936.5,157.0 951.7,157.0 C966.8,157.0 982.7,157.0 998.5,157.0 C1014.3,157.0 1030.2,157.0 1045.3,157.0 C1060.5,157.0 1075.0,157.0 1104.0,97.0"/>
 <rect class="fa-lbg" x="956.0" y="139.0" width="85" height="34" rx="4"/>
-<text class="fa-ev" x="998.5" y="153.0" text-anchor="middle">click-take</text>
+<text class="fa-ev" x="998.5" y="153.0" text-anchor="middle">click-pay</text>
 <text class="fa-gd" x="998.5" y="167.0" text-anchor="middle">[has_stock]</text>
 </g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M767.0,122.0 C767.0,112.0 782.8,109.0 798.5,109.0 C814.3,109.0 830.0,112.0 830.0,122.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M767.0,122.0 C767.0,112.0 782.8,109.0 798.5,109.0 C814.3,109.0 830.0,112.0 830.0,122.0"/>
-<rect class="fa-lbg" x="758.0" y="86.0" width="81" height="20" rx="4"/>
-<text class="fa-ev" x="798.5" y="100.0" text-anchor="middle">click-take</text>
+<rect class="fa-lbg" x="761.0" y="86.0" width="75" height="20" rx="4"/>
+<text class="fa-ev" x="798.5" y="100.0" text-anchor="middle">click-pay</text>
 </g>
 <g class="fa-edge" data-i="7">
 <path class="fa-line" d="M893.0,133.0 C922.0,80.0 936.5,80.0 954.1,80.0 C971.7,80.0 992.3,80.0 1018.2,80.0 C1044.0,80.0 1075.0,80.0 1104.0,80.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M893.0,133.0 C922.0,80.0 936.5,80.0 954.1,80.0 C971.7,80.0 992.3,80.0 1018.2,80.0 C1044.0,80.0 1075.0,80.0 1104.0,80.0"/>
@@ -85,7 +85,7 @@
 <rect x="518" y="24" width="142" height="44" rx="22"/>
 <text x="589" y="51" text-anchor="middle">Balance only</text>
 </g>
-<g class="fa-state" data-id="withdraw">
+<g class="fa-state" data-id="deposit">
 <rect x="704" y="122" width="189" height="44" rx="22"/>
 <text x="798.5" y="149" text-anchor="middle">Balance and slider</text>
 </g>

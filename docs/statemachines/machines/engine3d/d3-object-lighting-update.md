@@ -83,4 +83,4 @@ stateDiagram-v2
 ## Notes
 
 - GOLD only (Europa1400Gold.exe). The C body has status STUB in functions.tsv, so the stage order and guards were read from the bytes at 0x00453270; they agree with the C text.
-- The hardware and software colour loops were identified by their branch at 0x004533a3 and not checked instruction by instruction.
+- The hardware colour loop (0x004533a9 to 0x0045348b) and the software loop (0x0045348d to 0x004534ef) were compared with d3_UpdateObjectLighting.c lines 96 to 136 instruction by instruction and agree: the hardware loop scales R, G and B by 255 / max when the largest channel exceeds 255 (0x005eb784) and stores them in bytes +0x46, +0x45, +0x44 of the vertex; the software loop stores min(0xff, 0.3 R + 0.59 G + 0.11 B) (0x005ebb30, 0x005eb99c, 0x005ebb34) in byte +0x46; both copy +0x44 to +0x40.

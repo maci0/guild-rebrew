@@ -52,7 +52,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `hour` | input | int | 8 | 0..23 | gm_GameTimeHour, the current hour of the game day. |
-| `last_hour` | input | int | 8 | 0..23 | gm_LastGameTimeHour, the hour seen at the previous check. |
+| `last_hour` | input | int | 8 | 0..23 | gm_LastGameTimeHour (word at GoldTL 0x007e1f74), the hour of the game time last set by the host: the set-time system message and the savegame loaders copy the 14 byte game time into the snapshot at 0x007e1f70. |
 | `endless` | input | bool | 0 |  | Bit 0x80 of gm_ClientModeFlags. With it the clock never stops at hour 23. The mode it belongs to was not established. |
 | `speed` | input | int | 80 | 0..160 | io_OptGameSpeed, the game speed option. |
 
@@ -66,4 +66,4 @@ stateDiagram-v2
 
 - The function has no state of its own. The two states are the two outcomes of its test on the hour globals.
 - The file lists only the GoldDETL address; functions.tsv has GoldTL 0x00538060 and Gold 0x005315f0 with status RELOC.
-- Who updates gm_LastGameTimeHour was not read.
+- gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, command.c:5688-5707); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day.

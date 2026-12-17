@@ -39,7 +39,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ResampleHeightMapRegion.c",
     "verdict": "stateless",
-    "reason": "Resamples a rectangle of the height map into the floor vertex grid in one pass; pure function of its arguments and the map. SIZE_MISMATCH, judged from the branch structure of the C text; bytes not read."
+    "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to d3_EvalHermiteSpline."
   },
   {
     "file": "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c",
@@ -90,7 +90,7 @@
   {
     "file": "src/Develop/Units/d3/d3_SetupLeftEdgeStep.c",
     "verdict": "stateless",
-    "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge. The writes are scan conversion registers recomputed for every edge. SIZE_MISMATCH, judged from the C text."
+    "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge into the global scan conversion registers, recomputed for every edge. Native GOLDTL 0x00456400 checked: it writes only those registers."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetupRightEdgeStep.c",
@@ -178,7 +178,7 @@
   {
     "file": "src/Develop/Units/d3/d3_UnlockSurface.c",
     "verdict": "stateless",
-    "reason": "Calls the surface Unlock method; the file also holds a software line drawer. Neither keeps state between calls."
+    "reason": "d3_UnlockSurface calls the surface Unlock method; dd_DrawLine16 in the same file is a Bresenham line into the locked surface. Native GOLD 0x0041e760 checked: no global writes. Neither keeps state between calls."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateAllObjectLods.c",
@@ -327,7 +327,7 @@
   {
     "file": "src/Develop/Units/d3/d3_UpdateFloorLighting.c",
     "verdict": "stateless",
-    "reason": "Recomputes terrain vertex colours from the lights for a cell range in one pass. SIZE_MISMATCH (1814 bytes), judged from the branch structure of the C text; bytes not read."
+    "reason": "Rebuilds the whole floor light byte map and the vertex colours from the lights in one pass, only when floor render flag 2 is clear and the floor has a light mask. Native GOLDTL 0x0043ef20 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateFloorVisibility.c",

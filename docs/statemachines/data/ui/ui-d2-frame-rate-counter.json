@@ -1,0 +1,117 @@
+{
+  "id": "ui-d2-frame-rate-counter",
+  "title": "Rendered frame counter",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (0x77251c). The timer callback d2_FrameTimerCallback copies that count into 0x772520 and starts counting again from 0, so 0x772520 holds the number of frames drawn during the last timer period.",
+  "stateVar": "d2_RenderedFrameCounter",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FrameTimerCallback.c",
+      "function": "d2_FrameTimerCallback",
+      "module": "GOLDTL",
+      "va": "0x00470080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
+      "function": "d2_RenderAllElements",
+      "module": "GOLDTL",
+      "va": "0x0046a110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "d2_RenderedFrameCounter (0x77251c), frames drawn since the last timer tick."
+    },
+    {
+      "name": "last",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "0x772520, the frame count of the last completed timer period."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_RenderAllElements(...)",
+      "doc": "The 2D layer finished drawing one frame."
+    },
+    {
+      "id": "tick",
+      "label": "d2_FrameTimerCallback(timerId, msg, user, r1, r2)",
+      "doc": "A timer fires. The five argument __stdcall signature fits a multimedia timer callback; no timer is ever set up with it: the address 0x00470080 occurs nowhere in the GOLDTL image (no push, mov or data pointer), so in the shipped game this event never fires."
+    }
+  ],
+  "initial": "first-period",
+  "states": [
+    {
+      "id": "first-period",
+      "label": "First period",
+      "doc": "No tick has happened yet, so 0x772520 still holds its initial 0 while frames are counted."
+    },
+    {
+      "id": "counting",
+      "label": "Counting frames",
+      "doc": "At least one tick has published a count; each rendered frame raises the counter until the next tick takes it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "first-period",
+      "to": "first-period",
+      "event": "frame",
+      "actions": [
+        "count++"
+      ],
+      "src": "d2_RenderAllElements.c:985",
+      "doc": "One more frame was drawn."
+    },
+    {
+      "from": "first-period",
+      "to": "counting",
+      "event": "tick",
+      "actions": [
+        "last = count",
+        "count = 0"
+      ],
+      "src": "d2_FrameTimerCallback.c:6",
+      "doc": "The first period's count is published and the counter restarts."
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "frame",
+      "actions": [
+        "count++"
+      ],
+      "src": "d2_RenderAllElements.c:985",
+      "doc": "One more frame was drawn."
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "tick",
+      "actions": [
+        "last = count",
+        "count = 0"
+      ],
+      "src": "d2_FrameTimerCallback.c:6",
+      "doc": "The period's count is published and the counter restarts."
+    }
+  ],
+  "notes": [
+    "GOLDTL native has no reader of 0x772520: its only code reference is the store in d2_FrameTimerCallback (0x0047008f); the other byte match (0x006a2e4b) lies inside a format string in .rdata. 0x77251c is touched only by d2_RenderAllElements (increment at 0x0046ab9d..0x0046abb0) and the callback. Since the callback address is never referenced, the counter grows without being read or reset and 0x772520 stays 0; the tick transitions describe dead code.",
+    "The callback reads and clears the counter without a lock while the render thread may increment it; a frame drawn between the read and the clear is lost. No timer is installed in GOLDTL, so the race cannot happen in the shipped game."
+  ]
+}

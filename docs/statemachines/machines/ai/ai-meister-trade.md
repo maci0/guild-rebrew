@@ -27,7 +27,7 @@ stateDiagram-v2
     state "Mark store lanes" as s7
     state "Cart loop" as s8
     state "Check cart" as s9
-    state "Send kind 0x10 message" as s10
+    state "Send cart to repair (kind 0x10)" as s10
     state "Unload cart" as s11
     state "Route other store goods" as s12
     state "Load staged sell quantities" as s13
@@ -91,7 +91,7 @@ stateDiagram-v2
 | Mark store lanes |  | normal | For each resource request with (flags & 6) != 0 whose store object exists and has field +0x1c != 4, an attribute change sets it to 4. For home building categories 0x0b, 0x0c and 0x0d, each goods plan with (flags & 6) == 0 whose store object has field +0x1c != 0 gets it set to 0. |  |
 | Cart loop |  | normal | Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot). |  |
 | Check cart |  | choice | One cart of the query is examined: it must belong to this building, be in good condition and not be on a trip already. |  |
-| Send kind 0x10 message |  | normal | Message with type 0x10, time stamp plus 10 through gm_AddTime, +0x58 cart id, +0x64 = 5 and +0x5c = 100 minus cart byte +0x12. The loop then advances without the query resync. Entry: `msg_type = 0x10`. |  |
+| Send cart to repair (kind 0x10) |  | normal | The cart is sent for repair (HE_REPARATUR) and does not trade this time. The message carries the cart id at +0x58 and the missing condition 100 - cart byte +0x12 at +0x5c, is due 10 time units later (gm_AddTime) and has +0x64 = 5. The loop then advances without the query resync. Entry: `msg_type = 0x10`. |  |
 | Unload cart |  | normal | Every cart goods position is moved into the store or sold. | [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md) |
 | Route other store goods |  | normal | Store goods that appear in neither ai_ProductionGoodsPlans nor ai_ResourceRequests are loaded onto the cart as sale lines while fewer than 3 exist. A lane emptied this way is cleared with cm_RequestClearLagerslot. The pass runs over both collected lane sets. |  |
 | Load staged sell quantities |  | normal | Goods plans with a sell quantity (+0x44), then resource requests with a sell quantity (+0x18), are loaded onto free or matching cart lanes while fewer than 3 sale lines exist. A resource good without a city holder (gm_FindCityItemHolder == 0) is sold directly and its quantity zeroed. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
@@ -121,10 +121,10 @@ stateDiagram-v2
 | 11 | Cart loop | no-more-carts |  | Idle | The building has no more carts; the trade pass is over. | `ret = 1`<br>returns `1` |  | `0x0048a04a` |
 | 12 | Cart loop | next-cart |  | Check cart | The next cart is looked at with an empty message. | `msg_type = 0`<br>`msg_skip = 0` |  | `0x0048b205` |
 | 13 | Check cart | automatic | `!cart_for_this_building` | Cart loop | The cart belongs to another building of the owner and is left alone. |  |  | `0x0048a061` |
-| 14 | Check cart | automatic | `cart_byte12 < 0x21` | Send kind 0x10 message | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048a06b` |
+| 14 | Check cart | automatic | `cart_byte12 < 0x21` | Send cart to repair (kind 0x10) | The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading. |  |  | `0x0048a06b` |
 | 15 | Check cart | automatic | `unload_action_exists` | Cart loop | The cart already has a running trade trip for this building; it is left alone. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x0048a145` |
 | 16 | Check cart | automatic |  | Unload cart | The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows. | `msg_skip = active_trades > max_trades` | `he_CountActiveTradeActions` `ai_GetMaxActiveTradeActions` `gm_CalcEntityInventoryStats` | `0x0048a179` |
-| 17 | Send kind 0x10 message | automatic |  | Cart loop | The repair is ordered; the next cart follows. |  | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048a118` |
+| 17 | Send cart to repair (kind 0x10) | automatic |  | Cart loop | The repair is ordered; the next cart follows. |  | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048a118` |
 | 18 | Unload cart | automatic |  | Route other store goods | The cart is empty; it can be filled with goods to sell. |  |  | `0x0048a83f` |
 | 19 | Route other store goods | automatic |  | Load staged sell quantities | Goods the workshop neither makes nor needs are on the cart; next come the planned sales. |  | `cm_SendSellObjekt` `cm_RequestClearLagerslot` | `0x0048ac99` |
 | 20 | Load staged sell quantities | automatic |  | List purchases | The cart holds up to three goods to sell; next come the purchases. |  | `cm_SendSellObjekt` `gm_FindCityItemHolder` | `0x0048b006` |
@@ -162,7 +162,7 @@ stateDiagram-v2
 | `hour` | input | int | 7 | 0..23 | Low word of gm_GameTimeHour (0x7f4c04). |
 | `price_latch` | internal | bool | 0 |  | Bit 0x200 of the Meister entity field +0x1b4. Set while the hour is odd, cleared on an even hour. |
 | `cart_for_this_building` | input | bool | 1 |  | Cart field +0x1c equals the entity id of the Meister's home building. |
-| `cart_byte12` | input | int | 100 | 0..100 | Unsigned byte +0x12 of the cart object. Below 0x21 the cart gets a kind 0x10 message instead of trade. |
+| `cart_byte12` | input | int | 100 | 0..100 | Condition of the cart in percent (object byte +0x12, the value he_RunObjektReparatur raises). Below 0x21 the cart is sent to repair instead of trading. |
 | `unload_action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0xb, 3, building id) finds an action record whose field +0xac is this cart's entity id. |
 | `active_trades` | input | int | 0 | 0..64 | Result of he_CountActiveTradeActions. |
 | `max_trades` | input | int | 5 | 5..16 | Result of ai_GetMaxActiveTradeActions. |
@@ -199,17 +199,11 @@ stateDiagram-v2
 - [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md): Decides what happens to one goods position of a returned trade cart. Goods the building uses as a resource go into a store lane that already holds them, else into an empty lane, else into a lane freed by selling its content. Whatever is left on the cart is sold at the season price and credited to the Meister's spending budget.
 - [Trade message gate and per tick counter](ai-meister-trade-dispatch-counter.md): ai_DispatchedTradeCount counts the kind 0x0b trade messages the AI sent in the current game tick. All four trade functions check ai_MeisterTradeAbortFlag before sending, increment the counter after sending, and mark a message with the skip byte when the counted and running trade actions exceed the cap from ai_GetMaxActiveTradeActions.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_MeisterTrade.c:942 clears the sent flag before the purchase list. Native code does not: [esp+0x24] is zeroed once per cart at 0x48a1f7 and set by every cart load (0x48aa0f, 0x48ac26, 0x48adb1, 0x48afc9) and every purchase line (0x48b05c). A cart with sale lines only therefore still gets its departure message (kind 0x0b) in the original.
-
 ## Notes
 
-- The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. Float comparison senses inside the pricing pass were not decoded instruction by instruction, see ai-meister-trade-price-pass.
+- The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. The float comparisons of the pricing pass were decoded as well and agree with the C (see ai-meister-trade-price-pass).
 - ai_MeisterTrade does not call ai_DispatchMeisterAction or ai_CancelBlockedActions and uses no action context array. It sends its results directly with cm_SendSellObjekt, cm_RequestClearLagerslot, cm_RequestChangeAttribute and cm_SendCopyEntityData.
 - Goods tables: ai_ResourceRequests at 0x100b0c0 (0x40 bytes per record, count ai_ResourceCount at 0x100b0a8, flags at +0x3c) and ai_ProductionGoodsPlans at 0x100d0c0 (0x58 bytes per record, count ai_ProductionGoodsCount at 0x100b0ac, flags at +0x54). The trade functions only read the flags: mask 6 (bits 2 and 4) and bit 8 in the staging and pricing steps, bit 2 of a resource request in the cart unload. They write the sell quantity fields (+0x18 and +0x44) and zero requested (+0x14). The flag writers are outside this machine (ai_CollectBuildingGoodsPlan writes 0x24, 0x204, 0x404 and 0x40).
 - Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_BuyStallGoods is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock are called only from ai_CalcMeisterLager (0x483168, 0x483175).
-- The handler of message kind 0x10 and the meaning of cart byte +0x12 are outside this assignment and were not traced.
+- Message kind 0x10 is HE_REPARATUR. Its handlers are he_StartReparatur (RELOC, he_AllocTimedFlagAction.c:41), which sets the target condition to min(object +0x12 + message +0x5c, 100), and he_RunObjektReparatur (RELOC, he_RunObjektReparatur.c:43), which raises object byte +0x12 step by step up to that target (see actions/action-objekt-reparatur). Cart byte +0x12 is therefore the cart's condition in percent, and a cart below 33 is repaired to 100.
 - GOLD (0x0048a4c0) and GOLDDETL (0x00478940) carry the same function at other addresses. Only the GOLDTL body was read.

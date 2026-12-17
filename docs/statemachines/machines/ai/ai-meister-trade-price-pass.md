@@ -74,14 +74,8 @@ stateDiagram-v2
 | `ai_MeisterTrade` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
 | `ai_MeisterTradeAllgemein` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0048b220` | [`ai_MeisterTradeAllgemein.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- In the overfull dump native code stores max(stock / 4, 5) at 0x489e54 before it compares the value with the stock. The clamp at 0x489e57 only changes the copy used for the debug line, so the stored sell quantity can exceed the stock. The C body of ai_MeisterTrade clamps the stored value.
-
 ## Notes
 
-- Branch structure, loop bounds, integer thresholds (3, 0xc80, 0x1f40, 0x7d00, 5, capacity * 3 / 4) and call targets were read from GOLDTL 0x489b4e to 0x489ea6. The senses of the float comparisons in the margin sale loop (0x489bd0 to 0x489bdb and 0x489c41 to 0x489c62) and the random test formula (random * 1.25 + 0.25 >= ratio) are taken from the reconstructed C and were not decoded from the flag tests.
+- Branch structure, loop bounds, integer thresholds (3, 0xc80, 0x1f40, 0x7d00, 5, capacity * 3 / 4) and call targets were read from GOLDTL 0x489b4e to 0x489ea6. The float comparisons of the margin sale loop were decoded as well and agree with the C: for an owner of kind 6 the row is sold when gm_GetSeasonPrice / eval_ObjektPreis2Credits is not below hp_GetProdSellPriceFactor (C0 test at 0x489bd6..0x489bdb); otherwise fr = eval_ObjektPreis2Credits / gm_GetSeasonPrice must be below 1.0 (0x6628a0, test ah,5 / jp at 0x489c41) and at most random * 1.25 (0x664144) + 0.25 (double 0x662ad8) (test ah,0x41 / jp at 0x489c5f).
 - ai_MeisterTradeAllgemein runs the same three loops at 0x48b2c0 to 0x48b5c7 with two differences: the margin sale has no owner byte 6 branch, and the bit 8 skip compares stock with gm_GetStorageSlotCapacity / 3 (0x48b2f1 to 0x48b30d) instead of the constant 3. Its overfull threshold is also capacity * 3 / 4 (0x48b541), where the reconstructed C has capacity / 4.
 - The debug lines built with sprintf ("Verkauf wegen guter Gewinnspanne", "Notverkauf von %li Einheiten %s") are only formatted when the Meister equals ai_CurrentMeisterBuilding (0x100e748). They are not sent anywhere in these functions.

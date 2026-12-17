@@ -85,8 +85,9 @@
 </g>
 <g class="fa-edge" data-i="10">
 <path class="fa-line" d="M896.0,549.4 C746.0,571.4 746.0,582.4 746.0,593.2 C746.0,603.9 746.0,614.4 746.0,627.6 C746.0,640.7 746.0,656.4 746.0,685.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M896.0,549.4 C746.0,571.4 746.0,582.4 746.0,593.2 C746.0,603.9 746.0,614.4 746.0,627.6 C746.0,640.7 746.0,656.4 746.0,685.4"/>
-<rect class="fa-lbg" x="623.0" y="600.4" width="245" height="20" rx="4"/>
-<text class="fa-gd" x="745.5" y="614.4" text-anchor="middle">[kind == 6 || kind == 7 || kind ==…]</text>
+<rect class="fa-lbg" x="623.0" y="593.4" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="745.5" y="607.4" text-anchor="middle">[kind == 6 || kind == 7 || kind ==…]</text>
+<text class="fa-ac" x="745.5" y="621.4" text-anchor="middle">/ player_families++</text>
 </g>
 <g class="fa-edge" data-i="11">
 <path class="fa-line" d="M931.0,549.4 C931.0,571.4 931.0,585.4 931.0,597.1 C931.0,608.8 931.0,618.1 931.0,630.0 C931.0,641.9 931.0,656.4 766.0,685.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M931.0,549.4 C931.0,571.4 931.0,585.4 931.0,597.1 C931.0,608.8 931.0,618.1 931.0,630.0 C931.0,641.9 931.0,656.4 766.0,685.4"/>

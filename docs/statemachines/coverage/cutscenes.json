@@ -97,7 +97,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_FormatProzessPunishment.c",
     "verdict": "lookup",
-    "reason": "Maps the kind of sentence to a text id and fills in the fine (3 percent of the wealth per step). No state is kept."
+    "reason": "Maps the kind of sentence to a text id: mode 1 is text 0x1538 with a fine of 3 percent of the wealth, mode 3 is text 0x153e with the same fine, other modes are text 0x1535 + 3 * mode. No state is kept."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",

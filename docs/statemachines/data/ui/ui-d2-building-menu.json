@@ -136,7 +136,8 @@
     {
       "id": "placing",
       "label": "In lc_GebaeudeAusrichten (form hidden)",
-      "doc": "The player positions and rotates the building in the 3D view."
+      "doc": "The player positions and rotates the building in the 3D view.",
+      "machine": "ui-lc-building-placement"
     },
     {
       "id": "closed",
@@ -299,6 +300,6 @@
   "notes": [
     "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
     "GOLD (0x00590a80) is 1988 bytes, GOLDTL and GOLDDETL 1955; the GOLD difference was not analysed.",
-    "The decompiler dropped most call arguments for this function; constants such as the category skip list and the control layout were taken from the C body, the branch structure from the native code."
+    "The constants were checked in the GOLDTL listing: categories 2 and 5 are skipped (0x0059942d, 0x00599436); button 3 is enabled when the player's entity byte +0x162 is 0x0f or 0x0a (0x0059945c); button 7 when byte +0x160 is 0x34 to 0x39 (0x00599483); action codes are 0x6d4 plus the category (0x00599495, 0x00599595); buttons sit in two columns at x = 0x0f + (n / 2) * 0x5a; type entries use three columns of 0x5a; prototype categories 0x0f and 6 are not listed (0x0059968d); result 2 of gm_CanBuildBuildingType adds image 0x4fb (0x005997fa); text 0x17eb (0x00599411) and loop flags 0x657c7 (0x00599aad)."
   ]
 }

@@ -93,4 +93,4 @@ stateDiagram-v2
 
 - The function exists only in GOLD (0x005a5d10, RELOC).
 - The body never writes d2_DialogCloseRequested. The loop ends when a sub dialog or the frame loop requests the close.
-- The text pointers g_62c1c4, g_62c1b0 and g_62c19c are scene object names that were not resolved.
+- The status texts are registered on the scene objects named by the GOLD strings g_62c1c4 "contact_ENTFUEHREN" (abduct), g_62c1b0 "contact_LOESEGELD" (ransom) and g_62c19c "contact_AUSBRECHEN" (break out), read from Europa1400Gold.exe.

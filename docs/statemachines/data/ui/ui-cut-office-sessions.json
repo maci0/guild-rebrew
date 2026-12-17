@@ -53,7 +53,7 @@
       "role": "input",
       "type": "int",
       "init": 2,
-      "doc": "v1[0], votes counted for choice 0 of a motion.",
+      "doc": "v1[0], voters who chose 0, yes to the dismissal (voice line _ABSETZEN_JA, text 0x12c8).",
       "min": 0
     },
     {
@@ -61,7 +61,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "v1[1], votes counted for choice 1 of a motion.",
+      "doc": "v1[1], voters who chose 1, no to the dismissal (voice line _ABSETZEN_NEIN, text 0x12ca). A choice of 2 or more is an abstention (_ABSETZEN_ENTHALTUNG, text 0x12c9) and counts in v1[2].",
       "min": 0
     },
     {
@@ -69,7 +69,7 @@
       "role": "input",
       "type": "int",
       "init": 2,
-      "doc": "numSel, candidates collected for a vacant office.",
+      "doc": "numSel, entities in the slot table (0x7f4ca0 to 0x85a0a0, stride 0x21c) whose byte +0x168, the office they applied for, equals the office byte of the slot. At most 4, and at most the element count of the candidate form.",
       "min": 0,
       "max": 4
     },
@@ -78,7 +78,7 @@
       "role": "input",
       "type": "int",
       "init": 2,
-      "doc": "rs20, office holders allowed to vote on this office.",
+      "doc": "rs20, office holders of the group who are not jailed (byte +0x1b1 is 0) and for whom this office is the next career step (amt_IsNextOfficeStep).",
       "min": 0
     },
     {
@@ -180,7 +180,7 @@
     {
       "id": "motion-present",
       "label": "Present the motion",
-      "doc": "The accused office holder is shown on a person card with vote tally icons, the speaker announces the motion and the texts wait about 2.5 s each (0x9c4)."
+      "doc": "The accused office holder is shown on a person card with vote tally icons, the voice line _ABSETZEN_KAMMERN plays and text 0x12c5 names the group, the accuser and the accused. Each text waits 2.5 s (0x9c4 ms)."
     },
     {
       "id": "motion-vote",
@@ -195,13 +195,13 @@
     },
     {
       "id": "motion-a",
-      "label": "Outcome A (more votes for choice 0)",
-      "doc": "Text 0x12d6 with both counts is shown for 4 s. The host adjusts relations between voters and the accused and sends office command 3. Whether choice 0 means removal was not established."
+      "label": "Office holder dismissed",
+      "doc": "The yes votes win. The voice line _ABSETZEN_ERGEBNIS_ABGESETZT plays and text 0x12d6 shows both counts for 4 s. The host changes relations and sends office command 3, which empties the office and opens it for applications (slot status 3, applicant count 0)."
     },
     {
       "id": "motion-b",
-      "label": "Outcome B (otherwise)",
-      "doc": "Text 0x12d7 is shown for 4 s. The host adjusts relations and sends office command 1 with a successor or 4 without one. The exact meaning of commands 1 and 4 was not established."
+      "label": "Office holder stays",
+      "doc": "Yes votes do not exceed no votes. The voice line _ABSETZEN_ERGEBNIS_NICHT_ABGESETZT plays and text 0x12d7 is shown for 4 s. The host changes relations and sends office command 1 with the holder, who keeps the office, or command 4 without an entity when the holder's record no longer exists."
     },
     {
       "id": "vacancy-gate",
@@ -228,12 +228,12 @@
     {
       "id": "acclaim",
       "label": "Single candidate takes the office",
-      "doc": "Text 0x12e0 names the only candidate. The host sends the office command for that candidate."
+      "doc": "Voice line _ERGEBNIS 0 and text 0x12e0 name the only candidate and the office. The host sends office command 1 with the candidate as the new holder."
     },
     {
       "id": "lot",
       "label": "Decided by lot",
-      "doc": "Nobody may vote, so a candidate is picked with cut_RandMod and announced with text 0x12e1."
+      "doc": "Nobody may vote, so cut_RandMod picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate."
     },
     {
       "id": "vacancy-vote",
@@ -244,17 +244,17 @@
       "id": "tally",
       "label": "Count the votes",
       "kind": "choice",
-      "doc": "The candidate with the most votes wins unless two share the maximum."
+      "doc": "The highest vote count is searched from a start of -1; a strictly higher count takes the lead and clears the tie mark, an equal count sets it."
     },
     {
       "id": "winner",
       "label": "Clear winner",
-      "doc": "Text 0x12e5 names the winner and the host sends the office command."
+      "doc": "Voice line _ERGEBNIS 3 and text 0x12e5 name the winner and the office. The host sends office command 1 with the winner."
     },
     {
       "id": "tie-break",
       "label": "Tie broken by lot",
-      "doc": "Several candidates have the same number of votes, so chance decides. cut_RandMod picks a start index and the walk forward finds one of the tied candidates, who gets the office."
+      "doc": "Several candidates share the most votes, so chance decides. cut_RandMod picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate."
     },
     {
       "id": "vacancy-end",
@@ -393,7 +393,7 @@
         "d2_DrawPersonCard",
         "d2_UpdateVoteTallyIcons"
       ],
-      "doc": "The next motion is opened. A slot whose holder is no longer in office is skipped in the code; that skip is not modelled as its own branch.",
+      "doc": "The next slot is opened if amt_IsCandidateInOffice accepts it: slot status 2, the accused holder alive, and the accuser alive, not jailed and still holding an office of this group. Other slots are skipped; that skip is not modelled as its own branch.",
       "src": "0x004dae26"
     },
     {
@@ -423,8 +423,8 @@
         "cut_RandMod",
         "d2_UpdateVoteTallyIcons"
       ],
-      "doc": "Each voter's choice is announced and a tally icon is added, with pauses of 1 s and 4 s.",
-      "src": "0x004db0b2"
+      "doc": "Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); otherwise _ABSETZEN_ENTHALTUNG and text 0x12c9. Each vote then waits 4 s and 1 s.",
+      "src": "0x004db0e0"
     },
     {
       "from": "motion-result",
@@ -440,8 +440,8 @@
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
-      "doc": "Choice 0 has the majority. Voters lose 40 or 20 or gain 10 relation points with the accused depending on their vote.",
-      "src": "0x004db346"
+      "doc": "The yes votes are more than the no votes. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and -20 for an abstention.",
+      "src": "0x004db33a"
     },
     {
       "from": "motion-result",
@@ -456,8 +456,8 @@
         "amt_SendOfficeCommand",
         "cm_GetCommandStatus"
       ],
-      "doc": "Choice 0 has no majority. Relation changes here are -40, +10 or +5 per vote.",
-      "src": "0x004db463"
+      "doc": "The dismissal fails. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and +5 for an abstention.",
+      "src": "0x004db44e"
     },
     {
       "from": "motion-a",
@@ -546,17 +546,20 @@
     },
     {
       "from": "vacancy-route",
-      "to": "vacancy-end",
+      "to": "vacancy-gate",
       "guard": "candidates == 0",
-      "doc": "No candidate applied. The C body skips the announcement in this case; what the player sees was not verified.",
-      "src": "0x004db840"
+      "doc": "Nobody applied for this office. The session goes straight to the next slot: no announcement, no wait, and the two candidate forms loaded for this office are not destroyed.",
+      "src": "0x004db921",
+      "actions": [
+        "vacancies_left--"
+      ]
     },
     {
       "from": "vacancy-route",
       "to": "acclaim",
       "guard": "candidates == 1",
       "doc": "One candidate needs no vote.",
-      "src": "0x004dbb79"
+      "src": "0x004dbb07"
     },
     {
       "from": "vacancy-route",
@@ -566,7 +569,7 @@
         "cut_RandMod"
       ],
       "doc": "Several candidates but nobody entitled to vote.",
-      "src": "0x004dbbee"
+      "src": "0x004dbbe5"
     },
     {
       "from": "vacancy-route",
@@ -576,7 +579,7 @@
         "cut_RunTurnRound"
       ],
       "doc": "Several candidates and at least one voter: a vote is held.",
-      "src": "0x004dbcf9"
+      "src": "0x004dbce1"
     },
     {
       "from": "acclaim",
@@ -616,15 +619,15 @@
         "cut_WaitSeconds",
         "d2_AddCouncilSeatMarker"
       ],
-      "doc": "Every vote was shown with a marker on the voter's seat.",
-      "src": "0x004dbd03"
+      "doc": "Each holder's vote is matched against the candidate ids: text 0x12de names the voter for 1 s, the candidate gets a seat marker and text 0x12df names the candidate for 4 s. A voter whose choice is -1 or matches no candidate is skipped.",
+      "src": "0x004dbd3a"
     },
     {
       "from": "tally",
       "to": "winner",
       "guard": "!tie",
       "doc": "One candidate has more votes than all others.",
-      "src": "0x004dbeab"
+      "src": "0x004dbed9"
     },
     {
       "from": "tally",
@@ -633,7 +636,7 @@
         "cut_RandMod"
       ],
       "doc": "The maximum is shared, so chance decides among the tied candidates.",
-      "src": "0x004dbfdf"
+      "src": "0x004dbfd5"
     },
     {
       "from": "winner",
@@ -727,8 +730,8 @@
   ],
   "notes": [
     "The C body is SIZE_MISMATCH in GOLD (0x004d8e20, 7089 bytes), GOLDDETL (0x004c7160) and GOLDTL (0x004da690, 7057 bytes). Evidence is the GOLDTL listing: the order of all 224 calls was compared with the C body and matches.",
-    "Unverified remainder: branch conditions (vote comparison, candidates == 1, voters == 0, tie detection) were taken from the C body and not checked instruction by instruction. The loops that collect candidates and voters, the per voter text selection (0x4db0b2..0x4db312 and 0x4dbd03..0x4dbe42) and the exact arguments of amt_SendOfficeCommand were not decoded.",
-    "The slot kinds 2 and 3 and the office commands 1, 3 and 4 are native constants. Their game meaning (dismissal motion, vacancy, keep, remove) is inferred from the forms and texts used and is not confirmed against the amt_ sources.",
-    "Wait values are passed to cut_WaitSeconds as 0x3e8, 0x9c4 and 0xfa0. They are read here as milliseconds because of the function's use elsewhere; the unit was not verified."
+    "Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.",
+    "Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.",
+    "cut_WaitSeconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitSeconds.c:27), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime.c:34, tb_TimerCallback.c:67). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times."
   ]
 }

@@ -49,9 +49,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | NPC or player | An office holder starts an Abbitte (apology). | `result = 0` |  | `gm_HandleAbbitte.c:25` |
 | 1 | NPC or player | automatic | `!is_local && (amount < 1 \|\| amount > 9 \|\| amount > ap)` | Returned | The AI asked for fewer than 1, more than 9, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleAbbitte.c:39` |
-| 2 | NPC or player | automatic | `!is_local` | Returned | The AI person apologises: crimes recorded against the person are cleared according to the points spent. | `ap -= amount`<br>`ret = 0` | `gs_ClearTargetStraftaten` `cm_RequestModifyHealth` | `gm_HandleAbbitte.c:42` |
+| 2 | NPC or player | automatic | `!is_local` | Returned | The AI person apologises: one active crime record (state 1) naming the person as target is removed per point spent, oldest slot first, and witnesses linked to a removed record are told it expired. | `ap -= amount`<br>`ret = 0` | `gs_ClearTargetStraftaten` `cm_RequestModifyHealth` | `gm_HandleAbbitte.c:42` |
 | 3 | NPC or player | automatic |  | Modal dialog open | The player sees the Abbitte form (privillegien\abbitte) with a slider from 1 to 9 action points. |  | `d2_LoadForm` `d2_SetElementValue` | `gm_HandleAbbitte.c:47` |
-| 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, crimes recorded against the player are cleared and a message box reports the result. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte.c:59` |
+| 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte.c:59` |
 | 5 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleAbbitte.c:69` |
 | 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte.c:73` |
 | 7 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte.c:77` |
@@ -85,4 +85,4 @@ stateDiagram-v2
 ## Notes
 
 - OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:61).
-- How many Straftaten one point clears is decided inside gs_ClearTargetStraftaten, which was not read.
+- gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten.c:40-66). It returns the count, which the player's message shows.

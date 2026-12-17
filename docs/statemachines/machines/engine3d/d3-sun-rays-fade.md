@@ -57,8 +57,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | CreateSonnenstrahlen() | The weather code asks for sun rays. A new ray model is created at the camera and the fade in starts. |
-| `stop` | StopSonnenstrahlen() | The weather code asks the rays to disappear. |
+| `create` | CreateSonnenstrahlen() | d3_UpdateLightningAndThunder (line 58) asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when the weather table gm_SnowProbability is nonzero for this hour and zero for the next, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts. |
+| `stop` | StopSonnenstrahlen() | d3_UpdateLightningAndThunder (line 65) stops the rays after minute 30 of a later hour than the one in which the start condition last held. |
 | `update` | d3_UpdateSunRays() | Per frame update of the ray object. |
 
 ## Variables
@@ -84,10 +84,10 @@ stateDiagram-v2
 
 - Read from GoldTL 0x00418860 (626 bytes, C status SIZE_MISMATCH). The three way test on SonnenstrahlenAktiv, both fade limits, the destroy call and the alpha product were checked and agree with the C text.
 - Final alpha byte = fade * smoothstep(-1.178, 0, camera pitch) * smoothstep(1.0996, pi, angle between rays and camera heading) * 128. The rays are invisible when the camera looks along them or down.
-- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder.c lines 58 and 65 (not in this part). The weather condition that triggers them was not read.
+- CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) lines 58 and 65. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.
 - A stop without a ray object leaves SonnenstrahlenAktiv at -1 because the update returns early. The model does not show that case.
 - SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.
-- Gold has d3_UpdateSunRays at 0x004172e0 as STUB. The Gold body was not read. GOLDDETL 0x00416660 not read.
+- Gold d3_UpdateSunRays (0x004172e0, STUB in C) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObjectGold and d3_DestroySonnenstrahlen and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).
 - d3_UpdateSunRays is SIZE_MISMATCH in GoldTL and GOLDDETL and a STUB in Gold. The state part of the GoldTL code (0x00418a02 to 0x00418ac4) was read natively and agrees with the C body: SonnenstrahlenAktiv at 0x006b5cfc, object pointer at 0x006b5cf8, start tick at 0x0067754c.
 - The part before 0x00418a02 was read natively too and agrees: the model follows the camera, turns toward pLicht by 0.0002 per frame while the angles differ by 0.01 or more, and two smoothstep factors are computed, from 1.0995574 to pi for the angle to the sun and from -1.1780972 to 0 for the camera pitch.
 - Final alpha byte = fade * smoothstep(camera pitch) * smoothstep(angle to sun) * 128.

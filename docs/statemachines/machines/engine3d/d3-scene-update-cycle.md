@@ -98,13 +98,7 @@ stateDiagram-v2
 - [Scene frame rate counters](d3-scene-frame-rate-counters.md): Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.
 - [Texture scroll offsets](d3-texture-scroll-offsets.md): Fifteen scroll speeds drive four offset tables. On each update with a new tick, two tables grow by dt * speed and wrap by subtracting 1.0 once above 1.0, and two tables shrink by the same amount and wrap by adding 1.0 once below 0.0. A call with an unchanged tick does nothing.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Read from GoldTL 0x0043b170 because the C body is NEAR_MATCHING. The native flow matches the C text. The C header comment that re-entrant calls still run the trailing mode hook is wrong: the native code returns before d3_IncrementScenePass when the lock is nonzero.
-
 ## Notes
 
-- The Gold build (0x0043e4d0) is a stub in C and was not read.
+- GOLD d3_UpdateScene (0x0043e4d0, STUB in C) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_VisitSceneObjectsUntilStopped at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.
 - GOLDDETL uses the context table at 0xfe8240 and its own counter addresses. Same flow.

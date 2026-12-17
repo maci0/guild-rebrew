@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "_wfopen(path, str_rb) returned a file."
+      "doc": "fopen(path, \"rb\") returned a file. The path and the mode are narrow strings."
     },
     {
       "name": "compression",
@@ -182,7 +182,7 @@
         "flipped = 0"
       ],
       "calls": [
-        "_wfopen",
+        "fopen",
         "fseek",
         "fread"
       ],
@@ -197,7 +197,7 @@
         "flipped = 0"
       ],
       "calls": [
-        "_wfopen",
+        "fopen",
         "fseek",
         "fread"
       ],
@@ -315,7 +315,7 @@
   "notes": [
     "End of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) the loop would not end on that escape.",
     "The decoder does not bound col or row against the buffer size.",
-    "The file is opened with _wfopen although the mode string global is named str_rb. Whether the path and mode are wide strings was not checked.",
+    "The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode \"rb\" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.",
     "The function has a GOLDTL address only.",
     "vfs_LoadBmpBuffer is SIZE_MISMATCH. The code dispatch was checked in the native code at the addresses cited. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.",
     "The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.",

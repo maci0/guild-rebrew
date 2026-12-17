@@ -4,13 +4,13 @@ Generated from [`data/engine3d/map-engine3d-effects.json`](../../data/engine3d/m
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md)
 
-Effects and battle objects: the 9 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.
+Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-engine3d-effects)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 10 | 18 |  |
+| dispatcher | 2 (Feature) | 11 | 20 |  |
 
 ![Effects and battle objects](../../svg/engine3d/map-engine3d-effects.svg)
 
@@ -22,11 +22,12 @@ stateDiagram-v2
     state "Mine slot fuse and explosion" as s2
     state "Particle effect object lifecycle" as s3
     state "Particle emitter lifecycle" as s4
-    state "Rock debris particles" as s5
-    state "Sensenmann event" as s6
-    state "Smoke puff activity window" as s7
-    state "Snow effect lifecycle" as s8
-    state "Thrown bomb slot" as s9
+    state "Particle vertex buffer write cursor" as s5
+    state "Rock debris particles" as s6
+    state "Sensenmann event" as s7
+    state "Smoke puff activity window" as s8
+    state "Snow effect lifecycle" as s9
+    state "Thrown bomb slot" as s10
     [*] --> s0
     s0 --> s1: to-d3-cannon-projectile-slots
     s1 --> s0: done
@@ -36,16 +37,18 @@ stateDiagram-v2
     s3 --> s0: done
     s0 --> s4: to-d3-particle-emitter-lifecycle
     s4 --> s0: done
-    s0 --> s5: to-d3-rock-debris-particles
+    s0 --> s5: to-d3-render-vertex-buffer-cursor
     s5 --> s0: done
-    s0 --> s6: to-evt-sensenmann
+    s0 --> s6: to-d3-rock-debris-particles
     s6 --> s0: done
-    s0 --> s7: to-d3-smoke-particle-window
+    s0 --> s7: to-evt-sensenmann
     s7 --> s0: done
-    s0 --> s8: to-d3-snow-effect
+    s0 --> s8: to-d3-smoke-particle-window
     s8 --> s0: done
-    s0 --> s9: to-cut-active-bombs
+    s0 --> s9: to-d3-snow-effect
     s9 --> s0: done
+    s0 --> s10: to-cut-active-bombs
+    s10 --> s0: done
 ```
 
 ## States
@@ -57,6 +60,7 @@ stateDiagram-v2
 | Mine slot fuse and explosion |  | normal | d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation. | [Mine slot fuse and explosion](d3-mine-explosion.md) |
 | Particle effect object lifecycle |  | normal | A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished. | [Particle effect object lifecycle](d3-particle-effect-lifecycle.md) |
 | Particle emitter lifecycle |  | normal | Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped). | [Particle emitter lifecycle](d3-particle-emitter-lifecycle.md) |
+| Particle vertex buffer write cursor |  | normal | Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites. | [Particle vertex buffer write cursor](d3-render-vertex-buffer-cursor.md) |
 | Rock debris particles |  | normal | One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. | [Rock debris particles](d3-rock-debris-particles.md) |
 | Sensenmann event |  | normal | The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays. | [Sensenmann (grim reaper) event](evt-sensenmann.md) |
 | Smoke puff activity window |  | normal | One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). | [Smoke puff activity window](d3-smoke-particle-window.md) |
@@ -75,16 +79,18 @@ stateDiagram-v2
 | 5 | Particle effect object lifecycle | done |  | Between frames | Particle effect object lifecycle has finished its step and control returns to the caller. |  |  |  |
 | 6 | Between frames | to-d3-particle-emitter-lifecycle |  | Particle emitter lifecycle | Game code starts an effect. |  |  |  |
 | 7 | Particle emitter lifecycle | done |  | Between frames | Particle emitter lifecycle has finished its step and control returns to the caller. |  |  |  |
-| 8 | Between frames | to-d3-rock-debris-particles |  | Rock debris particles | Game code starts an effect. |  |  |  |
-| 9 | Rock debris particles | done |  | Between frames | Rock debris particles has finished its step and control returns to the caller. |  |  |  |
-| 10 | Between frames | to-evt-sensenmann |  | Sensenmann event | Game code starts an effect. |  |  |  |
-| 11 | Sensenmann event | done |  | Between frames | Sensenmann event has finished its step and control returns to the caller. |  |  |  |
-| 12 | Between frames | to-d3-smoke-particle-window |  | Smoke puff activity window | Game code starts an effect. |  |  |  |
-| 13 | Smoke puff activity window | done |  | Between frames | Smoke puff activity window has finished its step and control returns to the caller. |  |  |  |
-| 14 | Between frames | to-d3-snow-effect |  | Snow effect lifecycle | Game code starts an effect. |  |  |  |
-| 15 | Snow effect lifecycle | done |  | Between frames | Snow effect lifecycle has finished its step and control returns to the caller. |  |  |  |
-| 16 | Between frames | to-cut-active-bombs |  | Thrown bomb slot | Game code starts an effect. |  |  |  |
-| 17 | Thrown bomb slot | done |  | Between frames | Thrown bomb slot has finished its step and control returns to the caller. |  |  |  |
+| 8 | Between frames | to-d3-render-vertex-buffer-cursor |  | Particle vertex buffer write cursor | Game code starts an effect. |  |  |  |
+| 9 | Particle vertex buffer write cursor | done |  | Between frames | Particle vertex buffer write cursor has finished its step and control returns to the caller. |  |  |  |
+| 10 | Between frames | to-d3-rock-debris-particles |  | Rock debris particles | Game code starts an effect. |  |  |  |
+| 11 | Rock debris particles | done |  | Between frames | Rock debris particles has finished its step and control returns to the caller. |  |  |  |
+| 12 | Between frames | to-evt-sensenmann |  | Sensenmann event | Game code starts an effect. |  |  |  |
+| 13 | Sensenmann event | done |  | Between frames | Sensenmann event has finished its step and control returns to the caller. |  |  |  |
+| 14 | Between frames | to-d3-smoke-particle-window |  | Smoke puff activity window | Game code starts an effect. |  |  |  |
+| 15 | Smoke puff activity window | done |  | Between frames | Smoke puff activity window has finished its step and control returns to the caller. |  |  |  |
+| 16 | Between frames | to-d3-snow-effect |  | Snow effect lifecycle | Game code starts an effect. |  |  |  |
+| 17 | Snow effect lifecycle | done |  | Between frames | Snow effect lifecycle has finished its step and control returns to the caller. |  |  |  |
+| 18 | Between frames | to-cut-active-bombs |  | Thrown bomb slot | Game code starts an effect. |  |  |  |
+| 19 | Thrown bomb slot | done |  | Between frames | Thrown bomb slot has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -94,6 +100,7 @@ stateDiagram-v2
 | `to-d3-mine-explosion` | Mine slot fuse and explosion | Game code starts an effect: Mine slot fuse and explosion. |
 | `to-d3-particle-effect-lifecycle` | Particle effect object lifecycle | Game code starts an effect: Particle effect object lifecycle. |
 | `to-d3-particle-emitter-lifecycle` | Particle emitter lifecycle | Game code starts an effect: Particle emitter lifecycle. |
+| `to-d3-render-vertex-buffer-cursor` | Particle vertex buffer write cursor | Game code starts an effect: Particle vertex buffer write cursor. |
 | `to-d3-rock-debris-particles` | Rock debris particles | Game code starts an effect: Rock debris particles. |
 | `to-evt-sensenmann` | Sensenmann event | Game code starts an effect: Sensenmann (grim reaper) event. |
 | `to-d3-smoke-particle-window` | Smoke puff activity window | Game code starts an effect: Smoke puff activity window. |
@@ -109,6 +116,7 @@ stateDiagram-v2
 | `d3_UpdateMineExplosions` | native disassembly | NEAR_MATCHING | GOLDTL `0x004cf6b0` | [`d3_UpdateMineExplosions.c`](../../../../src/Develop/Units/d3/d3_UpdateMineExplosions.c) |
 | `d3_UpdateAndRenderEffect` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
 | `d3_CreateParticleEmitter` | C source | RELOC | GOLDTL `0x00454460` | [`d3_CreateParticleEmitter.c`](../../../../src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c) |
+| `d3_InitRenderVertexBuffer` | C source | RELOC | GOLDDETL `0x00447b30` | [`d3_InitRenderVertexBuffer.c`](../../../../src/Develop/Units/d3/d3_InitRenderVertexBuffer.c) |
 | `d3_UpdateRockDebrisParticles` | C source | RELOC | GOLDTL `0x00418210` | [`d3_UpdateRockDebrisParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c) |
 | `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`EvtSensenmann.c`](../../../../src/Develop/Units/d3/EvtSensenmann.c) |
 | `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_UpdateSmokeParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateSmokeParticles.c) |
@@ -121,6 +129,7 @@ stateDiagram-v2
 - [Mine slot fuse and explosion](d3-mine-explosion.md): d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation. When the animation reports finished, the mine blows up: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, characters within 100 units are hurt and the mine object is destroyed.
 - [Particle effect object lifecycle](d3-particle-effect-lifecycle.md): A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.
 - [Particle emitter lifecycle](d3-particle-emitter-lifecycle.md): Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped). A finite emitter (bit 0x01 of the flag byte at +0xd5) is armed for one burst, spawns, and ends when its expired counter reaches the spawn limit: the callback then returns 0. An endless emitter keeps refilling dead particle slots on every update.
+- [Particle vertex buffer write cursor](d3-render-vertex-buffer-cursor.md): Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites. Each texture group of an effect is locked from the cursor and drawn as a point list; when the remaining particles do not fit, the cursor wraps to 0 and the lock discards the old contents, otherwise it appends without overwriting data the GPU may still read.
 - [Rock debris particles](d3-rock-debris-particles.md): One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. A flying particle falls under gravity, bounces on the floor height with damped velocity, comes to rest once its vertical speed after a bounce is below 0.2, and loses alpha every update until it is switched off.
 - [Sensenmann (grim reaper) event](evt-sensenmann.md): The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays. He walks to a building, the camera is placed on him, he strikes, and the next building is chosen until his visit count is used up.
 - [Smoke puff activity window](d3-smoke-particle-window.md): One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). Inside the window it moves along its direction by the progress fraction, and its level rises linearly until peakProgress and then decays.

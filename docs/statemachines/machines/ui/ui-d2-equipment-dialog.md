@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `has_store` | input | bool | 1 |  | The building has a container entity of kind 0x2a or 0x116. |
 | `item_is_weapon` | input | bool | 1 |  | gm_LookupWeaponSpec(selected item) is nonzero. |
 | `worker_armed` | input | bool | 0 |  | gm_GetEquippedCombatGear(worker) reports gear already. |

@@ -5,7 +5,7 @@
   "parent": "game-rules-overview",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "People and dynasties: the 9 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
+  "summary": "People and dynasties: the 12 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
@@ -20,6 +20,13 @@
       "module": "GOLD",
       "va": "0x00507690",
       "basis": "native"
+    },
+    {
+      "function": "he_SetEntityScriptFlag",
+      "file": "src/Develop/DieGildeAddOn/game/he_SetEntityScriptFlag.c",
+      "module": "GOLDTL",
+      "va": "0x005904a0",
+      "basis": "source"
     },
     {
       "function": "gm_UpdateActiveEntities",
@@ -64,6 +71,20 @@
       "basis": "source"
     },
     {
+      "function": "gm_FindRichestEntity",
+      "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
+      "module": "GOLDTL",
+      "va": "0x004fd400",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UseSpecialObject",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c",
+      "module": "GOLDTL",
+      "va": "0x005dbf10",
+      "basis": "source"
+    },
+    {
       "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
       "function": "gm_AdvanceTitle",
       "module": "GOLDTL",
@@ -82,6 +103,11 @@
       "id": "to-character-entity-create",
       "label": "Character entity creation",
       "doc": "A fact about a person changes: Character entity creation."
+    },
+    {
+      "id": "to-character-script-flag",
+      "label": "Character flag +0x1b4 bit 0: master",
+      "doc": "A fact about a person changes: Character flag +0x1b4 bit 0: master active, assistant idling."
     },
     {
       "id": "to-entity-kind-lifecycle",
@@ -114,6 +140,16 @@
       "doc": "A fact about a person changes: Meisterpruefung (master exam) trigger."
     },
     {
+      "id": "to-richest-person-cache",
+      "label": "Richest person cache",
+      "doc": "A fact about a person changes: Richest person cache."
+    },
+    {
+      "id": "to-special-object-use",
+      "label": "Special object use dispatcher",
+      "doc": "A fact about a person changes: Special object use dispatcher."
+    },
+    {
       "id": "to-title-rank-advance",
       "label": "Title rank advance",
       "doc": "A fact about a person changes: Title rank advance."
@@ -134,7 +170,7 @@
     {
       "id": "alliance-command-dispatch",
       "label": "Alliance command dispatch",
-      "doc": "gm_HandleAllianceCommand reacts to five commands about a group of up to four persons attached to a building (the repository calls it an alliance).",
+      "doc": "gm_HandleAllianceCommand reacts to five commands about a Stammtisch (regulars' table) of up to four persons attached to a building; the repository calls the group an alliance.",
       "machine": "alliance-command-dispatch"
     },
     {
@@ -142,6 +178,12 @@
       "label": "Character entity creation",
       "doc": "gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
       "machine": "character-entity-create"
+    },
+    {
+      "id": "character-script-flag",
+      "label": "Character flag +0x1b4 bit 0: master",
+      "doc": "Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag writes).",
+      "machine": "character-script-flag"
     },
     {
       "id": "entity-kind-lifecycle",
@@ -152,7 +194,7 @@
     {
       "id": "entity-defect-flags",
       "label": "Entity defect levels",
-      "doc": "Four bit fields in the dword at +0x2c of a person hold the levels of four lasting defects (modes 2 to 5). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties.",
+      "doc": "Four bit fields in the dword at +0x2c of a person hold the levels of four illnesses (modes 2 to 5: Dysentery, Pneumonia, Cough, Hair Loss). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties.",
       "machine": "entity-defect-flags"
     },
     {
@@ -178,6 +220,18 @@
       "label": "Meisterpruefung trigger",
       "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
       "machine": "meisterpruefung-trigger"
+    },
+    {
+      "id": "richest-person-cache",
+      "label": "Richest person cache",
+      "doc": "gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth.",
+      "machine": "richest-person-cache"
+    },
+    {
+      "id": "special-object-use",
+      "label": "Special object use dispatcher",
+      "doc": "Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpecialObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.",
+      "machine": "special-object-use"
     },
     {
       "id": "title-rank-advance",
@@ -210,6 +264,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Character entity creation has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "character-script-flag",
+      "event": "to-character-script-flag",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "character-script-flag",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character flag +0x1b4 bit 0: master has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -282,6 +348,30 @@
       "to": "idle",
       "event": "done",
       "doc": "Meisterpruefung trigger has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "richest-person-cache",
+      "event": "to-richest-person-cache",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "richest-person-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "Richest person cache has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "special-object-use",
+      "event": "to-special-object-use",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "special-object-use",
+      "to": "idle",
+      "event": "done",
+      "doc": "Special object use dispatcher has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

@@ -298,6 +298,6 @@
   "notes": [
     "SIZE_MISMATCH in GOLD, GOLDDETL and GOLDTL. All transitions were read from the GOLDTL listing and decompile of 0x0058a6b0 (1047 bytes). The native control flow agrees with the C body.",
     "A right click is tested first and skips the button handling of that frame (jump at 0x58a821).",
-    "The title text address differs by edition according to the C file: GOLDTL 0x14b53d0, GOLDDETL 0x145a330, GOLD 0x144a270. GOLD is 1056 bytes and was not read."
+    "Editions: the title text is read from 0x14b53d0 in GOLDTL (0x0058a6e4), 0x145a330 in GOLDDETL (0x005703a4) and 0x144a270 in GOLD (0x005820a4). GOLDDETL 0x00570370 has the same instruction sequence as GOLDTL apart from absolute addresses. GOLD 0x00582070 (1056 bytes) has the same calls, compares and branches in the same order."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
+  "summary": "Surfaces, shapes and start-up: the 20 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
   "sources": [
     {
       "function": "d2_Open",
@@ -13,6 +13,27 @@
       "module": "GOLDTL",
       "va": "0x004700a0",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c",
+      "function": "d2_BindQuadVertexBuffer",
+      "module": "GOLDTL",
+      "va": "0x0047c4e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_Show.c",
+      "function": "d2_Show",
+      "module": "GOLDTL",
+      "va": "0x004659c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c",
+      "function": "d2_QueueClippedTexturedQuad",
+      "module": "GOLDTL",
+      "va": "0x0047c1f0",
       "basis": "source"
     },
     {
@@ -44,11 +65,25 @@
       "basis": "native"
     },
     {
+      "file": "src/Develop/Units/d2.v1/OpenMovieWindow.c",
+      "function": "OpenMovieWindow",
+      "module": "GOLDTL",
+      "va": "0x0041e680",
+      "basis": "native"
+    },
+    {
       "function": "d2_Plot",
       "file": "src/Develop/Units/d2.v1/d2_Plot.c",
       "module": "GOLDTL",
       "va": "0x00472960",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FrameTimerCallback.c",
+      "function": "d2_FrameTimerCallback",
+      "module": "GOLDTL",
+      "va": "0x00470080",
       "basis": "source"
     },
     {
@@ -125,6 +160,21 @@
       "doc": "The 2D layer draws or loads a picture: 2D UI layer start-up (d2_Open)."
     },
     {
+      "id": "to-ui-d2-quad-vb-bound",
+      "label": "2D quad vertex buffer binding",
+      "doc": "The 2D layer draws or loads a picture: 2D quad vertex buffer binding."
+    },
+    {
+      "id": "to-ui-d2-resource-cache",
+      "label": "2D resource cache entry",
+      "doc": "The 2D layer draws or loads a picture: 2D resource cache entry."
+    },
+    {
+      "id": "to-ui-d2-quad-queue",
+      "label": "2D textured quad queue",
+      "doc": "The 2D layer draws or loads a picture: 2D textured quad queue."
+    },
+    {
       "id": "to-ui-bmp-rle8-decode",
       "label": "BMP pixel loader with RLE8 decoder",
       "doc": "The 2D layer draws or loads a picture: BMP pixel loader with RLE8 decoder."
@@ -145,9 +195,19 @@
       "doc": "The 2D layer draws or loads a picture: Interface repair list per screen page (GOLD)."
     },
     {
+      "id": "to-ui-video-client-lifecycle",
+      "label": "Movie playback client",
+      "doc": "The 2D layer draws or loads a picture: Movie playback client."
+    },
+    {
       "id": "to-ui-d2-plot-brush",
       "label": "Paintbox plot brush",
       "doc": "The 2D layer draws or loads a picture: Paintbox plot brush."
+    },
+    {
+      "id": "to-ui-d2-frame-rate-counter",
+      "label": "Rendered frame counter",
+      "doc": "The 2D layer draws or loads a picture: Rendered frame counter."
     },
     {
       "id": "to-ui-shp-scaled-shape-draw",
@@ -214,6 +274,24 @@
       "machine": "ui-d2-open-init"
     },
     {
+      "id": "ui-d2-quad-vb-bound",
+      "label": "2D quad vertex buffer binding",
+      "doc": "d2_QuadVertexBufferBound remembers whether the 2D quad vertex buffer and its vertex format (0x144) are set on the Direct3D device, so the 2D quad drawing calls set them only once per batch. d2_ResetQuadDeviceState unbinds the stream and texture when a batch ends or the draw state is reset.",
+      "machine": "ui-d2-quad-vb-bound"
+    },
+    {
+      "id": "ui-d2-resource-cache",
+      "label": "2D resource cache entry",
+      "doc": "One 0x54 byte entry of the 2D resource table d2_FileObjTable. d2_GetResourceData loads an entry on first use through d2_Show, which first evicts the least recently stamped unreferenced entries until the entry fits under d2_ResourceCacheLimit.",
+      "machine": "ui-d2-resource-cache"
+    },
+    {
+      "id": "ui-d2-quad-queue",
+      "label": "2D textured quad queue",
+      "doc": "In hardware drawing mode the 2D interface queues clipped textured quads in d2_QueuedQuads (at most 0x400) and draws them in one batch. d2_QueueClippedTexturedQuad appends a quad with a depth taken from d2_DrawDepthIndex, so later quads lie in front; d2_FlushQueuedQuads copies the queue from a start index into the vertex buffer, draws runs that share a texture and cuts the queue back to that index. d2_ResetDrawState sets the depth counter back to 0.",
+      "machine": "ui-d2-quad-queue"
+    },
+    {
       "id": "ui-bmp-rle8-decode",
       "label": "BMP pixel loader with RLE8 decoder",
       "doc": "Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block.",
@@ -228,7 +306,7 @@
     {
       "id": "ui-d2-image-crossfade-gold",
       "label": "Image cross fade element",
-      "doc": "GOLD only. A GUI element of kind 0x44 blends a picture over a saved background in steps of 8, holds the finished picture for a few more frames, then frees itself.",
+      "doc": "GOLD only. A GUI element of kind 0x44 blends a picture over a saved background in steps of 8, holds the finished picture for a few more frames, then frees itself. No resource in the shipped GFX archive has kind 0x44, so the element is never created.",
       "machine": "ui-d2-image-crossfade-gold"
     },
     {
@@ -238,10 +316,22 @@
       "machine": "ui-d2-gold-dirty-rect-pages"
     },
     {
+      "id": "ui-video-client-lifecycle",
+      "label": "Movie playback client",
+      "doc": "Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outro at the end) is one node in the tp_VideoListHead list, identified by an id taken from main_NextVideoId.",
+      "machine": "ui-video-client-lifecycle"
+    },
+    {
       "id": "ui-d2-plot-brush",
       "label": "Paintbox plot brush",
       "doc": "Draws one point into a paintbox window, a window with its own pixel surface used for charts. The global d2_PlotRadius selects the brush: a single pixel, a plus of 5 pixels or a diamond of 13 pixels.",
       "machine": "ui-d2-plot-brush"
+    },
+    {
+      "id": "ui-d2-frame-rate-counter",
+      "label": "Rendered frame counter",
+      "doc": "d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (0x77251c).",
+      "machine": "ui-d2-frame-rate-counter"
     },
     {
       "id": "ui-shp-scaled-shape-draw",
@@ -313,6 +403,42 @@
     },
     {
       "from": "idle",
+      "to": "ui-d2-quad-vb-bound",
+      "event": "to-ui-d2-quad-vb-bound",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-quad-vb-bound",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D quad vertex buffer binding has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-resource-cache",
+      "event": "to-ui-d2-resource-cache",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-resource-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D resource cache entry has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-quad-queue",
+      "event": "to-ui-d2-quad-queue",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-quad-queue",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D textured quad queue has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ui-bmp-rle8-decode",
       "event": "to-ui-bmp-rle8-decode",
       "doc": "The 2D layer draws or loads a picture."
@@ -361,6 +487,18 @@
     },
     {
       "from": "idle",
+      "to": "ui-video-client-lifecycle",
+      "event": "to-ui-video-client-lifecycle",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-video-client-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Movie playback client has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ui-d2-plot-brush",
       "event": "to-ui-d2-plot-brush",
       "doc": "The 2D layer draws or loads a picture."
@@ -370,6 +508,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Paintbox plot brush has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-frame-rate-counter",
+      "event": "to-ui-d2-frame-rate-counter",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-frame-rate-counter",
+      "to": "idle",
+      "event": "done",
+      "doc": "Rendered frame counter has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

@@ -72,6 +72,29 @@
       "type": "bool",
       "init": 1,
       "doc": "A quarter of gm_SumQueryEntryValues(gunner +0x178) covers the cost."
+    },
+    {
+      "name": "ammo_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "1": "one ball",
+        "2": "two balls side by side",
+        "3": "three balls"
+      },
+      "doc": "Stored ammunition kind gm_CannonAmmoKind (0x00772894), rolled by gm_ComputeCannonShot. It sets how many projectiles one volley spawns."
+    },
+    {
+      "name": "balls",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Number of projectiles the last fire call spawned and passed to gm_SendCannonVolleys; 0 when nothing was fired."
     }
   ],
   "events": [
@@ -193,24 +216,83 @@
       "from": "ready",
       "to": "ready",
       "event": "fire",
+      "guard": "ammo_kind == 1",
+      "actions": [
+        "balls = 1"
+      ],
       "calls": [
         "gm_CalcArtillerySpread",
-        "gm_GetCannonPowerScale"
+        "gm_GetCannonPowerScale",
+        "d3_SpawnPhysicsParticle",
+        "d3_PerturbParticleVelocity",
+        "gm_CalcArtilleryVolleyCost",
+        "gm_SendCannonVolleys"
       ],
-      "doc": "The cannon fires at its target. ai_FireCannonVolley finds its gunner and cannon in the stored ids and uses the stored solution, which stays stored.",
-      "src": "0x004a657e"
+      "doc": "The cannon fires one ball, spawned 50 units ahead of the muzzle along the stored velocity and scattered by the building's spread. The stored solution stays stored for the next volley.",
+      "src": "0x004a65e4"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "fire",
+      "guard": "ammo_kind == 2",
+      "actions": [
+        "balls = 2"
+      ],
+      "calls": [
+        "gm_CalcArtillerySpread",
+        "gm_GetCannonPowerScale",
+        "d3_SpawnPhysicsParticle",
+        "d3_PerturbParticleVelocity",
+        "gm_CalcArtilleryVolleyCost",
+        "gm_SendCannonVolleys"
+      ],
+      "doc": "The cannon fires two balls 40 units ahead of the muzzle, set 5 units to each side along the spread axis.",
+      "src": "0x004a66cb"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "fire",
+      "guard": "ammo_kind == 3",
+      "actions": [
+        "balls = 3"
+      ],
+      "calls": [
+        "gm_CalcArtillerySpread",
+        "gm_GetCannonPowerScale",
+        "d3_SpawnPhysicsParticle",
+        "d3_PerturbParticleVelocity",
+        "gm_CalcArtilleryVolleyCost",
+        "gm_SendCannonVolleys"
+      ],
+      "doc": "The cannon fires three balls 40 units ahead of the muzzle: one 5 units forward along the shot direction and two 3 units back, set 5 units to each side along the spread axis.",
+      "src": "0x004a68af"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "fire",
+      "actions": [
+        "balls = 0"
+      ],
+      "doc": "Any other stored ammunition kind fires nothing and the function returns 0.",
+      "src": "0x004a68b2"
     },
     {
       "from": "none",
       "to": "none",
       "event": "fire",
       "doc": "The stored ids do not match the gunner and cannon, so ai_FireCannonVolley returns without firing.",
-      "src": "0x004a656b"
+      "src": "0x004a656b",
+      "actions": [
+        "balls = 0"
+      ]
     }
   ],
   "notes": [
     "Lines 102 and 103 reset both ids before any check.",
-    "ai_FireCannonVolley is SIZE_MISMATCH in C. Only its entry test was read from GoldTL 0x004a6550: it compares 0x00772848 with the gunner id (0x004a6569) and 0x0077284c with the building id (0x004a657e) and jumps to the exit at 0x004a6ba0 on a mismatch. The remaining 1500 bytes (spread, projectile spawn, cost) were not read.",
+    "ai_FireCannonVolley is SIZE_MISMATCH in C and was read from GoldTL 0x004a6550 to 0x004a6bac. It returns 0 unless 0x00772848 equals the gunner id (0x004a6569) and 0x0077284c the building id (0x004a657e). It then branches on the ammunition kind 0x00772894 (1 at 0x004a65e4, 2 at 0x004a66cb, 3 at 0x004a68af, else exit at 0x004a6ba0), spawns that many particles, perturbs each with the spread, and calls gm_CalcArtilleryVolleyCost with the ball count and gm_SendCannonVolleys(cannon, gunner, up to three particles, cost, 0x007728b8, 0x007728b4), returning 1. It never writes the stored ids. The call order and arguments match ai_FireCannonVolley.c:85-210; the x87 offset arithmetic was not compared instruction by instruction.",
     "The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (lines 112 and 118).",
     "The shot power is the solved speed as a percentage of the allowed speed range (line 144).",
     "GoldDETL stores the results in separate globals, GoldTL and Gold in the struct at g_77284c (lines 169 to 187)."

@@ -1,0 +1,427 @@
+{
+  "id": "character-script-flag",
+  "title": "Character flag +0x1b4 bit 0: master active, assistant idling",
+  "level": 4,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "flags",
+  "summary": "Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag writes). On a building master (kind 1 or 2 with +0x164 set) it is the Meisterbrief option 'allowed to meddle in the business': the master runs the building and the player's own building dialogs answer 'X is taking care of that!'. On an assistant (role 0x1b or 0x1c, the Friedhof Gehilfe) it means the assistant is idling: the scene plays 'faulenzen', work counts for little and the player can thrash him back to work.",
+  "stateVar": "*(unsigned int*)(character + 0x1b4) & 1",
+  "sources": [
+    {
+      "function": "he_SetEntityScriptFlag",
+      "file": "src/Develop/DieGildeAddOn/game/he_SetEntityScriptFlag.c",
+      "module": "GOLDTL",
+      "va": "0x005904a0",
+      "basis": "source"
+    },
+    {
+      "function": "ahm_ResetEntityState",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "module": "GOLDTL",
+      "va": "0x0047ddf0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocClientSpieler",
+      "module": "GOLDTL",
+      "va": "0x0050a7e0",
+      "basis": "native"
+    },
+    {
+      "function": "cm_ClientExEmployWorker",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ClientExEmployWorker.c",
+      "module": "GOLDTL",
+      "va": "0x004cbde0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunProdSettingsDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005ceef0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateOwnerBuildings",
+      "module": "GOLDTL",
+      "va": "0x005422c0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_AssignBuildingOwner",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005059b0",
+      "basis": "source"
+    },
+    {
+      "function": "he_RunAction0x93",
+      "module": "GOLDTL",
+      "va": "0x0057b390",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateWorkerArrival",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c",
+      "module": "GOLDTL",
+      "va": "0x004833a0",
+      "basis": "source"
+    },
+    {
+      "function": "he_DispatchEntityInteractReturn",
+      "file": "src/Develop/DieGildeAddOn/game/he_DispatchEntityInteractReturn.c",
+      "module": "GOLDTL",
+      "va": "0x0058f020",
+      "basis": "source"
+    },
+    {
+      "function": "ls_LoadEntities",
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "module": "GOLDTL",
+      "va": "0x00522e30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_master",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character is a building master: kind byte +2 is 1 or 2 and the master byte +0x164 is set. gm_FindBuildingOwner returns such a character (or a kind 6 or 7 player) for the building at its +0x16c."
+    },
+    {
+      "name": "stored_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0 of the building's stored master settings word at building+0x99, which the Meisterbrief dialog writes together with the master's own word."
+    },
+    {
+      "name": "city_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The master's building has class 0xb, 0xc or 0xd and belongs to the city (gm_CityEntity)."
+    },
+    {
+      "name": "player_takes_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AssignBuildingOwner gives the building to an owner of kind 6 or 7 (a dynasty) and finds a character attached to it."
+    },
+    {
+      "name": "is_owner_guard",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character is the owner returned by gm_FindBuildingOwner for its own +0x16c building. GOLDTL and GOLD he_SetEntityScriptFlag then return without touching the flag; GOLDDETL has no such check."
+    },
+    {
+      "name": "job_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Action 0x93: the character's job byte +0x180 is 4, 0x8c or 0x8d (state 1 also accepts 0)."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "gm_RandomFloat01() times 100. Action 0x93 state 0 starts idling above 75 plus the building tech effect 0x15 bonus (0.25 percent per point); state 1, gm_UpdateWorkerArrival and the thrash do not need it except for the 75 threshold."
+    },
+    {
+      "name": "master_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Action 0x93 state 1: the building's master has this same bit set and the assistant has a job record at +0x184. Then the assistant always stops idling."
+    },
+    {
+      "name": "flag",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "values": {
+        "0": "master stays out of the business / assistant working",
+        "1": "master runs the business / assistant idling"
+      },
+      "doc": "Bit 0 of +0x1b4. The other bits of the word are separate latches (worker-hour-latch, the ai-meister-*-latch machines, 0x10 recovery)."
+    },
+    {
+      "name": "script_exits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Times he_SetEntityScriptFlag asked the character's running gfx script (id at job record +0x28) to exit before it wrote the bit, so the scene script is rebuilt for the new state."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "gm_AllocClientSpieler(slot)",
+      "doc": "A character slot is filled. The four dwords +0x1b4..+0x1c0 are cleared, then ahm_ResetEntityState runs."
+    },
+    {
+      "id": "employ",
+      "label": "cm_ClientExEmployWorker",
+      "doc": "A character is employed in a building; its 16 byte word block at +0x1b4 is copied from the building's stored settings at +0x99."
+    },
+    {
+      "id": "box-on",
+      "label": "Meisterbrief: allowed to meddle",
+      "doc": "The player ticks the first Meisterbrief check box (text 0x1952 'Allowed to meddle in the business.')."
+    },
+    {
+      "id": "box-off",
+      "label": "Meisterbrief: stay out",
+      "doc": "The player clears the first Meisterbrief check box (text 0x1951 'Had better stay out of it!')."
+    },
+    {
+      "id": "city-tick",
+      "label": "gm_UpdateOwnerBuildings",
+      "doc": "Periodic pass over owned buildings."
+    },
+    {
+      "id": "owner-change",
+      "label": "gm_AssignBuildingOwner",
+      "doc": "A building changes owner."
+    },
+    {
+      "id": "a93-idle",
+      "label": "action 0x93 state 0",
+      "doc": "The Friedhof worker cycle rolls whether each worker of the building starts idling."
+    },
+    {
+      "id": "a93-resume",
+      "label": "action 0x93 state 1",
+      "doc": "The Friedhof worker cycle rolls whether each idling worker goes back to work."
+    },
+    {
+      "id": "shift-hour",
+      "label": "gm_UpdateWorkerArrival",
+      "doc": "At 7:00, 12:00 and 18:00 one idling assistant of the household may be put back to work (see worker-hour-latch)."
+    },
+    {
+      "id": "thrash",
+      "label": "left click on idling assistant",
+      "doc": "The player left-clicks a hovered character whose bit is set (he_DispatchEntityInteractReturn)."
+    },
+    {
+      "id": "load",
+      "label": "ls_LoadEntities",
+      "doc": "A savegame is loaded; the 16 bytes at +0x1b4 are read back, so the bit has the saved value."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Bit 0 clear",
+      "value": "0",
+      "doc": "A master leaves the business to the player; an assistant works normally."
+    },
+    {
+      "id": "set",
+      "label": "Bit 0 set",
+      "value": "1",
+      "doc": "A master runs the building himself: the player's production, storage, Rohstoffsuchen, Razzia and Friedhof assistant dialogs are blocked with 'X is taking care of that!' and event messages for the building use the master message kinds 0x60b or 0x60d or are not shown. An assistant idles: his scene script is 'faulenzen', his work rate drops and hovering him offers to thrash him."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "set",
+      "event": "alloc",
+      "guard": "is_master",
+      "actions": [
+        "flag = 1"
+      ],
+      "calls": [
+        "ahm_ResetEntityState"
+      ],
+      "doc": "A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte.",
+      "src": "alchemistry_logic.c:101"
+    },
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "alloc",
+      "actions": [
+        "flag = 0"
+      ],
+      "doc": "Any other new character starts with the bit clear.",
+      "src": "0x0050b660"
+    },
+    {
+      "from": "*",
+      "to": "set",
+      "event": "employ",
+      "guard": "stored_active",
+      "actions": [
+        "flag = 1"
+      ],
+      "calls": [
+        "ahm_ResetEntityState"
+      ],
+      "doc": "The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten.",
+      "src": "cm_ClientExEmployWorker.c:135"
+    },
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "employ",
+      "actions": [
+        "flag = 0"
+      ],
+      "doc": "The building's stored settings say the master stays out of the business.",
+      "src": "cm_ClientExEmployWorker.c:135"
+    },
+    {
+      "from": "*",
+      "to": "set",
+      "event": "box-on",
+      "actions": [
+        "flag = 1"
+      ],
+      "calls": [
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99.",
+      "src": "d2_RunProdSettingsDialog.c:268"
+    },
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "box-off",
+      "actions": [
+        "flag = 0"
+      ],
+      "calls": [
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The player takes the business back from the master.",
+      "src": "d2_RunProdSettingsDialog.c:284"
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "city-tick",
+      "guard": "city_building && is_master",
+      "actions": [
+        "flag = 1"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "A master of a city owned building of class 0xb, 0xc or 0xd is always made to run it: the word with bit 0 set is sent as an attribute change. A city building without a master gets one requested instead.",
+      "src": "0x0054249e"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "owner-change",
+      "guard": "player_takes_building",
+      "actions": [
+        "flag = 0"
+      ],
+      "doc": "When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared.",
+      "src": "spiel.c:3549"
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "a93-idle",
+      "guard": "!is_master && job_ok && roll > 75",
+      "actions": [
+        "flag = 1",
+        "script_exits++"
+      ],
+      "calls": [
+        "he_SetEntityScriptFlag"
+      ],
+      "doc": "A Friedhof worker on one of the jobs 4, 0x8c or 0x8d starts idling. The threshold rises with the building's tech effect 0x15, so better equipped buildings idle less.",
+      "src": "0x0057b457"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "a93-resume",
+      "guard": "!is_master && job_ok && (roll > 75 || master_active)",
+      "actions": [
+        "flag = 0",
+        "script_exits++"
+      ],
+      "calls": [
+        "he_SetEntityScriptFlag"
+      ],
+      "doc": "An idling worker who is not the building's master goes back to work one time in four, or always when the building has an active master and the worker has a job record.",
+      "src": "0x0057b5da"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "shift-hour",
+      "guard": "!is_master && roll > 75",
+      "actions": [
+        "flag = 0",
+        "script_exits++"
+      ],
+      "calls": [
+        "he_SetEntityScriptFlag"
+      ],
+      "doc": "At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four.",
+      "src": "gm_UpdateWorkerArrival.c:51"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "thrash",
+      "guard": "!is_owner_guard",
+      "actions": [
+        "flag = 0",
+        "script_exits++"
+      ],
+      "calls": [
+        "he_SetEntityScriptFlag",
+        "cm_RequestCopyEntityData",
+        "ch_AttachEntityGfxScript"
+      ],
+      "doc": "The player thrashes the idling assistant: the flag is cleared, a copy-entity request with code -5 goes out and the FRIEDHOF schlag gfx script is attached to him.",
+      "src": "he_DispatchEntityInteractReturn.c:17"
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "thrash",
+      "guard": "is_owner_guard",
+      "calls": [
+        "he_SetEntityScriptFlag"
+      ],
+      "doc": "In GOLDTL and GOLD the clear is refused for a character that owns its own building: he_SetEntityScriptFlag returns before it requests the script exit, so the thrash script still plays but the flag stays.",
+      "src": "he_SetEntityScriptFlag.c:14"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "load",
+      "doc": "The saved word block replaces the current one; the bit keeps its saved value.",
+      "src": "loadsave.c:2212"
+    }
+  ],
+  "notes": [
+    "Readers, all of the bit on the character: as master test through gm_FindBuildingOwner, d2_CheckOwnerBlocked (blocks d2_OpenFriedhofGehilfenDialog, d2_RunProductionTradeDialog, d2_RunRohstoffsuchenDialog, d2_ShowLagerOptions, d2_RunFriedhofUpgradeWorkerDialog, d2_OpenRazziaDialog with text 0x78), ai_EvaluateMeister and ai_RepairMeisterObjects (the AI master only works while the bit is set), he_RunHireWorkerJob, he_RunEntfuehrungHostage, he_RunTrainierenSkill, he_RunUpgradeDummy, he_RunSellGebaeudeObjekt, he_RunProduktion (lines 121, 183, 432), he_RunGebSpionage, he_RunTaschendieb, he_RunUpgraden, he_RunGetier, he_RunBuildingExpansion, he_RunGrabpflege (line 129), he_RunLagerErweitern, he_RunSetGebUpgrade, he_RunKraeuter, he_RunGebaeudeReparieren, he_RunRohstoffsuchen (line 230), he_RunAction0x93 state 1. As assistant test on the character itself: d3_UpdateBuildingSceneScripts (faulenzen), sv_UpdateSceneHover (text 0x414c 'Clout X one...', cursor 0x2e), sv_HandleObjects (an idling role 0x1c character cannot be selected), he_DispatchEntityInteractReturn, he_RunProduktion line 262 (work rate 0.01), he_RunGrabpflege line 96 (grave care at a quarter), he_RunRohstoffsuchen line 101 (not counted as a contributor), gm_UpdateWorkerArrival.",
+    "The C of he_RunEntfuehrungHostage, he_RunRohstoffsuchen, he_RunProduktion, he_RunGebSpionage, sv_HandleObjects, sv_UpdateSceneHover, gm_UpdateOwnerBuildings, he_RunAction0x93 and he_RunKraeuter is not proven equal to the program. Each of their bit 0 tests was checked in GOLDTL native code (test byte ptr [reg + 0x1b4], 1 with the branch sense of the C), so the reader list holds.",
+    "The two meanings share one bit because gm_FindBuildingOwner only returns kind 1, 2, 6 or 7 characters while the assistant tests look at role 0x1b or 0x1c characters. Whether one character can be both was not checked.",
+    "ls_SaveEntities (SIZE_MISMATCH) writes the 16 bytes at +0x1b4; its native code was not read."
+  ]
+}

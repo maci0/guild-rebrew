@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_FindBuildingOwner returns an owner with bit 1 of +0x1b4 set; the final message is skipped."
+      "doc": "gm_FindBuildingOwner returns an owner with bit 0 of +0x1b4 set (the master runs the business); the final message is skipped (see character-script-flag)."
     },
     {
       "name": "gains",

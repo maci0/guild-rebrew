@@ -1,0 +1,171 @@
+{
+  "id": "gm-head-set-icon-cache",
+  "title": "Head set portrait icon cache",
+  "level": 4,
+  "parent": "gm-head-icon-table",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.",
+  "stateVar": "HEAD_SET.head[0] (255 = not resolved)",
+  "sources": [
+    {
+      "function": "ch_AssignHeadIcon",
+      "file": "src/Develop/DieGildeAddOn/game/ch_AssignHeadIcon.c",
+      "module": "GOLDTL",
+      "va": "0x004fdfe0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResolveHeadSetIcons",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveHeadSetIcons.c",
+      "module": "GOLDTL",
+      "va": "0x004fdd70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "head0",
+      "role": "internal",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "255": "not resolved or first icon missing"
+      },
+      "doc": "head[0] of the head set: index of the first portrait icon in gm_HeadIconEntries, or 255."
+    },
+    {
+      "name": "found_count",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "How many of the four icon names <base>_HEAD0.._HEAD3 exist in the icon table, counted from head 0 without gaps; a search fills exactly these slots, the rest get 255."
+    },
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of leading head slots that are not 255 after the search; the portrait chooses among these."
+    },
+    {
+      "name": "seed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Field +4 of the character figure, used to pick one of the n icons so a person keeps the same face."
+    },
+    {
+      "name": "icon",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Portrait id written to the figure (+0x188): 0x639 plus the chosen table index, or 0x639 alone when no icon was found."
+    }
+  ],
+  "events": [
+    {
+      "id": "lookup",
+      "label": "ch_AssignHeadIcon (head set path)",
+      "doc": "A character without a loaded model, or before the head icon table exists, gets its portrait from its head set."
+    },
+    {
+      "id": "resolve",
+      "label": "gm_ResolveHeadSetIcons()",
+      "doc": "Head set selection (gm_SelectEntityHeadSet, gm_LookupPortraitSpec, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait."
+    }
+  ],
+  "initial": "unresolved",
+  "states": [
+    {
+      "id": "unresolved",
+      "label": "head[0] = 255",
+      "value": "255",
+      "doc": "The set's portrait icons have not been looked up yet, or the first one does not exist."
+    },
+    {
+      "id": "searching",
+      "label": "Searching icon names",
+      "kind": "choice",
+      "doc": "The four icon file names of the set are compared with every entry of the head icon table."
+    },
+    {
+      "id": "resolved",
+      "label": "head[0] < 255",
+      "doc": "The set's icon indexes are cached; later lookups only pick one of them."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unresolved",
+      "to": "searching",
+      "event": "lookup",
+      "src": "ch_AssignHeadIcon.c:87",
+      "doc": "The first portrait request for this set starts the search. ch_AssignHeadIcon builds one name per head, or the shorter _HEAD<i>_ICON.bmp form for the zigeunermeister set."
+    },
+    {
+      "from": "unresolved",
+      "to": "searching",
+      "event": "resolve",
+      "src": "gm_ResolveHeadSetIcons.c:25",
+      "doc": "Head set selection starts the search. This routine tries the long name first and the short name second for every head."
+    },
+    {
+      "from": "searching",
+      "to": "resolved",
+      "guard": "found_count > 0",
+      "actions": [
+        "head0 = 0",
+        "n = found_count"
+      ],
+      "src": "ch_AssignHeadIcon.c:106",
+      "doc": "At least the first head icon exists, so the set is marked as resolved with its found icons."
+    },
+    {
+      "from": "searching",
+      "to": "unresolved",
+      "actions": [
+        "head0 = 255",
+        "n = 0",
+        "icon = 0x639"
+      ],
+      "src": "ch_AssignHeadIcon.c:100",
+      "doc": "The first head icon is missing, so the set stays unresolved and is searched again next time; a portrait request then gets the default portrait 0x639 (ch_AssignHeadIcon.c:122).",
+      "guard": "found_count == 0"
+    },
+    {
+      "from": "resolved",
+      "to": "resolved",
+      "event": "lookup",
+      "guard": "n > 0",
+      "actions": [
+        "icon = 0x639 + seed % n"
+      ],
+      "src": "ch_AssignHeadIcon.c:118",
+      "doc": "The person gets one of the cached faces, chosen by his seed. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index."
+    },
+    {
+      "from": "resolved",
+      "to": "resolved",
+      "event": "resolve",
+      "src": "gm_ResolveHeadSetIcons.c:26",
+      "doc": "The icons are already known, so nothing is searched."
+    }
+  ],
+  "notes": [
+    "The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon.c:96-110, gm_ResolveHeadSetIcons.c:35-56). Heads 1 to 3 are resolved in the same call; only head 0 decides whether the next call returns early.",
+    "ch_AssignHeadIcon sets head[0] = 0 before the loop (line 94) and then overwrites it with 255 or the found index, so 0 is never left as a marker.",
+    "After a lookup that ends unresolved, ch_AssignHeadIcon still counts leading slots that are not 255 (lines 112-116); with head[0] = 255 that count is 0 and the figure gets icon 0x639 (line 122).",
+    "ch_AssignHeadIcon has a second path, used when the figure has a model and gm_HeadIconEntries exists: it searches the model's mesh names for kopf or head and uses <mesh>_ICON.bmp directly (lines 42-76); that path does not touch the head set cache. A model in the first universe (d3_Universes) returns without setting an icon.",
+    "The initial 255 values come from the static tables gm_WorkerMaleHeadSets, gm_WorkerFemaleHeadSets, gm_MaleHeadSets, gm_FemaleHeadSets and gm_SpyHeadSets in client_tables.c.",
+    "The two routines build the icon names differently: ch_AssignHeadIcon uses only the short form for zigeunermeister and only the long form otherwise; gm_ResolveHeadSetIcons tries the long form and then the short form for every set.",
+    "head0 = 0 in the simulator stands for any found icon index; the real value is the index in gm_HeadIconEntries."
+  ]
+}

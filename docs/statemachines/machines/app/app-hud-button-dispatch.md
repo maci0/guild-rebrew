@@ -25,7 +25,7 @@ stateDiagram-v2
     state "Message filter" as s5
     state "Stadtstatistik (town statistics)" as s6
     state "Stammbaum (family tree)" as s7
-    state "Status banner g_14a5544" as s8
+    state "Status banner 0x89 'You are about to die...'" as s8
     [*] --> s0
     s0 --> s1: button-action [alive && button == 1]
     s0 --> s2: button-action [alive && button == 2]
@@ -57,7 +57,7 @@ stateDiagram-v2
 | Message filter |  | normal | d2_RunMessageFilterDialog |  |
 | Stadtstatistik (town statistics) |  | normal | d2_RunStadtStatistikDialog |  |
 | Stammbaum (family tree) |  | normal | d2_RunStammbaumDialog(player id, ..., 0, 0x657c7) |  |
-| Status banner g_14a5544 |  | normal | A short status line tells the player that this is not available. The text is g_14a5544; its wording is in the text file, not in the code. |  |
+| Status banner 0x89 'You are about to die...' |  | normal | A short status line tells the player that the character is dying, and no dialog opens. g_14a5544 is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE). |  |
 
 ## Transitions
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 | 4 | Waiting | button-action | `alive && button == 5` | Message filter | The player clicked the filter button and chooses which messages are shown. |  | `d2_RunMessageFilterDialog` | `main_RunFrameLoop.c:546` |
 | 5 | Waiting | button-action | `alive && button == 6` | Stadtstatistik (town statistics) | The player clicked the town button and sees the town statistics. |  | `d2_RunStadtStatistikDialog` | `main_RunFrameLoop.c:549` |
 | 6 | Waiting | button-action | `alive && button == 7` | Stammbaum (family tree) | The player clicked the family tree button and sees the dynasty's ancestors and children. |  | `d2_RunStammbaumDialog` | `main_RunFrameLoop.c:552` |
-| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner g_14a5544 | The message filter button is not in the dead-player list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop.c:564` |
+| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner 0x89 'You are about to die...' | The player's character is dead or dying (byte +8 is 0) and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop.c:564` |
 | 8 | Privilegien (privileges) | done |  | Waiting | The privileges dialog was closed. |  |  | `main_RunFrameLoop.c:535` |
 | 9 | Player ranking | done |  | Waiting | The ranking dialog was closed. |  |  | `main_RunFrameLoop.c:538` |
 | 10 | Inventory | done |  | Waiting | The inventory dialog was closed. |  |  | `main_RunFrameLoop.c:541` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | 12 | Message filter | done |  | Waiting | The message filter dialog was closed. |  |  | `main_RunFrameLoop.c:547` |
 | 13 | Stadtstatistik (town statistics) | done |  | Waiting | The town statistics dialog was closed. |  |  | `main_RunFrameLoop.c:550` |
 | 14 | Stammbaum (family tree) | done |  | Waiting | The family tree dialog was closed. |  |  | `main_RunFrameLoop.c:553` |
-| 15 | Status banner g_14a5544 | done |  | Waiting | The banner was shown; the frame continues. |  |  | `main_RunFrameLoop.c:567` |
+| 15 | Status banner 0x89 'You are about to die...' | done |  | Waiting | The banner was shown; the frame continues. |  |  | `main_RunFrameLoop.c:567` |
 
 ## Events
 

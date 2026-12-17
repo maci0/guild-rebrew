@@ -74,7 +74,7 @@ stateDiagram-v2
 | `allowed` | input | bool | 1 |  | A target exists, d2_CheckActionBlocker(player, 3) passes and the target is not inside a building it owns. |
 | `protected` | input | bool | 0 |  | Target byte +0x1b1 is nonzero. |
 | `hideout` | input | bool | 1 |  | Target field +0x170 is set or ai_FindEntityInFavorRange finds a building. |
-| `henchmen` | input | int | 1 | 0..8 | Entity slots with the marker byte set; their ids fill up to 8 message slots. |
+| `henchmen` | input | int | 1 | 0..8 | Persons with the selection mark (entity byte +0x188) set, scanned over all 768 slots; their ids fill the message slots from +0x38. |
 | `ret` | output | int | 0 |  | Return value: 1 when the kidnapping was ordered. |
 
 ## Sources
@@ -86,5 +86,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The henchman marker is byte 0x0c of the unnamed block at +0x17c of the entity record; its exact meaning is not named in the source.
+- The henchman marker is byte 0x0c of the block at +0x17c, that is entity byte +0x188, the selection mark the worker rows of the player bar set when the player ticks a worker (ui-d2-building-worker-row). The kidnappers are therefore the persons the player has selected. The loop (d2_RunEntfuehrungDialog.c:112 to 116) has no upper bound: a ninth selected person would overwrite the message fields from +0x58 on (victim, hideout). With nobody selected the box txt_TextEntries[0x19e3] (pointer 0x14abaac) is shown.
 - GoldTL and GoldDETL only. Loop flags 0x677c7.

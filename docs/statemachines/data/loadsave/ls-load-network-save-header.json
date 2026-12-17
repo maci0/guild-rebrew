@@ -91,7 +91,7 @@
     {
       "id": "names",
       "label": "Old or new header",
-      "doc": "Headers from version 0x10054 on also hold the last name, a map or speed byte and the start year.",
+      "doc": "Headers from version 0x10054 on also hold the player's family name, faith and coat of arms.",
       "kind": "choice"
     },
     {
@@ -169,7 +169,7 @@
       "calls": [
         "CloseVfsStream"
       ],
-      "doc": "A current save also restores last name, the byte at +0x63 and the start year.",
+      "doc": "A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64).",
       "src": "ls_LoadNetworkSaveHeader.c:94"
     },
     {
@@ -187,7 +187,7 @@
   ],
   "notes": [
     "The result of ls_LoadSavegameHeader is not checked.",
-    "lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear are named as in the source. What each setting controls in the lobby was not traced.",
+    "lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:176-183), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.",
     "GOLD 0x00532ae0 and GOLDDETL 0x00520e00 build the same body, status RELOC."
   ]
 }

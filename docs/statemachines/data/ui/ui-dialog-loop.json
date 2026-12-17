@@ -323,7 +323,7 @@
     }
   ],
   "notes": [
-    "main_RunFrameLoop is RELOC in GOLDTL and GOLDDETL and a stub in GOLD (0x005309d0). The GOLD loop was not read.",
+    "main_RunFrameLoop is RELOC in GOLDTL and GOLDDETL and a stub in GOLD (0x005309d0). The GOLD listing was read for the handler part (0x00530aba to 0x00530b90): mouse input with flag 4, the same handler stack at 0x75f780 (8 byte slots, 0x400 bytes, depth 0x6f229c), the \"already registered\" report, and the decrement of d2_DialogCloseRequested (0x6f22a0) with a pop of the stack. A handler of 0 returns 1 (0x00530b8b). The protocol matches the GOLDTL C body.",
     "d2_ProcessMouseInput is SIZE_MISMATCH. The write of d2_DialogButtonAction was read from GOLDTL 0x00474f2a..0x004750fc and matches the C body.",
     "d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats lines 51 to 80 with its own form and buttons.",
     "Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).",

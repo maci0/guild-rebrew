@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78). he_StartCourtship only sets the action up when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
     },
     {
       "name": "actors_ok",
@@ -572,9 +572,8 @@
   "notes": [
     "he_RunCourtship is SIZE_MISMATCH in GOLDTL and GOLDDETL. The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunCourtship.c.",
     "States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunCourtship or he_StartCourtship.",
-    "GOLD has its own copy, he_StepCourtshipAction (0x00544a90, 3488 bytes, status STUB, file he_StepCourtshipAction.c). Its C shows the same states and modes but was not verified against GOLD native code.",
+    "GOLD has its own copy, he_StepCourtshipAction (0x00544a90, 3488 bytes, status STUB, file he_StepCourtshipAction.c). Its native code was compared with GOLDTL 0x0054ca10 instruction by instruction, ignoring absolute addresses: the instructions and the jump table targets (relative to the function start) are the same; the extra 8 bytes are trailing padding, and four callees carry other names in GOLD for functions of the same size (gm_ComputeWerbungSteps, gv_FindGraveyardWorkerSlot, gv_GetEntryIndexByKind, cm_SendAllocCutscene). The machine therefore holds for GOLD as well.",
     "gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.",
-    "The meaning of entity_state 5 and 6 (entity field +2) is inferred from use only: 6 receives the text messages, 5 gets the random step bonus.",
-    "flags & 2 is tested by he_StartCourtship and by the cleanup path; its exact meaning (record created on this peer) is not established here."
+    "The meaning of entity_state 5 and 6 (entity field +2) is inferred from use only: 6 receives the text messages, 5 gets the random step bonus."
   ]
 }

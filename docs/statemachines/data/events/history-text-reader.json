@@ -352,7 +352,7 @@
   "notes": [
     "After results 0, 5 and 6 the native function loops and examines the next entry at once; in the simulator fire read again.",
     "hst_ReadDueText (0x004b33c0) has the same flow but builds the text with hst_ParseText_Real, never runs command lines and has no result 5.",
-    "hst_ParseText_Fake_2nd_Pass (NEAR_MATCHING, 0x004b2a10) was not read in full.",
+    "hst_ParseText_Fake_2nd_Pass (NEAR_MATCHING, GOLDTL 0x004b2a10) was compared with native code for its return values: it returns 0 after the syntax error message 0x680ae0 (a space inside a label, more than two dashes, no digit after two dashes, a label left open at the end; returns at 0x004b2b83, 0x004b2ce8, 0x004b2d15) and 0 when hst_ParseContext fails, clearing the first field of the slot from hst_ParseCommandline_1st_Pass (0x004b2d7f-0x004b2d94). Otherwise it copies the expanded text and returns 1 (0x004b2dbb). This agrees with the C body, so a failed placeholder means a failed text result.",
     "GOLD compiles the flag setter as hst_SetHistoryScrollMode in hst_ParseCommandline_1st_Pass.c (0x004b1f90)."
   ]
 }

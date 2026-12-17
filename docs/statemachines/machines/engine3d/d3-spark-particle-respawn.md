@@ -59,4 +59,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Only a GOLDTL address is listed. Which effect installs this callback was not traced, so the description as sparks is an inference from the rise and decay arithmetic.
+- Only a GOLDTL address is listed. Nothing installs this callback in GOLDTL: 0x00417570 has no call reference and its address is stored nowhere in the image, and its helper d3_ResetParticleEmitter (0x00417530) has no reference either. The callback is unreached, so the description as sparks remains an inference from the rise and decay arithmetic.

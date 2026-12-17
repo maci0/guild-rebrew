@@ -65,12 +65,12 @@ stateDiagram-v2
 | 1 First name | `1` | normal | Only the name at +0x30. In the possessive variant an s or an apostrophe is added. |  |
 | 2 Title and first name | `2` | normal | The title from the text bank at 0x114 (0x11e for the other sex) chosen by byte +0xd, then the first name. Without a title only the name. |  |
 | 3 Office, first and family name | `3` | normal | The office or rank title chosen by byte +0x166 (text bank 0x253 or 0x27b), then first name and family name as far as they exist. The possessive ending is added after the family name. |  |
-| 4 Role and first name | `4` | normal | A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. Which roles these bytes hold is not named here. |  |
+| 4 Role and first name | `4` | normal | A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. Bank 0x130/0x18f is the master grade (key _BERUFE, entry 0 'No Master Grade', 1 'Master Thief'), bank 0x20d/0x230 the job (key _PERSONAL, entry 0 freelance, 1 'Journeyman Thief'). |  |
 | 5 Office title only | `5` | normal | Only the office or rank title of byte +0x166. |  |
 | 6 Family name | `6` | normal | The family name at +0x40, or the first name when there is none. |  |
 | 7 First and family name | `7` | normal | First name and family name joined by the markup $A, with possessive ending if asked for. |  |
 | 8 Office or title with name | `8` | normal | The office title if the character has one, otherwise the title of byte +0xd, then $A and the possessive first name. Outside the possessive variant the name part stays empty in this source. |  |
-| 9 Status title with name | `9` | normal | Office or title and first name separated by a space. Entity flag bits 0x200 to 0x2000 replace the office by entry 0x23 to 0x27 of the same text bank; what those five entries say is in the text file. The title text is taken in the requested grammatical variant. |  |
+| 9 Status title with name | `9` | normal | Office or title and first name separated by a space. Entity flag bits 0x200 to 0x2000 replace the office by entry 0x23 to 0x27 of the same text bank, tested in the order 0x1000 Emperor (Empress), 0x2000 Pope (Popess), 0x800 Chancellor of the Empire, 0x400 Grey Eminence, 0x200 Marshal of the Empire (read from the game's text data). The title text is taken in the requested grammatical variant. |  |
 | Invalid entity |  | final | The fallback text (entry 4 of the text view at 0x4644) was written. |  |
 | Town name |  | final | The name of the active town, with an s added in the possessive variant. |  |
 | Name written |  | final | The formatted name is in the output buffer and 1 is returned. |  |
@@ -128,4 +128,4 @@ stateDiagram-v2
 - RELOC in GoldTL (0x5186c0), GoldDETL (0x503130) and Gold (0x514ec0).
 - The range test rejects index 0xfffe first, so the placeholder branch for 0xfffe that follows it cannot be reached.
 - No C source calls this function by name. Its callers were not searched in the binary.
-- The text bank base numbers come in pairs selected by byte +9 of the slot (sex). Which value means which sex is not stated in this file.
+- The text bank base numbers come in pairs selected by byte +9 of the slot (sex). In the game's text data the lower base of each pair is the male bank (keys _TITEL_MAENNLICH 0x114, _BERUFE_MAENNLICH 0x130, _PERSONAL_MAENNLICH 0x20d, _AEMTER_MAENNLICH 0x253) and the higher the female bank (0x11e, 0x18f, 0x230, 0x27b), so byte +9 is 0 for men and nonzero for women.

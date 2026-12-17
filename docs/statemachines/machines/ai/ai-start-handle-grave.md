@@ -84,10 +84,10 @@ stateDiagram-v2
 | 12 | Existing grave? | automatic | `graveyards != 0 && rnd8 + age >= 0x23` | Free slot and affordable? | The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one. |  | `gm_RandomMod` | `ai_StartHandleGrave.c:107` |
 | 13 | Existing grave? | automatic |  | Rejected (returns 0) | No grave, and no graveyard or the actor is still too young. | returns `0` |  | `ai_StartHandleGrave.c:124` |
 | 14 | Better free slot? | automatic | `grave_grade >= 3` | Rejected (returns 0) | The grave already has the best grade. | returns `0` |  | `ai_StartHandleGrave.c:79` |
-| 15 | Better free slot? | automatic | `better_grade <= grave_grade` | Rejected (returns 0) | No free grave of a higher grade exists there. | returns `0` | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:124` |
+| 15 | Better free slot? | automatic | `better_grade <= grave_grade` | Rejected (returns 0) | No free grave of a higher grade exists there. | returns `0` | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:92` |
 | 16 | Better free slot? | automatic | `treasury * 22 / 100 <= price` | Rejected (returns 0) | The upgrade costs more than 22% of the treasury allows. | returns `0` | `gv_CalcGraveUpgradePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:96` |
 | 17 | Better free slot? | automatic |  | Selected (returns 0x3e) | The upgrade is affordable and is requested. | `op = 5`<br>`ret = 0x3e`<br>returns `0x3e` | `gm_GetEntitySlotIndex` | `ai_StartHandleGrave.c:98` |
-| 18 | Free slot and affordable? | automatic | `!free_slot` | Rejected (returns 0) | The graveyard has no free grave. | returns `0` | `gm_RandomMod` `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:124` |
+| 18 | Free slot and affordable? | automatic | `!free_slot` | Rejected (returns 0) | The graveyard has no free grave. | returns `0` | `gm_RandomMod` `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:110` |
 | 19 | Free slot and affordable? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | The grave costs more than 22% of the treasury. | returns `0` | `gv_CalcGravePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:115` |
 | 20 | Free slot and affordable? | automatic |  | Selected (returns 0x3e) | The grave is affordable and is requested. | `op = 4`<br>`ret = 0x3e`<br>returns `0x3e` |  | `ai_StartHandleGrave.c:117` |
 

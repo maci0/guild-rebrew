@@ -66,5 +66,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The override does not persist between calls. What mode 2 selects inside d2_BlitShape was not read for this machine.
+- The override does not persist between calls. It writes shape byte +0xd (0x00479dc7), but d2_BlitShape (0x00478fc0, RELOC) switches on byte +0xc (0x00479011, cases 0, 1 and 2), and of its callees only d2_BlitRleSprite (0x0047a320, EXACT) reads +0xd: it loads it into al at 0x0047a407 and overwrites eax before any use. In GOLDTL the forced value therefore has no visible effect on the blit.
 - GOLD (0x0047c960) truncates the index to one byte for both the range check and the table lookup.

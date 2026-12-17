@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | event 0x1b / 0x19 | The player enters a building interior (0x1b, Cat0d variant) or switches to a room (0x19, Node13 variant). |
+| `enter` | event 0x1b / 0x19 | The player opens the smithy interior HUD (0x1b, Cat0d variant) or switches to a room (0x19, Node13 variant). |
 | `leave` | event 0x1c / 0x1a | The player leaves the building interior (0x1c) or leaves the room (0x1a). |
 
 ## Variables
@@ -64,5 +64,5 @@ stateDiagram-v2
 ## Notes
 
 - d2_UpdateTutCh2Node13Step.c:9 and :16 are the same two writes for room type 0x13.
-- Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). The raiser of 0x1b was not read.
+- Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). Of the 60 GOLDTL calls to d2_DispatchTutorialInput, the only raiser of 0x1b is d2_RunSchmiedeInteriorHud (RELOC), (0x1b, building, 0, 0) at 0x0059c822 when the smithy interior HUD opens; the same function also raises 0x1c at 0x0059c987 when its loop ends.
 - An enter event in a state other than 4 falls through to the leave test in the C, which cannot match because the event id differs.

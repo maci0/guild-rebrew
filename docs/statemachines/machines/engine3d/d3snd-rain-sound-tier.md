@@ -87,7 +87,7 @@ stateDiagram-v2
 ## Notes
 
 - Sample names: LeichtNah_l_01, LeichtFern_l_01, MittelNah_l_01, MittelFern_l_01, StarkNah_l_01, StarkFern_l_01, Tropfen_s. Nah means near, Fern means far.
-- In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (line 287). The meaning of that argument of sb_PlayVoice was not checked.
+- In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (line 287). sb_PlayVoice (RELOC) stores it as the voice loop count, but sb_StartVoice (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_AllocVoice clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.
 - In the light to medium tier the volume variable used for an existing drip voice is the medium near volume, in the other tiers it is the dominant near volume.
 - After the tier work the same call runs the wind gust check, see d3snd-wind-gust-timer.
 - The function also copies the current game time into four d3snd_RainLastUpdate fields on every enabled call (lines 71 to 74). No reader was looked up.

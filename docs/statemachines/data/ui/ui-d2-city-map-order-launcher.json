@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) returned nonzero. The owner cannot give orders here right now."
+      "doc": "d2_CheckOwnerBlocked(building) returned nonzero. The owner cannot give orders here right now: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "has_building",

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-gildenkasse-dialog.json`](../../data/ui/ui-d2-gil
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can withdraw money to himself.
+Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can pay money from his own purse into the treasury.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-gildenkasse-dialog)
 
@@ -28,8 +28,8 @@ stateDiagram-v2
     s1 --> s2
     s2 --> s4: right-click
     s3 --> s4: right-click
-    s3 --> s4: click-take [has_stock]
-    s3 --> s3: click-take
+    s3 --> s4: click-pay [has_stock]
+    s3 --> s3: click-pay
     s3 --> s4: click-cancel
     s4 --> [*]
 ```
@@ -53,8 +53,8 @@ stateDiagram-v2
 | 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog.c:108` |
 | 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
 | 4 | Balance and slider | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
-| 5 | Balance and slider | click-take | `has_stock` | Closed | The chosen amount is moved between treasury and guild master by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:122` |
-| 6 | Balance and slider | click-take |  | Balance and slider | The stock check failed; nothing happens. |  |  | `d2_RunGildenkasseDialog.c:117` |
+| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:122` |
+| 6 | Balance and slider | click-pay |  | Balance and slider | The stock check failed; nothing happens. |  |  | `d2_RunGildenkasseDialog.c:117` |
 | 7 | Balance and slider | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunGildenkasseDialog.c:132` |
 
 ## Events
@@ -62,7 +62,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | d2_RunGildenkasseDialog(building) | The game calls this function. |
-| `click-take` | First button below the slider | The player clicks this control of the dialog. |
+| `click-pay` | First button below the slider | The player clicks this control of the dialog. |
 | `click-cancel` | Second button below the slider | The player presses the cancel button. d2_DialogButtonAction is 1. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_master` | input | bool | 0 |  | Building category and the local player's grade match: 0x17 with 0x1e, 0x18 with 0x1f, 0x19 with 0x20 or 0x1a with 0x21 (the four guild houses and their master titles). |
-| `has_stock` | input | bool | 1 |  | gm_CheckEntityStock accepts the slider amount for the local player. |
+| `has_stock` | input | bool | 1 |  | gm_CheckEntityStock: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box. |
 
 ## Sources
 
@@ -82,5 +82,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The direction of cm_RequestMoveCredits(treasury id, player id, town, amount) and what gm_CheckEntityStock tests were not traced; the form text decides whether the player sees it as a withdrawal.
+- cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. gm_CheckEntityStock (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.
 - Loop flags 0x677c7.

@@ -92,5 +92,5 @@ stateDiagram-v2
 - While d3snd_VoiceQueuePaused is set the function returns at once (line 34). It is written by d3snd_SetVoiceQueuePaused, not covered by this machine.
 - d3snd_FanfareActive is also cleared by d3snd_StopTrackedVoices (found by grep, not modeled).
 - The queue clock is gm_GameTicks * 13 (line 37).
-- The role of the MausclickLinks entry as an end marker for the fanfare is read from the code path. Why a click sample is used for it is unknown.
+- The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterpruefungPassed (0x00565350, RELOC, line 155), he_RunTitleGrantEvent (lines 131 and 162), d2_ShowTitleAward (0x0055b020, RELOC, line 165) and d2_HandleTalentLevelDialog (0x00555a80, RELOC, line 121) queue MausclickLinks_s_01 with d3snd_QueueSound(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.
 - Gold 0x004c02e0 and GOLDDETL 0x004ae660 share the body.

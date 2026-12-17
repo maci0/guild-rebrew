@@ -1,0 +1,217 @@
+{
+  "id": "ui-d2-tutorial-substep",
+  "title": "Tutorial lesson sub-step counter",
+  "level": 4,
+  "parent": "ui-d2-tutorial-lesson",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "d2_TutorialState[14] (+0x38) counts how far the player got inside one tutorial lesson that needs several clicks. d2_StepTutorialStateMachine sets it to 0 when a lesson page is shown; the chapter 3 lesson filters raise it as the player opens the right panel, presses the right button and finally places or buys the right building. d2_GetTutSubStepIndex and d2_GetTutCh5SubStep read it so the cue arrows point at the next control.",
+  "stateVar": "d2_TutorialState[14]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c",
+      "function": "d2_CheckTutCh3Cat0aBuildGate",
+      "module": "GOLDTL",
+      "va": "0x0057fa40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c",
+      "function": "d2_CheckTutCh3Cat12BuyGate",
+      "module": "GOLDTL",
+      "va": "0x0057fbc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c",
+      "function": "d2_CheckTutCh3Msg26Node1d0Gate",
+      "module": "GOLDTL",
+      "va": "0x0057fce0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c",
+      "function": "d2_GetTutSubStepIndex",
+      "module": "GOLDTL",
+      "va": "0x0057fbb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+      "function": "d2_StepTutorialStateMachine",
+      "module": "GOLDTL",
+      "va": "0x0057e0a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "msg",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Tutorial event code m[0] given to the lesson filter. 0x24 a building was placed or bought (m[1] the building), 0x25 to 0x28 interface events whose element id is m[3]. The exact meaning of each code is not established."
+    },
+    {
+      "name": "element",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "m[3]: id of the interface element the event refers to. 0x155 and 0x1d0 are the controls the chapter 3 lessons ask for."
+    },
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Prototype category of the building in m[1]: 0x0a in the build lesson, 0x12 in the buy lesson (which also needs the local player as owner)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Filter result: 1 the event belongs to the lesson, 0 it is refused."
+    }
+  ],
+  "events": [
+    {
+      "id": "page",
+      "label": "lesson page shown",
+      "doc": "d2_StepTutorialStateMachine leaves state 1 after showing a lesson page."
+    },
+    {
+      "id": "build-event",
+      "label": "d2_CheckTutCh3Cat0aBuildGate(m)",
+      "doc": "An event while the chapter 3 build lesson is active."
+    },
+    {
+      "id": "buy-event",
+      "label": "d2_CheckTutCh3Cat12BuyGate(m)",
+      "doc": "An event while the chapter 3 buy lesson is active."
+    },
+    {
+      "id": "node-event",
+      "label": "d2_CheckTutCh3Msg26Node1d0Gate(m)",
+      "doc": "An event while the chapter 3 lesson that waits for element 0x1d0 is active."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 start",
+      "value": "0",
+      "doc": "The lesson page was just shown; the player has done none of the steps."
+    },
+    {
+      "id": "s1",
+      "label": "1 first click",
+      "value": "1",
+      "doc": "The player clicked the first control the lesson asks for."
+    },
+    {
+      "id": "s2",
+      "label": "2 second step",
+      "value": "2",
+      "doc": "Build lesson: a category 0x0a building was placed. Buy lesson: the second control 0x1d0 was used."
+    },
+    {
+      "id": "s3",
+      "label": "3 bought",
+      "value": "3",
+      "doc": "Buy lesson: the player bought a category 0x12 building."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "s0",
+      "event": "page",
+      "src": "0x0057e0a0",
+      "doc": "Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:77, state 1 case)."
+    },
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "build-event",
+      "guard": "msg == 0x25 && element == 0x155",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat0aBuildGate.c:13",
+      "doc": "The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "build-event",
+      "guard": "msg == 0x24 && category == 0x0a",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat0aBuildGate.c:18",
+      "doc": "The player placed the asked-for building."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "build-event",
+      "guard": "msg == 0x24 && category == 0x0a",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat0aBuildGate.c:18",
+      "doc": "Another building of the right category keeps the step at 2."
+    },
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "buy-event",
+      "guard": "msg == 0x28 && element == 0x155",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:15",
+      "doc": "First step of the buy lesson: control 0x155."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "buy-event",
+      "guard": "msg == 0x27 && element == 0x1d0",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:19",
+      "doc": "Second step: control 0x1d0."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "buy-event",
+      "guard": "msg == 0x24 && category == 0x12",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:25",
+      "doc": "The player bought a category 0x12 building of their own."
+    },
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "node-event",
+      "guard": "msg == 0x26 && element == 0x1d0",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Msg26Node1d0Gate.c:12",
+      "doc": "The player used control 0x1d0; this lesson has only the one step."
+    }
+  ],
+  "notes": [
+    "Events that do not advance the counter are refused (0) or, for codes 0x1a and 0x1c, accepted without a change; d2_CheckTutCh3Cat0aBuildGate passes them to d2_CheckTutMsg1aNotCat12Node74.",
+    "The '>= 0' guards on the first step are always true for the values written, so a repeated first click resets the counter to 1 from any step.",
+    "d2_GetTutCh5SubStep (GOLDDETL 0x00565900) reads the counter as 0 to pick between two cue targets while a building of type 0x92 to 0x97 or 0x2db is selected."
+  ]
+}

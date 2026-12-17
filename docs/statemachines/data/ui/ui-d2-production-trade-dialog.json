@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "rooms_ok",
@@ -384,6 +384,6 @@
     "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
     "The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.",
     "The press-ware handler loops over all rows, so it acts once per row whose button id matches. In the wait-command path the result of cm_GetCommandResult is used without a null check (0x0059bdf4).",
-    "GOLDDETL uses other absolute addresses for the entity table and the window margins according to the C source. Its native code was not read."
+    "GOLDDETL 0x00580ce0 (1462 bytes) has the same instruction sequence as GOLDTL 0x0059ba40. Only absolute addresses differ (form name string, entity table, window margins, globals), so the machine holds for both editions."
   ]
 }

@@ -31,7 +31,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, flag bit 1 set and a job at that home exists."
+      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, bit 0 of +0x1b4 set (the assistant is idling) and a job at that home exists (see character-script-flag)."
     },
     {
       "name": "lucky",
@@ -52,7 +52,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Times he_SetEntityScriptFlag(found, 0) was called."
+      "doc": "Times he_SetEntityScriptFlag(found, 0) was called, putting an idling assistant back to work (see character-script-flag)."
     }
   ],
   "events": [

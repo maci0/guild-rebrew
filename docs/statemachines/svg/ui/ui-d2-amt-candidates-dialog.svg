@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 696" width="1170" height="696" role="img" aria-labelledby="t d" data-machine="ui-d2-amt-candidates-dialog" data-body="0 74 1170 622">
-<title id="t">Amt (office) candidates dialog</title><desc id="d">Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the middle button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.</desc>
+<title id="t">Amt (office) candidates dialog</title><desc id="d">Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -56,14 +56,14 @@
 <g class="fa-edge" data-i="4">
 <path class="fa-line" d="M645.0,68.0 C645.0,104.0 645.0,123.5 645.0,139.8 C645.0,156.0 645.0,169.0 645.0,190.8 C645.0,212.7 645.0,243.3 645.0,263.3 C645.0,283.3 645.0,292.7 645.0,302.0 C645.0,311.3 645.0,320.7 645.0,334.3 C645.0,348.0 645.0,366.0 486.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M645.0,68.0 C645.0,104.0 645.0,123.5 645.0,139.8 C645.0,156.0 645.0,169.0 645.0,190.8 C645.0,212.7 645.0,243.3 645.0,263.3 C645.0,283.3 645.0,292.7 645.0,302.0 C645.0,311.3 645.0,320.7 645.0,334.3 C645.0,348.0 645.0,366.0 486.0,402.0"/>
 <rect class="fa-lbg" x="525.0" y="204.0" width="239" height="48" rx="4"/>
-<text class="fa-ev" x="644.5" y="218.0" text-anchor="middle">middle-hold</text>
+<text class="fa-ev" x="644.5" y="218.0" text-anchor="middle">right-hold</text>
 <text class="fa-gd" x="644.5" y="232.0" text-anchor="middle">[!has_selection &amp;&amp; candidate_valid]</text>
 <text class="fa-ac" x="644.5" y="246.0" text-anchor="middle">/ has_selection = 1 …</text>
 </g>
 <g class="fa-edge" data-i="5">
 <path class="fa-line" d="M663.0,68.0 C853.0,104.0 853.0,122.0 853.0,134.5 C853.0,147.0 853.0,154.0 853.0,161.0 C853.0,168.0 853.0,175.0 853.0,193.8 C853.0,212.7 853.0,243.3 853.0,263.3 C853.0,283.3 853.0,292.7 853.0,302.0 C853.0,311.3 853.0,320.7 853.0,334.3 C853.0,348.0 853.0,366.0 511.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M663.0,68.0 C853.0,104.0 853.0,122.0 853.0,134.5 C853.0,147.0 853.0,154.0 853.0,161.0 C853.0,168.0 853.0,175.0 853.0,193.8 C853.0,212.7 853.0,243.3 853.0,263.3 C853.0,283.3 853.0,292.7 853.0,302.0 C853.0,311.3 853.0,320.7 853.0,334.3 C853.0,348.0 853.0,366.0 511.0,402.0"/>
 <rect class="fa-lbg" x="778.0" y="204.0" width="149" height="48" rx="4"/>
-<text class="fa-ev" x="852.5" y="218.0" text-anchor="middle">middle-release</text>
+<text class="fa-ev" x="852.5" y="218.0" text-anchor="middle">right-release</text>
 <text class="fa-gd" x="852.5" y="232.0" text-anchor="middle">[has_selection]</text>
 <text class="fa-ac" x="852.5" y="246.0" text-anchor="middle">/ has_selection = 0 …</text>
 </g>

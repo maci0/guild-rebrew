@@ -4,7 +4,7 @@ Generated from [`data/actions/action-countdown.json`](../../data/actions/action-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state.
+A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state. The record stands for the days during which the guild seats lie fallow (history command GILDENSITZE_BRACH).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-countdown)
 
@@ -80,6 +80,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The handler has no effect besides the countdown; what the counter stands for is decided by whoever queries records of kind 0x80. That reader was not traced here.
+- The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach.c:31-55). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (aemter.c:4176, amt_ReconcileOfficeHolders.c:94), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (aemter.c:4205).
 - The handler does not test pending_command_id.
 - GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each).

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-selected-method.json`](../../data/ai/ai-run-sele
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-ai_RunSelectedMethod calls the run routine of the stored method. On success it lowers the character's drives by half of the effect values of the goal method and of the executed method, raises drive 0xd by 500 (goal reached) or 250 (only a prerequisite done), and restores the executed method's working effect table. When the entity belongs to the same relationship as the published feud target, byte attribute 0x215 records the outcome.
+ai_RunSelectedMethod calls the run routine of the stored method. On success it lowers the character's drives by half of the effect values of the goal method and of the executed method, raises drive 0xd (TRAEGHEIT) by 500 (goal reached) or 250 (only a prerequisite done), and restores the executed method's working effect table. When the entity belongs to the same relationship as the published feud target, the outcome is added to its feud counter byte +0x215.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-selected-method)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `saved_method != 0 && run_ok && current_method == saved_method` | Goal method executed | The executed method is the goal itself. | `drive_d_bonus = 500`<br>`attr215 = watched ? 2 : 0`<br>`ret = 1`<br>returns `1` | `cm_AppendDesireDelta` `cm_SendChangeDesire` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:45` |
 | 1 | any state | run | `saved_method != 0 && run_ok` | Prerequisite executed | The executed method only prepares the goal. | `drive_d_bonus = 250`<br>`attr215 = watched ? 1 : 0`<br>`ret = 1`<br>returns `1` | `cm_AppendDesireDelta` `cm_SendChangeDesire` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:54` |
-| 2 | any state | run |  | Nothing executed | Nothing happened in the game world; only the outcome byte is updated for a watched entity. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:73` |
+| 2 | any state | run |  | Nothing executed | Nothing happened in the game world; only the feud counter of a watched entity grows by 3. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:73` |
 
 ## Events
 
@@ -59,8 +59,8 @@ stateDiagram-v2
 | `current_method` | input | int | 9 | 0..72 | Goal method the plan belongs to. |
 | `run_ok` | input | bool | 1 |  | The run routine exists and returned nonzero. |
 | `watched` | input | bool | 0 |  | ai_FeudTargetEntity is set and its field +4 equals the entity's relationship_id. |
-| `attr215` | output | int | 0 | 0 = not written, 1 = 1 prerequisite executed, 2 = 2 goal executed, 3 = 3 failed | Value written to entity attribute 0x215 when watched: 1 prerequisite done, 2 goal done, 3 nothing done. |
-| `drive_d_bonus` | output | int | 0 |  | Amount added to drive 0xd. |
+| `attr215` | output | int | 0 | 0 = nothing added, 1 = 1 prerequisite executed, 2 = 2 goal executed, 3 = 3 failed | Amount added to the feud counter byte +0x215 when watched: 1 prerequisite done, 2 goal done, 3 nothing done. |
+| `drive_d_bonus` | output | int | 0 |  | Amount added to drive 0xd (TRAEGHEIT). |
 | `ret` | output | bool | 0 |  | 1 when a method ran. |
 
 ## Sources
@@ -73,5 +73,5 @@ stateDiagram-v2
 
 - Run routines scale am_Methods[n].saved_effects before returning (for example ai_RunBeatUp, ai_RunSabotieren, the use object routines). ai_RunSelectedMethod applies saved_effects of the executed method and then copies effects back over saved_effects (0x20 bytes), so the scaling lasts for one run.
 - The second loop tests effects[i].type < 0xe but sends saved_effects[i] (ai_RunSelectedMethod.c:38).
-- What drive 0xd and attribute 0x215 are called in the game is not established from this file. The condition on ai_FeudTargetEntity suggests 0x215 reports to the feud logic what a family member of the feud target did last.
+- Drive 0xd is TRAEGHEIT (inertia): amt_GetDesireByName returns 13 for that name (amt_GetDesireByName.c:76), and drives[13] is the focus score described in ai-entity-drives. Byte +0x215 is the feud progress counter of ai_UpdateEntityFeud (ai-entity-feud). cm_AppendPacketFieldValue sends the byte as is and cm_ExChangeAttribute adds it to the field (command.c:4795), so a watched entity's counter grows by 2 (goal), 1 (prerequisite) or 3 (nothing done); ai_UpdateEntityFeud escalates the feud once the counter passes 3. Watched means the entity has the relationship_id of ai_FeudTargetEntity, the published feud target.
 - Run routines of this part are documented in the ai-run-* machines; ai-run-unconditional-methods collects those without any branch.

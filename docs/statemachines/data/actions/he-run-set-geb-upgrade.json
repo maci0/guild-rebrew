@@ -122,7 +122,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "doc": "Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 1 at +0x1b4). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607.",
+      "doc": "Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607.",
       "src": "he_RunSetGebUpgrade.c:88"
     },
     {

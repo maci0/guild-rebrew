@@ -1,0 +1,304 @@
+{
+  "id": "d3-object-supermap-flags",
+  "title": "Scene object supermap flags (GOLD)",
+  "level": 4,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.",
+  "stateVar": "obj[0x212] & 0x1c",
+  "sources": [
+    {
+      "function": "ecmd_SetTransient",
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c",
+      "module": "GOLD",
+      "va": "0x0040ef40",
+      "basis": "source"
+    },
+    {
+      "function": "ecmd_SetBlocked",
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c",
+      "module": "GOLD",
+      "va": "0x0040eef0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_InitSceneObject",
+      "file": "src/Develop/Units/d3/d3_InitSceneObject.c",
+      "module": "GOLD",
+      "va": "0x0043ce60",
+      "basis": "source"
+    },
+    {
+      "function": "d3_MarkGebaeudeGateFlagsCb",
+      "file": "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c",
+      "module": "GOLD",
+      "va": "0x00511730",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ExpandObjectBounds",
+      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
+      "module": "GOLD",
+      "va": "0x0045e170",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ProjectObjectToSupermap",
+      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
+      "module": "GOLD",
+      "va": "0x0045e200",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "layer",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Transient layer, bits 2 and 3 of +0x212. 0 means the object is always part of the supermap."
+    },
+    {
+      "name": "blocked",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of +0x212: the object stays in the supermap whatever its layer, and its projected vertices carry the blocked bit (bit 0 of vertex byte +0x41)."
+    },
+    {
+      "name": "tag",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Byte argument of the script command; SetTransient keeps its low two bits, SetBlocked its low bit."
+    },
+    {
+      "name": "map_mask",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Layer mask byte +0x30 of the supermap being built."
+    },
+    {
+      "name": "is_wall_proto",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The gb_ scene object belongs to a building prototype of type 0x1f."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3_InitSceneObject(obj)",
+      "doc": "A scene object is set up after loading."
+    },
+    {
+      "id": "set-transient",
+      "label": "SetTransient(obj, tag)",
+      "doc": "Script command registered by evt_RegisterSceneCommands."
+    },
+    {
+      "id": "set-blocked",
+      "label": "SetBlocked(obj, tag)",
+      "doc": "Script command registered by evt_RegisterSceneCommands."
+    },
+    {
+      "id": "mark-building",
+      "label": "d3_MarkGebaeudeGateFlagsCb(obj)",
+      "doc": "Scene walk callback over objects whose name starts with gb_ (building parts)."
+    },
+    {
+      "id": "project",
+      "label": "d3_ProjectObjectToSupermap(obj, smap)",
+      "doc": "The supermap (height and walk map) is rebuilt from the scene objects."
+    }
+  ],
+  "initial": "solid",
+  "states": [
+    {
+      "id": "solid",
+      "label": "Layer 0",
+      "value": "0x00",
+      "doc": "The object is always drawn into the supermap."
+    },
+    {
+      "id": "transient",
+      "label": "Transient layer",
+      "value": "0x04..0x0c",
+      "doc": "The object is left out of supermaps whose layer mask matches its layer, such as passable gates and props."
+    },
+    {
+      "id": "blocked",
+      "label": "Blocked",
+      "value": "0x10",
+      "doc": "The object always counts as an obstacle in the supermap, even with a matching transient layer."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "solid",
+      "event": "init",
+      "actions": [
+        "layer = 0",
+        "blocked = 0"
+      ],
+      "doc": "Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit.",
+      "src": "d3_InitSceneObject.c:63"
+    },
+    {
+      "from": "solid",
+      "to": "transient",
+      "event": "set-transient",
+      "guard": "(tag & 3) != 0",
+      "actions": [
+        "layer = tag & 3"
+      ],
+      "doc": "A script puts the object on a transient layer.",
+      "src": "ecmd_SetTransient.c:20"
+    },
+    {
+      "from": "transient",
+      "to": "transient",
+      "event": "set-transient",
+      "guard": "(tag & 3) != 0",
+      "actions": [
+        "layer = tag & 3"
+      ],
+      "doc": "A script moves the object to another transient layer.",
+      "src": "ecmd_SetTransient.c:20"
+    },
+    {
+      "from": "transient",
+      "to": "solid",
+      "event": "set-transient",
+      "guard": "(tag & 3) == 0",
+      "actions": [
+        "layer = 0"
+      ],
+      "doc": "A script makes the object part of every supermap again.",
+      "src": "ecmd_SetTransient.c:20"
+    },
+    {
+      "from": "blocked",
+      "to": "blocked",
+      "event": "set-transient",
+      "actions": [
+        "layer = tag & 3"
+      ],
+      "doc": "The layer changes, but the blocked bit still keeps the object in the supermap.",
+      "src": "ecmd_SetTransient.c:20"
+    },
+    {
+      "from": "solid",
+      "to": "blocked",
+      "event": "set-blocked",
+      "guard": "(tag & 1) != 0",
+      "actions": [
+        "blocked = 1"
+      ],
+      "doc": "A script marks the object as an obstacle.",
+      "src": "ecmd_SetBlocked.c:20"
+    },
+    {
+      "from": "transient",
+      "to": "blocked",
+      "event": "set-blocked",
+      "guard": "(tag & 1) != 0",
+      "actions": [
+        "blocked = 1"
+      ],
+      "doc": "A script marks a transient object as an obstacle.",
+      "src": "ecmd_SetBlocked.c:20"
+    },
+    {
+      "from": "blocked",
+      "to": "transient",
+      "event": "set-blocked",
+      "guard": "(tag & 1) == 0 && layer != 0",
+      "actions": [
+        "blocked = 0"
+      ],
+      "doc": "The obstacle mark is removed and the transient layer applies again.",
+      "src": "ecmd_SetBlocked.c:20"
+    },
+    {
+      "from": "blocked",
+      "to": "solid",
+      "event": "set-blocked",
+      "guard": "(tag & 1) == 0 && layer == 0",
+      "actions": [
+        "blocked = 0"
+      ],
+      "doc": "The obstacle mark is removed from an object on layer 0.",
+      "src": "ecmd_SetBlocked.c:20"
+    },
+    {
+      "from": "solid",
+      "to": "transient",
+      "event": "mark-building",
+      "guard": "is_wall_proto",
+      "actions": [
+        "layer = 3"
+      ],
+      "doc": "Parts of a type 0x1f building go on both transient layers.",
+      "src": "d3_MarkGebaeudeGateFlagsCb.c:31"
+    },
+    {
+      "from": "solid",
+      "to": "transient",
+      "event": "mark-building",
+      "guard": "!is_wall_proto",
+      "actions": [
+        "layer = 1"
+      ],
+      "doc": "Other building parts, and unmapped gb_ parts whose name has no _TOR_, go on layer 1.",
+      "src": "d3_MarkGebaeudeGateFlagsCb.c:22"
+    },
+    {
+      "from": "transient",
+      "to": "transient",
+      "event": "project",
+      "guard": "(layer & map_mask) != 0",
+      "returns": "1",
+      "doc": "The object is skipped: this supermap ignores its layer.",
+      "src": "0x0045e22b"
+    },
+    {
+      "from": "transient",
+      "to": "transient",
+      "event": "project",
+      "guard": "(layer & map_mask) == 0",
+      "doc": "This supermap does not mask the object's layer, so its faces are projected.",
+      "src": "0x0045e238"
+    },
+    {
+      "from": "solid",
+      "to": "solid",
+      "event": "project",
+      "doc": "Layer 0 objects are always projected.",
+      "src": "0x0045e238"
+    },
+    {
+      "from": "blocked",
+      "to": "blocked",
+      "event": "project",
+      "doc": "Blocked objects are always projected and their vertices carry the blocked bit.",
+      "src": "0x0045e230"
+    }
+  ],
+  "notes": [
+    "GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
+    "Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.",
+    "Other C writers of the same byte: ch_SetAttachedObject, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
+    "d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:159) grows the scene bounds only from objects with layer 0 or the blocked bit."
+  ]
+}

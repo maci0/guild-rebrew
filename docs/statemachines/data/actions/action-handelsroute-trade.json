@@ -556,14 +556,14 @@
     }
   ],
   "notes": [
-    "he_RunHandelsrouteTrade is SIZE_MISMATCH in all editions. The branch structure, the calls and the writes to +0x70, +0xb0, +0xe8, +0xec and +0xf0 were read from the GOLDTL disassembly at 0x00572ff0 and agree with the C body in he_RunHandelsrouteTrade.c. Unverified remainder: the float price factors (0.9, 0.8, 1.1), the exact quantity arithmetic in the blocks 0x005733b6 to 0x00573482 and 0x00573655 to 0x0057376d, and the layout of the kind 0xf request built at 0x005738f7 to 0x005739b0 were taken from the C body and not checked instruction by instruction.",
+    "he_RunHandelsrouteTrade is SIZE_MISMATCH in all editions. The branch structure, the calls and the writes to +0x70, +0xb0, +0xe8, +0xec and +0xf0 were read from the GOLDTL disassembly at 0x00572ff0 and agree with the C body in he_RunHandelsrouteTrade.c. The remainder was then checked instruction by instruction and also agrees: the sell block 0x005733b6-0x00573482 uses 0.9 (double 0x664128) and 0.8 (0x664108), both truncated to whole credits before use; the buy block 0x005735f3-0x0057377b uses 1.1 (0x664ef8) or the stop float at +0x49, quantity = min(order limit at +0xdc, stock - (slot capacity * item +0x1c) >> 2, budget / price) and not below 0; the kind 0xf request at 0x005738f7-0x005739b0 is a 0xf8 byte zeroed block with +4 = 0xf, +8 = house owner, +0xc = -1, +0x28 = gm_GameTime, +0x36 = 2, +0x58 = cart, +0x5c = this stop, +0x60 = next stop (+0xb0), +0xa0 = serial.",
     "Only action_state -2 and 0 are read. -1 is not handled: a record with -1 runs like state 0.",
     "The states without a value are phases inside one call (choice states); the function always returns to state 0 or frees the record.",
     "The order lists are folded into the counters sell_left and buy_left and the inputs sell_here and buy_here. One simulator call executes at most one order per phase; the native loop handles every order of the current stop in one call.",
     "The buy retry is taken when any buy order of the stop bought nothing, even if another order succeeded in the same call (flag at 0x00573797).",
     "he_CountActiveTradeActions counts kind 0xb records with +0xf1 == 0 (real routes); it is a reader and changes nothing.",
-    "AI planners (ai_MeisterTrade, ai_MeisterTradeAllgemein, ai_CollectGoodsResources and others) search kind 0xb records by home building; they were not read for this machine.",
+    "AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade.c:484, ai_MeisterTradeAllgemein.c:398, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources.c:104, ai_CollectBuildingGoodsPlan and ai_CollectThiefGoodsResources.c:369-406 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.",
     "The kind 0xf action that moves the cart is he_RunTransport, outside this file set.",
-    "GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes) and status SIZE_MISMATCH; they were not disassembled."
+    "GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes) and status SIZE_MISMATCH. Both were disassembled: all 851 instructions equal GOLDTL apart from addresses and the CRT helper calls (_ftol, sprintf), and their constants 0.9, 0.8 and 1.1 have the same values."
   ]
 }

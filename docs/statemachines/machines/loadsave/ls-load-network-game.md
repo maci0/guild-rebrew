@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Wait for role |  | initial | The loading screen shows text 7352 with the player count while the client waits for the server's start command. |  |
-| Upload server save |  | normal | Host only. Status text 7348. The file Gamedata/network/<name>.SRV is sent to the server. |  |
+| Wait for role |  | initial | The loading screen shows text 7352 "Waiting for the other players to connect..." while the client waits for the server's start command. |  |
+| Upload server save |  | normal | Host only. Status text 7348 "Sending town data...". The file Gamedata/network/<name>.SRV is sent to the server. |  |
 | Wait for go |  | normal | The client waits for bit 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly. |  |
 | Load local save |  | normal | The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadSavegame. The result is not checked. |  |
-| Sync and local data |  | normal | All clients meet at a sync point. Then status text 7351 is shown and the local data is built. |  |
+| Sync and local data |  | normal | All clients meet at a sync point. Then status text 7351 "Initialising local data..." is shown and the local data is built. |  |
 | Game continued |  | final | The overlay is shown again and play resumes. |  |
 | Upload failed |  | final | The .SRV file could not be sent and the game does not start. |  |
 

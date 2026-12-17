@@ -23,7 +23,7 @@ stateDiagram-v2
     [*] --> s0
     any_state --> s2: frame [!has_camera || paused]
     any_state --> s1: frame [ui_busy]
-    any_state --> s0: frame [middle_held]
+    any_state --> s0: frame [right_drag]
     any_state --> s0: frame
 ```
 
@@ -31,7 +31,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Player controls camera |  | initial | The player can scroll, drag, turn and raise the camera. The resulting pose becomes the new rest pose and is saved on the player's entity so it survives scene changes. | [Middle button camera drag](d3-camera-mouse-drag.md) |
+| Player controls camera |  | initial | The player can scroll, drag, turn and raise the camera. The resulting pose becomes the new rest pose and is saved on the player's entity so it survives scene changes. | [Right button camera drag](d3-camera-mouse-drag.md) |
 | Held by UI |  | normal | A rubber band selection or a tooltip is in progress, so mouse movement must not move the camera. The last pan flag is returned unchanged. |  |
 | Suspended |  | normal | No camera or the game timer is paused. Camera input is ignored and the cursor is free. |  |
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `!has_camera \|\| paused` | Suspended | The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor reappears at its position. | `pan_active = 0`<br>`cursor_bypass = 1`<br>returns `0` | `io_SetMouseCursorPos` | `d3_UpdateCameraController.c:78` |
 | 1 | any state | frame | `ui_busy` | Held by UI | The mouse is busy with a selection box or tooltip, so the camera keeps still this frame. | returns `pan_active` |  | `d3_UpdateCameraController.c:44` |
-| 2 | any state | frame | `middle_held` | Player controls camera | The middle button is down, so key and edge panning is skipped and only the mouse drag moves the camera. | returns `pan_active` | `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` | `d3_UpdateCameraController.c:49` |
+| 2 | any state | frame | `right_drag` | Player controls camera | The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera. | returns `pan_active` | `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` | `d3_UpdateCameraController.c:49` |
 | 3 | any state | frame |  | Player controls camera | Normal play: keys and screen edges pan the camera, the wheel changes height, and the pose is stored for the player when it moved. | `pan_active = pan_input`<br>returns `pan_active` | `d3_PanCameraFromInput` `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` `gm_GetEntityTableEntry` | `d3_UpdateCameraController.c:46` |
 
 ## Events
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `has_camera` | input | bool | 1 |  | d3_ActiveCamera is not null. |
 | `paused` | input | bool | 0 |  | tb_TimerPaused is nonzero: the game timer is stopped, as in menus. |
 | `ui_busy` | input | bool | 0 |  | A selection box is being dragged (d3_SelectionBoxActive) or a scene tooltip is open (d2_SceneTooltipFormId is not -1). |
-| `middle_held` | input | bool | 0 |  | io_MiddleButtonHeld. |
+| `right_drag` | input | bool | 0 |  | io_MiddleButtonHeld (0x14ce8e8), the right button drag latch. |
 | `pan_input` | input | bool | 0 |  | d3_PanCameraFromInput reported that keys or screen edges moved the camera. |
 | `pan_active` | output | bool | 0 |  | d3_CameraPanActive, also the return value. |
 | `cursor_bypass` | output | bool | 1 |  | CursorOsBypass: 1 lets the operating system cursor move freely, 0 means the game has captured it for a drag. |
@@ -72,8 +72,8 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Cannon aiming view recoil](d3-cannon-aim-recoil.md): In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_UpdateCannonAimCamera rebuilds that view every frame and, after a shot, plays a recoil: the view kicks back for the first four ticks and settles over the rest of 0x54 (84) ticks.
-- [Middle button camera drag](d3-camera-mouse-drag.md): d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. Holding the middle button captures the cursor and drags the camera over the map; also holding the left button switches to turning the camera. The wheel changes the camera height. All of it is ignored while a scripted camera animation runs.
-- [Middle button drag latch of d3_UpdateMouseDragCamera](d3-camera-debug-drag.md): d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the middle button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.
+- [Right button camera drag](d3-camera-mouse-drag.md): d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. Holding the right button captures the cursor and drags the camera over the map; also holding the left button switches to turning the camera, where vertical mouse movement raises and tilts it and horizontal movement turns it. Otherwise the wheel changes the camera height. All of it is ignored while a scripted camera animation runs.
+- [Right button drag latch of d3_UpdateMouseDragCamera](d3-camera-debug-drag.md): d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the right button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.
 - [Scene editor free camera input](d3-free-camera-input.md): d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug node with the mouse. A left drag rotates it, a right drag moves it and the wheel pushes it along its view axis. During a drag the cursor is captured, and it is released when the buttons are up.
 - [Screen edge preset camera views](d3-camera-edge-preset-view.md): Inside buildings and in battles the camera is fixed to preset views stored on the camera object: a main view plus optional left, right, upper and lower views. Moving the cursor to a screen edge glides the camera to the neighbouring view. A latch then waits for the cursor to leave the edge before another step is allowed.
 - [Scripted camera animation](d3-camera-animation.md): A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.
@@ -84,3 +84,4 @@ stateDiagram-v2
 - The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (line 54).
 - CursorOsBypass is the shared cursor capture flag. Inside this part it is cleared by d3-camera-mouse-drag (0x0052c0f6) and d3-free-camera-input (0x0044923f, 0x00449311) and set again when those drags end and by the suspended branch here.
 - GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (lines 80 to 92). GOLDDETL twin at 0x005156d0.
+- The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.

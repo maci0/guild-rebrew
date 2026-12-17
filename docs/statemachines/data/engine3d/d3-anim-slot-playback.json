@@ -43,6 +43,14 @@
       "module": "GOLDTL",
       "va": "0x00439c90",
       "basis": "source"
+    },
+    {
+      "function": "ch_WalkOnPath58",
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
+      "module": "GOLDTL",
+      "va": "0x0040aa00",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
     }
   ],
   "variables": [
@@ -178,6 +186,16 @@
       "id": "release",
       "label": "d3_ReleaseObjectResources",
       "doc": "The owning model's resources are released."
+    },
+    {
+      "id": "walk-resume",
+      "label": "ch_WalkOnPath58 sets play bit",
+      "doc": "The character walk code sends the walk animation slot (character instance +0x70) towards a new path point: it stores the target in slot+0x4c to +0x54, sets bit 0x02 and clears bit 0x08 of slot+0x74 and clears bit 0x20 of slot+0x6d."
+    },
+    {
+      "id": "walk-stop",
+      "label": "ch_WalkOnPath58 stops the slot",
+      "doc": "The character walk code ends the walk animation: it clears bit 0x02 and sets bit 0x08 of slot+0x74 and sets bit 0x20 of slot+0x6d."
     }
   ],
   "initial": "free",
@@ -481,6 +499,50 @@
       ],
       "src": "d3_object.c:201",
       "doc": "The model is torn down while the animation plays backward. The slot is emptied."
+    },
+    {
+      "from": "paused",
+      "to": "reverse",
+      "event": "walk-resume",
+      "guard": "opt_reverse",
+      "doc": "A walking character starts moving again and its walk animation plays backward from where it stood.",
+      "src": "0x0040ad32"
+    },
+    {
+      "from": "paused",
+      "to": "forward",
+      "event": "walk-resume",
+      "doc": "A walking character starts moving again and its walk animation plays on from where it stood.",
+      "src": "0x0040b227"
+    },
+    {
+      "from": "held",
+      "to": "reverse",
+      "event": "walk-resume",
+      "guard": "opt_reverse",
+      "doc": "A walking character starts moving again and its walk animation plays backward from where it stood.",
+      "src": "0x0040ad32"
+    },
+    {
+      "from": "held",
+      "to": "forward",
+      "event": "walk-resume",
+      "doc": "A walking character starts moving again and its walk animation plays on from where it stood.",
+      "src": "0x0040b227"
+    },
+    {
+      "from": "forward",
+      "to": "held",
+      "event": "walk-stop",
+      "doc": "The walk code stops the character's walk animation and keeps it frozen in its current pose.",
+      "src": "0x0040b0eb"
+    },
+    {
+      "from": "reverse",
+      "to": "held",
+      "event": "walk-stop",
+      "doc": "The walk code stops the character's walk animation and keeps it frozen in its current pose.",
+      "src": "0x0040b0eb"
     }
   ],
   "notes": [
@@ -489,7 +551,7 @@
     "The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.",
     "When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.",
     "Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.",
-    "Not verified: what restarts a held or paused slot (writers of bit 0x02 of slot+0x74 are not covered by this machine), and the float math of d3_EvalAnimSlotPosition, d3_AccumulateAnimDelta and d3_ApplyAnimDelta.",
+    "Restart of a held or paused slot: ch_WalkOnPath58 (GOLDTL 0x0040aa00, C status SIZE_MISMATCH) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_AdvanceSceneObjectAnimation and d3_anim_frames.c. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0, SIZE_MISMATCH) only feeds the target-reached test; its float math was not read natively.",
     "Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL."
   ]
 }

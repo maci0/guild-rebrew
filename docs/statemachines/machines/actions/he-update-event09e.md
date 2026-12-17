@@ -72,4 +72,4 @@ stateDiagram-v2
 
 - The transfer is skipped when the source field +0x194 is 0. The receiver (+0xac) is optional.
 - Start handler he_InitEvent09e (he_RegisterZigeunerHandlers.c:20) belongs to another part; it sets the first due time with gm_AddTime(0x18, 0, 0) (24 hours).
-- The reading of this effect as a life link between two characters is inferred from the transfer of action points and the Zigeuner handler registration. No text id or string names the effect, so its in-game name is unknown.
+- In-game this is the curse "Misfortune" (AddOn/Text_Zigeuner.res 0x41c8 and 0x41ce), effect 4 of he_DispatchZigeunerEvent. he_SendZigeunerMsg9e (RELOC, GOLDTL 0x0057c420) creates the record with +0xac = the caster (-1 when the curse falls back on the caster) and +0xb0 = the victim, and posts 0x41e2 "You are dogged by ill fortune! God have mercy on you...". The menu text 0x41d4 says the victim "will not receive any AP at the start of a round for two years": each of the two calls takes all of the victim's +0x194 (the action points of the round) and gives half of it, at least 2, to the caster.

@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_GetBuildingCategorySlot(type) returned nonzero."
+      "doc": "gm_GetBuildingCategorySlot(type) returned nonzero: building category 15 (town hall) or 23 to 26 (guild houses)."
     },
     {
       "name": "ret",
@@ -111,7 +111,7 @@
         "gm_GetBuildingCategorySlot",
         "d2_ReturnEmptyLawTargetSelection"
       ],
-      "doc": "The building type belongs to a category that has no target choice. A helper that always returns 0 is tail called.",
+      "doc": "The building is the town hall or a guild house (category 15 or 23 to 26), which has no target choice. A helper that always returns 0 is tail called.",
       "src": "0x005d048c"
     },
     {
@@ -136,7 +136,7 @@
   ],
   "notes": [
     "The C body is SIZE_MISMATCH in GOLD (0x005c4250), GOLDDETL (0x005b1e70) and GOLDTL (75 bytes). The GOLDTL listing was read: null test at 0x005d0467, gm_GetBuildingCategorySlot at 0x005d0477, tail jump at 0x005d048c, dialog call at 0x005d04a1. It matches the C body.",
-    "GOLD calls am_RunBuergermeisterUpgrade as the zero returning helper according to the C body. The GOLD listing was not read.",
-    "Which building categories have a slot was not traced, so the game reason for skipping the dialog is unknown."
+    "GOLD 0x005c4250 was read: null test at 0x005c4255, gm_GetBuildingCategorySlot at 0x005c4267, tail jump to am_RunBuergermeisterUpgrade (0x0049dee0, EXACT, returns 0) at 0x005c427c, dialog call at 0x005c4291. It matches the C body.",
+    "gm_GetBuildingCategorySlot (RELOC in all editions) returns nonzero only for building categories 15 (Rathaus, the town hall; see the tutorial checks d2_CheckTutCh2RathausGate) and 23 to 26 (0x17 to 0x1a, the four guild houses whose masters d2_RunGildenkasseDialog checks). Categories 4, 7 and 16 get a slot number but return 0. So the dialog is skipped for the town hall and the guild houses."
   ]
 }

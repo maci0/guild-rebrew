@@ -5,7 +5,7 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "gm_HandleAllianceCommand reacts to five commands about a group of up to four persons attached to a building (the repository calls it an alliance). It tells the human players involved and, for 'exec', moves money to the building owner and raises favor among all members.",
+  "summary": "gm_HandleAllianceCommand reacts to five commands about a Stammtisch (regulars' table) of up to four persons attached to a building; the repository calls the group an alliance. It tells the human players involved and, for 'exec', moves money to the building owner and raises favor among all members.",
   "stateVar": "cmd",
   "sources": [
     {
@@ -209,7 +209,7 @@
   ],
   "notes": [
     "The function does not change the member list (four ids at +0x1c of the third argument). It only announces changes and applies the 'exec' effects.",
-    "The in-game name of the group was not established: the texts 0x1893 to 0x189d were not read. All messages use kind 0x5ec and a quickjump to the building.",
+    "The group is the Stammtisch: its driver he_RunElectionCampaign (GoldTL 0x0054a210) sends 'new ' (0x0054a335) and then 'exec' once every 24 game hours (0x0054a3fc), and its 'cler' path logs the native string \"stammtisch clear HE\" (0x0054a4b3). Texts 0x1893 to 0x189d are the regulars' table messages in the game's text data (key _MN_STAMMTISCH_MB_*, heading 'Regulars' table!' except the added sentences 0x1896 and 0x1897): 0x1893 the owner earned the bill, 0x1894/0x1895 someone joined/left (owner), 0x1896 the table is full, 0x1897 the table is empty, 0x1898 a new regulars' table was established, 0x1899 a place is free, 0x189a the member's bill, 0x189b/0x189c someone joins/leaves your group, 0x189d your group has broken up. All messages use kind 0x5ec and a quickjump to the building.",
     "The owner is the entity whose slot index is in +0x27 of the building.",
     "The function exists in GoldTL (0x00549c50) and GoldDETL (0x00530130) only."
   ]

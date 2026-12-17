@@ -428,7 +428,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit.c:48",
+      "src": "ai_RunUseObjectUnversehrtheit.c:31",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -445,7 +445,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit.c:48",
+      "src": "ai_RunUseObjectUnversehrtheit.c:37",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -457,7 +457,7 @@
         "effect_sign = 1"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit.c:39",
+      "src": "ai_RunUseObjectUnversehrtheit.c:38",
       "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
     },
     {
@@ -469,7 +469,7 @@
         "effect_sign = -1"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit.c:43",
+      "src": "ai_RunUseObjectUnversehrtheit.c:42",
       "doc": "The object backfired and a negative effect value is recorded for the desire update."
     },
     {

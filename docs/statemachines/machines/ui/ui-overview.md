@@ -10,7 +10,7 @@ Everything the player sees and clicks: the town and building views, room menus, 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 1 (Slice overview) | 12 | 22 |  |
+| dispatcher | 1 (Slice overview) | 13 | 24 |  |
 
 ![User interface overview](../../svg/ui/ui-overview.svg)
 
@@ -27,8 +27,9 @@ stateDiagram-v2
     state "New game, mission and network screens" as s7
     state "Fight and cannon screens" as s8
     state "Books and lists" as s9
-    state "Windows and controls" as s10
-    state "Surfaces, shapes and start-up" as s11
+    state "Trade and inventory dialogs" as s10
+    state "Windows and controls" as s11
+    state "Surfaces, shapes and start-up" as s12
     [*] --> s0
     s0 --> s1: to-map-ui-hud
     s1 --> s0: done
@@ -48,10 +49,12 @@ stateDiagram-v2
     s8 --> s0: done
     s0 --> s9: to-map-ui-books
     s9 --> s0: done
-    s0 --> s10: to-map-ui-widgets
+    s0 --> s10: to-map-ui-goods
     s10 --> s0: done
-    s0 --> s11: to-map-ui-drawing
+    s0 --> s11: to-map-ui-widgets
     s11 --> s0: done
+    s0 --> s12: to-map-ui-drawing
+    s12 --> s0: done
 ```
 
 ## States
@@ -59,17 +62,18 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | View shown |  | initial | The current view is on screen and the player does nothing. |  |
-| Town view and HUD |  | normal | Town view and HUD: the 23 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over. | [Town view and HUD](map-ui-hud.md) |
-| Workshop and guard rooms |  | normal | Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over. | [Workshop and guard rooms](map-ui-workshops.md) |
-| Public places and guild houses |  | normal | Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over. | [Public places and guild houses](map-ui-places.md) |
+| Town view and HUD |  | normal | Town view and HUD: the 25 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over. | [Town view and HUD](map-ui-hud.md) |
+| Workshop and guard rooms |  | normal | Workshop and guard rooms: the 25 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over. | [Workshop and guard rooms](map-ui-workshops.md) |
+| Public places and guild houses |  | normal | Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over. | [Public places and guild houses](map-ui-places.md) |
 | Residence rooms |  | normal | Residence rooms: the 6 machines of this part of the game and what activates them. The player enters a room of the residence, and the matching machine takes over. | [Residence rooms](map-ui-residence.md) |
 | Orders and intrigue dialogs |  | normal | Orders and intrigue dialogs: the 12 machines of this part of the game and what activates them. The player opens an order against or for another person, and the matching machine takes over. | [Orders and intrigue dialogs](map-ui-intrigue.md) |
 | Office, title and council screens |  | normal | Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over. | [Office, title and council screens](map-ui-office.md) |
-| New game, mission and network screens |  | normal | New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over. | [New game, mission and network screens](map-ui-session.md) |
-| Fight and cannon screens |  | normal | Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over. | [Fight and cannon screens](map-ui-combat.md) |
+| New game, mission and network screens |  | normal | New game, mission and network screens: the 11 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over. | [New game, mission and network screens](map-ui-session.md) |
+| Fight and cannon screens |  | normal | Fight and cannon screens: the 9 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over. | [Fight and cannon screens](map-ui-combat.md) |
 | Books and lists |  | normal | Books and lists: the 5 machines of this part of the game and what activates them. The player opens a book or a list, and the matching machine takes over. | [Books and lists](map-ui-books.md) |
-| Windows and controls |  | normal | Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over. | [Windows and controls](map-ui-widgets.md) |
-| Surfaces, shapes and start-up |  | normal | Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over. | [Surfaces, shapes and start-up](map-ui-drawing.md) |
+| Trade and inventory dialogs |  | normal | Trade and inventory dialogs: the 2 machines of this part of the game and what activates them. The player opens a dialog about goods, money or staff, and the matching machine takes over. | [Trade and inventory dialogs](map-ui-goods.md) |
+| Windows and controls |  | normal | Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over. | [Windows and controls](map-ui-widgets.md) |
+| Surfaces, shapes and start-up |  | normal | Surfaces, shapes and start-up: the 20 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over. | [Surfaces, shapes and start-up](map-ui-drawing.md) |
 
 ## Transitions
 
@@ -93,10 +97,12 @@ stateDiagram-v2
 | 15 | Fight and cannon screens | done |  | View shown | Fight and cannon screens has finished its step and control returns to the caller. |  |  |  |
 | 16 | View shown | to-map-ui-books |  | Books and lists | The player opens a book or a list. |  |  |  |
 | 17 | Books and lists | done |  | View shown | Books and lists has finished its step and control returns to the caller. |  |  |  |
-| 18 | View shown | to-map-ui-widgets |  | Windows and controls | The player uses the mouse or keyboard on a control. |  |  |  |
-| 19 | Windows and controls | done |  | View shown | Windows and controls has finished its step and control returns to the caller. |  |  |  |
-| 20 | View shown | to-map-ui-drawing |  | Surfaces, shapes and start-up | The 2D layer draws or loads a picture. |  |  |  |
-| 21 | Surfaces, shapes and start-up | done |  | View shown | Surfaces, shapes and start-up has finished its step and control returns to the caller. |  |  |  |
+| 18 | View shown | to-map-ui-goods |  | Trade and inventory dialogs | The player opens a dialog about goods, money or staff. |  |  |  |
+| 19 | Trade and inventory dialogs | done |  | View shown | Trade and inventory dialogs has finished its step and control returns to the caller. |  |  |  |
+| 20 | View shown | to-map-ui-widgets |  | Windows and controls | The player uses the mouse or keyboard on a control. |  |  |  |
+| 21 | Windows and controls | done |  | View shown | Windows and controls has finished its step and control returns to the caller. |  |  |  |
+| 22 | View shown | to-map-ui-drawing |  | Surfaces, shapes and start-up | The 2D layer draws or loads a picture. |  |  |  |
+| 23 | Surfaces, shapes and start-up | done |  | View shown | Surfaces, shapes and start-up has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -111,6 +117,7 @@ stateDiagram-v2
 | `to-map-ui-session` | New game, mission and network screens | The player sets up or ends a game: New game, mission and network screens. |
 | `to-map-ui-combat` | Fight and cannon screens | A fight or the cannon view is on screen: Fight and cannon screens. |
 | `to-map-ui-books` | Books and lists | The player opens a book or a list: Books and lists. |
+| `to-map-ui-goods` | Trade and inventory dialogs | The player opens a dialog about goods, money or staff: Trade and inventory dialogs. |
 | `to-map-ui-widgets` | Windows and controls | The player uses the mouse or keyboard on a control: Windows and controls. |
 | `to-map-ui-drawing` | Surfaces, shapes and start-up | The 2D layer draws or loads a picture: Surfaces, shapes and start-up. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
@@ -126,24 +133,26 @@ stateDiagram-v2
 | `d2_RunAlternLassenDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x0058f6a0` | [`d2_RunAlternLassenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c) |
 | `d2_RunAmtsbewerbungDialog` | C source | RELOC | GOLDTL `0x005a96a0` | [`d2_RunAmtsbewerbungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c) |
 | `d2_RunCreatePlayerWizard` | C source | RELOC | GOLDTL `0x005144a0` | [`d2_RunCreatePlayerWizard.c`](../../../../src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c) |
-| `d2_ShowCombatEndCutscene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d6170` | [`d2_ShowCombatEndCutscene.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c) |
+| `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`d2_ShowCombatCommandForm.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c) |
 | `d2_OpenBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
+| `d2_AddDisplayCounter` | C source | RELOC | GOLDTL `0x00473690` | [`d2_AddDisplayCounter.c`](../../../../src/Develop/Units/d2.v1/d2_AddDisplayCounter.c) |
 | `d2_UpdateAnimations` | C source | RELOC | GOLDTL `0x0047a090` | [`d2_UpdateAnimations.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateAnimations.c) |
 | `d2_Open` | C source | RELOC | GOLDTL `0x004700a0` | [`d2_Open.c`](../../../../src/Develop/Units/d2.v1/d2_Open.c) |
 
 ## Sub-machines
 
 - [Books and lists](map-ui-books.md): Books and lists: the 5 machines of this part of the game and what activates them. The player opens a book or a list, and the matching machine takes over.
-- [Fight and cannon screens](map-ui-combat.md): Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.
-- [New game, mission and network screens](map-ui-session.md): New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.
+- [Fight and cannon screens](map-ui-combat.md): Fight and cannon screens: the 9 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.
+- [New game, mission and network screens](map-ui-session.md): New game, mission and network screens: the 11 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.
 - [Office, title and council screens](map-ui-office.md): Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over.
 - [Orders and intrigue dialogs](map-ui-intrigue.md): Orders and intrigue dialogs: the 12 machines of this part of the game and what activates them. The player opens an order against or for another person, and the matching machine takes over.
-- [Public places and guild houses](map-ui-places.md): Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.
+- [Public places and guild houses](map-ui-places.md): Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.
 - [Residence rooms](map-ui-residence.md): Residence rooms: the 6 machines of this part of the game and what activates them. The player enters a room of the residence, and the matching machine takes over.
-- [Surfaces, shapes and start-up](map-ui-drawing.md): Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.
-- [Town view and HUD](map-ui-hud.md): Town view and HUD: the 23 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.
-- [Windows and controls](map-ui-widgets.md): Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.
-- [Workshop and guard rooms](map-ui-workshops.md): Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.
+- [Surfaces, shapes and start-up](map-ui-drawing.md): Surfaces, shapes and start-up: the 20 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.
+- [Town view and HUD](map-ui-hud.md): Town view and HUD: the 25 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.
+- [Trade and inventory dialogs](map-ui-goods.md): Trade and inventory dialogs: the 2 machines of this part of the game and what activates them. The player opens a dialog about goods, money or staff, and the matching machine takes over.
+- [Windows and controls](map-ui-widgets.md): Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.
+- [Workshop and guard rooms](map-ui-workshops.md): Workshop and guard rooms: the 25 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.
 
 ## Notes
 

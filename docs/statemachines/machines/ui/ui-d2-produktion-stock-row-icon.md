@@ -55,19 +55,19 @@ stateDiagram-v2
 | 0 | No icon | refresh | `has_action && action_kind == 4 && in_open_hours && !held` | Icon 0x4fc | The order for this good is being worked on right now. |  | `he_StartHandlungSearch` `gm_GetSeason` `d2_AddElementToWindow` | `0x00595945` |
 | 1 | No icon | refresh | `has_action && action_kind == 4` | Icon 0x50b | The order exists but work is stopped, because the workshop is closed for the night or the order is held. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x00595954` |
 | 2 | No icon | refresh | `has_action && action_kind == 3` | Icon 0x50c | A type 3 action is tied to this good. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x0059595f` |
-| 3 | No icon | refresh |  | No icon | No action with pending amounts is tied to this good. The row stays without icon. |  |  | `d2_RenderProduktionStockRows.c:264` |
+| 3 | No icon | refresh |  | No icon | No action with pending amounts is tied to this good. The row stays without icon. |  |  | `0x00595812` |
 | 4 | Icon 0x4fc | refresh | `has_action && action_kind == 4 && in_open_hours && !held` | Icon 0x4fc | The order for this good is being worked on right now. The icon is already right and is kept. |  | `he_StartHandlungSearch` `gm_GetSeason` `d2_AddElementToWindow` | `0x00595945` |
 | 5 | Icon 0x4fc | refresh | `has_action && action_kind == 4` | Icon 0x50b | The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x00595954` |
 | 6 | Icon 0x4fc | refresh | `has_action && action_kind == 3` | Icon 0x50c | A type 3 action is tied to this good. The old icon is removed first. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x0059595f` |
-| 7 | Icon 0x4fc | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `d2_RenderProduktionStockRows.c:264` |
+| 7 | Icon 0x4fc | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `0x00595812` |
 | 8 | Icon 0x50b | refresh | `has_action && action_kind == 4 && in_open_hours && !held` | Icon 0x4fc | The order for this good is being worked on right now. The old icon is removed first. |  | `he_StartHandlungSearch` `gm_GetSeason` `d2_AddElementToWindow` | `0x00595945` |
 | 9 | Icon 0x50b | refresh | `has_action && action_kind == 4` | Icon 0x50b | The order exists but work is stopped, because the workshop is closed for the night or the order is held. The icon is already right and is kept. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x00595954` |
 | 10 | Icon 0x50b | refresh | `has_action && action_kind == 3` | Icon 0x50c | A type 3 action is tied to this good. The old icon is removed first. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x0059595f` |
-| 11 | Icon 0x50b | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `d2_RenderProduktionStockRows.c:264` |
+| 11 | Icon 0x50b | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `0x00595812` |
 | 12 | Icon 0x50c | refresh | `has_action && action_kind == 4 && in_open_hours && !held` | Icon 0x4fc | The order for this good is being worked on right now. The old icon is removed first. |  | `he_StartHandlungSearch` `gm_GetSeason` `d2_AddElementToWindow` | `0x00595945` |
 | 13 | Icon 0x50c | refresh | `has_action && action_kind == 4` | Icon 0x50b | The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x00595954` |
 | 14 | Icon 0x50c | refresh | `has_action && action_kind == 3` | Icon 0x50c | A type 3 action is tied to this good. The icon is already right and is kept. |  | `he_StartHandlungSearch` `d2_AddElementToWindow` | `0x0059595f` |
-| 15 | Icon 0x50c | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `d2_RenderProduktionStockRows.c:264` |
+| 15 | Icon 0x50c | refresh |  | No icon | No action with pending amounts is tied to this good. The icon is removed and the progress value reset. |  |  | `0x00595812` |
 
 ## Events
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_action` | input | bool | 0 |  | An action of type 4 or 3 for the building has field +0xac equal to the row's good and a nonzero amount in +0x14 or +0x18. |
+| `has_action` | input | bool | 0 |  | An action of type 4 or 3 for the building has field +0xac equal to the row's good and a nonzero amount in +0x14 or +0x18. The type 4 search runs first (0x005957a6); the type 3 search runs only when no type 4 action names the good (0x005957e2). A type 4 match with both amounts zero leads to no icon even if a type 3 action exists (0x005958ee). |
 | `action_kind` | input | int | 4 | 3 = type 3, 4 = type 4 | Kind byte of the action tied to the row's good: 4 or 3. The game names of both kinds are not in the code. |
 | `in_open_hours` | input | bool | 1 |  | The game hour lies between gm_BuildingOpenHours and gm_BuildingCloseHours for the season. |
 | `held` | input | bool | 0 |  | The action's field +0xc8 is nonzero. |
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code (status SIZE_MISMATCH). Verified 0x00595900 to 0x005959a0: icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, then the add. The rest of the function (row layout, slot icons, texts) was not read natively.
+- Read from GOLDTL native code (status SIZE_MISMATCH) and in agreement with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the same function belong to other machines.
 - An action of another kind than 3 or 4 would add an icon with resource id 0 (C line 233). The two searches only return types 4 and 3, so this is not modeled.
 - Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (C lines 255-261).
 - The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot).

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-special-mission-dialog.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal text dialog for a special mission. It shows text 0x1b99 and one button (text 0x7d) and closes on a right click or when d2_DialogButtonAction is 2.
+Modal text dialog for a special mission. It shows text 0x1b99 'Continue without assignment' and one button, text 0x7d 'Continue' (both read from the game's text data) and closes on a right click or when d2_DialogButtonAction is 2.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-special-mission-dialog)
 
@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Dialog loop |  | normal | The player reads the special mission text 0x1b99 and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added. |  |
+| Dialog loop |  | normal | The player reads text 0x1b99, 'Continue without assignment', the same text as the second button of ui-d2-mission-dialog, and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added. |  |
 | Closed |  | final | The notice is gone and the form is freed. d2_DestroyForm. |  |
 
 ## Transitions
@@ -52,7 +52,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunSpecialMissionDialog(flags) | The game shows the special mission notice. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the game's general way to back out of a dialog. |
-| `button-2` | d2_DialogButtonAction == 2 | The player presses the single button of the notice (text 0x7d, wording not read). |
+| `button-2` | d2_DialogButtonAction == 2 | The player presses the single button of the notice (text 0x7d, 'Continue'). |
 | `frame` | main_RunFrameLoop returns | Returns 0 once d2_DialogCloseRequested is set. |
 
 ## Variables

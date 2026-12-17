@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Character whose byte +0x165 is 0x1c with bit 1 at +0x1b4 and UI flag 0x800, while the global at 0x6b8010 is nonzero (its meaning is not established here)."
+      "doc": "Character whose byte +0x165 is 0x1c (job Gatherer, the apprentice job of the graveyards) with bit 0 of +0x1b4 set (idling) and UI flag 0x800, while d3_CurrentContextIndex (0x6b8010) is nonzero. The hover text becomes 0x414c 'Clout X one...' and the cursor 0x2e: a click thrashes him back to work (see character-script-flag)."
     },
     {
       "name": "is_door",
@@ -210,7 +210,7 @@
         "gm_FormatEntityTitleAndName",
         "io_FormatTextBuffer"
       ],
-      "doc": "A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. The role name is not in this function.",
+      "doc": "A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. Role 0x1c is the job Gatherer (text 0x229 in the game's text data), the apprentice job (prototype byte +0x230) of Graveyard, God's Acre and Churchyard in A_Geb.dat.",
       "src": "0x00530047"
     },
     {

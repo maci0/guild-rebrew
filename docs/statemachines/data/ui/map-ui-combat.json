@@ -5,8 +5,15 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
+  "summary": "Fight and cannon screens: the 9 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
   "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
+      "function": "d2_ShowCombatCommandForm",
+      "module": "GOLDTL",
+      "va": "0x004cffe0",
+      "basis": "source"
+    },
     {
       "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
       "function": "d2_ShowCombatEndCutscene",
@@ -61,6 +68,11 @@
   "variables": [],
   "events": [
     {
+      "id": "to-ui-d2-combat-command-form",
+      "label": "Combat command popup form",
+      "doc": "A fight or the cannon view is on screen: Combat command popup form."
+    },
+    {
       "id": "to-ui-d2-combat-end-cutscene",
       "label": "Combat end cutscene",
       "doc": "A fight or the cannon view is on screen: Combat end cutscene (result pages and spoils)."
@@ -114,6 +126,12 @@
       "doc": "The current view is on screen and the player does nothing."
     },
     {
+      "id": "ui-d2-combat-command-form",
+      "label": "Combat command popup form",
+      "doc": "The small command form (Cutscenes combat_cmd) that appears next to a combat unit on screen. At most one exists; its id is kept in d2_CombatCommandFormId. Showing it for a unit replaces the previous one, and clearing the combat status overlays destroys it.",
+      "machine": "ui-d2-combat-command-form"
+    },
+    {
       "id": "ui-d2-combat-end-cutscene",
       "label": "Combat end cutscene",
       "doc": "Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout.",
@@ -158,11 +176,23 @@
     {
       "id": "ui-d2-kanone-fire-input",
       "label": "Kanone fire trigger",
-      "doc": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the cannon to be at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
+      "doc": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the view ramp at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
       "machine": "ui-d2-kanone-fire-input"
     }
   ],
   "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-command-form",
+      "event": "to-ui-d2-combat-command-form",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-command-form",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat command popup form has finished its step and control returns to the caller."
+    },
     {
       "from": "idle",
       "to": "ui-d2-combat-end-cutscene",

@@ -77,8 +77,8 @@ states link to children through `machine`.
 
 ## Coverage ledger
 
-`coverage/<slice>.json` (or `<slice>.partN.json`) holds one row per candidate
-source file: `{"file", "verdict", "machine", "reason"}`.
+`coverage/<slice>.json` (or `<slice>.partN.json`) holds one row per C
+file under `src/Develop/`: `{"file", "verdict", "machine", "reason"}`.
 
 | `verdict` | Meaning | Required |
 | --- | --- | --- |
@@ -87,5 +87,13 @@ source file: `{"file", "verdict", "machine", "reason"}`.
 | `lookup` | the control flow is a pure mapping | `reason` |
 | `stateless` | no state persists between calls and nothing is dispatched | `reason` |
 
-`bun run tools/fsm-atlas/src/cli.ts scan` lists the candidates: files with a
-`switch`, a write to a state-like identifier, or a step-like function name.
+`bun run tools/fsm-atlas/src/cli.ts scan` lists the likely state machine files:
+those with a `switch`, a write to a state-like identifier, or a step-like
+function name. The publish workflow fails while one of them has no row; other
+files without a row only lower the percentage.
+
+`native.json` rules on functions of the shipped programs that have no source
+file, keyed by `module` and `va`. It also accepts `twin` (the same function in
+another edition, with its address) and `library`. When one inventory entry holds
+several functions, each extra one has its own row with `within` set to the
+address of the entry.

@@ -1,0 +1,160 @@
+{
+  "id": "ui-d2-event-bar-toggle",
+  "title": "Event bar expand toggle",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "The town HUD shows the action popup icons in a bar at the bottom right. With more than three icons a toggle button appears that expands the bar to the left so every icon is visible. d2_RefreshTownView keeps the expanded flag, relays the bar out when the icon count changes or the toggle is clicked, and draws an arrow sprite while expanded.",
+  "stateVar": "d2_EventBarExpanded",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+      "function": "d2_RefreshTownView",
+      "module": "GOLDTL",
+      "va": "0x00527f60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_ActionPopupSelectedIndex; below 0 the whole event bar block is skipped for this frame."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "d2_ActionPopupCount: number of icons in the action popup bar."
+    },
+    {
+      "name": "toggle_clicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogButtonAction != -1 and d2_CurrentElementId is d2_EventBarToggleButtonId: the toggle button was pressed this frame."
+    },
+    {
+      "name": "last_count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_EventBarLastCount: icon count at the last refresh; a change forces a relayout."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_RefreshTownView()",
+      "doc": "Per-frame refresh of the town HUD while the local player's slot kind is 6."
+    }
+  ],
+  "initial": "collapsed",
+  "states": [
+    {
+      "id": "collapsed",
+      "label": "Collapsed",
+      "value": "0",
+      "doc": "The bar form sits at viewport width - 0x7d and the toggle button at width - 0xad; only the rightmost icons fit."
+    },
+    {
+      "id": "expanded",
+      "label": "Expanded",
+      "value": "1",
+      "doc": "The bar form moves to width - count * 0x20 - 0x1d and the toggle button to width - count * 0x20 - 0x4d. Each refresh draws sprite 3 of the HUD theme set next to the bar."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "collapsed",
+      "to": "expanded",
+      "event": "refresh",
+      "guard": "selected >= 0 && toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_PositionControl"
+      ],
+      "doc": "A click on the toggle flips the flag and relays the bar out to the left.",
+      "src": "d2_RefreshTownView.c:515"
+    },
+    {
+      "from": "expanded",
+      "to": "collapsed",
+      "event": "refresh",
+      "guard": "selected >= 0 && count > 3 && toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_PositionControl"
+      ],
+      "doc": "A second click collapses the bar back to its default position.",
+      "src": "d2_RefreshTownView.c:516"
+    },
+    {
+      "from": "expanded",
+      "to": "collapsed",
+      "event": "refresh",
+      "guard": "selected >= 0 && count <= 3 && !toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "With three icons or fewer the toggle button is hidden and the flag is cleared.",
+      "src": "d2_RefreshTownView.c:511"
+    },
+    {
+      "from": "expanded",
+      "to": "expanded",
+      "event": "refresh",
+      "guard": "selected >= 0 && count <= 3 && toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "doc": "The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded.",
+      "src": "d2_RefreshTownView.c:513"
+    },
+    {
+      "from": "expanded",
+      "to": "expanded",
+      "event": "refresh",
+      "guard": "selected >= 0 && count > 3 && !toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_PositionControl"
+      ],
+      "doc": "The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count.",
+      "src": "d2_RefreshTownView.c:523"
+    },
+    {
+      "from": "collapsed",
+      "to": "collapsed",
+      "event": "refresh",
+      "guard": "selected >= 0 && !toggle_clicked",
+      "actions": [
+        "last_count = count"
+      ],
+      "doc": "Without a click the bar stays collapsed; the toggle button is shown or hidden by count > 3 and the collapsed layout is reapplied only when the count changed.",
+      "src": "d2_RefreshTownView.c:506"
+    }
+  ],
+  "notes": [
+    "When selected < 0 the function returns before the event bar block, so neither the flag nor last_count changes (d2_RefreshTownView.c:503).",
+    "No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.",
+    "Native GOLDTL 0x00528ddb-0x00528fb8 matches this logic (d2_RefreshTownView is a size mismatch overall)."
+  ]
+}

@@ -20,7 +20,7 @@
  {
   "file": "src/Develop/DieGildeAddOn/game/ai_RunUseSeance.c",
   "verdict": "stateless",
-  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. It is registered as a method callback in ai_RegisterGraveyardMethods.c, but because the pick callback always returns 0 the Seance method is never selected."
+  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. ai_RegisterGraveyardMethods.c registers it as the run callback of the Seance method, with ai_ComputeBaseActionScore as the score callback."
  },
  {
   "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
@@ -377,7 +377,7 @@
  {
   "file": "src/Develop/DieGildeAddOn/game/ai_StartUseSeance.c",
   "verdict": "stateless",
-  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. It is registered as a method callback in ai_RegisterGraveyardMethods.c, but because the pick callback always returns 0 the Seance method is never selected."
+  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. ai_RegisterGraveyardMethods.c registers it as the start callback of the Seance method, with ai_ComputeBaseActionScore as the score callback."
  },
  {
   "file": "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c",

@@ -82,7 +82,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xac. |
 | `room_found` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object. |
 | `owner_valid` | input | bool | 1 |  | The building owner slot (+0x27) is not 0xffff, is not gm_CityEntity, has nonzero health byte (+8) and entity_type (+2) is not 0xf. |
-| `deadline_open` | input | bool | 1 |  | gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0. The session deadline at +0xb0 (set 24 hours ahead) is not reached. |
+| `deadline_open` | input | bool | 1 |  | gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 (set 24 hours ahead) lies in the future. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start. |
 | `command` | output | int | 0 | 0 = none, 1 = 'new ' 0x6e657720, 2 = 'exec' 0x65786563, 3 = 'cler' 0x636c6572 leave request | Last command sent. |
 
 ## Sources
@@ -98,4 +98,3 @@ stateDiagram-v2
 - This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.
 - With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. Only 0 and 1 are written by this function and he_StartElectionCampaign.
 - he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign.c:15). Otherwise it sets +0xc0 = 1 (line 24), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id.
-- The sign convention of gm_GetElapsedMinutes was not checked; deadline_open is the raw test result > 0.

@@ -41,7 +41,7 @@
     {
       "id": "click-any",
       "label": "Click either hotspot",
-      "doc": "The player clicks the room object or contact point either hotspot."
+      "doc": "The player clicks either hotspot: the target board object ob_ZIELSCHEIBE or the contact point contact_NACHT."
     },
     {
       "id": "returned",
@@ -99,6 +99,6 @@
     }
   ],
   "notes": [
-    "The two hotspot names are referenced only through the externs s_6aa3b0 and s_6ab2a0; their text was not read."
+    "The two hotspot names are the scene object names \"ob_ZIELSCHEIBE\" (target board, 0x6aa3b0, pushed at 0x005ae63c) and \"contact_NACHT\" (0x6ab2a0, pushed at 0x005ae64f), passed to RegisterStatusText with the text pointers in g_14abc2c and g_14abc30."
   ]
 }

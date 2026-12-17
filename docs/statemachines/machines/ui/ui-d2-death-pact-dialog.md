@@ -42,7 +42,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Offer shown | The game calls the function, which starts this dialog. | `sent = 0` | `d2_InitPlayerBar` `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunDeathPactDialog.c:57` |
 | 1 | Offer shown | click-accept | `candidate` | Closed | The player accepts the pact and a victim exists. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunDeathPactDialog.c:96` |
-| 2 | Offer shown | click-accept |  | Offer shown | Message text from the pointer at 0x14b556c. |  | `d2_ShowModalMessageBox` | `d2_RunDeathPactDialog.c:93` |
+| 2 | Offer shown | click-accept |  | Offer shown | No person is selected, so the message box txt_TextEntries[0x4093] (pointer 0x14b556c, named txt_NoWorkerSelectedMsg) is shown and the offer stays open. |  | `d2_ShowModalMessageBox` | `d2_RunDeathPactDialog.c:93` |
 | 3 | Offer shown | click-decline |  | Closed | The player declines the pact. |  |  | `d2_RunDeathPactDialog.c:108` |
 | 4 | Offer shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDeathPactDialog.c:72` |
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `candidate` | input | bool | 1 |  | A slot with a nonzero flag byte was found by the scan that starts at 0x7f4e28 (GoldTL). |
+| `candidate` | input | bool | 1 |  | The scan over all 768 entity slots found one whose byte +0x188, the selected-person mark, is set (0x7f4e28 to 0x85a228 in steps of 0x21c, GoldTL). A selected person exists. |
 | `sent` | output | bool | 0 |  | Message 0x8a was sent. |
 
 ## Sources
@@ -71,5 +71,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The scan bound in the C body is written as g_entity_base + 0x188, which covers very few slots at stride 0x21c; the exact slot range was not verified.
+- The scan bound g_entity_base + 0x188 is 0x85a228 (native compare at 0x0058fcb5). g_entity_base (0x85a0a0) is the end of the entity slot table that starts at 0x7f4ca0, so the scan reads byte +0x188 of every slot, 768 in all.
 - GoldTL and GoldDETL only. Loop flags 0x677c7.

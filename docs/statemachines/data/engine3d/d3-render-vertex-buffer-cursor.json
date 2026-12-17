@@ -1,0 +1,153 @@
+{
+  "id": "d3-render-vertex-buffer-cursor",
+  "title": "Particle vertex buffer write cursor",
+  "level": 4,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites. Each texture group of an effect is locked from the cursor and drawn as a point list; when the remaining particles do not fit, the cursor wraps to 0 and the lock discards the old contents, otherwise it appends without overwriting data the GPU may still read.",
+  "stateVar": "d3_RenderVertexBufferCursor",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_InitRenderVertexBuffer.c",
+      "function": "d3_InitRenderVertexBuffer",
+      "module": "GOLDDETL",
+      "va": "0x00447b30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AllocRenderVertexBuffer.c",
+      "function": "d3_AllocRenderVertexBuffer",
+      "module": "GOLDTL",
+      "va": "0x00452360",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
+      "function": "d3_UpdateAndRenderEffect",
+      "module": "GOLDTL",
+      "va": "0x00452740",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "d3_RenderVertexBufferCursor (GOLDTL 0x6b8718), the first vertex index of the next lock."
+    },
+    {
+      "name": "capacity",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "d3_RenderVertexBufferCapacity (GOLDTL 0x67bc4c), vertex count of the buffer. The value 1000 is a simulator placeholder."
+    },
+    {
+      "name": "rem",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Particles of the effect not yet drawn, counted from the current texture group to the end (cnt - k)."
+    },
+    {
+      "name": "cnt",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Number of visible particles of the effect in this frame."
+    },
+    {
+      "name": "lockFlags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "8192": "D3DLOCK_DISCARD",
+        "4096": "D3DLOCK_NOOVERWRITE"
+      },
+      "doc": "Flags passed to the vertex buffer Lock call."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "Buffer (re)created",
+      "doc": "d3_InitRenderVertexBuffer at engine init or scene reset, or d3_AllocRenderVertexBuffer after a device reset, creates the buffer."
+    },
+    {
+      "id": "group",
+      "label": "Draw texture group",
+      "doc": "d3_UpdateAndRenderEffect reaches the next texture group of a particle effect."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "At start",
+      "value": "0",
+      "doc": "The cursor is at vertex 0. The next lock discards the buffer contents."
+    },
+    {
+      "id": "appending",
+      "label": "Appending",
+      "doc": "Earlier groups were written in this buffer pass. The next lock appends behind them."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "start",
+      "event": "create",
+      "actions": [
+        "cursor = 0"
+      ],
+      "src": "d3_AllocRenderVertexBuffer.c:26",
+      "doc": "A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer.c:41 does the same."
+    },
+    {
+      "from": "start",
+      "to": "appending",
+      "event": "group",
+      "actions": [
+        "lockFlags = 0x2000",
+        "cursor += cnt"
+      ],
+      "src": "d3_UpdateAndRenderEffect.c:104",
+      "doc": "The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (line 193)."
+    },
+    {
+      "from": "appending",
+      "to": "appending",
+      "event": "group",
+      "guard": "rem > capacity - cursor",
+      "actions": [
+        "cursor = 0",
+        "lockFlags = 0x2000",
+        "cursor += cnt"
+      ],
+      "src": "d3_UpdateAndRenderEffect.c:96",
+      "doc": "The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd)."
+    },
+    {
+      "from": "appending",
+      "to": "appending",
+      "event": "group",
+      "actions": [
+        "lockFlags = 0x1000",
+        "cursor += cnt"
+      ],
+      "src": "d3_UpdateAndRenderEffect.c:104",
+      "doc": "The group is appended at the cursor with a no-overwrite lock and drawn from there."
+    }
+  ],
+  "notes": [
+    "The cursor advances by cnt, the particle count of the whole effect, after every texture group (line 193, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.",
+    "Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.",
+    "GOLD d3_UpdateAndRenderEffect (0x00455a80) is a stub in the reconstruction and was not examined."
+  ]
+}

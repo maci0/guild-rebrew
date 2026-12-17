@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `kidnap_running` | input | bool | 0 |  | An action of type 0x3c exists whose field +0xb4 is this building's id. |
 | `holds_prisoner` | input | bool | 0 |  | An action of type 0x3d for this building has a victim record whose byte +0x1b1 is above 0. |
 

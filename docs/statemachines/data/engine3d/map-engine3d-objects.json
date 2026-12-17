@@ -5,8 +5,16 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Scene objects: the 10 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
+  "summary": "Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
   "sources": [
+    {
+      "function": "d3_ReleaseAnim",
+      "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
+      "module": "GOLDTL",
+      "va": "0x00434760",
+      "status": "RELOC",
+      "basis": "source"
+    },
     {
       "file": "src/Develop/Units/d3/PreloadAnim.c",
       "function": "PreloadAnim",
@@ -20,6 +28,14 @@
       "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
       "module": "GOLDTL",
       "va": "0x004d87f0",
+      "basis": "native"
+    },
+    {
+      "function": "d3_GetObjectMesh",
+      "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
+      "module": "GOLDTL",
+      "va": "0x00436930",
+      "status": "SIZE_MISMATCH",
       "basis": "native"
     },
     {
@@ -46,11 +62,25 @@
       "basis": "native"
     },
     {
+      "file": "src/Develop/Units/d3/d3_ChangeObjectTransparency.c",
+      "function": "d3_ChangeObjectTransparency",
+      "module": "GOLDTL",
+      "va": "0x0043a3f0",
+      "basis": "source"
+    },
+    {
       "file": "src/Develop/Units/d3/anm_animal_queue.c",
       "function": "anm_QueueAnimalModel",
       "module": "GOLDTL",
       "va": "0x004bcab0",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c",
+      "function": "d3e_RegisterSceneEvent",
+      "module": "GOLDTL",
+      "va": "0x0043b660",
       "basis": "source"
     },
     {
@@ -70,10 +100,24 @@
       "basis": "source"
     },
     {
+      "function": "d3_SetObjectVisible",
+      "file": "src/Develop/Units/d3/d3_SetObjectVisible.c",
+      "module": "GOLDDETL",
+      "va": "0x0043b050",
+      "basis": "source"
+    },
+    {
       "function": "d3_SpawnObject",
       "file": "src/Develop/Units/d3/d3_SpawnObject.c",
       "module": "GOLDTL",
       "va": "0x00439750",
+      "basis": "source"
+    },
+    {
+      "function": "ecmd_SetTransient",
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c",
+      "module": "GOLD",
+      "va": "0x0040ef40",
       "basis": "source"
     },
     {
@@ -87,6 +131,11 @@
   "variables": [],
   "events": [
     {
+      "id": "to-d3-anim-cache",
+      "label": "Animation cache",
+      "doc": "Game code creates, changes or removes a 3D object: Animation cache."
+    },
+    {
       "id": "to-d3-anim-stream-preload",
       "label": "Animation stream preload and attach",
       "doc": "Game code creates, changes or removes a 3D object: Animation stream preload and attach."
@@ -95,6 +144,11 @@
       "id": "to-d3-conquer-flag",
       "label": "Battle flag point marker",
       "doc": "Game code creates, changes or removes a 3D object: Battle flag point marker."
+    },
+    {
+      "id": "to-d3-blended-mesh-lifecycle",
+      "label": "Blended mesh of an animated model",
+      "doc": "Game code creates, changes or removes a 3D object: Blended mesh of an animated model."
     },
     {
       "id": "to-d3-build-stage-meshes",
@@ -112,9 +166,19 @@
       "doc": "Game code creates, changes or removes a 3D object: Object LOD and bounds refresh."
     },
     {
+      "id": "to-d3-object-transparency-mode",
+      "label": "Object transparency mode",
+      "doc": "Game code creates, changes or removes a 3D object: Object transparency mode."
+    },
+    {
       "id": "to-anm-queued-animal-models",
       "label": "Queued animal models",
       "doc": "Game code creates, changes or removes a 3D object: Queued animal models."
+    },
+    {
+      "id": "to-d3-scene-event-table",
+      "label": "Scene and object script event table",
+      "doc": "Game code creates, changes or removes a 3D object: Scene and object script event table."
     },
     {
       "id": "to-d3-bind-entity-scene-object",
@@ -127,9 +191,19 @@
       "doc": "Game code creates, changes or removes a 3D object: Scene object dispose sequence."
     },
     {
+      "id": "to-d3-object-kind-toggle",
+      "label": "Scene object hide and light kind toggle",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object hide and light kind toggle."
+    },
+    {
       "id": "to-d3-object-spawn",
       "label": "Scene object spawn and node kind",
       "doc": "Game code creates, changes or removes a 3D object: Scene object spawn and node kind."
+    },
+    {
+      "id": "to-d3-object-supermap-flags",
+      "label": "Scene object supermap flags",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object supermap flags (GOLD)."
     },
     {
       "id": "to-d3-object-teardown",
@@ -150,6 +224,12 @@
       "doc": "The engine has nothing to draw or load."
     },
     {
+      "id": "d3-anim-cache",
+      "label": "Animation cache",
+      "doc": "Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick.",
+      "machine": "d3-anim-cache"
+    },
+    {
       "id": "d3-anim-stream-preload",
       "label": "Animation stream preload and attach",
       "doc": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model.",
@@ -160,6 +240,12 @@
       "label": "Battle flag point marker",
       "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps a flag model on it in step with the unit that holds the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the colours of the holder's home building, and a point without holder loses its flag.",
       "machine": "d3-conquer-flag"
+    },
+    {
+      "id": "d3-blended-mesh-lifecycle",
+      "label": "Blended mesh of an animated model",
+      "doc": "A model with vertex animation (flag 2 in its flags, original mesh present) gets a second Direct3D mesh at model+0x268 into which the animated vertex positions are blended each time an animated object is drawn.",
+      "machine": "d3-blended-mesh-lifecycle"
     },
     {
       "id": "d3-build-stage-meshes",
@@ -180,10 +266,22 @@
       "machine": "d3-object-lod-bounds-refresh"
     },
     {
+      "id": "d3-object-transparency-mode",
+      "label": "Object transparency mode",
+      "doc": "Whether a scene object draws with its original textures or with per-object color keyed copies. d3_ChangeObjectTransparency switches a mesh to the transparent mode the first time it is given an alpha below 0xff or a color key, cloning each texture, and back to opaque when it is given full alpha without a color key, releasing the copies.",
+      "machine": "d3-object-transparency-mode"
+    },
+    {
       "id": "anm-queued-animal-models",
       "label": "Queued animal models",
-      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue when a scene is prepared and handed to gv_SpawnIfPending later. The queue count only grows.",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue and handed to gv_SpawnIfPending later. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
       "machine": "anm-queued-animal-models"
+    },
+    {
+      "id": "d3-scene-event-table",
+      "label": "Scene and object script event table",
+      "doc": "A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slots of 0x84 bytes: a handler function and a script name of up to 0x7f characters. The table is allocated when the first slot is set and freed when the last slot is cleared.",
+      "machine": "d3-scene-event-table"
     },
     {
       "id": "d3-bind-entity-scene-object",
@@ -198,10 +296,22 @@
       "machine": "d3-object-dispose"
     },
     {
+      "id": "d3-object-kind-toggle",
+      "label": "Scene object hide and light kind toggle",
+      "doc": "A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene.",
+      "machine": "d3-object-kind-toggle"
+    },
+    {
       "id": "d3-object-spawn",
       "label": "Scene object spawn and node kind",
       "doc": "d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8.",
       "machine": "d3-object-spawn"
+    },
+    {
+      "id": "d3-object-supermap-flags",
+      "label": "Scene object supermap flags",
+      "doc": "In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit.",
+      "machine": "d3-object-supermap-flags"
     },
     {
       "id": "d3-object-teardown",
@@ -211,6 +321,18 @@
     }
   ],
   "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-anim-cache",
+      "event": "to-d3-anim-cache",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-anim-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "Animation cache has finished its step and control returns to the caller."
+    },
     {
       "from": "idle",
       "to": "d3-anim-stream-preload",
@@ -234,6 +356,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Battle flag point marker has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-blended-mesh-lifecycle",
+      "event": "to-d3-blended-mesh-lifecycle",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-blended-mesh-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Blended mesh of an animated model has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -273,6 +407,18 @@
     },
     {
       "from": "idle",
+      "to": "d3-object-transparency-mode",
+      "event": "to-d3-object-transparency-mode",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-transparency-mode",
+      "to": "idle",
+      "event": "done",
+      "doc": "Object transparency mode has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "anm-queued-animal-models",
       "event": "to-anm-queued-animal-models",
       "doc": "Game code creates, changes or removes a 3D object."
@@ -282,6 +428,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Queued animal models has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-event-table",
+      "event": "to-d3-scene-event-table",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-scene-event-table",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene and object script event table has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -309,6 +467,18 @@
     },
     {
       "from": "idle",
+      "to": "d3-object-kind-toggle",
+      "event": "to-d3-object-kind-toggle",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-kind-toggle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object hide and light kind toggle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "d3-object-spawn",
       "event": "to-d3-object-spawn",
       "doc": "Game code creates, changes or removes a 3D object."
@@ -318,6 +488,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Scene object spawn and node kind has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-object-supermap-flags",
+      "event": "to-d3-object-supermap-flags",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-supermap-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object supermap flags has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

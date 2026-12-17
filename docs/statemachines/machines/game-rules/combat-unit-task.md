@@ -182,12 +182,6 @@ stateDiagram-v2
 - [Combat hit resolution](duel-hit-resolution.md): gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down.
 - [Loot carry phases](loot-carry-phase.md): Sub phases of the carry loot task (state 6) in a tactical battle: walk to the goods item on the ground, pick it up, carry it to the WARENSAVE (goods store) marker of the own side and put it down.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- gm_UpdateTaskProgress.c line 368: after the walk order of a melee approach (gear field +0x58 == 0) C falls through to the ranged test "f_58 == 1 || f_0 == 0x176", while native jumps from 0x004d948d to 0x004d9588 past that block; the results differ only if gear type 0x176 has class 0.
-
 ## Notes
 
 - gm_UpdateTaskProgress is SIZE_MISMATCH in GoldTL (0x004d8d00, 4600 bytes) and GOLDDETL. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.

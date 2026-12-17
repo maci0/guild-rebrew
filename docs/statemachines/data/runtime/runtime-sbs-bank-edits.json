@@ -1,0 +1,314 @@
+{
+  "id": "runtime-sbs-bank-edits",
+  "title": "Sample bank description and unsaved edit counter",
+  "level": 3,
+  "parent": "runtime-sbs-compile",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. No game code outside the sbs_ functions calls these editor entry points.",
+  "stateVar": "sbs_BankManager, sbs_BankCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sbs_CreateSB.c",
+      "function": "sbs_CreateSB",
+      "module": "GOLDTL",
+      "va": "0x00423d50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sbs_DestroySB.c",
+      "function": "sbs_DestroySB",
+      "module": "GOLDTL",
+      "va": "0x00425810",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sbs_WriteSampleBank.c",
+      "function": "sbs_WriteSampleBank",
+      "module": "GOLDTL",
+      "va": "0x00425310",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sbs_set_rename.c",
+      "function": "sbs_RenameCurrentSet",
+      "module": "GOLDTL",
+      "va": "0x00423de0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sbs_GetSBCount.c",
+      "function": "sbs_GetSBCount",
+      "module": "GOLDTL",
+      "va": "0x00425850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/sbs_AddSample.c",
+      "function": "sbs_AddSample",
+      "module": "GOLDTL",
+      "va": "0x00424420",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/sbs_CreateSet.c",
+      "function": "sbs_CreateSet",
+      "module": "GOLDTL",
+      "va": "0x00423e10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "sbs_BankCount: number of edits since the bank was created or last written. 0 means the description on disk matches memory."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the last call: 0 success, -1 failure."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc returns the root set record in sbs_CreateSB, and fopen succeeds in sbs_WriteSampleBank."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "sbs_CreateSB(name)",
+      "doc": "Start a new, empty bank description with the given root set name."
+    },
+    {
+      "id": "edit",
+      "label": "add, remove or rename",
+      "doc": "Any successful edit: sbs_AddSample, sbs_AddSampleToSet, sbs_CreateSet, sbs_RemoveSetSamples, sbs_FreeSampleBank, sbs_UnloadSoundBanks, sbs_RenameCurrentSet or sbs_RenameNamedSet."
+    },
+    {
+      "id": "write",
+      "label": "sbs_WriteSampleBank(path)",
+      "doc": "Write the bank description as a text file."
+    },
+    {
+      "id": "destroy",
+      "label": "sbs_DestroySB()",
+      "doc": "Free every sample and set record and the root record."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No bank",
+      "doc": "sbs_BankManager is 0. Lookups return nothing and edits fail with -1."
+    },
+    {
+      "id": "clean",
+      "label": "Bank, saved",
+      "doc": "A bank description is in memory and has been written since the last edit (count 0)."
+    },
+    {
+      "id": "dirty",
+      "label": "Bank, unsaved edits",
+      "doc": "A bank description is in memory with count edits not yet written to disk."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "dirty",
+      "event": "create",
+      "guard": "alloc_ok",
+      "actions": [
+        "count = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "sbs_DestroySB",
+        "m_alloc"
+      ],
+      "src": "sbs_CreateSB.c:41",
+      "doc": "A new root set record is allocated and named. The creation itself counts as an unsaved edit."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "create",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_CreateSB.c:45",
+      "doc": "Without memory for the root record (or without a name) no bank exists."
+    },
+    {
+      "from": "clean",
+      "to": "dirty",
+      "event": "create",
+      "guard": "alloc_ok",
+      "actions": [
+        "count = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "sbs_DestroySB",
+        "m_alloc"
+      ],
+      "src": "sbs_CreateSB.c:14",
+      "doc": "Creating a bank first destroys the current one, then starts a new one."
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "create",
+      "guard": "alloc_ok",
+      "actions": [
+        "count = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "sbs_DestroySB",
+        "m_alloc"
+      ],
+      "src": "sbs_CreateSB.c:14",
+      "doc": "Unsaved edits of the old bank are dropped without a warning and the new bank starts at one edit."
+    },
+    {
+      "from": "clean",
+      "to": "dirty",
+      "event": "edit",
+      "actions": [
+        "count++",
+        "ret = 0"
+      ],
+      "src": "sbs_set_rename.c:14",
+      "doc": "The first edit after a save marks the bank as changed."
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "edit",
+      "actions": [
+        "count++",
+        "ret = 0"
+      ],
+      "src": "sbs_set_rename.c:31",
+      "doc": "Each further edit raises the counter."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "edit",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_set_rename.c:17",
+      "doc": "Edits without a bank fail."
+    },
+    {
+      "from": "dirty",
+      "to": "clean",
+      "event": "write",
+      "guard": "alloc_ok",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "fopen",
+        "fprintf",
+        "fclose"
+      ],
+      "src": "sbs_WriteSampleBank.c:49",
+      "doc": "The root samples and every variation set are written as text, blanks in names replaced by '~', and the edit counter returns to 0."
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "write",
+      "guard": "alloc_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "sbs_WriteSampleBank.c:49",
+      "doc": "Writing an unchanged bank writes the same file again."
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "write",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_WriteSampleBank.c:52",
+      "doc": "When the file cannot be opened the counter keeps the unsaved edits."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "write",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_WriteSampleBank.c:52",
+      "doc": "Without a bank nothing is written."
+    },
+    {
+      "from": "clean",
+      "to": "none",
+      "event": "destroy",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "sbs_FreeSampleBank",
+        "sbs_UnloadSoundBanks",
+        "m_FreeTracked"
+      ],
+      "src": "sbs_DestroySB.c:16",
+      "doc": "All set and sample records and the root record are freed."
+    },
+    {
+      "from": "dirty",
+      "to": "none",
+      "event": "destroy",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "sbs_FreeSampleBank",
+        "sbs_UnloadSoundBanks",
+        "m_FreeTracked"
+      ],
+      "src": "sbs_DestroySB.c:17",
+      "doc": "Unsaved edits are discarded with the bank."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "destroy",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_DestroySB.c:20",
+      "doc": "Destroying without a bank fails."
+    }
+  ],
+  "notes": [
+    "sbs_FreeSampleBank (SIZE_MISMATCH) and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.",
+    "sbs_LoadSampleBanks (SIZE_MISMATCH, 0x00424de0) also allocates sbs_BankManager from a text file. Its effect on sbs_BankCount was not verified from native code.",
+    "The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing."
+  ]
+}

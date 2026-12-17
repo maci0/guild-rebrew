@@ -5,7 +5,7 @@
   "parent": "ui-d2-tutorial-lesson",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, start one of a few listed actions there and close the panel. A flag remembers that the action was started.",
+  "summary": "Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers that the upgrade was bought.",
   "stateVar": "d2_TutorialState[1]",
   "sources": [
     {
@@ -43,14 +43,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The started action id (event value 3) is in the lesson's list: 5, 2, 0xd, 8 (Cat02), 0xc, 0x1df (Cat12 Msg10) or 0x78, 0x79, 0x7a (Cat12 Msg11)."
+      "doc": "The bought upgrade (event value 3, an Objekt id) is in the lesson's list: 5 Chimney, 2 Stinging Nettles, 0xd Lawn, 8 Portal (Cat02); 0xc Wall, 0x1df Shutters (Cat12 Msg10); or 0x78 Water Tub, 0x79 Apron, 0x7a Tongs (Cat12 Msg11)."
     },
     {
       "name": "started",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "d2_TutorialState[0xe]: 1 once the player started a listed action."
+      "doc": "d2_TutorialState[0xe]: 1 once the player bought a listed upgrade."
     },
     {
       "name": "ret",
@@ -74,7 +74,7 @@
     {
       "id": "action",
       "label": "event 0x2b",
-      "doc": "An action is started on a building; value 3 carries the action id."
+      "doc": "The player confirmed buying a building upgrade in d2_RunTechTreeDialog (GOLDTL 0x0059adfe, after the yes/no box); value 1 is the building and value 3 the Objekt id of the upgrade."
     }
   ],
   "initial": "waiting",
@@ -83,13 +83,13 @@
       "id": "waiting",
       "label": "4 Waiting",
       "value": "4",
-      "doc": "Lesson state 4: the panel is closed and no listed action was started."
+      "doc": "Lesson state 4: the panel is closed and no listed upgrade was bought."
     },
     {
       "id": "panel",
       "label": "9 Panel open",
       "value": "9",
-      "doc": "Lesson state 9: the panel is open, prompt and arrow show which action to start."
+      "doc": "Lesson state 9: the panel is open, prompt and arrow show which upgrade to buy."
     },
     {
       "id": "started",
@@ -154,6 +154,6 @@
   "notes": [
     "The three files differ only in building category, panel event id and action id list.",
     "A panel-open event after the action was started keeps the resume state and only refreshes state[0] and the timer.",
-    "Building categories 2 and 0x12 and the action ids are prototype table values; their names were not looked up."
+    "Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_wohnsitz_kaufen.c:118 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs."
   ]
 }

@@ -148,7 +148,7 @@
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "The gear of both fighters is looked up and the distance is measured.",
-      "src": "gm_ResolveDuelHit.c:29"
+      "src": "gm_ResolveDuelHit.c:47"
     },
     {
       "from": "done",
@@ -159,7 +159,7 @@
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "A fighter strikes or shoots again, and the new blow is judged from the start.",
-      "src": "gm_ResolveDuelHit.c:29"
+      "src": "gm_ResolveDuelHit.c:47"
     },
     {
       "from": "range",
@@ -266,7 +266,7 @@
         "ch_NewAnimationAction"
       ],
       "doc": "A missed melee blow is parried (kampf_stich_abwehr).",
-      "src": "gm_ResolveDuelHit.c:22"
+      "src": "gm_ResolveDuelHit.c:155"
     },
     {
       "from": "outcome",
@@ -279,7 +279,7 @@
         "ch_NewAnimationAction"
       ],
       "doc": "A missed shot makes the target dodge sideways (kampf_ausweichen_seite).",
-      "src": "gm_ResolveDuelHit.c:21"
+      "src": "gm_ResolveDuelHit.c:159"
     },
     {
       "from": "outcome",

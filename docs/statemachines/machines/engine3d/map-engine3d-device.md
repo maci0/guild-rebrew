@@ -4,13 +4,13 @@ Generated from [`data/engine3d/map-engine3d-device.json`](../../data/engine3d/ma
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md)
 
-Display device and options: the 8 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.
+Display device and options: the 11 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-engine3d-device)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 9 | 16 |  |
+| dispatcher | 2 (Feature) | 12 | 22 |  |
 
 ![Display device and options](../../svg/engine3d/map-engine3d-device.svg)
 
@@ -25,7 +25,10 @@ stateDiagram-v2
     state "Display mode filter per adapter" as s5
     state "Display mode setup" as s6
     state "Display mode teardown" as s7
-    state "Lobby scene table updates" as s8
+    state "Gold hardware rendering switch" as s8
+    state "Gold render option cache" as s9
+    state "Lobby scene table updates" as s10
+    state "W-buffer depth mode switch" as s11
     [*] --> s0
     s0 --> s1: to-d3-engine-init
     s1 --> s0: done
@@ -41,8 +44,14 @@ stateDiagram-v2
     s6 --> s0: done
     s0 --> s7: to-dd-display-mode-release
     s7 --> s0: done
-    s0 --> s8: to-d3-lobby-scene-update
+    s0 --> s8: to-d3-gold-hardware-rendering
     s8 --> s0: done
+    s0 --> s9: to-d3d-gold-render-options
+    s9 --> s0: done
+    s0 --> s10: to-d3-lobby-scene-update
+    s10 --> s0: done
+    s0 --> s11: to-d3-wbuffer-mode
+    s11 --> s0: done
 ```
 
 ## States
@@ -57,7 +66,10 @@ stateDiagram-v2
 | Display mode filter per adapter |  | normal | At start the TL builds list every graphics adapter and its display modes through Direct3D 8. | [Display mode filter per adapter](d3-display-adapter-enumeration.md) |
 | Display mode setup |  | normal | GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout. | [Display mode setup (GOLD)](dd-gold-display-mode-setup.md) |
 | Display mode teardown |  | normal | Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0. | [Display mode teardown (Gold)](dd-display-mode-release.md) |
+| Gold hardware rendering switch |  | normal | Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it. | [Gold hardware rendering switch](d3-gold-hardware-rendering.md) |
+| Gold render option cache |  | normal | Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device. | [Gold render option cache](d3d-gold-render-options.md) |
 | Lobby scene table updates |  | normal | Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables. | [Lobby scene table updates](d3-lobby-scene-update.md) |
+| W-buffer depth mode switch |  | normal | Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. | [W-buffer depth mode switch](d3-wbuffer-mode.md) |
 
 ## Transitions
 
@@ -77,8 +89,14 @@ stateDiagram-v2
 | 11 | Display mode setup | done |  | Between frames | Display mode setup has finished its step and control returns to the caller. |  |  |  |
 | 12 | Between frames | to-dd-display-mode-release |  | Display mode teardown | The display device or a graphics option changes. |  |  |  |
 | 13 | Display mode teardown | done |  | Between frames | Display mode teardown has finished its step and control returns to the caller. |  |  |  |
-| 14 | Between frames | to-d3-lobby-scene-update |  | Lobby scene table updates | The display device or a graphics option changes. |  |  |  |
-| 15 | Lobby scene table updates | done |  | Between frames | Lobby scene table updates has finished its step and control returns to the caller. |  |  |  |
+| 14 | Between frames | to-d3-gold-hardware-rendering |  | Gold hardware rendering switch | The display device or a graphics option changes. |  |  |  |
+| 15 | Gold hardware rendering switch | done |  | Between frames | Gold hardware rendering switch has finished its step and control returns to the caller. |  |  |  |
+| 16 | Between frames | to-d3d-gold-render-options |  | Gold render option cache | The display device or a graphics option changes. |  |  |  |
+| 17 | Gold render option cache | done |  | Between frames | Gold render option cache has finished its step and control returns to the caller. |  |  |  |
+| 18 | Between frames | to-d3-lobby-scene-update |  | Lobby scene table updates | The display device or a graphics option changes. |  |  |  |
+| 19 | Lobby scene table updates | done |  | Between frames | Lobby scene table updates has finished its step and control returns to the caller. |  |  |  |
+| 20 | Between frames | to-d3-wbuffer-mode |  | W-buffer depth mode switch | The display device or a graphics option changes. |  |  |  |
+| 21 | W-buffer depth mode switch | done |  | Between frames | W-buffer depth mode switch has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -91,7 +109,10 @@ stateDiagram-v2
 | `to-d3-display-adapter-enumeration` | Display mode filter per adapter | The display device or a graphics option changes: Display mode filter per adapter. |
 | `to-dd-gold-display-mode-setup` | Display mode setup | The display device or a graphics option changes: Display mode setup (GOLD). |
 | `to-dd-display-mode-release` | Display mode teardown | The display device or a graphics option changes: Display mode teardown (Gold). |
+| `to-d3-gold-hardware-rendering` | Gold hardware rendering switch | The display device or a graphics option changes: Gold hardware rendering switch. |
+| `to-d3d-gold-render-options` | Gold render option cache | The display device or a graphics option changes: Gold render option cache. |
 | `to-d3-lobby-scene-update` | Lobby scene table updates | The display device or a graphics option changes: Lobby scene table updates. |
+| `to-d3-wbuffer-mode` | W-buffer depth mode switch | The display device or a graphics option changes: W-buffer depth mode switch. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
 
 ## Sources
@@ -105,7 +126,10 @@ stateDiagram-v2
 | `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
 | `GOLD 0x0041d2e0 (display mode setup, no source file)` | native disassembly | UNKNOWN | GOLD `0x0041d2e0` |  |
 | `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`dd_RestoreAllSurfacesIfActive.c`](../../../../src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c) |
+| `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
+| `d3d_ApplyRenderOptions` | native disassembly | SIZE_MISMATCH | GOLD `0x00436560` | [`d3d_DrawTriangleList.c`](../../../../src/Develop/Units/d3/d3d_DrawTriangleList.c) |
 | `d3_ApplyLobbySceneUpdate` | C source | RELOC | GOLDTL `0x004ce430` | [`d3_ApplyLobbySceneUpdate.c`](../../../../src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c) |
+| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_viewport_fog.c`](../../../../src/Develop/Units/d3/d3_viewport_fog.c) |
 
 ## Sub-machines
 
@@ -116,7 +140,10 @@ stateDiagram-v2
 - [Display mode filter per adapter](d3-display-adapter-enumeration.md): At start the TL builds list every graphics adapter and its display modes through Direct3D 8. Each mode runs through a filter: duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format are dropped. For the rest a depth buffer format is chosen. An adapter that ends with no modes, or cannot render in a window when windowed play is wanted, is removed.
 - [Display mode setup (GOLD)](dd-gold-display-mode-setup.md): GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout. Any hard failure releases what was created and the start of the engine fails.
 - [Display mode teardown (Gold)](dd-display-mode-release.md): Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.
+- [Gold hardware rendering switch](d3-gold-hardware-rendering.md): Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it. When the value changes after engine init, the scene render cache is dropped, all textures are reloaded and the scene is relit.
+- [Gold render option cache](d3d-gold-render-options.md): Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device. The byte at 0x00633433 says whether the device already holds a full set: the first call after device creation sets every render and texture stage state and marks the byte, later calls only send the options that differ from the copy cached at 0x00fe7670. Both paths then copy the new block into that cache.
 - [Lobby scene table updates](d3-lobby-scene-update.md): Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.
+- [W-buffer depth mode switch](d3-wbuffer-mode.md): Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one. In TL the setter is d3_SetFogEnabled (a misleading name; it writes render state 7) and the flag is d3_WBufferEnabled; in Gold it is d3_SetZEnable with the flag byte at 0x0063342d.
 
 ## Notes
 

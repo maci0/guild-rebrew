@@ -1,0 +1,163 @@
+{
+  "id": "d3-resource-visit-marks",
+  "title": "Resource visit marks for memory count and precache",
+  "level": 4,
+  "parent": "map-engine3d-loading",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once. A pass starts by clearing the marks (d3_ResetMemoryCountFlags for memory counts, a bank loop for precache); each visit then acts only on an unmarked resource and marks it. The marks are model+0x2a1 bit 0, animation byte +0x16a, and texture flag bit 0x40 at +0x54 (GOLD precache: bit 0x80 at +0x68).",
+  "stateVar": "model[0x2a1] & 1, anim[0x16a], texture flags & 0x40 (GOLD & 0x80)",
+  "sources": [
+    {
+      "function": "d3_ResetMemoryCountFlags",
+      "file": "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c",
+      "module": "GOLDTL",
+      "va": "0x00459be0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_GetTextureMemorySize",
+      "file": "src/Develop/Units/d3/d3_GetTextureMemorySize.c",
+      "module": "GOLDTL",
+      "va": "0x00459d00",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_GetMeshMemorySize",
+      "file": "src/Develop/Units/d3/d3_GetMeshMemorySize.c",
+      "module": "GOLDTL",
+      "va": "0x00459c70",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "d3_GetAnimMemorySize",
+      "file": "src/Develop/Units/d3/d3_GetAnimMemorySize.c",
+      "module": "GOLDTL",
+      "va": "0x00459cd0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_PrecacheObjectTextures",
+      "file": "src/Develop/Units/d3/d3_PrecacheObjectTextures.c",
+      "module": "GOLDTL",
+      "va": "0x00443270",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "d3_PrecacheAllSceneTextures",
+      "file": "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c",
+      "module": "GOLDTL",
+      "va": "0x00443230",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_PrecacheSceneTextures",
+      "file": "src/Develop/Units/d3/d3_PrecacheSceneTextures.c",
+      "module": "GOLD",
+      "va": "0x00447860",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "keep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The reset mask has this resource kind's bit set (4 models, 0x10 animations, 0x100 textures), so its marks survive the reset."
+    },
+    {
+      "name": "counted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "How often the resource was counted or precached in the current pass; 1 at most when the marks work."
+    }
+  ],
+  "events": [
+    {
+      "id": "start-pass",
+      "label": "d3_ResetMemoryCountFlags(mask) or precache start",
+      "doc": "A memory statistics query (d3_GetSceneMemorySize and the d3_GetAll*MemorySize helpers) or a texture precache begins."
+    },
+    {
+      "id": "visit",
+      "label": "d3_Get*MemorySize or d3_PrecacheObjectTextures",
+      "doc": "The scene walk reaches a resource used by an object."
+    }
+  ],
+  "initial": "unmarked",
+  "states": [
+    {
+      "id": "unmarked",
+      "label": "Not yet visited",
+      "doc": "The resource has not been counted or precached in the current pass."
+    },
+    {
+      "id": "marked",
+      "label": "Visited",
+      "doc": "The resource was counted or precached already; further visits in this pass add nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unmarked",
+      "to": "marked",
+      "event": "visit",
+      "actions": [
+        "counted++"
+      ],
+      "doc": "The first object using the resource adds its size or precaches it, and the mark is set.",
+      "src": "d3_GetMeshMemorySize.c:25"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "visit",
+      "doc": "Another object shares the resource; it returns size 0 or skips the precache.",
+      "src": "d3_GetMeshMemorySize.c:19"
+    },
+    {
+      "from": "marked",
+      "to": "unmarked",
+      "event": "start-pass",
+      "guard": "!keep",
+      "actions": [
+        "counted = 0"
+      ],
+      "doc": "A new pass clears the mark of every model, animation or texture slot whose kind is not kept.",
+      "src": "d3_ResetMemoryCountFlags.c:22"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "start-pass",
+      "guard": "keep",
+      "doc": "The caller keeps this kind's marks, so resources counted by an earlier step of the same query are not counted again.",
+      "src": "d3_ResetMemoryCountFlags.c:20"
+    },
+    {
+      "from": "unmarked",
+      "to": "unmarked",
+      "event": "start-pass",
+      "actions": [
+        "counted = 0"
+      ],
+      "doc": "A new pass begins; the resource has no mark to clear.",
+      "src": "d3_ResetMemoryCountFlags.c:14"
+    }
+  ],
+  "notes": [
+    "TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures (line 25) both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (d3_PrecacheSceneTextures.c:17, d3_PrecacheObjectTextures.c:12).",
+    "d3_GetTextureMemorySize also marks the alias target of an alias slot (lines 26 to 33) and returns the record size sizeof(D3_TEXTURE_TL), not the pixel data size.",
+    "d3_GetSceneMemorySize clears all marks unless keep is passed (line 20) and walks objects with mask flags | 0x114."
+  ]
+}

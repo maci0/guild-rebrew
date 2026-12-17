@@ -73,7 +73,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | open | `!own_building` | Ignored | Workshops of other players have no Meisterbrief screen for the local player. |  |  | `d2_OpenMeisterbriefDialog.c:41` |
 | 1 | Not running | open |  | Derive mode | The player opened the Meisterbrief option of an own workshop. | `mode = 0` | `gm_FindBuildingOwner` | `d2_OpenMeisterbriefDialog.c:44` |
-| 2 | Derive mode | automatic | `proto_class == 5 \|\| proto_class == 9` | Queued action override | Building classes 5 and 9 always get the plain information screen. What these classes are in game terms is unknown. | `mode = 0x40` |  | `d2_OpenMeisterbriefDialog.c:47` |
+| 2 | Derive mode | automatic | `proto_class == 5 \|\| proto_class == 9` | Queued action override | Banks (class 5) and storehouses (class 9) always get the plain information screen. | `mode = 0x40` |  | `d2_OpenMeisterbriefDialog.c:47` |
 | 3 | Derive mode | automatic | `has_owner_record` | Queued action override | The workshop already has an owner record, so the production settings open instead of a request. | `mode = 0x30` |  | `d2_OpenMeisterbriefDialog.c:50` |
 | 4 | Derive mode | automatic | `level_listed` | Queued action override | The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog.c:60` |
 | 5 | Derive mode | automatic |  | Queued action override | The player's skill level is not listed for this workshop. The request dialog offers confirm and decline. | `mode = 0x20` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog.c:54` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `own_building` | input | bool | 1 |  | The record exists and its owner slot (+0x27) is the local player. |
-| `proto_class` | input | int | 0 |  | First byte of the building prototype row. 5 and 9 select mode 0x40. |
+| `proto_class` | input | int | 0 |  | First byte of the building prototype row. 5 (banking line: Money Exchange, Money Lender, Banking House) and 9 (storage line: Storage Shed, Storage House, Storage Hall) select mode 0x40. |
 | `has_owner_record` | input | bool | 0 |  | gm_FindBuildingOwner returned a record. |
 | `level_listed` | input | bool | 0 |  | gm_CheckStatLevel is nonzero and equals one of the six prototype levels (+0x223). |
 | `action_queued` | input | bool | 0 |  | A type 7 action for this building with byte +0xac equal to 0 exists. |
@@ -121,4 +121,4 @@ stateDiagram-v2
 ## Notes
 
 - Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).
-- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog; which game situation prototype classes 5 and 9 stand for was not resolved.
+- Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in gm_InitStartingBuildingsAndWorkers, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c).

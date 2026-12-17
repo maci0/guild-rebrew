@@ -83,10 +83,10 @@ stateDiagram-v2
 | 7 | 5 Commit | back |  | 4 Coat of arms | A back input in the very frame after the crest was confirmed undoes the confirmation before it is committed. | `redraw = 1` |  | `d2_RunPlayerEditorDialog.c:233` |
 | 8 | 0 First name | key-enter |  | 1 Family name | The player confirms the first name with Enter. It is stored as the player's first name and the family name field appears. | `redraw = 1` | `d2_GetControlValue` `strcpy` | `d2_RunPlayerEditorDialog.c:256` |
 | 9 | 1 Family name | key-enter |  | 2 Gender | The player confirms the family name (the dynasty name) with Enter and the gender buttons appear. | `redraw = 1` | `d2_GetControlValue` `strcpy` | `d2_RunPlayerEditorDialog.c:265` |
-| 10 | 2 Gender | click-sex0 |  | 3 Faith | The player picks the first gender button (value 0, button text g_14abe74) and the faith buttons appear. | `gender = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:276` |
-| 11 | 2 Gender | click-sex1 |  | 3 Faith | The player picks the second gender button (value 1, button text g_14abe78) and the faith buttons appear. | `gender = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:281` |
-| 12 | 3 Faith | click-faith1 |  | 4 Coat of arms | The player picks the second faith button (value 1) and the crest grid appears. | `faith = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:291` |
-| 13 | 3 Faith | click-faith0 |  | 4 Coat of arms | The player picks the first faith button (value 0) and the crest grid appears. | `faith = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:296` |
+| 10 | 2 Gender | click-sex0 |  | 3 Faith | The player picks Male (value 0, button text g_14abe74) and the faith buttons appear. | `gender = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:276` |
+| 11 | 2 Gender | click-sex1 |  | 3 Faith | The player picks Female (value 1, button text g_14abe78) and the faith buttons appear. | `gender = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:281` |
+| 12 | 3 Faith | click-faith1 |  | 4 Coat of arms | The player picks the Catharic faith (value 1) and the crest grid appears. | `faith = 1`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:291` |
+| 13 | 3 Faith | click-faith0 |  | 4 Coat of arms | The player picks the Catholic faith (value 0) and the crest grid appears. | `faith = 0`<br>`redraw = 1` |  | `d2_RunPlayerEditorDialog.c:296` |
 | 14 | 4 Coat of arms | key-enter |  | 5 Commit | The player keeps the crest that is currently highlighted and confirms with Enter. | `redraw = 1` |  | `d2_RunPlayerEditorDialog.c:305` |
 | 15 | 4 Coat of arms | click-crest |  | 5 Commit | The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is taken as final. |  |  | `d2_RunPlayerEditorDialog.c:309` |
 | 16 | 5 Commit | frame |  | 5 Commit | The finished character is committed: the selected crest becomes the player's coat of arms, the setup is marked complete (result 1) and the wizard asks to close. | `result = 1`<br>`close_requested = 1` |  | `d2_RunPlayerEditorDialog.c:320` |
@@ -108,10 +108,10 @@ stateDiagram-v2
 | `enter` | d2_RunPlayerEditorDialog(msg, param) | The player opens the character setup for a network game. |
 | `back` | Back | The player steps back: right mouse button, the back button (text 0x7e) or Escape. |
 | `key-enter` | Scancode 0x1c | The player presses Enter to confirm the current text field or crest. |
-| `click-sex0` | Button sex0 (gender 0) | The player clicks the first gender button. |
-| `click-sex1` | Button sex1 (gender 1) | The player clicks the second gender button. |
-| `click-faith0` | Button faith0 (faith 0) | The player clicks the first faith button. |
-| `click-faith1` | Button faith1 (faith 1) | The player clicks the second faith button. |
+| `click-sex0` | Button Male (gender 0) | The player clicks the Male button. |
+| `click-sex1` | Button Female (gender 1) | The player clicks the Female button. |
+| `click-faith0` | Button Catholic (faith 0) | The player clicks the Catholic button. |
+| `click-faith1` | Button Catharic (faith 1) | The player clicks the Catharic button. |
 | `click-crest` | Crest button | The player clicks one of the eight coats of arms (resources 0x59a to 0x5a1). |
 | `lobby-update` | Lobby list changed | The network lobby reports a change in its player list. |
 | `frame` | main_RunFrameLoop returns | One rendered frame has passed. The frame handler is d2_RunChoosePlayerDialog with the caller's mask. |
@@ -123,8 +123,8 @@ stateDiagram-v2
 | `scene_changed` | input | bool | 0 |  | The lobby signalled that its player list changed (tp_d3_SceneState[1]). |
 | `close_requested` | internal | bool | 0 |  | The wizard was asked to close (d2_DialogCloseRequested). |
 | `redraw` | internal | bool | 1 |  | The set of visible wizard windows must be refreshed because the step changed: steps up to the current one are shown, later ones hidden. |
-| `gender` | output | int | 0 | 0..1 | The character's gender choice (d2_PlayerGender, ini key Geschlecht). Which value is male and which female is not established here. |
-| `faith` | output | int | 0 | 0..1 | The character's faith choice (d2_PlayerFaith, ini key Glauben). Which value is which confession is not established here. |
+| `gender` | output | int | 0 | 0 = Male, 1 = Female | The character's gender choice (d2_PlayerGender, ini key Geschlecht): 0 male, 1 female, from the button texts. |
+| `faith` | output | int | 0 | 0 = Catholic, 1 = Catharic | The character's faith choice (d2_PlayerFaith, ini key Glauben): 0 Catholic, 1 Catharic, from the button texts. |
 | `result` | output | int | 0 |  | Return value: 1 if the player completed the wizard, 0 if the player backed out. |
 | `ini_written` | output | bool | 0 |  | The five settings were saved to the Network section of the ini file. |
 
@@ -139,4 +139,4 @@ stateDiagram-v2
 - If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at lines 305 to 318 and is not modeled as a state.
 - At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.
 - GOLD compiles the same body with d2_CenterTopLevelWindows, d2_ApplyElementEnabled and d2_FreeWindowSlot and the GOLD control layout (macros at the top of the file). functions.tsv has no GOLD entry for this function; GOLDTL and GOLDDETL are RELOC.
-- The mapping of gender and faith values 0 and 1 to their labels depends on the button texts g_14abe74 to g_14abe84, which were not resolved.
+- g_14abe74, g_14abe78, g_14abe80 and g_14abe84 are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9] (base 0x14a5320), next to the row headers 0x1ad4 "Now enter your gender!" and 0x1ad7 "What is your faith?"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog.c:145, 150), so gender 0 is male and faith 0 Catholic.

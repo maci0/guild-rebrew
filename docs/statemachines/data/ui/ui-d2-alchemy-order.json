@@ -1,11 +1,11 @@
 {
   "id": "ui-d2-alchemy-order",
-  "title": "Alchemy order confirmation",
+  "title": "Alchemist hiring confirmation",
   "level": 3,
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Places an order in the alchemist workshop from the alchemy screen. The player needs enough money and the workshop must be free. After a yes or no question the order is sent as a command, the screen keeps drawing until the command is answered, and on success the price is charged.",
+  "summary": "Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract yet. After a yes or no question the hiring is sent as a command, the screen keeps drawing until the command is answered, and on success the fee is charged. The function and file names say order; the game texts it shows are those of the alchemist contract (Alchimistenvertrag).",
   "sources": [
     {
       "function": "d2_DispatchAlchemyOrder",
@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "ahm_GetWorkshopOwner(building) is not null."
+      "doc": "ahm_GetWorkshopOwner(building) is not null: the country seat already has an alchemist under contract."
     },
     {
       "name": "confirmed",
@@ -61,14 +61,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Return value: 1 when the order was placed and paid."
+      "doc": "Return value: 1 when the alchemist was hired and paid."
     }
   ],
   "events": [
     {
       "id": "order",
       "label": "d2_DispatchAlchemyOrder(building, order, cost)",
-      "doc": "The player chose a recipe slot on the alchemy screen and asked to have it made."
+      "doc": "The player chose one of up to three offered alchemists in d2_RunAlchemyDialog and asked to hire him; cost is his fee."
     },
     {
       "id": "answered",
@@ -85,41 +85,41 @@
   "states": [
     {
       "id": "idle",
-      "label": "Order selected",
-      "doc": "The player picked a recipe slot in the alchemy screen."
+      "label": "Applicant selected",
+      "doc": "The player picked one of the offered alchemists in the alchemist contract dialog."
     },
     {
       "id": "check",
       "label": "Money and workshop check",
       "kind": "choice",
-      "doc": "Without enough money nothing happens. A busy workshop gets a notice instead of the question."
+      "doc": "Without enough money nothing happens. A player who already employs an alchemist gets a notice instead of the question."
     },
     {
       "id": "busy-notice",
-      "label": "Workshop busy notice",
-      "doc": "A message box with one button tells the player the workshop is occupied (box style 0x100)."
+      "label": "Already under contract notice",
+      "doc": "A message box with one button (style 0x100) shows text 0x4048 \"You already have an alchemist under contract.\""
     },
     {
       "id": "confirm",
-      "label": "Confirm the order",
-      "doc": "A yes or no box names the order, built from text 0x4044 and two name tables indexed by the slot's row and column."
+      "label": "Confirm hiring",
+      "doc": "A yes or no box asks \"Do you want to engage >%s %s<?\" (text 0x4044) with the alchemist's name: a first name from texts 0x417a.. (row of the slot, e.g. Arminius) and an epithet from texts 0x4193.. (column, e.g. the Wise)."
     },
     {
       "id": "waiting",
       "label": "Waiting for the command",
-      "doc": "The order command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status."
+      "doc": "The hiring command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status."
     },
     {
       "id": "placed",
-      "label": "Order placed",
+      "label": "Alchemist hired",
       "kind": "final",
-      "doc": "The recipe slot is cleared and the price is moved from the player's money."
+      "doc": "The applicant slot is cleared and the fee is moved from the player's money."
     },
     {
       "id": "not-placed",
-      "label": "No order",
+      "label": "Nobody hired",
       "kind": "final",
-      "doc": "Nothing was ordered and nothing was charged."
+      "doc": "Nobody was hired and nothing was charged."
     }
   ],
   "transitions": [
@@ -134,7 +134,7 @@
         "ahm_GetWorkshopOwner",
         "gm_CheckEntityStock"
       ],
-      "doc": "The alchemy screen asks to place the order.",
+      "doc": "The dialog asks to hire the selected alchemist.",
       "src": "d2_DispatchAlchemyOrder.c:41"
     },
     {
@@ -151,7 +151,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The workshop already has an owner record for a running job.",
+      "doc": "The country seat (building class 0x1e) already has an alchemist bound through its field +0x65.",
       "src": "d2_DispatchAlchemyOrder.c:45"
     },
     {
@@ -161,7 +161,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The order is possible, so the player is asked to confirm it.",
+      "doc": "Hiring is possible, so the player is asked to confirm it.",
       "src": "d2_DispatchAlchemyOrder.c:48"
     },
     {
@@ -176,7 +176,7 @@
       "to": "not-placed",
       "event": "answered",
       "guard": "!confirmed",
-      "doc": "The player answered no, so nothing is ordered and nothing is charged.",
+      "doc": "The player answered no, so nobody is hired and nothing is charged.",
       "src": "d2_DispatchAlchemyOrder.c:54"
     },
     {
@@ -187,7 +187,7 @@
       "calls": [
         "ahm_DispatchAlchemistCommand"
       ],
-      "doc": "The player answered yes and the order command was queued.",
+      "doc": "The player answered yes and the hiring command was queued.",
       "src": "d2_DispatchAlchemyOrder.c:55"
     },
     {
@@ -221,19 +221,19 @@
         "ahm_ClearDrawSlot",
         "cm_RequestMoveCredits"
       ],
-      "doc": "The command was accepted. The player pays.",
+      "doc": "The command was accepted. The player pays the fee.",
       "src": "d2_DispatchAlchemyOrder.c:60"
     },
     {
       "from": "waiting",
       "to": "not-placed",
       "event": "frame",
-      "doc": "The game refused the order. Nothing is made and the player keeps the money.",
+      "doc": "The game refused the hiring. Nobody is hired and the player keeps the money.",
       "src": "d2_DispatchAlchemyOrder.c:72"
     }
   ],
   "notes": [
     "RELOC in GOLD (0x0057c820), GOLDDETL (0x0056abc0) and GOLDTL (301 bytes).",
-    "ahm_GetWorkshopOwner is read here as a busy test because a non null result leads to the notice at string pointer 0x14b5440 (GOLDTL). The text itself was not read."
+    "ahm_GetWorkshopOwner returns the entity referenced through the building's field +0x65 when the building class is 0x1e (Country Seat, Castle, Magnificent Palace in the building prototype data), otherwise 0. A non null result shows txt_TextEntries[0x4048] (0x14b5440 in GOLDTL, txt_TextEntries starts at 0x14a5320). The texts were read from the game's text data (AddOn Text_Domizil, keys _MN_ALCHIMISTENVERTRAG_*): 0x4048 \"You already have an alchemist under contract.\", 0x4044 the engage question; the two name tables (AHM_ORDER_NAME1_TBL 0x14b5908 = texts 0x417a.., AHM_ORDER_NAME2_TBL 0x14b596c = texts 0x4193..) are the alchemists' first names (_AHM_VN) and epithets (_AHM_NN)."
   ]
 }

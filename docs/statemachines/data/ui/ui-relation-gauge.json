@@ -29,7 +29,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Person field +0x174. Nonzero selects the texts that include a number."
+      "doc": "Person field +0x174, the number of years shown with 'Years as apprentice' or 'Years as journeyman'. Nonzero selects the texts that include a number."
     },
     {
       "name": "blocked",
@@ -45,8 +45,8 @@
       "init": 1,
       "values": {
         "0": "neither",
-        "1": "equals prototype role_230",
-        "2": "equals prototype role_22f"
+        "1": "apprentice job (prototype role_230)",
+        "2": "journeyman job (prototype role_22f)"
       },
       "doc": "Comparison of byte +0x165 of the gauge's owner object with the two role bytes of the building prototype."
     },
@@ -198,7 +198,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "doc": "The person has an amount (field +0x174) and the owner object matches the first role byte: the amount is shown with text 0x1a39. The wording was not looked up.",
+      "doc": "The person has an amount (field +0x174) and the owner object holds the building's apprentice job: the line reads the number and text 0x1a39, 'Years as apprentice'.",
       "src": "d2_gauge_controls.c:167"
     },
     {
@@ -217,7 +217,7 @@
         "d2_SetElementValue"
       ],
       "src": "d2_gauge_controls.c:170",
-      "doc": "The person has an amount and the owner object matches the second role byte: the amount is shown with text 0x1a3a."
+      "doc": "The person has an amount and the owner object holds the building's journeyman job: the line reads the number and text 0x1a3a, 'Years as journeyman'."
     },
     {
       "from": "status-text",
@@ -235,7 +235,7 @@
         "d2_SetElementValue"
       ],
       "src": "d2_gauge_controls.c:178",
-      "doc": "The person has no amount and the first role matches: text 0x1a3b stands alone."
+      "doc": "The person has no amount and holds the apprentice job: text 0x1a3b, 'Apprentice', stands alone."
     },
     {
       "from": "status-text",
@@ -253,7 +253,7 @@
         "d2_SetElementValue"
       ],
       "src": "d2_gauge_controls.c:181",
-      "doc": "The person has no amount and the second role matches: text 0x1a3c stands alone."
+      "doc": "The person has no amount and holds the journeyman job: text 0x1a3c, 'Journeyman', stands alone."
     },
     {
       "from": "status-text",
@@ -287,7 +287,7 @@
     }
   ],
   "notes": [
-    "The meaning of person fields +0x174 and +0x164, of the role bytes role_230 and role_22f, and of the four text ids 0x1a39 to 0x1a3c is not named in the source. The labels above use the raw values.",
+    "Texts 0x1a39 to 0x1a3c are 'Years as apprentice', 'Years as journeyman', 'Apprentice' and 'Journeyman' in the game's text data (key _MN_PERSONALBUCH_QUARTALE). In the building prototype data (A_Geb.dat) role_22f holds the journeyman job and role_230 the apprentice job of each building type, for example Journeyman Blacksmith 0x11 and Apprentice Blacksmith 0x12, Journeyman Thief 1 and Apprentice Thief 2. Person byte +0x164 is still unnamed.",
     "With full set, the two segmented bars show person bytes +0x83 and +0x82 with resource 0x4df at y + 0x64 and y + 0x74.",
     "d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c."
   ]

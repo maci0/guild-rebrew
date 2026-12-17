@@ -135,12 +135,6 @@ stateDiagram-v2
 
 - [Turn clock of a cutscene](cut-turn-clock.md): Counts the time a player may take for a decision during a cutscene. A timer calls it every tick while a cutscene is shown.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- cut_RunTurnRound.c:235 advances the pointer to the done flag by one int per participant, while the native loop around 0x004e585b advances it by a whole 0x35c byte answer slot, so the C tests the wrong field from the second participant on.
-
 ## Notes
 
 - After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.

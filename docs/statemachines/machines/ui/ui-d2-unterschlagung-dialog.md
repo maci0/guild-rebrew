@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `call` | Dialog function called | The function is called. |
 | `rmb` | Right mouse button released | io_RightButtonReleased is nonzero in a frame. |
-| `btn2` | Button action 2 (accept) | The player presses the confirm button (dialog button action 2). |
+| `btn2` | Button action 2 (accept) | The player presses the confirm button (dialog button action 2 in GOLDTL at 0x005d6da1; action 0 in GOLD at 0x005cab01). |
 | `btn1` | Button action 1 (cancel) | The player presses the cancel button (dialog button action 1). |
 | `step` | cm_StepCommandQueue pass | One pass of the client command queue while the dialog waits for the server. |
 | `ok` | Message box dismissed | The player acknowledges the message box. |
@@ -99,15 +99,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunUnterschlagungDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005d6c50` | [`d2_RunUnterschlagungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Native check for request kind 4 is a null test of field +0x21c (0x005d6ca1); the C body in the repository compares with 2 there, so the C is wrong at that point.
-
 ## Notes
 
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - The amount is (gm_RandomMod(0xb0) + 0x19) * the float at 0x664138 * the income value filled by amt_ProcessPrivilegeIncome.
 - When the action blocker refuses, the accept button does nothing and the form stays open.
-- GOLD (0x005ca9b0) is 589 bytes, one byte shorter; not compared.
+- GOLD (0x005ca9b0, 589 bytes) was compared with GOLDTL instruction by instruction after masking addresses: both have 183 instructions and the same calls. The only difference is the accept test: GOLDTL compares the button action with 2 (cmp eax, 2 at 0x005d6da1), GOLD tests it for 0 (test eax, eax at 0x005cab01), which is the missing byte. Cancel is action 1 in both.

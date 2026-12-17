@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1355 machines, 7564 states, 15726 transitions. 2080 of 2080 candidates ruled on (100.0%).
+1430 machines, 7840 states, 16466 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -91,33 +91,34 @@ flowchart LR
 
 | Slice | Machines | States | Transitions | Overview |
 | --- | ---: | ---: | ---: | --- |
-| [actions](machines/actions/README.md) | 193 | 952 | 2171 | [Actions (Handlungen) overview](machines/actions/actions-overview.md) |
-| [ai](machines/ai/README.md) | 150 | 976 | 1888 | [Computer players overview](machines/ai/ai-overview.md) |
+| [actions](machines/actions/README.md) | 196 | 963 | 2191 | [Actions (Handlungen) overview](machines/actions/actions-overview.md) |
+| [ai](machines/ai/README.md) | 152 | 986 | 1906 | [Computer players overview](machines/ai/ai-overview.md) |
 | [app](machines/app/README.md) | 37 | 311 | 596 | [Client program overview](machines/app/app-overview.md) |
-| [audio](machines/audio/README.md) | 18 | 90 | 237 | [Sound and music overview](machines/audio/audio-overview.md) |
-| [characters](machines/characters/README.md) | 37 | 170 | 420 | [Characters overview](machines/characters/characters-overview.md) |
+| [audio](machines/audio/README.md) | 20 | 96 | 263 | [Sound and music overview](machines/audio/audio-overview.md) |
+| [characters](machines/characters/README.md) | 41 | 184 | 464 | [Characters overview](machines/characters/characters-overview.md) |
 | [commands](machines/commands/README.md) | 45 | 369 | 827 | [Command system overview](machines/commands/commands-overview.md) |
-| [crafts](machines/crafts/README.md) | 16 | 76 | 235 | [Crafts overview](machines/crafts/crafts-overview.md) |
-| [cutscenes](machines/cutscenes/README.md) | 42 | 270 | 440 | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) |
-| [engine3d](machines/engine3d/README.md) | 139 | 561 | 1139 | [3D engine overview](machines/engine3d/engine3d-overview.md) |
+| [crafts](machines/crafts/README.md) | 16 | 76 | 238 | [Crafts overview](machines/crafts/crafts-overview.md) |
+| [cutscenes](machines/cutscenes/README.md) | 47 | 289 | 477 | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) |
+| [engine3d](machines/engine3d/README.md) | 160 | 635 | 1340 | [3D engine overview](machines/engine3d/engine3d-overview.md) |
 | [events](machines/events/README.md) | 21 | 143 | 298 | [Event scripts overview](machines/events/events-overview.md) |
-| [game-core](machines/game-core/README.md) | 31 | 205 | 352 | [World records overview](machines/game-core/game-core-overview.md) |
-| [game-rules](machines/game-rules/README.md) | 81 | 528 | 1325 | [Game rules overview](machines/game-rules/game-rules-overview.md) |
+| [game-core](machines/game-core/README.md) | 32 | 208 | 358 | [World records overview](machines/game-core/game-core-overview.md) |
+| [game-rules](machines/game-rules/README.md) | 87 | 550 | 1396 | [Game rules overview](machines/game-rules/game-rules-overview.md) |
 | [loadsave](machines/loadsave/README.md) | 12 | 140 | 245 | [Saving and loading overview](machines/loadsave/loadsave-overview.md) |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | [Multiplayer lobby overview](machines/lobby/lobby-overview.md) |
 | [native](machines/native/README.md) | 0 | 0 | 0 |  |
 | [network](machines/network/README.md) | 9 | 41 | 95 | [Network overview](machines/network/network-overview.md) |
-| [offices](machines/offices/README.md) | 32 | 187 | 353 | [Offices and court overview](machines/offices/offices-overview.md) |
+| [offices](machines/offices/README.md) | 32 | 187 | 354 | [Offices and court overview](machines/offices/offices-overview.md) |
 | [plants](machines/plants/README.md) | 5 | 24 | 44 | [Plants overview](machines/plants/plants-overview.md) |
-| [runtime](machines/runtime/README.md) | 41 | 191 | 533 | [Runtime services overview](machines/runtime/runtime-overview.md) |
+| [runtime](machines/runtime/README.md) | 43 | 198 | 558 | [Runtime services overview](machines/runtime/runtime-overview.md) |
 | [server](machines/server/README.md) | 21 | 126 | 232 | [Game server overview](machines/server/server-overview.md) |
-| [ui](machines/ui/README.md) | 413 | 2130 | 4173 | [User interface overview](machines/ui/ui-overview.md) |
+| [ui](machines/ui/README.md) | 442 | 2240 | 4461 | [User interface overview](machines/ui/ui-overview.md) |
+| [unassigned](machines/unassigned/README.md) | 0 | 0 | 0 |  |
 
 ## Regenerate
 
 ```sh
 cd tools/fsm-atlas && bun install --frozen-lockfile
-bun run check    # definitions valid, every candidate file ruled on
+bun run check    # definitions valid, every file ruled on
 bun run build    # Markdown, SVG, coverage and tools/fsm-atlas/dist/
 ```
 

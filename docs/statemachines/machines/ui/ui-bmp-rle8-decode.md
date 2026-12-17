@@ -50,8 +50,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | load | `!fileOk` | Idle | The file could not be opened: return 0 without touching the buffer. | `ret = 0` |  | `d2_GetBMPData.c:101` |
-| 1 | Idle | load | `compression == 1` | Loop test | Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36. | `row = 0`<br>`col = 0`<br>`flipped = 0` | `_wfopen` `fseek` `fread` | `d2_GetBMPData.c:30` |
-| 2 | Idle | load |  | Close and flip | Not RLE8: one fread of biWidth items of biHeight bytes. | `flipped = 0` | `_wfopen` `fseek` `fread` | `d2_GetBMPData.c:77` |
+| 1 | Idle | load | `compression == 1` | Loop test | Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36. | `row = 0`<br>`col = 0`<br>`flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:30` |
+| 2 | Idle | load |  | Close and flip | Not RLE8: one fread of biWidth items of biHeight bytes. | `flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:77` |
 | 3 | RLE8 decode loop | pair | `count != 0` | Loop test | Encoded run: count bytes of color code at buffer[width * row + col]. | `col += count` | `memset` | `d2_GetBMPData.c:71` |
 | 4 | RLE8 decode loop | pair | `code == 0` | Loop test | The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line. | `col = 0`<br>`row++` |  | `d2_GetBMPData.c:37` |
 | 5 | RLE8 decode loop | pair | `code == 1` | Loop test | Escape 1, end of bitmap: rowIndex jumps to biHeight. | `row = height` |  | `d2_GetBMPData.c:41` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `fileOk` | input | bool | 1 |  | _wfopen(path, str_rb) returned a file. |
+| `fileOk` | input | bool | 1 |  | fopen(path, "rb") returned a file. The path and the mode are narrow strings. |
 | `compression` | input | int | 1 | 0 = 0 BI_RGB, 1 = 1 BI_RLE8 | biCompression from the header read at file offset 0x0e. |
 | `height` | input | int | 4 |  | biHeight. The decode loop runs while rowIndex < abs(biHeight). |
 | `flipRows` | input | bool | 0 |  | Third argument. |
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 - End of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) the loop would not end on that escape.
 - The decoder does not bound col or row against the buffer size.
-- The file is opened with _wfopen although the mode string global is named str_rb. Whether the path and mode are wide strings was not checked.
+- The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode "rb" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.
 - The function has a GOLDTL address only.
 - vfs_LoadBmpBuffer is SIZE_MISMATCH. The code dispatch was checked in the native code at the addresses cited. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.
 - The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.

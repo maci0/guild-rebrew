@@ -10,7 +10,7 @@ Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 8 | 26 | `((HE_ACTION_RECORD*) action)->action_state` |
+| fsm | 3 (Component) | 8 | 28 | `((HE_ACTION_RECORD*) action)->action_state` |
 
 ![Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](../../svg/actions/action-0x6f-geliebte.svg)
 
@@ -51,6 +51,8 @@ stateDiagram-v2
     s2 --> s2: tick
     s2 --> s3: dismiss
     s2 --> s4: use-lover
+    any_state --> s5: clear-entity [creator]
+    any_state --> any_state: clear-entity
     any_state --> s6: cancel
     s7 --> [*]
 ```
@@ -97,7 +99,9 @@ stateDiagram-v2
 | 22 | 0 Ongoing | tick |  | 0 Ongoing | Text 0xb4 or 0xb5 by the lover's gender, he_RegisterApEvent books a loss of f_b8 action points, next due in 24 hours. | `days++`<br>`upkeep_days++` | `io_FormatTextBuffer` `he_RegisterApEvent` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x6f.c:102` |
 | 23 | 0 Ongoing | dismiss |  | 1 Dismissed | The player confirmed in the lover dialog that the affair is over. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog.c:114` |
 | 24 | 0 Ongoing | use-lover |  | 3 Lover used today | The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog.c:139` |
-| 25 | any state | cancel |  | -2 Owner invalid | The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction.c:74` |
+| 25 | any state | clear-entity | `creator` | -1 Finished or cancelled | The owner or the lover dies or his estate passes to an heir, so the affair ends at once: due_time = now and cm_SendSetHE(-1). The lover bit 0x800000 is not cleared and no favor penalty is applied on this path, because state -1 only frees the record. |  | `he_AbortActionIfFlag2` `cm_SendSetHE` | `he_ClearEntityActions.c:37` |
+| 26 | any state | clear-entity |  | same state | Same clearing on a peer that did not create the affair: only due_time is set to now; the end arrives from the creating peer through cm_ExSetHE. |  | `he_AbortActionIfFlag2` | `he_AbortActionIfFlag2.c:11` |
+| 27 | any state | cancel |  | -2 Owner invalid | The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 
 ## Events
 
@@ -108,6 +112,7 @@ stateDiagram-v2
 | `dismiss` | Dialog: end the affair | d2_RunGeliebteDetailDialog button A after the confirmation box: cm_SendSetHE(1). |
 | `use-lover` | Dialog: send the lover against a target | d2_RunGeliebteDetailDialog button B with a picked target: cm_SendSetHE(3). Enabled once per day (f_bc < current day). |
 | `cancel` | he_CancelInvalidBuildingAction | The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch. |
+| `clear-entity` | he_ClearEntityActions(owner or lover) | The owner or the lover is removed from play: gm_KillSpieler (through gm_CleanupPlayerActions) or gm_TransferDynastyEstate clears the actions of that character. Only records with flags & 1 or flags & 2 are touched. |
 
 ## Variables
 
@@ -121,6 +126,7 @@ stateDiagram-v2
 | `days` | internal | int | 0 | 0.. | f_b4 (+0xb4): days the relationship has lasted. |
 | `upkeep_days` | output | int | 0 |  | Number of days on which the affair has cost action points (f_b8 per day, set to 2 at creation). |
 | `favor_penalty` | output | int | 0 |  | Favor change applied to the lover toward the owner by cm_RequestCopyEntityData when the affair ends. |
+| `creator` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set. |
 
 ## Sources
 
@@ -129,6 +135,7 @@ stateDiagram-v2
 | `he_RunAction0x6f` | C source | RELOC | GOLDTL `0x00556b40` | [`he_RunAction0x6f.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c) |
 | `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_StartAllocGeliebte.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c) |
 | `d2_RunGeliebteDetailDialog` | C source | RELOC | GOLDTL `0x0059fa80` | [`d2_RunGeliebteDetailDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c) |
+| `he_ClearEntityActions` | C source | RELOC | GOLDTL `0x0055bc40` | [`he_ClearEntityActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c) |
 
 ## Sub-machines
 
@@ -138,4 +145,4 @@ stateDiagram-v2
 
 - State 3 falls through the generic branch at he_RunAction0x6f.c:88 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.
 - The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:140 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.
-- he_ClearEntityActions.c:37 also walks kind 0x6f records; it was not read for this machine.
+- he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:4054) and twice by gm_TransferDynastyEstate.c:75-76.

@@ -176,12 +176,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunGebaeudeOptionenDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c3f10` | [`d2_RunGebaeudeOptionenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Difference to the C body: the C tests gm_ClientModeFlags >= 0, the native code tests the sign of its low byte (0x005c4566, 0x005c456e).
-
 ## Notes
 
 - The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.

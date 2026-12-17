@@ -93,12 +93,6 @@ stateDiagram-v2
 | `cut_EvaluateTortureStep` | C source | RELOC | GOLDTL `0x00493920` | [`cut_EvaluateTortureStep.c`](../../../../src/Develop/DieGildeAddOn/game/cut_EvaluateTortureStep.c) |
 | `gm_CalcTrialTortureRounds` | C source | RELOC | GOLDTL `0x004938c0` | [`gm_CalcTrialTortureRounds.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- cut_RunProzess.c:538 reads the decision to go easy from the slot of the judge, native 0x004de2b5 from the slot of the torturer.
-
 ## Notes
 
 - In the game all rounds are computed in one call; the player sees one scene. The model steps through the rounds.

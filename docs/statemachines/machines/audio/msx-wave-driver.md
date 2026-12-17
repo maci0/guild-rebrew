@@ -4,7 +4,7 @@ Generated from [`data/audio/msx-wave-driver.json`](../../data/audio/msx-wave-dri
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md) / [Miles Sound System startup flag](msx-ail-lifecycle.md)
 
-One of the 4 entries of msx_WaveDrivers. msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.
+One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/msx-wave-driver)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Slot free |  | initial | This driver slot is unused. The game has up to 4 output drivers (music, ambient, samples). |  |
+| Slot free |  | initial | This driver slot is unused. msx_WaveDrivers has 16 slots; msx_FindFreeWaveDriver and msx_ReacquireAllWaveDrivers scan all 16. |  |
 | Record allocated |  | choice | The driver record with the requested sound format exists and the sound card output is being opened. |  |
 | Driver open |  | normal | The sound output device is open and sounds can be played on it. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed. | [Stream handle slot](msx-stream-handle.md) |
 | Digital handle released |  | normal | The game stores no flag for this. Only AIL knows the handle is released. |  |
@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot free | open | `!ail_up \|\| !free_slot` | Slot free | The sound library is down or all 4 driver slots are taken. The caller gets no driver. | `ret = -1` |  | `0x0042a1c2` |
+| 0 | Slot free | open | `!ail_up \|\| !free_slot` | Slot free | The sound library is down or all 16 driver slots are taken. The caller gets no driver. | `ret = -1` |  | `0x0042a1c2` |
 | 1 | Slot free | open |  | Record allocated | A record for the new sound output device is created. 0x1c byte record with the wave format: tag 1, channels, rate, block align = bits / 8 * channels. |  | `m_alloc` | `0x0042a14e` |
 | 2 | Record allocated | automatic | `!wave_ok` | Slot free | The sound card refused the format. The record is freed and the caller gets no driver. | `ret = -1` | `AIL_waveOutOpen` `m_FreeTracked` | `0x0042a1b4` |
 | 3 | Record allocated | automatic | `first_driver` | Driver open | This is the first driver ever opened: the number of simultaneous sounds is read from the sound library's setting and becomes the size of the handle tables. | `limit_set = 1`<br>`ret = 0` | `AIL_get_preference` `msx_SetSampleHandleLimit` `m_alloc` | `0x0042a1e6` |
@@ -99,5 +99,6 @@ stateDiagram-v2
 - msx_SetSampleHandleLimit refuses a change when more than one driver is open.
 - msx_OpenDigOutput is NEAR_MATCHING. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.
 - The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput.c:31 to msx_OpenDigOutput.c:38).
-- The two table allocations are not checked for failure.
+- The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.
 - Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.
+- Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16].

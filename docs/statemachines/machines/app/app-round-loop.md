@@ -133,13 +133,6 @@ stateDiagram-v2
 | `main_RunGameLoop` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 | `main_RundenBeginn` | C source | RELOC | GOLDTL `0x0053fc80` | [`main_RundenBeginn.c`](../../../../src/Develop/DieGildeAddOn/game/main_RundenBeginn.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The C source has the round end condition inverted. Native code at 0x5444e9 skips the round end when main_ExitGameLoopFlag is set and runs it when the flag is clear.
-- Native code calls sv_WaitForNetworkSync(0x24087) before gm_RunRoundUpdate when mode bit 0x04 is set (0x5446b1). The C source tests the opposite.
-
 ## Notes
 
 - Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH) between 0x544048 and 0x5446e9.

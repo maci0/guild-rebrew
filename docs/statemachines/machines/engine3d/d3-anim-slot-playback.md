@@ -10,7 +10,7 @@ Playback state of one animation slot (0x7c bytes, three per draw part) of a scen
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 7 | 23 | `slot+0x6d, slot+0x74` |
+| fsm | 3 (Component) | 7 | 29 | `slot+0x6d, slot+0x74` |
 
 ![Model animation slot playback](../../svg/engine3d/d3-anim-slot-playback.svg)
 
@@ -47,6 +47,12 @@ stateDiagram-v2
     s6 --> s0: release
     s3 --> s0: release
     s4 --> s0: release
+    s2 --> s4: walk-resume [opt_reverse]
+    s2 --> s3: walk-resume
+    s6 --> s4: walk-resume [opt_reverse]
+    s6 --> s3: walk-resume
+    s3 --> s6: walk-stop
+    s4 --> s6: walk-stop
 ```
 
 ## States
@@ -88,6 +94,12 @@ stateDiagram-v2
 | 20 | Finished, kept | release |  | Free slot | The model is torn down, so its frozen animation is given back. |  | `d3_ReleaseAnim` | `d3_object.c:201` |
 | 21 | Playing forward | release |  | Free slot | The model is torn down while the animation plays. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_object.c:201` |
 | 22 | Playing backward | release |  | Free slot | The model is torn down while the animation plays backward. The slot is emptied. |  | `d3_ReleaseAnim` | `d3_object.c:201` |
+| 23 | Attached, not playing | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
+| 24 | Attached, not playing | walk-resume |  | Playing forward | A walking character starts moving again and its walk animation plays on from where it stood. |  |  | `0x0040b227` |
+| 25 | Finished, kept | walk-resume | `opt_reverse` | Playing backward | A walking character starts moving again and its walk animation plays backward from where it stood. |  |  | `0x0040ad32` |
+| 26 | Finished, kept | walk-resume |  | Playing forward | A walking character starts moving again and its walk animation plays on from where it stood. |  |  | `0x0040b227` |
+| 27 | Playing forward | walk-stop |  | Finished, kept | The walk code stops the character's walk animation and keeps it frozen in its current pose. |  |  | `0x0040b0eb` |
+| 28 | Playing backward | walk-stop |  | Finished, kept | The walk code stops the character's walk animation and keeps it frozen in its current pose. |  |  | `0x0040b0eb` |
 
 ## Events
 
@@ -100,6 +112,8 @@ stateDiagram-v2
 | `target-reached` | target position reached | Bit 0x04 of slot+0x74 is set and the evaluated position is within slot+0x5c of slot+0x4c and slot+0x54 on x and z. |
 | `set-frame` | d3_SetAnimFrame | Game code jumps the animation to a given frame. |
 | `release` | d3_ReleaseObjectResources | The owning model's resources are released. |
+| `walk-resume` | ch_WalkOnPath58 sets play bit | The character walk code sends the walk animation slot (character instance +0x70) towards a new path point: it stores the target in slot+0x4c to +0x54, sets bit 0x02 and clears bit 0x08 of slot+0x74 and clears bit 0x20 of slot+0x6d. |
+| `walk-stop` | ch_WalkOnPath58 stops the slot | The character walk code ends the walk animation: it clears bit 0x02 and sets bit 0x08 of slot+0x74 and sets bit 0x20 of slot+0x6d. |
 
 ## Variables
 
@@ -128,6 +142,7 @@ stateDiagram-v2
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_SetAnimFrame` | C source | RELOC | GOLDTL `0x00436a00` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
+| `ch_WalkOnPath58` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0040aa00` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
 
 ## Sub-machines
 
@@ -141,5 +156,5 @@ stateDiagram-v2
 - The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.
 - When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.
 - Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.
-- Not verified: what restarts a held or paused slot (writers of bit 0x02 of slot+0x74 are not covered by this machine), and the float math of d3_EvalAnimSlotPosition, d3_AccumulateAnimDelta and d3_ApplyAnimDelta.
+- Restart of a held or paused slot: ch_WalkOnPath58 (GOLDTL 0x0040aa00, C status SIZE_MISMATCH) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_AdvanceSceneObjectAnimation and d3_anim_frames.c. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0, SIZE_MISMATCH) only feeds the target-reached test; its float math was not read natively.
 - Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL.

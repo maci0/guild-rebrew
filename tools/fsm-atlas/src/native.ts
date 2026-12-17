@@ -12,6 +12,7 @@ export type NativeRow = {
   function?: string;
   machine?: string;
   reason?: string;
+  within?: string; // address of the inventory row that also holds this function
 };
 type Target = { module?: string; inventory_file?: string; external_ranges?: string[] };
 
@@ -47,15 +48,22 @@ export function nativeVerdicts(unbound: string[], machines: Set<string>): { file
   const path = join(ATLAS, "native.json");
   const rows = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as NativeRow[]) : [];
   const ruled = new Map<string, NativeRow>();
+  const keys = [...unbound];
+  const inventory = new Set(unbound);
   for (const r of rows) {
     const k = key(r.module, Number(r.va));
     if (!VERDICTS.has(r.verdict)) errors.push(`native ledger: ${k}: unknown verdict ${r.verdict}`);
     else if ((r.verdict === "machine" || r.verdict === "part-of") && !machines.has(r.machine ?? "")) errors.push(`native ledger: ${k}: machine ${r.machine} does not exist`);
     else if (r.verdict === "twin" && !r.twin) errors.push(`native ledger: ${k}: twin needs the address of its counterpart`);
     else if (r.verdict !== "machine" && !r.reason) errors.push(`native ledger: ${k}: ${r.verdict} needs a reason`);
-    else ruled.set(k, r);
+    else {
+      if (r.within && !inventory.has(key(r.module, Number(r.within)))) errors.push(`native ledger: ${k}: ${r.within} is not an open inventory row`);
+      else if (r.within && !inventory.has(k)) keys.push(k);
+      if (ruled.has(k)) errors.push(`native ledger: ${k}: ruled twice`);
+      ruled.set(k, r);
+    }
   }
-  const files = unbound.map((k): FileVerdict => {
+  const files = keys.map((k): FileVerdict => {
     const r = ruled.get(k);
     if (!r) return { file: k, slice: "native", verdict: "unruled" };
     const reason = r.verdict === "twin" ? `same function as ${r.function ?? ""} (${r.twin}). ${r.reason}` : r.reason;

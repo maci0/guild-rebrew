@@ -115,4 +115,4 @@ stateDiagram-v2
 - The three sequence messages are built with sprintf into a stack buffer and not passed to a logger in the client (0x004211f5, 0x0042121e, 0x0042123c).
 - Unlike the server, the client has no idle deadline. recv returning 0 closes the connection at once.
 - nt_ReceivedBytes grows by every recv result (0x00421112, 0x004211ac).
-- GOLDDETL nt_Recv (0x0041df70, NEAR_MATCHING) and GOLD nt_ReceivePacketFragments (0x00424c80, SIZE_MISMATCH) were not disassembled. Their C bodies show the same flow, with nt_ReportWinsockError as the logger in GOLD.
+- GOLDDETL nt_Recv (0x0041df70, NEAR_MATCHING) and GOLD nt_ReceivePacketFragments (0x00424c80, SIZE_MISMATCH) are instruction for instruction equal to GOLDTL nt_Recv (0x004210a0) once addresses are masked, with nt_ReportWinsockError as the logger in GOLD; only the trailing padding differs.

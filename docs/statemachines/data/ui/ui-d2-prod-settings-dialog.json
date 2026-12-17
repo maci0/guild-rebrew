@@ -70,7 +70,7 @@
       "init": 0,
       "min": 0,
       "max": 15,
-      "doc": "production_config.flags, the word sent to actor+0x1b4 and building+0x99."
+      "doc": "production_config.flags, the word sent to actor+0x1b4 and building+0x99 (see character-script-flag)."
     },
     {
       "name": "locks",

@@ -1,0 +1,1409 @@
+[
+  {
+    "file": "src/Develop/Units/d3/d3_RenderShadowPatches.c",
+    "verdict": "stateless",
+    "reason": "Sets the camera-relative world transform and stencil blend states, then draws the shadow patches of every visible and culled object whose flag byte +0x216 has bit 0x80, keeping nothing after the call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSnowLines.c",
+    "verdict": "part-of",
+    "machine": "d3-snow-effect-options",
+    "reason": "Applies the flake count and wind/size transitions started by d3_SetSnowEffectOptions (interpolating between the stored start and end ticks), stores the last update tick, then moves the flakes and draws them as triangles in batches of 64."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderWaterFloorCells.c",
+    "verdict": "stateless",
+    "reason": "Sets the floor transform relative to the active camera, optionally advances the animated floor materials, and draws water for each of the 8x8 cells whose water flag is set."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReparentFackelLights.c",
+    "verdict": "part-of",
+    "machine": "d3-object-teardown",
+    "reason": "Collects the torch (Fackel) objects under a node, moves each torch's \"rLicht\" light children to that node with d3_ReparentObject and then destroys the torch object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReparentObject.c",
+    "verdict": "stateless",
+    "reason": "Moves an object to a new parent (or to the scene top level) while keeping its world position, rotation and, for kind 5 and up, its seven slot transforms; returns 0 when the move would form a cycle."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReplaceObjectModel.c",
+    "verdict": "part-of",
+    "machine": "d3-object-dispose",
+    "reason": "Disposes the object's attached and first child objects, cleans its draw data, loads the named model, attaches its parts and reloads textures; returns whether the new model has a mesh."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c",
+    "verdict": "stateless",
+    "reason": "Gold function that releases the texture held at +0x1c of an owner record, loads the named texture with the owner's style and stores it, loading its surface when found."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetActionTimers.c",
+    "verdict": "part-of",
+    "machine": "ui-floating-stat-text",
+    "reason": "Clears all sixteen floating stat text slots (ticks 0, handle -1, speed 0) at the start of a cutscene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetDeviceObjects.c",
+    "verdict": "machine",
+    "machine": "d3-blended-mesh-lifecycle",
+    "reason": "Releases device-bound buffers for every scene context, resets the Direct3D device and, when the cooperative level test passes, recreates buffers, floors, sky domes and shadow textures and relights; the result tells the window activation code whether the device came back."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetFloorTileCache.c",
+    "verdict": "machine",
+    "machine": "d3-gold-floor-tile-cache",
+    "reason": "Releases every Gold floor tile cache slot, clears its built flag at +0x40 and counters, and invalidates the floor chunks of the current and all stored floors so the tile textures are built again."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetGraphicsDevice.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that calls the Direct3D device Reset method with the stored present parameters and returns whether it succeeded."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c",
+    "verdict": "machine",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Clears the \"already counted\" marks on meshes (+0x2a1 bit 0), animations (+0x16a) and textures (flag bit 0x40) unless the matching flag bit asks to keep them, before a memory size tally."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetMorphExt.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Clears the animation context of a draw part: marks its current animation 0xff, zeroes the clock fields, stores the given value at +0x320 and stops all three animation slots by clearing bit 0x02 of slot +0x74 and their frame fields."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetObjectAnimationContext.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Gold build of the animation context reset: marks the current animation 0xff, zeroes the clock fields, stores the argument at +0x18 and stops the three animation slots by clearing bit 0x02 and their frame fields."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetParticleEmitter.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Stores a new start value and parameter in the emitter header and marks every particle slot dead by clearing bit 0x01 of particle +0x51."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetRenderGeometryScratch.c",
+    "verdict": "stateless",
+    "reason": "Gold function that puts the render geometry scratch pointers back to their fixed buffers and the scale fields back to 1.0; no code tests these fields as a state."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetScene.c",
+    "verdict": "part-of",
+    "machine": "d3-object-dispose",
+    "reason": "Disposes every object and render mesh in every used scene context, frees each context's floor, sky and extra buffer, then releases all models, animations and textures."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetSceneAuxSlots.c",
+    "verdict": "part-of",
+    "machine": "d3-object-teardown",
+    "reason": "Runs d3_CleanupObjectAuxSlots over every object of the active scene with traversal flags 0xc0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetSceneContextIndices.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "Sets all 0xb7 Objekt scene context entries and all 17 Gebaeude category entries to -1, marking every interior scene as not loaded."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetSceneState.c",
+    "verdict": "machine",
+    "machine": "d3-gold-scene-lighting-update",
+    "reason": "GoldTL and GoldDETL builds clear the lobby player id table, the scene entry table, the local client id and two lobby counters; the Gold build under this name instead advances d3_CurrentTick when asked and clears five render scratch fields."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-dome-update",
+    "reason": "Invalidates the sky dome by writing -1 to its vertex count at +0xc and, when the flag is set, recomputes the yaw angle of each of the 6 by 8 screen grid directions from the frustum corner rays."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResolveSceneObjectProtoId.c",
+    "verdict": "part-of",
+    "machine": "d3-bind-entity-scene-object",
+    "reason": "Splits a scene object name into prefix and type, drops an _A.._H suffix, looks the type up in the Objekt or Gebaeude prototype tables (KONTOR maps to building 0x47) and stores the tagged prototype id at +0x48."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResolveTexturePath.c",
+    "verdict": "stateless",
+    "reason": "Builds \"*<name>.BMP\" and resolves it in the texture root directory into a shared path buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RestoreDeviceResources.c",
+    "verdict": "part-of",
+    "machine": "d3-graphics-device-create",
+    "reason": "Recreates the overlay font if missing and resets it for the new device, creates the line vertex buffer and reapplies the gamma ramp after a device (re)creation."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SafeReleaseSceneResource.c",
+    "verdict": "stateless",
+    "reason": "Null-checked wrapper that passes a resource to d3_ReleaseTexture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SampleAnimationBlend.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Reads the current and next frame cursors and blend position of a model's animation slot and returns the interpolated position and combined rotation, or zeros when no animation is attached."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c",
+    "verdict": "stateless",
+    "reason": "Looks up the supermap cell under a point and returns the scaled sum of the 8 by 8 surrounding height samples (edge cells use the point's own height), or a fixed empty height without a map."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SampleHeightmap.c",
+    "verdict": "stateless",
+    "reason": "Gold heightmap probe that converts a point to a cell and returns a bilinear height, plus d3_PickSupermapCell, which marches a screen ray through the height grid until it falls below the terrain; both only compute from their inputs."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SaveObjectKeyframe.c",
+    "verdict": "stateless",
+    "reason": "Copies an object's position, rotation and light colour, intensity, range and attenuation into keyframe record 0..6 of its +0x1e8 array; no code branches on these records as a state."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SaveSceneLightingPreset.c",
+    "verdict": "stateless",
+    "reason": "Writes the current fog colour and range back into the active fog palette entry and copies the 0x48 byte fog palette into lighting preset slot idx."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c",
+    "verdict": "stateless",
+    "reason": "Scene visit callback that multiplies a node's intensity at +0x94 by the given factor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScaleSurface.c",
+    "verdict": "stateless",
+    "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing despite the STUB status), plus two pixel format converters to 16 bit."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScaleSurface8.c",
+    "verdict": "stateless",
+    "reason": "Nearest neighbour scaling of an 8-bit surface into another."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScanMapRowMinMax.c",
+    "verdict": "stateless",
+    "reason": "Widens a low/high byte range over one clipped row of a height map, and d3_ComputeTriangleHeightRange scans every row a triangle covers to return its terrain height range; nothing persists."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScreenRayToHeight.c",
+    "verdict": "stateless",
+    "reason": "Turns a screen point into a camera ray and returns the offset at which that ray covers the height difference y1 - y0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectActiveObjectLights.c",
+    "verdict": "stateless",
+    "reason": "When dynamic light sorting is on, ranks directional and nearby point lights by their weight at nine probe points, enables the strongest up to the device limit and disables the rest; the sort list is rebuilt on every call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-weight-fade",
+    "reason": "Returns the attached animation slot with the highest current weight (slot +0x40); the Gold build of the file also holds the texture pixel format choice and d3d_SelectRenderDevice, which runs the dd device enumeration and asks with the selection dialog until a device is known."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectDisplayMode.c",
+    "verdict": "lookup",
+    "reason": "Returns the index of the display mode list entry that matches the screen size, preferring pixel formats 0x17, 0x18, 0x19, 0x1a in that order and otherwise the first size match, or -1."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectMatchingTextureSet.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Scene visit callback that calls SelectTextureSet with the visitor's LOD byte and refresh set when the object has a texture set list and its name contains the visitor's name."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectSceneContext.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "Gold build (STUB status) of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectShadowTextureFormat.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-system-lifecycle",
+    "reason": "Clamps and stores the shadow texture size range, turns shadow rendering and the shadow map on, allocates the cache, then tries the alpha and non-alpha shadow pixel formats in fixed order, records whether the chosen one has alpha and is supported, and allocates the shadow textures."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectTavernCardTableCity.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Modal frame loop of the tavern card table: spawns three city markers, opens the trade info dialog of the city whose number matches a clicked marker, requests the loop end on a right click and destroys the markers afterwards."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetActiveCamera.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-cameras",
+    "reason": "Makes a camera object (kind 3) the active camera when it differs from the current one and invalidates the scene render cache."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetActiveCameraTransform.c",
+    "verdict": "stateless",
+    "reason": "Copies a position and rotation into the active camera object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetAnimDir.c",
+    "verdict": "stateless",
+    "reason": "Stores the VFS directory node for the given animation path."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetCameraHeightFraction.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-mouse-drag",
+    "reason": "In the main view sets the camera height and pitch fractions, places the camera at that fraction between its height limits above the terrain, pitches it and copies the result into the saved camera target position and rotation."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetEffectDirection.c",
+    "verdict": "stateless",
+    "reason": "Builds a basis from a direction and angle and sets the effect's rotation from it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetExteriorLightingDefaults.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "Sets the exterior material diffuse colour, light attenuation bases and scales and the directional and point light power scales used when the view switches to an outdoor scene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorDetailLevel.c",
+    "verdict": "part-of",
+    "machine": "cut-start-scene-cutscene",
+    "reason": "Stores a new detail level in the low nibble of floor byte +0x8037 and, when asked, relights the floor; does nothing when the level is unchanged."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorHeightScale.c",
+    "verdict": "stateless",
+    "reason": "Stores the height scale of a floor at +0x84 and rebuilds its geometry."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorMipmapping.c",
+    "verdict": "part-of",
+    "machine": "d3-graphics-options-apply",
+    "reason": "Stores the floor mipmapping option byte applied from the graphics options screen."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorRenderFlags.c",
+    "verdict": "part-of",
+    "machine": "d3-engine-init",
+    "reason": "Stores the floor mipmapping byte and the byte after it during engine start."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorScale.c",
+    "verdict": "stateless",
+    "reason": "Stores a floor's cell scale in its X and (negated) Y axis fields and rebuilds the floor geometry."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorTextureResolution.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-texture-build",
+    "reason": "Gold function that derives the tile atlas size, shift and quality level from a resolution of 4..256, rebuilds the atlas coordinates and resets the floor tile cache so every tile texture is built again."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetGammaParams.c",
+    "verdict": "stateless",
+    "reason": "Copies the brightness, contrast and gamma triples into the engine globals and applies the gamma ramp."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetHardwareRendering.c",
+    "verdict": "machine",
+    "machine": "d3-gold-hardware-rendering",
+    "reason": "Gold switch byte 0x00633450 between hardware and software rendering, rebuilding the scene cache, textures and lighting when it changes after init."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c",
+    "verdict": "stateless",
+    "reason": "Clears a 4x4 matrix and sets its diagonal to 1."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetInteriorLightingDefaults.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "Sets the interior material diffuse colour (slightly less green), light attenuation values and the stronger interior light power scales used when the view switches into a building."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetNodePosition.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Marks the render cache (for the active camera) or the node's subtree dirty through bit 0x04 of +0x214, clears the aux slot state below the node and stores the new position."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetNodePositionXYZ.c",
+    "verdict": "stateless",
+    "reason": "Packs three coordinates and calls d3_SetNodePosition."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetNodeScale.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Marks the node's subtree dirty through bit 0x04 of +0x214, clears the aux slot state below it and stores the new scale."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetNodeScaleXYZ.c",
+    "verdict": "stateless",
+    "reason": "Packs three scale values and calls d3_SetNodeScale."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectAnimationActive.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Restarts the part's animation clock at the current game tick and sets or clears the play bit 0x02 of slot +0x74 on each of the three slots whose animation has the given name."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectBasePath.c",
+    "verdict": "stateless",
+    "reason": "Stores the VFS directory node for the object base path."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectColor.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Gold tint setter: a black colour clears the relight exclusion bit 0x02 of +0x212 and relights the object, any other colour is written into every face vertex and sets that bit; both mark the object dirty."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectColorBytes.c",
+    "verdict": "stateless",
+    "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColor in Gold)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectColorCallback.c",
+    "verdict": "stateless",
+    "reason": "Callback that applies d3_ChangeObjectTransparency with the given value to every draw part of an object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectColorRgb.c",
+    "verdict": "stateless",
+    "reason": "Stores an opaque RGB colour at +0x324 of the object's mesh, which the renderer ORs into the material colour."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectEulerRotation.c",
+    "verdict": "stateless",
+    "reason": "Packs three angles and calls d3_SetObjectRotation."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectField40.c",
+    "verdict": "stateless",
+    "reason": "Stores a value at +0x40 of the given record and returns it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectGreyTint.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Turns the grey selection tint on or off: Gold writes grey 0x80 into every face vertex and sets the relight exclusion bit 0x02 of +0x212 (clearing it and relighting when off), the other builds set the mesh colour to grey or black."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectGroundPosition.c",
+    "verdict": "stateless",
+    "reason": "Places an object, aligns it to the terrain and restores the requested position when the aligned point ends up lower."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectPosition.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Marks the object's subtree dirty (bit 0x04 of +0x214), clears the aux slot state below it and stores the new local offset at +0x78."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectPositionXYZ.c",
+    "verdict": "stateless",
+    "reason": "Packs three coordinates and calls d3_SetObjectPosition."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectRotation.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Marks the object's subtree dirty, stores the Euler angles and rebuilds the rotation matrix (negated for camera objects, invalidating the render cache when it is the active camera)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetObjectVisible.c",
+    "verdict": "machine",
+    "machine": "d3-object-kind-toggle",
+    "reason": "Hides an object by saving its kind at +0x21c and setting kind 1, or restores the saved kind, strips a leading ! and relights for a light of kind 5 or 6."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetProjectionDistance.c",
+    "verdict": "stateless",
+    "reason": "Stores a new positive projection distance when it differs, recomputes the derived scale, rebuilds the view frustum and invalidates the render cache."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetScaledMaterial.c",
+    "verdict": "stateless",
+    "reason": "Builds a Direct3D material from the default diffuse colour, an ambient colour and an emissive colour, all scaled by the given factor, and sets it on the device."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSceneLightColor.c",
+    "verdict": "stateless",
+    "reason": "Stores the scene ambient colour and relights the scene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-layer-alpha-fade",
+    "reason": "Stores a sky layer's scroll speed (value times -0.000001, or 0); the Gold build of the file also holds d3_SetSkyLayerFade, which starts the layer alpha fade towards a target over a duration or jumps to it at once."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSkyLayerTexture.c",
+    "verdict": "stateless",
+    "reason": "Releases a sky layer's texture and loads the named one in its place."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-object-kind-toggle",
+    "reason": "Scene visit callback that hides an object (saving its kind at +0x21c and setting kind 1) or restores the saved kind, stripping a leading '!' from the name and relighting when a light comes back."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSubtreeColor.c",
+    "verdict": "stateless",
+    "reason": "Applies one RGB colour to an object and, when bit 0 of its flag byte is set, to its siblings below it as well, by visiting the subtree with d3_SetObjectColorBytes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSubtreeVisible.c",
+    "verdict": "part-of",
+    "machine": "d3-object-kind-toggle",
+    "reason": "Hides or shows every object of a subtree through d3_SetSubObjectVisibleCallback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetTextureColorKey.c",
+    "verdict": "stateless",
+    "reason": "Gold function that, with hardware rendering and a colour key capable format, stores the colour key bit of a texture (or its alias) and reloads its surfaces when the bit changes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetTextureDir.c",
+    "verdict": "stateless",
+    "reason": "Stores the VFS directory node for the texture path."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c",
+    "verdict": "stateless",
+    "reason": "Stores a new pixel format on a texture (or the texture it aliases) and reloads it when the format changed."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetTextureQuality.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-texture-build",
+    "reason": "Gold function that applies the texture filter and detail options: clears overlay coordinates when either changed, sets the floor texture mode and resolution, and on a detail change resets the floor tile cache and reloads all textures."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetTextureRootPath.c",
+    "verdict": "stateless",
+    "reason": "Stores the VFS directory node for the texture root path."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetViewport.c",
+    "verdict": "stateless",
+    "reason": "Stores a new viewport size, origin, depth range, projection distance and screen mode when any of them changed, then rebuilds the frustum and projection and invalidates the render cache."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetZEnable.c",
+    "verdict": "machine",
+    "machine": "d3-wbuffer-mode",
+    "reason": "Gold d3_SetZEnable sets render state 7 to W-buffer or Z-buffer only when the remembered byte 0x0063342d differs; d3d_ReleaseRenderDevice in the same file clears that byte."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetupD3DLight.c",
+    "verdict": "stateless",
+    "reason": "Fills a Direct3D light from a scene light object (directional for kind 7, point otherwise) with power, colour and attenuation from the engine scales and sets it on the device."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetupInteriorScene.c",
+    "verdict": "part-of",
+    "machine": "d3-building-interior-room-switch",
+    "reason": "Prepares a freshly entered building interior: hides the purchase contact object in the player's own shop or shows it and starts the shop intro script elsewhere, marks the contact as shown, starts scene and building ambient sounds, applies the building texture set, detail level, season textures, texture precache and lighting preset."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShowMapTableTowerMarkers.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Modal frame loop of the map table: places a flag tower model for each of the four towns between the table's corner dummies, requests the loop end on a right click and destroys the towers afterwards."
+  },
+  {
+    "file": "src/Develop/Units/d3/GOLD.d3_ShowPflanzenMapEntries.c",
+    "verdict": "part-of",
+    "machine": "plant-slot-lifecycle",
+    "reason": "Gold build of the plant map display: for each of the 64 used plant entries creates the scene object when it is missing and makes its subtree visible."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShutdownFinalNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShutdownFloorTileCache.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-texture-build",
+    "reason": "Gold function that releases every floor tile cache slot and its texture references, frees the slot table, sets the capacity to 0 and restores the default tile builder pointer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShutdownFloorTiles.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-texture-build",
+    "reason": "Shuts the floor tile cache down and clears the floor tile texture resolution."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShutdownNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SiftDownOctreeHeap.c",
+    "verdict": "stateless",
+    "reason": "Moves one entry of the colour octree heap down until its key is not larger than its children's keys."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SignedPlanarAngle.c",
+    "verdict": "stateless",
+    "reason": "Returns the signed angle between two vectors projected onto the ground plane."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SkipBinObjectInt.c",
+    "verdict": "stateless",
+    "reason": "Reads and discards one dword from a binary scene stream."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SkipBinVersionChunk.c",
+    "verdict": "stateless",
+    "reason": "Reads and discards the version dword of a binary chunk."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SkipMatDword.c",
+    "verdict": "stateless",
+    "reason": "Reads and discards one dword of a material block."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SkipVector3.c",
+    "verdict": "stateless",
+    "reason": "Reads and discards three floats from a stream."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_Smoothstep.c",
+    "verdict": "stateless",
+    "reason": "Returns the smoothstep curve value of x between lo and hi."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SnapCameraToEntity.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-control",
+    "reason": "Stops any running camera animation (clearing d3_ActiveCameraAnimation and d3_CameraAnimating), places the camera at the current height fraction looking at the entity's object, stores that view in the saved camera target and the local player's record, and makes the entity the selected building and focused object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnBlutEffect.c",
+    "verdict": "part-of",
+    "machine": "d3-blood-spray-particles",
+    "reason": "Creates a 200 particle \"Blut\" system driven by d3_UpdateBloodSprayParticles, stores mode and velocity parameters and marks every particle dead so the spray starts empty."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnBlutlacheEffect.c",
+    "verdict": "stateless",
+    "reason": "Spawns a blood puddle model at the character's position with a random yaw and starts its animation."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnCityMapMarker.c",
+    "verdict": "stateless",
+    "reason": "Finds the dummy_<NAME> object of a city on the map, spawns a clickable city point model there and starts its animation; returns the new object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnCityMarkerObject.c",
+    "verdict": "stateless",
+    "reason": "Gold function that finds the dummy_<name> object of a city, spawns a clickable city point model there with pick and lighting flags set and starts its animation; returns the new object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnCombatFlagObjects.c",
+    "verdict": "part-of",
+    "machine": "d3-conquer-flag",
+    "reason": "Scene visit callback for battle maps: at a dummy_sp_ESCAPE point spawns a waving ub_FLUCHTFLAGGE model named sp_ESCAPE, at a dummy_CONQUER point a ub_CONQUER model named sp_CONQUER_<n>, stores each in d3_CombatFlagObjects and counts it in cut_CombatUnitCount."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SubmitShadowPatch.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-map-slot",
+    "reason": "Computes the shadow patch colour from its light entity and the alpha capability, then refills the patch's vertex and index buffers (recreating them when too small) either by walking the terrain under the patch rectangle or as one flat quad; returns whether triangles were written."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c",
+    "verdict": "stateless",
+    "reason": "Copies a texture's device handle and widths into every referenced alias texture record that points at it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TestCooperativeLevel.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Returns the Direct3D device's TestCooperativeLevel result (E_FAIL without a device), which the window activation code uses to decide whether the device can be reset."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TestObjectFrustum.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Returns the frustum test mask of an object's bounding box (fully inside when the object is flagged always visible, unknown without a box); the Gold build also refreshes the camera transform first."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c",
+    "verdict": "stateless",
+    "reason": "Returns whether a triangle's bounding box overlaps an axis aligned box."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c",
+    "verdict": "part-of",
+    "machine": "d3-object-kind-toggle",
+    "reason": "Gold function that switches an \"r\" light object from kind 5 to 6 and stamps the current tick at +0x40, or back from 6 to 5 freeing its light nodes, and marks the subtree dirty."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c",
+    "verdict": "stateless",
+    "reason": "Scene visit callback that stores a new owner at +0x20c and frees the render list meshes of the old scene that belong to the node."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformBoundsCorners.c",
+    "verdict": "stateless",
+    "reason": "Transforms the eight corners of an axis aligned box by a matrix into a shared corner buffer and returns it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformDirection.c",
+    "verdict": "stateless",
+    "reason": "Rotates a direction by a node's matrix and every parent's matrix."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformDirectionToRef.c",
+    "verdict": "stateless",
+    "reason": "Rotates a direction into world space and then into a reference node's frame unless the node is flagged as already in that frame."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformDirectionToView.c",
+    "verdict": "stateless",
+    "reason": "Gold twin of d3_TransformDirectionToRef using flag byte +0x210 bit 0x80."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformMeshNormalsToView.c",
+    "verdict": "stateless",
+    "reason": "Gold function that rotates the source normals of every 0x50 byte mesh vertex into view space."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformMorphBoundsCorners.c",
+    "verdict": "stateless",
+    "reason": "Gold function (NEAR_MATCHING) that appends eight bounding box corners after the mesh vertices in view space, the box taken from the current frames of the three animation slots when the part is animated, otherwise from the stored corner sources."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformPoint.c",
+    "verdict": "stateless",
+    "reason": "Transforms a local point to world space through the node and all its parents."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformPointToRef.c",
+    "verdict": "stateless",
+    "reason": "Transforms a point to world space and then into a reference node's frame unless the node is flagged as already in that frame."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformPointToView.c",
+    "verdict": "stateless",
+    "reason": "Gold function that transforms a point to world space and then into the camera's frame."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformToObjectSpace.c",
+    "verdict": "stateless",
+    "reason": "Applies an object's own pivot rotation and position to a point and then the parent chain transform."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformWorldPointToRef.c",
+    "verdict": "stateless",
+    "reason": "Transforms a point through the object's own rotation and parents and then into a reference node's frame."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformWorldToParent.c",
+    "verdict": "stateless",
+    "reason": "Converts a world position and rotation matrix into the parent's local position and Euler angles."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransposeMatrix4x4.c",
+    "verdict": "stateless",
+    "reason": "Transposes a 4x4 matrix."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TraverseSceneNoop.c",
+    "verdict": "stateless",
+    "reason": "Calls the empty d3_VisitSceneMeshesNoop."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TraverseSceneObjects.c",
+    "verdict": "stateless",
+    "reason": "Walks a scene subtree (or all top level objects, syncing the active scene's list heads first) and calls a callback for each node whose kind matches the type mask."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TriggerFriedhofChatScript.c",
+    "verdict": "machine",
+    "machine": "ui-friedhof-chat-cooldown",
+    "reason": "Starts a Friedhof bystander chat script at most once per 4500 ticks, skipping 90 percent of attempts unless every entity is controllable."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UniverseCleanupNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UniverseFloorInitNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnlinkEffect.c",
+    "verdict": "part-of",
+    "machine": "d3-object-dispose",
+    "reason": "Gold function that removes an effect node from its scene's render list and refreshes the active list head and tail, as d3_DestroyEffect requires."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnlinkFromRenderList.c",
+    "verdict": "part-of",
+    "machine": "d3-object-dispose",
+    "reason": "Removes a mesh node from its scene's render list and refreshes the active list head and tail, called from d3_FreeMeshObject."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnlinkSkyLayer.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-layer-alpha-fade",
+    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_AddSkyLayer (NEAR_MATCHING, init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-surface-lock",
+    "reason": "Gold unlock of a 2D surface record: refuses when its lock flag at +0x34 is clear, otherwise unlocks the surface, clears the pixel pointer and the lock flag."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnpackSurfaceRgb.c",
+    "verdict": "stateless",
+    "reason": "Gold function that splits a packed pixel into red, green and blue bytes with the shift values of the current pixel format."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
+    "verdict": "stateless",
+    "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so the STUB status hides no state."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitObjectAttachments.c",
+    "verdict": "stateless",
+    "reason": "Runs d3_SetObjectColorCallback with a context value over the attachment nodes (mask 0x240) of an object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitRenderSceneNode.c",
+    "verdict": "stateless",
+    "reason": "Render visit callback that builds an object's view matrix, skips it when outside the frustum, queues its transparent material subsets on the alpha render list and draws the opaque ones with the selected lights, and adds its vertex and face counts to the frame statistics."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitSceneMeshesNoop.c",
+    "verdict": "stateless",
+    "reason": "Visits all mesh nodes of the active scene with an empty callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitSceneNodes.c",
+    "verdict": "stateless",
+    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices (STUB), which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitSceneObjects.c",
+    "verdict": "stateless",
+    "reason": "Walks a scene subtree (or all top level objects) calling a callback with a context for each node whose kind matches, stopping when the callback returns 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c",
+    "verdict": "stateless",
+    "reason": "Gold twin of d3_VisitSceneObjects with the Gold link offsets, stopping when the callback returns 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c",
+    "verdict": "stateless",
+    "reason": "Reduces two angle triples modulo 2 pi and shifts each angle of the first by one turn when that brings it closer to the second."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_WrapYawDelta.c",
+    "verdict": "stateless",
+    "reason": "Returns the signed ground plane angle between two vectors, adding 2 pi when it is below -pi."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_WriteSceneFile.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-node-tree-writer",
+    "reason": "Gold scene writer: writes the scene header (mega camera, ambient and fog values, seven lighting presets), the object count and every object through wr_object, the floor when present and the event table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_d3d.c",
+    "verdict": "part-of",
+    "machine": "dd-gold-frame-present",
+    "reason": "Gold d3_ClearViewport clears the depth and target buffers unless the per frame cleared flags at 0x00631222/0x00631223 are already set and then sets both; the file also has texture precache helpers, d3d_EndScene and d3d_SetBlendAndAlphaState, which only issues render state changes when the cached blend, additive and alpha test bytes 0x0063342e..0x00633431 differ."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_floor.c",
+    "verdict": "stateless",
+    "reason": "Recursive four-way flood fill that renumbers one water region in the region map."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_fog.c",
+    "verdict": "machine",
+    "machine": "d3-fog-enable",
+    "reason": "d3_SetFog and the Gold d3_SetFogParameters switch d3_FogEnabled and move the far plane to the fog end or back to the saved cutoff; d3_SetFogRange updates the range only when it changed."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c",
+    "verdict": "stateless",
+    "reason": "Text parser action that reads the material count, resets the fill index and allocates 0xe0 bytes per material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_light_flicker.c",
+    "verdict": "machine",
+    "machine": "d3-light-flicker",
+    "reason": "Every flicker period draws a new random intensity target for each kind 6 light and interpolates the light value between the previous and next target over the period."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_model_lifecycle.c",
+    "verdict": "part-of",
+    "machine": "d3-spawn-model-object",
+    "reason": "Gold model helpers: d3_FindModelByName searches the model list, d3_AssignObjectMesh attaches the base, alternative and LOD texture sets of a model to an object, and d3_ReleaseStockModel drops a model reference and frees the model with its textures when the count reaches zero."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_physics_particle.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "d3_SpawnPhysicsParticle starts a ballistic test particle for the cannon volley: velocity from direction, speed and the sphere mass computed by d3_CalcParticleSphereMass, default colour, start position, active flag, start tick and age 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_scene_object_find.c",
+    "verdict": "stateless",
+    "reason": "Finds the first scene node below a root that matches a pointer, a case-insensitive name (ignoring a leading '!') or both, through a visit callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_scene_object_lookup.c",
+    "verdict": "stateless",
+    "reason": "Finds the first scene node below a root that matches a pointer, a case-sensitive name (ignoring a leading '!') or both, through a visit callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_sine_table.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-scene-lighting-update",
+    "reason": "Gold d3_InitSineTable fills the 1024 entry arc table and stores two parameters; d3_ResetGeometryScratchState zeroes those parameters, three scratch counters and LightingUpdateCount."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_texture_dimensions.c",
+    "verdict": "stateless",
+    "reason": "Checks that a texture bitmap exists, is square and has power of two sides."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_texture_release.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-map-slot",
+    "reason": "d3_ReleaseMeshSlotTextures frees a shadow slot's texture, cache link and vertex and index buffers and zeroes its capacities; d3_ReleaseAllShadowTextures releases the up to three shadow render target surfaces."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_view_frustum.c",
+    "verdict": "stateless",
+    "reason": "Rebuilds the six view frustum planes and four corner rays from the viewport half sizes and projection distance, and tests a transformed box against them, returning the outside mask and widening the frame's near and far depth; plane data is recomputed from the viewport on each call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_viewport_fog.c",
+    "verdict": "machine",
+    "machine": "d3-wbuffer-mode",
+    "reason": "The TL d3_SetFogEnabled writes render state 7 and d3_WBufferEnabled only when the request differs and the device supports W-buffering; d3_SetViewportAndProjection in the same file caches the viewport."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_CreateRenderDevice.c",
+    "verdict": "part-of",
+    "machine": "d3-wbuffer-mode",
+    "reason": "Gold device creation (SIZE_MISMATCH; the cache resets were checked in native 0x00436160): clears the cached W-buffer, blend, alpha and fog bytes, turns the remembered depth switch on, optionally creates and attaches a depth surface, creates the Direct3D device and viewport, fills the precache triangle, allocates the vertex buffer and chooses texture formats."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_DrawTriangleList.c",
+    "verdict": "machine",
+    "machine": "d3d-gold-render-options",
+    "reason": "Gold d3d_ApplyRenderOptions sends the full render state set once per device (byte 0x00633433), then only options that differ from the cached block at 0x00fe7670."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_GetVertexBufferStorage.c",
+    "verdict": "stateless",
+    "reason": "Gold getter that returns the shared vertex buffer pointer and its capacity of 0x800 vertices."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_SelectDepthPixelFormat.c",
+    "verdict": "stateless",
+    "reason": "Gold depth format enumeration callback that copies a Z-buffer format whose bit depth lies in the requested range into the selection record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_3D2SuperMap.c",
+    "verdict": "stateless",
+    "reason": "Converts a world point to a supermap cell and returns the bilinear height there, or 0 outside the map."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_AccumulateObjectBounds.c",
+    "verdict": "stateless",
+    "reason": "Scene visit callback that widens a bounding box by the eight transformed bound corners of every drawable object not excluded by its flags."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_Build.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Gold supermap build (C body is an empty STUB; read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_BuildFromTerrain.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Fills a supermap's heights and cell surface types from a terrain, averaging or spreading samples depending on the size ratio, as the terrain branch of d3sm_Rebuild."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_Create.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Build."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_Destroy.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Gold function that frees a supermap's cell entries, height plane and record, logging whether it was the interior shadow map."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_FindNearestValidCell.c",
+    "verdict": "stateless",
+    "reason": "Searches outward in diamond rings from a cell for the nearest supermap cell whose type is neither 0 nor the border type 0x0d."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_GetCellMaterial.c",
+    "verdict": "machine",
+    "machine": "d3-terrain-surface-type-cache",
+    "reason": "Returns a terrain cell surface type, rebuilding the eight layer type table from texture names only when the terrain map differs from d3_CachedTerrainMap."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_GetMemorySize.c",
+    "verdict": "stateless",
+    "reason": "Returns the byte size of a supermap record with its height plane and cell entries."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c",
+    "verdict": "stateless",
+    "reason": "Marches the camera ray through a screen point across the supermap until it falls below the stored height and returns that cell."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_Rebuild.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Recomputes a supermap: bounds from all scene objects (and the terrain when given), cell entries reset, heights from the terrain or cleared, every mesh rasterised into it, matching cells relabelled and the border cells set to type 0x0d."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_supermaps.c",
+    "verdict": "machine",
+    "machine": "d3sm-scene-supermap",
+    "reason": "Returns the path supermap at scene+0xb0, building it on first use and loading the scene universe temporarily when needed."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_AttachNamedObjectSound.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Finds a scene object by name, prepares a voice for the named sample and attaches it as a positional sound source with the given volume and range; returns the source."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_FreeObjectSoundBanks.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-enter-gebaeude-interior",
+    "reason": "Releases the worker order, object click, worker click noise and shop greeting sample banks loaded for the building interior and clears their handles when the player leaves."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_GetLastTrackedVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Returns the last node of the queued voice list, or 0 when the queue is empty."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_GetObjectVoiceStatus.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Returns whether a sound source's voice is playing, or 0 when the source has no voice."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_InitSoundSources.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Gold function that allocates and zeroes the sound source table once (optionally with a new source count); returns -1 when it already exists or allocation fails."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayAmbientVoice.c",
+    "verdict": "machine",
+    "machine": "d3snd-interior-ambient-voices",
+    "reason": "Starts an interior ambient voice and records its handle while fewer than 16 are recorded, so d3snd_StopAllAmbientVoices can stop it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayBuildingAmbient.c",
+    "verdict": "stateless",
+    "reason": "Plays the crackling branches ambience (AesteKnacken_s) when the entered building is entity type 0x1e owned by 0xfd."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Scene visit callback for objects named sfx...: picks loop or repeat mode from the _l and _r markers, attaches the sample as a positional source with range from the object and starts it, and clears the object's pick mask."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayObjectClickSound.c",
+    "verdict": "stateless",
+    "reason": "Plays a random worker comment or worker click noise for a clicked character from the building's sample banks (always the comment for type 0x14)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayObjectSound.c",
+    "verdict": "stateless",
+    "reason": "Plays a voice once with volume and pan computed from an object's position, without keeping a sound source."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlaySelectedObjectClickSound.c",
+    "verdict": "stateless",
+    "reason": "Plays the click sound for the first selected entity in the entity table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+    "verdict": "stateless",
+    "reason": "Plays the shop greeting matching the player's favor with the shopkeeper (bad, middle, good) and a fixed variant when the shop has no stock entries."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlaySoundEffect.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Prepares and starts a voice sample at the voice volume unless sound is off or the head of the voice queue is already playing."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlaySource.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Starts or resumes a sound source's voice with the given loop count and repeat interval and resets its idle counter."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PlayWorkerOrderVoice.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-enter-gebaeude-interior",
+    "reason": "With a 40 percent chance loads the worker order bank if missing and plays a worker reply from the larger gender group of the selected context characters, the sample picked by their average favor with the player."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c",
+    "verdict": "stateless",
+    "reason": "Builds a sample name from the base name, a voice suffix chosen by speaker code (fixed suffixes for negative codes, gender and id for entities) and an optional variation number, and prepares that voice."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_QueueSound.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Prepares a voice sample, sets its volume and appends it with a delay to the voice queue."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_QueueSoundIfAllowed.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Queues a sound unless the cutscene is being skipped."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_SelectVoiceCode.c",
+    "verdict": "lookup",
+    "reason": "Maps a value to a speaker code: -2 or -1 for mode 1 (female voices), -5..-3 otherwise (male voices)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_SetSourceVolume.c",
+    "verdict": "stateless",
+    "reason": "Stores a sound source's volume at +0x40."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_SetVoiceFlag0x10.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Sets or clears bit 0x10 of a voice's flag word, which marks the voice as held by the voice queue."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_SetVoiceQueuePaused.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Stores d3snd_VoiceQueuePaused, which makes the voice queue update return at once."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopAllAmbientVoices.c",
+    "verdict": "part-of",
+    "machine": "d3snd-interior-ambient-voices",
+    "reason": "Stops every recorded interior ambient voice and empties the list."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopAllObjectSounds.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Stops the voice of every sound source that is attached to an object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopNamedNodeVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Gold scene visit callback that stops the sound source attached to an sfx node."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopObjectVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Stops a sound source's voice without detaching it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopSceneObjectSfxVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Scene visit callback that stops the sound source attached to an sfx object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopSourceVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Stops a source's voice, flags it 8 and clears its queue bit, drops the voice and detaches the source from its object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_StopSourceVoiceSafe.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "Null-checked call of d3snd_StopSourceVoice."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_TrackQueuedVoice.c",
+    "verdict": "part-of",
+    "machine": "d3snd-voice-queue",
+    "reason": "Appends a voice with a start delay to the end of the voice queue and marks it with bit 0x10."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_sound_sources.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice",
+    "reason": "d3snd_AttachSoundSource takes the first free source slot (no object), links it both ways with the object, marks the voice as queued, sets volume and range and computes the first volume and pan; d3snd_FindFreeSource is the slot search."
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_DrawLine.c",
+    "verdict": "stateless",
+    "reason": "Locks the drawing buffer to draw a 16 bit line, derives channel shifts and losses from pixel masks into lookup tables, and tags a surface with a private-data string."
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_GetBitDepthFlag.c",
+    "verdict": "lookup",
+    "reason": "Maps 8, 16, 24 and 32 bits per pixel to the DirectDraw depth flags 0x800, 0x400, 0x200 and 0x100, anything else to 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_ReleaseSurface.c",
+    "verdict": "stateless",
+    "reason": "Calls Release on a non-null COM surface and stores the result in dd_ComResult."
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c",
+    "verdict": "part-of",
+    "machine": "runtime-dd-display-mode-enum",
+    "reason": "dd_SelectDirectDrawDriver enumerates DirectDraw drivers, takes the only one, the registry GUID, or prompts with the device dialog until one is chosen, then creates the DirectDraw4 object the display mode probe needs."
+  },
+  {
+    "file": "src/Develop/Units/d3/ecmd_KillObject.c",
+    "verdict": "stateless",
+    "reason": "Script command that destroys the referenced scene object, or logs a script error when the reference is null."
+  },
+  {
+    "file": "src/Develop/Units/d3/gm_LoadCityMap.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Runs when a city is picked in the main menu: resets the entity id counter, loads the city scene and building proxies, allocates the city player STADT with 200000000 credits per town, sets up shop and market stocks, and builds the scene supermap."
+  },
+  {
+    "file": "src/Develop/Units/d3/main_ReleasePreloadedSampleBanks.c",
+    "verdict": "part-of",
+    "machine": "app-engine-open",
+    "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_ShutdownGameModules."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/CreateEmitter.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-emitter-lifecycle",
+    "reason": "Script command that resets the shared default emitter settings (radii, up vector, colour 255, flag 0x20) and creates a particle emitter of the given kind and count under the parent node."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/GetRndSubObjectHandle.c",
+    "verdict": "stateless",
+    "reason": "Collects up to 32 sub objects of a tracked object whose name matches and returns one picked with rand(), or 0."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/KillEmitter.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-emitter-lifecycle",
+    "reason": "Script command that frees a tracked emitter object, or logs a script error for an invalid handle."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SelectTextureSet.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Switches a draw part to texture set lod (returns at once when that set is already current), sets the dirty bit 0x04 of the owner's flag byte +0x214, loads each replacement texture, rebinds it and releases the old one; fails when the set index is out of range or a texture is missing."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterAmplitude.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the position and size wave amplitudes (+0x48..+0x54 in TL) and the opacity amplitude (+0xb8) that the particle update uses for the opacity wave."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterColor.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the emitter's base blue, green, red and colour mask bytes (+0xd0..+0xd3) given to new particles."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterDirection.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the radial speed vector (+0x74..+0x7c) in hundredths that new particles start with."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterInitFill.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-emitter-lifecycle",
+    "reason": "Sets or clears bit 0x20 of +0xd4, the prewarm flag that the first emitter update consumes."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterMaxTrigger.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-emitter-lifecycle",
+    "reason": "Stores the particle capacity fraction at +0xb4 that limits spawning of a gated emitter to count times fraction."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterPhasespeed.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the position and size wave phase rates (+0x58..+0x64 in TL) and the opacity phase rate (+0xbc) that advance each particle's waves."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterRebirthFill.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Sets or clears bit 0x40 of +0xd4, one of the prewarm bits that give respawned particles a random age and radius."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterSize.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Gold script command that writes three floats at +0x60..+0x68, which match the TL start and end radius fields after the 8 byte Gold layout shift."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterTimeAndAlpha.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the base opacity (+0xc0) and the fade-in end, fade-out start and lifetime end ages (+0xc4..+0xcc) that drive the particle fade phases."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterVelocity.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life",
+    "reason": "Writes the base particle velocity in hundredths (+0x80..+0x88 in TL, +0x78 in Gold)."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetParticlePos.c",
+    "verdict": "stateless",
+    "reason": "Moves a tracked effect object to the given position with d3_SetEffectPosition."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/TriggerEmitter.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-emitter-lifecycle",
+    "reason": "Sets the trigger bit 0x02 of +0xd5 so a finite or gated emitter spawns another burst on its next update."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal",
+    "reason": "Frees the alchemist player prototypes and recipe prototypes and sets both counts, including ahm_PlayerPrototypeCount that the candidate deal draws from, to 0."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal",
+    "reason": "Loads ahm_PlayerPrototypeCount alchemist prototypes (four essences clamped to 0..252, kind 0x12..0x1e, recipe object) and the recipe prototypes (two score bonuses clamped to 0..1) from alchemy_data.ini, dropping both tables and counts on any failure."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/bio_rd_array_debug.c",
+    "verdict": "stateless",
+    "reason": "Reads element size and count from a stream, skips the data and returns 0 on a count mismatch, otherwise allocates and reads the array."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/bio_rd_array_quick.c",
+    "verdict": "stateless",
+    "reason": "Reads element size and count, skips and reports invalid array sizes on a count mismatch, otherwise allocates and reads the array (separate Gold and TL bodies)."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/bio_rd_block_quick.c",
+    "verdict": "stateless",
+    "reason": "Reads a size word, allocates that many bytes and reads the block into it."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/bio_rd_buffer.c",
+    "verdict": "stateless",
+    "reason": "Reads a size word, allocates that many bytes under the caller's tag and reads the buffer into it."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_AllocMap.c",
+    "verdict": "stateless",
+    "reason": "Allocates a 0x14 byte ch_map record and stores the map value at +0x10."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c",
+    "verdict": "machine",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Allocates a zeroed 0x244 byte character and installs it in ch_CharacterSlots at the given index unless that slot is taken; the record's first word is its index."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_AttachTransport.c",
+    "verdict": "part-of",
+    "machine": "gm-alloc-karren-spawn",
+    "reason": "Allocates the 0x18 byte transport link at character +0x124, places the cart node at the character's anchor point with its rotation, and marks the node attached, not detached, hidden and not moving."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_Create.c",
+    "verdict": "machine",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Allocates a zeroed 0x244 byte character and installs it in the first free of the 0x300 ch_CharacterSlots, or frees it and reports too many characters."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_FreeAuxData.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Frees the transport link at character +0x124 and clears the pointer."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_FreeMap.c",
+    "verdict": "stateless",
+    "reason": "Frees a ch_map record with m_FreeTracked."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/ch_ValidateActorPtrs.c",
+    "verdict": "stateless",
+    "reason": "Debug check that breaks into the debugger when the actor or any of its object pointers (+0x34, +0x70..+0x80 and their +0x68 links) is not a tracked allocation."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/GOLD.cm_SendRawEntityPacket.c",
+    "verdict": "part-of",
+    "machine": "cm-raw-payload-staging",
+    "reason": "Gold body: returns -1 for an unknown entity id, otherwise copies the 0xf8 byte record plus the payload into a temporary block, stages it as raw payload and enqueues packet 0x1c."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c",
+    "verdict": "part-of",
+    "machine": "cm-raw-payload-staging",
+    "reason": "Returns -1 for an unknown entity id, otherwise copies the 0xf8 byte record plus the payload into a temporary block, stages it as raw payload and enqueues packet 0x1c."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_BuildShapeBank.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-texture-surface-refcount",
+    "reason": "Packs a shape list into texture surfaces (one per shape for large or uneven shapes, shared sheets otherwise), adds each surface to d2_TextureSurfaceCount and d2_TextureMemoryBytes, and on the DXT5 path raises the +0x48 use count of the converted surface for every node moved onto it."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Builds the 11 lesson nodes of tutorial chapter 1 (intro kind 0, interactive kinds 1 and 2, outro kind 3) with their text ids, input codes and the d2_IsTutorialStepAllowed filter, linked through +0x70; frees the chain on allocation failure."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Builds the 9 lesson nodes of tutorial chapter 2 with their text ids and per lesson filters such as the Rathaus gates, linked through +0x70; frees the chain on allocation failure."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Builds the 10 lesson nodes of tutorial chapter 3 with the build, buy and control gates that drive the substep counter, linked through +0x70; frees the chain on allocation failure."
+  }
+]

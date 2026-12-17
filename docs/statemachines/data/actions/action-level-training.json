@@ -283,7 +283,7 @@
   "notes": [
     "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
     "The function writes -1 itself through cm_SendSetHE; -2 is only written from outside (cancel event).",
-    "ai_ScheduleLevelTraining.c creates these actions; it was not read for this machine.",
+    "Creators: ai_ScheduleLevelTraining (GOLDTL 0x00493f80, read in source and native 0x00494200-0x00494245), ai_RunBerufsausbildung.c:10-17 and d2_ShowChooseProfessionDialog2.c:125/259. ai_ScheduleLevelTraining looks at computer houses whose partner (+0x5a) is not a player; of the up to five ids at +0x66 that resolve, have +8 > 0, +0xa + 3 >= float +0x20, byte +0x164 == 0 and no kind 0x5e action, it trains the one with the highest +0xa. Its request has flags 0x11, +8 = trainee, +0xc = -1, +0x58 = payer (record +0xac, the house or its partner, chosen by job stat range and state), +0x5c = gm_GetRangeStatId(range, 1) (record +0xb0, the new rank) and +0x60 = max(0x320, wealth * 0.015f) (record +0xb4, the fee per session). ai_RunBerufsausbildung sends the same layout with flags 0x12.",
     "GOLD 0x00549680 and GOLDDETL 0x00537a90 have the same size (697 bytes), status RELOC."
   ]
 }

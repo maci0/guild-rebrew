@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Sounds in the 3D world: the 4 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
+  "summary": "Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
   "sources": [
     {
       "function": "d3snd_UpdateAmbientSources",
@@ -14,6 +14,13 @@
       "va": "0x00419990",
       "status": "SIZE_MISMATCH",
       "basis": "native"
+    },
+    {
+      "function": "d3snd_PlayAmbientVoice",
+      "file": "src/Develop/Units/d3/d3snd_PlayAmbientVoice.c",
+      "module": "GOLDDETL",
+      "va": "0x005009d0",
+      "basis": "source"
     },
     {
       "function": "d3snd_UpdateSoundSources",
@@ -43,6 +50,11 @@
       "id": "to-d3snd-ambient-water-sources",
       "label": "Ambient water sound sources",
       "doc": "The listener or a sound source moves: Ambient water sound sources."
+    },
+    {
+      "id": "to-d3snd-interior-ambient-voices",
+      "label": "Interior ambient voice list",
+      "doc": "The listener or a sound source moves: Interior ambient voice list."
     },
     {
       "id": "to-d3snd-positional-source-voice",
@@ -79,6 +91,12 @@
       "machine": "d3snd-ambient-water-sources"
     },
     {
+      "id": "d3snd-interior-ambient-voices",
+      "label": "Interior ambient voice list",
+      "doc": "Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list.",
+      "machine": "d3snd-interior-ambient-voices"
+    },
+    {
       "id": "d3snd-positional-source-voice",
       "label": "Positional sound source voice",
       "doc": "Each positional sound source (a sound attached to a 3D object, such as a workshop or an animal) owns at most one mixer voice. On every update a source in the active scene gets its volume from the distance to the camera and its pan from the direction.",
@@ -109,6 +127,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Ambient water sound sources has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3snd-interior-ambient-voices",
+      "event": "to-d3snd-interior-ambient-voices",
+      "doc": "The listener or a sound source moves."
+    },
+    {
+      "from": "d3snd-interior-ambient-voices",
+      "to": "idle",
+      "event": "done",
+      "doc": "Interior ambient voice list has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

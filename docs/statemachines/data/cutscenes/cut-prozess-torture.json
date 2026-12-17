@@ -290,8 +290,5 @@
     "In the game all rounds are computed in one call; the player sees one scene. The model steps through the rounds.",
     "The reply to the instrument question is cut to its low four bits and at most 6 (0x004de13e to 0x004de15a).",
     "Severity changes and the return to the court are described in cut-prozess-trial."
-  ],
-  "findings": [
-    "cut_RunProzess.c:538 reads the decision to go easy from the slot of the judge, native 0x004de2b5 from the slot of the torturer."
   ]
 }

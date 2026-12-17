@@ -105,6 +105,6 @@
   ],
   "notes": [
     "Read from the GOLDTL decompile. With mode 0x11 every frame is clickable. With mode 0xa only bottom row records with word +0xa above 10 are clickable.",
-    "The frames of the person and the partner are created without a +0x5c write in the decompile, so their click state is the element default. This was not verified in the listing."
+    "The GOLDTL listing has only three +0x5c writes, all in the bottom row loops (0x005d13c4, 0x005d1484, 0x005d157d). The frames of the person and the partner (frame image 0x5db, created at 0x005d0907 and after) keep the value set at creation: d2_DestroyElement (RELOC) clears a freed record to 0, and d2_CreateElementCore sets +0x5c to 1 only for element kind 8 (0x00469a98). Which kind the frame image's resource has is set by the resource table, which was not read."
   ]
 }

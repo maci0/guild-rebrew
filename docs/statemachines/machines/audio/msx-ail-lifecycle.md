@@ -70,7 +70,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Wave driver slot](msx-wave-driver.md): One of the 4 entries of msx_WaveDrivers. msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.
+- [Wave driver slot](msx-wave-driver.md): One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.
 
 ## Notes
 

@@ -1,0 +1,200 @@
+{
+  "id": "d3-object-kind-toggle",
+  "title": "Scene object hide and light kind toggle",
+  "level": 4,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectLightNodes also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.",
+  "stateVar": "*(int*) (o + 0x218)",
+  "sources": [
+    {
+      "function": "d3_SetObjectVisible",
+      "file": "src/Develop/Units/d3/d3_SetObjectVisible.c",
+      "module": "GOLDDETL",
+      "va": "0x0043b050",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetSubObjectVisibleCallback",
+      "file": "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c",
+      "module": "GOLDDETL",
+      "va": "0x0043b100",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetSubtreeVisible",
+      "file": "src/Develop/Units/d3/d3_SetSubtreeVisible.c",
+      "module": "GOLDDETL",
+      "va": "0x0043b1a0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ToggleObjectLightNodes",
+      "file": "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c",
+      "module": "GOLD",
+      "va": "0x0043e110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "values": {
+        "1": "hidden",
+        "3": "camera",
+        "4": "model",
+        "5": "light",
+        "6": "flickering light (d3_UpdateSceneLightFlickers animates kind 6)",
+        "7": "directional light"
+      },
+      "doc": "Object kind word at +0x218 that the renderer dispatches on."
+    },
+    {
+      "name": "saved",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Saved kind at +0x21c, written when the object is hidden and copied back when it is shown."
+    },
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 for d3_SetObjectVisible on one object, 0 for d3_SetSubObjectVisibleCallback during a d3_SetSubtreeVisible walk. Only the single-object path relights for a saved kind 6."
+    },
+    {
+      "name": "name_r",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "First character of the object name is 'r' (0x72). Only such light objects take the Gold kind 5 to 6 toggle."
+    }
+  ],
+  "events": [
+    {
+      "id": "hide",
+      "label": "d3_SetObjectVisible(o, 0)",
+      "doc": "Script or game code hides the object, or a subtree walk hides it."
+    },
+    {
+      "id": "show",
+      "label": "d3_SetObjectVisible(o, 1)",
+      "doc": "Script or game code shows the object again, or a subtree walk shows it."
+    },
+    {
+      "id": "light-on",
+      "label": "d3_ToggleObjectLightNodes(o, 1)",
+      "doc": "Gold: switch a kind 5 'r' light to kind 6."
+    },
+    {
+      "id": "light-off",
+      "label": "d3_ToggleObjectLightNodes(o, 0)",
+      "doc": "Gold: switch a kind 6 light back to kind 5."
+    }
+  ],
+  "initial": "visible",
+  "states": [
+    {
+      "id": "visible",
+      "label": "Visible (kind != 1)",
+      "doc": "The object is drawn or lit according to its own kind."
+    },
+    {
+      "id": "hidden",
+      "label": "Hidden (kind 1)",
+      "value": "1",
+      "doc": "The object keeps its place in the scene tree but is skipped as kind 1 until it is shown again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "visible",
+      "to": "hidden",
+      "event": "hide",
+      "actions": [
+        "saved = kind",
+        "kind = 1"
+      ],
+      "doc": "The real kind is parked at +0x21c and the object becomes hidden.",
+      "src": "d3_SetObjectVisible.c:27"
+    },
+    {
+      "from": "hidden",
+      "to": "hidden",
+      "event": "hide",
+      "doc": "Hiding a hidden object changes nothing, so the saved kind is not overwritten with 1.",
+      "src": "d3_SetObjectVisible.c:26"
+    },
+    {
+      "from": "hidden",
+      "to": "visible",
+      "event": "show",
+      "guard": "saved == 5 || (single && saved == 6)",
+      "actions": [
+        "kind = saved"
+      ],
+      "calls": [
+        "UpdateSceneLighting(0)"
+      ],
+      "doc": "A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5.",
+      "src": "d3_SetObjectVisible.c:20"
+    },
+    {
+      "from": "hidden",
+      "to": "visible",
+      "event": "show",
+      "actions": [
+        "kind = saved"
+      ],
+      "doc": "Any other hidden object comes back with its saved kind after a leading '!' is stripped from its name.",
+      "src": "d3_SetObjectVisible.c:23"
+    },
+    {
+      "from": "visible",
+      "to": "visible",
+      "event": "show",
+      "doc": "Showing a visible object changes nothing.",
+      "src": "d3_SetObjectVisible.c:15"
+    },
+    {
+      "from": "visible",
+      "to": "visible",
+      "event": "light-on",
+      "guard": "kind == 5 && name_r",
+      "actions": [
+        "kind = 6"
+      ],
+      "calls": [
+        "d3_InvalidateSubTreeFlags"
+      ],
+      "doc": "Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty.",
+      "src": "d3_ToggleObjectLightNodes.c:10"
+    },
+    {
+      "from": "visible",
+      "to": "visible",
+      "event": "light-off",
+      "guard": "kind == 6",
+      "actions": [
+        "kind = 5"
+      ],
+      "calls": [
+        "d3_FreeObjectLightNodes",
+        "d3_InvalidateSubTreeFlags"
+      ],
+      "doc": "Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty.",
+      "src": "d3_ToggleObjectLightNodes.c:17"
+    }
+  ],
+  "notes": [
+    "d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible.c:11).",
+    "d3_ToggleObjectLightNodes is only in the Gold source; its TL and GOLDDETL counterparts were not looked up.",
+    "The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced."
+  ],
+  "findings": []
+}

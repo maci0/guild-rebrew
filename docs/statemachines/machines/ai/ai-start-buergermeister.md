@@ -119,13 +119,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_StartBuergermeister` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0049d300` | [`ai_StartBuergermeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The C body tests the growth condition the other way round (ai_StartBuergermeister.c:84, buf[3] <= limit). The native code at 0x0049d421..0x0049d43c takes the growth branch when the limit is below city_stats[3]. The machine follows the native code.
-
 ## Notes
 
 - Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly and decompile at 0x0049d300.
-- Constants 0x662a48 (2.0), 0x664360 (0.4), 0x6628d8 (0.4) and 0x664198 (1.2) carry the values named in the C file; they were not read from the data section.
+- Constants read from the GOLDTL data section match the C file: fsub qword [0x662a48] = 2.0 and fmul qword [0x664360] = 0.4000000059604645 (float 0.4 stored as a double) at 0x0049d427 and 0x0049d42d, fmul dword [0x6628d8] = 0.4 at 0x0049d49e, fmul dword [0x664198] = 1.2 at 0x0049d4fc.

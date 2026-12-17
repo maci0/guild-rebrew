@@ -143,7 +143,7 @@
         "gm_CalcMarketSlotPrice",
         "cm_SendMarktSlotDelta"
       ],
-      "doc": "Per active slot: consumption accumulates in +0x2c and whole units are bought from the market holder; with no consumption there is a 1 in 4 chance of a delivery of 1 to 3 units.",
+      "doc": "Per active slot whose goods kind is not 0x25 or 0x17: consumption accumulates in +0x2c. When the holder has stock, +0x14 grows by the stock, the pressure (+0x24) falls by g * 0.6 to at least 1, and a third of the stock (at least 1) leaves the holder unless bit 7 of gm_ClientModeFlags is set. With no stock the pressure rises by g * 0.8, and with chance 1 in 4 the holder receives 1 to 3 units and the pressure rises by units * g * 0.6, capped at 3 times the base. g = base (+0x20) * minutes / 60 / 14.",
       "src": "0x00568840"
     },
     {
@@ -186,7 +186,7 @@
         "gm_CalcMarketSlotPrice",
         "cm_SendMarktSlotDelta"
       ],
-      "doc": "Object 0x1dc of the same building. Next town.",
+      "doc": "Object 0x1dc of the same building. Per slot: when its stock is below half the base (+0x20) it receives gm_eval_SlotVoll(object, goods, max(1, gm_RandomMod(3) + g)) units and the pressure rises by g * 0.5, capped at 3 times the base; otherwise the pressure falls by g * 0.1 to at least a quarter of the base and at least 1. Next town.",
       "src": "0x00568d2c"
     },
     {
@@ -202,7 +202,7 @@
   ],
   "notes": [
     "Verified in the GOLDTL disassembly: the phase order, loop bounds (0x2a80 bytes = 0x55 slots, town table 0x868354 to 0x868c30), the object ids 0x1db and 0x1dc and the call sequence.",
-    "Not verified against native code: the arithmetic inside the slot loops (0x00568150 to 0x005684d3, 0x005684e9 to 0x00568836, 0x005688af to 0x00568ae6, 0x00568b22 to 0x00568d25). The per-slot descriptions in the transition docs come from the C body, whose status is SIZE_MISMATCH, so thresholds and factors there are unconfirmed.",
+    "The arithmetic inside the four slot loops was then read instruction by instruction in the GOLDTL disassembly (0x00568150-0x005684d3, 0x005684e9-0x00568836, 0x005688af-0x00568ae6, 0x00568b22-0x00568d25). Constants: 1/60 (double 0x665dd0), 1/14 (float 0x665ec8), 0.5, 0.75, 0.25, 0.33, 0.1, 0.4, 0.6, 0.8, 1.2, 1.5, 2.5, 3.0 and 80.0. Most of the C body agrees; the three places where it does not are listed in findings and the transition docs follow the native code.",
     "The phases are not stored anywhere; they are positions in one call."
   ]
 }

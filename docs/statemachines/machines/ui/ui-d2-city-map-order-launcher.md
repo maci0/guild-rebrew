@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) returned nonzero. The owner cannot give orders here right now. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) returned nonzero. The owner cannot give orders here right now: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `has_building` | input | bool | 1 |  | The building argument is not null (only tested by d2_OpenRazziaDialog). |
 
 ## Sources

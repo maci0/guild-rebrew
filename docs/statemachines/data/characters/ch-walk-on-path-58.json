@@ -346,8 +346,5 @@
     "The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.",
     "Unverified remainder: the float constants of the inlined turn and speed code (0x0040b241 to 0x0040b6ff) were compared structurally with the C body, not value by value.",
     "GOLD (0x00409bd0) and GOLDDETL (0x00409900) have the same 3370 byte size; only the GOLDTL body was read."
-  ],
-  "findings": [
-    "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c:93 to :95 read through the null waypoint pointer when m_alloc returns 0, while native GOLDTL executes an int3 at 0x0040ab39 after the test at 0x0040ab35 and then continues at 0x0040ab3a."
   ]
 }

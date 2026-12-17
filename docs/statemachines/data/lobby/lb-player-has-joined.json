@@ -227,7 +227,7 @@
   ],
   "notes": [
     "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
-    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:160), so a new player always starts as not ready.",
+    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:160 in SERVERDE, :201 in SERVER), so a new player always starts as not ready.",
     "The free slot search is written out as eight separate loops over all connections (lobbycommands.c:157-235). The case that no slot is free cannot occur while joined_count < 8.",
     "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
   ]

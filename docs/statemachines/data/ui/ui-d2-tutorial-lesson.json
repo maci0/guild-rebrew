@@ -159,7 +159,7 @@
       "role": "input",
       "type": "int",
       "init": 11,
-      "doc": "Lesson field +0x48: state entered when the lesson's simple input arrives or its timer runs out. The lesson tables are data and were not read; 10 and 11 are the values the code handles naturally.",
+      "doc": "Lesson field +0x48: state entered when the lesson's simple input arrives or its timer runs out. The records built by the tutorial init functions use 10 or 11 for every lesson that is not kind 2, so the next-choice states cover all built lessons.",
       "values": {
         "10": "countdown",
         "11": "linger"
@@ -919,9 +919,9 @@
     "Simplification: when the page popup loses focus the native code copies state[1] to state[0] at 0x0057e12e and runs the switch for that state in the same call. The model stops at the restored state.",
     "Simplification: can_run folds three native tests (d2_TutorialPaused at 0x0057e155, d3_CameraAnimating and d2_InsideBuildingActive at 0x0057e166). State 1 also waits for d3_ActiveCameraAnimation to be 0.",
     "d2_ShowTutorialPage returning nonzero in state 1 makes the step return -4 without a state change. Not modelled.",
-    "Lesson records are data that was not read. Field meanings come from how the code uses them. next_state values other than 10 and 11 are possible in data.",
+    "Lesson records are not loaded from files: d2_InitTutorialMainIntro, the five chapter builders in d2_TutorialChapterInitFns (GOLDTL 0x006a81f0: 0x00580e20, 0x005816f0, 0x00581e20, 0x00583330, 0x00583760) and d2_InitTutorialMainOutro allocate and fill them (45 records). Every kind 0, 1, 3, 4 and 5 record sets +0x48 to 10 or 11; only kind 2 records use 9 (nine of them, all with a lesson filter at +0x3c or handled by the kind 2 branch). Field meanings still come from how the code uses them; the d2_CreateTutorialChapter3 body is NEAR_MATCHING.",
     "The lesson filters at lesson +0x3c return 1 (handled), 3 (not for this lesson) or the value of the lesson logic. d2_DispatchTutorialEvent returns 0 while the game clock is paused, which makes callers discard the click.",
-    "Whether anything calls d2_ShutdownTutorial after the last lesson was not traced.",
+    "d2_ShutdownTutorial (GOLDTL 0x00580c20) has two callers: d2_StartTutorial when building the records fails (0x00580ac6), and main_RunGameLoop at 0x00544738 when the game loop ends and gm_ClientModeFlags bit 0x80 is set. Nothing calls it after the last lesson, so the tutorial data stays allocated until the game session ends.",
     "State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.",
     "No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv."
   ]

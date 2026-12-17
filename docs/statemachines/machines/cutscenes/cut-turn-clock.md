@@ -40,8 +40,8 @@ stateDiagram-v2
 | 0 | Time left | tick | `tick > deadline` | Time is up | The last moment of the turn has passed. | `tick++` |  | `cut_UpdateClock.c:9` |
 | 1 | Time left | tick |  | Time left | Another moment passes. | `tick++` |  | `cut_UpdateClock.c:10` |
 | 2 | Time is up | tick |  | Time is up | Time goes on although the turn is over. | `tick++` |  | `cut_UpdateClock.c:9` |
-| 3 | Time is up | turn-start |  | Time left | The next decision gets a fresh time limit. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:130` |
-| 4 | Time left | turn-start |  | Time left | The next decision gets a fresh time limit before the old one ran out. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:130` |
+| 3 | Time is up | turn-start |  | Time left | The next decision gets a fresh time limit. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:129` |
+| 4 | Time left | turn-start |  | Time left | The next decision gets a fresh time limit before the old one ran out. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:129` |
 
 ## Events
 

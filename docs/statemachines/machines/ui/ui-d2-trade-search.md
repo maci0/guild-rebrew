@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) returned nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `level` | input | int | 1 | 0..3 | Upgrade level of the building. From level 2 on a third raw good can be searched. |
 | `workers_selected` | input | int | 1 | 0..4 | Entity slots with byte +0x184 set, capped at 4. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |

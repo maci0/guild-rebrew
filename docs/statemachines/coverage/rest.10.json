@@ -1,0 +1,1657 @@
+[
+  {
+    "file": "src/Develop/Units/d3/d3_EncodeTextureFlags.c",
+    "verdict": "stateless",
+    "reason": "Packs texture bits from +0x68, +0x69, +0x6a and +0x72 into two output bytes, and d3_FindTextureFrame scans the texture bank for the entry with a given animation group and frame index; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_EnsureTextureSurface.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-surface-cache",
+    "reason": "GOLD helper called by d3_BuildFloorTileTextures: in hardware mode (byte 0x633450) and for a texture with bit 4 of +0x68 it takes a surface from the surface cache through d3_AcquireCachedSurface."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_EvalAnimSlotPosition.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Computes the world position an animation slot reaches at a given segment and offset from the slot's current segment index and offset (path mode when info+0x169 is set); d3_UpdateSceneObjectAnimCallback uses it for the arrival test that sets bit 8 of slot+0x74."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_EvalHermiteSpline.c",
+    "verdict": "stateless",
+    "reason": "Evaluates a cubic Hermite blend of two points and two tangents at parameter t; pure arithmetic."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "GOLD body of the same slot position evaluation as d3_EvalAnimSlotPosition, reading the slot's current segment index and offset and the path-active byte."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ExpandObjectWorldBounds.c",
+    "verdict": "stateless",
+    "reason": "Recursively widens a min/max box by the eight bounding corners of an object and its children, refreshing the camera transform or LOD mesh first; only the caller's box is written."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FillDiamondAreaIfHeight.c",
+    "verdict": "stateless",
+    "reason": "For each height byte at or below the given value, writes a store value into a diamond-shaped area of grid cells around a center; a fill routine on caller data."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FillFlatTriangleRows.c",
+    "verdict": "stateless",
+    "reason": "Software rasterizer inner loop that fills flat-colored spans row by row in the 8- or 16-bit target and steps the edge accumulators; the globals are per-triangle scratch."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FillVertexRecordValues.c",
+    "verdict": "stateless",
+    "reason": "Writes one value into n records of stride 0x1c."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FilterTextureMipMaps.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that calls D3DXFilterTexture to build the mip levels of a texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FinalizeLodDebugInfoNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT at GOLDTL 0x004e4720); does nothing."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindAnimByName.c",
+    "verdict": "stateless",
+    "reason": "d3_FindAnimByName walks the loaded animation list for a case-insensitive name match; the GOLD-only d3_CreateMorphTransition in the same file allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state of its own."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindAnimTrackIndex.c",
+    "verdict": "lookup",
+    "reason": "Returns the index of the named track among an animation's 0x40-byte track names, or -1."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindCachedModel.c",
+    "verdict": "lookup",
+    "reason": "Walks the loaded model list for the first entry whose name matches in the first 63 characters."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindEventName.c",
+    "verdict": "lookup",
+    "reason": "Maps a scene event id to its entry in the eight-entry d3_SceneEvents name table, falling back to the entry past the table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindFloorTileCacheEntry.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-cache",
+    "reason": "Hashes a 5x5 height patch plus the context index and returns the matching GOLD floor tile cache entry, refreshing its last-use tick at entry+4."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindFreeSceneEntry.c",
+    "verdict": "lookup",
+    "reason": "Returns the first scene entry (stride 0x57) whose first word is zero, or 0 when all eight are taken."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindGridCellOutsideRadius.c",
+    "verdict": "stateless",
+    "reason": "Searches walkable super-map cells in growing diamonds around a node and returns the nearest or farthest cell more than 30 units away."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindMappedVertex.c",
+    "verdict": "stateless",
+    "reason": "Load-time helper of PrepareFloorWater that maps a position of a given kind to a vertex address through the range table at +0x34, filling the entry's unset (0xff) byte with the given value."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindNearestConquerNode.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Collects conquer nodes and returns the nearest one, weighting distance by whether its owner is an enemy or the same party, and drops a node the entity already owns; cut-combat-unit-order calls it to pick a target."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindNearestEnemyWare.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Collects enemy ware nodes through d3_CollectEnemyWareNode and returns the one nearest the entity's character; a target query of cut-combat-unit-order."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindNearestEscapeNode.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Collects escape point nodes and returns the one nearest the entity's character; cut-combat-unit-order and cut-combat-team-ai call it for retreating units."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindNearestPaletteColor.c",
+    "verdict": "stateless",
+    "reason": "Returns the palette index of the octree palette color closest to a quantized RGB value by squared difference."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindNearestSceneObject.c",
+    "verdict": "stateless",
+    "reason": "Returns the object from a 256-entry list nearest a point in the ground plane, within 100 units."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindObjectsAtScreenPoint.c",
+    "verdict": "stateless",
+    "reason": "Resets the nine-hit pick context, stores camera, mask and cursor offset, and visits scene objects with d3_PickClosestObjectCallback; the global context is per-call scratch returned to the caller."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindSceneEventId.c",
+    "verdict": "lookup",
+    "reason": "Maps a scene event name to its numeric id through d3_SceneEvents, 0 when unknown."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindSceneObjectAtScreenPoint.c",
+    "verdict": "stateless",
+    "reason": "Fills a local nine-hit pick context and returns the hit with the smallest screen distance."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindSceneObjectByName.c",
+    "verdict": "stateless",
+    "reason": "Clears d3_FoundSceneObject and visits the active scene with d3_MatchObjectNameCallback (wider flag mask when flags bit 2 is set), returning the match."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindSceneObjectGold.c",
+    "verdict": "stateless",
+    "reason": "GOLD search for a child of an object by name or pointer: detaches the object's sibling link for the visit with d3_MatchSceneObjectCallback and restores it afterwards."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindSceneObjectI.c",
+    "verdict": "stateless",
+    "reason": "Same name-or-pointer child search as d3_FindSceneObjectGold with d3_FindSceneObjectMatchCallback; the sibling link at +0x1f0 is saved and restored around the visit."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindTextureByName.c",
+    "verdict": "lookup",
+    "reason": "Returns the first texture bank entry with a positive reference count whose name matches case-insensitively."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FindTextureVariant.c",
+    "verdict": "lookup",
+    "reason": "GOLDTL/GOLDDETL counterpart of d3_FindTextureFrame: finds the bank entry of the same animation group with the requested frame index, scanning backward or forward by the style bits."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c",
+    "verdict": "stateless",
+    "reason": "Issues a clear-scene-entries command and pumps the command queue until it completes, then requests a scene preload for each lobby player and waits for the last one; a blocking wrapper."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FlushRenderQueues.c",
+    "verdict": "machine",
+    "machine": "d3-gold-face-batch-render"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FocusCameraOnEntity.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-control",
+    "reason": "Stops the running camera animation (clears d3_ActiveCameraAnimation and d3_CameraAnimating), starts a new transform animation toward a point above the entity, saves the target in the player's record and marks the entity as the selected building."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FocusObjectAndRunInterior.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-control",
+    "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with d3_AnimateCameraToStoredTransform."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FormatDisplayMode.c",
+    "verdict": "stateless",
+    "reason": "Prints a display mode's width, height, refresh and depth into a buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FormatGuid.c",
+    "verdict": "stateless",
+    "reason": "Prints a GUID in the usual hex group layout into a buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FormatModelVariantName.c",
+    "verdict": "part-of",
+    "machine": "d3-lod-mode",
+    "reason": "Builds the model file name for a LOD level from d3_LODMode: the _s suffix when bit 0x80 is set, numbered _N variants probed from the highest down in mode 2, the plain name otherwise."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FormatObjectLodDebugInfo.c",
+    "verdict": "stateless",
+    "reason": "Formats an object's mesh pointer and LOD fields into a local buffer and discards it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeObjectAnimation.c",
+    "verdict": "part-of",
+    "machine": "d3-path-anim-playback",
+    "reason": "Frees the keyframe path at object+0x1d0 and its record buffer and clears the pointer, ending any path playback on that object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeObjectInflatedBanks.c",
+    "verdict": "part-of",
+    "machine": "d3-universe-state-flags",
+    "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_SetSceneVisitFlags runs it on every node when universe flag bit 1 is cleared."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeObjectLightNodes.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-scene-lighting-update",
+    "reason": "Frees one light node by id, or the whole list for id 0, from the object's light list; UpdateSceneLighting visits all objects with it before setting d3_LightingUpdatePending."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeOctreeNodes.c",
+    "verdict": "stateless",
+    "reason": "Frees the six octree level arrays, the heap and the aux buffer of the color quantizer without clearing the pointers."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeRenderVertexBuffers.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that returns d3_ReleaseRenderVertexBuffers()."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeSlotBufferTables.c",
+    "verdict": "stateless",
+    "reason": "Shutdown helper (main_ShutdownSubsystems) that frees the buffer pointer of every 0x7c-byte record in four fixed GOLD tables and zeroes it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAllAnimsMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Clears the counted marks (keeping the animation ones per mask 0x104) and sums d3_GetAnimMemorySize over the loaded animation list."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAllMeshesMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Clears the counted marks with mask 0x110 and sums d3_GetMeshMemorySize over the loaded model list."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAllTexturesMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Clears the counted marks with mask 0x14 and sums d3_GetTextureMemorySize over every referenced texture bank entry."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAnimFrameOffset.c",
+    "verdict": "stateless",
+    "reason": "Adds the track offset of a given animation frame to the object's rotation fields and writes the sum to out."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAnimMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Returns an animation's size only when its counted byte +0x16a is clear, then sets the byte so a later visit adds nothing."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAnimSize.c",
+    "verdict": "stateless",
+    "reason": "Computes an animation's byte size from vertex count, frame count and which per-frame buffers exist."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetAuxiliaryFrameStatistic.c",
+    "verdict": "stateless",
+    "reason": "Getter for the frame statistic at 0x6b8034."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetContextIndex.c",
+    "verdict": "stateless",
+    "reason": "Converts a universe pointer to its index (stride 988), -1 when outside 0 to 63."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetDefaultCameraInputResult.c",
+    "verdict": "stateless",
+    "reason": "Returns 0; a default callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetDefaultParticleColor.c",
+    "verdict": "stateless",
+    "reason": "Returns the address of d3_DefaultParticleColor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetDefaultRenderResult.c",
+    "verdict": "stateless",
+    "reason": "Returns 1; a default callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetEventNoneHandler.c",
+    "verdict": "stateless",
+    "reason": "Returns the address of d3_HandleEventNone."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetFloorHeight.c",
+    "verdict": "stateless",
+    "reason": "Bilinear triangle interpolation of the terrain height map at a world point, choosing the coarse grid of the block's LOD when asked; the GOLD part also holds d3_PickProjectedFloorPoint, which scores already projected floor vertices against the cursor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetFloorWaterType.c",
+    "verdict": "lookup",
+    "reason": "Returns the water type of the run in the block's water table that contains the grid cell, -1 when none."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetFormatBpp.c",
+    "verdict": "lookup",
+    "reason": "Maps a surface format id 0x14 to 0x1f to bits per pixel through a fixed table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetFormatName.c",
+    "verdict": "lookup",
+    "reason": "Maps a surface format id 0x14 to 0x1f to its entry in d3_FormatNameTable."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetLastFrameFaceCount.c",
+    "verdict": "stateless",
+    "reason": "Getter for d3_LastFrameFaceCount."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetLastFrameStats.c",
+    "verdict": "stateless",
+    "reason": "Three getters for frame statistics at 0x6b8038 to 0x6b8040."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetLastRenderedFaceCount.c",
+    "verdict": "stateless",
+    "reason": "Getter for the rendered face count at 0x6b802c."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetLastRenderedVertexCount.c",
+    "verdict": "stateless",
+    "reason": "Getter for the rendered vertex count at 0x6b8044."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetLocalSceneEntry.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that looks up the scene entry of the local client id."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetMaxVertexDistance.c",
+    "verdict": "stateless",
+    "reason": "Returns the largest vertex distance from the origin; the GOLD d3_BuildMorphFrameNormals in the same file computes per-frame normals and bounds of a morph animation at load time."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetMeshMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Returns a mesh's size only when bit 0 of +0x2a1 is clear, then sets that bit so the mesh is counted once per pass."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetModelRadius.c",
+    "verdict": "stateless",
+    "reason": "Returns the radius at +0x1d4 of the node's model, 0 when there is none."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectBoundingSphere.c",
+    "verdict": "stateless",
+    "reason": "Computes an object's bounding sphere center and radius from its eight transformed box corners, or from its position and radius field for kind 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectEulerRotation.c",
+    "verdict": "stateless",
+    "reason": "Builds the object's view matrix (relative to the active camera unless the object is camera-independent) and converts it to Euler angles."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
+    "verdict": "part-of",
+    "machine": "d3-blended-mesh-lifecycle",
+    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930 (SIZE_MISMATCH), same control flow."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectScreenRect.c",
+    "verdict": "stateless",
+    "reason": "Projects an object's position and radius, or its eight box corners, to screen space and clamps the rectangle to the viewport."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectTransform.c",
+    "verdict": "stateless",
+    "reason": "Copies an object's position and rotation, or the current animation frame offset when its draw data has an active track at +0x484."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c",
+    "verdict": "stateless",
+    "reason": "For a kind 4 object returns the lowest and highest Y of its transformed bounding box."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetObjectWorldPosition.c",
+    "verdict": "stateless",
+    "reason": "Switches to scene context 0, transforms the object origin to world space and switches back to the saved context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetSceneContextIndex.c",
+    "verdict": "stateless",
+    "reason": "GOLD counterpart of d3_GetContextIndex: universe pointer to index with stride 992, -1 when outside 0 to 63."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetSceneEntry.c",
+    "verdict": "stateless",
+    "reason": "Wrapper around d3_LookupSceneEntry."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetSceneMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Starts a memory count pass (clearing all counted marks unless keep is set), sums object sizes over the scene, and adds terrain and super-map sizes when flags 0x200 and 0x400 ask for them."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetScenePresetCount.c",
+    "verdict": "lookup",
+    "reason": "GOLD: maps a scene file version stamp to the number of preset slots (0, 4, 6 or 7)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetSceneState.c",
+    "verdict": "stateless",
+    "reason": "Returns the fixed address 0x9baa00 of the scene state block."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c",
+    "verdict": "lookup",
+    "reason": "Maps a scene file version stamp to its slot count (0, 4, 6 or 7)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetTerrainMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Sums the terrain's map, mip, part and cell buffer sizes and its textures' sizes through d3_GetTextureMemorySize, optionally clearing the counted marks first."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
+    "verdict": "part-of",
+    "machine": "d3-terrain-surface-type-cache",
+    "reason": "GOLD: returns the surface type of a terrain cell, rebuilding the eight-layer type table from texture names only when the map differs from d3_CachedTerrainMap; the file also holds d3_ResampleTerrainSupermap, d3_ExpandObjectBounds and d3_ProjectObjectToSupermap, which build the super map from terrain and objects."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GetTextureMemorySize.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Counts a texture record once: returns its size when the memory_counted bit (0x40 of the flag byte) is clear and sets that bit on it and, for an alias, on the target texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_GridPointToWorld.c",
+    "verdict": "stateless",
+    "reason": "Converts a height grid cell to a world point, 0 when out of range."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_HideSubtreeEntries.c",
+    "verdict": "stateless",
+    "reason": "Hides the subtree of every used entry (state not 0xff) of a 64-entry slot table; the visibility change belongs to the caller."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_IncrementScenePass.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-update-cycle",
+    "reason": "Called from d3_UpdateScene; advances the engine tick d3_CurrentTick when its flag argument is set."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InflateObjectTree.c",
+    "verdict": "stateless",
+    "reason": "Recursively calls d3_InflateObject on an object and all its children."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InheritSceneNodeData.c",
+    "verdict": "stateless",
+    "reason": "Copies the +0x204 pointer from the nearest ancestor that has one into a node that has none."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitBuildingSceneAnimRates.c",
+    "verdict": "stateless",
+    "reason": "For a kind 6 object fills zero rate fields of its seven light records and of the object from the neighbouring range values once; a load-time default fill."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitFloorGeometryBuffers.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-render-mode",
+    "reason": "GOLD rebuild step that d3_SetFloorRenderMode runs when the mode changes: allocates missing light and mip masks, reinitializes the 64 chunk geometries for the new mode, rebuilds the geometry and sets the floor dirty bit 0 of renderFlags."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitFloorTileCache.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-cache",
+    "reason": "Allocates the GOLD floor tile cache with count 68-byte entries, all empty (texture 0, tick 0, extent 0, patch cleared), builds the three blend weight tables and picks the 16-bit or default row blitter."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitFloorTileRenderer.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-floor-tile-cache",
+    "reason": "GOLD floor tile renderer setup: pixel channel tables, d3_InitFloorTileCache(count), texture resolution, mode bytes 0x63373c/0x63373d and atlas coordinates."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitGateNodeFlags.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "Visitor that d3_UpdateBuildingView runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitLensFlareParticles.c",
+    "verdict": "part-of",
+    "machine": "d3-lens-flare-particles",
+    "reason": "Stores gravity, alpha decay and floor height in the lens flare system and marks every particle dead (bit 0 of +0x51 cleared) with a random warm color."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitMeshFaces.c",
+    "verdict": "stateless",
+    "reason": "Empty function, EXACT at GOLDTL 0x0044d3e0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitOctreeTables.c",
+    "verdict": "stateless",
+    "reason": "Fills the Morton interleave tables and the squared-difference table of the color octree."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitRenderVertexBuffer.c",
+    "verdict": "part-of",
+    "machine": "d3-engine-init",
+    "reason": "Engine init step: picks the vertex format from device caps, empties the scene render list, creates the dynamic vertex buffer and resets its write cursor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitRenderVertexBuffers.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that calls d3_CreateRenderVertexBuffers."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitSceneObject.c",
+    "verdict": "part-of",
+    "machine": "d3-object-spawn",
+    "reason": "Resets a new scene object: clears the ten morph records, links, flag bytes (edition-specific masks), sets kind 1, clears pick mask, animation pointers and light defaults, and zeroes rotation and position."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitSkyLayer.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-layer-alpha-fade",
+    "reason": "Unless cutscenes are skipped, creates the cutscene sky dome as the active sky, adds one cloud layer and starts its transition to alpha 0xff over 10 units."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitSnowMipMaps.c",
+    "verdict": "stateless",
+    "reason": "GOLD: builds the 8, 16 and 32-bit snow mip chains from snow_256_ns (or a blank source) and smoothed random dither maps; a one-time asset build."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+    "verdict": "machine",
+    "machine": "d3-gold-surface-cache"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitTextureStorage.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-scroll-offsets",
+    "reason": "GOLD texture setup: allocates the texture and hi-color banks, clears both 32-entry scroll offset tables, stores the current tick as the scroll base and creates the surface cache."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-scroll-offsets",
+    "reason": "GOLDDETL texture setup: allocates the bank, clears the U and V scroll offsets and sets d3_TextureScrollLastTick to the game tick."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-chunk-lod",
+    "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 (SIZE_MISMATCH) has the same calls and writes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitializeGridCell.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL per-chunk setup called by d3_InitFloorGrid: sets byte +0x1ee to 0xff and clears a few counters and pointers of one floor chunk record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InitializeSceneLevel.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "GOLD body of d3_InitSceneLevel: refuses an already set up level, otherwise spawns the MegaCam camera, links it as the level's camera and root, and fills the default light and fog slots."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c",
+    "verdict": "part-of",
+    "machine": "d3-daylight-phase",
+    "reason": "Places a light object (kind 5 to 8) between two of its seven day keyframes at a fraction, interpolating position, rotation, range and strength; d3_BlendSceneLightingPreset drives it through d3_InterpolateObjectSlotCallback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InterpolateObjectSlotCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-daylight-phase",
+    "reason": "Visitor that splits the preset position into key index and fraction and calls d3_InterpolateObjectKeyframe; used by d3_BlendSceneLightingPreset and building upgrade commands."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InterpolateSceneFog.c",
+    "verdict": "part-of",
+    "machine": "d3-daylight-phase",
+    "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFog and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateDeviceResources.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "GOLDDETL device-loss step called from d3_ResetDeviceObjects and d3_ReleaseGraphicsInterfaces: tells the font it lost the device and releases the shared vertex buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateFloorChunks.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-chunk-lod",
+    "reason": "Sets the floor dirty bit 0 of renderFlags and marks every chunk's previous LOD step as -1 (0xff), so d3_SelectFloorChunkLod takes the new step at once instead of waiting eight calls."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateNodeRenderCacheCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Visitor that sets bit 0x04 of +0x214 (refresh LOD and bounds), clears bit 0x40 of +0x216 and optionally bit 0x20."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateObjectState.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "GOLD visitor: sets refresh bit 0x04 of +0x210, optionally clears bit 0x80 of +0x212 and clears bit 0 of +0x213."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Marks every scene object for an LOD and bounds refresh (bit 0x04 of +0x214, GOLD +0x210), resets the sky dome normals and sets the floor dirty bit; GOLD also clears the reflection object's bank counts. Called after camera, viewport, fog and projection changes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvalidateSubTreeFlags.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-bounds-refresh",
+    "reason": "Runs the refresh-marking visitor (d3_InvalidateNodeRenderCacheCallback, GOLD 0x43b670) over one node's subtree."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_InvertMatrix4x4.c",
+    "verdict": "stateless",
+    "reason": "Inverts a 4x4 matrix by cofactors, falling back to the transpose when the determinant is near zero."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_IsFloorBlockUniform.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-geometry-dirty",
+    "reason": "d3_IsFloorBlockUniform tests whether a terrain block uses one texture layer; d3_BuildFloorGeometry in the same file computes diagonal split and uniform bits, water, per-chunk height bounds and then sets the floor dirty bit 0 of renderFlags."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LerpRangeInt.c",
+    "verdict": "machine",
+    "machine": "d3-gold-hicolor-palette-pool"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LerpVec3.c",
+    "verdict": "stateless",
+    "reason": "Linear interpolation of two 3D points."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadAndRegisterBinaryAnim.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-stream-preload",
+    "reason": "Loads a binary animation stream and appends it to the global animation list that the cache lookups walk."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadAnimStream.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-stream-preload",
+    "reason": "Returns a cached animation of that name if d3_FindAnimByName finds one, otherwise loads the .baf stream from the animations folder and appends it to the cache list."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c",
+    "verdict": "stateless",
+    "reason": "Load-time helper for textures named ..._A<n>: stamps the current d3_NextTextureId as animation group and frame index, loads the next numbered frame if its file exists, otherwise writes the frame count into all frames of the group and advances d3_NextTextureId (a plain id allocator)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadBinaryAnimStream.c",
+    "verdict": "stateless",
+    "reason": "Token-driven parser of a binary animation file: reads header, frame, vertex, UV and attachment chunks into a new animation record, converts positions to per-frame deltas and packs them into bytes; all state is local to the call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadCityScene.c",
+    "verdict": "stateless",
+    "reason": "Loads scenes/*stadt_<name>.ed3 through d3_LoadScene and fills default light rates of its kind 6 objects."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadDisplayConfigFromRegistry.c",
+    "verdict": "stateless",
+    "reason": "Copies the default display config and overlays the registry values (beautiful, fill mode, mirrors, shadows) when the key has registry version 3."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadFlInfoChunks.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Reads the stream header and, on token 0x2e, hands the stream to d3_DispatchBinaryChunks with the seven-entry floor info chunk table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadFloorTextureMipmaps.c",
+    "verdict": "stateless",
+    "reason": "GOLD: picks a free or given floor texture slot (max 8), stores the name and loads the base and two _high source bitmaps into fresh buffers."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadModel.c",
+    "verdict": "part-of",
+    "machine": "d3-lod-mode",
+    "reason": "Returns a cached model or loads it, plus its shadow (_s) variant and, in LOD mode 1, the two numbered LOD variants named by d3_FormatModelVariantName."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadObjectAnim.c",
+    "verdict": "part-of",
+    "machine": "d3-path-anim-playback",
+    "reason": "Frees any old path, reads an .oam keyframe path for a kind 3 or 4 object into a new 0x44-byte state at object+0x1d0 with the loop bit, start pose and starting record indexes (from the end when reverse bit 0x02 of +0x2d is set), and stamps the start tick."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c",
+    "verdict": "part-of",
+    "machine": "d3-path-anim-playback",
+    "reason": "GOLD body of d3_LoadObjectAnim: same .oam read and initial path state at object+0x1d0 with GOLD addresses."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadObjectFile.c",
+    "verdict": "stateless",
+    "reason": "Opens an object file (or uses the given stream), reads one object or a counted list with rd_object, links siblings and attaches them under the parent; it clears d3_MissingLodFlag, which rd_object only ever sets and nothing reads."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadOrReuseTexture.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "Creates the referenced texture slots that the bank reload walks: an identical existing entry gets another reference, a same-name entry with other style gets a new alias slot, otherwise a new slot is filled from the bitmap header; new slots start with reference count 1 and raise d3_TextureCount."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadScene.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Reads a scene file under the scene render lock (lighting presets, fog, objects, floor, camera, events) and then creates, rebuilds or frees d3_InteriorSupermap depending on whether the scene has a floor, before reloading texture surfaces."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadSceneStream.c",
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "GOLD body of d3_LoadScene: same scene read, then builds, creates or destroys the interior supermap at 0x633df8 depending on the floor, and reloads all textures."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadStadtScene.c",
+    "verdict": "stateless",
+    "reason": "GOLD wrapper: loads the formatted city scene with d3_LoadSceneStream and fills default light rates of kind 6 objects."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadTexture.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD texture loader, a stub in C; native GOLD 0x004605b0 was read: it finds the name (d3_FindTextureByName), adds a reference to an identical entry or allocates an alias or new slot with reference count 1, raises the texture count at 0xfb91a8 and calls d3_LoadAnimatedTextureFrames, like d3_LoadOrReuseTexture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadTextureFromFile.c",
+    "verdict": "stateless",
+    "reason": "Releases the old texture, reads the file into a buffer and creates a managed Direct3D texture scaled down by d3_TextureMipSkip."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadTextureSurface.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD surface loader, a stub in C; native GOLD 0x00460e40 was read: for a referenced slot (+0x40 above 0) it follows an alias (bit 2 of +0x68), releases old interfaces, resolves the path, loads the resources (hardware or palette path by byte 0x633450), propagates alias state and recurses into the animation frames."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "Loads the Direct3D texture of a referenced slot (following an alias) when it has none yet, honoring the no-mip-skip bit, syncs cloned handles and recurses into the other frames of an animation group."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LoadTextureWithDefaultTint.c",
+    "verdict": "stateless",
+    "reason": "Wrapper: loads or reuses a texture with tint level 0x7f and the full-resolution bit, then loads its surface."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LookupParserToken.c",
+    "verdict": "lookup",
+    "reason": "Returns the index (from 2) of a token name in a parser token table, -1 when absent."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_LookupSceneEntry.c",
+    "verdict": "lookup",
+    "reason": "Returns the scene entry (stride 0x57) whose id matches, 0 for id 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MapWaterRangeIndex.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL twin of d3_FindMappedVertex: maps a position in a water range table at +0x1b8 to a vertex index, filling an unset (0xff) tag byte; used while water geometry is built."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MarkFloorUniformBlocks.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-geometry-dirty",
+    "reason": "Sets or clears the uniform bit 0x40 of every block in the three subdivision maps and sets the floor dirty bit 0 of renderFlags so the geometry is rebuilt."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MarkGateNodes.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "GOLD twin of d3_InitGateNodeFlags: a \"gate\" node becomes pickable (pick_mask 1, bit 0 of +0x211 cleared), all others get pick_mask 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MarkSceneObjectForQuadtree.c",
+    "verdict": "part-of",
+    "machine": "d3-frustum-cell-visibility",
+    "reason": "Visitor of d3_RebuildSceneQuadtree that flags objects of scene kind 0, 1, 3 or 4 for the cell tree (bit 0 of +0x217, GOLD bit 2 of +0x213)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MatchObjectByNameAndPos.c",
+    "verdict": "part-of",
+    "machine": "rd-connect-building-to-supermap",
+    "reason": "Visitor of rd_ConnectBuildingToSupermap: stores the first object whose name matches and that lies within 100 units of the wanted position, and stops the walk."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MatchObjectNameCallback.c",
+    "verdict": "stateless",
+    "reason": "Visitor that stores the object in d3_FoundSceneObject and stops the walk when its name matches; the search result is reset by each caller."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MatrixToEulerAngles.c",
+    "verdict": "stateless",
+    "reason": "Converts a rotation matrix to Euler angles with atan2, handling the gimbal case."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MeshVisitNoopCallback.c",
+    "verdict": "stateless",
+    "reason": "Returns 1; an empty visitor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MoveObjectToScene.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "Unlinks an object from one universe's object list and appends it to another's, initializing the target level when it is empty and keeping the active context's list globals in sync."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MultiplyAffineMatrices.c",
+    "verdict": "stateless",
+    "reason": "Multiplies two affine 4x4 matrices."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_NextVisibleSceneNode.c",
+    "verdict": "stateless",
+    "reason": "Returns the next sibling, skipping siblings without bit 0 of +0x214 when the node has no children."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_NormalizeVector.c",
+    "verdict": "stateless",
+    "reason": "Normalizes a 3D vector (zero for zero length); d3_ExtractBoxCenterAndAngles in the same file derives the center and Euler angles of a box from its eight corners."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ObjectNoopStub.c",
+    "verdict": "stateless",
+    "reason": "Empty function, EXACT at GOLDTL 0x00415300."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PackSurfaceRgb.c",
+    "verdict": "stateless",
+    "reason": "Packs an RGB triple into the surface pixel format using the channel shift globals."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PackTextureFlags.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL/GOLDDETL twin of d3_EncodeTextureFlags: packs texture flag bits and control nibbles into two bytes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseDisplayMode.c",
+    "verdict": "stateless",
+    "reason": "Parses width, height, refresh and depth of a display mode string."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseGuid.c",
+    "verdict": "stateless",
+    "reason": "Parses a GUID string into its fields."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseHasShadow.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Empty leaf handler (EXACT at GOLDTL 0x0044d6f0) for the HAS_SHADOW keyword of the text model table; the keyword is accepted and ignored."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatAlphaValue.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for ALPHA_VALUE: stores the next integer token at +0xc1 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatBaseMap.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for BASE_MAP: copies the quoted file name without extension into the current material record and checks the texture size."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatBumpMap.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for BUMP_MAP: copies the quoted name to +0x40 of the current material record and checks the texture size."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatColorKeying.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for COLORKEYING: stores the next integer at +0xc2 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatDone.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "End handler of a material block: advances the parser's current material index at +8, so the next block fills the next record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatEnvMap.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for ENVIRONMENT_MAP: copies the name without extension to +0x80 of the current material record and checks the texture size."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatNoMipMap.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for NO_MIPMAP: stores the next integer at +0xc4 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatScrollX.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for SCROLL_X: stores the next integer at +0xc8 of the current material record (the same offset as SCROLL_Y in this body)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatScrollY.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for SCROLL_Y: stores the next integer at +0xc8 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatUOffset.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for U_OFFSET: stores the next float at +0xd4 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatUTile.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for U_TILE: stores the next float at +0xcc of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatUvwRotate.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for UVW_ROTATE: stores the next float at +0xdc of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatVOffset.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for V_OFFSET: stores the next float at +0xd8 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMatVTile.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for V_TILE: stores the next float at +0xd0 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshCoords.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for UUUVVVWWW: reads three U and three V texture coordinates into the current face's UV record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshFaceIndex.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for INDEX: reads the three vertex indexes of the current face, offset by the mesh section's vertex base."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshFaceNormal.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Empty leaf handler for NORMAL (EXACT at GOLDTL 0x0044d4f0); face normals in text files are ignored."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshMaterialRef.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for MATERIAL_REF: stores the material index in the current face and advances the face counter at +0x18."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshRecordByte.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "GOLD leaf handler that stores the next integer at +0xc8 of the current material record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshTimeIndex.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for TIME_INDEX: stores the integer at +4 of the parse context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseMeshVertices.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for VERTICES: reads the announced number of vertex lines and advances the vertex counter at +0x28."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseObjectName.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Empty leaf handler for NAME (EXACT at GOLDTL 0x0044d6e0)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseSpaceType.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Leaf handler for SPACE: maps LOCAL to 1, ANIM to 2 and anything else to 0 in the output byte."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ParseTextObjectStream.c",
+    "verdict": "part-of",
+    "machine": "d3-text-block-parser",
+    "reason": "Starts d3_ParseTextBlock on a stream with the five-entry top level object table at 0x67b400."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PerturbParticleVelocity.c",
+    "verdict": "stateless",
+    "reason": "Randomly scales a particle's velocity and adds spread and lift offsets unless the particle is already marked (+0x64), copying the result to its second vector."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PickClosestObjectCallback.c",
+    "verdict": "stateless",
+    "reason": "Pick visitor: filters by pick mask and draw data, projects the object's bounding sphere and keeps the closest hit per object kind in the caller's pick context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PickFloorPoint.c",
+    "verdict": "stateless",
+    "reason": "Projects the height grid vertices of active floor chunks and returns the packed grid cell nearest the cursor within a radius, with its screen point."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PickObject.c",
+    "verdict": "stateless",
+    "reason": "Picks the scene object nearest a screen point for a given camera (center adjusted in quad view) using a local nine-hit context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c",
+    "verdict": "stateless",
+    "reason": "Intersects the view ray through a screen point with the quad spanned by an object's four screen corners and returns the texture UV hit, if any."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PickRandomSceneObjectByName.c",
+    "verdict": "stateless",
+    "reason": "Collects up to 32 scene objects with a name and returns a random one."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PlaceBuildingProxyBoxes.c",
+    "verdict": "stateless",
+    "reason": "City load step: for bk_ names records the bounding box once in the append-only g_aux_entity_buffer list, then replaces every matching scene object with a freshly spawned proxy object that takes over its parent, pose and children."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c",
+    "verdict": "part-of",
+    "machine": "d3-frustum-cell-visibility",
+    "reason": "Frees a quad tree node's four children, collects the active mesh objects under it and splits it again (cell tree used by the frustum walk)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Starts a precache pass: clears the visited bit 0x40 of every texture slot, then visits all scene objects with d3_PrecacheObjectTextures."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PrecacheObjectTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "Precaches each texture of an object's material table once per pass: only when the visited bit (0x40 at +0x54, GOLD 0x80 at +0x68) is clear, then sets it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PrecacheSceneTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-resource-visit-marks",
+    "reason": "GOLD precache pass: clears bit 0x80 of every texture slot, opens a device scene, precaches object textures, optionally builds the floor tile textures, and closes the scene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PresentFrame.c",
+    "verdict": "stateless",
+    "reason": "Calls the device Present method."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ProjectFloorCellBounds.c",
+    "verdict": "stateless",
+    "reason": "Transforms the eight corners of one floor cell's height box into the static corner array and returns it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ProjectNodeShadows.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-map-slot",
+    "reason": "Clears the node's shadow-visible bit (+0x216 bit 0x80, GOLD +0x213 bit 2), projects its box onto the ground for each shadow light and, when the result is in the frustum, sets the bit and updates the node's shadow map."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PropagateTextureAliasState.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD: after a slot's surface is loaded, copies its interfaces and size fields to every referenced alias slot that points at it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
+    "verdict": "machine",
+    "machine": "d3-octree-color-quantize"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RadixSortRenderEntries.c",
+    "verdict": "stateless",
+    "reason": "GOLD: radix sorts the 8-byte render queue entries by two or four key bytes, swapping the two queue buffers between passes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RasterizeFlatHeightSpan.c",
+    "verdict": "stateless",
+    "reason": "Raises each height byte of a span to the given fixed-point height."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RasterizeHeightSpanAndMarkGrid.c",
+    "verdict": "stateless",
+    "reason": "Raises height bytes of a span and, where it does, stamps a kind into a diamond of grid cells."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RasterizeShadowTriangle.c",
+    "verdict": "stateless",
+    "reason": "GOLD software rasterizer that fills one projected face into the locked shadow texture (8 or 16 bit), using the edge scratch globals per call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadAnimFramePose.c",
+    "verdict": "stateless",
+    "reason": "Copies the position and rotation of one animation frame record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadBgiChunk.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "GOLD: reads the BGI stream header and, on token 0x2e, dispatches the chunks with the seven-entry table at 0x5fc890."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadBgiHeaderValue.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "GOLD chunk handler that reads one dword into +4 of the context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadBinBones.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads the bone count and each bone's name and two vectors."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadBinPointBufferHeader.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads the point count and allocates the shared point buffer once (when +0x30 is still empty)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadFaceIndices.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads the three vertex indexes of the current face, offset by the section's vertex base."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadFaceMaterialId.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads the material id of the current face (dword when the material count exceeds 254, else byte with 0xff as none) and advances the face counter."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadFaceTexCoords.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads three U and three V values into the current face and skips three W values."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadFlInfoFlags.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Floor info chunk handler that splits one byte into two flag bytes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatAlphaType.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the alpha type byte of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatAlphaValue.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the alpha value byte (+0xc1) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatBaseMap.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the base map name without extension into the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatBumpMap.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the bump map name without extension to +0x40 of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c",
+    "verdict": "part-of",
+    "machine": "d3sm-mesh-draw-gate",
+    "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatEnvMap.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the environment map name without extension to +0x80 of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatFlags.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that splits one flag byte into +0xc4 (bit 0) and +0xc7 (the other bits) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatProperties.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that unpacks one property byte into four material fields (+0xc2, +0xc5, +0xc6, +0xc3)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatScrollMode.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the scroll mode byte (+0xc8) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatScrollY.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the Y scroll byte (+0xc9) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatUOffset.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the U offset dword (+0xd4) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatUTile.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the U tiling dword (+0xcc) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatUvwRotate.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the UVW rotation dword (+0xdc) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatVOffset.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the V offset dword (+0xd8) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMatVTile.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Material chunk handler that reads the V tiling dword (+0xd0) of the current material."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMeshTimeIndex.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Mesh chunk handler that reads the time index dword into +4 of the context."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadMeshVertices.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Mesh chunk handler that reads the position of each vertex of the section and advances the running vertex counter at +0x28."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReadNumMaterials.c",
+    "verdict": "part-of",
+    "machine": "d3-binary-chunk-dispatch",
+    "reason": "Chunk handler that reads the material count, resets the current material index and allocates the 0xe0-byte material buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RebuildFloorMeshes.c",
+    "verdict": "part-of",
+    "machine": "d3-universe-state-flags",
+    "reason": "Recreates the vertex and index buffers of all 64 floor chunks from their system copies and relights the floor when floor geometry is restored."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RebuildSceneQuadtreeAndLighting.c",
+    "verdict": "part-of",
+    "machine": "d3-frustum-cell-visibility",
+    "reason": "Reparents Fackel lights, frees and rebuilds the scene quad tree the visibility walk uses, then relights the scene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-dome-update",
+    "reason": "Rebuilds the sky dome from the camera: heading angle, 6x8 direction grid with visible and alpha bytes, and the index list of quads that are visible and not fully transparent."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RebuildWorldScene.c",
+    "verdict": "part-of",
+    "machine": "d3sm-mesh-draw-gate",
+    "reason": "After a load or game loop request, resets the supermap exclusion bits of every building object, reclassifies gb_ objects, rebuilds the quad tree, drops unused objects and rebuilds the supermap."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RecalculateAndSmoothMesh.c",
+    "verdict": "stateless",
+    "reason": "Recomputes object bounds and, when asked, the mesh normals."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RecalculateMeshNormals.c",
+    "verdict": "stateless",
+    "reason": "Recomputes every face normal and sets each vertex normal to the normalized sum of the normals of the faces that use it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RecalculateObjectBounds.c",
+    "verdict": "stateless",
+    "reason": "Computes the mesh radius, the eight box corners stored after the vertices, the box diagonal and center, and (TL) the spread around the center."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReduceOctreeColors.c",
+    "verdict": "part-of",
+    "machine": "d3-octree-color-quantize",
+    "reason": "Reduce step: merges the heap's smallest octree node into its parent until no more than the limit of colors remain."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RefreshBuildingPennants.c",
+    "verdict": "part-of",
+    "machine": "gm-assign-building-owner",
+    "reason": "In the town context, destroys and recreates the ownership pennant of every building whose owner slot is a kind 5, 6 or 7 entity other than the city."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RefreshFloorTexturesIfPresent.c",
+    "verdict": "stateless",
+    "reason": "GOLD wrapper that reloads the floor texture mipmaps when a floor is given."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RefreshObjectEffects.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "GOLD move callback: frees the object's light nodes, stores the target universe at +0x208 and destroys the effects attached to the object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c",
+    "verdict": "stateless",
+    "reason": "GOLD wrapper that releases the stock model when the object has LOD meshes (+0x1dc > 0)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RegisterFackelSlot.c",
+    "verdict": "stateless",
+    "reason": "Visit callback that appends ub_FACKEL_ node names to a 32-entry global list; no reader of the list exists in the source."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RegisterSceneObject.c",
+    "verdict": "part-of",
+    "machine": "d3-object-teardown",
+    "reason": "GOLD: makes the first camera object the active camera and appends every non-root object to the root list with bits 0 and 1 of +0x210 set, then stores the active universe."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c",
+    "verdict": "part-of",
+    "machine": "d3-object-teardown",
+    "reason": "TL variant at +0x214/+0x20c of the scene object registration that links the object and sets its linked bits."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RelabelMatchingCells.c",
+    "verdict": "stateless",
+    "reason": "Supermap rebuild pass that relabels inner grid cells from one value to another when all four neighbours already hold either value."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "Releases every texture reference, frees the texture bank, resets the texture counters and on GOLD also frees the hicolor palette pool and shuts down the surface cache."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseAndDetachSceneSlot.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Frees every event marker slot keyed to the id, then removes the id subtree from the cell tree when that tree exists."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
+    "verdict": "machine",
+    "machine": "d3-anim-cache"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseBackBuffer.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Releases the back buffer surface interface held at +0x24 of the screen surface and clears the pointer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseFloorGeometryBuffers.c",
+    "verdict": "part-of",
+    "machine": "d3-universe-state-flags",
+    "reason": "GOLD: frees the floor's mask and mip buffers and the raw geometry of all 64 chunks, clearing their counters, when floor geometry is released."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c",
+    "verdict": "part-of",
+    "machine": "d3-graphics-device-create",
+    "reason": "At shutdown invalidates device resources and releases the overlay font, the Direct3D device and the Direct3D object, clearing each pointer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseLightSlot.c",
+    "verdict": "part-of",
+    "machine": "d3-cannon-projectile-slots",
+    "reason": "Marks the cannon slot with the id as ending (flags bit 4) and frees it at once when none of its three balls is still active."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseRenderDeviceContext.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-context",
+    "reason": "TL: releases the floor textures, chunk buffers, maps, water regions and mip buffers of a universe's floor and frees the floor."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseRenderVertexBuffer.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-effect-lifecycle",
+    "reason": "Frees every effect on the scene effect list and releases the shared effect vertex buffer."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseRenderVertexBuffers.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Releases the rain and snow vertex buffers during the device lost teardown."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseResourceSlot.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD: clears an auxiliary texture holder, drops its texture bank reference and empties the holder."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSceneResource.c",
+    "verdict": "stateless",
+    "reason": "GOLD null check wrapper around d3_ReleaseSceneResourceRef."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-surface-cache",
+    "reason": "GOLD: hands a released * render texture to the surface cache when caching is on, else releases both texture interfaces, then frees the pixel data."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD: drops one reference of a texture slot (and of its animation frames), and at zero promotes an alias to owner or releases the surface data."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSceneSlotById.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Frees every one of the 64 event marker slots whose key matches the id."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-dome-update",
+    "reason": "Releases the sky dome index and vertex buffers and sets +0xc to -1 on device reset."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseSlot170.c",
+    "verdict": "part-of",
+    "machine": "d3-cannon-projectile-slots",
+    "reason": "Command variant of the cannon slot release: sets flags to 4 and frees the slot when no ball pointer remains; returns whether the id was found."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseTerrainSurfaces.c",
+    "verdict": "part-of",
+    "machine": "d3-universe-state-flags",
+    "reason": "TL: releases the chunk and sub-chunk vertex and index buffers of all 64 floor chunks."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseTexture.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "TL: drops one reference of a texture slot (and of its animation frames), and at zero promotes an alias to owner or releases the texture interface."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseTextureInterface.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "Releases the Direct3D texture interface of a texture slot and clears its handle."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-cache",
+    "reason": "Frees the least recently used unreferenced animations until the cached bytes fit the budget; fails when none is left to free."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseUnusedSceneObjects.c",
+    "verdict": "part-of",
+    "machine": "bauplatz-vegetation-visibility",
+    "reason": "Collects up to 256 unused scene object ids and reruns the building site vegetation check for each."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseVertexBufferPtr.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Releases the shared vertex buffer interface and clears its pointer during the device reset."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadFloorTextureSlot.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-geometry-dirty",
+    "reason": "Clears one floor texture name, loads the new texture into that slot and on success marks the floor chunks dirty (season change)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadFloorTextureSlots.c",
+    "verdict": "part-of",
+    "machine": "d3-floor-geometry-dirty",
+    "reason": "Marks the floor chunks dirty and reloads all eight floor textures from their stored names."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadFloorTextures.c",
+    "verdict": "stateless",
+    "reason": "Null check wrapper around d3_ReloadFloorTextureSlots."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadObjectResourcesCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-lod-mode",
+    "reason": "Visit callback that counts matching objects in the first pass and in the second reports progress, strips the _0/_1 suffix, reloads the model and reattaches its parts."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadSceneResources.c",
+    "verdict": "part-of",
+    "machine": "d3-lod-mode",
+    "reason": "Runs the object reload callback twice over the active scene (count, then reload), reloads the texture surfaces and relights the scene."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadTexture.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "TL: releases the texture interface of a non-alias slot and reloads its surface when the slot is in use and not a * render texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "GOLD: when surfaces are enabled, releases both interfaces of a non-alias slot and reloads its surface when the slot is in use and not a * render texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveAnimationIfNameContains.c",
+    "verdict": "stateless",
+    "reason": "Visit callback that removes the object's animations when its name contains the given text."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveObjectAnim.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Removes the animation named in each of the three draw part records of an object from its animation slots."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveObjectAnimation.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback",
+    "reason": "Frees every animation slot playing the named animation, clears the animated flag when no slot is left and rebinds the track nodes and pose."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c",
+    "verdict": "part-of",
+    "machine": "d3-frustum-cell-visibility",
+    "reason": "Unlinks the object from a quad tree cell and its children, frees emptied child cells and clears the in-tree bit 0 of +0x217."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c",
+    "verdict": "part-of",
+    "machine": "d3-frustum-cell-visibility",
+    "reason": "Visits the node's subtree with the tree's object mask and removes each object from the quad tree."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderDefaultFrame.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-render-lock",
+    "reason": "Renders and updates one default frame only when the engine is initialized and the scene render lock is free; GOLD clears the hardware or software viewport first."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderFloorCellWater.c",
+    "verdict": "stateless",
+    "reason": "Fills the water vertex buffer of one floor cell from the height map, wave offsets, scroll and light mask, then draws each water draw record."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderFloorTerrain.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "TL terrain stage: draws the base chunk meshes per floor texture, then the blend meshes in two passes split by chunk state 1."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderFrame.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-update-cycle",
+    "reason": "Renders the scene, (TL) clears the frame face and vertex counters, then runs the scene update."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderMirroredObject.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-face-batch-render",
+    "reason": "GOLD object visit: stores the visibility bit 0x40 of +0x211, rebuilds the cached vertex and face copies when the mesh changed, and queues the visible faces into the render queue."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderPlanarReflections.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "Reflection stage: builds the reflection matrices from a mirror model's plane and redraws the scene with d3_ReflectionPassActive set for the duration."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderProjectedShadow.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-map-slot",
+    "reason": "Projects the object's bounds along the light onto the ground, stores the covered floor or supermap rectangle in the shadow record, and renders the object into the matching shadow render texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderRainLines.c",
+    "verdict": "part-of",
+    "machine": "d3-rain-effect-options",
+    "reason": "Advances the drop count and wind transitions started by the rain options, updates the drops and draws them as line lists."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderRootSceneObjects.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "Draws the opaque parts of an object at once and links translucent parts into the alpha render list for the later alpha stage."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSceneList.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-effect-lifecycle",
+    "reason": "Binds the shared effect vertex buffer and runs d3_UpdateAndRenderEffect for every effect on the scene effect list."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSceneObject.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-face-batch-render",
+    "reason": "GOLD object render callback: updates the +0x210 visibility and LOD bits, draws or schedules the object, and queues its visible faces with sort keys into the render queue."
+  }
+]

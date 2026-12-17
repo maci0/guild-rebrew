@@ -35,8 +35,9 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c",
-    "verdict": "stateless",
-    "reason": "Raises and lowers d3_SceneRenderLock within one call and refreshes the floor lighting. The pending flag it sets exists only in the REBREW_GOLD branch, which has no Gold address."
+    "verdict": "part-of",
+    "machine": "d3-scene-render-lock",
+    "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD uses GOLD.d3_UpdateSceneLighting.c (d3-gold-scene-lighting-update)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c",
@@ -217,7 +218,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_EvaluateCardHand.c",
     "verdict": "lookup",
-    "reason": "Pure classifier: counts groups in a hand value and returns a hand class 0 to 8."
+    "reason": "Classifies the cards of the 6x4 grid gm_CardGameSlots whose field equals the value argument (pairs, rows and columns of five) into a hand class 0 to 8 and returns the group positions. Read only."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c",
@@ -248,12 +249,12 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c",
     "verdict": "lookup",
-    "reason": "Text formatter: builds a name string for an entity in a grammatical case. SIZE_MISMATCH in C, but the verdict rests on its role as a formatter, not on its details."
+    "reason": "Text formatter: nine format modes build title, office and name strings with genitive endings. Native GOLD 0x00514400 checked: no global writes, only text lookups and string calls."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c",
     "verdict": "lookup",
-    "reason": "Text formatter: GoldTL and GoldDETL form of gm_FormatEntityName with the title. SIZE_MISMATCH in C; verdict rests on its role."
+    "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatLawName.c",
@@ -285,7 +286,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c",
     "verdict": "lookup",
-    "reason": "Query that returns the set of interface options valid for an object and actor. SIZE_MISMATCH in C; it only reads game data, the bit meanings were not verified."
+    "reason": "Query that returns the bit word of interface options valid for an object and actor from building category, owner and object. Native GOLDTL 0x00506380 checked: no global writes. The bit meanings were not verified."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c",

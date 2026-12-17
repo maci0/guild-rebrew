@@ -1,0 +1,199 @@
+{
+  "id": "ui-d2-form-slot",
+  "title": "Form slot",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_FreeWindowSlot) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.",
+  "stateVar": "d2_Forms[slot].used",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_LoadForm.c",
+      "function": "d2_LoadForm",
+      "module": "GOLDTL",
+      "va": "0x00470820",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_LoadFormDirect.c",
+      "function": "d2_LoadFormDirect",
+      "module": "GOLDTL",
+      "va": "0x00471160",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DestroyForm.c",
+      "function": "d2_DestroyForm",
+      "module": "GOLDTL",
+      "va": "0x00471e30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c",
+      "function": "d2_FreeWindowSlot",
+      "module": "GOLD",
+      "va": "0x004758e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot +0x190. Set by the load together with +0x19c and +0x1a0; tested by d2_DestroyForm, d2_SetFormTextures and d2_MarkDialogFormControls."
+    },
+    {
+      "name": "windows",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 96,
+      "doc": "Slot +0x184, the number of windows the form created. The slot scan treats a slot with 0 windows as free."
+    },
+    {
+      "name": "direct",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_LoadFormDirectFlag (0x772560). When set the form name is opened as given; otherwise the forms directory prefix and .form are added."
+    },
+    {
+      "name": "file_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_Tfopen found the form file."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The scan from slot 1 found a slot with window count 0 below 0x30."
+    },
+    {
+      "name": "file_windows",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Number of window records in the form file."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "d2_LoadForm(x, y, name)",
+      "doc": "A dialog opens its form. Returns the slot index or -1."
+    },
+    {
+      "id": "load-direct",
+      "label": "d2_LoadFormDirect(x, y, path)",
+      "doc": "Same as load with a full path."
+    },
+    {
+      "id": "destroy",
+      "label": "d2_DestroyForm(slot)",
+      "doc": "The dialog closes its form (GOLD: d2_FreeWindowSlot)."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0",
+      "doc": "The record is zero."
+    },
+    {
+      "id": "used",
+      "label": "In use",
+      "value": "1",
+      "doc": "The slot holds a loaded form with its windows and controls, its name at +0x234 and its own index at +0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "used",
+      "event": "load",
+      "guard": "file_ok && slot_free",
+      "actions": [
+        "used = 1",
+        "windows = file_windows",
+        "direct = 0"
+      ],
+      "calls": [
+        "vfs_Tfopen",
+        "vfs_ReadData",
+        "CloseVfsStream",
+        "d2_PositionControl"
+      ],
+      "src": "d2_LoadForm.c:661",
+      "doc": "The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right."
+    },
+    {
+      "from": "free",
+      "to": "used",
+      "event": "load-direct",
+      "guard": "file_ok && slot_free",
+      "actions": [
+        "direct = 1",
+        "used = 1",
+        "windows = file_windows",
+        "direct = 0"
+      ],
+      "src": "d2_LoadFormDirect.c:8",
+      "doc": "The flag is set, the load opens the name as a path and clears the flag again."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "load",
+      "guard": "!file_ok",
+      "src": "d2_LoadForm.c:397",
+      "doc": "The file is missing: an error text is formatted into a local buffer and -1 is returned. The direct flag stays as it was."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "load",
+      "guard": "file_ok && !slot_free",
+      "src": "d2_LoadForm.c:426",
+      "doc": "All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer."
+    },
+    {
+      "from": "used",
+      "to": "free",
+      "event": "destroy",
+      "actions": [
+        "used = 0",
+        "windows = 0"
+      ],
+      "calls": [
+        "d2_CloseWindow",
+        "d2_ReleaseSurface"
+      ],
+      "src": "d2_DestroyForm.c:27",
+      "doc": "Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "destroy",
+      "src": "d2_DestroyForm.c:22",
+      "doc": "The slot is not in use and nothing happens."
+    }
+  ],
+  "notes": [
+    "Native check of GOLDTL 0x470820 (SIZE_MISMATCH): the scan reads [0x1038580] (slot 1 +0x184) and steps by 0x2bc while the next slot's dword is not 0, giving up at 0x1040604 or when the index reaches 0x30; afterwards +0x190, +0x19c and +0x1a0 of the slot are set to 1 (0x471071), d2_CurrentFormIndex 0x772534 gets the slot (0x471092) and 0x772560 is cleared (0x471098).",
+    "Slot 0 is never handed out by the load.",
+    "The scan tests the window count at +0x184, not the used flag at +0x190. A form file with no window records would leave its slot looking free to the next load while it is marked used.",
+    "The range checks in d2_DestroyForm (index > 0x30 and then index < 1) and d2_FreeWindowSlot (index > 0x30 && index < 1) can never reject an index, so a negative or too large index reaches the record access.",
+    "GOLD d2_LoadForm (0x4741e0) is a STUB and was not used for this description."
+  ]
+}

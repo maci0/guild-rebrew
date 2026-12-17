@@ -10,7 +10,7 @@ Per frame input handler shared by the world HUD and building interiors. It decid
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 2 (Feature) | 3 | 23 |  |
+| fsm | 2 (Feature) | 3 | 27 |  |
 
 ![Right click and Enter handling in the world and building views](../../svg/ui/ui-d2-building-view-right-click.svg)
 
@@ -38,9 +38,13 @@ stateDiagram-v2
     s2 --> s2: door-click [world_input && !something_selected]
     s2 --> s2: right-click [world_input && something_selected]
     s2 --> s2: right-click [world_input && !tutorial_allows]
+    s2 --> s1: right-click [world_input && nested_loop]
+    s2 --> s2: right-click [world_input && !nested_loop && camera_off_home]
     s2 --> s1: right-click [world_input]
     s1 --> s1: right-click [world_input && something_selected]
     s1 --> s1: right-click [world_input && !tutorial_allows]
+    s1 --> s0: right-click [world_input && nested_loop]
+    s1 --> s1: right-click [world_input && camera_off_home]
     s1 --> s0: right-click [world_input]
     s0 --> s0: right-click [world_input]
 ```
@@ -75,11 +79,15 @@ stateDiagram-v2
 | 15 | Inside a room | door-click | `world_input && !something_selected` | Inside a room | The player picked a door: the room change sound plays, the target room is stored and the current room view is closed so the new one opens. | `close_levels = 1` | `sb_PlayVoice` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00533254` |
 | 16 | Inside a room | right-click | `world_input && something_selected` | Inside a room | Something is selected, so the right click only clears the selection. |  | `sv_ResetSelectionState` `io_ClearInputButtonFlags` | `0x00533342` |
 | 17 | Inside a room | right-click | `world_input && !tutorial_allows` | Inside a room | The tutorial does not allow leaving now. The click is swallowed. |  | `d2_DispatchTutorialEvent` `io_ClearMouseAndKeyState` | `0x00533390` |
-| 18 | Inside a room | right-click | `world_input` | Building overview | The player steps back from the room to the building overview. The room view is closed and the camera returns to its stored transform. | `close_levels = 1` | `d2_DispatchTutorialEvent` `sv_ResetSelectionState` `d3_AnimateCameraToStoredTransform` | `0x00533672` |
-| 19 | Building overview | right-click | `world_input && something_selected` | Building overview | Something is selected, so the right click only clears the selection. |  | `sv_ResetSelectionState` `io_ClearInputButtonFlags` | `0x00533342` |
-| 20 | Building overview | right-click | `world_input && !tutorial_allows` | Building overview | The tutorial does not allow leaving the building now. The click is swallowed. |  | `d2_DispatchTutorialEvent` `io_ClearMouseAndKeyState` | `0x00533390` |
-| 21 | Building overview | right-click | `world_input` | Town view | The player leaves the building. Both building pointers are cleared, the interior loop is closed and the camera flies back to where it was. | `close_levels = 1` | `sv_ResetSelectionState` `d3_AnimateCameraToStoredTransform` | `0x0053346f` |
-| 22 | Town view | right-click | `world_input` | Town view | In the town a right click plays the click sound when something was selected and clears the selection. |  | `sb_PlayVoice` `sv_ResetSelectionState` | `0x005330e9` |
+| 18 | Inside a room | right-click | `world_input && nested_loop` | Building overview | A nested frame loop is open, so the click ends one loop level. When d2_CameraUiFrameLoopDepth has reached the level below, the camera also starts flying back to its stored spot. | `close_levels = 1` | `d3_FreeObjectAnimation` `d3_AnimateCameraToStoredTransform` `sv_ResetSelectionState` | `0x0053346f` |
+| 19 | Inside a room | right-click | `world_input && !nested_loop && camera_off_home` | Inside a room | The camera was moved away from its stored spot, so the first right click only flies it back; the room stays open. |  | `d3_AnimateCameraToStoredTransform` `sv_ResetSelectionState` | `0x00533526` |
+| 20 | Inside a room | right-click | `world_input` | Building overview | The player steps back from the room to the building overview. The room view is closed and the camera returns to its stored transform. | `close_levels = 1` | `d2_DispatchTutorialEvent` `sv_ResetSelectionState` `d3_AnimateCameraToStoredTransform` | `0x00533672` |
+| 21 | Building overview | right-click | `world_input && something_selected` | Building overview | Something is selected, so the right click only clears the selection. |  | `sv_ResetSelectionState` `io_ClearInputButtonFlags` | `0x00533342` |
+| 22 | Building overview | right-click | `world_input && !tutorial_allows` | Building overview | The tutorial does not allow leaving the building now. The click is swallowed. |  | `d2_DispatchTutorialEvent` `io_ClearMouseAndKeyState` | `0x00533390` |
+| 23 | Building overview | right-click | `world_input && nested_loop` | Town view | A nested frame loop is open, so the click ends one loop level and the interior closes. When d2_CameraUiFrameLoopDepth has reached the level below, the camera also starts flying back to its stored spot. | `close_levels = 1` | `d3_FreeObjectAnimation` `d3_AnimateCameraToStoredTransform` `sv_ResetSelectionState` | `0x0053346f` |
+| 24 | Building overview | right-click | `world_input && camera_off_home` | Building overview | The camera was moved away from its stored spot, so the first right click only flies it back; the building stays open. |  | `d3_AnimateCameraToStoredTransform` `sv_ResetSelectionState` | `0x00533526` |
+| 25 | Building overview | right-click | `world_input` | Town view | The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on the stored transform. | `close_levels = 1` | `sv_ResetSelectionState` | `0x0053365b` |
+| 26 | Town view | right-click | `world_input` | Town view | In the town a right click plays the click sound when something was selected and clears the selection. |  | `sb_PlayVoice` `sv_ResetSelectionState` | `0x005330e9` |
 
 ## Events
 
@@ -102,6 +110,8 @@ stateDiagram-v2
 | `tutorial_allows` | input | bool | 1 |  | d2_DispatchTutorialEvent did not return 0 for the leave event (0x1a room, 0x1c building). |
 | `modal_confirm` | output | bool | 0 |  | d2_UiActionModalActive: 1 asks the popup's own handler to treat the input as its confirmation. |
 | `close_levels` | output | int | 0 |  | Value written to d2_DialogCloseRequested: how many nested frame loops should end. |
+| `nested_loop` | input | bool | 0 |  | main_FrameLoopDepth is greater than main_BaseFrameLoopDepth: a frame loop runs nested inside the base loop of this view. |
+| `camera_off_home` | input | bool | 0 |  | The camera position (+0x4c) or rotation (+0x84) differs from the stored transform d3_SavedCameraPos / d3_CameraTargetRotation by more than 0.1 on some axis (CompareVector3WithinTolerance). |
 
 ## Sources
 
@@ -112,7 +122,7 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL 0x00533090 (1798 bytes) is SIZE_MISMATCH in all three editions. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.
-- Not verified instruction by instruction: the camera branch between 0x005333a0 and 0x005334d0 (comparing camera position and rotation with the stored transform within 0.1, freeing a running camera animation, and the choice between closing one loop level and starting the fly back). The model reduces it to 'leave one level'.
+- Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when position or rotation differ from the stored transform by more than 0.1, the camera only flies back. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.
 - Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).
 - After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.
 - The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD.

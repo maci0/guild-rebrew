@@ -99,13 +99,6 @@ stateDiagram-v2
 | `ai_MeisterTrade` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
 | `ai_MeisterTradeAllgemein` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0048b220` | [`ai_MeisterTradeAllgemein.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_MeisterTrade.c leaves the unload step after the first store path (goto next_auto). Natively all three store paths fall through to the leftover check at 0x48a71b.
-- The third store loop of ai_MeisterTrade.c tests other conditions than the native code at 0x48a4ec to 0x48a529.
-
 ## Notes
 
 - Read from GOLDTL 0x48a218 to 0x48a835 (ai_MeisterTrade). ai_MeisterTradeAllgemein holds the same block at 0x48b7e1 to 0x48be07 with the same branch layout; its lane search, capacity and sale calls were matched by the filtered skeleton, not instruction by instruction.

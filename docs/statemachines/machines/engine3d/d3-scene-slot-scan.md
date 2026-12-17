@@ -79,5 +79,5 @@ stateDiagram-v2
 ## Notes
 
 - Slot record: 0x38 bytes with floats a to e at +0x18 to +0x28. The table pointer is at object +0x1e8 and the kind at +0x218.
-- What the slots are (they match the seven sub records that d3_WriteSceneNodeTree writes for kinds 5 to 8) and who asks this question was not traced. The names shaped and strength in the docs describe the tests, not known field names.
+- The slot table at object +0x1e8 is the same data pointer whose seven 0x38 byte sub records d3_WriteSceneNodeTree writes for kinds 5 to 8, so fields a to e are the writer's vector c and the words at +0x24 and +0x28. Their meaning is not named anywhere in the sources read, so shaped and strength still only describe the tests. d3_HasAnySceneObjectSlot (0x004463b0) has no call reference and its address is not stored anywhere in the GOLDTL image, so nothing in GOLDTL asks this question.
 - No Gold or GOLDDETL address is annotated for these functions.

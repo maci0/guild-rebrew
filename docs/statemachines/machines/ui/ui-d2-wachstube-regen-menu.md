@@ -48,7 +48,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `exit` | main_RunFrameLoop returns 0 | The frame loop ends (the player leaves the room or a close was requested). |
-| `click-any` | Click either hotspot | The player clicks the room object or contact point either hotspot. |
+| `click-any` | Click either hotspot | The player clicks either hotspot: the target board object ob_ZIELSCHEIBE or the contact point contact_NACHT. |
 | `returned` | Nested handler returns | The dialog opened from a hotspot has closed. |
 
 ## Variables
@@ -66,4 +66,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The two hotspot names are referenced only through the externs s_6aa3b0 and s_6ab2a0; their text was not read.
+- The two hotspot names are the scene object names "ob_ZIELSCHEIBE" (target board, 0x6aa3b0, pushed at 0x005ae63c) and "contact_NACHT" (0x6ab2a0, pushed at 0x005ae64f), passed to RegisterStatusText with the text pointers in g_14abc2c and g_14abc30.

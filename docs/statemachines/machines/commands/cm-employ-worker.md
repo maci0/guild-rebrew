@@ -56,7 +56,7 @@ stateDiagram-v2
 | Tool object 0x154 allocated |  | normal | The job needs a tool the worker does not have. It gets one and is shown holding it. |  |
 | Held tool object removed |  | normal | The job needs no tool but the worker still holds one from an earlier job. It is taken away. |  |
 | Tool unchanged |  | normal | The worker's tool situation already fits the job. |  |
-| Worker attached, status 1 |  | normal | The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4. |  |
+| Worker attached, status 1 |  | normal | The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4 (the stored Meisterbrief settings, bit 0 of which is character-script-flag). |  |
 | No citizen, returns 2 |  | normal | No townsman could be created for the job. Hiring fails. Status 2 with result kind 1. |  |
 | Rejected, returns 1 |  | normal | The employer building or the home does not exist. Nobody is hired. |  |
 

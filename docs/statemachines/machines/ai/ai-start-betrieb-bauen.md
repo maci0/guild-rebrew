@@ -93,7 +93,7 @@ stateDiagram-v2
 | 11 | Workshop to enlarge? | automatic | `upgrade_found` | Rejected (returns 0) | The enlargement is too expensive. The scan stops at this first candidate. | returns `0` |  | `0x00498670` |
 | 12 | Workshop to enlarge? | automatic |  | May the actor open another workshop? | No workshop can be enlarged, so the actor thinks about a new one. |  |  | `0x00498670` |
 | 13 | May the actor open another workshop? | automatic | `no_build \|\| count > 3` | Rejected (returns 0) | The actor is barred from building or already runs four workshops. | returns `0` |  | `0x00498670` |
-| 14 | May the actor open another workshop? | automatic | `slot7_next` | Site for a new workshop? | A guild slot 7 workshop qualified for the next level. For that trade the next type is built as a new building. |  |  | `0x00498670` |
+| 14 | May the actor open another workshop? | automatic | `slot7_next` | Site for a new workshop? | A guild slot 7 (church) workshop qualified for the next level. For that trade the next type is built as a new building. |  |  | `0x00498670` |
 | 15 | May the actor open another workshop? | automatic | `ones > 0 && (ones > 2 + kind5 \|\| !tick_match)` | Rejected (returns 0) | With level 1 workshops still around the actor waits: at most 2 of them (3 for kind 5), and the plan is considered only on one tick in eight. | returns `0` |  | `0x00498670` |
 | 16 | May the actor open another workshop? | automatic | `job_type == 0` | Rejected (returns 0) | The actor's profession has no workshop type. | returns `0` | `gm_JobToBuildingType` | `0x00498670` |
 | 17 | May the actor open another workshop? | automatic |  | Site for a new workshop? | The workshop type of the actor's profession is chosen. |  |  | `0x00498670` |
@@ -126,9 +126,9 @@ stateDiagram-v2
 | `has_workshops` | input | bool | 1 |  | The sum of prototype levels over the actor's buildings whose category maps to guild slots 1..15 is not 0. |
 | `home_lags` | input | bool | 0 |  | No home, or home type not 7 and (home level - level of type 4 + 1) / workshop level sum < 0.33. |
 | `home_ret` | input | int | 17 |  | Return value of ai_StartWohnsitzBauen(0x13, actor, 0, ...). |
-| `upgrade_found` | input | bool | 0 |  | An owned workshop, not burning or under construction, below its level limit, outside guild slot 7, whose level is below half the actor's skill value (rounded up) for its guild slot. |
+| `upgrade_found` | input | bool | 0 |  | An owned workshop, not burning or under construction, below its level limit, outside guild slot 7 (church), whose level is below half the actor's skill value (rounded up) for its guild slot. |
 | `up_price` | input | int | 8000 |  | 0.3 * gm_GetTypeProductValue(workshop type + 1). |
-| `slot7_next` | input | bool | 0 |  | A guild slot 7 workshop passed the same skill test. Its next type becomes the type of a new building. |
+| `slot7_next` | input | bool | 0 |  | A guild slot 7 (church) workshop passed the same skill test. Its next type becomes the type of a new building. |
 | `no_build` | input | bool | 0 |  | Flag 0x1000000 at actor+0x1c8 is set. |
 | `count` | input | int | 1 | 0..10 | Number of the actor's guild-slot buildings. |
 | `ones` | input | int | 0 | 0..10 | Number of those at prototype level 1. |
@@ -155,5 +155,5 @@ stateDiagram-v2
 
 - Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00498670; ai_StartBetriebBauen.c agrees with it.
 - The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).
-- The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Which trade guild slot 7 is was not looked up.
+- The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (gm_hire_wages.c, GOLDTL 0x00507910, RELOC), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche "Church", 21 Dom "Abbey" and 22 Kathedrale "Cathedral" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.
 - The run callback of method 0x13 is outside this slice part.

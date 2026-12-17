@@ -112,12 +112,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunChoosePlayerDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0053d490` | [`d2_RunChoosePlayerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Difference to the C body: at step 5 the native code stores 1 to the result unconditionally (0x0053db08). The byte at 0x6a3440 is compared with 0xff but the loaded a1 value is not used, so the C lines 316 to 325 do not describe the result.
-
 ## Notes
 
 - The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x0053d490.

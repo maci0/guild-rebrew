@@ -125,7 +125,7 @@
     {
       "id": "stocked",
       "label": "Stock and capacity read",
-      "doc": "Every plan and request row knows how much of its good lies in the craft store and the capacity figure from gm_eval_SlotVoll."
+      "doc": "Every plan and request row knows how much of its good lies in the craft store and how many more units of it the store can take (gm_eval_SlotVoll)."
     },
     {
       "id": "incoming-added",
@@ -246,7 +246,7 @@
         "gm_GetBuildingTechEffect"
       ],
       "src": "ai_CollectBuildingGoodsPlan.c:305",
-      "doc": "Running actions of kind 0x14 (categories 8 and 0x0e), 0x15 (category 8) and 0x8c (categories 0x1d and 0x1f) each add (1 + tech effect 0x0b / 100) * flt_7_5 to the allocated amount of their good."
+      "doc": "Running actions of kind 0x14 (categories 8 and 0x0e), 0x15 (category 8) and 0x8c (categories 0x1d and 0x1f) each add (1 + tech effect 0x0b / 100) * 7.5 to the allocated amount of their good."
     },
     {
       "from": "jobs-added",
@@ -271,10 +271,9 @@
   ],
   "notes": [
     "RELOC match, so the C source is the evidence.",
-    "The rows appended for special goods (lines 143, 170, 204) are not checked against the 0x20 row limit that the first loop applies.",
+    "The rows appended for special goods (lines 143, 170, 204) have no row limit, unlike the first loop's 0x20. ai_ProductionGoodsPlans has room for exactly 0x20 rows (GOLDTL 0x0100d0c0..0x0100dbc0); the next global is ai_TradeCartList at 0x0100dbc0. A building whose production list fills all 0x20 rows and also needs a special good that is not in the list would write past the table. Whether any building prototype comes that close depends on the prototype data, which is not in the repository.",
     "Line 84 zeroes plan field +0x44 (unk_44), which ai-meister-trade-sell-quantity refers to.",
-    "What the special goods ids are called in the game was not established here. The 0x1d group is fetched with action kind 0x8c in ai_PlanMasterProduction.",
-    "flt_7_5 is a float constant whose value was not read. Its name suggests 7.5.",
-    "gm_eval_SlotVoll is treated as a capacity figure because its result is stored in the capacity field. Its exact unit was not checked."
+    "Special goods ids, from A_Obj.dat (lpObjektePROT, 0x41 bytes per object, name at +1) and English name text id*2+0x9a8 in Text_E_Objekte.res: 0x1c1 Toad Eye, 0x1c2 Bat's Blood, 0x1c3 Spider's Leg, 0x1c4 Lavender, 0x1c5 Jasmin, 0x1c6 Wild Rose, 0x1c7 Musk, 0x2af Flax, 0x2b0 Vegetable Dye; 0x225 Bone, 0x226 Skull, 0x227 Shroud; 0x293 Willow Wood, 0x294 Hare, 0x295 Rowan Berry. Known uses: the 0x1d group is fetched with action kind 0x8c in ai_PlanMasterProduction, and the first group (0x1c1 to 0x1c7, 0x2af, 0x2b0) is exempt from theft in a burglary (actions/action-einbruch).",
+    "gm_eval_SlotVoll(store, good, 1000000) (RELOC, GOLDTL 0x0050e000, spiel.c:7462) returns how many more units of the good the store can take, at most 1000000: the free room of the slot that already holds the good, otherwise a full slot (gm_GetStorageSlotCapacity) when the store still has a free slot of the good's class, otherwise 0. Store bytes +0x1c and +0x1d are the slot limits: for a store of kind 0x2a +0x1c counts slots for raw goods (object kind 0x17, and 0x25 outside category 2 buildings) and +0x1d slots for the other goods; other stores use +0x1c for all slots. The constant in the job step is 7.5 (GOLDTL 0x00664124, read at 0x00485377) and the tech factor 0.01 (0x00662910)."
   ]
 }

@@ -88,13 +88,6 @@ stateDiagram-v2
 | `cut_UpdateCombatTeamAI` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d7fa0` | [`cut_UpdateCombatTeamAI.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c) |
 | `cut_UpdateCombatTeamOrders` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d4430` | [`cut_UpdateCombatTeamOrders.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- cut_UpdateCombatTeamAI.c:107 sends healthy fighters to the exit and wounded ones into the attack, while native 0x004d8122 to 0x004d81d2 does the opposite.
-- cut_UpdateCombatTeamAI.c:131 stores the attack target in word 5 of the order, native 0x004d8162 stores it in word 4 (slot +0x10), where the battle code reads it.
-
 ## Notes
 
 - The escape order is skipped when d3sm_3D2SuperMap succeeds (0x004d81a7, and 0x004d4579 in cut_UpdateCombatTeamOrders). Success is the normal case, so wounded fighters practically never flee through this code. Native code and C agree here.

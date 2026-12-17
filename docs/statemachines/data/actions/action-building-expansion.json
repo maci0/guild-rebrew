@@ -281,7 +281,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "doc": "Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 1 at +0x1b4. Then he_FreeAction.",
+      "doc": "Both counters are 0: text 0x1bba to the owner, message type 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set (master runs the business, see character-script-flag). Then he_FreeAction.",
       "src": "he_RunBuildingExpansion.c:129"
     }
   ],

@@ -4,13 +4,13 @@ Generated from [`data/runtime/runtime-txt-compile.json`](../../data/runtime/runt
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). Every failure shows a message box and ends the function.
+txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-txt-compile)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 2 (Feature) | 9 | 16 |  |
+| sequence | 2 (Feature) | 9 | 17 |  |
 
 ![Game text compile at start](../../svg/runtime/runtime-txt-compile.svg)
 
@@ -30,7 +30,7 @@ stateDiagram-v2
     s1 --> s8: [fail_at == 1]
     s1 --> s2
     s2 --> s8: [fail_at == 2]
-    s2 --> s8: [fail_at == 3]
+    s2 --> s3: [fail_at == 3]
     s2 --> s3
     s3 --> s8: [fail_at == 4]
     s3 --> s8: [fail_at == 5]
@@ -42,6 +42,7 @@ stateDiagram-v2
     s5 --> s6
     s6 --> s8: [write_header && fail_at == 9]
     s6 --> s7
+    s3 --> s8: [fail_at == 10]
     s7 --> [*]
     s8 --> [*]
 ```
@@ -68,10 +69,10 @@ stateDiagram-v2
 | 1 | Allocate the entry table | automatic | `fail_at == 1` | Compile failed | The allocator has no memory for the entry table. | `box = 1` | `MessageBoxA` | `0x0042bfd3` |
 | 2 | Allocate the entry table | automatic |  | Read the definition file | The table exists and the definition file is opened. |  |  | `0x0042c0d8` |
 | 3 | Read the definition file | automatic | `fail_at == 2` | Compile failed | The definition file is missing, for example after a broken install. | `box = 2` | `MessageBoxA` `m_FreeTracked` | `0x0042c19c` |
-| 4 | Read the definition file | automatic | `fail_at == 3` | Compile failed | The definition file holds more #define lines than the fixed table takes. | `box = 3` | `MessageBoxA` | `0x0042c468` |
+| 4 | Read the definition file | automatic | `fail_at == 3` | Parse the text source files | The definition file holds more than 0x60 #define lines. The box is shown after the line was already stored, and the scan goes on (0x0042c479); the run does not end here. | `box = 3` | `MessageBoxA` | `0x0042c473` |
 | 5 | Read the definition file | automatic |  | Parse the text source files | The directives #outputpath (0x0042c1fd), #headerfile (0x0042c24e), #include (0x0042c2a3, at most 0x80 files) and #define (0x0042c40d) were collected. |  |  | `0x0042c2a3` |
 | 6 | Parse the text source files | automatic | `fail_at == 4` | Compile failed | An included text file cannot be opened. | `box = 4` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d115` |
-| 7 | Parse the text source files | automatic | `fail_at == 5` | Compile failed | A text file breaks the syntax: a plain syntax error, a line that is too long, an unbalanced comment, a missing ';', too many labels ("Zuviele Label! Zeile:%i") or a string that is too long. The box names file and line. | `box = 5` | `sprintf` `MessageBoxA` | `0x0042d160` |
+| 7 | Parse the text source files | automatic | `fail_at == 5` | Compile failed | A text line ends without ';' (0x0042d177) or a text has too many labels ("Zuviele Label! Zeile:%i", 0x0042d1d7). The box names file and line. Other syntax boxes (plain syntax error, line too long, missing /* or */) are shown with the caption "Error in textfile" and parsing continues with the next line. | `box = 5` | `sprintf` `MessageBoxA` | `0x0042d160` |
 | 8 | Parse the text source files | automatic | `fail_at == 6` | Compile failed | More than 0x4800 text entries were found. | `box = 6` | `MessageBoxA` | `0x0042d30f` |
 | 9 | Parse the text source files | automatic |  | Build the text bank | All files were parsed without error. |  |  | `0x0042ccfa` |
 | 10 | Build the text bank | automatic | `fail_at == 7` | Compile failed | The allocator has no memory for the text bank. | `box = 7` | `MessageBoxA` | `0x0042d355` |
@@ -80,6 +81,7 @@ stateDiagram-v2
 | 13 | Write the .res file | automatic |  | Write the header file | The file was written and the text "txt_OpenText(): %s compiled!" formatted. |  | `sprintf` | `0x0042d039` |
 | 14 | Write the header file | automatic | `write_header && fail_at == 9` | Compile failed | The header file was asked for and cannot be written. | `box = 9` | `MessageBoxA` | `0x0042d0d6` |
 | 15 | Write the header file | automatic |  | Texts loaded | The label count is stored (0x0042d53c) and the ready flag set to 1 (0x0042d548). | `loaded = 1` |  | `0x0042d548` |
+| 16 | Parse the text source files | automatic | `fail_at == 10` | Compile failed | A text grows past 0xfff bytes. The message "String too long in file %s in line %i" is only formatted, no box is shown; the text buffer is freed and the function returns 0. |  |  | `0x0042d247` |
 
 ## Events
 
@@ -91,7 +93,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `fail_at` | input | int | 0 | 0 = none, 1 = work buffer allocation, 2 = definition file open, 3 = too many #define lines, 4 = text file open, 5 = syntax error in a text file, 6 = too many text entries, 7 = text bank allocation, 8 = .res file write, 9 = header file write | Which step fails in this run. |
+| `fail_at` | input | int | 0 | 0 = none, 1 = work buffer allocation, 2 = definition file open, 3 = too many #define lines, 4 = text file open, 5 = syntax error in a text file, 6 = too many text entries, 7 = text bank allocation, 8 = .res file write, 9 = header file write, 10 = string longer than 0xfff bytes | Which step fails in this run. |
 | `write_header` | input | bool | 0 |  | Second argument. The engine start passes 0, so no header file is written. |
 | `loaded` | output | bool | 0 |  | The text bank is in memory and the text system is marked ready. |
 | `box` | output | int | 0 | 0 = none, 1 = Konnte speicher nicht reservieren! (could not reserve memory), 2 = Could not open Textfiledefinition!, 3 = To many defines!, 4 = Could not open TextFile: '%s' !, 5 = Syntax error in file %s in line %i (and variants), 6 = Zuviele Textenums! (too many text enums), 7 = Memory could not be allocated!, 8 = Could not write ResourceFile!, 9 = Could not write HeaderFile! | Message box shown. |
@@ -111,6 +113,6 @@ stateDiagram-v2
 
 - txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.
 - Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.
-- The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile" or "txt_OpenText". The return value on failure was not traced for each path.
+- The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile", "txt_OpenText" or "txt_openText". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three "String too long" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (lines 242, 264, 356, 362, 374, 379) and native code agree that the define limit and several syntax boxes do not end the run.
 - The output directory strings are "%s\resources\textbin_%s\" and "\project\DieGilde\gfx\textbin\" (0x0042c130, 0x0042c15a).
-- GOLD: the same compiler is txt_CompileTextResources at 0x0042cbc0 (SIZE_MISMATCH). It was not compared instruction by instruction with the GOLDTL function. GOLDDETL has txt_OpenText at 0x00425eb0.
+- GOLD txt_CompileTextResources (0x0042cbc0, SIZE_MISMATCH) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff.

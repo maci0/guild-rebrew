@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "History mission menu of the GOLD edition (form Menu\\CHOOSEHISTORY). A radio group holds the free game entry and five missions, plus a sixth entry when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.",
+  "summary": "History mission menu of the GOLD edition (form Menu\\CHOOSEHISTORY). Under the heading \"Your Assignments\" (text 0x1ac5) a radio group holds \"Free Game\" and five assignment levels from \"Very Easy Assignments\" to \"Very Hard Assignments\" (texts 0x1ac7 to 0x1acc), plus \"Multiplayer Assignments\" (0x1acd) when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.",
   "sources": [
     {
       "function": "d2_RunChooseMissionDialogGold",
@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_PlayerCount > 1: the entry for mission index 5 exists."
+      "doc": "gm_PlayerCount > 1: the entry for index 5, \"Multiplayer Assignments\", exists."
     },
     {
       "name": "mission_slot",
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Mission entry under the cursor, 0 to 5.",
+      "doc": "Assignment entry under the cursor, 0 to 5: 0 Very Easy, 1 Easy, 2 Medium, 3 Hard, 4 Very Hard, 5 Multiplayer Assignments.",
       "min": 0,
       "max": 5
     },
@@ -80,7 +80,7 @@
     {
       "id": "pick-mission",
       "label": "Button action 0 on a mission entry",
-      "doc": "The player accepts with one of the mission entries selected."
+      "doc": "The player accepts with one of the assignment level entries selected."
     },
     {
       "id": "frame",
@@ -194,7 +194,7 @@
   ],
   "notes": [
     "GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).",
-    "The back entry (text 0x7e) is added to the radio group. Its button action is expected to be 1, which the code treats as cancel; the form file was not read.",
+    "The back entry is text 0x7e \"%in[Back]\", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText.c:554-556), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup.c:136), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. Both functions are SIZE_MISMATCH, so this rests on their C bodies; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.",
     "If button action 0 arrives on a control that matches none of the seven ids, the else branch at line 80 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex."
   ]
 }

@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3_TransformBoundsCorners` `d3_TestBoxAgainstFrustum` | `d3_UpdateFrustumCellVisibility.c:40` |
 | 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3_UpdateFrustumCellVisibility.c:36` |
-| 2 | Frustum result? | automatic | `bit6` | Idle | All objects of this part of the scene are marked for this frame without looking at the smaller cells. The tick argument is written to +0xb0 of the model data of every object linked to the cell. | `stamped++` |  | `d3_UpdateFrustumCellVisibility.c:44` |
+| 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3_UpdateFrustumCellVisibility.c:44` |
 | 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3_UpdateFrustumCellVisibility` | `d3_UpdateFrustumCellVisibility.c:51` |
 | 4 | Frustum result? | automatic |  | Idle | Result 0: nothing to do for this cell. |  |  | `d3_UpdateFrustumCellVisibility.c:48` |
 
@@ -68,5 +68,5 @@ stateDiagram-v2
 ## Notes
 
 - main_RunFrameLoop calls it with d3_SceneCellTree, the active camera and d3_CurrentTick.
-- d3_UpdateFloorVisibility treats bit 0x40 of the same test as not visible, so the stamp most likely records the tick at which an object was culled. The reader of +0xb0 is not covered by this machine and was not checked.
+- The stamp is read by d3_UpdateSceneObjectLodAndBounds (GOLDTL 0x00438450, SIZE_MISMATCH, read natively): when +0xb0 of the model data equals d3_CurrentTick (compare at 0x004384dd) it ORs 0x40 into the object's frustum result byte +0x163d and returns it without running the object's own frustum test. d3_UpdateFloorVisibility likewise treats bit 0x40 of the same test as not visible, so the stamp marks objects of a cell that is entirely outside the view.
 - GOLD 0x00458640 and GOLDDETL 0x0044a830 are RELOC twins.

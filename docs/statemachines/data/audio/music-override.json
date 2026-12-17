@@ -198,7 +198,7 @@
   "notes": [
     "msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.",
     "msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.",
-    "msx_StartMusicIfAllowed (d2.v1) also calls msx_OverrideMusicTrack. Its condition was not read.",
+    "msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene and cut_RunPleiteCutscene.",
     "The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack."
   ]
 }

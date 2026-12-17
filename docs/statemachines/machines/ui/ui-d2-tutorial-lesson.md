@@ -190,7 +190,7 @@ stateDiagram-v2
 | `input_is_timer` | input | bool | 0 |  | Lesson field +0x40 is 3: the lesson completes by time, not by a player input. |
 | `cue_clicked` | input | bool | 0 |  | 1 when the player clicked the continue button of the current cue box. |
 | `has_next` | input | bool | 1 |  | Lesson field +0x70 points to another lesson. |
-| `next_state` | input | int | 11 | 10 = countdown, 11 = linger | Lesson field +0x48: state entered when the lesson's simple input arrives or its timer runs out. The lesson tables are data and were not read; 10 and 11 are the values the code handles naturally. |
+| `next_state` | input | int | 11 | 10 = countdown, 11 = linger | Lesson field +0x48: state entered when the lesson's simple input arrives or its timer runs out. The records built by the tutorial init functions use 10 or 11 for every lesson that is not kind 2, so the next-choice states cover all built lessons. |
 | `resume` | internal | int | 1 |  | d2_TutorialState[1]: the state to return to after the page popup closes. |
 | `mode` | output | int | 0 |  | d2_TutorialState[0xf]: 0 plain lesson, 1 kind 2 lesson waiting for the first input, 2 cue boxes running, 3 cue boxes finished. |
 | `cue_index` | internal | int | 0 |  | d2_TutorialState[0x10]: index of the cue box on screen. |
@@ -215,10 +215,11 @@ stateDiagram-v2
 
 - [Tutorial chapter 1 focus lesson filter](ui-d2-tutorial-ch1-focus-filter.md): Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.
 - [Tutorial chapter 2 visit lesson filter](ui-d2-tutorial-ch2-visit-filter.md): Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.
-- [Tutorial chapter 4 building action lesson filter](ui-d2-tutorial-ch4-action-filter.md): Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, start one of a few listed actions there and close the panel. A flag remembers that the action was started.
+- [Tutorial chapter 4 building action lesson filter](ui-d2-tutorial-ch4-action-filter.md): Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers that the upgrade was bought.
 - [Tutorial completion countdown gauge](ui-d2-tutorial-progress-gauge.md): Shows a shrinking gauge while a finished lesson counts down before the next one starts. It exists only in lesson state 10.
 - [Tutorial cue box placement](ui-d2-tutorial-cue-form.md): Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side and rebuilt when the side changes. Past the last cue the form is destroyed.
 - [Tutorial hint box blink](ui-d2-tutorial-hint-blink.md): While a lesson waits for the player in state 4, a small hint box appears after the lesson's hint delay and disappears again after 0x238 ticks. Leaving state 4 hides it.
+- [Tutorial lesson sub-step counter](ui-d2-tutorial-substep.md): d2_TutorialState[14] (+0x38) counts how far the player got inside one tutorial lesson that needs several clicks. d2_StepTutorialStateMachine sets it to 0 when a lesson page is shown; the chapter 3 lesson filters raise it as the player opens the right panel, presses the right button and finally places or buys the right building. d2_GetTutSubStepIndex and d2_GetTutCh5SubStep read it so the cue arrows point at the next control.
 - [Tutorial pointer arrow animation](ui-d2-tutorial-arrow.md): Moves the arrow image that shows the player where to click during an interactive lesson. The arrow rests at a start point, glides along a cubic Bezier path to the target, rests there and jumps back. A lesson callback can pick which path is used.
 
 ## Notes
@@ -227,8 +228,8 @@ stateDiagram-v2
 - Simplification: when the page popup loses focus the native code copies state[1] to state[0] at 0x0057e12e and runs the switch for that state in the same call. The model stops at the restored state.
 - Simplification: can_run folds three native tests (d2_TutorialPaused at 0x0057e155, d3_CameraAnimating and d2_InsideBuildingActive at 0x0057e166). State 1 also waits for d3_ActiveCameraAnimation to be 0.
 - d2_ShowTutorialPage returning nonzero in state 1 makes the step return -4 without a state change. Not modelled.
-- Lesson records are data that was not read. Field meanings come from how the code uses them. next_state values other than 10 and 11 are possible in data.
+- Lesson records are not loaded from files: d2_InitTutorialMainIntro, the five chapter builders in d2_TutorialChapterInitFns (GOLDTL 0x006a81f0: 0x00580e20, 0x005816f0, 0x00581e20, 0x00583330, 0x00583760) and d2_InitTutorialMainOutro allocate and fill them (45 records). Every kind 0, 1, 3, 4 and 5 record sets +0x48 to 10 or 11; only kind 2 records use 9 (nine of them, all with a lesson filter at +0x3c or handled by the kind 2 branch). Field meanings still come from how the code uses them; the d2_CreateTutorialChapter3 body is NEAR_MATCHING.
 - The lesson filters at lesson +0x3c return 1 (handled), 3 (not for this lesson) or the value of the lesson logic. d2_DispatchTutorialEvent returns 0 while the game clock is paused, which makes callers discard the click.
-- Whether anything calls d2_ShutdownTutorial after the last lesson was not traced.
+- d2_ShutdownTutorial (GOLDTL 0x00580c20) has two callers: d2_StartTutorial when building the records fails (0x00580ac6), and main_RunGameLoop at 0x00544738 when the game loop ends and gm_ClientModeFlags bit 0x80 is set. Nothing calls it after the last lesson, so the tutorial data stays allocated until the game session ends.
 - State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.
 - No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv.

@@ -1,0 +1,147 @@
+{
+  "id": "d3sm-scene-supermap",
+  "title": "Scene path supermap on demand",
+  "level": 3,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4. A scene whose universe is not loaded is selected and initialised for the build and released again afterwards. A map built for the active scene other than the main universe is copied to the character path grid with ch_BackupGrid.",
+  "stateVar": "*(int*) (scene + 0xb0)",
+  "sources": [
+    {
+      "function": "d3sm_GetSceneSuperMap",
+      "file": "src/Develop/Units/d3/d3sm_supermaps.c",
+      "module": "GOLDTL",
+      "va": "0x004026f0",
+      "basis": "source"
+    },
+    {
+      "function": "d3sm_GetObjectSuperMap",
+      "file": "src/Develop/Units/d3/d3sm_supermaps.c",
+      "module": "GOLDTL",
+      "va": "0x00402610",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "unloaded",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The scene's loaded byte +0x3d5 is 0 and its universe flags (d3_UniverseStateFlags for the active scene, scene+0x3d8 otherwise) are nonzero, so the universe must be initialised before the floor can be read."
+    },
+    {
+      "name": "active_sub",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The scene is the active scene and not the main universe d3_Universes, for example a building interior."
+    },
+    {
+      "name": "built",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_CreateMap returned a map."
+    },
+    {
+      "name": "map",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "scene+0xb0 holds a supermap."
+    }
+  ],
+  "events": [
+    {
+      "id": "get",
+      "label": "d3sm_GetSceneSuperMap(scene)",
+      "doc": "Path finding or placement code asks for the path map of a scene (or of the scene an object belongs to)."
+    },
+    {
+      "id": "clear",
+      "label": "d3_ClearAllSceneContexts()",
+      "doc": "All scene contexts are cleared and their supermaps freed."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No map",
+      "doc": "The scene has no path supermap yet."
+    },
+    {
+      "id": "ready",
+      "label": "Map built",
+      "doc": "The scene's path supermap exists and is returned directly."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "ready",
+      "event": "get",
+      "guard": "unloaded && built",
+      "actions": [
+        "map = 1"
+      ],
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_InitUniverse",
+        "d3sm_CreateMap",
+        "ch_BackupGrid",
+        "d3_DeinitUniverse"
+      ],
+      "doc": "The scene's universe is loaded temporarily (flags with bit 0x2 cleared), the map is built from its floor, copied to the path grid when the scene is an active sub-scene, and the universe is released and the previous context selected again.",
+      "src": "d3sm_supermaps.c:70"
+    },
+    {
+      "from": "none",
+      "to": "ready",
+      "event": "get",
+      "guard": "!unloaded && built",
+      "actions": [
+        "map = 1"
+      ],
+      "calls": [
+        "d3sm_CreateMap",
+        "ch_BackupGrid"
+      ],
+      "doc": "The universe is already loaded: the map is built from the current floor and, for an active sub-scene, copied to the path grid.",
+      "src": "d3sm_supermaps.c:75"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "get",
+      "guard": "!built",
+      "doc": "d3sm_CreateMap failed; 0 is stored and returned, so the next call tries again.",
+      "src": "d3sm_supermaps.c:76"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "get",
+      "doc": "The stored map is returned without work.",
+      "src": "d3sm_supermaps.c:65"
+    },
+    {
+      "from": "ready",
+      "to": "none",
+      "event": "clear",
+      "actions": [
+        "map = 0"
+      ],
+      "doc": "Clearing the scene contexts frees every stored supermap with d3sm_Destroy and zeroes the pointer.",
+      "src": "0x0050d527"
+    }
+  ],
+  "notes": [
+    "d3sm_GetObjectSuperMap is the same logic for the scene at obj+0x88 (d3sm_supermaps.c:15 to 50).",
+    "gm_LoadCityMap writes scene+0xb0 directly after loading a city, with resolution 0x100 (0x80 for a floor of kind 0x40), so the city map does not go through this lazy path.",
+    "The free in Gold d3_ClearAllSceneContexts (0x0050d490) was read from native code only: it walks 0x00fd7c50 in steps of 0x3e0 up to 0x00fe7450, which is scene+0xb0 of every context since d3_Universes is at 0x00fd7ba0, and calls d3sm_Destroy at 0x0050d527."
+  ],
+  "findings": []
+}

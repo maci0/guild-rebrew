@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 558" width="592" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-special-mission-dialog" data-body="0 74 592 484">
-<title id="t">Special mission dialog</title><desc id="d">Modal text dialog for a special mission. It shows text 0x1b99 and one button (text 0x7d) and closes on a right click or when d2_DialogButtonAction is 2.</desc>
+<title id="t">Special mission dialog</title><desc id="d">Modal text dialog for a special mission. It shows text 0x1b99 'Continue without assignment' and one button, text 0x7d 'Continue' (both read from the game's text data) and closes on a right click or when d2_DialogButtonAction is 2.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

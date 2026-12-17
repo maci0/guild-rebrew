@@ -52,6 +52,22 @@ function prune(dir: string, keep: Set<string>, ext: string): void {
   }
 }
 
+// C lines move when the source is edited. A reference past the end of its file is certainly stale.
+function staleRefs(machines: Machine[]): string[] {
+  const length = new Map<string, number>();
+  for (const file of scan(ROOT).all) {
+    const base = file.split("/").pop() as string;
+    length.set(base, Math.max(length.get(base) ?? 0, readFileSync(join(ROOT, file), "utf8").split("\n").length));
+  }
+  return machines.flatMap((m) =>
+    m.transitions.flatMap((t) => {
+      const ref = /^([\w.]+\.c):(\d+)/.exec(t.src ?? "");
+      const lines = ref && length.get(ref[1]);
+      return lines && Number(ref[2]) > lines ? [`${m.id}: ${t.src} is past the end of the file`] : [];
+    }),
+  );
+}
+
 export async function main(cmd: string | undefined, args: string[]): Promise<void> {
   if (cmd !== "build" && cmd !== "check") {
     console.error("usage: cli.ts scan | validate [slice] | build [--site-only] | check");
@@ -67,11 +83,12 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
   errors.push(...report.errors);
   for (const e of errors) console.error(e);
   console.log(
-    `${machines.length} machines, ${report.ruled}/${report.candidates} candidates ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
+    `${machines.length} machines, ${report.ruled}/${report.candidates} files ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
   );
   if (cmd === "check") {
+    for (const w of staleRefs(machines)) console.error(`warning: ${w}`);
     for (const f of report.files) if (f.verdict === "unruled") console.error(`unruled: ${f.file}`);
-    const failed = errors.length > 0 || report.ruled !== report.candidates;
+    const failed = errors.length > 0 || report.files.some((f) => f.verdict === "unruled" && (f.signals || f.slice === "native"));
     process.exit(failed ? 1 : 0);
   }
   if (errors.length && !args.includes("--allow-errors")) process.exit(1);

@@ -92,7 +92,7 @@ stateDiagram-v2
 | `clicked` | input | bool | 1 |  | io_LeftButtonClicked, no camera animation running, cursor inside the viewport, no window or scene dialog under it. |
 | `enter_pending` | input | bool | 0 |  | d2_InsideBuildingActive (0x7e2700) is set and the entered building's entrance object was found in the scene. |
 | `target` | input | int | 2 | 0 = nothing, 1 = camera spot, 2 = character, 3 = Gebaeude, 4 = Objekt, 5 = door or gate | What sv_UpdateSceneHover found. |
-| `controllable` | input | bool | 1 |  | gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c person with bit 1 at +0x1b4. |
+| `controllable` | input | bool | 1 |  | gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c assistant with bit 0 of +0x1b4 set (idling) (see character-script-flag). |
 | `guard_flag` | input | bool | 0 |  | sv_SelectionGuardFlag (0x7746f4). |
 | `selected_persons` | output | int | 0 |  | sv_SelectedPersonCount (0x7746f0). |
 
@@ -110,5 +110,5 @@ stateDiagram-v2
 - sv_ClearObjectSelection clears d2_SelectedPerson, the selected flag of all 0x300 entity slots and sv_SelectedPersonCount.
 - The purpose of sv_SelectionGuardFlag is not visible in this function.
 - Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
-- GoldDETL 0x518f50 and Gold 0x52aea0 have the same size (1069 bytes) and were not compared.
+- With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
 - The building-entry path (d2_InsideBuildingActive with d2_EnteredBuildingEntity, d2_EnteredBuildingObjekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.

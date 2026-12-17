@@ -46,13 +46,6 @@
       }
     },
     {
-      "name": "sent",
-      "role": "input",
-      "type": "bool",
-      "init": 1,
-      "doc": "The selected send routine returned nonzero."
-    },
-    {
       "name": "msg",
       "role": "output",
       "type": "int",
@@ -89,17 +82,17 @@
     {
       "id": "haunting",
       "label": "Heimsuchung sent",
-      "doc": "Ghosts are sent to haunt the building."
+      "doc": "Ghosts are sent to haunt the building. Action message 0x88 (byte +0x36 = 2) aimed at the building."
     },
     {
       "id": "fog",
       "label": "Necromancer fog sent",
-      "doc": "A necromancer's fog is laid on the building."
+      "doc": "A necromancer's fog is laid on the building. Action message 0x90 aimed at the building."
     },
     {
       "id": "decay",
       "label": "Hauch des Verfalls sent",
-      "doc": "The breath of decay is sent to the building."
+      "doc": "The breath of decay is sent to the building. Action message 0x89 aimed at the building."
     },
     {
       "id": "death-pact",
@@ -124,13 +117,14 @@
       "from": "*",
       "to": "haunting",
       "event": "run",
-      "guard": "power == 0 && sent",
+      "guard": "power == 0",
       "actions": [
         "ret = 0x3d",
-        "msg = 0"
+        "msg = 0x88"
       ],
       "calls": [
-        "ai_SendHeimsuchung"
+        "ai_SendHeimsuchung",
+        "cm_SendCopyEntityData"
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner sends a haunting.",
@@ -140,13 +134,14 @@
       "from": "*",
       "to": "fog",
       "event": "run",
-      "guard": "power == 1 && sent",
+      "guard": "power == 1",
       "actions": [
         "ret = 0x3d",
-        "msg = 0"
+        "msg = 0x90"
       ],
       "calls": [
-        "ai_SendNecromancerFog"
+        "ai_SendNecromancerFog",
+        "cm_SendCopyEntityData"
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner calls the fog.",
@@ -156,13 +151,14 @@
       "from": "*",
       "to": "decay",
       "event": "run",
-      "guard": "power == 2 && sent",
+      "guard": "power == 2",
       "actions": [
         "ret = 0x3d",
-        "msg = 0"
+        "msg = 0x89"
       ],
       "calls": [
-        "ai_SendHauchDesVerfalls"
+        "ai_SendHauchDesVerfalls",
+        "cm_SendCopyEntityData"
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner lets the building decay.",
@@ -184,21 +180,10 @@
       "returns": "0x3d",
       "doc": "The graveyard owner seals a death pact. This path cannot fail.",
       "src": "ai_RunGraveyardOwner.c:33"
-    },
-    {
-      "from": "*",
-      "to": "rejected",
-      "event": "run",
-      "actions": [
-        "ret = 0"
-      ],
-      "returns": "0",
-      "doc": "The dark power does not strike, because the routine that should send it refused. Nothing happens to the building.",
-      "src": "ai_RunGraveyardOwner.c:27"
     }
   ],
   "notes": [
-    "The return values of the three send routines are passed through unchanged; they are assumed to be 0x3d or 0 like ai_RunDeathPact. They are not covered by this machine.",
+    "ai_SendHeimsuchung, ai_SendNecromancerFog and ai_SendHauchDesVerfalls (GOLDTL 0x0048f660, 0x0048f850, 0x0048fa60, all RELOC) have no branch: each sends one action message (kinds 0x88, 0x90, 0x89) with cm_SendCopyEntityData and returns 0x3d. A resolved building with power 0 to 3 therefore always returns 0x3d.",
     "ai_RunDeathPact (GOLDTL 0x0048fba0) has no branch and is documented here."
   ]
 }

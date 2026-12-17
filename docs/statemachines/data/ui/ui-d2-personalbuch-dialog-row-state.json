@@ -79,7 +79,7 @@
       "id": "s2",
       "label": "2 Hire pending",
       "value": "2",
-      "doc": "A worker is being hired for this place; the name label shows the placeholder text at 0x14abbb0 (wording not resolved)."
+      "doc": "A worker is being hired for this place; the name label shows the text at 0x14abbb0, txt_TextEntries[0x1a24], 'Is being sought.' in the game's text data."
     }
   ],
   "transitions": [

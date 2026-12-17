@@ -61,7 +61,7 @@ stateDiagram-v2
 | Death of a family head |  | normal | Plays the death scene and decides how the family goes on. A character with a still unused second chance can be brought back to life. Otherwise an heir takes over, or the game ends for this player. | [Death of a family head (Tod)](cut-death-cutscene.md) |
 | Duel |  | normal | Two people settle a quarrel with pistols. Each may cheat by turning early. Then up to three rounds follow in which both choose to shoot, taunt or dodge. The loser also loses his office. | [Duel (Duell)](cut-duel.md) |
 | Execution |  | normal | Shows the public execution of a condemned person on the Richtplatz (place of execution). One of five methods and one of three kinds of weather are used. | [Execution (Hinrichtung)](cut-hinrichtung.md) |
-| Toby test cutscene |  | normal | Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. It looks like a developer test scene. | [Toby test cutscene](cut-toby-cutscene.md) |
+| Toby test cutscene |  | normal | Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. No code path creates a type 0 entry, so it is a leftover developer test scene. | [Toby test cutscene](cut-toby-cutscene.md) |
 
 ## Transitions
 
@@ -125,7 +125,7 @@ stateDiagram-v2
 - [Death of a family head (Tod)](cut-death-cutscene.md): Plays the death scene and decides how the family goes on. A character with a still unused second chance can be brought back to life. Otherwise an heir takes over, or the game ends for this player.
 - [Duel (Duell)](cut-duel.md): Two people settle a quarrel with pistols. Each may cheat by turning early. Then up to three rounds follow in which both choose to shoot, taunt or dodge. The loser also loses his office.
 - [Execution (Hinrichtung)](cut-hinrichtung.md): Shows the public execution of a condemned person on the Richtplatz (place of execution). One of five methods and one of three kinds of weather are used.
-- [Toby test cutscene](cut-toby-cutscene.md): Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. It looks like a developer test scene.
+- [Toby test cutscene](cut-toby-cutscene.md): Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. No code path creates a type 0 entry, so it is a leftover developer test scene.
 
 ## Notes
 

@@ -10,7 +10,7 @@ Modal dialog that hires a spy on one person (action type 0x18). Prechecks walk t
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 5 | 10 |  |
+| sequence | 3 (Component) | 5 | 11 |  |
 
 ![Spionage dialog](../../svg/ui/ui-d2-spionage-dialog.svg)
 
@@ -28,6 +28,7 @@ stateDiagram-v2
     s1 --> s2
     s2 --> s2: right-click
     s2 --> s2: confirm [target_valid && can_pay]
+    s2 --> s2: confirm [target_valid && !can_pay]
     s2 --> s2: confirm [!target_valid]
     s2 --> s2: cancel
     s2 --> s3: frame [close_requested || !target_valid]
@@ -56,10 +57,11 @@ stateDiagram-v2
 | 3 | Running action check | automatic |  | Dialog loop | The spy dialog opens with the intensity gauge and two buttons. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_ShowTxt` `d2_AddWindowValueGauge` `d2_SetValueGaugeStepLabels` `d2_CreateButtonRow` | `0x005bf691` |
 | 4 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `0x005bf7b9` |
 | 5 | Dialog loop | confirm | `target_valid && can_pay` | Dialog loop | The player can afford the price: the spy order goes to the server and a confirmation message is shown. Packet: type 0x18, +8 local entity id, +0xc -1, +0x36 2, +0x70 target id, +0x58 id of the building at slot +0x170 or -1, +0x90 price, +0x94 gauge. Then message text 0x42bf with flags 0x100. | `sent_level = gauge`<br>`ret = 1`<br>`close_requested = 1` | `gm_CheckEntityStock` `cm_SendLogAction` `d2_GetControlValue` `cm_SendCopyEntityData` `cm_SendTraceEnd` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005bf8b2` |
-| 6 | Dialog loop | confirm | `!target_valid` | Dialog loop | The target person no longer exists, so the dialog is closed instead. | `close_requested = 1` |  | `0x005bf7bf` |
-| 7 | Dialog loop | cancel |  | Dialog loop | The player aborts without hiring a spy. | `close_requested = 1` |  | `0x005bf991` |
-| 8 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005bf9ba` |
-| 9 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005bf9a9` |
+| 6 | Dialog loop | confirm | `target_valid && !can_pay` | Dialog loop | The player cannot afford the price. gm_CheckEntityStock shows text 0x75 ("You do not have sufficient %w!") with the currency item and returns 0; nothing is sent and the dialog stays open. |  | `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `0x005bf8bc` |
+| 7 | Dialog loop | confirm | `!target_valid` | Dialog loop | The target person no longer exists, so the dialog is closed instead. | `close_requested = 1` |  | `0x005bf7bf` |
+| 8 | Dialog loop | cancel |  | Dialog loop | The player aborts without hiring a spy. | `close_requested = 1` |  | `0x005bf991` |
+| 9 | Dialog loop | frame | `close_requested \|\| !target_valid` | Closed | The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005bf9ba` |
+| 10 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `0x005bf9a9` |
 
 ## Events
 
@@ -95,5 +97,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL and GOLDDETL are NEAR_MATCHING. The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.
-- A confirm press without enough money does nothing visible in this function: the confirm branch falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock may show its own message; that was not checked.
-- The float constants 0.33, 1.0 and 0.005 are taken from the C source. The native code loads them from 0x664188, 0x6628a0 and 0x664138.
+- A confirm press without enough money falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock (0x00526010, RELOC) shows text 0x75 "You do not have sufficient %w!" for the currency item (byte 0x773d75) before it returns 0.
+- The float constants 0.33, 1.0 and 0.005 are the single precision values at 0x664188, 0x6628a0 and 0x664138 in the GOLDTL image, loaded at 0x005bf7e3, 0x005bf7ec, 0x005bf813 and 0x005bf82a.

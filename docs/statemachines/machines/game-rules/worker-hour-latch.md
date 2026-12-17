@@ -54,10 +54,10 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `hour` | input | int | 7 | 0..23 | Hour of the game clock. |
-| `servant_found` | input | bool | 0 |  | A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, flag bit 1 set and a job at that home exists. |
+| `servant_found` | input | bool | 0 |  | A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, bit 0 of +0x1b4 set (the assistant is idling) and a job at that home exists (see character-script-flag). |
 | `lucky` | input | bool | 0 |  | gm_RandomFloat01() > 0.75. |
 | `latched` | internal | bool | 0 |  | Bit 0x1000 is set. |
-| `triggers` | output | int | 0 |  | Times he_SetEntityScriptFlag(found, 0) was called. |
+| `triggers` | output | int | 0 |  | Times he_SetEntityScriptFlag(found, 0) was called, putting an idling assistant back to work (see character-script-flag). |
 
 ## Sources
 

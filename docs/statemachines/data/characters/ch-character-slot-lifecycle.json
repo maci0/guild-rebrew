@@ -1,0 +1,333 @@
+{
+  "id": "ch-character-slot-lifecycle",
+  "title": "Character slot table (ch_CharacterSlots)",
+  "level": 3,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "lifecycle",
+  "summary": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.",
+  "stateVar": "ch_CharacterSlots[i] (0 = free)",
+  "sources": [
+    {
+      "function": "ch_Create",
+      "file": "src/Develop/Units/m_alloc/ch_Create.c",
+      "module": "GOLDTL",
+      "va": "0x00403200",
+      "basis": "source"
+    },
+    {
+      "function": "ch_AllocateCharacterSlot",
+      "file": "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c",
+      "module": "GOLDTL",
+      "va": "0x00403270",
+      "basis": "source"
+    },
+    {
+      "function": "ch_DestroyCharacter",
+      "file": "src/Develop/Units/d3/ch_DestroyCharacter.c",
+      "module": "GOLDTL",
+      "va": "0x004030e0",
+      "basis": "source"
+    },
+    {
+      "function": "ch_CreateAtPosition",
+      "file": "src/Develop/DieGildeAddOn/game/ch_CreateAtPosition.c",
+      "module": "GOLDTL",
+      "va": "0x00403b90",
+      "basis": "source"
+    },
+    {
+      "function": "ch_SpawnEntityCharacter",
+      "file": "src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c",
+      "module": "GOLDTL",
+      "va": "0x004fe2e0",
+      "basis": "source"
+    },
+    {
+      "function": "ch_ClearCharacters",
+      "file": "src/Develop/DieGildeAddOn/game/ch_ClearCharacters.c",
+      "module": "GOLDTL",
+      "va": "0x0040c070",
+      "basis": "source"
+    },
+    {
+      "function": "ch_ShutdownCharacters",
+      "file": "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c",
+      "module": "GOLDTL",
+      "va": "0x0040bfd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 768,
+      "doc": "Number of occupied entries in ch_CharacterSlots."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot index requested by a save game load is empty."
+    },
+    {
+      "name": "mesh_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_CreateMesh loaded the character's model at the requested position."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "ch_Create()",
+      "doc": "A new character record is needed, directly or through ch_CreateAtPosition and ch_SpawnEntityCharacter."
+    },
+    {
+      "id": "create-at",
+      "label": "ch_CreateAtPosition()",
+      "doc": "A character is created and its model loaded at a position, for example by ch_SpawnEntityCharacter for a game entity."
+    },
+    {
+      "id": "load-slot",
+      "label": "ch_AllocateCharacterSlot(index)",
+      "doc": "ls_ReadCharacterRecord restores a saved character into the slot index stored in the save game."
+    },
+    {
+      "id": "destroy",
+      "label": "ch_DestroyCharacter(obj)",
+      "doc": "A single character is removed."
+    },
+    {
+      "id": "clear",
+      "label": "ch_ClearCharacters() / ch_ShutdownCharacters()",
+      "doc": "All characters are removed, when a scene is cleared or the character system shuts down."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No characters",
+      "value": "used == 0",
+      "doc": "Every slot is free."
+    },
+    {
+      "id": "populated",
+      "label": "Some slots used",
+      "value": "0 < used < 768",
+      "doc": "At least one character exists and a free slot is left."
+    },
+    {
+      "id": "full",
+      "label": "All 768 slots used",
+      "value": "used == 768",
+      "doc": "No further character can be created with ch_Create."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "populated",
+      "event": "create",
+      "actions": [
+        "used = used + 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "src": "ch_Create.c:46",
+      "doc": "The zeroed record goes into the first free slot and its first field gets the slot index."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "create",
+      "guard": "used < 767",
+      "actions": [
+        "used = used + 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "src": "ch_Create.c:46",
+      "doc": "The zeroed record goes into the first free slot and its first field gets the slot index."
+    },
+    {
+      "from": "populated",
+      "to": "full",
+      "event": "create",
+      "guard": "used == 767",
+      "actions": [
+        "used = 768"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "src": "ch_Create.c:46",
+      "doc": "The last free slot is taken."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "create",
+      "calls": [
+        "m_FreeTracked",
+        "ReportClientMessage"
+      ],
+      "src": "ch_Create.c:50",
+      "doc": "No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "create-at",
+      "guard": "mesh_ok && used < 767",
+      "actions": [
+        "used = used + 1"
+      ],
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh"
+      ],
+      "src": "ch_CreateAtPosition.c:13",
+      "doc": "A record is created and its model loads, so the character stays in its slot."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "create-at",
+      "guard": "!mesh_ok",
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh",
+        "ch_DestroyCharacter"
+      ],
+      "src": "ch_CreateAtPosition.c:15",
+      "doc": "The model fails to load, so the new character is destroyed again and 0 is returned; the slot count is unchanged."
+    },
+    {
+      "from": "empty",
+      "to": "populated",
+      "event": "create-at",
+      "guard": "mesh_ok",
+      "actions": [
+        "used = used + 1"
+      ],
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh"
+      ],
+      "src": "ch_CreateAtPosition.c:13",
+      "doc": "The first character is created with its model."
+    },
+    {
+      "from": "empty",
+      "to": "populated",
+      "event": "load-slot",
+      "guard": "slot_free",
+      "actions": [
+        "used = used + 1"
+      ],
+      "src": "ch_AllocateCharacterSlot.c:18",
+      "doc": "The saved character gets back its old slot index."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "load-slot",
+      "guard": "slot_free && used < 767",
+      "actions": [
+        "used = used + 1"
+      ],
+      "src": "ch_AllocateCharacterSlot.c:18",
+      "doc": "The saved character gets back its old slot index."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "load-slot",
+      "guard": "!slot_free",
+      "src": "ch_AllocateCharacterSlot.c:16",
+      "doc": "The requested slot is taken, so 0 is returned; the record allocated before the test is not freed."
+    },
+    {
+      "from": "populated",
+      "to": "empty",
+      "event": "destroy",
+      "guard": "used == 1",
+      "actions": [
+        "used = 0"
+      ],
+      "calls": [
+        "ch_ClearActionQueue",
+        "ch_ReleaseMorphAnimation",
+        "d3_DestroyObject",
+        "ch_FreeAuxData",
+        "m_FreeTracked"
+      ],
+      "src": "ch_DestroyCharacter.c:27",
+      "doc": "The last character is removed: its slot is cleared, its index set to -1, its queued actions dropped, its model and extra objects destroyed in the scene context they belong to, and the record freed."
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "destroy",
+      "guard": "used > 1",
+      "actions": [
+        "used = used - 1"
+      ],
+      "calls": [
+        "ch_ClearActionQueue",
+        "ch_ReleaseMorphAnimation",
+        "d3_DestroyObject",
+        "ch_FreeAuxData",
+        "m_FreeTracked"
+      ],
+      "src": "ch_DestroyCharacter.c:27",
+      "doc": "A character is removed and its slot becomes free."
+    },
+    {
+      "from": "full",
+      "to": "populated",
+      "event": "destroy",
+      "actions": [
+        "used = 767"
+      ],
+      "calls": [
+        "ch_ClearActionQueue",
+        "m_FreeTracked"
+      ],
+      "src": "ch_DestroyCharacter.c:27",
+      "doc": "A character is removed from the full table, freeing one slot."
+    },
+    {
+      "from": "*",
+      "to": "empty",
+      "event": "clear",
+      "actions": [
+        "used = 0"
+      ],
+      "calls": [
+        "ch_DestroyCharacter"
+      ],
+      "src": "ch_ClearCharacters.c:14",
+      "doc": "Every occupied slot is destroyed. ch_ShutdownCharacters (ch_ShutdownCharacters.c:40) does the same after freeing the path grid map and the walk path buffers, and then frees the action pool."
+    }
+  ],
+  "notes": [
+    "ch_DestroyCharacter returns 0 and does nothing when the pointer is null or not found in the table.",
+    "ch_DestroyCharacter calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.",
+    "ch_ClearCharacters also writes 0 into each slot after ch_DestroyCharacter has already cleared it.",
+    "When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create.c:42); the following i < 0x300 test then rejects it.",
+    "ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot.c:13-16).",
+    "ch_SpawnEntityCharacter stores the result of ch_CreateAtPosition at entity +0x184, names the model sp_<entity id> and links the model back to the entity.",
+    "ch_ClearCharacters.c carries only the GOLDDETL address 0x0040af70; the GOLDTL address is taken from functions.tsv."
+  ]
+}

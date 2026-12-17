@@ -66,8 +66,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:34` |
-| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:34` |
+| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:52` |
+| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:52` |
 | 2 | Request type | automatic | `req_type == 0` | Build candidate lists | Nothing is preset, so the routine builds the lists of usable ids. |  |  | `ai_SelectPrivTarget.c:62` |
 | 3 | Request type | automatic | `req_type == 0x10` | Check preset id | The caller named an id, so only that one is checked. |  |  | `ai_SelectPrivTarget.c:113` |
 | 4 | Request type | automatic |  | Returned | The request record has an unknown type. The routine gives up. | returns `0` |  | `ai_SelectPrivTarget.c:128` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `recheck_ok` | input | bool | 1 |  | The repeated gm_CheckPrivilege on the drawn id still has bit 2. |
 | `preset_mode1_ok` | input | bool | 1 |  | Preset id passes gm_CheckPrivilege in mode 1. |
 | `preset_mode2_ok` | input | bool | 0 |  | Preset id passes gm_CheckPrivilege in mode 2. |
-| `id` | input | int | 0 |  | Privilege id drawn from the list or preset in the request. |
+| `id` | input | int | 0 |  | Privilege id drawn from the list (0, 3 or 7) or preset in the request. |
 | `handler_ret` | input | int | 1 |  | Return value of the per-privilege handler. |
 | `mode` | internal | int | 0 |  | rec.type: 1 or 2. |
 | `sel` | output | int | 0 | 3 = mode 1, 4 = mode 2 | Value written to request+8. |
@@ -120,5 +120,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The id table has 3 entries (GOLDTL 0x67faa4..0x67fab0, GOLD 0x600e3c..0x600e48, GOLDDETL 0x62a0f4..0x62a100). The switch has cases 0, 3, 4, 7 and 8; which three ids the table holds was not read from the data section.
+- The id table holds 0, 3 and 7 in all three builds (GOLDTL 0x0067faa4, GOLD 0x00600e3c, GOLDDETL 0x0062a0f4, read from the executables; the next dword starts a string). The list path therefore draws only ids 0 (ai_PreparePrivBeleidigung), 3 (ai_PreparePriv0x03) and 7 (ai_PreparePrivFurchtEinfloessen). Cases 4 (ai_PreparePrivErpressung) and 8 (ai_PreparePrivWerbung) are reached only through a preset id in a request of type 0x10.
 - In the list path r is preset to 0 (line 108), so an id without a case returns 0. In the preset path r is uninitialised in C when no case matches; the machine shows 0.

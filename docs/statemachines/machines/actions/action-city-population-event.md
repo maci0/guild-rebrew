@@ -109,8 +109,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): the record is a replica on a peer that does not drive the action. |
-| `stat_low` | input | bool | 0 |  | Float 3 of the gm_GetCityStatsSummary buffer is below 0.1. Selects the immigration branch. |
-| `stat_high` | input | bool | 0 |  | Float 3 of the gm_GetCityStatsSummary buffer is above 0.3. Selects the death branch. Read only when stat_low is 0. |
+| `stat_low` | input | bool | 0 |  | Homelessness (float 3 of the city statistics) is below 0.1: fewer than 10 % of the inhabitants have no Wohnsitz (+0x170). Selects the immigration branch. |
+| `stat_high` | input | bool | 0 |  | Homelessness (float 3 of the city statistics) is above 0.3: more than 30 % of the inhabitants have no Wohnsitz. Selects the death branch. Read only when stat_low is 0. |
 | `hour` | input | int | 8 | 0..23 | Hour of gm_GameTime (word at gm_GameTime+4). |
 | `roll_hit` | input | bool | 0 |  | gm_RandomFloat01() > chance threshold at +0xb0. On a miss the threshold drops by the step at +0xb4 and the state repeats one hour later. |
 | `alloc_status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the cm_RequestAllocSpieler command stored at +0xb8. |
@@ -134,6 +134,6 @@ stateDiagram-v2
 - he_RunCityPopulationEvent is SIZE_MISMATCH in GOLDTL and GOLDDETL. All transitions were checked against the GOLDTL disassembly at 0x00556170 (jump table at 0x00556a00). The C body in he_RunCityPopulationEvent.c shows the same states and cm_SendSetHE modes.
 - States 4 and 5 are jump table entries that return without action. No writer of 4 or 5 was found in this function.
 - This handler does not gate on pending_command_id. It only stores the cm_SendSetHE result there.
-- The meaning of the gm_GetCityStatsSummary fields (float 3, float 9, int 4, int 8) was not traced. stat_low and stat_high are named after the comparisons only.
+- gm_GetCityStatsSummary copies gm_CityStatsBuffer, which gm_UpdateEconomyStats fills each round from gm_CollectOccupancyStats (checked in GOLDTL 0x004faed0, SIZE_MISMATCH): int 4 (+0x10) is the number of inhabitant slots of kind 0 or 1 (0x004fb15f), int 8 (+0x20) the sum of gm_BuildingSlotLimits over all buildings, at least twice the word at 0x696180 (0x004fb126 to 0x004fb162), float 1 (+0x4) is 1 - (inhabitants with a workplace +0x16c) / inhabitants, the unemployment rate (0x004fb1b5), float 3 (+0xc) is 1 - (inhabitants with a Wohnsitz +0x170) / inhabitants, the homelessness rate (0x004fb1a4), and float 9 (+0x24) the satisfaction value. The town statistics dialog shows them with texts 0x1f21 (unemployment), 0x1f22 (inhabitants sleeping in the streets) and 0x1f15 (satisfaction). So f = (int 8 - int 4) / int 8 is the free share of those building slots, and an unhappy town (low float 9) raises the threshold that the hourly roll must beat, so fewer people move in.
 - due_minutes is a simulation aid. The code compares the hour word of the due time at +0x56; the minute part is approximated.
 - GOLDDETL uses different addresses for the entity slot fields (0x79cd48, 0x79ceac, 0x79ceb0); the logic is the same per the shared C source.

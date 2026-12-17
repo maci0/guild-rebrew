@@ -60,7 +60,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `saved_state` | input | int | 1 | 0..254 | State byte of the matching saved record. |
-| `state` | output | int | 0 | 255 = unseen marker | The slot's state byte. |
+| `state` | output | int | 0 | 0 = free preset character, 1 = preset character in use, 255 = unseen marker | The slot's state byte. |
 
 ## Sources
 
@@ -70,6 +70,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The meaning of the individual state values is not established here. The loader only copies them.
+- State values: 0 means the preset character is still free, 1 means it is in use. gm_PickUnusedPresetCharacter (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
 - A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates.c:54). A count other than 32 does the same (ls_LoadAvatarStates.c:30). Both texts are built with sprintf and not passed on.
 - A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates.c:36).

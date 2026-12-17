@@ -10,7 +10,7 @@ Music tracks, the music scheduler, the master fade, the sample voices and the st
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 1 (Slice overview) | 7 | 12 |  |
+| dispatcher | 1 (Slice overview) | 8 | 14 |  |
 
 ![Sound and music overview](../../svg/audio/audio-overview.svg)
 
@@ -24,6 +24,7 @@ stateDiagram-v2
     state "Music master volume fade" as s4
     state "Music track channel" as s5
     state "Sample voice playback" as s6
+    state "Sound effect sample bank" as s7
     [*] --> s0
     s0 --> s1: to-music-scheduler
     s1 --> s0: done
@@ -37,6 +38,8 @@ stateDiagram-v2
     s5 --> s0: done
     s0 --> s6: to-voice-playback
     s6 --> s0: done
+    s0 --> s7: to-sb-sample-bank
+    s7 --> s0: done
 ```
 
 ## States
@@ -50,6 +53,7 @@ stateDiagram-v2
 | Music master volume fade |  | normal | Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs. | [Music master volume fade](music-master-fade.md) |
 | Music track channel |  | normal | One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. | [Music track channel (msx_Tracks slot)](music-track-channel.md) |
 | Sample voice playback |  | normal | One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). | [Sample voice playback](voice-playback.md) |
+| Sound effect sample bank |  | normal | One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. | [Sound effect sample bank](sb-sample-bank.md) |
 
 ## Transitions
 
@@ -67,6 +71,8 @@ stateDiagram-v2
 | 9 | Music track channel | done |  | Sound running | Music track channel has finished its step and control returns to the caller. |  |  |  |
 | 10 | Sound running | to-voice-playback |  | Sample voice playback | A sound effect or a spoken line is played. |  |  |  |
 | 11 | Sample voice playback | done |  | Sound running | Sample voice playback has finished its step and control returns to the caller. |  |  |  |
+| 12 | Sound running | to-sb-sample-bank |  | Sound effect sample bank | A voice or sound bank is loaded, used or released. |  |  |  |
+| 13 | Sound effect sample bank | done |  | Sound running | Sound effect sample bank has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -78,6 +84,7 @@ stateDiagram-v2
 | `to-music-master-fade` | Music master volume fade | The whole music has to fade in or out: Music master volume fade. |
 | `to-music-track-channel` | Music track channel | A music track is started, queued, faded or stopped: Music track channel (msx_Tracks slot). |
 | `to-voice-playback` | Sample voice playback | A sound effect or a spoken line is played: Sample voice playback. |
+| `to-sb-sample-bank` | Sound effect sample bank | A voice or sound bank is loaded, used or released: Sound effect sample bank. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
 
 ## Sources
@@ -90,6 +97,7 @@ stateDiagram-v2
 | `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`FadeMasterVolume.c`](../../../../src/Develop/Units/Msx/FadeMasterVolume.c) |
 | `msx_StartTrack` | C source | RELOC | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb_AllocVoice.c`](../../../../src/Develop/Units/Msx/sb_AllocVoice.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/m_alloc/sb_LoadSampleBank.c) |
 
 ## Sub-machines
 
@@ -99,6 +107,7 @@ stateDiagram-v2
 - [Music master volume fade](music-master-fade.md): Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.
 - [Music track channel (msx_Tracks slot)](music-track-channel.md): One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_UpdateTracks.
 - [Sample voice playback](voice-playback.md): One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice is taken from the pool, started with or without a fade in, and ends by itself, by a fade out or by an immediate stop. sb_UpdateVoices drives the fades, the timed repeat and the end callback.
+- [Sound effect sample bank](sb-sample-bank.md): One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. The sound data of each sample is read on demand by sb_LoadEntry and evicted oldest first by sb_EnsureSampleMemory when sb_MaxSampleMemory would be exceeded.
 
 ## Notes
 

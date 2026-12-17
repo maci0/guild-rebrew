@@ -5,7 +5,7 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
+  "summary": "Workshop and guard rooms: the 25 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
   "sources": [
     {
       "function": "d2_RunBrauenMenu",
@@ -176,6 +176,13 @@
       "basis": "source"
     },
     {
+      "file": "src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c",
+      "function": "d2_DrawProduktionSlotGrid",
+      "module": "GOLDTL",
+      "va": "0x00597940",
+      "basis": "source"
+    },
+    {
       "file": "src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c",
       "function": "d2_RunWorkshopBookHud",
       "module": "GOLDTL",
@@ -299,6 +306,11 @@
       "id": "to-ui-d2-wachstube-regen-menu",
       "label": "Wachstube regeneration menu",
       "doc": "The player enters a workshop, a guard house or a farm: Wachstube (guard room) regeneration menu."
+    },
+    {
+      "id": "to-ui-d2-produktion-ware-lane-header",
+      "label": "Ware lane header of the stock grid",
+      "doc": "The player enters a workshop, a guard house or a farm: Ware lane header of the stock grid."
     },
     {
       "id": "to-ui-d2-workshop-book-hud",
@@ -455,6 +467,12 @@
       "label": "Wachstube regeneration menu",
       "doc": "Frame loop with two hotspots (strings at 0x6aa3b0 and 0x6ab2a0) that both open the worker training dialog. Registration and the click test both need UI flag 0x200.",
       "machine": "ui-d2-wachstube-regen-menu"
+    },
+    {
+      "id": "ui-d2-produktion-ware-lane-header",
+      "label": "Ware lane header of the stock grid",
+      "doc": "The stock grid of the Produktion, trade and equipment panels is split into lanes: four input lanes (d2_WareInputLanes) and two output lanes (d2_WareOutputLanes).",
+      "machine": "ui-d2-produktion-ware-lane-header"
     },
     {
       "id": "ui-d2-workshop-book-hud",
@@ -739,6 +757,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Wachstube regeneration menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-produktion-ware-lane-header",
+      "event": "to-ui-d2-produktion-ware-lane-header",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-produktion-ware-lane-header",
+      "to": "idle",
+      "event": "done",
+      "doc": "Ware lane header of the stock grid has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

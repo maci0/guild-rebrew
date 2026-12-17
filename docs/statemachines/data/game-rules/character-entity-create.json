@@ -206,7 +206,7 @@
     {
       "from": "init",
       "to": "general",
-      "doc": "Everyone else starts from a zeroed record with a fresh id and the lowest title (2 for kinds 3, 0x10 and 0x13).",
+      "doc": "Everyone else starts from a zeroed record with a fresh id and the lowest title (2 for kinds 3, 0x10 and 0x13). A building passed in becomes the home (+0x170) when its category is 1, or the workplace (+0x16c) when its category is 4 to 0x16 other than 0xa, 0xf and 0x11 (0x00507a58..0x00507aa4).",
       "src": "0x00507a58"
     },
     {
@@ -218,7 +218,7 @@
         "gm_RandomMod",
         "gm_RandomFloat01"
       ],
-      "doc": "A child is born: it inherits faith, family and name from a parent and its attributes are mixed from both parents.",
+      "doc": "A child is born. It takes faith and two other traits (+0xc, +0x1d0, +0x217) from a dynasty parent, or else from the parent with the higher byte +0xd, mixes its 14 attributes from both parents with a random weight, records both parents (+0x60, +0x64), enters itself in a free or dead child slot of each parent, gets favor 96 to 127 in both directions with each parent and a random favor of -32 to 31 with everyone else, and inherits family word, family field +0x54, generation +1 and surname from a parent. It then skips the founder steps and joins the first name step at 0x0050844d.",
       "src": "0x00507b7c"
     },
     {
@@ -249,8 +249,11 @@
       "calls": [
         "gm_GetEntityTableEntry"
       ],
-      "doc": "Players and rival dynasties (kinds 5, 6, 7) get a dynasty number with bit 0x8000 set in the family word +0x50.",
-      "src": "0x0050836a"
+      "doc": "Players and rival dynasties (kinds 5, 6, 7) get the next dynasty number with bit 0x8000 set in the family word +0x50 and count as one more dynasty (0x005083ba). Kinds 5 and 7 also take the first value from 0x59a to 0x5a1 not used by any other person in field +0x54.",
+      "src": "0x0050836a",
+      "actions": [
+        "player_families++"
+      ]
     },
     {
       "from": "family",
@@ -282,7 +285,7 @@
   "notes": [
     "Read from Gold 0x00507690 (3872 bytes, C status SIZE_MISMATCH). The function has no GoldTL or GoldDETL address in the repository.",
     "Verified in the listing: the two slot searches, the -1 returns at 0x0050770c and 0x0050835e, the kind 0x10 and 0x15/0x16 branches, both parent lookups at 0x00507b4d and 0x00507b60, the family id branches at 0x00508321..0x0050836a and the call to ahm_ResetEntityState at 0x00508524.",
-    "Not verified: the attribute, relation, age and name computations between 0x00507b83 and 0x00508072 (child path) and between 0x00508072 and 0x00508321 (founder path), the home or work building assignment at 0x00507a58..0x00507ab7, and where the child path joins the tail. The player_families increment was not located.",
+    "Read since the first pass: the building assignment (0x00507a58..0x00507aa4), the child path (0x00507b7c..0x0050806d: trait copy, 14 attribute mix with gm_RandomFloat01, parent and child links, favor rows in 0x7e5360, family copy at 0x00507e7b, surname copy, jump to 0x0050844d), the founder tail (0x005083c0..0x0050844d: +0x1c = 1000.0, +0x20 = 12.0, random surname from 0x95 entries) and the player_families increment at 0x005083ba. Still not compared instruction by instruction: the x87 constants of the attribute mix and of the founder rolls (0x00508072..0x00508321), and the meaning of fields +0xd, +0x54 and +0x217.",
     "The reading of kinds 5, 6 and 7 as dynasties and of 0x0f as dead follows their use in this function and in the privilege handlers. Other kind values were not named."
   ]
 }

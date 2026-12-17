@@ -1,0 +1,176 @@
+{
+  "id": "d3-scene-event-table",
+  "title": "Scene and object script event table",
+  "level": 4,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slots of 0x84 bytes: a handler function and a script name of up to 0x7f characters. The table is allocated when the first slot is set and freed when the last slot is cleared. Scene files store the slots by event name; the game fires slot 4 and 5 on building visits and cutscene cleanup and slot 6 every 500 ticks.",
+  "stateVar": "scene +0x3c8 / object +0x1d4 (table pointer)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c",
+      "function": "d3e_RegisterSceneEvent",
+      "module": "GOLDTL",
+      "va": "0x0043b660",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d3_SetObjectEvent.c",
+      "function": "d3_SetObjectEvent",
+      "module": "GOLDTL",
+      "va": "0x0043b580",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c",
+      "function": "d3e_ReadSceneEvents",
+      "module": "GOLDTL",
+      "va": "0x0043b850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d3_scene_helpers.c",
+      "function": "d3_ReadObjectEvents",
+      "module": "GOLDTL",
+      "va": "0x0043b7b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/vfs/d3_WriteEventTable.c",
+      "function": "d3_WriteEventTable",
+      "module": "GOLDDETL",
+      "va": "0x004344f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "idx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Event slot index, resolved from the event name by d3_FindSceneEventId. Index 0 is ignored by the setters."
+    },
+    {
+      "name": "id",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Handler for the slot, returned by d3e_EventHandlerResolver (evt_GetLoadAndRunGfxScriptFunc) for the script name; 0 clears the slot."
+    },
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Number of slots with a nonzero handler."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d3e_RegisterSceneEvent / d3_SetObjectEvent",
+      "doc": "A slot is set or cleared, by the scene file loaders or by script commands."
+    },
+    {
+      "id": "free",
+      "label": "scene or object teardown",
+      "doc": "d3_ClearScene, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No table (pointer 0)",
+      "doc": "The scene or object has no script events."
+    },
+    {
+      "id": "allocated",
+      "label": "Table allocated",
+      "doc": "A 0x39c byte table holds at least one slot with a handler; firing code calls the handler of a slot with (owner, slot, name, 0)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "allocated",
+      "event": "set",
+      "guard": "idx != 0 && id != 0",
+      "actions": [
+        "used = used + 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The first set allocates the table and stores the handler and the name, truncated to 0x7f characters.",
+      "src": "d3e_RegisterSceneEvent.c:27"
+    },
+    {
+      "from": "allocated",
+      "to": "allocated",
+      "event": "set",
+      "guard": "idx != 0 && id != 0",
+      "doc": "The slot is overwritten with the new handler and name; used rises only when the slot was empty.",
+      "src": "d3e_RegisterSceneEvent.c:31"
+    },
+    {
+      "from": "allocated",
+      "to": "allocated",
+      "event": "set",
+      "guard": "idx != 0 && id == 0 && used > 1",
+      "actions": [
+        "used = used - 1"
+      ],
+      "doc": "Clearing a slot while other slots stay set only zeroes the handler; the name is kept.",
+      "src": "d3e_RegisterSceneEvent.c:37"
+    },
+    {
+      "from": "allocated",
+      "to": "none",
+      "event": "set",
+      "guard": "idx != 0 && id == 0 && used == 1",
+      "actions": [
+        "used = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Clearing the last set slot frees the table.",
+      "src": "d3e_RegisterSceneEvent.c:44"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "set",
+      "guard": "idx == 0 || id == 0",
+      "doc": "Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner).",
+      "src": "d3e_RegisterSceneEvent.c:24"
+    },
+    {
+      "from": "allocated",
+      "to": "none",
+      "event": "free",
+      "actions": [
+        "used = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Scene teardown frees the table whatever slots are set.",
+      "src": "d3_ClearScene.c:37"
+    }
+  ],
+  "notes": [
+    "d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.",
+    "The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.",
+    "Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit.c:181, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit.c:364) and in cut_CleanupCutscene.c:44, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts.c:77.",
+    "d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.",
+    "The object table is freed in d3_DisposeObject, see d3-object-dispose."
+  ]
+}

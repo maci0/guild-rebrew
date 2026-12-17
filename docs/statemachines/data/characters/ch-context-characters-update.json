@@ -220,8 +220,5 @@
   "notes": [
     "Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. The function has no row in the other editions; GOLDTL has a different function at this address.",
     "The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers."
-  ],
-  "findings": [
-    "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c:77 skips a table entry when its pointer equals the local `found`, which is uninitialized on the first pass and holds the previous character's nearby flag afterwards, while native GOLD 0x004cf0cb compares the pointer with zero (ebx cleared at 0x004cf0c9)."
   ]
 }

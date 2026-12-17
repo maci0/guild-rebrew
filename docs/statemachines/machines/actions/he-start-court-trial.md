@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record. Only records with this bit run the decision part of the handler; what sets the bit is outside these files. |
+| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `same_accuser_trial` | input | bool | 0 |  | Another kind 0x2c record with the same court byte (+0xc4) and the same f_ac exists. |
 | `later_trial_exists` | input | bool | 0 |  | Another kind 0x2c record at the same court has a trial stamp (+0xc5) that is not earlier than this one. |
 | `queued_behind` | output | bool | 0 |  | 1 when the trial stamp was moved to an existing trial's stamp plus 24 hours. |
@@ -74,4 +74,3 @@ stateDiagram-v2
 
 - Create handler registered for action kind 0x2c; the per-step handler is he_RunAction0x2c, which owns the states after this decision.
 - The scan visits records in slot order and returns on the first same-accuser hit, so a stamp push from an earlier record can precede the rejection. The model checks the rejection first.
-- The meaning of flags & 2 is not established in this file.

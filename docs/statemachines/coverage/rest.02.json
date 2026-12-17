@@ -1,0 +1,1138 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreBuergermeister.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the mayor method: rejects candidates whose record byte 0x166 is not 0xf, and when the city stats summary beats the candidate's scaled value at +0x100 it triples the matched effect scores, else falls back to the base score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreChangeProfession.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the change-profession method: only for kind 5 entities without a profession at +0x169, it reads the opposite stat index of +0x164 and either doubles and triples the matched effect scores (index 6 and up) or uses the base score after a random roll."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreDrohen.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the threaten method: if law entry 0x13 is set the score comes from ai_ComputeActionScore with that law, otherwise from the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreDunkleEcke.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the dark-corner method: with stat 4 level and opposite index above 2 it looks for a target, copies the two order records and scales the scores by 6 and 2; otherwise it uses the base score only from hour 20 on."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreErpressen.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the blackmail method: returns minus 1e30 when skipped, else scores through law entry 0x16 if that law is set or through the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScorePamphlete.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the pamphlet method: returns minus 1e30 when skipped, else scores through law entry 3 if set or through the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreSabotieren.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the sabotage method: uses law entry 0x18 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreUpgradeZunft.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the guild upgrade method: finds the guild hall for profession byte +0x169 (0x1e to 0x21 map to filter 0x17 to 0x1a) and triples the matched scores when the hall's byte +0x5c is below a random 50 to 65, else uses the base score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreUseParfuem.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the perfume method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x11 if set or the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreUseTrank.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the potion method: scores only when the second order record's param is in 0x1c..0x22, through law entry 0x12 if set or the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreVerpruegeln.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score routine of the beat-up method: uses law entry 0x15 unless the entity is a kind 5 character with flag bit 2 at +0x1c8, else the base action score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectAction037Target.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Picks a target for privilege action 0x37: skips actors with flag 0x100 or fewer than 4 at +0x194, then walks the six kind 5 office holders from a random start and returns the first with low enough favor as a type 7 target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectAnschwaerzenTargets.c",
+    "verdict": "part-of",
+    "machine": "ai-social-cooldown-flags",
+    "reason": "Target picker of ai_StartAnschwaerzen: needs level 3 at +0x194, finds a low-favor accuser source and a high-favor victim with gm_FindEntityCandidate, and accepts only if a skill duel roll succeeds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectDrohenTarget.c",
+    "verdict": "part-of",
+    "machine": "ai-start-drohen",
+    "reason": "Target picker of ai_StartDrohen: from the actor's frequent crime targets it walks from a random index and takes the first one without an active action 0x2e whose favor roll and crime count pass, filling the target and random amount fields."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectOfficeCandidate.c",
+    "verdict": "part-of",
+    "machine": "amt-office-applicant-vote",
+    "reason": "Vote helper for office applications: scores up to four candidates by favor toward the voter plus office affinity, adds 0.2 for special object 0x2be and subtracts 0.2 for flag 0x400000, and returns the best id with a random tie break."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectPamphletTarget.c",
+    "verdict": "part-of",
+    "machine": "ai-start-pamphlete",
+    "reason": "Target picker of ai_StartPamphlete: needs level 1 at +0x194, takes one ranked candidate, and rejects it when it already has an action 0x88 from the actor or more than three counted actions, with a 25 percent per action veto roll."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectRandomTorture.c",
+    "verdict": "part-of",
+    "machine": "cut-prozess-ai-choice",
+    "reason": "Returns a random torture instrument index 0 to 6, which cut_HandleProzessEvent stores as the computer accuser's choice at context +0x94."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectRankedCandidates.c",
+    "verdict": "part-of",
+    "machine": "ai-candidate-ring",
+    "reason": "Fills up to three target slots: first the feud target when it passes the filter, then for each slot steps the candidate ring until a candidate within the score range passes gm_MatchesTargetFilter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectThemaPredigt.c",
+    "verdict": "part-of",
+    "machine": "action-predigt",
+    "reason": "Chooses the sermon topic for a computer church: by drive 7 an office holder, by drive 0xa a candidate in favor range, and writes target id +0x1e, flag +0x22 and two random bytes to the sermon object, which the sermon action tests next morning."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilege0x20Target.c",
+    "verdict": "part-of",
+    "machine": "ai-method-zunft-level3",
+    "reason": "Orders the six office groups by the actor's role tier, shuffles them, and returns the first group of at least three office holders whose average favor toward the actor is below 66, as the target of guild privilege 0x20."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectZunftPrivilegeGroup.c",
+    "verdict": "part-of",
+    "machine": "ai-method-zunft-level3",
+    "reason": "Same group ordering and shuffle as the 0x20 picker, but returns the first group of three or more holders whose mutual favor, excluding the actor, averages above 33."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c",
+    "verdict": "part-of",
+    "machine": "ai-worker-training",
+    "reason": "For a master of a category 0x1d building with object 0x211, it clears training mark 0x10 on each flagged worker, sends action 0x8f with talent-based mode 1 or 2, and sets bit 4 at +0x1c8, limited to one running 0x8f action per building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SendHauchDesVerfalls.c",
+    "verdict": "part-of",
+    "machine": "ai-run-graveyard-owner",
+    "reason": "Builds and sends action message 0x89 (Hauch des Verfalls) from the actor against the given building with the plan's fields at +4..+0x10 and the current game time, then returns method id 0x3d."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SendHeimsuchung.c",
+    "verdict": "part-of",
+    "machine": "ai-run-graveyard-owner",
+    "reason": "Builds and sends action message 0x88 (Heimsuchung) with mode byte 2, the plan's fields and the current game time against the given building, then returns 0x3d."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SendNecromancerFog.c",
+    "verdict": "part-of",
+    "machine": "ai-run-graveyard-owner",
+    "reason": "Builds and sends action message 0x90 (necromancer fog) with three plan fields and the current game time against the given building, then returns 0x3d."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "Called by the round update: counts buildings per class and free (city-owned) ones, picks one of five profession groups by gm_GameTime modulo 5, and when a group is scarce allocates a new character with starting money through cm_RequestAllocSpieler, gated by a difficulty-scaled random threshold."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_TryHireWorker.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-worker-hiring",
+    "reason": "At 7, 12 and 18 o'clock it sets hour latch bit 0x40 of f_1b4 (cleared in other hours), then if the building has room hires a worker through gv_AssignGraveyardField with a random test that gets stricter with staff count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_medicus_aufsuchen.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Start and run callbacks of the visit-the-doctor method: both return method 0x16 when privilege check 2 answers 2 and 0 otherwise, the start callback also 0 when the actor is busy."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c",
+    "verdict": "machine",
+    "machine": "ai-method-wohnsitz-kaufen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/am_GetMethodName.c",
+    "verdict": "lookup",
+    "reason": "Returns the name field of method record index (stride 148 at 0x1008541) for 1..0x48 and \"Keine Methode\" otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/am_InitDummyMethodsNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function; native 0x495950 is a single ret (status EXACT)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/am_InitMethods.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Clears the 73-entry method table that the selection walks, then either registers all method groups from the INI and writes them to ai_data_2.dfn or, without a script buffer, reads names and effect weights back from that file."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Registers 60 game methods one after another, each with type id, name, score, start and run callbacks and flags, filling the table whose callbacks the method selection and run steps dispatch to."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Stores one method record in am_Methods[type], reading its four short and long desire effects from the method INI (or clearing them) and copying the short effects to the saved block used to rate the method."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_AnimateCameraView.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-animation",
+    "reason": "Script helper: reads camera view 0..3 of the object, frees the running camera animation, clears d3_CameraAnimating and d3_ActiveCameraAnimation and starts a new transform animation of the active camera."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_AssertValidCharacterSlot.c",
+    "verdict": "stateless",
+    "reason": "Debug check that breaks into the debugger when the character pointer or its inner object at +0x34 is not a tracked allocation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_AssignHeadIcon.c",
+    "verdict": "machine",
+    "machine": "gm-head-set-icon-cache"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_AttachEntityGfxScript.c",
+    "verdict": "stateless",
+    "reason": "Loads gfx script script_id, calls its function 1 with the name sp_<entity id>, and cross-links the script and the entity's model object; the caller keeps the returned script."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_BackupGrid.c",
+    "verdict": "part-of",
+    "machine": "ch-update-frame",
+    "reason": "Copies the cell types of the path grid or of the active scene's grid into backup layer A or B, as called from ch_Update."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c",
+    "verdict": "part-of",
+    "machine": "ch-walk-waypoint-advance",
+    "reason": "Converts the walker's and the target's positions to supermap cells, runs FindPath, replaces the walk entry's waypoint buffer (+0xf4, count +0xf0), resets the waypoint index +0xf8 to 0 and +0xfc to -1, and stores the target position."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CancelActionQueueWithMotion.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Marks the head action of the character as cancelled, removes every following entry, removes a kind 0x2e head together with its clip at +0x70, and clears the sitting state when flag 0x10 is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ClearCharacters.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Destroys every character in the 768 entries of ch_CharacterSlots and zeroes each slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ClearSceneActionFinishCallbacks.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Walks the 2000 action pool entries and clears the finish callback field of each active entry whose owner character belongs to the given scene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ClearSittingAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-character-flags",
+    "reason": "When sitting flag 0x10 of +0x8c is set, removes the sitting clip at +0x74 (loading the meshes first if needed) and clears the flag."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c",
+    "verdict": "part-of",
+    "machine": "ch-replan-blocked-path",
+    "reason": "Writes the grid cells a character blocks into the caller's list: the pulled model's cell, its own cell, its next one or two waypoints when walking, plus diagonal fill cells, terminated by a zero flag."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CollectContextCharacters.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "Rebuilds ch_ContextCharacters for a view switch: up to 31 characters inside the given building (hiding all after the eighth) or all characters outside any building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c",
+    "verdict": "part-of",
+    "machine": "ch-context-characters-update",
+    "reason": "Gold variant that refills ch_ContextCharacters with the small-table characters whose model belongs to the active scene, the list ch_UpdateContextCharacters walks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c",
+    "verdict": "stateless",
+    "reason": "Converts a supermap grid point to world space and then to path grid coordinates, returning 0 when the first step fails."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c",
+    "verdict": "stateless",
+    "reason": "Copies a three-int bounds record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CountActiveCharacters.c",
+    "verdict": "stateless",
+    "reason": "Counts characters with a pulled model in the given context, skipping hidden ones without an action unless asked to include them."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CountCharacters.c",
+    "verdict": "stateless",
+    "reason": "Counts characters in the given universe (or all), optionally skipping models with type 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CountCharactersNear.c",
+    "verdict": "stateless",
+    "reason": "Counts characters of a universe whose model position lies within a tolerance of the given point, optionally skipping stationary models."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CountOccupiedQueueSlots.c",
+    "verdict": "stateless",
+    "reason": "Counts the occupied entries among the 2000 action pool slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CountSceneCharacters.c",
+    "verdict": "stateless",
+    "reason": "Gold variant counting characters of one universe (stride 992 from 0xfd7ba0), optionally skipping type 1 models."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CreateAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Claims a pool entry with ch_NewAction, fills handler, kind, owner and state 0 and copies the kind's argument count from the varargs; drops a kind 0x33 entry whose parameter and link fields disagree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CreateAtPosition.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Creates a character with ch_Create and loads its mesh at the position, destroying the character again when the mesh fails."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_CreateQueuedAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Like ch_CreateAction but also sets the completion callback and level of the new entry and skips the kind 0x33 check."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_DequeueIfIdle.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of action kind 55: on its first call (step counter +0xc still 0) it applies the stored visibility to the target character and removes the entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_EnsureCharacterMeshes.c",
+    "verdict": "stateless",
+    "reason": "Gold body inflates the character's model, carried model, pulled model and low poly model when their mesh data at +0x1cc is still null; the GoldTL body is an empty function (EXACT), so nothing is tracked by the caller."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ExecFinishAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-finish-animation",
+    "reason": "Handler of action kind 0: removes the entry once ch_FinishAnimation reports -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ExecPlayAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of action kinds 23 and 46: on the first call loads the named motion (setting flag 2 for an endless loop), later removes the entry when cancelled or finished and checks for a morph, and copies the entry's speed to the clip."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ExecTurnTowards.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of action kind 53: computes the yaw toward the event's target object, inserts a turn action (kind 7) by that angle and removes itself."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ExecuteAttachAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of action kind 54: on the first call attaches the clip, sets character flag 2 and the clip's started byte; later removes the entry once the clip reports done bit 0x20."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_ExecuteTurn90.c",
+    "verdict": "part-of",
+    "machine": "ch-turn90-action",
+    "reason": "Gold edition of the turn handler; the C body is a stub, and native 0x406e60 has the same waiting, start, transform-done and clip-done branches as GoldTL."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c",
+    "verdict": "machine",
+    "machine": "ch-turn90-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_FindNearbyCharacters.c",
+    "verdict": "stateless",
+    "reason": "Lists up to 16 other characters in the same universe and room that are not walking (kind 0x2d) and are visible, within the given range of the caller."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_FindNearbyWalkers.c",
+    "verdict": "stateless",
+    "reason": "Lists up to 16 other visible characters in the same universe and room within 300 units, for the walk handler's blocker check."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_FindWalkableCell.c",
+    "verdict": "stateless",
+    "reason": "Searches a diamond of growing radius around a grid cell for a cell whose type is neither 0 nor 0xd, returning the first hit or the one with the shortest source plus target distance."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c",
+    "verdict": "stateless",
+    "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c",
+    "verdict": "stateless",
+    "reason": "Converts an action pool index to a pointer, -1 to null; used when loading saved queues."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryIndex.c",
+    "verdict": "stateless",
+    "reason": "Converts an action pool pointer to its index (stride 0x194), null to -1; used when saving queues."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c",
+    "verdict": "stateless",
+    "reason": "Completion callback that hides the character model of the entity's linked record at +0x17c."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_IsAnimationFinished.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Guard for animation handlers: true when the character has no clip and no pending stream, or when the current clip passed its end frame or reports done bit 0x20."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_IsEntityNearBuildingDoor.c",
+    "verdict": "part-of",
+    "machine": "he-step-transport-carrier",
+    "reason": "Arrival guard of the transport and trade cart steps: true when the actor's model is within 650 (1950 for category 10) units of the building's dummy_TUER object in the city, or already inside the building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c",
+    "verdict": "stateless",
+    "reason": "Checks that the next two waypoints of the character's walk entry lie on walkable cells; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_LoadCharacterMotion.c",
+    "verdict": "part-of",
+    "machine": "ch-ani-morph",
+    "reason": "Unless a stream is already pending at +0x80, finds or loads the character's motion file for the name, stores it as the pending stream with its slot at +0x84 and takes a reference."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_MarkGridDiamond.c",
+    "verdict": "part-of",
+    "machine": "ch-replan-blocked-path",
+    "reason": "Writes a cell type into a diamond of the given radius in the path grid of the scene (only the shared or active scene grid) and widens the dirty rectangle ch_DirtyGridMin/Max that the restore step later resets."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_MarkGridDiamondAtPos.c",
+    "verdict": "part-of",
+    "machine": "ch-replan-blocked-path",
+    "reason": "Converts a world position to a cell of the scene's path grid and marks a diamond there with ch_MarkGridDiamond, returning -1 when the scene has no grid or the point is outside."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_Move2Universe.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Gold edition of the action kind 51 handler; the C body is a stub, and native 0x4067f0 makes the same message, move, texture, sitting, entrance and visibility calls as GoldTL."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_Move2Universe.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of action kind 51, one call: rejects bad universe and scene id combinations, moves the character to the target universe, picks the texture set, clears sitting, places it at the given position or the entrance dummy, sets scene and sector ids and visibility, and removes the entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_NewAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Claims a free pool entry (reporting \"no free task slot\" when none), zeroes it and appends it to the tail of the character's queue at +0x128 with step 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_NewAnimationAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Appends an action of kind 0x2e with handler ch_ExecPlayAnimation, the clip name at +0xf0, the loop parameter and the playback speed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_PreloadBuildingMotions.c",
+    "verdict": "part-of",
+    "machine": "gebaeude-visit",
+    "reason": "When a building is entered, rebuilds the context character list for it and preloads the 16 motions of the building category's motion set for every character that lives or stands in the building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueDropObject.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Appends a put-down action (kind 0x32, handler ch_DroppingObject) with hand selector 2, the object and dummy names and the parameter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueDropObjectLeft.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Same put-down action of kind 0x32 with hand selector 1 (left hand); in Gold the handler is the separate routine at 0x405fb0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueObjectWalkAndFace.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Gold helper that queues a walk (kind 0x2d, exact target flag 0x10 and position) to an object's cell and then a turn action (kind 7) to the object's heading."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueuePlayAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Appends a play animation action (kind 0x2e, handler ch_ExecPlayAnimation) with the clip name, loop parameter and speed 1.0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueTakeObject.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Appends a pick-up action (kind 0x31, handler ch_TakingObject) with hand selector 2 and the source object's model name, and drops the entry again when the source has no model name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueTakeObjectLeft.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Same pick-up action of kind 0x31 with hand selector 1 (left hand)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueWalkToDummy.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues a walk action (kind 0x2d) to the supermap cell of a dummy object in its scene, with exact target flag 0x10 and the dummy's world position, and returns the entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_QueueWalkToDummyRotate.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues a walk action (kind 0x2d) to a dummy object's cell and then a turn action (kind 7, absolute heading mode) to face the dummy's direction."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_RandomIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns rand() modulo n, or 0 for n = 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_RefreshContextCharacters.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-view-context",
+    "reason": "Refills ch_ContextCharacters with up to 31 entities from the 768-slot table whose character model belongs to the active scene; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ReleaseMorphAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-ani-morph",
+    "reason": "When a morph clip is set at +0x7c, removes the named morph animation from the model, releases it and clears the slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ResetGridAndUniverseCache.c",
+    "verdict": "part-of",
+    "machine": "ch-update-frame",
+    "reason": "Called at session start: sets two grid cache coordinates to -1 and clears ch_PathGridSceneCache and ch_RenderContextSceneCache, so the next ch_Update backs up the path grids again."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_RestoreGridRegion.c",
+    "verdict": "part-of",
+    "machine": "ch-replan-blocked-path",
+    "reason": "Copies the backed-up cell types back into the dirty rectangle of the shared or active scene grid and then resets the rectangle to empty (min = size, max = 0)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SelectNearbyPosition.c",
+    "verdict": "stateless",
+    "reason": "Writes a world point on a random walkable cell within plus or minus 4 cells of the position in the active room map, or the position's own cell when none is found."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetAttachedObject.c",
+    "verdict": "part-of",
+    "machine": "ch-held-object-attachment",
+    "reason": "Gold variant: in the character's scene context destroys the model in attachment slot 1, 2 or 3 (left hand, right hand, head) and, for a nonzero object id, spawns the new model and binds it to that bone."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetBodyAttachment.c",
+    "verdict": "part-of",
+    "machine": "ch-held-object-attachment",
+    "reason": "Replaces or clears the model in attachment slot 1, 2 or 3 (+0x68, +0x64, +0x6c) by name and binds the new model to d3_LeftHand, d3_RightHand or d3_Head."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetCameraView.c",
+    "verdict": "stateless",
+    "reason": "Moves the active camera directly to the character's camera view (position and rotation)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetObjectAnimationPaused.c",
+    "verdict": "part-of",
+    "machine": "ch-animation-pause",
+    "reason": "Gold variant: for a character with an action and a clip, deactivates the clip and sets flag 4 at +0x8c, or reactivates it and clears the flag."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetToDummy.c",
+    "verdict": "stateless",
+    "reason": "Places a character at a dummy object's world position and turns it to the dummy's heading."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Shutdown: frees the path grid map, the path buffers of all walk entries (kind 0x2d) in the action pool, destroys every character in the 768 slots and frees the action pool itself."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientCow.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "Fills an ambient animal slot with a cow at a random dummy_COW object: creates the character, scale 1.5, stores the position, kind 3, makes it unpickable and queues a fade-in action (kind 0x38)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientDog.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "Fills an ambient animal slot with a dog at a random building point: creates the character, stores the position, kind 0, makes it unpickable and queues a fade-in action (kind 0x38)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SpawnAmbientLivestock.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "Fills an ambient animal slot with a cow, pig or horse (kind 3, 6 or 7) at a random dummy object named after the kind, then stores position and kind and queues the fade-in action (kind 0x38)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_SpawnEntityCharacter.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Gold edition of ch_SpawnEntityCharacter with the same steps; it uses the Gold scene lookup and portrait helpers and writes the back link at model +0x200."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c",
+    "verdict": "part-of",
+    "machine": "ch-character-slot-lifecycle",
+    "reason": "Creates the 3D character of a game entity in the given scene context at a dummy object or position, stores it at entity +0x184, names the model sp_<id>, links it back to the entity, sets the texture variant and assigns the head icon."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_UseGate.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Appends a gate action (kind 0x34, handler UsingGate) with the two dummy names and three parameters, reporting \"task value unset\" when the old value field holds -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c",
+    "verdict": "stateless",
+    "reason": "Debug check that breaks into the debugger when an action's previous and next links or the queue's owner pointers are inconsistent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateAllCharacterAllocations.c",
+    "verdict": "stateless",
+    "reason": "Debug pass that runs ch_AssertValidCharacterSlot on every non-null entry of the character slot table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateCharacterTable.c",
+    "verdict": "stateless",
+    "reason": "Debug pass that runs ch_ValidateActorPtrs on every used character slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateObjectTables.c",
+    "verdict": "stateless",
+    "reason": "Calls the character table and action pool validation passes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c",
+    "verdict": "stateless",
+    "reason": "Debug pass over the 2000 action entries that breaks when a used entry's owner or the owner's model is not a tracked allocation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateQueueTable.c",
+    "verdict": "stateless",
+    "reason": "Debug pass that runs ch_ValidateActorPtrs on the owner of every used action entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateSceneObjects.c",
+    "verdict": "stateless",
+    "reason": "Runs the object table validation and the empty scene traversal hook."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c",
+    "verdict": "stateless",
+    "reason": "Converts a world position to grid cell coordinates by subtracting the grid origin, dividing by the cell size and rounding."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_dummy_nodes.c",
+    "verdict": "part-of",
+    "machine": "ch-walk-to-random-dummy",
+    "reason": "ch_SelectRandomDummy visits the active scene, collects up to 32 objects whose names contain one of the fixed dummy names (WAIT, FEGEN, PAUSE, LAUFEN, STEHPLATZ) through ch_CollectMatchingDummyNodes, and returns a random one as the walk target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_script.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script commands: WalkToDummy queues a walk and in blocking mode stores itself in the script wait field +0xc60, repeating while the character still has an action; MoveCharacterCamera animates one of four named camera views; also registers the 41 character script commands."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_script_character_checks.c",
+    "verdict": "part-of",
+    "machine": "ch-character-flags",
+    "reason": "Script commands CharacterSitsDown, which reports sitting flag 0x10 of the character flag word, and FindInCharacterName, which searches the character name for a substring."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ch_script_character_queries.c",
+    "verdict": "part-of",
+    "machine": "ch-character-flags",
+    "reason": "Script commands CharacterSitting, which reports sitting flag 0x10 of the character flag word, and GetCharacterSubObjectHandle, which looks up a named sub object of the character's model."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/character_object.c",
+    "verdict": "machine",
+    "machine": "ch-take-object-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/client_tables.c",
+    "verdict": "lookup",
+    "reason": "Initialized client data tables: preset characters, head sets (every head slot starts at 255 = not yet resolved), mission specs, stat records, action and history command names, building motion sets, music location tracks, building hours, season kinds and camera presets; no code."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_AllocCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-pending-cutscenes",
+    "reason": "Takes a free entry of the planned cutscene queue, copies the 0x114 byte record into it, stamps the next cutscene id and defaults byte +0x31 to 8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_AreAllPlayersReady.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-turn-round",
+    "reason": "Returns 0 while any used participant slot with a living entity still has its answer field +4 at 0, else 1; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_AssignConquerTarget.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Gives a fighter a conquer order: stores the target object's name and map cell in the fighter's order slot and sets task 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_AssignIdleCombatOrders.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "For each of the party's 16 fighters whose pending command finished, clears the command id and, if it has no task and is visible, picks a new order with cut_AssignCombatUnitOrder; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_AssignTargetOrder.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Builds an attack order (task 2) for a fighter against a target character from the equipped weapon kind, checking ammunition for throwing and firing weapons, and sends it with cm_SendUpdateCutsceneEntitySlot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_BroadcastCutsceneNotice.c",
+    "verdict": "part-of",
+    "machine": "cut-auction",
+    "reason": "Notify callback of cutscene type 10 (auction): formats text 0x3fd9 for the auctioned item and sends it to every human participant."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_CancelActorActions.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-tactical-loop",
+    "reason": "Stores the entity named in the request as cut_CombatCancelledEntity, which ends the battle frame loop, and shows banner text 0x11b7 with its name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_CleanupCombatScene.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-cutscene",
+    "reason": "End of a shown fight: fades out, frees the move marker, all weapon and voice sample banks and the fighter objects, writes the fighters' health back to their entities on the host, destroys their characters, resets camera and sky, then runs the common cutscene cleanup and restores music volume."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_CleanupCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-start-scene-cutscene",
+    "reason": "Counterpart of cut_StartSceneCutscene: unless in skip mode or depth 0, asks the scene script to exit, waits for gfx and scene scripts, frees the scene's path map, stops the camera animation, clears the scene state and decrements cut_SceneCutsceneDepth."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ClearBuildingPickMask.c",
+    "verdict": "part-of",
+    "machine": "cut-battle-arena-setup",
+    "reason": "Scene traversal callback of the arena setup that clears the pick mask of every building object (scene kind 3), so buildings cannot be clicked during the fight."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ClearStatusOverlaySlots.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-selection-box",
+    "reason": "Clears the selected flag of all 32 fighter slots, removes their tint, resets the display counters and closes the status popups and the combat HUD."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_CreateCharacterAtPosition.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Creates a cutscene character at a position unless cut_SkipMode says the scene is only computed, not shown."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_CreateCharacterIfActive.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Gold variant of the same wrapper: returns 0 in skip mode, else calls ch_CreateAtPosition."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_DestroyActiveCharacter.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Destroys a cutscene character unless cut_SkipMode is set, in which case it reports success without doing anything."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_DestroyAllActiveCharacters.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Destroys every character in the 16 cut_CutsceneSpectators slots through the skip-mode aware destroy wrapper."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_DestroyAllCharacters.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Same loop over the 16-entry spectator table at the fixed address 0x92ca80; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-attack",
+    "reason": "Host side of one attack: a ranged weapon out of reach queues a move toward the target, otherwise it rolls hit chance from the weapon and the attacker's skill and the damage range (1.25 times with object 0x2b9), may give a defending fighter a counter order, sets attack bit 0x20000000 and sends cutscene command 55."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FadeToBlack.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Unless in skip mode, starts a 0x5a tick fade to black over the viewport and runs the frame loop until the overlay reports done bit 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FindCombatTarget.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-team-ai",
+    "reason": "Picks the context character of another owner, still able to fight (+8), with the smallest distance times health ratio as the fighter's target; both weapon branches are identical."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FindCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-pending-cutscenes",
+    "reason": "Returns the active queue entry with the given cutscene type and key, used by the Ueberfall action to see whether a fight is already planned."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FindCutsceneById.c",
+    "verdict": "part-of",
+    "machine": "cut-pending-cutscenes",
+    "reason": "Returns the active queue entry with the given cutscene id, or null."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FindFreeCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-pending-cutscenes",
+    "reason": "Returns the first of the 96 queue entries whose id is -1 (free), or null when the queue is full."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_FindLowestIdFlaggedCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-scheduler",
+    "reason": "Returns the active queue entry with flag bit 1 and the lowest id, which the end-of-round pass plays next so cutscenes run in creation order."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_GetBuildingCombatType.c",
+    "verdict": "lookup",
+    "reason": "Maps the building's prototype category to a combat scene type: 0x10 gives 1, 4 gives 2, 0x13 and everything else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c",
+    "verdict": "part-of",
+    "machine": "cut-random-seed",
+    "reason": "Returns the current cutscene random seed (and formats a debug string that is never shown)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_InitCombatActionWeights.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-team-mode-assignment",
+    "reason": "Fills the 6x5x6 table of battle task weights per party type and situation, converts them to cumulative fractions and zeroes repeated values, so that a random draw picks a task."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c",
+    "verdict": "machine",
+    "machine": "gm-cyclic-shuffled-index"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_IsParticipant.c",
+    "verdict": "stateless",
+    "reason": "True when the id is among the cutscene's participants and still names a living entity."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Gold wrapper that loads a localized sample bank unless cut_SkipMode is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_NotifyCombatCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-cutscene",
+    "reason": "Notify callback of fight cutscenes: checks both parties exist and differ, for a cart raid (flag 1) that the carts still hold goods, then sends both sides the message pair for raid, building attack (flag 2) or ambush (flag 4)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_NotifyDuell.c",
+    "verdict": "part-of",
+    "machine": "cut-duel",
+    "reason": "Notify callback of the duel: refuses with a message when either side is busy or dead, otherwise tells the human participants about the challenge (text 0x11ca) and records crime 0x14 between the two."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_NotifyHinrichtung.c",
+    "verdict": "part-of",
+    "machine": "cut-hinrichtung",
+    "reason": "Notify callback of the execution: tells the condemned (when byte +0x7d is 0 and he is human) text 0x11c5 and every other human participant text 0x11c8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PauseWorldAndCharacters.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Freezes the world for a cutscene: pauses the game clock timer callback and the animation of every character not already paused."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-cutscene",
+    "reason": "Places up to 16 fighters of one party on the arena's dummy_<team>_FERN or _NAHK objects (ranged or melee by weapon), snapped to a walkable cell and turned to the dummy's heading."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlayEventScript.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Unless in skip mode, loads and starts a gfx script and returns its id, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlayHitReaction.c",
+    "verdict": "part-of",
+    "machine": "cannon-aim-input",
+    "reason": "Hit by a cannon shot: stops the target's timer, takes 40 to 99 health, and unless the hit defeats it spawns blood and queues a random grab-arm or grab-belly animation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlayHochzeitCutscene.c",
+    "verdict": "machine",
+    "machine": "cut-hochzeit-cutscene"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Gold wrapper that plays a sound effect unless cut_SkipMode is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-start-dialog",
+    "reason": "Sells the goods of up to three raided carts (scaled, at least 1 each) into the target building or the market, pays the attacker half the value when there is no building, adds the total to the defender's record and returns it as the plundered amount."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_QueueHideCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-ex-dispatch-cutscene-action",
+    "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_QueueSound.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Gold wrapper that queues a sound unless cut_SkipMode is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_RandFloat.c",
+    "verdict": "machine",
+    "machine": "cut-random-seed"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_RandMod.c",
+    "verdict": "machine",
+    "machine": "cut-random-seed"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-cutscene",
+    "reason": "Refills ch_ContextCharacters with the fighters of the 32-entry small entity table whose character belongs to the active scene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ReleaseSceneContexts.c",
+    "verdict": "part-of",
+    "machine": "cut-hochzeit-cutscene",
+    "reason": "Exit and abort step of the wedding cutscene: fades out, stops the voice, frees the sample bank and form, stops the running script, plays hochzeit-exit.esc to its end and runs the common cutscene cleanup."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_RemoveCutsceneCommand.c",
+    "verdict": "part-of",
+    "machine": "cut-pending-cutscenes",
+    "reason": "Command handler that removes a planned cutscene: clears the cutscene id of every participant still pointing at it, frees the queue entry and reports success."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ResetCharacterSlots.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Zeroes the 16-entry cutscene spectator table, called by cut_ExecuteCutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ResetParticipantState.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-turn-round",
+    "reason": "For the participant with the given id, sends a copy of its answer slot with the done and ready fields set to 1 and the answer cleared to all machines and waits for the command; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_ResolveSimpleCombat.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-cutscene",
+    "reason": "Per-participant step of a skipped fight: writes result 0 and the plundered amount when cut_CombatResolved says the fight already ended in the start dialog, else result 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SendExitSlotCommand.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Gives a fighter task 8 (leave through an exit) and sends the order with cm_SendUpdateCutsceneEntitySlot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c",
+    "verdict": "part-of",
+    "machine": "cut-random-seed",
+    "reason": "Variant without address that stores the given value as cut_RandomSeed and formats an unused debug string."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c",
+    "verdict": "machine",
+    "machine": "cut-random-seed"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-thrown-weapon",
+    "reason": "Claims a free slot of the 32 bomb throw slots, creates the ob_BOMBE model above the thrower and starts a four-key arc animation to the target cell, storing object, animation handle and target cell in the slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SpawnCombatActor.c",
+    "verdict": "part-of",
+    "machine": "cut-battle-arena-setup",
+    "reason": "Copies a fighter's entity record into a free entry of the 32-entry small entity table, spawns its character, marks it as fighter, attaches its gear, scales it by weapon size, names it cmb_<id> and refills its ammunition (6 or 15)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SpawnCutsceneSpectator.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CutsceneSpectators[idx] and names it sp_<id>; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_SyncEntityTransform.c",
+    "verdict": "part-of",
+    "machine": "cm-ex-dispatch-cutscene-action",
+    "reason": "Snaps a fighter's model to the position and rotation in a cutscene command when they differ by more than 8 units and stores the sent state value in the entity's field +0x24."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_TriggerUnitCollapse.c",
+    "verdict": "part-of",
+    "machine": "cut-duel",
+    "reason": "Below 10 percent health: spawns blood, cancels the character's actions, queues the sink-to-ground animation with a blood pool callback, makes the model unpickable and sets cut_DuelFinishedFlag; no caller in the source tree."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_UnloadSampleBank.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Releases a sample bank unless cut_SkipMode is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForBlackOverlay.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "Gold variant of the fade: unless in skip mode, creates the BLACK overlay over the viewport and runs frames until it reports done bit 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForPendingScripts.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Runs frames until none of the 128 script slots is in use with state -2 (waiting to finish), or the frame loop ends."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Unless in skip mode, runs cutscene frames until the script with the given id no longer exists in the script slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForScriptExit.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Same wait as cut_WaitForScript with the fixed frame flags 0x79706."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForScriptOrInput.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Unless in skip mode, runs cutscene frames until the script is gone (returns 0) or the right mouse button is released, then returns the abort callback's result or 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForTimeoutOrInput.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "Modal wait registered as frame handler: ends its level through d2_DialogCloseRequested after secs/14 game ticks or on a right click (calling the abort callback), updating floating texts and player names each frame."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitSeconds.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "Modal wait registered as frame handler that requests its level to close after secs/14 game ticks, updating floating texts and player names each frame; skipped in skip mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_WaitTicks.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "Modal wait registered as frame handler that requests its level to close once cut_CurrentTick has advanced by the duration; skipped in skip mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_birth_death_events.c",
+    "verdict": "machine",
+    "machine": "cut-birth-cutscene"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/cut_unit_defeat_and_pickup.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-winner",
+    "reason": "cut_HandleUnitDefeat: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/d2_ShowMedicusDialog.c",
+    "verdict": "part-of",
+    "machine": "action-request-mode-dispatch",
+    "reason": "Physician visit: a computer character pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests), and with a coin flip is paid back 2 percent of wealth, healed by half and cured of one affliction; a human gets a dialog with the price and the same outcome on OK."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/d3_GetObjectEntity.c",
+    "verdict": "stateless",
+    "reason": "Gold getter returning the entity pointer stored at +0x200 of a scene object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/d3s_ReleaseCache.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-system-lifecycle",
+    "reason": "Releases the three shadow render textures, zeroes the shadow texture size limits, frees the shadow cache and the interior supermap."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/dialog_5e3b.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "ls_QuickSave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); d2_EnterMenuScreen fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_CharacterSitsDown.c",
+    "verdict": "part-of",
+    "machine": "ch-character-flags",
+    "reason": "Gold script command that reports sitting flag 0x10 of the character flag word, logging a script error for a null character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_CharacterSitting.c",
+    "verdict": "part-of",
+    "machine": "ch-character-flags",
+    "reason": "Gold script command, same body as ecmd_CharacterSitsDown: reports sitting flag 0x10 of the character flag word."
+  }
+]

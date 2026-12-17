@@ -354,7 +354,7 @@
       "calls": [
         "gm_HandleAbbitte"
       ],
-      "doc": "The person uses the privilege: its action runs now (here Abbitte, the apology) and the handler reports success.",
+      "doc": "The person uses the privilege: its action runs now (here Abbitte, \"Beg forgiveness\") and the handler reports success.",
       "src": "gm_HandleAbbittePrivilege.c:23"
     },
     {
@@ -412,18 +412,18 @@
     }
   ],
   "notes": [
-    "Line references use gm_HandleAbbittePrivilege.c (table slot 43, office 0x18, tooltip 0x1de9, action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.",
-    "Slot 28 gm_HandleBecircenPrivilege: office 0x16, 0x19 or 0x12, tooltip 0x1dad, action gm_HandleBecircen.",
-    "Slot 29 gm_HandleGegenspionagePrivilege: office 0x13, 0x14, 0x18 or 0x1a, tooltip 0x1db6, action gm_HandleGegenspionage.",
-    "Slot 39 gm_HandleDrainTargetApPrivilege: office 0x17, 0x13, 0x14 or 0x0d, tooltip 0x1dd6, action gm_HandleDrainTargetAP.",
-    "Slot 41 gm_DispatchBekehrenAction: office 0x15 or 0x1a, tooltip 0x1de0, action gm_HandleBekehren.",
-    "Slot 42 gm_HandleFriedenStiftenPrivilege: office 0x1b, tooltip 0x1de3, action gm_HandleFriedenStiften.",
-    "Slot 44 gm_DispatchCourtTrialAction: office 0x12 or 0x16, tooltip 0x1dec, action d2_RunBeweiseSichtenAltDialog.",
-    "Slot 18 gm_HandleAbsetzenPrivilege: any office (+0x166 != 0), tooltip 0x1d98, action d2_ShowAbsetzenDialog. Bit 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.",
-    "Slot 50 gm_DispatchVerhoerAction: needs bit 0x800 of +0x1cc and not bit 0x40000, tooltip 0x1e0d, action gm_HandleVerhoer. The action result is ORed into the code (res | 2, res | 0xa).",
-    "Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 gm_HandleBaumeisterPrivilege (office 0x0a), slot 35 gm_HandleBuergermeisterPrivilege (office 0x0f), slot 30 and 31 Kerkermeister (office 0x11), slot 26 gm_HandleImperialRankPrivilege (+0x169 in 0x1e..0x21), slot 15 gm_HandleLoanCapRank6Privilege (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (bit 0x200 of +0x1cc). In mode 3 they show d2_ShowPrivilegMessage to the local player and return 2.",
+    "Line references use gm_HandleAbbittePrivilege.c (table slot 43, office 0x18 Grand Inquisitor, tooltip 0x1de9 \"Beg forgiveness\", action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.",
+    "Slot 28 gm_HandleBecircenPrivilege: office 0x16 Privy Councillor, 0x19 Court Councillor or 0x12 Deacon, tooltip 0x1dad \"Bewitch\", action gm_HandleBecircen.",
+    "Slot 29 gm_HandleGegenspionagePrivilege: office 0x13 Prefect, 0x14 Inquisitor, 0x18 Grand Inquisitor or 0x1a Archbishop, tooltip 0x1db6 \"Counter-espionage\", action gm_HandleGegenspionage.",
+    "Slot 39 gm_HandleDrainTargetApPrivilege: office 0x17 Colonel, 0x13 Prefect, 0x14 Inquisitor or 0x0d Judge, tooltip 0x1dd6 \"Interrogate someone\" (key _PA_UNIQUE_VERHOER), action gm_HandleDrainTargetAP.",
+    "Slot 41 gm_DispatchBekehrenAction: office 0x15 Bishop or 0x1a Archbishop, tooltip 0x1de0 \"Convert the people\", action gm_HandleBekehren.",
+    "Slot 42 gm_HandleFriedenStiftenPrivilege: office 0x1b Sovereign, tooltip 0x1de3 \"Make peace between 2 people\", action gm_HandleFriedenStiften.",
+    "Slot 44 gm_DispatchCourtTrialAction: office 0x12 Deacon or 0x16 Privy Councillor, tooltip 0x1dec \"Summon the inquisition\", action d2_RunBeweiseSichtenAltDialog.",
+    "Slot 18 gm_HandleAbsetzenPrivilege: any office (+0x166 != 0), tooltip 0x1d98 \"Demand a removal\", action d2_ShowAbsetzenDialog. Bit 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.",
+    "Slot 50 gm_DispatchVerhoerAction: needs bit 0x800 of +0x1cc and not bit 0x40000, tooltip 0x1e0d \"Supreme office management\" (key _PA_AMTSRAUSWURF, removal from office), action gm_HandleVerhoer. The action result is ORed into the code (res | 2, res | 0xa).",
+    "Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 gm_HandleBaumeisterPrivilege (office 0x0a Building Master), slot 35 gm_HandleBuergermeisterPrivilege (office 0x0f Mayor), slot 30 and 31 Kerkermeister (office 0x11 Dungeon Master), slot 26 gm_HandleImperialRankPrivilege (+0x169 in 0x1e..0x21, the masters of the Perfumers', Smiths', Stone Masons' and Joiners' guilds), slot 15 gm_HandleLoanCapRank6Privilege (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (bit 0x200 of +0x1cc). In mode 3 they show d2_ShowPrivilegMessage to the local player and return 2.",
     "Slot 7 gm_HandleIntimidationPrivilege (title +0x0d >= 3) runs gm_RunIntimidationAction in mode 3. Slot 8 gm_HandleDuelChallengeCommand (title >= 3 and bit 0x400 of +0x1c8 clear) runs gm_RunDuelChallengeAction. Slot 6 gm_HandleChooseProfessionCommand (kind 6 or 5) returns d2_RunProfessionSelectDialog() | 2 in mode 3 for the local player.",
-    "Slot 0 gm_HandleCourtshipCommand is SIZE_MISMATCH in C and was read from GoldTL 0x004f7210: modes 1 and 3 only. If spouse id +0x5c is set, the spouse record must exist and either have byte +8 equal to 0 or kind 0x0f, otherwise 1. Mode 3 returns d2_RunCourtshipDialog() | 2. Mode 1 writes tooltip 0x1ce2 with the courted person if an action of type 0x41 belongs to the local player, else tooltip 0x1ce1, and returns 2.",
-    "The office numbers are values of the Amt byte +0x166. Their names were not resolved here."
+    "Slot 0 gm_HandleCourtshipCommand is SIZE_MISMATCH in C and was read from GoldTL 0x004f7210: modes 1 and 3 only. If spouse id +0x5c is set, the spouse record must exist and either have byte +8 equal to 0 or kind 0x0f, otherwise 1. Mode 3 returns d2_RunCourtshipDialog() | 2. Mode 1 writes tooltip 0x1ce2 with the courted person if an action of type 0x41 belongs to the local player, else tooltip 0x1ce1 \"Court a spouse\" (0x1ce2 reads \"You are wooing\" and the name), and returns 2.",
+    "The office numbers are values of the Amt byte +0x166 (second office class +0x169). Their names are read at run time through amt_OfficeNames, a view into the loaded text table at txt_TextEntries byte offset 0x94c, so office n is text 0x253 + n; the names above were read from the game's text data (key _AEMTER_MAENNLICH). The handler names gm_HandleDrainTargetApPrivilege (slot 39) and gm_DispatchVerhoerAction (slot 50) do not match their tooltips: slot 39 is the interrogation (Verhoer) and slot 50 the removal from office."
   ]
 }

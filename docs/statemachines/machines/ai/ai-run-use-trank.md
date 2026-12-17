@@ -49,12 +49,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Method 0x24 stored | run |  | Item and definition present? | The decision loop executes the stored method for the entity. | `run_ret = 0` |  | `ai_RunUseTrank.c:20` |
-| 1 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseTrank.c:28` |
-| 2 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_RunUseTrank.c:52` |
+| 1 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseTrank.c:27` |
+| 2 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_RunUseTrank.c:31` |
 | 3 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  |  | `ai_RunUseTrank.c:32` |
-| 4 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseTrank.c:52` |
-| 5 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x24`<br>`effect_scale_x2 = 2`<br>returns `0x24` |  | `ai_RunUseTrank.c:37` |
-| 6 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x24`<br>`effect_scale_x2 = -1`<br>returns `0x24` |  | `ai_RunUseTrank.c:44` |
+| 4 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseTrank.c:35` |
+| 5 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x24`<br>`effect_scale_x2 = 2`<br>returns `0x24` |  | `ai_RunUseTrank.c:36` |
+| 6 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x24`<br>`effect_scale_x2 = -1`<br>returns `0x24` |  | `ai_RunUseTrank.c:43` |
 | 7 | gm_UseSpecialObject | automatic |  | Executed | The object was used without a reported direction. The action still counts as executed. | `run_ret = 0x24`<br>`effect_scale_x2 = 0`<br>returns `0x24` |  | `ai_RunUseTrank.c:49` |
 | 8 | Executed | run |  | Item and definition present? | The decision loop executes the stored method for the entity. | `run_ret = 0` |  | `ai_RunUseTrank.c:20` |
 | 9 | Run failed (returns 0) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. | `run_ret = 0` |  | `ai_RunUseTrank.c:20` |

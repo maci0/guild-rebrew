@@ -55,11 +55,11 @@ stateDiagram-v2
 | 5 | Not decided yet | flag-producers | `weak && roll < 0x60` | Decision made | A worker is poorly trained, but in three of four cases the master keeps everyone working. | `checked = 1` | `gm_RandomMod` | `ai_FlagWorkerTrainingNeeded.c:51` |
 | 6 | Not decided yet | flag-producers |  | Decision made | All free or producing workers are chosen for training. | `checked = 1`<br>`marked = idle` |  | `ai_FlagWorkerTrainingNeeded.c:60` |
 | 7 | Not decided yet | dispatch | `training >= 2` | Not decided yet | Two workers are already training; nobody else may leave. | `talent = 0` |  | `ai_DispatchWorkerRecovery.c:103` |
-| 8 | Not decided yet | dispatch | `marked > 0` | Not decided yet | Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13). | `talent = second_weaker ? 3 : 2`<br>`marked = max(0, marked - (2 - training))`<br>`training = 2` | `gm_QueryEntities` `cm_SendCopyEntityData` | `ai_DispatchWorkerRecovery.c:129` |
+| 8 | Not decided yet | dispatch | `marked > 0` | Not decided yet | Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13). | `talent = second_weaker ? 3 : 2`<br>`marked = max(0, marked - (2 - training))`<br>`training = 2` | `gm_QueryEntities` `cm_SendCopyEntityData` | `ai_DispatchWorkerRecovery.c:142` |
 | 9 | Not decided yet | dispatch |  | Not decided yet | Nobody is chosen; nothing is sent. | `talent = 0` |  | `ai_DispatchWorkerRecovery.c:129` |
 | 10 | Not decided yet | trained | `training > 0` | Not decided yet | A worker has finished training and is free for work again, which makes room for the next one. | `training--` |  | `ai_DispatchWorkerRecovery.c:94` |
 | 11 | Decision made | dispatch | `training >= 2` | Decision made | Two workers are already training; nobody else may leave. | `talent = 0` |  | `ai_DispatchWorkerRecovery.c:103` |
-| 12 | Decision made | dispatch | `marked > 0` | Decision made | Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13). | `talent = second_weaker ? 3 : 2`<br>`marked = max(0, marked - (2 - training))`<br>`training = 2` | `gm_QueryEntities` `cm_SendCopyEntityData` | `ai_DispatchWorkerRecovery.c:129` |
+| 12 | Decision made | dispatch | `marked > 0` | Decision made | Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13). | `talent = second_weaker ? 3 : 2`<br>`marked = max(0, marked - (2 - training))`<br>`training = 2` | `gm_QueryEntities` `cm_SendCopyEntityData` | `ai_DispatchWorkerRecovery.c:142` |
 | 13 | Decision made | dispatch |  | Decision made | Nobody is chosen; nothing is sent. | `talent = 0` |  | `ai_DispatchWorkerRecovery.c:129` |
 | 14 | Decision made | trained | `training > 0` | Decision made | A worker has finished training and is free for work again, which makes room for the next marked one. | `training--` |  | `ai_DispatchWorkerRecovery.c:94` |
 
@@ -83,8 +83,8 @@ stateDiagram-v2
 | `idle` | input | int | 3 | 0..12 | Workers who may be marked: free ones, and for the production routine also those producing (4) or searching raw materials (0x8c). |
 | `marked` | internal | int | 0 | 0..12 | Workers carrying bit 0x10 of f_1b4: chosen for training. |
 | `training` | internal | int | 0 | 0..12 | Workers with a running training action 0x16. |
-| `second_weaker` | input | bool | 0 |  | Talent byte +0x83 is below talent byte +0x82, so talent 3 is trained instead of talent 2. |
-| `talent` | output | int | 0 | 0 = none, 2 = 2, byte +0x82, 3 = 3, byte +0x83 | Talent index in the last training request, 0 for none. |
+| `second_weaker` | input | bool | 0 |  | Talent byte +0x83 (Combat) is below talent byte +0x82 (Stealth), so talent 3 is trained instead of talent 2. |
+| `talent` | output | int | 0 | 0 = none, 2 = 2 Stealth, byte +0x82, 3 = 3 Combat, byte +0x83 | Talent index in the last training request, 0 for none. |
 
 ## Sources
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Notes
 
-- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. The names of talents 1 to 4 were not established.
+- That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. Talent i is byte +0x80+i with name text 0x16b7+i (gm_ObjBoostOneSkill.c:25..34, ShowPersonTooltip.c:108; Text_M00_Talente.res _TALENTE): 0 Negotiation, 1 Handicraft, 2 Stealth, 3 Combat, 4 Rhetoric. ai_FlagIdleWorkersForRecovery therefore tests Stealth and Combat, ai_FlagWorkerTrainingNeeded Handicraft, Stealth and Rhetoric.
 - When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_FlagIdleWorkersForRecovery.c:50, ai_FlagWorkerTrainingNeeded.c:54), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.
 - ai_FlagIdleWorkersForRecovery tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_DispatchWorkerRecovery.
 - The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.

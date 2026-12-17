@@ -60,7 +60,7 @@ stateDiagram-v2
 | 0 | Idle | accuse |  | Court building | The town is searched for a court building. | `judge = 0`<br>`extra_seat = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gs_StartCourtTrial.c:61` |
 | 1 | Court building | automatic | `!court_exists` | No court building | Without a court the accusation is silently dropped. | `ret = 0x10`<br>returns `0x10` |  | `gs_StartCourtTrial.c:67` |
 | 2 | Court building | automatic |  | Pick the judge | The trial message is prepared with accuser, accused and the local player as recipient. |  |  | `gs_StartCourtTrial.c:73` |
-| 3 | Pick the judge | automatic | `!alt_mode && judge_office_held` | Holder of office 0x11 | The holder of city office 13 presides. | `judge = 1` |  | `gs_StartCourtTrial.c:83` |
+| 3 | Pick the judge | automatic | `!alt_mode && judge_office_held` | Holder of office 0x11 | The holder of city office 13, the Judge, presides. | `judge = 1` |  | `gs_StartCourtTrial.c:83` |
 | 4 | Pick the judge | automatic | `!alt_mode` | Holder of office 0x11 | Nobody holds the judge's office, so gm_RichterKatholisch or gm_RichterEvangelisch (catholic or protestant judge) is drawn at random. | `judge = 2` | `gm_RandomMod` | `gs_StartCourtTrial.c:90` |
 | 5 | Pick the judge | automatic |  | Holder of office 0x11 | In the alternative mode the church judge follows the accuser's byte at +0xc: 0 gives the catholic judge, otherwise the protestant one. The C body names the byte female. Its use here suggests confession. | `judge = 3` |  | `gs_StartCourtTrial.c:101` |
 | 6 | Holder of office 0x11 | automatic | `!party_holds_0x11 && office_0x11_held && evidence_count > 2` | Find two participants | With more than two charges the holder of office 0x11 gets the fourth seat of the trial. | `extra_seat = 1` |  | `gs_StartCourtTrial.c:107` |
@@ -80,13 +80,13 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `court_exists` | input | bool | 1 |  | A building whose prototype category is 15 exists. |
 | `alt_mode` | input | bool | 0 |  | Fourth argument. 0 for the normal evidence dialogs, 1 for the alternative trial dialogs. |
-| `judge_office_held` | input | bool | 1 |  | Some character holds city office 13 (0xd). |
+| `judge_office_held` | input | bool | 1 |  | Some character holds city office 13 (0xd), the Judge. |
 | `party_holds_0x11` | input | bool | 0 |  | Accuser or accused holds city office 0x11. |
 | `office_0x11_held` | input | bool | 1 |  | Some character holds city office 0x11. |
 | `evidence_count` | input | int | 3 | 0..32 | Third argument, the number of charges. |
 | `first_found` | input | bool | 1 |  | The first search for a participant near the accuser succeeded. |
 | `second_found` | input | bool | 1 |  | The second search succeeded. |
-| `judge` | output | int | 0 | 0 = none, 1 = holder of office 13, 2 = random church judge, 3 = church judge by accuser byte +0xc | How the judge was chosen. |
+| `judge` | output | int | 0 | 0 = none, 1 = holder of office 13 (Judge), 2 = random church judge, 3 = church judge by accuser byte +0xc | How the judge was chosen. |
 | `extra_seat` | output | bool | 0 |  | 1 when the holder of office 0x11 was added as fourth participant. |
 | `ret` | output | int | 0 |  | Result code: 0x10 finished, 0x40 no participants found. |
 
@@ -99,6 +99,6 @@ stateDiagram-v2
 ## Notes
 
 - Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.
-- The names of city offices 13 and 0x11 are not in this file. Office 13 is used as judge here. The role of office 0x11 in the trial (for example prosecutor or bailiff) is unknown.
+- Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog.c:70-100), and gm_HandleKerkermeisterPrivilege requires office 0x11 (line 18). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).
 - The second participant search runs with the exclusion list updated by the first result only when the holder of office 0x11 was absent: the first result goes to list entry 2 if that is empty, otherwise to entry 3.
 - The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice.

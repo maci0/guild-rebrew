@@ -284,7 +284,7 @@
     }
   ],
   "notes": [
-    "The initial value -1 of dd_LineVertexCount is assumed from the checks in all three functions. Its initializer was not located.",
+    "dd_LineVertexCount starts at -1: its initializer in .data is 0xffffffff in both GOLDTL (0x006777ac) and GOLDDETL (0x0062269c).",
     "A batch opened by the misuse case (count 1) keeps an odd counter. It passes the limit test at 63 and ends at 65, one vertex past the 64 the limit is meant for.",
     "ReportClientMessage produces no output with the client's handler flags 0x10, see runtime-err-report-dispatch.",
     "Render state 7 set to 0 is the depth buffer enable state in Direct3D 8. Vertex format 0x44 is position with rhw plus diffuse colour.",

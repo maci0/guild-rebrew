@@ -154,7 +154,7 @@
         "gm_ff_Objekt"
       ],
       "doc": "An ordinary room is complete once its production store and general storage have their slot limits.",
-      "src": "spiel.c:3906"
+      "src": "spiel.c:3864"
     },
     {
       "from": "stall-setup",

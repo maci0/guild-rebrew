@@ -258,7 +258,7 @@
         "io_AcquireMouse"
       ],
       "doc": "The player switched to another program, so the game stops reading input.",
-      "src": "main_WindowProc.c:454"
+      "src": "main_WindowProc.c:102"
     },
     {
       "from": "released",
@@ -269,21 +269,21 @@
         "io_AcquireMouse"
       ],
       "doc": "The player came back and input is read again.",
-      "src": "main_WindowProc.c:442"
+      "src": "main_WindowProc.c:90"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-gained",
       "doc": "Activation while the devices are already held changes nothing.",
-      "src": "main_WindowProc.c:407"
+      "src": "main_WindowProc.c:55"
     },
     {
       "from": "released",
       "to": "released",
       "event": "focus-lost",
       "doc": "A repeated deactivation changes nothing.",
-      "src": "main_WindowProc.c:448"
+      "src": "main_WindowProc.c:96"
     }
   ],
   "notes": [

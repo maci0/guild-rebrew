@@ -76,7 +76,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a copy of the record and does not drive it. |
-| `flag2` | input | bool | 1 |  | flags & 2 (+0x78). The handlers post messages and send state changes only when it is set. |
+| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `a_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the threatened character. |
 | `b_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the character who threatens. |
@@ -98,4 +98,3 @@ stateDiagram-v2
 - cm_SendSetHE changes action_state on every peer through cm_ExSetHE after the command round trip. The machine applies it at once.
 - Create handler registered for action kind 0x2e; the per-step handler is he_HandleAction0x2e, which owns the states after this decision.
 - Lines 44 to 51: after cm_SendSetHE(-1) for a missing entity there is no return, so cm_SendSetHE(0) is sent as well and the entity pointers are read while one is null. The function status is RELOC in all three clients, so this is the shipped behavior.
-- The meaning of flags & 2 is not established in this file.

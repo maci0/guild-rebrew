@@ -79,10 +79,10 @@ stateDiagram-v2
 ## Notes
 
 - d3_DestroyObject on a null pointer returns 0 and does nothing (line 272).
-- d3_UnlinkObject on an object with no siblings reads object->eltern (parent). Calling it on a detached object therefore dereferences a null parent. Whether callers avoid that was not checked.
+- d3_UnlinkObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterSceneObjectTl (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AttachSceneNode, which have one. d3_UnlinkObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterSceneObjectTl does not link; whether any caller creates and destroys such an object was not checked.
 - d3_ReleaseObjectResources (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.
 - d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ClearObjectDrawRecord instead.
 - d3_CleanupObjectAuxSlots releases the four zusatz (extra) slots when zusatz_flag is set. It does not change the link state.
 - d3_DisposeObject (GoldTL 0x004398d0) is not covered by this machine.
-- The Gold only function d3_ClipVertexList in this file (status STUB) is a polygon clipper and has no state. It was not modeled and its native body was not read.
+- The Gold only function d3_ClipVertexList in this file (GOLD 0x00439c90, status STUB, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.
 - The addresses in the file are annotated for GOLDDETL only. The GoldTL addresses come from functions.tsv.

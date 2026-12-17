@@ -1,0 +1,225 @@
+{
+  "id": "action-sim-unfall-krankheiten",
+  "title": "Accident and illness sweep, kinds 0x66 and 0x70",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Two standing actions, kind 0x66 HE_SIM_UNFALL (accidents) and kind 0x70 HE_SIM_KRANKHEITEN (illnesses), walk the 768 person slots with the same cursor. Every 30 game minutes between 10:00 and 17:30 one run rolls an accident or an illness for the next 12 slots, stepping the slot index by a random stride. After 768 visits the sweep restarts the next day at 10:00 with a new start slot and stride.",
+  "stateVar": "((HE_ACTION_RECORD*) s)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/RunSimUnfall.c",
+      "function": "RunSimUnfall",
+      "module": "GOLDTL",
+      "va": "0x00554820",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartSimUnfall.c",
+      "function": "he_StartSimUnfall",
+      "module": "GOLDTL",
+      "va": "0x00554770",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/RunSimKrankheiten.c",
+      "function": "RunSimKrankheiten",
+      "module": "GOLDTL",
+      "va": "0x00556ed0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitSimKrankheiten.c",
+      "function": "he_InitSimKrankheiten",
+      "module": "GOLDTL",
+      "va": "0x00556e30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stride",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0xb0: slot stride of the current sweep. 0 means no sweep is set up; the next run picks one of 1, 3, 5, 7, 11, 13, 17, 19, 749, 751, 755, 757, 761, 763, 765 or 767 at random and a random start slot (+0xac, 0 to 767)."
+    },
+    {
+      "name": "visited",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 768,
+      "doc": "Field +0xb4: slots visited in the current sweep. Each run adds 12; at 768 or more the sweep ends."
+    },
+    {
+      "name": "due_minute",
+      "role": "internal",
+      "type": "int",
+      "init": 600,
+      "min": 600,
+      "max": 1050,
+      "doc": "Due time of the next run as minutes after midnight (hour at +0x56, minute at +0x58). The create handler sets 10:00 of the current day; runs advance it by 30 minutes."
+    },
+    {
+      "name": "days",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of times the due day at +0x52 was moved to the next day."
+    },
+    {
+      "name": "runs",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of runs that rolled for 12 slots."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartSimUnfall() / he_InitSimKrankheiten()",
+      "doc": "Create handler. Both set the due time to the current game day at 10:00 and clear +0xac, +0xb0 and +0xb4."
+    },
+    {
+      "id": "tick",
+      "label": "RunSimUnfall() / RunSimKrankheiten()",
+      "doc": "Run handler, called by he_RunDueActions once the due time has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2",
+      "doc": "The action framework marks the record cancelled."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The standing action was created at the start of a player's turn and its slot is filled, but the create handler has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Sweeping",
+      "value": "0",
+      "doc": "The sweep is active. Each due run checks the next 12 person slots for an accident or an illness."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "The framework has cancelled the action. The next run frees it."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action record is released."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "due_minute = 600",
+        "stride = 0",
+        "visited = 0"
+      ],
+      "src": "he_StartSimUnfall.c:9",
+      "doc": "The first run is due at 10:00 of the current day with no sweep set up yet."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "RunSimUnfall.c:57",
+      "doc": "The framework cancels the action; both run handlers test for -2 first."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "RunSimUnfall.c:58",
+      "doc": "A cancelled sweep is freed without rolling anything."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "visited + 12 >= 768",
+      "actions": [
+        "runs++",
+        "visited = 0",
+        "stride = 0",
+        "due_minute = 600",
+        "days++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_IsEntityEligibleForAccident",
+        "gm_ApplyEntityHealthDelta",
+        "he_HandleAccidentOutcome"
+      ],
+      "src": "RunSimUnfall.c:117",
+      "doc": "The last 12 slots of the sweep are rolled. The cursor is cleared and the next sweep starts the next day at 10:00 with a new stride and start slot."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "due_minute + 30 >= 1080",
+      "actions": [
+        "runs++",
+        "visited += 12",
+        "due_minute = 600",
+        "days++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_IsEntityEligibleForAccident",
+        "gm_ApplyEntityHealthDelta",
+        "he_HandleAccidentOutcome",
+        "gm_AddTime"
+      ],
+      "src": "RunSimUnfall.c:127",
+      "doc": "The 17:30 run rolls 12 slots. Adding 30 minutes reaches 18:00, so the next run is moved to 10:00 of the next day."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "runs++",
+        "visited += 12",
+        "due_minute += 30"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_IsEntityEligibleForAccident",
+        "gm_ApplyEntityHealthDelta",
+        "he_HandleAccidentOutcome",
+        "gm_AddTime"
+      ],
+      "src": "RunSimUnfall.c:126",
+      "doc": "Twelve slots are rolled, a new stride being chosen first when none is set, and the next run is due 30 minutes later."
+    }
+  ],
+  "notes": [
+    "Accident roll (RunSimUnfall.c:95): a person passes he_IsEntityEligibleForAccident and has a home whose owner slot (+0x27) is set; with x = tech effect 2 of the home times 0.0125, an accident happens when 100 * rand < 25 - 20x. Health drops by 50 plus gm_RandomMod(255 * clamp(2 - x, 0, 2) + 1) and he_HandleAccidentOutcome reports the result.",
+    "Illness roll (RunSimKrankheiten.c:106): a person passing he_IsEntityEligibleForIllness gets threshold 25 - rand * k / 2 when homeless (reduced by a quarter with special object 0x2b3), minus a protection from tech effect 8 of the home that uses a different factor for category 2 buildings. gm_ApplyRandomDisease picks the disease; the home owner is told through he_ResolveAccidentOutcome, or a kind 6 or 7 person gets message 0x163c when the disease threshold is below its health.",
+    "The guards show kind 0x66. RunSimKrankheiten has the same structure with lines 68 (cancel), 144 (sweep end) and 153 (18:00 rollover). At the sweep end RunSimKrankheiten sets the hour to 10 and the day forward but leaves the minute at +0x58 unchanged, while RunSimUnfall also sets it to 0.",
+    "Strides 3 and 765 share the factor 3 with 768, so a sweep with one of them visits only every third slot, each three times. All other strides are coprime with 768 and visit every slot once.",
+    "Any action_state other than 0 and -2 makes both run handlers return after setting up the stride, without rolling or rescheduling. No code path that sets such a state for these kinds was found.",
+    "The creator is the turn start code (see player-turn-begin), which creates one action of each kind when none exists.",
+    "GOLD has one create handler for both kinds: he_RegisterEventHandlers (GOLD 0x005532b0) registers he_InitTimedActionState (GOLD 0x0054c710) for kind 0x66 with RunSimUnfall (push at 0x005537fb) and for kind 0x70 with RunSimKrankheiten (push at 0x005538eb). Its body equals he_InitSimKrankheiten: due time = current game time with the hour set to 10, minute +0x58, +0x5c, +0xac, +0xb0 and +0xb4 cleared."
+  ]
+}

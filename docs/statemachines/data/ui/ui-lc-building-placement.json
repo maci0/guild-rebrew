@@ -1,0 +1,505 @@
+{
+  "id": "ui-lc-building-placement",
+  "title": "Building placement (lc_GebaeudeAusrichten)",
+  "level": 3,
+  "parent": "ui-d2-stadt-bauen-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal loop in which the player picks a free construction site for a new building. It loads the 3D variants of the building type, marks every unused site of the matching kind with a pennant, opens the city scroll map once, and then lets a ghost of the building follow the mouse, snapping to the nearest free site and turning green there or red elsewhere. A left click on a site asks to confirm the cost; the function returns the chosen site object and the variant file name, or 0. Called from d2_RunStadtBauenDialog and d2_ShowBuildingMenu, whose 'placing' states it details.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c",
+      "function": "lc_GebaeudeAusrichten",
+      "module": "GOLDTL",
+      "va": "0x005988b0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owns_same_type2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building type has prototype class 2 and the local player already owns a building of this type."
+    },
+    {
+      "name": "confirm_dup",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player answers yes to text 0x17f2, which warns about building a second one of this type."
+    },
+    {
+      "name": "groups",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 128,
+      "doc": "Number of 3D variant files gebaeude/*gb_<NAME>.ogr, then gebaeude/*gb_<NAME>_A.ogr, _B and so on, that resolve in the file system; the search stops at the first missing lettered file."
+    },
+    {
+      "name": "prefix_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lc_GetBauplatzPrefix knows the construction site object prefix for this building type."
+    },
+    {
+      "name": "sites",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "doc": "Unused construction site objects with that prefix in the scene, as collected by d3_CollectUnusedSceneObjects; each gets a BAU_WIMPEL pennant."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The randomly picked variant model loads (d3_LoadObjectFile returns an object)."
+    },
+    {
+      "name": "map_pick",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player clicks a site in the city scroll map dialog instead of closing it."
+    },
+    {
+      "name": "near_site",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindNearestSceneObject finds a free site close to the ghost's position this frame."
+    },
+    {
+      "name": "confirm_cost",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player answers yes to text 0x17ef, which shows the cost from gm_CalcBuildingCost."
+    },
+    {
+      "name": "colour",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not yet tinted",
+        "1": "green, on a site",
+        "2": "red, no site"
+      },
+      "doc": "Frame slot iRot: the tint last applied to the ghost, so the colour is only changed when it differs."
+    },
+    {
+      "name": "first_map",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Frame slot iFlag44: the city map has not been closed yet. Closing it the first time without a pick ends placement."
+    },
+    {
+      "name": "close_req",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested: main_RunFrameLoop returns 0 at the end of the frame and the loop ends."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Frame slot iErgebnis is the chosen site object (returned and name_aus gets the variant path) or 0 (the ghost is destroyed and name_aus is emptied)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "frame",
+      "doc": "One pass of the placement loop: the ghost follows the mouse over the terrain and snaps to the nearest free site."
+    },
+    {
+      "id": "map-button",
+      "label": "city map / compass / key 0x32",
+      "doc": "The player presses the left button on the HUD city map or compass button, or the last key scancode is 0x32 (DIK_M in DirectInput numbering), which opens the city scroll map."
+    },
+    {
+      "id": "right-release",
+      "label": "right button released",
+      "doc": "The player releases the right mouse button to give up placing."
+    },
+    {
+      "id": "left-click",
+      "label": "left click",
+      "doc": "The player clicks the left mouse button to build on the current site."
+    }
+  ],
+  "initial": "check-duplicate",
+  "states": [
+    {
+      "id": "check-duplicate",
+      "label": "Duplicate check",
+      "kind": "choice",
+      "doc": "For buildings of prototype class 2 the local player's buildings are searched (gm_StartFilteredEntitySearch(2, 4, player, 5, 2)) for one of the same type.",
+      "src": "0x00598915"
+    },
+    {
+      "id": "find-variants",
+      "label": "Find variants",
+      "kind": "choice",
+      "doc": "Up to 128 variant model paths are probed; one variant index is drawn at random for the result name, for type class 0x21 it is byte 9 of the local player's slot record != 1 instead.",
+      "src": "0x00598a13"
+    },
+    {
+      "id": "collect-sites",
+      "label": "Collect sites",
+      "kind": "choice",
+      "doc": "Unused construction sites of the building's kind are collected; each gets a waving pennant tinted 0xc0a080 and the one nearest to the camera is remembered.",
+      "src": "0x00598b8a"
+    },
+    {
+      "id": "load-ghost",
+      "label": "Load ghost",
+      "kind": "choice",
+      "doc": "Scene lighting is refreshed, mouse buttons are cleared, the key scancode is set to 0x32 and a randomly chosen variant is loaded as the ghost at the position of the last pennant site, aligned to the terrain and tinted by whether a site is near.",
+      "src": "0x00598d06"
+    },
+    {
+      "id": "city-map",
+      "label": "City scroll map",
+      "kind": "choice",
+      "doc": "d2_RunCityScrollMapDialog shows the town map with the pennant sites. On the first frame it always opens because the scancode was preset to 0x32.",
+      "src": "0x00598f1c"
+    },
+    {
+      "id": "placing",
+      "label": "Placing ghost",
+      "doc": "The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at g_14ab2e4 and is red. On the first pass it also gets transparency key 0xdd.",
+      "src": "0x00598f69"
+    },
+    {
+      "id": "confirm",
+      "label": "Cost confirmation",
+      "kind": "choice",
+      "doc": "A message box shows the building name, its cost for the local player and a prototype value at +0x243; closing is requested either way.",
+      "src": "0x005991d6"
+    },
+    {
+      "id": "closing",
+      "label": "Closing",
+      "kind": "choice",
+      "doc": "main_RunFrameLoop has returned 0. The pennants are destroyed; without a result the ghost is too.",
+      "src": "0x005992b1"
+    },
+    {
+      "id": "placed",
+      "label": "Site chosen",
+      "kind": "final",
+      "doc": "Returns the site object; name_aus holds the variant path picked at the start.",
+      "src": "0x005992d5"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "kind": "final",
+      "doc": "Returns 0 without building. Covers the refused duplicate warning, a missing site prefix, a refused cost and closing the map or right-clicking.",
+      "src": "0x00599341"
+    },
+    {
+      "id": "no-sites",
+      "label": "No free site",
+      "kind": "final",
+      "doc": "No unused construction site exists for this building; the message box text at g_14ab2e0 is shown and 0 is returned.",
+      "src": "0x00599332"
+    },
+    {
+      "id": "model-error",
+      "label": "Model missing",
+      "kind": "final",
+      "doc": "No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportClientMessage and 0 is returned.",
+      "src": "0x00598b21"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check-duplicate",
+      "to": "cancelled",
+      "guard": "owns_same_type2 && !confirm_dup",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already has this one-per-player kind of building and declines to build another.",
+      "src": "0x00598986"
+    },
+    {
+      "from": "check-duplicate",
+      "to": "find-variants",
+      "guard": "!owns_same_type2 || confirm_dup",
+      "doc": "No duplicate, or the player wants a second one anyway.",
+      "src": "0x0059898c"
+    },
+    {
+      "from": "find-variants",
+      "to": "model-error",
+      "guard": "groups == 0",
+      "calls": [
+        "vfs_ResolvePath",
+        "ReportClientMessage"
+      ],
+      "doc": "Not even the base model file of the building exists.",
+      "src": "0x00598afd"
+    },
+    {
+      "from": "find-variants",
+      "to": "collect-sites",
+      "guard": "groups > 0",
+      "calls": [
+        "vfs_ResolvePath",
+        "gm_RandomMod"
+      ],
+      "doc": "The variant paths are stored and the result variant is chosen.",
+      "src": "0x00598b36"
+    },
+    {
+      "from": "collect-sites",
+      "to": "cancelled",
+      "guard": "!prefix_ok",
+      "calls": [
+        "lc_GetBauplatzPrefix"
+      ],
+      "doc": "The building type has no construction site kind; the function returns 0 without a message.",
+      "src": "0x00598b94"
+    },
+    {
+      "from": "collect-sites",
+      "to": "no-sites",
+      "guard": "prefix_ok && sites <= 0",
+      "calls": [
+        "d3_CollectUnusedSceneObjects",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Every site of this kind is taken, so the player is told there is no room.",
+      "src": "0x00598be3"
+    },
+    {
+      "from": "collect-sites",
+      "to": "load-ghost",
+      "guard": "prefix_ok && sites > 0",
+      "calls": [
+        "d3_CollectUnusedSceneObjects",
+        "d3_TransformPoint",
+        "d3_LoadObjectFile",
+        "d3_ChangeObjectTransparency",
+        "d3_SetSubtreeColor",
+        "d3_ApplyObjectAnimation"
+      ],
+      "doc": "Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects.",
+      "src": "0x00598be9"
+    },
+    {
+      "from": "load-ghost",
+      "to": "model-error",
+      "guard": "!load_ok",
+      "calls": [
+        "ReportClientMessage",
+        "d3_DestroyObject"
+      ],
+      "doc": "The chosen variant model fails to load; the pennants are removed.",
+      "src": "0x00598dc0"
+    },
+    {
+      "from": "load-ghost",
+      "to": "city-map",
+      "guard": "load_ok",
+      "actions": [
+        "colour = near_site ? 1 : 2"
+      ],
+      "calls": [
+        "UpdateSceneLighting",
+        "io_ClearInputButtonFlags",
+        "gm_RandomMod",
+        "d3_LoadObjectFile",
+        "d3_AlignObjectToTerrain",
+        "d3_FindNearestSceneObject",
+        "d3_SetSubtreeColor",
+        "d3_ComputeObjectWorldBounds"
+      ],
+      "doc": "The ghost appears and the first frame goes straight to the city map because of the preset scancode.",
+      "src": "0x00598ee5"
+    },
+    {
+      "from": "city-map",
+      "to": "placing",
+      "guard": "map_pick",
+      "actions": [
+        "first_map = 0"
+      ],
+      "calls": [
+        "d2_RunCityScrollMapDialog",
+        "d3_AnimateCameraToObject",
+        "d3_SetObjectGroundPosition"
+      ],
+      "doc": "The camera flies to the site picked on the map and the ghost is set down there.",
+      "src": "0x00598f2a"
+    },
+    {
+      "from": "city-map",
+      "to": "closing",
+      "guard": "!map_pick && first_map",
+      "actions": [
+        "first_map = 0",
+        "close_req = 1",
+        "result = 0"
+      ],
+      "calls": [
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "Closing the map the first time without a pick ends placement after this frame.",
+      "src": "0x00598f57"
+    },
+    {
+      "from": "city-map",
+      "to": "placing",
+      "guard": "!map_pick && !first_map",
+      "calls": [
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "Closing a later map leaves the ghost where it was.",
+      "src": "0x00598f61"
+    },
+    {
+      "from": "placing",
+      "to": "placing",
+      "event": "frame",
+      "guard": "near_site",
+      "actions": [
+        "colour = 1"
+      ],
+      "calls": [
+        "d3_FindNearestSceneObject",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d2_ShowStatusBanner",
+        "d3sm_RaycastScreenPoint",
+        "d3_GridPointToWorld",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The ghost is on or next to a free site: it snaps to the site, takes the site's rotation and is green.",
+      "src": "0x00598f85"
+    },
+    {
+      "from": "placing",
+      "to": "placing",
+      "event": "frame",
+      "guard": "!near_site",
+      "actions": [
+        "colour = 2"
+      ],
+      "calls": [
+        "d3_FindNearestSceneObject",
+        "d2_ShowStatusBanner",
+        "d3sm_RaycastScreenPoint",
+        "d3_GridPointToWorld",
+        "main_RunFrameLoop"
+      ],
+      "doc": "No free site near the mouse: the ghost is red and the banner shows the text at g_14ab2e4.",
+      "src": "0x00598ff5"
+    },
+    {
+      "from": "placing",
+      "to": "city-map",
+      "event": "map-button",
+      "doc": "The player opens the city scroll map to jump to another site.",
+      "src": "0x00598ee5"
+    },
+    {
+      "from": "placing",
+      "to": "closing",
+      "event": "right-release",
+      "actions": [
+        "close_req = 1",
+        "result = 0"
+      ],
+      "doc": "Right click gives up placement.",
+      "src": "0x0059902d"
+    },
+    {
+      "from": "placing",
+      "to": "confirm",
+      "event": "left-click",
+      "guard": "near_site",
+      "calls": [
+        "gm_CalcBuildingCost",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player clicks while the ghost sits on a site and is asked to pay the cost.",
+      "src": "0x00599194"
+    },
+    {
+      "from": "placing",
+      "to": "placing",
+      "event": "left-click",
+      "guard": "!near_site",
+      "doc": "A click away from any site does nothing.",
+      "src": "0x005991a2"
+    },
+    {
+      "from": "confirm",
+      "to": "closing",
+      "guard": "confirm_cost",
+      "actions": [
+        "close_req = 1",
+        "result = 1"
+      ],
+      "doc": "The player accepts the cost; the site the ghost last snapped to becomes the result.",
+      "src": "0x00599226"
+    },
+    {
+      "from": "confirm",
+      "to": "closing",
+      "guard": "!confirm_cost",
+      "actions": [
+        "close_req = 1",
+        "result = 0"
+      ],
+      "doc": "The player declines the cost; placement ends without building.",
+      "src": "0x00599230"
+    },
+    {
+      "from": "closing",
+      "to": "placed",
+      "guard": "result",
+      "calls": [
+        "d3_DestroyObject"
+      ],
+      "doc": "The pennants and the ghost are removed and the variant path is copied to name_aus.",
+      "src": "0x005992d5"
+    },
+    {
+      "from": "closing",
+      "to": "cancelled",
+      "guard": "!result",
+      "calls": [
+        "d3_DestroyObject"
+      ],
+      "doc": "The ghost and the pennants are removed and name_aus is set to an empty string.",
+      "src": "0x005992b9"
+    }
+  ],
+  "notes": [
+    "lc_GebaeudeAusrichten is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the flow was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.",
+    "The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.",
+    "The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.",
+    "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.",
+    "Whether io_LastKeyScancode is cleared between frames is decided outside this function; if it is not, the city map would reopen every frame until another key is pressed.",
+    "The placing states of ui-d2-stadt-bauen-dialog and ui-d2-building-menu both link here; the parent is the first of the two."
+  ]
+}

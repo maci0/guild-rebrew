@@ -67,7 +67,18 @@
   "twin": "GOLDTL 0x00417180",
   "function": "d3_CreateObjectParticleEffect",
   "file": "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c",
-  "reason": "Same calls and constants. The row also holds 0x00415bb0, the twin of d3_UpdateBloodSprayParticles (0x00417870)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x00415bb0",
+  "within": "0x00415ad0",
+  "size": 723,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00417870",
+  "function": "d3_UpdateBloodSprayParticles",
+  "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+  "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
  },
  {
   "module": "GOLD",
@@ -561,7 +572,18 @@
   "twin": "GOLDTL 0x0044b480",
   "function": "d3_LoadAGF",
   "file": "src/Develop/Units/m_alloc/d3_LoadAGF.c",
-  "reason": "Same calls and texts in the same order. Some code differs between the editions. The row also holds 0x0044df20, the twin of d3_GetModelRadius (0x0044c0c0)."
+  "reason": "Same calls and texts in the same order. Some code differs between the editions."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0044df20",
+  "within": "0x0044d330",
+  "size": 29,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0044c0c0",
+  "function": "d3_GetModelRadius",
+  "file": "src/Develop/Units/d3/d3_GetModelRadius.c",
+  "reason": "Same instructions. GOLD reads the radius pointer at +0x10 of the model, GOLDTL at +0x318."
  },
  {
   "module": "GOLD",
@@ -634,6 +656,17 @@
  },
  {
   "module": "GOLD",
+  "va": "0x00457450",
+  "within": "0x00456b50",
+  "size": 1739,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00453d80",
+  "function": "d3_StepParticleEmitter",
+  "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
+  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateConfiguredParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
+ },
+ {
+  "module": "GOLD",
   "va": "0x004586c0",
   "size": 161,
   "verdict": "twin",
@@ -681,7 +714,7 @@
   "va": "0x0045e04f",
   "size": 275,
   "verdict": "stateless",
-  "reason": "Not a function start. It is the tail of d3_ResampleTerrainSupermap (0x0045dbf0), shares its stack frame and jumps back into it. The loop resamples terrain cells."
+  "reason": "Not a function start. It is the tail of d3_ResampleTerrainSupermap (0x0045dbf0): it uses the same ebp frame, its loops jump back to 0x0045df22, 0x0045dfb0 and 0x0045dfeb, the head jumps forward into it at 0x0045e14d and 0x0045e15b, and the only epilogue and ret of the function are at 0x0045e15b. The loop resamples terrain cells and keeps no state between calls."
  },
  {
   "module": "GOLD",
@@ -816,7 +849,18 @@
   "twin": "GOLDTL 0x00495f80",
   "function": "ai_RunBildung",
   "file": "src/Develop/DieGildeAddOn/game/ai_RunBildung.c",
-  "reason": "Same calls and constants. The row also holds 0x00496600, the twin of ai_StartBildungBeruf (0x00495fe0)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x00496600",
+  "within": "0x004965a0",
+  "size": 1184,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00495fe0",
+  "function": "ai_StartBildungBeruf",
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -856,7 +900,18 @@
   "twin": "GOLDTL 0x00499640",
   "function": "ai_StartBeatUp",
   "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
-  "reason": "Same calls and constants. The row also holds 0x00499f10, the twin of ai_RunBeatUp (0x00499950)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x00499f10",
+  "within": "0x00499c00",
+  "size": 250,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00499950",
+  "function": "ai_RunBeatUp",
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -866,7 +921,18 @@
   "twin": "GOLDTL 0x0049a590",
   "function": "ai_StartUseObjectAps",
   "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c",
-  "reason": "Same calls and constants. The row also holds 0x0049ad70, the twin of ai_RunUseObjectAps (0x0049a7b0)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0049ad70",
+  "within": "0x0049ab50",
+  "size": 201,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0049a7b0",
+  "function": "ai_RunUseObjectAps",
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -876,7 +942,18 @@
   "twin": "GOLDTL 0x0049be10",
   "function": "ai_RunUseTrank",
   "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
-  "reason": "Same calls and constants. The row also holds 0x0049c560, the twin of ai_StartSpionage (0x0049bfa0)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0049c560",
+  "within": "0x0049c3d0",
+  "size": 389,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0049bfa0",
+  "function": "ai_StartSpionage",
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartSpionage.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -906,7 +983,18 @@
   "twin": "GOLDTL 0x0049d930",
   "function": "ai_StartBuergermeisterRathaus",
   "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterRathaus.c",
-  "reason": "Same calls and constants. The row also holds 0x0049e230, the twin of ai_RunBuergermeisterRathaus (0x0049dc70)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0049e230",
+  "within": "0x0049def0",
+  "size": 281,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0049dc70",
+  "function": "ai_RunBuergermeisterRathaus",
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1016,7 +1104,18 @@
   "twin": "GOLDTL 0x004b1320",
   "function": "hst_AdjustMarketCategoryPrices",
   "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x004b1600, the twin of he_ScheduleSellObjektForPersons (0x004b1740)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004b1600",
+  "within": "0x004b11e0",
+  "size": 213,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004b1740",
+  "function": "he_ScheduleSellObjektForPersons",
+  "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1066,7 +1165,18 @@
   "twin": "GOLDTL 0x004b5b20",
   "function": "main_ExitToGameLoop",
   "file": "src/Develop/DieGildeAddOn/game/main_ExitToGameLoop.c",
-  "reason": "Same calls and constants. The row also holds 0x004b5970, the twin of d2_RunActiveHistoryMissionDialog (0x004b5b40)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004b5970",
+  "within": "0x004b5950",
+  "size": 684,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004b5b40",
+  "function": "d2_RunActiveHistoryMissionDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
+  "reason": "Same calls and constants in the same order; only the addresses of globals differ. It calls main_ExitToGameLoop, the head of this row."
  },
  {
   "module": "GOLD",
@@ -1076,7 +1186,29 @@
   "twin": "GOLDTL 0x004b7f70",
   "function": "gm_HandleEntityMsg18",
   "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg18.c",
-  "reason": "Same calls and constants. The row also holds 0x004b7d80, the twin of gm_HandleMsg19GrantBonusAndFavor (0x004b8130). The row also holds 0x004b7f40, the twin of gm_HandleMsg1aDropFavor (0x004b82f0)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004b7d80",
+  "within": "0x004b7bc0",
+  "size": 447,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004b8130",
+  "function": "gm_HandleMsg19GrantBonusAndFavor",
+  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg19GrantBonusAndFavor.c",
+  "reason": "Same instructions; only the addresses of globals differ."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004b7f40",
+  "within": "0x004b7bc0",
+  "size": 285,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004b82f0",
+  "function": "gm_HandleMsg1aDropFavor",
+  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1aDropFavor.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1086,7 +1218,18 @@
   "twin": "GOLDTL 0x004b9030",
   "function": "gm_SabotageHandlungShipment",
   "file": "src/Develop/DieGildeAddOn/game/gm_SabotageHandlungShipment.c",
-  "reason": "Same calls and constants. The row also holds 0x004b8f70, the twin of gm_HandleMsg24PostHandlungNews (0x004b9320)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004b8f70",
+  "within": "0x004b8c80",
+  "size": 518,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004b9320",
+  "function": "gm_HandleMsg24PostHandlungNews",
+  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg24PostHandlungNews.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1096,7 +1239,18 @@
   "twin": "GOLDTL 0x004bb0b0",
   "function": "gm_HandleEntityMsg38",
   "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg38.c",
-  "reason": "Same calls and constants. The row also holds 0x004bae20, the twin of gm_HandleMsg39DebitWealth (0x004bb210)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004bae20",
+  "within": "0x004bacc0",
+  "size": 259,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004bb210",
+  "function": "gm_HandleMsg39DebitWealth",
+  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg39DebitWealth.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1166,7 +1320,18 @@
   "twin": "GOLDTL 0x004c35f0",
   "function": "d3snd_PlayWorkerOrderVoice",
   "file": "src/Develop/Units/d3/d3snd_PlayWorkerOrderVoice.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x004c2f30, the twin of d3snd_PlayShopFavorGreeting (0x004c3800)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004c2f30",
+  "within": "0x004c2d20",
+  "size": 417,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004c3800",
+  "function": "d3snd_PlayShopFavorGreeting",
+  "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+  "reason": "Same instructions. GOLD reads +0x200 of the shop record where GOLDTL reads +0x204; otherwise only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1316,7 +1481,18 @@
   "twin": "GOLDTL 0x005109f0",
   "function": "gm_BindBuildingSceneObjects",
   "file": "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c",
-  "reason": "Same calls and texts in the same order. Some code differs between the editions. The row also holds a 47 byte function at 0x0050d6a0."
+  "reason": "Same calls and texts in the same order. Some code differs between the editions."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0050d6a0",
+  "within": "0x0050d550",
+  "size": 47,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00510b40",
+  "function": "d3_InheritSceneNodeData",
+  "file": "src/Develop/Units/d3/d3_InheritSceneNodeData.c",
+  "reason": "Same loop: GOLD walks the parent link at +0x1f8 and copies +0x200, GOLDTL uses +0x1fc and +0x204. gm_LoadCityMap passes it to d3_VisitSceneNodes at 0x00510b73, where GOLDTL passes d3_InheritSceneNodeData."
  },
  {
   "module": "GOLD",
@@ -1403,7 +1579,18 @@
   "twin": "GOLDTL 0x00538220",
   "function": "main_ShutdownEngine",
   "file": "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c",
-  "reason": "Same calls and constants. The row also holds 0x005317b0, the twin of main_WindowProc (0x00538250)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005317b0",
+  "within": "0x00531780",
+  "size": 627,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00538250",
+  "function": "main_WindowProc",
+  "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
+  "reason": "Same message switch, close, paint, power, wheel and audio handling. On WM_ACTIVATEAPP GOLD waits for dd_RestoreAllSurfacesIfActive, flushes the dirty rectangles, redraws all GUI elements and presents the DirectDraw buffer, where GOLDTL waits for the Direct3D device and resets it. On WM_ERASEBKGND GOLD copies the back surface to the screen, GOLDTL clears a surface."
  },
  {
   "module": "GOLD",
@@ -1503,7 +1690,18 @@
   "twin": "GOLDTL 0x0054bc90",
   "function": "he_RunInvitation",
   "file": "src/Develop/DieGildeAddOn/game/he_RunInvitation.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x005442c0, the twin of he_StartPamphlet (0x0054c240)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005442c0",
+  "within": "0x00543d10",
+  "size": 691,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0054c240",
+  "function": "he_StartPamphlet",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+  "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_SubmitCrimeReport, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
  },
  {
   "module": "GOLD",
@@ -1523,7 +1721,18 @@
   "twin": "GOLDTL 0x005505b0",
   "function": "he_RunEvent053",
   "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
-  "reason": "Same calls and constants. The row also holds 0x005487c0, the twin of he_RunMeisterpruefungPrompt (0x005507a0)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005487c0",
+  "within": "0x00548600",
+  "size": 405,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005507a0",
+  "function": "he_RunMeisterpruefungPrompt",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
+  "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2. Decline is 1 in both."
  },
  {
   "module": "GOLD",
@@ -1553,7 +1762,29 @@
   "twin": "GOLDTL 0x00552a60",
   "function": "he_RunTaschendieb",
   "file": "src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x0054b070, the twin of he_StartSchutzgeldDialog (0x005530d0). The row also holds 0x0054b0b0, the twin of he_RunSchutzgeldDialog (0x00553110)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0054b070",
+  "within": "0x0054aa00",
+  "size": 62,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005530d0",
+  "function": "he_StartSchutzgeldDialog",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartSchutzgeldDialog.c",
+  "reason": "Same instructions; only the addresses of globals differ."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0054b0b0",
+  "within": "0x0054aa00",
+  "size": 773,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00553110",
+  "function": "he_RunSchutzgeldDialog",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
+  "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2."
  },
  {
   "module": "GOLD",
@@ -1583,7 +1814,18 @@
   "twin": "GOLDTL 0x00556170",
   "function": "he_RunCityPopulationEvent",
   "file": "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c",
-  "reason": "Same calls and constants. The row also holds 0x0054e9a0, the twin of he_StartAllocGeliebte (0x00556a20)."
+  "reason": "Same calls and constants. The jump table of its switch follows at 0x0054e9a0."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0054e9c0",
+  "within": "0x0054e110",
+  "size": 275,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00556a20",
+  "function": "he_StartAllocGeliebte",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
+  "reason": "Same instructions; only the addresses of globals differ. The jump table of the head's switch fills 0x0054e9a0 to 0x0054e9bf."
  },
  {
   "module": "GOLD",
@@ -1643,7 +1885,18 @@
   "twin": "GOLDTL 0x00576c90",
   "function": "he_RunAssassinAction",
   "file": "src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c",
-  "reason": "Same calls, constants and texts. The row also holds a jump table at 0x0056f220. The code after it probably matches he_StartAction0x9a (0x005776a0)."
+  "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x0056f220."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x0056f260",
+  "within": "0x0056e850",
+  "size": 123,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005776a0",
+  "function": "he_StartAction0x9a",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9a.c",
+  "reason": "Same instructions; only the addresses of globals differ. It follows the 16 entry jump table of the head's switch at 0x0056f220."
  },
  {
   "module": "GOLD",
@@ -1693,7 +1946,18 @@
   "twin": "GOLDTL 0x0057a180",
   "function": "he_RunDeathPactCollection",
   "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPactCollection.c",
-  "reason": "Same calls and constants. The row also holds 0x00571dc0, the twin of he_StartUpgraden (0x0057a260)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x00571dc0",
+  "within": "0x00571ce0",
+  "size": 360,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0057a260",
+  "function": "he_StartUpgraden",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
+  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1853,7 +2117,18 @@
   "twin": "GOLDTL 0x0059d020",
   "function": "d2_OpenUeberfallDialog",
   "file": "src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c",
-  "reason": "Same calls and constants. The row also holds 0x005942a0, the twin of d2_RunTaschendiebstahlDialog (0x0059d060)."
+  "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005942a0",
+  "within": "0x00594260",
+  "size": 676,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0059d060",
+  "function": "d2_RunTaschendiebstahlDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunTaschendiebstahlDialog.c",
+  "reason": "Same calls and constants in the same order; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -2023,7 +2298,18 @@
   "twin": "GOLDTL 0x005bf0d0",
   "function": "d2_RunSabotageDialog",
   "file": "src/Develop/Units/d2.v1/d2_RunSabotageDialog.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x005b3c20, the twin of d2_RunSpionageDialog (0x005bf580)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005b3c20",
+  "within": "0x005b3780",
+  "size": 1117,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005bf580",
+  "function": "d2_RunSpionageDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
+  "reason": "Same calls, constants and texts in the same order. The GUI element calls differ in layout only (element record stride and font field)."
  },
  {
   "module": "GOLD",
@@ -2043,7 +2329,18 @@
   "twin": "GOLDTL 0x005c0020",
   "function": "d2_RunOwnBeweiseSichtenDialog",
   "file": "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c",
-  "reason": "Same calls, constants and texts. The row also holds 0x005b4970, the twin of d2_RunPaymentTargetDialog (0x005c02a0)."
+  "reason": "Same calls, constants and texts."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005b4970",
+  "within": "0x005b46e0",
+  "size": 969,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005c02a0",
+  "function": "d2_RunPaymentTargetDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
+  "reason": "Same calls, constants and texts; only the addresses of globals differ. GOLD names the crime call gm_SubmitCrimeReport, GOLDTL gm_TryRecordCrime."
  },
  {
   "module": "GOLD",
@@ -2608,7 +2905,8 @@
   "va": "0x00607c9c",
   "size": 16,
   "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: a floating point helper, exact name not established. Named from its code, callers and callees."
+  "function": "floor",
+  "reason": "Function of the Microsoft C runtime: floor. It checks the exponent for infinity and NaN, rounds under the control word stored at 0x0065c0d0, reports an inexact result with code 0x10 and passes operation code 0xb (floor) to the error handlers at 0x0060f326 and 0x0060f37a. Its callers (0x00482a5a, 0x005ddc0e, 0x005e02ff) subtract the result from the argument. The code runs to 0x00607d6a; the inventory entry covers only its first 16 bytes."
  },
  {
   "module": "GOLDDETL",

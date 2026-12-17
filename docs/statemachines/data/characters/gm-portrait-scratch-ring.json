@@ -1,0 +1,94 @@
+{
+  "id": "gm-portrait-scratch-ring",
+  "title": "Custom portrait head set ring",
+  "level": 4,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight such head sets are valid at the same time.",
+  "stateVar": "portrait ring cursor (GOLDTL 0x773d60, GOLD 0x6f1bb0)",
+  "sources": [
+    {
+      "function": "gm_SelectEntityHeadSet",
+      "file": "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c",
+      "module": "GOLDTL",
+      "va": "0x004fda30",
+      "basis": "native"
+    },
+    {
+      "function": "gm_LookupPortraitSpec",
+      "file": "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c",
+      "module": "GOLD",
+      "va": "0x004fb390",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "custom",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character has a custom portrait name and its portrait id is not -1. Children below the age limit and characters without a custom portrait take the fixed tables and leave the ring alone."
+    },
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Index of the scratch head set filled last."
+    }
+  ],
+  "events": [
+    {
+      "id": "select",
+      "label": "gm_SelectEntityHeadSet(entity)",
+      "doc": "Code that draws or spawns a character asks for its head set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No head set request is running; the cursor names the newest scratch entry."
+    },
+    {
+      "id": "pick",
+      "label": "Pick source",
+      "kind": "choice",
+      "doc": "The character is checked for a custom portrait."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "select",
+      "src": "gm_SelectEntityHeadSet.c:38",
+      "doc": "Code that draws or spawns a character asks for its head set."
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "custom",
+      "actions": [
+        "cursor = (cursor + 1) % 8"
+      ],
+      "src": "0x004fdaa8",
+      "doc": "The next scratch entry is overwritten with this character's portrait and returned. The entry handed out eight requests earlier is reused, so a caller must not keep the pointer for long."
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "src": "gm_SelectEntityHeadSet.c:73",
+      "doc": "Spies (kind 0x11), office holders, workers and children get a head set from the fixed tables and the ring is not touched."
+    }
+  ],
+  "notes": [
+    "gm_SelectEntityHeadSet is NEAR_MATCHING; the cursor update was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).",
+    "GOLD names the function gm_LookupPortraitSpec and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40."
+  ]
+}

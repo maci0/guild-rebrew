@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-use-dynasty-object.json`](../../data/ai/ai-sta
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 on the child, an unmarried actor uses 0x167 on the person it is courting or 0x170 to find a partner. Missing objects are bought through a sub-method.
+Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 (Spinning Top, Stone Soldier, Slate Board) on the child, an unmarried actor uses 0x167 (Poem) on the person it is courting or 0x170 (Musk Scent) to find a partner. Missing objects are bought through a sub-method.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-use-dynasty-object)
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 | `cnt_free` | input | int | 1 |  | Counts.free: owned usable objects. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
 | `n` | internal | int | 0 |  | Number of candidate objects. |
-| `object` | internal | int | 0 | 354 = 0x162..0x164 child objects, 359 = 0x167 courting object, 368 = 0x170 partner search object | First candidate object id. |
+| `object` | internal | int | 0 | 354 = 0x162..0x164 Spinning Top, Stone Soldier, Slate Board, 359 = 0x167 Poem, 368 = 0x170 Musk Scent | First candidate object id. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseDynastyObject. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 
 ## Sources
@@ -121,4 +121,4 @@ stateDiagram-v2
 ## Notes
 
 - The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.
-- Object names are not in the code. The roles given here follow from the targets the code assigns.
+- Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns.

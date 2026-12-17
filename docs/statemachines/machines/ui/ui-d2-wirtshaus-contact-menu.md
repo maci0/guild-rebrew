@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Frame loop: hotspots registered |  | initial | The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff. |  |
-| In d2_ShowWirtshausDialog |  | normal | The player is inside the screen opened by d2_ShowWirtshausDialog. The room HUD is suspended until that screen ends. |  |
+| In d2_ShowWirtshausDialog |  | normal | The player is inside the screen opened by d2_ShowWirtshausDialog. The room HUD is suspended until that screen ends. | [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md) |
 | In d2_OpenStammtischDialog |  | normal | The player is inside the screen opened by d2_OpenStammtischDialog. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenDunkleEcke |  | normal | The player is inside the screen opened by d2_OpenDunkleEcke. The room HUD is suspended until that screen ends. |  |
 | In d2_OpenDunkleEcke |  | normal | The player is inside the screen opened by d2_OpenDunkleEcke. The room HUD is suspended until that screen ends. |  |
@@ -88,6 +88,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunWirtshausContactMenu` | C source | RELOC | GOLDTL `0x005a2db0` | [`d2_RunWirtshausContactMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWirtshausContactMenu.c) |
+
+## Sub-machines
+
+- [Wirtshaus dice partner chance](ui-d2-wirtshaus-dice-partner-chance.md): When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). Every visit after 11:00 lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one. Nothing in the client or server code raises it, and a new dynasty record starts at 0.0, so the offer test never passes.
 
 ## Notes
 

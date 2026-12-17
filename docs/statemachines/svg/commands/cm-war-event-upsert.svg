@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 664" width="875" height="664" role="img" aria-labelledby="t d" data-machine="cm-war-event-upsert" data-body="0 74 875 590">
-<title id="t">War event record create or update (command 0x5e)</title><desc id="d">Command 0x5e keeps one object of prototype 0xca per attacker in the target building's object list. The handler reuses the object that already names the attacker or allocates a new one, copies the event data and adds to a level byte capped at 100.</desc>
+<title id="t">War event record create or update (command 0x5e)</title><desc id="d">Command 0x5e files a spy report (Gebaeude-Spionage). The spies' home building keeps one object of prototype 0xca per spied building. The handler reuses the report that already names the spied building or allocates a new one, copies the date and findings and adds the new knowledge to a level byte capped at 100 percent.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

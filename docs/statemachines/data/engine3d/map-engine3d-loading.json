@@ -5,13 +5,36 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Model, scene and texture files: the 5 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
+  "summary": "Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
   "sources": [
     {
       "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
       "function": "d3_DispatchBinaryChunks",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AcquireModel.c",
+      "function": "d3_AcquireModel",
+      "module": "GOLDTL",
+      "va": "0x0044c310",
+      "basis": "source"
+    },
+    {
+      "function": "d3_QuantizeImageOctree",
+      "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
+      "module": "GOLDTL",
+      "va": "0x0041bcd0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ResetMemoryCountFlags",
+      "file": "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c",
+      "module": "GOLDTL",
+      "va": "0x00459be0",
       "status": "RELOC",
       "basis": "source"
     },
@@ -54,6 +77,21 @@
       "doc": "A file is read or written: Binary model chunk dispatcher."
     },
     {
+      "id": "to-d3-cached-model-refcount",
+      "label": "Cached AGF model reference count",
+      "doc": "A file is read or written: Cached AGF model reference count."
+    },
+    {
+      "id": "to-d3-octree-color-quantize",
+      "label": "Octree color quantization",
+      "doc": "A file is read or written: Octree color quantization."
+    },
+    {
+      "id": "to-d3-resource-visit-marks",
+      "label": "Resource visit marks for memory count and",
+      "doc": "A file is read or written: Resource visit marks for memory count and precache."
+    },
+    {
       "id": "to-d3-scene-node-tree-writer",
       "label": "Scene tree writer record types",
       "doc": "A file is read or written: Scene tree writer record types."
@@ -93,6 +131,24 @@
       "machine": "d3-binary-chunk-dispatch"
     },
     {
+      "id": "d3-cached-model-refcount",
+      "label": "Cached AGF model reference count",
+      "doc": "A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_ReleaseAGFMesh as its release callback at +0x1ec.",
+      "machine": "d3-cached-model-refcount"
+    },
+    {
+      "id": "d3-octree-color-quantize",
+      "label": "Octree color quantization",
+      "doc": "Reduces a true color image to a palette when the file loader (vfs_low.c:543, 256 colors) needs an 8-bit image.",
+      "machine": "d3-octree-color-quantize"
+    },
+    {
+      "id": "d3-resource-visit-marks",
+      "label": "Resource visit marks for memory count and",
+      "doc": "Models, animations and texture slots carry a one-bit visit mark so that a walk over the scene counts or precaches each shared resource once.",
+      "machine": "d3-resource-visit-marks"
+    },
+    {
       "id": "d3-scene-node-tree-writer",
       "label": "Scene tree writer record types",
       "doc": "Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved.",
@@ -129,6 +185,42 @@
       "to": "idle",
       "event": "done",
       "doc": "Binary model chunk dispatcher has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-cached-model-refcount",
+      "event": "to-d3-cached-model-refcount",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-cached-model-refcount",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cached AGF model reference count has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-octree-color-quantize",
+      "event": "to-d3-octree-color-quantize",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-octree-color-quantize",
+      "to": "idle",
+      "event": "done",
+      "doc": "Octree color quantization has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-resource-visit-marks",
+      "event": "to-d3-resource-visit-marks",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-resource-visit-marks",
+      "to": "idle",
+      "event": "done",
+      "doc": "Resource visit marks for memory count and has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

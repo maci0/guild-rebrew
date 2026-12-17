@@ -195,7 +195,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivilegeAction.c:50"
+      "src": "ai_SelectPrivilegeAction.c:66"
     },
     {
       "from": "done",
@@ -212,7 +212,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivilegeAction.c:50"
+      "src": "ai_SelectPrivilegeAction.c:66"
     },
     {
       "from": "c-type",

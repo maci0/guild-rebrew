@@ -71,7 +71,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | The Gebaeude at +0x10 resolves. |
 | `below_cap` | input | bool | 1 |  | The skill byte is below 252. |
 | `before_deadline` | input | bool | 1 |  | gm_CompareGameTime(gm_GameTime, +0xb8) < 0. |
-| `owner_muted` | input | bool | 0 |  | gm_FindBuildingOwner returns an owner with bit 1 of +0x1b4 set; the final message is skipped. |
+| `owner_muted` | input | bool | 0 |  | gm_FindBuildingOwner returns an owner with bit 0 of +0x1b4 set (the master runs the business); the final message is skipped (see character-script-flag). |
 | `gains` | output | int | 0 |  | Skill increments sent. |
 | `reported` | output | bool | 0 |  | The completion message (text 0x1bc8, code 0x5f2, _NACHRICHTEN_HS_81) was posted. |
 

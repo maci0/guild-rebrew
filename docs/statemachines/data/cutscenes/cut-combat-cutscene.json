@@ -187,7 +187,7 @@
     {
       "id": "plunder-msg",
       "label": "Plunder message",
-      "doc": "A human aggressor reads how much the bought-off raid brought in."
+      "doc": "A human aggressor reads that the carts escaped but left goods behind, and what those goods were worth."
     },
     {
       "id": "cleanup",
@@ -320,7 +320,7 @@
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatCutscene.c:185",
-      "doc": "The victim paid off a human aggressor. Text 0x1144 or 0x1145 names the amount (0x1145 when a query for object type 0x116 in the victim's building succeeds), 0x1146 is used when nothing was gained."
+      "doc": "The raided carts dropped goods and escaped. Text 0x1144 \"The transport has escaped!\" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 \"The transport is yours!\", which says the drivers failed to escape and a fight follows."
     },
     {
       "from": "ending",
@@ -367,7 +367,7 @@
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
     "GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.",
     "In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene.c:243). The function is RELOC in GOLDTL, so this is the shipped behavior.",
-    "The outro script name and the exact text of ids 0x1144 to 0x1146 were not read from the string tables.",
+    "The outro script name cutscenes\\kampf\\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog.c:349) leaves cut_CombatResolved clear, so no path to 0x1146 was found.",
     "cut_NotifyCombatCutscene (the type 3 check callback that mails both parties, NEAR_MATCHING in GOLDTL) is not modelled here."
   ]
 }

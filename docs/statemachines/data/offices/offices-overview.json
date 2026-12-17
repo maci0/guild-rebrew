@@ -279,7 +279,7 @@
     {
       "id": "amt-office-npc-candidate",
       "label": "Outside candidates for unwanted offices",
-      "doc": "Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each pays an application fee and applies for the office, so that elections do not run dry.",
+      "doc": "Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each is given a starting sum and applies for the office, so that elections do not run dry.",
       "machine": "amt-office-npc-candidate"
     },
     {

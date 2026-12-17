@@ -1,0 +1,147 @@
+{
+  "id": "ui-d2-combat-command-form",
+  "title": "Combat command popup form",
+  "level": 4,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The small command form (Cutscenes combat_cmd) that appears next to a combat unit on screen. At most one exists; its id is kept in d2_CombatCommandFormId. Showing it for a unit replaces the previous one, and clearing the combat status overlays destroys it.",
+  "stateVar": "d2_CombatCommandFormId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
+      "function": "d2_ShowCombatCommandForm",
+      "module": "GOLDTL",
+      "va": "0x004cffe0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DestroyHudForm.c",
+      "function": "d2_DestroyHudForm",
+      "module": "GOLDTL",
+      "va": "0x004d0050",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "on_screen",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 when d3_GetObjectScreenRect finds a screen rectangle for the unit's 3D object, 0 when the unit is not visible."
+    },
+    {
+      "name": "form_id",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_CombatCommandFormId: id of the loaded form, -1 when none exists. The model uses 1 for any loaded form."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "d2_ShowCombatCommandForm(unused, unit)",
+      "doc": "The command popup is requested for a combat unit."
+    },
+    {
+      "id": "destroy",
+      "label": "d2_DestroyHudForm()",
+      "doc": "The popup is removed, for example when cut_ClearStatusOverlaySlots clears the combat overlays after a worker was clicked."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No form",
+      "value": "-1",
+      "doc": "No command popup is shown."
+    },
+    {
+      "id": "shown",
+      "label": "Form shown",
+      "doc": "The command popup is drawn 0x30 pixels right of and 0x1e pixels above the top left of the unit's screen rectangle."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "show",
+      "guard": "on_screen",
+      "actions": [
+        "form_id = 1"
+      ],
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "d2_LoadForm"
+      ],
+      "doc": "The unit is visible, so the popup is loaded next to it.",
+      "src": "d2_ShowCombatCommandForm.c:19"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "show",
+      "guard": "!on_screen",
+      "doc": "The unit has no screen rectangle, so no popup appears.",
+      "src": "d2_ShowCombatCommandForm.c:19"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "show",
+      "guard": "on_screen",
+      "actions": [
+        "form_id = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d3_GetObjectScreenRect",
+        "d2_LoadForm"
+      ],
+      "doc": "The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit.",
+      "src": "d2_ShowCombatCommandForm.c:14"
+    },
+    {
+      "from": "shown",
+      "to": "none",
+      "event": "show",
+      "guard": "!on_screen",
+      "actions": [
+        "form_id = -1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The old popup is destroyed and, because the unit is not on screen, none replaces it.",
+      "src": "d2_ShowCombatCommandForm.c:14"
+    },
+    {
+      "from": "shown",
+      "to": "none",
+      "event": "destroy",
+      "actions": [
+        "form_id = -1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The popup is destroyed and the id reset.",
+      "src": "d2_DestroyHudForm.c:21"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "destroy",
+      "doc": "Nothing to destroy.",
+      "src": "d2_DestroyHudForm.c:21"
+    }
+  ],
+  "notes": [
+    "No caller of d2_ShowCombatCommandForm is in the source; it is probably reached through a function pointer. The unit's 3D object is read through unit+0x184 and then +0x34.",
+    "GOLD d2_DestroyHudForm frees the slot held at 0x60cb40 with d2_FreeWindowSlot; no GOLD body of d2_ShowCombatCommandForm is in the source."
+  ]
+}

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 775 894" width="775" height="894" role="img" aria-labelledby="t d" data-machine="action-0x2c-prozess" data-body="0 74 775 820">
-<title id="t">Action 0x2c (HE_PROZESS) court trial filing</title><desc id="d">Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages the request for the court session action (kind 0xa2 packet) and ends.</desc>
+<title id="t">Action 0x2c (HE_PROZESS) court trial filing</title><desc id="d">Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages a court trial cutscene (cutscene type 2) and ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

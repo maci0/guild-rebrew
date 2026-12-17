@@ -114,4 +114,4 @@ stateDiagram-v2
 
 - Edition difference: GOLD.he_RunCaptiveReleaseOffer.c:57 releases character A on selection == 0, GoldTL and GoldDETL on selection == 2. Nothing else differs.
 - The player refusal (selection 1) posts text 0x19b4 without cm_RequestCopyEntityData, unlike the automatic refusal. The handler moves no money on any path, so the bribe at +0xb4 is not paid here.
-- The texts 0x19b2 to 0x19b4 were not read. Accept and refuse follow from the calls: cm_SendBlockCharacter adds its delta to the block counter, and only the 0x19b3 path passes a negative delta.
+- Texts (Massnahmen/Text_M30_Kerker_Zellenoptionen.res, English): 0x19b2 'A prisoner has a request: X offers you %T to be released from custody. Will you let X go free or continue to stew?' with an accept and a refuse button; 0x19b3 'Lucky you! X pockets your bonus and sets you free.'; 0x19b4 'X is not very impressed with your %T and leaves you to stew for a while longer.' They confirm the accept and refuse reading of the two paths.

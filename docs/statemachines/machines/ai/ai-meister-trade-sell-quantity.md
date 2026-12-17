@@ -69,7 +69,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The load loop is at GOLDTL 0x48acaa to 0x48ade1. It tests the field at 0x48acc1, sends min(sell quantity, cart capacity) and repeats over the cart lanes until the field is 0 or the lanes run out. The exact position of the subtraction inside 0x48ad83 to 0x48adc3 was not read; the amount is taken from the reconstructed C.
+- The load loop is at GOLDTL 0x48acaa to 0x48ade1. It tests the field at 0x48acc1, takes amount = min(sell quantity, cart room) (0x48ad22..0x48ad2c, kept at [esp+0x10]), sends it with cm_SendSellObjekt (0x48ad7e), records the good and the town in the cart lane tables, and then subtracts the amount from the field (0x48ada6..0x48adab, sub edx, ecx and store to [esi]). It repeats over the cart lanes while the field is not 0 (0x48adc6) and lanes remain, as the reconstructed C does.
 - Other stage sites: margin sale and Notverkauf loops of the pricing pass, and the same loops in ai_MeisterTradeAllgemein. The load step of ai_MeisterTradeAllgemein is at 0x48c039 to 0x48c164.
-- ai_ResourceRequests records have a twin field at +0x18. It is set in the surplus staging step (0x489b0b, 0x489b10), reduced by the same kind of cart load loop (0x48adf8 to 0x48affa) and zeroed at 0x48aed7 when the good has no city holder and is sold directly. Its reset on table rebuild was not traced.
+- ai_ResourceRequests records have a twin field at +0x18. It is set in the surplus staging step (0x489b0b, 0x489b10), reduced by the same kind of cart load loop (0x48adf8 to 0x48affa) and zeroed at 0x48aed7 when the good has no city holder and is sold directly. On every table build ai_CollectBuildingGoodsPlan (RELOC) sets ai_ResourceCount to 0 and creates each request row again with +0x18 = 0 (ai_CollectBuildingGoodsPlan.c:113), so the twin field is reset like +0x44.
 - ai_CollectBuildingGoodsPlan also writes 0 to the field at lines 153, 180 and 214 when it appends further records.

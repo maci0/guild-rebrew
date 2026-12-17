@@ -1,11 +1,11 @@
 {
   "id": "ui-d2-domizil-skill-dialog",
-  "title": "Domizil skill payment dialog",
+  "title": "Alchemist bonus payment dialog",
   "level": 2,
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Slider dialog that pays the owner of a workshop between a tenth and the full output score. The paid share sets a float value on the owner in proportion.",
+  "summary": "Slider dialog \"Pay bonus\" of the alchemist's contract: the player pays the alchemist hired for the country seat (Domizil) between a tenth and the full score as a bonus. The paid share raises a float value on the alchemist in proportion, which the game text calls his disposition towards the player.",
   "sources": [
     {
       "function": "d2_RunDomizilSkillDialog",
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ahm_GetWorkshopOwner(e) is not null. Read again every frame."
+      "doc": "ahm_GetWorkshopOwner(e) is not null: the country seat has an alchemist under contract. Read again every frame."
     },
     {
       "name": "can_pay",
@@ -36,7 +36,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: 1 when paid."
+      "doc": "Return value: 1 when the bonus was paid."
     }
   ],
   "events": [
@@ -75,20 +75,20 @@
     },
     {
       "id": "c-owner",
-      "label": "Workshop has an owner?",
+      "label": "Alchemist hired?",
       "kind": "choice",
-      "doc": "Without an owner there is nobody to pay."
+      "doc": "Without a hired alchemist there is nobody to pay."
     },
     {
       "id": "ask",
       "label": "Amount slider shown",
-      "doc": "Text 0x403a with a slider from a tenth of the score up to the full score, in town currency units."
+      "doc": "Text 0x403a \"Pay bonus\" asks how much money to pay the alchemist as a bonus, with a slider from a tenth of the score up to the full score in town currency units, and the answers of 0x403b (\"Yes, it's about time again!\" / \"No!\")."
     },
     {
       "id": "paid",
       "label": "Returned 1",
       "kind": "final",
-      "doc": "The money went to the owner and the value was set."
+      "doc": "The bonus went to the alchemist and his disposition value was raised."
     },
     {
       "id": "none",
@@ -109,14 +109,14 @@
         "ahm_CalcWorkshopOutputScore",
         "ahm_GetWorkshopOwner"
       ],
-      "doc": "The player asks for the service.",
+      "doc": "The player chooses to pay the alchemist a bonus.",
       "src": "d2_RunDomizilSkillDialog.c:48"
     },
     {
       "from": "c-owner",
       "to": "none",
       "guard": "!owner",
-      "doc": "The workshop has no owner, so there is nobody to pay and no dialog opens.",
+      "doc": "No alchemist is under contract, so there is nobody to pay and no dialog opens.",
       "src": "d2_RunDomizilSkillDialog.c:51"
     },
     {
@@ -127,7 +127,7 @@
         "d2_LoadForm",
         "d2_SetElementValue"
       ],
-      "doc": "The workshop has an owner, so the player is asked how much to pay. The slider dialog opens.",
+      "doc": "An alchemist is under contract, so the player is asked how much bonus to pay. The slider dialog opens.",
       "src": "d2_RunDomizilSkillDialog.c:54"
     },
     {
@@ -144,7 +144,7 @@
         "ahm_SendSetFloatValue",
         "cm_RequestMoveCredits"
       ],
-      "doc": "The player pays the chosen amount. The value sent is amount / score * essence value 3 * 0.75.",
+      "doc": "The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75.",
       "src": "d2_RunDomizilSkillDialog.c:86"
     },
     {
@@ -182,7 +182,7 @@
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The ahm_ prefix and the float value are not explained by this file; the meaning of the service is unknown.",
+    "The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog.c:349. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (alchemistry_logic.c:571). The game's text data names the dialog: 0x403a \"Pay bonus\" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist \"is happy about the bonus and will henceforth be better disposed towards you\", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.",
     "Loop flags 0x677c7."
   ]
 }

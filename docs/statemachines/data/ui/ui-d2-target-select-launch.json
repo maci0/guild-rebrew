@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "has_building",
@@ -73,11 +73,11 @@
       "doc": "The building pointer is not null."
     },
     {
-      "name": "is_thieves_guild",
+      "name": "is_town_watch",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Spy only: the building's prototype category is 0x13."
+      "doc": "Spy only: the building's prototype category is 0x13, the town watch buildings (Guard House, Town Watch, Garrison in A_Geb.dat)."
     }
   ],
   "events": [
@@ -159,12 +159,12 @@
     {
       "from": "check",
       "to": "city-map",
-      "guard": "action == 2 && is_thieves_guild",
+      "guard": "action == 2 && is_town_watch",
       "calls": [
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],
-      "doc": "Spy from a thieves' guild (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
+      "doc": "Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog.",
       "src": "d2_StartThievesGuildSpyPicker.c:41"
     },
     {
@@ -175,7 +175,7 @@
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],
-      "doc": "Spy from another building: filter 0xa7fd43b4, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
+      "doc": "Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
       "src": "d2_StartThievesGuildSpyPicker.c:45"
     },
     {
@@ -231,7 +231,7 @@
   ],
   "notes": [
     "The action variable is a modelling device; in the game these are five separate functions.",
-    "The filter words are bit masks over building categories whose bits were not decoded. Request field kind is 7 for Einbruch and Spy, 6 for Raubzug and Zollkasse, and id 0x727 in all four.",
+    "The picker tests each building with gm_IsActionAllowedForEntity (0x005cfd00, RELOC), called from d2_BuildCityScrollMap. The filter word at request +8 has bit n set for building prototype category n; request +0xc holds categories 0x20 and up (value 1 is category 0x20). Decoded: Einbruch 0xa07443b4 = categories 2, 4, 5, 7, 8, 9, 0xe, 0x12, 0x14, 0x15, 0x16, 0x1d, 0x1f; Raubzug 0xa07443a0 = the same without 2 and 4; town watch spy 0x90010 = 4, 0x10, 0x13; other spy 0xa7fd43b4 = the Einbruch set plus 0x10, 0x13, 0x17 to 0x1a, and +0xc = 1 adds 0x20; Zollkasse 0xa0744300 = 8, 9, 0xe, 0x12, 0x14, 0x15, 0x16, 0x1d, 0x1f. Request kind is the owner rule: 6 accepts buildings owned by someone else, 7 also excludes the city (gm_CityEntity); 7 for Einbruch and Spy, 6 for Raubzug and Zollkasse, and id 0x727 in all four. Category names from the building prototype data (A_Geb.dat byte 0, names read from the game's text data): 2 houses, 4 thieves (Smugglers' Hole, Hide-Out, Thieves' Guild), 5 banks, 7 churches, 8 herb shops (Tinctury, Herb Shop, Alchemist's Parlour), 9 storage, 0xe perfumeries, 0x10 Robber Baron's Fortress, 0x12 smithies, 0x13 town watch, 0x14 stone masons, 0x15 joiners, 0x16 taverns, 0x17 to 0x1a the perfumers', smiths', stone masons' and joiners' guild houses, 0x1d graveyards, 0x1f camps (Vagabonds' Camp, Travelling Entertainers' Camp, Showmen's Camp), 0x20 tailors (Sewing-Room, Tailor's Workshop, Robe Maker's Workshop). The function and dialog names d2_StartThievesGuildSpyPicker and d2_ShowThievesGuildSpyDialog come from the source; the title text key is _MN_DIEBESGILDE_SPIONAGE (thieves' guild spying).",
     "d2_StartGrabpflege does not test for a null building."
   ]
 }

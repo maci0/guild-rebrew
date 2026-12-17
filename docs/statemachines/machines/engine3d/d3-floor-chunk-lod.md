@@ -77,6 +77,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
+- [Floor geometry dirty bit](d3-floor-geometry-dirty.md): Bit 0 of the floor's renderFlags says that the floor's chunk geometry must be rebuilt before it is drawn. Building or resizing the floor, changing its texture layers, preparing water, marking uniform blocks or invalidating the scene render cache sets it; d3_InvalidateFloorChunks also sets every chunk's previous LOD step to 0xff so the next LOD choice is taken at once. In GOLD, d3_RenderFloor rebuilds the chunk LODs while the bit is set and clears it at the end of the pass.
 - [GOLD floor chunk visibility and LOD pass](d3-floor-chunk-lod-smoothing.md): GOLD d3_UpdateFloorChunkLods runs two passes over the 8 by 8 chunks. Pass one tests each chunk against the frustum. Pass two selects the LOD step of visible chunks, replaces a 4 next to a 1 (or the reverse) by 2, applies the minimum step of the floor render mode and reports whether any chunk changed.
 - [GOLD floor render mode switch](d3-floor-render-mode.md): The low nibble of the floor's chunkRenderModeFlags is the render mode. d3_SetFloorRenderMode rebuilds the floor geometry buffers only when the requested mode differs.
 - [GOLD floor texture mode switch](d3-floor-texture-mode.md): A global byte (GOLD 0x0063373c) holds the floor texture mode, set from the floor mipmapping option. A change reloads the floor texture slot and refreshes the textures of the current floor and of every other scene context floor.

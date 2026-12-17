@@ -4,7 +4,7 @@ Generated from [`data/events/history-execution-command.json`](../../data/events/
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Town chronicle reader](history-text-reader.md) / [Chronicle command line](history-command-dispatch.md)
 
-The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the date 0x18 time units ahead.
+The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the next day.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/history-execution-command)
 
@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - SHAUFEN is the spelling in the program (short for Scheiterhaufen).
-- The unit of the 0x18 passed to gm_AddTime was not established here.
+- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_person_token_handlers.c:1094-1095, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (sim.c:1169, GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.

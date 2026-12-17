@@ -45,7 +45,7 @@
    "init": 1,
    "min": 0,
    "max": 8,
-   "doc": "Entity slots with the marker byte set; their ids fill up to 8 message slots."
+   "doc": "Persons with the selection mark (entity byte +0x188) set, scanned over all 768 slots; their ids fill the message slots from +0x38."
   },
   {
    "name": "ret",
@@ -194,7 +194,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The henchman marker is byte 0x0c of the unnamed block at +0x17c of the entity record; its exact meaning is not named in the source.",
+  "The henchman marker is byte 0x0c of the block at +0x17c, that is entity byte +0x188, the selection mark the worker rows of the player bar set when the player ticks a worker (ui-d2-building-worker-row). The kidnappers are therefore the persons the player has selected. The loop (d2_RunEntfuehrungDialog.c:112 to 116) has no upper bound: a ninth selected person would overwrite the message fields from +0x58 on (victim, hideout). With nobody selected the box txt_TextEntries[0x19e3] (pointer 0x14abaac) is shown.",
   "GoldTL and GoldDETL only. Loop flags 0x677c7."
  ]
 }

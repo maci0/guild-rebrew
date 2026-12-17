@@ -1,0 +1,290 @@
+{
+  "id": "ui-video-client-lifecycle",
+  "title": "Movie playback client",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outro at the end) is one node in the tp_VideoListHead list, identified by an id taken from main_NextVideoId. OpenMovieWindow or OpenVideo builds the DirectShow filter graph and the node, PlayVideo runs it, and CloseVideo releases the interfaces and frees the node. A modal movie (flag 0x100, set when the call creates its own window) blocks inside PlayVideo until its window closes.",
+  "stateVar": "FindVideoById(id) != 0",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/OpenMovieWindow.c",
+      "function": "OpenMovieWindow",
+      "module": "GOLDTL",
+      "va": "0x0041e680",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/OpenVideo.c",
+      "function": "OpenVideo",
+      "module": "GOLDTL",
+      "va": "0x0041ec50",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/PlayVideo.c",
+      "function": "PlayVideo",
+      "module": "GOLDTL",
+      "va": "0x0041f350",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/PauseVideo.c",
+      "function": "PauseVideo",
+      "module": "GOLDTL",
+      "va": "0x0041f460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/StopVideo.c",
+      "function": "StopVideo",
+      "module": "GOLDTL",
+      "va": "0x0041f490",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/CloseVideo.c",
+      "function": "CloseVideo",
+      "module": "GOLDTL",
+      "va": "0x0041f5f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/ShutdownVideo.c",
+      "function": "ShutdownVideo",
+      "module": "GOLDTL",
+      "va": "0x0041e650",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/AllocVideoListNode.c",
+      "function": "AllocVideoListNode",
+      "module": "GOLDTL",
+      "va": "0x0041f8f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/FreeVideoListNode.c",
+      "function": "FreeVideoListNode",
+      "module": "GOLDTL",
+      "va": "0x0041f940",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/ReleaseVideoInterfaces.c",
+      "function": "ReleaseVideoInterfaces",
+      "module": "GOLDTL",
+      "va": "0x0041f7f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The movie file exists, the window is valid, the node can be allocated and every DirectShow call (filter graph, interfaces, RenderFile, owner, style, position) succeeds."
+    },
+    {
+      "name": "modal",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Node flag 0x100: the open call created the MOVIEWNDCLASS window itself, so PlayVideo pumps messages until that window is destroyed."
+    },
+    {
+      "name": "id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Client id returned by the open call, 0 on failure. Ids come from main_NextVideoId, which only counts up."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "OpenMovieWindow / OpenVideo",
+      "doc": "Prepare a movie file for playback."
+    },
+    {
+      "id": "play",
+      "label": "PlayVideo(id)",
+      "doc": "Show the window topmost and run the filter graph."
+    },
+    {
+      "id": "pause",
+      "label": "PauseVideo(id)",
+      "doc": "Pause the graph through IMediaControl."
+    },
+    {
+      "id": "stop",
+      "label": "StopVideo(id)",
+      "doc": "Stop the graph through IMediaControl."
+    },
+    {
+      "id": "end",
+      "label": "window message 0x9021, event 1",
+      "doc": "The graph reports completion; VideoWindowProc reads it with PollVideoEvents."
+    },
+    {
+      "id": "skip",
+      "label": "Space or Escape",
+      "doc": "The player skips the movie."
+    },
+    {
+      "id": "close",
+      "label": "CloseVideo(id) / WM_DESTROY",
+      "doc": "The window is destroyed or the code closes the movie."
+    },
+    {
+      "id": "shutdown",
+      "label": "ShutdownVideo()",
+      "doc": "Client shutdown frees every remaining movie node and uninitialises COM."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No node",
+      "doc": "No movie with this id exists. Every video call on the id returns 0."
+    },
+    {
+      "id": "ready",
+      "label": "Opened",
+      "doc": "The node is in the list with its filter graph built and the video window placed, but playback has not started."
+    },
+    {
+      "id": "running",
+      "label": "Running",
+      "doc": "The movie plays. For a modal movie the caller waits in PlayVideo's message loop."
+    },
+    {
+      "id": "paused",
+      "label": "Paused or stopped",
+      "doc": "The graph was paused or stopped by an explicit call; the node stays."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "ready",
+      "event": "open",
+      "guard": "open_ok",
+      "actions": [
+        "id = id + 1"
+      ],
+      "calls": [
+        "AllocVideoListNode",
+        "CoCreateInstance",
+        "RegisterClassExA",
+        "CreateWindowExA"
+      ],
+      "src": "0x0041ebca",
+      "doc": "The movie is loaded into a new list node and gets the next id. With flag 8 the graph will post message 0x9021 to the window for its events."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "open",
+      "guard": "!open_ok",
+      "actions": [
+        "id = 0"
+      ],
+      "calls": [
+        "ReleaseVideoInterfaces",
+        "FreeVideoListNode"
+      ],
+      "src": "0x0041ebaf",
+      "doc": "A missing file, invalid window or failing DirectShow step releases what was built and returns 0; the movie is skipped."
+    },
+    {
+      "from": "ready",
+      "to": "running",
+      "event": "play",
+      "calls": [
+        "ShowWindow",
+        "BringWindowToTop",
+        "SetWindowPos",
+        "UpdateWindow"
+      ],
+      "src": "PlayVideo.c:63",
+      "doc": "The movie window comes to the front and the graph starts."
+    },
+    {
+      "from": "paused",
+      "to": "running",
+      "event": "play",
+      "src": "PlayVideo.c:63",
+      "doc": "Run resumes a paused or stopped graph."
+    },
+    {
+      "from": "running",
+      "to": "paused",
+      "event": "pause",
+      "src": "PauseVideo.c:14",
+      "doc": "Playback is held."
+    },
+    {
+      "from": "running",
+      "to": "paused",
+      "event": "stop",
+      "src": "StopVideo.c:14",
+      "doc": "Playback is stopped without freeing the node."
+    },
+    {
+      "from": "running",
+      "to": "none",
+      "event": "end",
+      "calls": [
+        "PollVideoEvents",
+        "CloseVideo",
+        "DestroyWindow"
+      ],
+      "src": "VideoWindowProc.c:52",
+      "doc": "The movie reached its end: the client is closed and its window destroyed, which ends a modal PlayVideo loop."
+    },
+    {
+      "from": "running",
+      "to": "none",
+      "event": "skip",
+      "calls": [
+        "CloseVideo",
+        "DestroyWindow"
+      ],
+      "src": "VideoWindowProc.c:43",
+      "doc": "The player skips: the graph is stopped, the client closed and the window destroyed."
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "close",
+      "calls": [
+        "ReleaseVideoInterfaces",
+        "FreeVideoListNode"
+      ],
+      "src": "CloseVideo.c:15",
+      "doc": "All DirectShow and DirectDraw interfaces of the node are released and the node leaves the list."
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "shutdown",
+      "calls": [
+        "ReleaseVideoInterfaces",
+        "FreeVideoListNode",
+        "CoUninitialize"
+      ],
+      "src": "ShutdownVideo.c:19",
+      "doc": "At client shutdown every remaining movie node is released."
+    }
+  ],
+  "notes": [
+    "OpenMovieWindow (SIZE_MISMATCH) was checked in native code for the window creation with flag 0x100 (0x0041e7a6), the IsWindow test, the AllocVideoListNode call, the failure path through ReleaseVideoInterfaces and FreeVideoListNode, the id increment of main_NextVideoId (0x014cc5bc) and the 0x9021 notify window. The geometry branches were not compared line by line.",
+    "OpenVideo (SIZE_MISMATCH) adds a DirectDraw surface and the overlay mixer before the same graph steps. Native code confirms the IsWindow test, AllocVideoListNode (0x0041ec98), the failure path (0x0041f226), the main_NextVideoId increment (0x0041f241) and the 0x9021 notify; the DirectDraw and geometry steps were not compared line by line.",
+    "The game's callers are main_PlayIntroMovies and main_PlayOutroMovie with flags 0x8a and no parent window, so their movies are modal. VideoWindowProc is modelled in ui-video-window-proc.",
+    "IsVideoWindowed, SetVideoFullscreen, SetVideoVisible, SetVideoVolume, SetVideoUserData and FitVideoToWindow act on an opened node without changing its lifecycle state."
+  ]
+}

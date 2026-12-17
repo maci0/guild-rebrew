@@ -150,6 +150,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`d2_RunFriedhofActions.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofActions.c) |
 
+## Sub-machines
+
+- [Friedhof bystander chat cooldown](ui-friedhof-chat-cooldown.md): While the Friedhof action menu or the Friedhof Kapelle menu is open, every frame calls d3_TriggerFriedhofChatScript. At most once per 4500 game ticks it may start a short chat: unless gm_AllEntitiesControllable is set it gives up in 90 percent of the attempts, then it picks one or two characters of type 0x14 standing in the active scene and calls function 3 of a gfx script with the first character's scene object and a voice code for each speaker.
+
 ## Notes
 
 - d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs before an owner contact is dispatched (line 63).

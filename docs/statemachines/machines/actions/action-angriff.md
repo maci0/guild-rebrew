@@ -94,7 +94,7 @@ stateDiagram-v2
 | `create` | he_CreateEventFromRequest | The create handler runs once when the record is allocated, with action_state = 0. |
 | `tick` | dispatch from he_RunDueActions | One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed. |
 | `cancel` | he_CancelInvalidBuildingAction writes -2 | Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0. |
-| `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot). |
+| `abort` | cm_SendSetHE(-1) from another function | Another function sets action_state = -1 through cm_SendSetHE(-1, rec), for example he_AssignActionSlot when the last attacker is assigned elsewhere (0x00529434). |
 
 ## Variables
 
@@ -116,17 +116,11 @@ stateDiagram-v2
 | `he_RunAngriff` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0056bfd0` | [`he_RunAngriff.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAngriff.c) |
 | `he_InitAngriff` | C source | RELOC | GOLDTL `0x0056bf90` | [`he_InitAngriff.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAngriff.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Difference found: in state 2 the native code looks up the building at +0xac first (0x0056c1a3) and writes -1 when it is missing. he_RunAngriff.c:118 reads +0xb0 there. The machine follows the native code.
-
 ## Notes
 
 - he_RunAngriff is SIZE_MISMATCH in all three clients. The machine was read from GoldTL 0x0056bfd0: the jump table at 0x0056c8c4 (index = action_state + 2, 8 entries), every write to +0x70 and every call were compared with he_RunAngriff.c.
 - The fight result itself (who wins the cutscene, loot after a fight) is not decided in this function. After the cutscene the handler only sends the attackers home.
-- Float constants of the roll (100, 125, 0.01) are taken from the C source; the native constants at 0x00662cf8 and 0x00665e88 were not decoded.
-- GOLD 0x00563c60 and GoldDETL 0x00551fd0 were not disassembled. The C file differs between editions only in data addresses.
-- he_AssignActionSlot.c:161 (C body, function is SIZE_MISMATCH and was not checked natively by this machine) calls he_FreeAction directly on a kind 73 (0x49) record when one of its actors gets another assignment. That path skips the cleanup of state 5.
+- Float constants of the roll, read from the GOLDTL image: prob = tech effect * [0x6640e8] (double 0.01) + [0x6629c8] (double 1.0) at 0x0056c21b; value = (byte 0x37 + [0x662c38] (double 100.0)) * 0.01 at 0x0056c279, or 10.0 (0x41200000) when gm_AllEntitiesControllable is set; the test at 0x0056c2b5 to 0x0056c2ce compares gm_RandomMod(0x4b) + value * [0x662cf8] (float 100.0) with prob * [0x665e88] (float 125.0) and takes the repelled branch unless the attack side is greater. This agrees with he_RunAngriff.c:126-147.
+- GOLD 0x00563c60 and GoldDETL 0x00551fd0 were disassembled and compared with GOLDTL instruction by instruction, ignoring absolute addresses: GOLDDETL is identical, GOLD differs only in the name of the staging call (cm_SendAllocCutscene in GOLD, the same 46-byte function as cm_EnqueueStagedPacket). The 8-entry jump tables have the same targets relative to the function start.
+- When an attacker gets another assignment, he_AssignActionSlot does not free this record as its C body says (he_AssignActionSlot.c:140-153). The native jump table sends kind 73 to 0x00529424: once no actor is left it sends cm_SendSetHE(-1), so the abort event reaches this handler and state -1 runs the same send-home block as state 5 (0x0056c811). See the findings of action-slot-assignment.
 - All state changes are direct writes; no cm_SendSetHE and no replica check.

@@ -118,6 +118,7 @@ stateDiagram-v2
 
 - [Building marker in the trade route editor](ui-d2-trade-route-map-marker.md): Highlight of one building marker on the route map. A building is lit while it is the one the player just picked or while it is a stop of the route being edited.
 - [Stop number on the trade route map](ui-d2-trade-route-stop-number.md): Number badge of one of up to eight route stops. The picture is swapped when the stop's place in the route changes, for example after an earlier stop was deleted.
+- [Trade route stop editor](ui-d2-route-point-edit-dialog.md): Modal form misc/routing_edit_point for one stop of a trade route. It shows up to three upper and three lower ware slots, creates the slot widgets each frame for any slot whose ware is set, lets the player pick another ware by clicking a slot icon, and offers Close and Remove. Remove is disabled while the route has one stop or fewer; it unlinks the stop, rebuilds the stop markers and closes. On a normal close the slider values are written back as slot quantities.
 
 ## Notes
 

@@ -62,7 +62,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Scan gm_MissionJobs | The game opens the mission result dialog for the local player. | `level = -1`<br>`done = 0`<br>`cancel = 0`<br>`close_requested = 0`<br>`sysmsg_x10 = -1`<br>`outcome = 0` |  | `d2_RunMissionDialog.c:74` |
 | 1 | Scan gm_MissionJobs | automatic | `job_found` | Briefing replay | The player's mission job is found. Its level decides whether a follow-up mission can be offered, and the job entry is erased so it is not reported twice. | `level = spec_level + 1` | `gm_LookupMissionSpec` `memset` | `d2_RunMissionDialog.c:82` |
 | 2 | Scan gm_MissionJobs | automatic |  | Briefing replay | The player has no mission job on record, so no follow-up mission can be offered. No job: the spec pointer stays 0 and level stays -1. |  |  | `d2_RunMissionDialog.c:80` |
-| 3 | Briefing replay | automatic |  | Dialog loop | The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading with the player's name, texts 0x1b98, 0x1b99 and 0x1b9a label the three buttons. The button wording is not known from the code; the roles follow from what each button does. |  | `d2_RunMissionBriefingDialog` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunMissionDialog.c:89` |
+| 3 | Briefing replay | automatic |  | Dialog loop | The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading 'Your assignment' with the player's name and the line that the assignment is completed. Texts 0x1b98 'Accept new assignment', 0x1b99 'Continue without assignment' and 0x1b9a 'End Game' label the three buttons (read from the game's text data, keys _M5_MASTER and _M5_SPIEL_ENDE). |  | `d2_RunMissionBriefingDialog` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunMissionDialog.c:89` |
 | 4 | Dialog loop | press-next | `level > -1 && level < 4` | Dialog loop | The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop. | `done = 1`<br>`close_requested = 1` |  | `d2_RunMissionDialog.c:103` |
 | 5 | Dialog loop | press-back |  | Dialog loop | The player keeps playing without a new mission. The server is told through system message 10 with x10 = 0; the field's exact meaning is unknown beyond 0 for go on and 1 for quit. Sets gm_SelectedMissionIndex to -1 and blocks on the command queue until the request has a status. | `sysmsg_x10 = 0`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunMissionDialog.c:107` |
 | 6 | Dialog loop | press-quit |  | Dialog loop | The player leaves the game. The server is told through system message 10 with x10 = 1 and the game exits after the dialog closes. | `sysmsg_x10 = 1`<br>`cancel = 1`<br>`close_requested = 1` | `cm_RequestSysMessage` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunMissionDialog.c:117` |
@@ -77,9 +77,9 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `enter` | d2_RunMissionDialog(flags) | The game calls the function and the screen or dialog opens. |
-| `press-next` | Button text 0x1b98 pressed | The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok. |
-| `press-back` | Button text 0x1b99 pressed | The player presses the button that returns to the running game. d2_CurrentElementId equals b_back. |
-| `press-quit` | Button text 0x1b9a pressed | The player presses the button that ends the game. d2_CurrentElementId equals b_quit. |
+| `press-next` | 0x1b98 'Accept new assignment' pressed | The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok. |
+| `press-back` | 0x1b99 'Continue without assignment' pressed | The player presses the button that returns to the running game. d2_CurrentElementId equals b_back. |
+| `press-quit` | 0x1b9a 'End Game' pressed | The player presses the button that ends the game. d2_CurrentElementId equals b_quit. |
 | `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
 ## Variables

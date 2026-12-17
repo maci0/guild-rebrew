@@ -51,7 +51,7 @@
 <path class="fa-line" d="M281.0,54.0 C437.0,83.0 437.0,97.5 437.0,110.6 C437.0,123.7 437.0,135.3 437.0,149.9 C437.0,164.5 437.0,182.0 437.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M281.0,54.0 C437.0,83.0 437.0,97.5 437.0,110.6 C437.0,123.7 437.0,135.3 437.0,149.9 C437.0,164.5 437.0,182.0 437.0,204.0"/>
 <rect class="fa-lbg" x="369.0" y="112.0" width="136" height="48" rx="4"/>
 <text class="fa-ev" x="437.0" y="126.0" text-anchor="middle">frame</text>
-<text class="fa-gd" x="437.0" y="140.0" text-anchor="middle">[middle_held]</text>
+<text class="fa-gd" x="437.0" y="140.0" text-anchor="middle">[right_drag]</text>
 <text class="fa-ac" x="437.0" y="154.0" text-anchor="middle">/ return pan_active</text>
 </g>
 <g class="fa-edge" data-i="3">

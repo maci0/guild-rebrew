@@ -229,7 +229,7 @@
         "gm_RandomFloat01"
       ],
       "returns": "0x28",
-      "src": "ai_StartDrohen.c:92",
+      "src": "ai_StartDrohen.c:75",
       "doc": "The skill roll succeeds, so the threat itself is selected."
     },
     {

@@ -1,10 +1,10 @@
-# Alchemy order confirmation
+# Alchemist hiring confirmation
 
 Generated from [`data/ui/ui-d2-alchemy-order.json`](../../data/ui/ui-d2-alchemy-order.json). Do not edit.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Places an order in the alchemist workshop from the alchemy screen. The player needs enough money and the workshop must be free. After a yes or no question the order is sent as a command, the screen keeps drawing until the command is answered, and on success the price is charged.
+Hires one of the alchemists offered for the player's country seat (Domizil). The player needs enough money and must not have an alchemist under contract yet. After a yes or no question the hiring is sent as a command, the screen keeps drawing until the command is answered, and on success the fee is charged. The function and file names say order; the game texts it shows are those of the alchemist contract (Alchimistenvertrag).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-alchemy-order)
 
@@ -12,17 +12,17 @@ Places an order in the alchemist workshop from the alchemy screen. The player ne
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-![Alchemy order confirmation](../../svg/ui/ui-d2-alchemy-order.svg)
+![Alchemist hiring confirmation](../../svg/ui/ui-d2-alchemy-order.svg)
 
 ```mermaid
 stateDiagram-v2
-    state "Order selected" as s0
+    state "Applicant selected" as s0
     state "Money and workshop check" as s1
-    state "Workshop busy notice" as s2
-    state "Confirm the order" as s3
+    state "Already under contract notice" as s2
+    state "Confirm hiring" as s3
     state "Waiting for the command" as s4
-    state "Order placed" as s5
-    state "No order" as s6
+    state "Alchemist hired" as s5
+    state "Nobody hired" as s6
     [*] --> s0
     s0 --> s1: order
     s1 --> s6: [!can_pay]
@@ -43,35 +43,35 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Order selected |  | initial | The player picked a recipe slot in the alchemy screen. |  |
-| Money and workshop check |  | choice | Without enough money nothing happens. A busy workshop gets a notice instead of the question. |  |
-| Workshop busy notice |  | normal | A message box with one button tells the player the workshop is occupied (box style 0x100). |  |
-| Confirm the order |  | normal | A yes or no box names the order, built from text 0x4044 and two name tables indexed by the slot's row and column. |  |
-| Waiting for the command |  | normal | The order command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status. |  |
-| Order placed |  | final | The recipe slot is cleared and the price is moved from the player's money. |  |
-| No order |  | final | Nothing was ordered and nothing was charged. |  |
+| Applicant selected |  | initial | The player picked one of the offered alchemists in the alchemist contract dialog. |  |
+| Money and workshop check |  | choice | Without enough money nothing happens. A player who already employs an alchemist gets a notice instead of the question. |  |
+| Already under contract notice |  | normal | A message box with one button (style 0x100) shows text 0x4048 "You already have an alchemist under contract." |  |
+| Confirm hiring |  | normal | A yes or no box asks "Do you want to engage >%s %s<?" (text 0x4044) with the alchemist's name: a first name from texts 0x417a.. (row of the slot, e.g. Arminius) and an epithet from texts 0x4193.. (column, e.g. the Wise). |  |
+| Waiting for the command |  | normal | The hiring command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status. |  |
+| Alchemist hired |  | final | The applicant slot is cleared and the fee is moved from the player's money. |  |
+| Nobody hired |  | final | Nobody was hired and nothing was charged. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Order selected | order |  | Money and workshop check | The alchemy screen asks to place the order. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder.c:41` |
-| 1 | Money and workshop check | automatic | `!can_pay` | No order | The player cannot pay the price. The function returns without any message. |  |  | `d2_DispatchAlchemyOrder.c:42` |
-| 2 | Money and workshop check | automatic | `workshop_busy` | Workshop busy notice | The workshop already has an owner record for a running job. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:45` |
-| 3 | Money and workshop check | automatic |  | Confirm the order | The order is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:48` |
-| 4 | Workshop busy notice | answered |  | No order | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder.c:72` |
-| 5 | Confirm the order | answered | `!confirmed` | No order | The player answered no, so nothing is ordered and nothing is charged. |  |  | `d2_DispatchAlchemyOrder.c:54` |
-| 6 | Confirm the order | answered | `command_valid` | Waiting for the command | The player answered yes and the order command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder.c:55` |
-| 7 | Confirm the order | answered |  | No order | The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1. |  |  | `d2_DispatchAlchemyOrder.c:59` |
+| 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder.c:41` |
+| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. The function returns without any message. |  |  | `d2_DispatchAlchemyOrder.c:42` |
+| 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:45` |
+| 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:48` |
+| 4 | Already under contract notice | answered |  | Nobody hired | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder.c:72` |
+| 5 | Confirm hiring | answered | `!confirmed` | Nobody hired | The player answered no, so nobody is hired and nothing is charged. |  |  | `d2_DispatchAlchemyOrder.c:54` |
+| 6 | Confirm hiring | answered | `command_valid` | Waiting for the command | The player answered yes and the hiring command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder.c:55` |
+| 7 | Confirm hiring | answered |  | Nobody hired | The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1. |  |  | `d2_DispatchAlchemyOrder.c:59` |
 | 8 | Waiting for the command | frame | `status == 0` | Waiting for the command | The command has no answer yet. |  | `main_RunFrameLoop` `cm_GetCommandStatus` | `d2_DispatchAlchemyOrder.c:57` |
-| 9 | Waiting for the command | frame | `status == 1` | Order placed | The command was accepted. The player pays. | `ret = 1` | `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `d2_DispatchAlchemyOrder.c:60` |
-| 10 | Waiting for the command | frame |  | No order | The game refused the order. Nothing is made and the player keeps the money. |  |  | `d2_DispatchAlchemyOrder.c:72` |
+| 9 | Waiting for the command | frame | `status == 1` | Alchemist hired | The command was accepted. The player pays the fee. | `ret = 1` | `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `d2_DispatchAlchemyOrder.c:60` |
+| 10 | Waiting for the command | frame |  | Nobody hired | The game refused the hiring. Nobody is hired and the player keeps the money. |  |  | `d2_DispatchAlchemyOrder.c:72` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `order` | d2_DispatchAlchemyOrder(building, order, cost) | The player chose a recipe slot on the alchemy screen and asked to have it made. |
+| `order` | d2_DispatchAlchemyOrder(building, order, cost) | The player chose one of up to three offered alchemists in d2_RunAlchemyDialog and asked to hire him; cost is his fee. |
 | `answered` | Message box closes | The player closed the notice or answered the yes or no question. |
 | `frame` | One frame while waiting | One screen frame passed while the order command waits for its answer from the game logic or the network. |
 
@@ -80,11 +80,11 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, cost, town) is nonzero. |
-| `workshop_busy` | input | bool | 0 |  | ahm_GetWorkshopOwner(building) is not null. |
+| `workshop_busy` | input | bool | 0 |  | ahm_GetWorkshopOwner(building) is not null: the country seat already has an alchemist under contract. |
 | `confirmed` | input | bool | 1 |  | d2_ShowModalMessageBox(question, 1) returned nonzero. |
 | `command_valid` | input | bool | 1 |  | ahm_DispatchAlchemistCommand returned an id other than -1. |
 | `status` | input | int | 1 | 0 = 0 pending, 1 = 1 accepted, 2 = other: refused | cm_GetCommandStatus(id). |
-| `ret` | output | bool | 0 |  | Return value: 1 when the order was placed and paid. |
+| `ret` | output | bool | 0 |  | Return value: 1 when the alchemist was hired and paid. |
 
 ## Sources
 
@@ -95,4 +95,4 @@ stateDiagram-v2
 ## Notes
 
 - RELOC in GOLD (0x0057c820), GOLDDETL (0x0056abc0) and GOLDTL (301 bytes).
-- ahm_GetWorkshopOwner is read here as a busy test because a non null result leads to the notice at string pointer 0x14b5440 (GOLDTL). The text itself was not read.
+- ahm_GetWorkshopOwner returns the entity referenced through the building's field +0x65 when the building class is 0x1e (Country Seat, Castle, Magnificent Palace in the building prototype data), otherwise 0. A non null result shows txt_TextEntries[0x4048] (0x14b5440 in GOLDTL, txt_TextEntries starts at 0x14a5320). The texts were read from the game's text data (AddOn Text_Domizil, keys _MN_ALCHIMISTENVERTRAG_*): 0x4048 "You already have an alchemist under contract.", 0x4044 the engage question; the two name tables (AHM_ORDER_NAME1_TBL 0x14b5908 = texts 0x417a.., AHM_ORDER_NAME2_TBL 0x14b596c = texts 0x4193..) are the alchemists' first names (_AHM_VN) and epithets (_AHM_NN).

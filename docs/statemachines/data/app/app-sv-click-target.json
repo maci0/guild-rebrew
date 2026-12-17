@@ -59,7 +59,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c person with bit 1 at +0x1b4."
+      "doc": "gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c assistant with bit 0 of +0x1b4 set (idling) (see character-script-flag)."
     },
     {
       "name": "guard_flag",
@@ -287,7 +287,7 @@
     "sv_ClearObjectSelection clears d2_SelectedPerson, the selected flag of all 0x300 entity slots and sv_SelectedPersonCount.",
     "The purpose of sv_SelectionGuardFlag is not visible in this function.",
     "Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.",
-    "GoldDETL 0x518f50 and Gold 0x52aea0 have the same size (1069 bytes) and were not compared.",
+    "With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).",
     "The building-entry path (d2_InsideBuildingActive with d2_EnteredBuildingEntity, d2_EnteredBuildingObjekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag."
   ]
 }

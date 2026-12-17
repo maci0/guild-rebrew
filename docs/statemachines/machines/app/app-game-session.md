@@ -162,12 +162,6 @@ stateDiagram-v2
 - [Host server DLL handle](app-server-dll.md): Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting client loads Server\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.
 - [Round loop of a session](app-round-loop.md): The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the local player dynasty, synchronises the command queue, autosaves, runs the world HUD until the round end is requested, shows the round summary, and then runs the round end (clock to midnight, office elections, gm_RunRoundUpdate). It leaves when main_ExitGameLoopFlag is set, the frame loop refuses the handler, or 0x320 rounds have been counted.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Native differs from the C source at the session end: the two termination message boxes ("A player has left the game" and "A network error has occured") are shown when mode bit 0x04 is set (test at 0x5446e9), not when it is clear.
-
 ## Notes
 
 - main_RunGameLoop is SIZE_MISMATCH in GoldTL and GoldDETL. All transitions were read from the GoldTL bytes at 0x5438c0.

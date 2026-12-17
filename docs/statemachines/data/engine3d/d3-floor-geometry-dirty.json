@@ -1,0 +1,168 @@
+{
+  "id": "d3-floor-geometry-dirty",
+  "title": "Floor geometry dirty bit",
+  "level": 4,
+  "parent": "d3-floor-chunk-lod",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "Bit 0 of the floor's renderFlags says that the floor's chunk geometry must be rebuilt before it is drawn. Building or resizing the floor, changing its texture layers, preparing water, marking uniform blocks or invalidating the scene render cache sets it; d3_InvalidateFloorChunks also sets every chunk's previous LOD step to 0xff so the next LOD choice is taken at once. In GOLD, d3_RenderFloor rebuilds the chunk LODs while the bit is set and clears it at the end of the pass.",
+  "stateVar": "floor->renderFlags & 1 (GOLD floor+0x1c70)",
+  "sources": [
+    {
+      "function": "d3_InvalidateFloorChunks",
+      "file": "src/Develop/Units/d3/d3_InvalidateFloorChunks.c",
+      "module": "GOLDTL",
+      "va": "0x0043bf20",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RenderFloor",
+      "file": "src/Develop/Units/d3/d3_RenderFloor.c",
+      "module": "GOLD",
+      "va": "0x004439e0",
+      "status": "STUB",
+      "basis": "native"
+    },
+    {
+      "function": "d3_BuildFloorGeometry",
+      "file": "src/Develop/Units/d3/d3_IsFloorBlockUniform.c",
+      "module": "GOLDTL",
+      "va": "0x0043c2c0",
+      "status": "SIZE_MISMATCH",
+      "basis": "source"
+    },
+    {
+      "function": "d3_MarkFloorUniformBlocks",
+      "file": "src/Develop/Units/d3/d3_MarkFloorUniformBlocks.c",
+      "module": "GOLDTL",
+      "va": "0x0043c1d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_InitializeFloorGrid",
+      "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
+      "module": "GOLD",
+      "va": "0x00441f50",
+      "basis": "source"
+    },
+    {
+      "function": "d3_InitFloorGeometryBuffers",
+      "file": "src/Develop/Units/d3/d3_InitFloorGeometryBuffers.c",
+      "module": "GOLD",
+      "va": "0x00441ea0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_InvalidateSceneRenderCache",
+      "file": "src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c",
+      "module": "GOLDTL",
+      "va": "0x00438af0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "PrepareFloorWater",
+      "file": "src/Develop/Units/m_alloc/PrepareFloorWater.c",
+      "module": "GOLD",
+      "va": "0x00440360",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReloadFloorTextureSlot",
+      "file": "src/Develop/Units/d3/d3_ReloadFloorTextureSlot.c",
+      "module": "GOLDDETL",
+      "va": "0x00438540",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lod_reset",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The last invalidation also set every chunk's previous LOD step to 0xff (d3_InvalidateFloorChunks only)."
+    }
+  ],
+  "events": [
+    {
+      "id": "invalidate-chunks",
+      "label": "d3_InvalidateFloorChunks",
+      "doc": "Floor textures were reloaded (season change, texture slots, tile cache reset) and all chunks must be rebuilt."
+    },
+    {
+      "id": "geometry-changed",
+      "label": "build, resize, uniform marks, water, render cache",
+      "doc": "d3_BuildFloorGeometry, d3_InitializeFloorGrid, d3_InitFloorGeometryBuffers, d3_MarkFloorUniformBlocks, PrepareFloorWater or d3_InvalidateSceneRenderCache changed data the chunk geometry depends on."
+    },
+    {
+      "id": "render",
+      "label": "d3_RenderFloor (GOLD)",
+      "doc": "The floor is drawn in a frame."
+    }
+  ],
+  "initial": "clean",
+  "states": [
+    {
+      "id": "clean",
+      "label": "Geometry current",
+      "doc": "The chunk geometry matches the floor data."
+    },
+    {
+      "id": "dirty",
+      "label": "Rebuild pending",
+      "value": "0x01",
+      "doc": "The next floor draw rebuilds the chunk LODs."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "invalidate-chunks",
+      "actions": [
+        "lod_reset = 1"
+      ],
+      "doc": "Sets the bit and the previous LOD step of all 64 chunks to 0xff (TL floor+0x28f, GOLD floor+0x13f).",
+      "src": "d3_InvalidateFloorChunks.c:30"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "geometry-changed",
+      "actions": [
+        "lod_reset = 0"
+      ],
+      "doc": "The floor data changed, so the bit is set and the chunk LOD steps are kept.",
+      "src": "d3_IsFloorBlockUniform.c:155"
+    },
+    {
+      "from": "dirty",
+      "to": "clean",
+      "event": "render",
+      "actions": [
+        "lod_reset = 0"
+      ],
+      "calls": [
+        "d3_UpdateFloorChunkLods"
+      ],
+      "doc": "GOLD: the draw rebuilds every chunk's LOD geometry and clears the bit at the end of the pass.",
+      "src": "0x00445f79"
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "render",
+      "doc": "GOLD: the chunk rebuild is skipped.",
+      "src": "0x00443d2b"
+    }
+  ],
+  "notes": [
+    "Setters: d3_InvalidateFloorChunks.c:12 and :30, d3_IsFloorBlockUniform.c:155 and :158 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks.c:30, d3_InitializeFloorGrid.c:47, d3_InitFloorGeometryBuffers.c:37, d3_InvalidateSceneRenderCache.c:28 and :54, PrepareFloorWater.c:809 and :1436. d3_CreateFloor.c:71 and d3_floor.c:281 mask renderFlags with 0xe1, which keeps bit 0.",
+    "d3_RenderFloor is a STUB; the consumer was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor.c:126 and :248 show the same.",
+    "GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions."
+  ]
+}

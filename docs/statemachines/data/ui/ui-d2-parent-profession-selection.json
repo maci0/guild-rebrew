@@ -419,7 +419,7 @@
     "Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.",
     "The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A pick cannot be undone inside this function.",
     "In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.",
-    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. In the closing state the loop is assumed to return 0 on the next call.",
+    "Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop.c:255-286): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (line 240), which closes this dialog without a button.",
     "The four grandparent dummy names in the local table (slots 0 to 3) are never used by this function."
   ]
 }

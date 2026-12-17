@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-31 machines, 205 states, 352 transitions. 3 of 3 candidates ruled on.
+32 machines, 208 states, 358 transitions. 11 of 11 source files ruled on.
 
 ## Hierarchy
 
@@ -13,6 +13,7 @@ Generated. Do not edit.
   - [Game world tables lifecycle](gm-world-tables-lifecycle.md) (lifecycle, level 2, 4 states)
     - [gm_Open load sequence](gm-open-load-sequence.md) (sequence, level 3, 13 states)
     - [Character name table lifecycle](gm-head-icon-table.md) (lifecycle, level 4, 2 states)
+      - [Head set portrait icon cache](gm-head-set-icon-cache.md) (fsm, level 4, 3 states)
   - [Gebaeude (building) record lifecycle](gm-gebaeude-lifecycle.md) (lifecycle, level 2, 5 states)
     - [Building filter search iterator](gm-gebaeude-filter-search.md) (fsm, level 3, 5 states)
       - [Building filter tag dispatcher](gm-gebaeude-filter-args.md) (dispatcher, level 4, 9 states)
@@ -67,6 +68,7 @@ Generated. Do not edit.
 | [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md) | fsm | 3 | 5 | 12 | source | One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntities) resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible. |
 | [gm_KillSpieler steps](gm-kill-spieler.md) | sequence | 3 | 9 | 10 | source | What happens when a character dies or is deleted. The first part marks the death and cleans up what the person held. The removeMode argument then decides whether the record stays for the family tree or is erased together with every reference to it. |
 | [gm_Open load sequence](gm-open-load-sequence.md) | sequence | 3 | 13 | 17 | source | The fixed steps of gm_Open. Each step either advances or returns a distinct negative code. The step counter is the program position, there is no stored state variable. |
+| [Head set portrait icon cache](gm-head-set-icon-cache.md) | fsm | 4 | 3 | 6 | source | Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup. |
 | [Heir takes over (gm_ChangePlayerIdentityImpl)](gm-change-player-identity.md) | sequence | 3 | 12 | 12 | source | Swaps two characters so that the heir continues in the slot, id and role of the old dynasty head. The old head's data moves to the heir's former slot with the heir's id, gets role 9 and is killed with its data kept. |
 | [Karren (cart) object setup](gm-alloc-karren-spawn.md) | sequence | 4 | 8 | 8 | native | Case 0x134, 0x135, 0x136 of gm_AllocObjekt. Fixes the owner id, finds the building the cart stands in, allocates the cart's load object and, on the clients, creates the puller character and the cart model in the building's scene. |
 | [Market availability refresh (gm_ObjectsAvailble)](gm-market-availability-refresh.md) | sequence | 2 | 8 | 8 | source | Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when the product is an ingredient of an available one. Missing product objects are then created in the market stalls and the stall counters are refreshed. |

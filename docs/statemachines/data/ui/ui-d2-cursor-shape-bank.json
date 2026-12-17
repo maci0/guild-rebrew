@@ -1,0 +1,143 @@
+{
+  "id": "ui-d2-cursor-shape-bank",
+  "title": "Mouse cursor shape bank",
+  "level": 4,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). d2_InitOverlayState clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
+  "stateVar": "d2_CursorShapeBank != 0",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawMouseCursor.c",
+      "function": "d2_DrawMouseCursor",
+      "module": "GOLDTL",
+      "va": "0x00473a10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_InitOverlayState.c",
+      "function": "d2_InitOverlayState",
+      "module": "GOLDTL",
+      "va": "0x00473df0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawCursorAndCounters.c",
+      "function": "d2_DrawCursorAndCounters",
+      "module": "GOLDTL",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawSpriteGridSlot.c",
+      "function": "d2_DrawSpriteGridSlot",
+      "module": "GOLD",
+      "va": "0x00476ca0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bank",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Nonzero once d2_CursorShapeBank holds the data pointer of the cursor shape bank."
+    },
+    {
+      "name": "button_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld (GOLD: 0x1467390). Selects the pressed cursor frame pair 7/5 and moves the cursor one pixel left and down."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d2_InitOverlayState()",
+      "doc": "Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id."
+    },
+    {
+      "id": "draw",
+      "label": "d2_DrawMouseCursor(x, y)",
+      "doc": "Called once per rendered frame from d2_RenderAllElements.c:980 with the cursor hotspot offsets."
+    }
+  ],
+  "initial": "unloaded",
+  "states": [
+    {
+      "id": "unloaded",
+      "label": "Bank not fetched",
+      "value": "0",
+      "doc": "d2_CursorShapeBank is 0. Nothing has asked for the cursor yet since the last overlay reset."
+    },
+    {
+      "id": "loaded",
+      "label": "Bank cached",
+      "value": "1",
+      "doc": "d2_CursorShapeBank holds the bank data, and every frame draws the cursor from it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unloaded",
+      "to": "loaded",
+      "event": "draw",
+      "actions": [
+        "bank = 1"
+      ],
+      "calls": [
+        "d2_FindResourceByName",
+        "d2_GetResourceData",
+        "d2_DrawCursorAndCounters"
+      ],
+      "src": "d2_DrawMouseCursor.c:44",
+      "doc": "First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn with frames 6/6."
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "draw",
+      "guard": "!button_held",
+      "calls": [
+        "d2_DrawCursorAndCounters"
+      ],
+      "src": "d2_DrawMouseCursor.c:53",
+      "doc": "The cursor is drawn at the mouse position plus the offsets with frames 6/6."
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "draw",
+      "guard": "button_held",
+      "calls": [
+        "d2_DrawCursorAndCounters"
+      ],
+      "src": "d2_DrawMouseCursor.c:47",
+      "doc": "While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look."
+    },
+    {
+      "from": "loaded",
+      "to": "unloaded",
+      "event": "init",
+      "actions": [
+        "bank = 0"
+      ],
+      "src": "d2_InitOverlayState.c:66",
+      "doc": "The overlay reset forgets the bank pointer; the next draw fetches it again."
+    },
+    {
+      "from": "unloaded",
+      "to": "unloaded",
+      "event": "init",
+      "src": "d2_InitOverlayState.c:66",
+      "doc": "The pointer is already 0; the reset recreates the overlay surfaces only."
+    }
+  ],
+  "notes": [
+    "In GOLD d2_DrawMouseCursor (0x476ef0) reads the bank at 0x6ed9cc and draws through d2_DrawSpriteGridSlot, which blits the cursor frame from that bank, or the cursor animation slot when one is set, and then the 3 by N grid of carried item icons with their counts.",
+    "In GoldTL and GoldDETL the frames are drawn by d2_DrawCursorAndCounters, which uses the cursor animation slot instead of the bank while d2_OverlayAnimSlotId is not -1 (d2_DrawCursorAndCounters.c:84).",
+    "The bank pointer is a raw data pointer from d2_GetResourceData. Whether the resource cache can evict that entry while the pointer is kept was not checked."
+  ]
+}

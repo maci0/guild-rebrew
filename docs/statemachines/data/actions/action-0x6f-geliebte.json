@@ -28,6 +28,13 @@
       "module": "GOLDTL",
       "va": "0x0059fa80",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c",
+      "function": "he_ClearEntityActions",
+      "module": "GOLDTL",
+      "va": "0x0055bc40",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -94,6 +101,13 @@
       "type": "int",
       "init": 0,
       "doc": "Favor change applied to the lover toward the owner by cm_RequestCopyEntityData when the affair ends."
+    },
+    {
+      "name": "creator",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set."
     }
   ],
   "events": [
@@ -121,6 +135,11 @@
       "id": "cancel",
       "label": "he_CancelInvalidBuildingAction",
       "doc": "The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    },
+    {
+      "id": "clear-entity",
+      "label": "he_ClearEntityActions(owner or lover)",
+      "doc": "The owner or the lover is removed from play: gm_KillSpieler (through gm_CleanupPlayerActions) or gm_TransferDynastyEstate clears the actions of that character. Only records with flags & 1 or flags & 2 are touched."
     }
   ],
   "initial": "created",
@@ -458,6 +477,28 @@
     },
     {
       "from": "*",
+      "to": "sm1",
+      "event": "clear-entity",
+      "guard": "creator",
+      "calls": [
+        "he_AbortActionIfFlag2",
+        "cm_SendSetHE"
+      ],
+      "doc": "The owner or the lover dies or his estate passes to an heir, so the affair ends at once: due_time = now and cm_SendSetHE(-1). The lover bit 0x800000 is not cleared and no favor penalty is applied on this path, because state -1 only frees the record.",
+      "src": "he_ClearEntityActions.c:37"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "clear-entity",
+      "calls": [
+        "he_AbortActionIfFlag2"
+      ],
+      "doc": "Same clearing on a peer that did not create the affair: only due_time is set to now; the end arrives from the creating peer through cm_ExSetHE.",
+      "src": "he_AbortActionIfFlag2.c:11"
+    },
+    {
+      "from": "*",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0.",
@@ -467,6 +508,6 @@
   "notes": [
     "State 3 falls through the generic branch at he_RunAction0x6f.c:88 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
     "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:140 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
-    "he_ClearEntityActions.c:37 also walks kind 0x6f records; it was not read for this machine."
+    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:4054) and twice by gm_TransferDynastyEstate.c:75-76."
   ]
 }

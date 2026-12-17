@@ -161,20 +161,14 @@ stateDiagram-v2
 
 - [Field planting latch](ai-run-resource-master-plant-latch.md): Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear the bit. The check is only reached when the pass has free workers and tasks.
 - [Goods plan flag 0x10: fetch job](ai-run-resource-master-flag-fetch.md): Flag 0x10 in ai_ProductionGoodsPlans[i].flags marks a good that a worker must go and get before it can be used. The resource pass sets it for crops (object kind 0x17) and dispatches action 8. The graveyard pass sets it for special goods (class flag 0x400) and dispatches action 0x8c. The table build clears it on every pass.
-- [Resource Meister setup latch](ai-run-resource-master-setup-latch.md): Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for an entry of class 4 and type 0x17 with field +0xe equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_RunResourceMaster.c:300: after the owner's wish succeeds the C jumps to the fallback scan (goto after). Native code jumps to the ai_PlanGoodIngredients call at 0x0047fd52 and continues at 0x0047fd5b, past the fallback scan. This machine follows the native code.
+- [Resource Meister setup latch](ai-run-resource-master-setup-latch.md): Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for a raw material entry (object kind 0x17) with quantity (+0xe) equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.
 
 ## Notes
 
 - SIZE_MISMATCH in GOLDTL. The whole function (0x0047f6b0 to 0x00480328) was read natively.
 - Action context passed to ai_DispatchMeisterAction, nine ints: [0] action kind, [1] Meister entity, [2] goods plan row, [3] craft store record, [4] 0 in the graveyard pass and the third store record in the resource pass, [5] task count clamped to the worker count, [6] free worker count, [7] and [8] counters started at 0 for the dispatcher.
 - ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.
-- Checks shared by the wish and the scans: craft store bytes +0x1c and +0x1d must reach plan fields +0x1c and +0x20 (meaning of these two levels not established), plan capacity must cover one batch (object prototype +0x36), gm_FindCityItemHolder must return a holder and gm_eval_SlotVoll for that holder must reach batch plus the plan's stock.
+- Checks shared by the wish and the scans: craft store bytes +0x1c and +0x1d must reach plan fields min_1 (+0x1c) and min_2 (+0x20) (native compares at 0x0047fafa), plan capacity must cover one batch (object prototype +0x36), gm_FindCityItemHolder must return a holder and gm_eval_SlotVoll for that holder must reach batch plus the plan's stock. min_1 and min_2 are only ever written 0 (ai_CollectBuildingGoodsPlan.c:78, 79 and the appended rows, GOLDTL 0x00484a2f, 0x00484a35, 0x00484d3f, 0x00484d45); no other C file or SIZE_MISMATCH native of the Meister planning writes them, so the level check always passes. Store bytes +0x1c and +0x1d are the store's slot limits (gm_eval_SlotVoll, spiel.c:7462).
 - Action kind 9 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits), see the actions slice. The setup message has type byte 9 and byte +0x36 set to 1.
 - The planting loop chooses the crop with up to 4 * ai_ProductionGoodsCount random draws and stops at the first row of object kind 0x17 (0x0048008f). The zone index is the last of 8 zone names that contains PFLANZBAR. If none matches, the index variable is used uninitialised (0x00480058 is the only write).
 - ai_PlanGoodIngredients can set flag 8 on further rows, so several kind 4 actions can be dispatched in one pass. The simulation tracks one chosen row.

@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Low poly character mode](ch-low-poly-mode.md): ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it.
+- [Low poly character mode](ch-low-poly-mode.md): ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it. A cutscene forces 0 while it runs and puts the previous value back afterwards.
 - [Model LOD mode](d3-lod-mode.md): d3_LODMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.
 
 ## Notes

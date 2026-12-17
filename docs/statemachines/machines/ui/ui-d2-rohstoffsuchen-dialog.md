@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `category_1f` | input | bool | 0 |  | Building prototype category byte equals 0x1f. Goods are then 0x293, 0x294, 0x295 instead of 0x225, 0x226, 0x227, and the texts 0x421e to 0x4220 replace 0x4128 to 0x412a. |
 | `level_ge_2` | input | bool | 0 |  | Prototype byte +0x247 is 2 or more. Adds the third goods button. |
 | `has_workers` | input | bool | 1 |  | At least one entity slot has a nonzero byte at id field +0x184. Up to four of their ids go into the packet. |
@@ -105,15 +105,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunRohstoffsuchenDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0058d5f0` | [`d2_RunRohstoffsuchenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Native differences from the C body: the first he_StartHandlungSearch call passes 2 as its first argument (the C passes the button count), and the third good for a building that is not category 0x1f is the constant 0x227.
-
 ## Notes
 
 - GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing of 0x0058d5f0 (0x0058d5f0 to 0x0058dbcb). The C body was used for names only.
 - The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.
 - The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.
-- functions.tsv has no GOLD entry for this function. GOLDDETL 0x005732b0 was not read.
+- GOLDDETL 0x005732b0 (1510 bytes) has the same instruction sequence as GOLDTL apart from absolute addresses. In GOLD the same dialog (form HANDEL\HANDEL_SUCHEN, string 0x62a634) is d2_OpenTradeSearch at 0x00585030 (RELOC, src/Develop/Units/d2.v1/d2_OpenTradeSearch.c). Its listing has the same calls and conditional branches in the same order; only the GOLD names of the helpers and the control record offsets differ.

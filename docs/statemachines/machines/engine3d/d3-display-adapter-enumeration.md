@@ -88,12 +88,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The 0x50 branch differs from the C text. C lines 121 to 131 remove the mode when the format check fails or the match check succeeds, and keep it otherwise. The native code keeps the mode when the format check succeeds (jge at 0x0041a717 to 0x0041a741), and otherwise removes it when the match check succeeds and keeps it when the match check fails. The last two outcomes look inverted against the intent, so this reading should be checked again before it is relied on.
+| `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDDETL `0x004180c0` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
 
 ## Notes
 
@@ -102,4 +97,4 @@ Native code differs from the recovered C source here.
 - After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.
 - Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.
 - The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.
-- GOLDDETL 0x004180c0 has the same C status and was not read. Gold uses DirectDraw, see dd-select-device-dialog.
+- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch recorded in findings (re-read at 0x0041a712 to 0x0041a75a, the reading holds). Gold uses DirectDraw, see dd-select-device-dialog.

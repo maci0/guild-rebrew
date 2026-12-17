@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-umland-patrol.json`](../../data/actions/he-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol a rival patrol action of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.
+Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol an ambush action (kind 0x48, HE_UEBERFALL) of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-umland-patrol)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 March out | `0` | initial | A patrol of up to six men has been ordered into the countryside and is about to leave. |  |
 | 1 Wait for arrival | `1` | normal | The patrol is walking to its patrol point. |  |
-| 2 Patrol | `2` | normal | The patrol is on duty at its point and watches for a rival band there. |  |
+| 2 Patrol | `2` | normal | The patrol is on duty at its point and watches for raiders of another house lying in wait there. |  |
 | 3 Await fight packet | `3` | normal | A clash with a rival band was triggered and the game is waiting for the fight scene to be set up. |  |
 | 4 Fight cutscene | `4` | normal | The clash is being played out as a cutscene. |  |
 | 5 Return | `5` | normal | Duty is over and the patrol is sent home. |  |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | 6 | 1 Wait for arrival | step | `!hold && walking` | 1 Wait for arrival | Some men are still on the way; wait a little longer. Due = now + 4 minutes, cm_SendSetHE(1). |  | `gm_AddTime` `cm_SendSetHE` | `0x0055430a` |
 | 7 | 1 Wait for arrival | step | `!hold` | 2 Patrol | Everyone has arrived and the duty period starts now. +0x44 = now (patrol start), due = now + 10 minutes, cm_SendSetHE(2). |  | `gm_AddTime` `cm_SendSetHE` | `0x005542f1` |
 | 8 | 2 Patrol | step | `!hold && patrol_over` | 5 Return | The duty period is over without incident and the patrol turns for home. Due = now + 2 minutes, cm_SendSetHE(5). |  | `gm_AddTime` `gm_CompareGameTime` `cm_SendSetHE` | `0x00554388` |
-| 9 | 2 Patrol | step | `!hold && rival_found && coin` | 3 Await fight packet | A rival band of another house holds the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 hours. Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3). | `fights++` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `0x0055459e` |
+| 9 | 2 Patrol | step | `!hold && rival_found && coin` | 3 Await fight packet | Raiders of another house (an ambush action, kind 0x48) lie in wait at the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 hours. Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3). | `fights++` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `0x0055459e` |
 | 10 | 2 Patrol | step | `!hold` | 2 Patrol | Nothing happens; the men mill around the point and the patrol checks again later. Due = now + 10 minutes. In scene context 0 the members get new idle behavior around the point. cm_SendSetHE(2). |  | `gm_AddTime` `d3_FindSceneObject` `d3_TransformPoint` `he_CharacterBehavior` `cm_SendSetHE` | `0x0055461b` |
 | 11 | 3 Await fight packet | step | `!hold && !packet_done` | 3 Await fight packet | The fight scene is not ready yet; keep waiting. Due = now + 1 minute, cm_SendSetHE(3). |  | `gm_AddTime` `cm_GetCommandStatus` `cm_SendSetHE` | `0x00554640` |
 | 12 | 3 Await fight packet | step | `!hold && packet_result` | 4 Fight cutscene | The fight scene was created and is now running. +0xd4 = cutscene id from the result, cm_SendSetHE(4). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x00554664` |
@@ -111,15 +111,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunUmlandPatrol` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00554170` | [`he_RunUmlandPatrol.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The C body differs from native code in state 3: the C tests the command result inverted (he_RunUmlandPatrol.c:200). Native code at 0x00554656 goes to state 5 on a null result and to state 4 otherwise, which is what this machine shows.
-
 ## Notes
 
 - SIZE_MISMATCH in GOLDTL 0x00554170 and GOLDDETL 0x0053a520; no GOLD address is recorded. All transitions were read from GOLDTL native code (jump table 0x0055474c).
-- The rival search asks for actions of kind 0x48 (he_StartHandlungSearch(1, 0, 0x48), 0x005543a1), which is the kind registered for he_RunUeberfall, while this handler is registered for kind 101 (he_RegisterEventHandlers.c:219). Whether the two handler tables share kind numbers was not checked.
+- The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers.c:234 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers.c:219 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house that lies in wait at its point.
 - Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.
 - The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice.

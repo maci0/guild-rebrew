@@ -1,0 +1,217 @@
+{
+  "id": "ui-d2-display-counter-slots",
+  "title": "Cursor display counter slots",
+  "level": 4,
+  "parent": "map-ui-goods",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "d2_DisplayCounters holds 6 slots of (resource key, amount) that d2_DrawCursorAndCounters draws next to the mouse cursor: the goods or workers the player has picked up in a trade, equipment or training dialog. A slot is free when its key is -1. The model follows one key.",
+  "stateVar": "d2_DisplayCounters[i].key",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AddDisplayCounter.c",
+      "function": "d2_AddDisplayCounter",
+      "module": "GOLDTL",
+      "va": "0x00473690",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SubDisplayCounter.c",
+      "function": "d2_SubDisplayCounter",
+      "module": "GOLDTL",
+      "va": "0x00473700",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetDisplayCounter.c",
+      "function": "d2_SetDisplayCounter",
+      "module": "GOLDTL",
+      "va": "0x00473750",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/ResetDisplayCounters.c",
+      "function": "ResetDisplayCounters",
+      "module": "GOLDTL",
+      "va": "0x004737c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
+      "function": "CountDisplayCounters",
+      "module": "GOLDTL",
+      "va": "0x004737e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawCursorAndCounters.c",
+      "function": "d2_DrawCursorAndCounters",
+      "module": "GOLDTL",
+      "va": "0x00473800",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "amount",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_DisplayCounters[i].val: the number drawn under the item icon at the cursor. For keys 0xdf to 0x3ba the value -1 is drawn as a text string instead of a number."
+    },
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Amount passed to the add, subtract or set call."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one of the 6 slots has key -1, so a new key can be stored."
+    }
+  ],
+  "events": [
+    {
+      "id": "add",
+      "label": "d2_AddDisplayCounter(key, n)",
+      "doc": "Add n of this good to the amount the cursor carries. n == 0 is ignored."
+    },
+    {
+      "id": "sub",
+      "label": "d2_SubDisplayCounter(key, n)",
+      "doc": "Take n back from the amount the cursor carries (GOLDTL only)."
+    },
+    {
+      "id": "set",
+      "label": "d2_SetDisplayCounter(key, n)",
+      "doc": "Set the carried amount to n."
+    },
+    {
+      "id": "reset",
+      "label": "ResetDisplayCounters()",
+      "doc": "Drop everything the cursor carries, used when a dialog opens or closes. d2_InitOverlayState clears the slots the same way."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "key -1 free",
+      "value": "-1",
+      "doc": "Nothing of this good hangs at the cursor."
+    },
+    {
+      "id": "held",
+      "label": "key set",
+      "doc": "The cursor shows this good's icon with the amount. CountDisplayCounters counts the slot, which the dialogs use to tell whether the player holds something."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "held",
+      "event": "add",
+      "guard": "n != 0 && free_slot",
+      "actions": [
+        "amount = amount + n"
+      ],
+      "src": "d2_AddDisplayCounter.c:32",
+      "doc": "The player picks up the first units of a good; a free slot takes the key. The slot's old value (0 after a reset) is added to."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "add",
+      "guard": "n == 0 || !free_slot",
+      "src": "d2_AddDisplayCounter.c:29",
+      "doc": "A zero amount is ignored, and with all 6 slots taken the seventh good is not shown."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "add",
+      "guard": "n != 0",
+      "actions": [
+        "amount = amount + n"
+      ],
+      "src": "d2_AddDisplayCounter.c:33",
+      "doc": "More of the same good is picked up. The slot is kept even if the sum reaches 0."
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "event": "sub",
+      "guard": "amount - n == 0",
+      "actions": [
+        "amount = 0"
+      ],
+      "src": "d2_SubDisplayCounter.c:24",
+      "doc": "The player puts back the last units, so the icon disappears from the cursor."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "sub",
+      "guard": "amount - n != 0",
+      "actions": [
+        "amount = amount - n"
+      ],
+      "src": "d2_SubDisplayCounter.c:23",
+      "doc": "Part of the carried amount is put back."
+    },
+    {
+      "from": "free",
+      "to": "held",
+      "event": "set",
+      "guard": "n != 0 && free_slot",
+      "actions": [
+        "amount = n"
+      ],
+      "src": "d2_SetDisplayCounter.c:35",
+      "doc": "A dialog sets the carried amount directly."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "set",
+      "guard": "n != 0",
+      "actions": [
+        "amount = n"
+      ],
+      "src": "d2_SetDisplayCounter.c:35",
+      "doc": "The carried amount is replaced."
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "event": "set",
+      "guard": "n == 0",
+      "actions": [
+        "amount = 0"
+      ],
+      "src": "d2_SetDisplayCounter.c:37",
+      "doc": "Setting 0 frees the slot."
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "event": "reset",
+      "actions": [
+        "amount = 0"
+      ],
+      "src": "ResetDisplayCounters.c:10",
+      "doc": "All carried goods are dropped from the cursor."
+    }
+  ],
+  "notes": [
+    "d2_SubDisplayCounter exists only in GOLDTL (functions.tsv) and has no caller in the reconstruction; GOLD and GOLDDETL have the add, set and reset functions.",
+    "d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.",
+    "Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.",
+    "The GOLDTL address of ResetDisplayCounters comes from functions.tsv; the source file annotates only GOLDDETL 0x004664c0.",
+    "d2_InitOverlayState.c:90 also clears all slots at overlay start."
+  ]
+}

@@ -145,6 +145,6 @@
   "notes": [
     "RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).",
     "The handler keeps no variable of its own. The states name what the player sees after each call.",
-    "Reading plant byte +0xd above 1 as grown and action 0x28 as harvest follows from the function name and the tooltip split. The two tooltip texts (pointers 0x14a555c and 0x14a5558 in GOLDTL) were not read."
+    "Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_RegisterActionHandlers.c:188 registers action 0x28 as he_StartErnten / he_UpdateErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG)."
   ]
 }

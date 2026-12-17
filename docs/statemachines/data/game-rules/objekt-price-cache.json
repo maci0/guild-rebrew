@@ -1,0 +1,131 @@
+{
+  "id": "objekt-price-cache",
+  "title": "Object base price cache",
+  "level": 4,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Each object prototype caches its computed base price in price_cache (+0x38). The first eval_ObjektPreis2Credits call for an object computes the price from its capacity and divisor, the work cost bytes of the building that makes it and the prices of its ingredients, stores price * 0.06875 as an int and returns the price scaled by the percentage and 2.2. Later calls only scale the cache.",
+  "stateVar": "lpObjektePROT[id].price_cache",
+  "sources": [
+    {
+      "function": "eval_ObjektPreis2Credits",
+      "file": "src/Develop/DieGildeAddOn/game/eval_ObjektPreis2Credits.c",
+      "module": "GOLDTL",
+      "va": "0x0050b980",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "price_cache",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Cached base price of the object at prototype +0x38, in units of 1/32 of the returned price at 100 percent; 0 means not computed."
+    },
+    {
+      "name": "computed_price",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "capacity (+0x22) / divisor (+0x36) times half the summed cost bytes +0x233 and +0x234 of the producing building each times 1.2444 (the sum is 4 when no producing building is mapped), plus each ingredient's price at the same percentage times its amount over the divisor."
+    },
+    {
+      "name": "percent",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 255,
+      "doc": "Price percentage asked by the caller; only its low byte is used."
+    },
+    {
+      "name": "kind_0x17",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The prototype kind byte is 0x17."
+    },
+    {
+      "name": "subtype_3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The prototype subtype byte +0x21 is 3."
+    }
+  ],
+  "events": [
+    {
+      "id": "price",
+      "label": "eval_ObjektPreis2Credits(id, percent)",
+      "doc": "Any price query: market prices, AI trade and production planning, building values, and the seven warm-up calls for objects 0x1d4 to 0x1da at engine open."
+    }
+  ],
+  "initial": "uncached",
+  "states": [
+    {
+      "id": "uncached",
+      "label": "Not computed",
+      "value": "0",
+      "doc": "The base price has not been computed since the prototypes were loaded."
+    },
+    {
+      "id": "cached",
+      "label": "Cached",
+      "value": "nonzero",
+      "doc": "The base price is stored and every query scales it without recursion."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "uncached",
+      "to": "uncached",
+      "event": "price",
+      "guard": "kind_0x17",
+      "returns": "computed_price * 2.2",
+      "doc": "Objects of kind 0x17 are priced from capacity and building cost alone, ignore the percentage and are never cached.",
+      "src": "eval_ObjektPreis2Credits.c:161"
+    },
+    {
+      "from": "uncached",
+      "to": "cached",
+      "event": "price",
+      "guard": "!kind_0x17",
+      "actions": [
+        "price_cache = computed_price * 11 / 160"
+      ],
+      "calls": [
+        "eval_ObjektPreis2Credits"
+      ],
+      "returns": "computed_price * percent * 0.01 * 2.2",
+      "doc": "The first query computes the price, recursing into the ingredients (which caches them too), and stores it.",
+      "src": "eval_ObjektPreis2Credits.c:182"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "price",
+      "guard": "!subtype_3",
+      "returns": "(price_cache << 5) * percent * 0.01",
+      "doc": "Later queries scale the cached base price by the percentage.",
+      "src": "eval_ObjektPreis2Credits.c:139"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "price",
+      "guard": "subtype_3",
+      "returns": "(price_cache << 5) * percent * 0.01 * 1.5",
+      "doc": "Objects of subtype 3 cost half as much again once their price is cached.",
+      "src": "eval_ObjektPreis2Credits.c:141"
+    }
+  ],
+  "notes": [
+    "Since 0.06875 * 32 = 2.2, a cached price equals the first computed price at the same percentage apart from int truncation, except that the subtype 3 surcharge is not applied on the first, computing call.",
+    "Ingredient prices are added at the caller's percentage before caching, so the cached base of a product depends on the percentage of the first query that reached it.",
+    "No C code clears price_cache; it returns to the file value only when gm_InitGameData reloads the prototypes from A_Obj.dat.",
+    "The producing building comes from the per-item table built by gm_InitItemBuildingMap (GOLD 0x919f80, GOLDTL g_99e0a0). The GOLD build uses the literal factor 896 * 0.0013888888888888887 where GOLDTL reads g_665be0 * g_665bd8.",
+    "An ingredient id 0xffff only formats an error message into a local buffer that is never shown."
+  ]
+}

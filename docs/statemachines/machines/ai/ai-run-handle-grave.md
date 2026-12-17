@@ -35,7 +35,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
-| Grave rented |  | normal | A rent request for 10 units of time was sent. |  |
+| Grave rented |  | normal | A rent request for 10 years was sent. |  |
 | Remains moved |  | normal | A move request to the slot named in the second order was sent. |  |
 
 ## Transitions
@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `!target_ok` | Rejected | The dead relative gets no new grave, because the graveyard named in the order no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunHandleGrave.c:14` |
-| 1 | any state | run | `op == 4` | Grave rented | The family rents a grave for its dead relative. Operation 4 calls gv_RequestRentGrave with the duration 10. | `ret = 0x3e`<br>returns `0x3e` | `gv_RequestRentGrave` | `ai_RunHandleGrave.c:17` |
+| 1 | any state | run | `op == 4` | Grave rented | The family rents a grave for its dead relative. Operation 4 calls gv_RequestRentGrave with a lease of 10 years. | `ret = 0x3e`<br>returns `0x3e` | `gv_RequestRentGrave` | `ai_RunHandleGrave.c:17` |
 | 2 | any state | run | `op == 5` | Remains moved | The family moves its dead to a better grave. | `ret = 0x3e`<br>returns `0x3e` | `gv_SendMoveSlotEntry` | `ai_RunHandleGrave.c:21` |
 | 3 | any state | run |  | Rejected | Nothing happens to the dead, because the order names neither renting (4) nor moving (5). | `ret = 0`<br>returns `0` |  | `ai_RunHandleGrave.c:32` |
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The meaning of the constant 10 passed to gv_RequestRentGrave (duration or price class) is not established.
+- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (spiel_client_004f.c:63) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime.c:5) plus that term in plot field +0xa. gv_UpdateGraveyardPlots.c:148 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave.c:82 passes the same 10.

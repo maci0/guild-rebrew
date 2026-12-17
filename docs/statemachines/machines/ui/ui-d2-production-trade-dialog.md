@@ -104,7 +104,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `rooms_ok` | input | bool | 1 |  | All three gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 3 in this building whose ware id (+0xac) equals the row's ware. |
 | `action_exists` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 3, 3, building id) finds a type 3 action for the row's ware. |
@@ -127,4 +127,4 @@ stateDiagram-v2
 - The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.
 - The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.
 - The press-ware handler loops over all rows, so it acts once per row whose button id matches. In the wait-command path the result of cm_GetCommandResult is used without a null check (0x0059bdf4).
-- GOLDDETL uses other absolute addresses for the entity table and the window margins according to the C source. Its native code was not read.
+- GOLDDETL 0x00580ce0 (1462 bytes) has the same instruction sequence as GOLDTL 0x0059ba40. Only absolute addresses differ (form name string, entity table, window margins, globals), so the machine holds for both editions.

@@ -218,7 +218,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_DispatchEntityInteractReturn.c",
     "verdict": "stateless",
-    "reason": "One-shot click handler: if the hovered character has bit 1 at +0x1b4 and the left button was clicked, it clears the script flag, sends one copy command and attaches the friedhof schlag script. No state compare across calls."
+    "reason": "One-shot click handler: if the hovered character has bit 0 (value 1) of +0x1b4 set and the left button was clicked, it clears that bit through he_SetEntityScriptFlag (which also exits the entity's script), sends copy command -5 and attaches the friedhof schlag script with +0xc8c = 1. The bit itself is written by he_RunAction0x93 and gm_UpdateWorkerArrival and read by many action handlers; no machine models it yet."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_DispatchFlaggedEvents.c",

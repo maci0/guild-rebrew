@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 701 346" width="701" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-training-row-item-button" data-body="0 74 701 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 346" width="509" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-training-row-item-button" data-body="0 74 509 272">
 <title id="t">Training row item button</title><desc id="d">Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,41 +25,41 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="701" height="346" rx="10"/>
+<rect class="fa-bg" width="509" height="346" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · ui · 2 states · 3 transitions</text>
 <text class="fa-title" x="24" y="53">Training row item button</text>
-<line class="fa-rule" x1="24" y1="66" x2="334.5" y2="66"/><line class="fa-rule" x1="366.5" y1="66" x2="677" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="350.5" cy="66.0" r="7"/><circle cx="350.5" cy="66.0" r="2.4"/><line x1="357.5" y1="66.0" x2="360.5" y2="66.0"/><line x1="355.4" y1="70.9" x2="357.6" y2="73.1"/><line x1="350.5" y1="73.0" x2="350.5" y2="76.0"/><line x1="345.6" y1="70.9" x2="343.4" y2="73.1"/><line x1="343.5" y1="66.0" x2="340.5" y2="66.0"/><line x1="345.6" y1="61.1" x2="343.4" y2="58.9"/><line x1="350.5" y1="59.0" x2="350.5" y2="56.0"/><line x1="355.4" y1="61.1" x2="357.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="238.5" y2="66"/><line class="fa-rule" x1="270.5" y1="66" x2="485" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="254.5" cy="66.0" r="7"/><circle cx="254.5" cy="66.0" r="2.4"/><line x1="261.5" y1="66.0" x2="264.5" y2="66.0"/><line x1="259.4" y1="70.9" x2="261.6" y2="73.1"/><line x1="254.5" y1="73.0" x2="254.5" y2="76.0"/><line x1="249.6" y1="70.9" x2="247.4" y2="73.1"/><line x1="247.5" y1="66.0" x2="244.5" y2="66.0"/><line x1="249.6" y1="61.1" x2="247.4" y2="58.9"/><line x1="254.5" y1="59.0" x2="254.5" y2="56.0"/><line x1="259.4" y1="61.1" x2="261.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M669.0,160.0 C669.0,160.0 657.2,182.0 551.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M669.0,160.0 C669.0,160.0 657.2,182.0 551.0,204.0"/>
+<path class="fa-line" d="M477.0,160.0 C477.0,160.0 470.0,182.0 407.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M477.0,160.0 C477.0,160.0 470.0,182.0 407.0,204.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M518.0,204.0 C518.0,182.0 518.0,164.5 518.0,149.9 C518.0,135.3 518.0,123.7 518.0,112.3 C518.0,101.0 518.0,90.0 419.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M518.0,204.0 C518.0,182.0 518.0,164.5 518.0,149.9 C518.0,135.3 518.0,123.7 518.0,112.3 C518.0,101.0 518.0,90.0 419.0,68.0"/>
-<rect class="fa-lbg" x="405.0" y="112.0" width="226" height="48" rx="4"/>
-<text class="fa-ev" x="518.0" y="126.0" text-anchor="middle">refresh</text>
-<text class="fa-gd" x="518.0" y="140.0" text-anchor="middle">[held]</text>
-<text class="fa-ac" x="518.0" y="154.0" text-anchor="middle">/ value = min(chosen, quantity) …</text>
+<path class="fa-line" d="M374.0,204.0 C374.0,182.0 374.0,164.5 374.0,149.9 C374.0,135.3 374.0,123.7 374.0,112.3 C374.0,101.0 374.0,90.0 323.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M374.0,204.0 C374.0,182.0 374.0,164.5 374.0,149.9 C374.0,135.3 374.0,123.7 374.0,112.3 C374.0,101.0 374.0,90.0 323.0,68.0"/>
+<rect class="fa-lbg" x="309.0" y="112.0" width="130" height="48" rx="4"/>
+<text class="fa-ev" x="374.0" y="126.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="374.0" y="140.0" text-anchor="middle">[held]</text>
+<text class="fa-ac" x="374.0" y="154.0" text-anchor="middle">/ value = chosen …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M342.0,68.0 C342.0,90.0 342.0,107.5 342.0,122.1 C342.0,136.7 342.0,148.3 342.0,159.7 C342.0,171.0 342.0,182.0 484.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M342.0,68.0 C342.0,90.0 342.0,107.5 342.0,122.1 C342.0,136.7 342.0,148.3 342.0,159.7 C342.0,171.0 342.0,182.0 484.0,204.0"/>
-<rect class="fa-lbg" x="293.0" y="112.0" width="98" height="48" rx="4"/>
-<text class="fa-ev" x="342.0" y="126.0" text-anchor="middle">refresh</text>
-<text class="fa-gd" x="342.0" y="140.0" text-anchor="middle">[!held]</text>
-<text class="fa-ac" x="342.0" y="154.0" text-anchor="middle">/ value = 0 …</text>
+<path class="fa-line" d="M246.0,68.0 C246.0,90.0 246.0,107.5 246.0,122.1 C246.0,136.7 246.0,148.3 246.0,159.7 C246.0,171.0 246.0,182.0 340.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M246.0,68.0 C246.0,90.0 246.0,107.5 246.0,122.1 C246.0,136.7 246.0,148.3 246.0,159.7 C246.0,171.0 246.0,182.0 340.0,204.0"/>
+<rect class="fa-lbg" x="197.0" y="112.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="246.0" y="126.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="246.0" y="140.0" text-anchor="middle">[!held]</text>
+<text class="fa-ac" x="246.0" y="154.0" text-anchor="middle">/ value = 0 …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M266.0,38.7 C256.0,38.7 253.0,42.3 253.0,46.0 C253.0,49.7 256.0,53.3 266.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M266.0,38.7 C256.0,38.7 253.0,42.3 253.0,46.0 C253.0,49.7 256.0,53.3 266.0,53.3"/>
-<rect class="fa-lbg" x="24.0" y="29.0" width="226" height="34" rx="4"/>
-<text class="fa-ev" x="137.0" y="43.0" text-anchor="middle">refresh</text>
-<text class="fa-ac" x="137.0" y="57.0" text-anchor="middle">/ value = min(chosen, quantity) …</text>
+<path class="fa-line" d="M170.0,38.7 C160.0,38.7 157.0,42.3 157.0,46.0 C157.0,49.7 160.0,53.3 170.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M170.0,38.7 C160.0,38.7 157.0,42.3 157.0,46.0 C157.0,49.7 160.0,53.3 170.0,53.3"/>
+<rect class="fa-lbg" x="24.0" y="29.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="89.0" y="43.0" text-anchor="middle">refresh</text>
+<text class="fa-ac" x="89.0" y="57.0" text-anchor="middle">/ value = chosen …</text>
 </g>
-<circle class="fa-dot" cx="669" cy="152" r="6"/>
+<circle class="fa-dot" cx="477" cy="152" r="6"/>
 <g class="fa-state fa-initial" data-id="none">
-<rect x="450" y="204" width="135" height="44" rx="22"/>
-<text x="517.5" y="231" text-anchor="middle">0 No button</text>
+<rect x="306" y="204" width="135" height="44" rx="22"/>
+<text x="373.5" y="231" text-anchor="middle">0 No button</text>
 </g>
 <g class="fa-state" data-id="shown">
-<rect x="266" y="24" width="229" height="44" rx="22"/>
-<text x="380.5" y="51" text-anchor="middle">Button for an item type</text>
+<rect x="170" y="24" width="229" height="44" rx="22"/>
+<text x="284.5" y="51" text-anchor="middle">Button for an item type</text>
 </g>
 </g></svg>

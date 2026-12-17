@@ -86,7 +86,8 @@
     {
       "id": "in-wuerfel",
       "label": "In d2_ShowWirtshausDialog",
-      "doc": "The player is inside the screen opened by d2_ShowWirtshausDialog. The room HUD is suspended until that screen ends."
+      "doc": "The player is inside the screen opened by d2_ShowWirtshausDialog. The room HUD is suspended until that screen ends.",
+      "machine": "ui-d2-wirtshaus-dice-partner-chance"
     },
     {
       "id": "in-stammtisch",

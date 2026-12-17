@@ -88,12 +88,6 @@ stateDiagram-v2
 | `d3_UpdateSceneObjectAnimCallback` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00432480` | [`d3_UpdateSceneObjectAnimCallback.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c) |
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- C and native disagree at the last test of the loop: the native code returns when the clock is below record[next].duration (0x0043373b jl) and otherwise loops again only in reverse play. The C text at d3_UpdateSceneObjectAnimCallback.c:838 returns on the opposite comparison. The native reading is used.
-
 ## Notes
 
 - Read from GoldTL 0x00432cc8 to 0x00433771 (second half of the callback, C status SIZE_MISMATCH).

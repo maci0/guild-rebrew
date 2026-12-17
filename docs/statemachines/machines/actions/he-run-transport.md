@@ -73,7 +73,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1 Cleanup | The transport is ended from outside or by one of its own steps. |  |  | `he_RunTransport.c:319` |
 | 1 | any state | abort |  | -2 Interrupted | The transport is interrupted from outside while it is under way. |  |  | `he_RunTransport.c:301` |
-| 2 | 1 Travel | enter-s2 |  | 2 Arrival message | Placeholder for whoever switches the transport to the arrival message state; no such caller was found. Unverified entry. Kept so the documented case 2 body can be simulated. |  |  | `he_RunTransport.c:234` |
+| 2 | 1 Travel | enter-s2 |  | 2 Arrival message | Not reachable in the game: no code sets a transport record to state 2. Kept so the case 2 body can be simulated. |  |  | `he_RunTransport.c:234` |
 | 3 | any state | step | `(!authority \|\| cmd_done) && !transport_found` | Freed | The cart or carrier no longer exists, so the transport order is dropped silently. Transporter record missing: free without the -1 cleanup. | `result = 2` | `gm_FindRecordById` `he_FreeAction` | `0x0055eade` |
 | 4 | any state | step | `(!authority \|\| cmd_done) && !refs_ok` | Freed | The origin, the destination or one of the two special transit buildings is gone, so the transport is ended and cleaned up. A referenced Gebaeude is missing: action_state is set to -1 and the -1 case runs in the same call. | `result = 1` | `gm_QueryEntities` `gm_ChangeObjektZustand` `d2_CloseWindow` `he_FreeAction` | `0x0055eac4` |
 | 5 | 0 Start | step | `authority && cmd_done` | 1 Travel | The transport order becomes active one moment after it was created. +0xe8 = -1, due 1 second later, cm_SendSetHE(action_state + 1). | `ticks = 0` | `gm_AddTime` `cm_SendSetHE` | `0x0055eafa` |
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `step` | Run handler call | One call of the Run function for this action record, made when the due time at +0x52 is reached. |
 | `cancel` | action_state := -1 | An outside writer (cm_SendSetHE(-1) or a cancel command) sets action_state to -1. |
 | `abort` | action_state := -2 | An outside writer sets action_state to -2 (abort request). |
-| `enter-s2` | action_state := 2 | Stands for a writer outside the files read; no cm_SendSetHE(2) exists in the transport sources. |
+| `enter-s2` | action_state := 2 | No game code raises this. cm_SendSetHE call sites and direct +0x70 stores were searched; none writes 2 into a kind 0x0f record. |
 
 ## Variables
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 - he_RunTransport is NEAR_MATCHING in GOLDTL. The whole control flow was compared with the native code at 0x0055ea30 (jump table at 0x0055f1c4, index action_state + 2) and agrees with the C body; transitions carry native addresses.
 - No code that requests state 2 was found in he_RunTransport, the four steppers or he_AllocTransport. The steppers go from 1 straight to 3.
-- s2 has no inbound transition in the code that was read. It is kept in the state list with its outbound transition and is entered in this model through the 'enter-s2' event, which stands for an unknown outside writer.
+- Nothing in GOLDTL sets a transport record to state 2, so s2 is dead code. Checked: the 277 call sites of cm_SendSetHE (0x004c5620) by containing function, every literal `action_state = 2` or `+0x70 = 2` store in src/, and the two calls that pass a variable state (gm_HandleGegenspionage.c:100 resends the current state of a kind 0x18 record, he_RedirectStreifeSelection.c:178 that of its own patrol record). The kind 0x0f writers (cm_CompleteAction0x0f, gm_SabotageHandlungShipment, the trade panels, he_RunUeberfall) only write -1, he_RunTransport.c:135 adds 1 only in case 0, and the steppers request 3. The 'enter-s2' event is kept so the case 2 body (he_RunTransport.c:234) can still be simulated.
 - In state -2 with +0xc4 equal to none of the three ids the function returns without a state change.
 - Editions: GOLDDETL 0x00544c40 is SIZE_MISMATCH and uses fixed addresses for the same globals. GOLD has GOLD.he_RunTransport.c at 0x00556850, a STUB that was not used as evidence.
 - he_AllocTransport (handler pair registered for kind 0x0f in he_RegisterActionHandlers.c:116) frees the record at once when origin, transporter or destination do not resolve. Only its seeding of +0x52, +0xd0, +0xd4 and +0xe8 was used here; its route selection logic is not modeled.

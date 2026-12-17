@@ -81,4 +81,4 @@ stateDiagram-v2
 
 - The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL (394 bytes). The three result branches and all calls were read from the GOLDTL listing and match the C body.
 - GOLD has no such function. Its d2_RunMissionDialog (GOLD 0x004b5c20) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
-- What the flag in system message 10 (field +0x10) means to the receiver was not traced.
+- Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c, function SIZE_MISMATCH) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls gm_SetFirstMissionJob for the local player with the message dword at +0x20.

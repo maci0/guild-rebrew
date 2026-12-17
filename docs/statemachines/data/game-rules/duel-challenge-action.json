@@ -13,6 +13,13 @@
       "module": "GOLDTL",
       "va": "0x005d6030",
       "basis": "source"
+    },
+    {
+      "function": "d2_ShowDuelChallengeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_ShowDuelChallengeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d5d70",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -41,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Player: the picker returned a person whose +0x1c8 has flag 0x400, which the challenge dialog sets when a challenge was issued."
+      "doc": "Player: the picker returned a person whose +0x1c8 has flag 0x400, the mark of a person bound to a duel. he_AcceptDuell and he_StartDuellCutscene set it on both duellists when a duel is agreed; he_DeclineDuell and he_RunDuellCutscene clear it."
     },
     {
       "name": "ret",
@@ -138,9 +145,10 @@
       "from": "entry",
       "to": "picker",
       "calls": [
-        "d2_OpenTargetPicker"
+        "d2_OpenTargetPicker",
+        "d2_ShowDuelChallengeDialog"
       ],
-      "doc": "A human challenger is shown the opponent picker.",
+      "doc": "A human challenger is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm, sends the insult action 0x47 with two random insult texts and takes 2 action points.",
       "src": "gm_RunDuelChallengeAction.c:83"
     },
     {
@@ -152,7 +160,7 @@
         "ret = 0x81"
       ],
       "returns": "0x81",
-      "doc": "A challenge was issued in the dialog; 0x81 marks the privilege as used.",
+      "doc": "The picked person is already bound to a duel. The code returns 0x81, which makes the privilege panel rebuild its list.",
       "src": "gm_RunDuelChallengeAction.c:85"
     },
     {
@@ -163,12 +171,12 @@
         "ret = 2"
       ],
       "returns": "2",
-      "doc": "The player left without challenging anyone; the privilege stays available.",
+      "doc": "Any other outcome, including a challenge sent from the dialog, returns 2: the privilege stays listed as usable.",
       "src": "gm_RunDuelChallengeAction.c:87"
     }
   ],
   "notes": [
     "NEAR_MATCHING in GOLD and GOLDDETL, RELOC in GoldTL; the GoldTL body is the evidence.",
-    "That flag 0x400 of +0x1c8 is set by the challenge dialog is inferred from this test; the dialog was not read."
+    "The challenge dialog d2_ShowDuelChallengeDialog (GoldTL 0x005d5d70, RELOC) does not set flag 0x400; it only tests it and refuses (d2_ShowDuelChallengeDialog.c, the test before the form is loaded). The flag is set on both duellists by he_AcceptDuell.c:19-20 and he_StartDuellCutscene.c:72-73 and 144-145, and cleared by he_DeclineDuell.c:43-44 and he_RunDuellCutscene.c:92-126."
   ]
 }

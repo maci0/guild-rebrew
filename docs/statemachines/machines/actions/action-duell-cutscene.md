@@ -105,7 +105,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `authority` | input | bool | 1 |  | flags & 2: this peer drives the action. |
+| `authority` | input | bool | 1 |  | flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. he_RunDuellCutscene returns at once while this is 0. |
 | `lookup_failed` | input | bool | 0 |  | At creation, challenger or target was not found. Only then does the create handler test bit 0x400 (see notes). |
 | `already_duelling` | input | bool | 0 |  | Bit 0x400 is set on challenger or target at creation. |
@@ -138,4 +138,3 @@ stateDiagram-v2
 - he_AcceptDuell and he_DeclineDuell do not check the current state of this record; the model fires them from state 1 because the prompt action exists only on that path.
 - Create handler registered for action kind 0x47; the per-step handler is he_RunDuellCutscene, which owns the states after this decision.
 - Lines 49 to 57: the code tests the 0x400 bit only when one of the two lookups returned 0, so it reads through a null record in that case and never rejects a busy pair whose lookups both succeeded. The model follows the code as written; the simulator falls through to the later branches when lookup_failed is set without busy_0x400, where the native code would fault.
-- The meaning of flags & 2 is not established in this file.

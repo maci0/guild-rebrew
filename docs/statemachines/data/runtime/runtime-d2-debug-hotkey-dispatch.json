@@ -457,7 +457,7 @@
     "The marker byte +0x166 toggled by A is the byte that the D key tests when it picks its second participant.",
     "The UI slice documents the same function as runtime-d2-debug-hotkey-dispatch. This machine was written independently from the native code.",
     "gm_DispatchDebugMode (0x005365d0) belongs to another slice. It was only read far enough to see the call condition gm_CachedDebugMode == 2.",
-    "The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). The unit of the third argument was not established.",
+    "The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). gm_AddTime (GOLDTL 0x00500bb0, EXACT) takes hours, minutes and seconds of the game clock, so the cutscenes are stamped 30 game minutes ahead.",
     "The C body has status SIZE_MISMATCH. The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c, and every handler was compared with the C text. They agree.",
     "The function does not clear io_LastKeyScancode, so a handler runs on every call for as long as the scancode stays in the global.",
     "Scancode letters are the DirectInput set 1 keys on a US layout. The key names are added here, the code only has the numbers.",

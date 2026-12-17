@@ -116,13 +116,13 @@
     {
       "id": "map-game-rules-people",
       "label": "People and dynasties",
-      "doc": "People and dynasties: the 9 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
+      "doc": "People and dynasties: the 12 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
       "machine": "map-game-rules-people"
     },
     {
       "id": "map-game-rules-economy",
       "label": "Buildings, goods and the market",
-      "doc": "Buildings, goods and the market: the 6 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
+      "doc": "Buildings, goods and the market: the 9 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
       "machine": "map-game-rules-economy"
     },
     {

@@ -77,6 +77,13 @@
       "doc": "The discard read delivered all requested bytes."
     },
     {
+      "name": "lib_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gzseek returns something other than -1, or fseek returns 0."
+    },
+    {
       "name": "method",
       "role": "output",
       "type": "int",
@@ -161,7 +168,7 @@
       "from": "idle",
       "to": "idle",
       "event": "seek",
-      "guard": "mode & 8",
+      "guard": "(mode & 8) && lib_ok",
       "actions": [
         "method = 4",
         "ret = 0"
@@ -184,7 +191,20 @@
         "fseek"
       ],
       "doc": "Plain C file: fseek does the work.",
-      "src": "vfs.c:2586"
+      "src": "vfs.c:2586",
+      "guard": "!(mode & 8) && lib_ok"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "seek",
+      "guard": "!lib_ok",
+      "actions": [
+        "method = (mode & 8) ? 4 : 5",
+        "ret = -1"
+      ],
+      "doc": "gzseek returned -1 or fseek returned nonzero: the call reports -1.",
+      "src": "vfs.c:2583"
     },
     {
       "from": "zip-seek",
@@ -310,6 +330,6 @@
   ],
   "notes": [
     "The absolute forward seek reads off minus pos bytes (vfs.c:2541). The backward seek reads off bytes from the reopened start (vfs.c:2552).",
-    "gzseek and fseek results are mapped to 0 or -1 (vfs.c:2583, vfs.c:2587). The model assumes they succeed."
+    "gzseek and fseek results are mapped to 0 or -1 (vfs.c:2583, vfs.c:2587; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek."
   ]
 }

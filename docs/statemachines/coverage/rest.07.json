@@ -1,0 +1,1191 @@
+[
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawFieldSliderPopup.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-slider-input",
+    "reason": "Draws the slider popup frame and value label and stores the thumb position in d2_SliderCaptureX/Y, which d2_HandleSliderInput and d2_HitTestRenderableForm read back for dragging."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawGrayscaleRleSprite.c",
+    "verdict": "stateless",
+    "reason": "Walks the RLE rows of a sprite block and writes each pixel as a luminance gray (0.2 R + 0.59 G + 0.2 B) into the 16 bit surface."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawHighlightSprite.c",
+    "verdict": "stateless",
+    "reason": "Returns 0 for a null sprite set, otherwise draws entry idx untinted at full alpha through d2_DrawTintedSprite."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawHoverText.c",
+    "verdict": "stateless",
+    "reason": "Draws the hover text buffer in a 160 by 96 box offset from the mouse when the buffer is non-empty and the hover text switch is on."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c",
+    "verdict": "stateless",
+    "reason": "GOLD variant of the hover text draw: renders the buffer near the cursor with font 0x54 and marks the tooltip rectangle dirty."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawLawCandidateStatus.c",
+    "verdict": "stateless",
+    "reason": "Fills the candidate panel of an accusation or fight dialog with one icon per law severity step and the candidate's skill text and bar."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawLine.c",
+    "verdict": "stateless",
+    "reason": "Plots a colored line between two points, with straight runs for horizontal and vertical lines and a Bresenham error term otherwise."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawMouseCursor.c",
+    "verdict": "machine",
+    "machine": "ui-d2-cursor-shape-bank",
+    "reason": "Loads the cursor shape bank on the first call and keeps it in d2_CursorShapeBank, then draws the cursor frame (6/6, or 7/5 shifted by one pixel while the left button is held) at the mouse position."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawMouseTooltip.c",
+    "verdict": "stateless",
+    "reason": "GOLDDETL hover text draw: renders the hover buffer near the mouse when the buffer is non-empty and the show cursor text option is on."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawNetLobbyPlayerInfo.c",
+    "verdict": "stateless",
+    "reason": "Shows the selected lobby player's portrait, title and name, origin and difficulty text in form 3 of the network lobby; the portrait id it caches in g_779c6c is only reread by this draw."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawOfficeCandidateGrid.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-office-list-dialog",
+    "reason": "Lays out up to N candidate cards for office layout modes 1 to 8, adds portrait, favor gauge and text, and stores each card's control ids and clickable target in the grid record that the office dialogs test on clicks."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawPanelFrame.c",
+    "verdict": "stateless",
+    "reason": "Adds the frame, building icon and page artwork of a building panel to a window and sets the window's four margins to 0x18."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawPartyStoreItems.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-start-dialog",
+    "reason": "Lists the goods in the battle party's three stores as icon, count and price cells filtered by owner mode and returns their summed season price for the combat start dialog."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawPersonCard.c",
+    "verdict": "stateless",
+    "reason": "Generic person card widget: adds frame, portrait, rank and name lines, an optional favor gauge and badges, and returns the control ids in the caller's card row; it keeps nothing itself."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawPersonTile.c",
+    "verdict": "stateless",
+    "reason": "Generic person tile widget used by tooltips and person dialogs: adds frame, portrait, corner icons, favor gauge and the own-spouse mark, and returns the control ids in the caller's selection record."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawPricedItemSlot.c",
+    "verdict": "stateless",
+    "reason": "Adds an item icon cell with its season price formatted under it and returns the icon control id."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_DrawProduktionSlotGrid.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-ware-lane-header",
+    "reason": "GOLD build of the stock grid draw with the same lane header create and recount steps; only the window of the created header element and the control layout differ."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-ware-lane-header",
+    "reason": "Creates any missing input lane header element, re-images a header whose slot count changed and stores the shown count, then lays out the 16 stock tiles by lane and refreshes their counters."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutProduktionSlotGrid.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-ware-lane-header",
+    "reason": "Same lane header create and recount pass as the draw, with a smaller row pitch, then places and refreshes the 16 stock tiles in mode 3."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RefreshWorkshopInventoryGrids.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-ware-lane-header",
+    "reason": "Runs the lane header create and recount pass for both the four input lanes and the two output lanes, then places the input and output stock tiles and refreshes their counters."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawResourceOnWindow.c",
+    "verdict": "stateless",
+    "reason": "Draws frame *(0x772568) of a resource sprite set at a position on the current window's surface."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawRleShape16.c",
+    "verdict": "stateless",
+    "reason": "Copies the opaque runs of an RLE sprite row by row into a 16 bit surface at x, y."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawScaledRemappedRleSprite.c",
+    "verdict": "stateless",
+    "reason": "GOLD: draws an RLE sprite shrunk by an integer factor, mapping each source pixel through the palette remap table at 0x6f0460 and clipping at the top and bottom limits."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawScaledRleSprite.c",
+    "verdict": "stateless",
+    "reason": "Draws an RLE sprite shrunk by an integer zoom factor into a 16 bit surface, skipping sprites fully outside the clip rectangle and clipping rows above the top limit."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawScaledSpriteQuad.c",
+    "verdict": "stateless",
+    "reason": "Draws a bank sprite as a scaled quad and resets the quad's vertex color to white when the tint argument is set."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSegmentedBar.c",
+    "verdict": "stateless",
+    "reason": "Adds len/42 bar segment elements side by side and a half segment for an odd remainder."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c",
+    "verdict": "stateless",
+    "reason": "GOLD: blits frame n of a shape bank, returning 0 for a null bank or an out of range frame."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrameHighlighted.c",
+    "verdict": "stateless",
+    "reason": "GOLD: blits a shape bank frame with its draw mode byte temporarily set to 3 (highlight) and restored afterwards."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawShapeToArgbSurface.c",
+    "verdict": "stateless",
+    "reason": "Converts an RGB run-length shape into 32 bit ARGB pixels, brightening each channel by 1.25 with a floor of 16 and softening the run edges to alpha 0xc0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSkillBar.c",
+    "verdict": "stateless",
+    "reason": "Draws a skill as bar segments, one per 21 points, in two colors when the current scaled skill differs from the stored base value by more than 1 percent."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSprite.c",
+    "verdict": "stateless",
+    "reason": "Draws one sprite through d2_DrawTintedSprite with the neutral 0xc8 gray tint."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSpriteClipped.c",
+    "verdict": "stateless",
+    "reason": "Sets the clip rectangle from the target surface context and draws the current frame of a resource sprite set."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSpriteFromSet.c",
+    "verdict": "stateless",
+    "reason": "Draws entry idx of a sprite set with the neutral 0xc8 tint, returning 0 for a null set."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSpriteGridSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-cursor-shape-bank",
+    "reason": "GOLD cursor draw: blits the cursor frame from the cached cursor shape bank (or the cursor animation slot when one is set) and the 3 by N grid of carried item icons with their counts, saving and restoring font and clip."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c",
+    "verdict": "stateless",
+    "reason": "GOLD: draws a resource to the screen, copies it to the back surface, draws all sprites, runs the path search step and copies the back surface back."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c",
+    "verdict": "stateless",
+    "reason": "Writes a colored line into a given surface pixel by pixel, straight for axis parallel lines and by Bresenham otherwise."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceQuad.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Draws a texture as one alpha blended screen quad at the depth taken from d2_DrawDepthIndex and advances that counter by one."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c",
+    "verdict": "stateless",
+    "reason": "Draws the one pixel outline of a rectangle into a surface when the blue component and the height are at least 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawTextButton.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Draws a three part text button and first updates its shown pressed flag (+0x3c) from hover, the toggle value (+0x38) and the disabled flag, which the click dispatch also writes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawTexturedQuad.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Draws one textured screen quad with alpha at the depth from d2_DrawDepthIndex and then advances the counter."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawTintedSprite.c",
+    "verdict": "stateless",
+    "reason": "Queues a sprite as one scaled quad or as a grid of tile quads and applies the r, g, b tint to each queued quad."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawValueGauge.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-slider-input",
+    "reason": "Draws a slider or gauge (frame, fill, mark, ticks, label) and in the same pass stores which arrow end is under the mouse in +0x2ec/+0x2ed and clears the show-value flag +0x74, both read and set by d2_HandleSliderInput."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawVerticalLine.c",
+    "verdict": "stateless",
+    "reason": "Writes height pixels of one color in a vertical column of a surface."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawWindowBackground.c",
+    "verdict": "stateless",
+    "reason": "Draws a window's background in layers: optional black backdrop, black or palette colored quad or image, the tiled background texture scrolled by the window offsets, and the window's own surface."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c",
+    "verdict": "stateless",
+    "reason": "GOLD copy of the building panel frame builder: adds frame, building icon and page artwork elements and sets the window margins to 0x18."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawWrappedText.c",
+    "verdict": "stateless",
+    "reason": "GOLD: copies the n-th '|' separated segment of a control's text into the output buffer."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawWordWrappedText.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Word wraps and draws text (with hyphen splitting, centering, right alignment and an optional dark backdrop) and decrements d2_DrawDepthIndex after each queued glyph so all glyphs of a text share one depth (native dec at 0x46c217)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-route-point-edit-dialog",
+    "reason": "Modal editor of one trade route stop: creates upper and lower ware slots on demand, lets the player pick goods, removes the stop and rebuilds the stop markers, and writes the slot quantities back on close."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EditSlotTextInput.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-save-game-dialog",
+    "reason": "Opens a one line text field over the save slot row and runs a frame loop until Enter (copies the text, returns 1), a right click or loss of focus (returns 0), then destroys the field."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EnableDialogItems.c",
+    "verdict": "stateless",
+    "reason": "Enables the control id at +8 of each of count 0x38 byte item records."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EqualizeWindowButtonWidths.c",
+    "verdict": "stateless",
+    "reason": "GOLD: widens every button of a window to the widest button plus 8 (at least 0x80) and marks each as clickable."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EvalCubicBezier2D.c",
+    "verdict": "stateless",
+    "reason": "Evaluates a 2D cubic Bezier curve at t from four control points."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_EvictOldestActionPopupSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-action-popup-focus",
+    "reason": "When all popup slots are taken, closes and frees the action of the occupied popup slot with the oldest time stamp and returns 0xf."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FillSurfaceConst.c",
+    "verdict": "stateless",
+    "reason": "Fills a w by h block at the top left of a 16 bit image with the value 0xff; the position and source arguments are ignored (EXACT)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FinalizeAnimationSlotsNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FinalizeCardGameFormNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FinalizeElementLookupNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FinalizeSurfaceClearNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FinalizeTrainingRowsNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindFreeElementSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "Returns the first control slot whose in-use word (+4) is 0, the free slot that element creation then claims, or -1 when the table is full."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c",
+    "verdict": "machine",
+    "machine": "ui-d2-trade-route-stop-number",
+    "reason": "Counts the links (+0x3c) from the route head to a stop, giving the stop's place in the route."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-route-editor",
+    "reason": "Returns the index of the used route radio slot whose value is the given route stop, or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindResourceByName.c",
+    "verdict": "lookup",
+    "reason": "Returns the index of the first non-empty 0x54 byte resource table row whose name equals the string, or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindSelectedListRow.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-geldleihe-wechsel-dialog",
+    "reason": "On a left click returns the row of a 16 entry control table whose control is under the cursor, else -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindTopElementAt.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Walks the z order from the top for the first visible control containing the point, sets d2_CurrentElementId and d2_HitWindowResult from it (or -1) and returns its value."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FindWindowAt.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Walks the controls from the highest id for a visible window (kind 0x40) containing the point and sets d2_CurrentElementId to it or to -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FireKanone.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-kanone-fire-input",
+    "reason": "Launches the shot decided by the fire input: checks ammunition and charge with gm_CanFireCannonShot, spawns one to three cannonballs by barrel mode, sends the volley command and waits for it, then plays the KANONE1 explosion scripts and sound."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetKanoneHitTable.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-deal-summary-log",
+    "reason": "Clears the three hit result rows of the cannon screen (state -1, distance 100000) before a new shot, so no row is pending."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OnKanoneSlotUpdate.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-deal-summary-log",
+    "reason": "Copies an incoming 56 byte hit result row into d2_KanoneHitTable at its index (0 to 2), which makes the row pending, and sets d2_DealSummaryDirty."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FitWindowHeightToContents.c",
+    "verdict": "stateless",
+    "reason": "Resizes an active window to the height needed by the lowest of its first N controls plus 8 pixels, keeping its width."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FlushDirtyRects.c",
+    "verdict": "machine",
+    "machine": "ui-d2-gold-dirty-rect-pages",
+    "reason": "GOLD: copies every noted rectangle of the current page from the clean drawing surface to the screen and empties that page's list."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FocusBookmarkSlot.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "For a key pressed without Shift, prunes stale camera bookmarks and enters the building (and object) stored in the matching one of 11 bookmark slots."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x02.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter callback of a tutorial lesson: on action 0, unless the player is already in a category 2 building, enters the player's own category 2 building at its 0x13 object."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x0a.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter callback of a tutorial lesson: on step 1 enters the first building of category 0x0a found by the filtered search."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FocusTutorialBuilding0x12.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter callback of a tutorial lesson: on action 0, unless the player is already in a category 0x12 building, enters the first such building at its 0x74 object."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Copies the queued screen quads from index idx on into the vertex buffer, draws them in runs of equal texture, and sets d2_QueuedQuadCount back to idx."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FormatCandidateRolePair.c",
+    "verdict": "stateless",
+    "reason": "Formats a candidate's office title and rank text ids (male or female variant by +0x38) as one or two comma separated strings, or an empty string."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FormatCityScrollEntryText.c",
+    "verdict": "stateless",
+    "reason": "Formats one city map list entry through io_FormatTextBuffer with the fixed format string at 0x61166c."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FormatCurrencyString.c",
+    "verdict": "stateless",
+    "reason": "Converts an amount to the display unit and prints it with dot thousands separators, a minus sign for negative values and the currency glyph 0x11."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FormatPriceText.c",
+    "verdict": "stateless",
+    "reason": "Formats a price with the %1G currency format."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FormatWorkerFullName.c",
+    "verdict": "stateless",
+    "reason": "Formats a worker's name as title, first and last name (male or female title by +0x38), or first and last name when there is no title."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FrameTimerCallback.c",
+    "verdict": "machine",
+    "machine": "ui-d2-frame-rate-counter",
+    "reason": "Timer callback that stores the frames counted since the last tick in 0x772520 and restarts the counter d2_RenderedFrameCounter at 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FreeAllSprites.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "Releases every overlay sprite still held in the 32 d2_OverlaySprites slots and clears the slots."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-animation-slot",
+    "reason": "GOLD: zeroes the 0x11 byte animation slot record at the given index, which frees the slot."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "GOLD: finds the sprite in the 32 overlay slots, clears its slot, releases its scene resource and frees the node."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FreeSpriteRemapLut.c",
+    "verdict": "part-of",
+    "machine": "ui-shp-render-state-flags",
+    "reason": "GOLD shutdown step: unless shape drawing is suppressed, frees the light table at 0x6f0460 that shp_InitRenderState built and clears the pointer."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetBankEntry.c",
+    "verdict": "lookup",
+    "reason": "Returns entry i of a shape bank's entry table, or 0 when i is past the bank's entry count."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetBardPoemTextId.c",
+    "verdict": "lookup",
+    "reason": "Maps a bard event and a poem variant (capped at 9) to text id 0x1e2b or 0x1e35 plus the variant, depending on the event's flag +8."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c",
+    "verdict": "stateless",
+    "reason": "Opens a BMP file and returns the bits per pixel field of its info header, or -1 when the file cannot be opened."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetControlValue.c",
+    "verdict": "stateless",
+    "reason": "Getter for a control's value by kind: field text, number or pointer for kind 0x41 by its edit flags, the toggle value for toggles, the position for sliders (kind 0x45), else -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetCurrentTextLogRecord.c",
+    "verdict": "machine",
+    "machine": "ui-d2-lobby-chat-log",
+    "reason": "Puts the chat log read cursor on the oldest kept record (write index minus count, or write index + 1 after wrap-around) and returns that record, or 0 when the log is empty."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetElementResourceSize.c",
+    "verdict": "stateless",
+    "reason": "Returns the width and height of a picture control's resource, or of its current frame for animation kinds 5 and 8."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetEntityGearIcons.c",
+    "verdict": "stateless",
+    "reason": "Collects the icon ids for a character's current job (from he_ActionJobNames, plus the job's item) and its equipped combat gear into an array and returns the count."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetFieldData.c",
+    "verdict": "stateless",
+    "reason": "Returns the field data block of child N of window M of the current form when it is a kind 0x41 field, else 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetFormWindow.c",
+    "verdict": "stateless",
+    "reason": "Returns window id N of a form record, or -1 when N is out of range."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetHudThemeResourceId.c",
+    "verdict": "lookup",
+    "reason": "Maps the panel style option (1 to 4) to HUD frame resource 0x534, 0x538, 0x53c or 0x540; with option 0 it derives the style from the stat range of the first kind 6 or 7 slot table entry."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetRadioGroupSelection.c",
+    "verdict": "stateless",
+    "reason": "Getter that returns the selected item word of radio group a (record stride 140 bytes)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetResourceBankEntry.c",
+    "verdict": "lookup",
+    "reason": "GOLD: returns the address of entry idx of a shape bank from its offset table at +0x45, or 0 for a null bank."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetResourceKind.c",
+    "verdict": "lookup",
+    "reason": "Classifies a resource file header: SHAPBANK variants give kinds 1, 4, 5, 7 or 8, a record whose third byte is 2 gives kind 0x11, anything else 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetShapeListEntry.c",
+    "verdict": "lookup",
+    "reason": "Returns the address of entry i of a shape list from its offset table at +0x45, or 0 for a null list."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c",
+    "verdict": "stateless",
+    "reason": "Asks a surface's texture object for its level 0 description and returns 1 on success, 0 when there is no texture or the call fails."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Tutorial lesson callback: with a selected building of type 0x92 to 0x97 maps the tutorial sub-step word (state +0x38) and the building type to the chapter 3 sub-step 0 to 4, else -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetTutCh5SubStep.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter 5 lesson callback (set in d2_CreateTutorialChapter5): returns 0 for building 0x92, 1 for 0x93 to 0x97 or 0x2db while sub-step word +0x38 is 0, else -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Returns the tutorial sub-step word at d2_TutorialState +0x38 that the lesson callbacks test."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetValueGaugeStepLabel.c",
+    "verdict": "stateless",
+    "reason": "Copies the n-th '|' separated segment of a gauge control's label list (+0xe8) into the output buffer."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetWindowBorderSize.c",
+    "verdict": "stateless",
+    "reason": "GOLD: returns a framed window's border height and width from entries 4 and 6 of its frame shape bank, or 0, 0 when the window has no frame flag."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c",
+    "verdict": "stateless",
+    "reason": "GOLD: returns window id N of a form record, or -1 when N is out of range."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetWindowListItem.c",
+    "verdict": "stateless",
+    "reason": "Returns child control N of a form window (or of a window given directly when the form is -1), or -1 when N is past the child count."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GrantTutorialCh5Reward.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter 5 lesson callback: on action 0 sets bit 0x4000 of the player's +0x1c8 word and requests a payment of 0x3e80 to the player."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GrantTutorialGold.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Tutorial lesson callback: on action 0 requests a payment of 0x2bc0 to the local player."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GrantTutorialLumber.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter 5 lesson callback: on action 0 pays the player 0x2bc0 and sends a sale of item 0x155 from the town's holder of that item."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "GOLD: clears and hides the tutorial inline form (d2_TutorialState[9]) that the tutorial step machine shows and brings to front."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-main-dialog",
+    "reason": "Clears and hides the tutorial page form (state[13]) and stops and forgets the page's voice line handle (state[5])."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_HitTestGui.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Per frame hit test behind the click dispatch: records the enabled window and the topmost clickable control under the point (d2_CurrentElementId), falls back to forms rendered on 3D objects, and returns the control's action code."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_HitTestRenderableForm.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Hit test for forms drawn as textures on 3D objects: picks the texture under the cursor, stores the texture pixel in d2_SliderCaptureX/Y and its name, and sets d2_CurrentElementId to the form control at that pixel or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_HitTestWindow.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Sets d2_HitWindowResult to the value of the topmost visible window (kind 0x40) containing the point, or -1, and returns it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitCombatUnitCards.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-combat-unit-weapon-icon",
+    "reason": "Clears the six combat unit card records and builds one card window per controllable fighter (frame, portrait, weapon icon with ammo label, name text, skill bar), storing the element ids that the combat HUD refresh later compares and replaces."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitDefaultBookmarks.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "At game start fills the camera bookmark slots: slot 0 the market, then the first category 0xf building, the player's home, and every non category 2 building the player owns."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitDefaultMenueProfile.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Resets the new game player profile to the defaults (profession 0x33, coat of arms 0x59a, male, first faith, patrician head icon, default names and the profession's stat record)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-graveyard-picker-dialog",
+    "reason": "Rebuilds the four grave option icons of the graveyard picker, enables options 1 to 3 by the building's flags, and marks the stored choice (or option 0 when it is not available) as pressed and checked."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitMeisterListeDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-meister-liste-dialog",
+    "reason": "GOLD build of the Meisterliste panel: one row with icon, name, budget text and wage slider per building of the player managed by someone else, rows kept in d2_MeisterListeRows; returns -1 and destroys the form when no row exists."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitNetLobbyButtons.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-net-lobby-setup",
+    "reason": "Creates the ready/not ready and leave button rows of the network lobby form and disables the edit character button when the lobby id g_9baadc is 0x7f."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-net-lobby-setup",
+    "reason": "When the lobby form exists, attaches a scroll bar to window 6 of the lobby form that scrolls the chat window 5."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitProdSettingControls.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-prod-settings-dialog",
+    "reason": "Fills the production settings form: up to four on/off option rows from the config flags (one for building kind 5), the budget slider (1000 to 9000) and, with a source object, a 50 to 150 percent gauge, returning their control ids."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitQuadVertexBuffer.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-open-init",
+    "reason": "Creates the 2D quad vertex buffer during UI start-up and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitTutCh2GildeStep.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter 2 lesson callback: on mode 1 enters the first category 10 building."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitTutCh2RathausStep.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Chapter 2 lesson callback: on mode 0 sets the interior object of the first category 0xf building (the town hall) to 0x10e."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitWindowBounds.c",
+    "verdict": "stateless",
+    "reason": "Copies the size of a window's background resource into the window record and sets its fixed margins (0x18, 0x18, 0x1b, 0xb) when the window has a background."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-worker-overlay-slot",
+    "reason": "Resets the three cart overlay slots, collects up to three carts of the building and adds for each a frame, worker head, cart picture, destination label and (when the destination is another place) a clickable target button whose ids the overlay update reads."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InsertControlAfterWindow.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "Takes a control out of the z order stack and reinserts it directly above the topmost control of its parent window (or the window itself), reporting an error when the parent is not in the stack."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InsertShapeIntoBank.c",
+    "verdict": "stateless",
+    "reason": "Inserts a shape at index idx of a shape bank: shifts the offset table, appends the shape bytes, and updates the bank's size, count and maximum width and height."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_IsHudOverlayControl.c",
+    "verdict": "stateless",
+    "reason": "Returns 1 when a control id is one of the ten HUD overlay buttons or the treasury label."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_IsTutorialActionAllowed.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Guard used by room menus: outside the tutorial everything is allowed; during cue boxes (mode 2), state 5 or a paused timer nothing is; otherwise the current lesson's permission bits (+0x6c) decide."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_IsTutorialCuePhase.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Returns 1 while the tutorial is active and its mode word (+0x3c) is 2, the cue box phase of the lesson machine."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c",
+    "verdict": "lookup",
+    "reason": "Returns 0 for step ids 0x19, 0x1b and 0x29 and 1 for any other step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutCardGameRow.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-card-game-dialog-swap-select",
+    "reason": "Rebuilds one player row of the tavern card game (name, portrait, one card picture per card, face down for hidden hands) and makes the local player's first two cards toggle controls, the cards the exchange step selects."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutDialogItemGrid.c",
+    "verdict": "stateless",
+    "reason": "Lays out a list of person cards one per 0x70 pixel row under a centered caption, enables them, and sets the window's scroll limit and step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutDuelOrPruegelCandidates.c",
+    "verdict": "stateless",
+    "reason": "Lays out duel or brawl candidates as person cards with a right aligned relation text per row, enables them, and sets the window's scroll limit and step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutOfficePeerList.c",
+    "verdict": "stateless",
+    "reason": "Lays out office peers as person cards under a caption naming the office, with a right aligned role text per row, enables them and sets the window's scroll limit and step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutTrialCandidateList.c",
+    "verdict": "stateless",
+    "reason": "Lays out a trial's candidates as person cards under a caption naming accuser and accused, with a right aligned role text per row, enables them and sets the scroll limit and step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutEntityList.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-goods-list-row",
+    "reason": "After rows of the goods list changed, sorts the used rows by goods name (the town's own good first, empty rows last) and moves each row's icon and label to its new position."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c",
+    "verdict": "machine",
+    "machine": "ui-d2-goods-list-row",
+    "reason": "Refreshes the 16 row goods list of a store: claims a free row for each new goods type, updates count text and slider range, removes rows whose amount fell to 0, keeps one selected row and returns its index or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-form-slot",
+    "reason": "GOLD form release: when the form slot is in use, closes its windows from last to first, destroys its two surfaces and zeroes the slot."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c",
+    "verdict": "stateless",
+    "reason": "GOLD: releases a window's current background texture and, for a non-empty name, loads the named texture into the window with alpha 0.5, reporting a message when loading fails."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadBmpPalette.c",
+    "verdict": "stateless",
+    "reason": "Reads the color table of a BMP file into a 256 entry RGBA palette, zeroed first and left empty when the file cannot be opened."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadForm.c",
+    "verdict": "machine",
+    "machine": "ui-d2-form-slot",
+    "reason": "Reads a .form file (version 0 or 2), claims the first unused form slot from 1 to 0x2f, creates its windows and controls, marks the slot used and current, clears the direct path flag and returns the slot or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadFormDirect.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-form-slot",
+    "reason": "Sets the one-shot flag that makes the next d2_LoadForm take the name as a full path, then loads the form."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadPackedPalette16.c",
+    "verdict": "stateless",
+    "reason": "Copies a 256 entry palette to the global palette buffer and converts it into the 16 bit pixel format table."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadingScreenTimerCallback.c",
+    "verdict": "stateless",
+    "reason": "Empty function (EXACT, one ret byte)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-building-groundplan",
+    "reason": "Loads the floor plan bitmap of the shown building (with fallbacks by category) as the groundplan surface, then scans its _C marker bitmap and creates one ware icon element per marker color whose ware the building holds, storing the ids in d2_GroundplanElements."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c",
+    "verdict": "machine",
+    "machine": "ui-d2-dialog-controls-mark",
+    "reason": "With mark set, hides every not yet hidden control owned by a used form with +0x1a0 set and remembers its id; with mark clear, shows exactly the remembered controls again."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_MeasureTextWidth.c",
+    "verdict": "stateless",
+    "reason": "Sums the glyph advances of a string in a font, with kerning between letters and extra width for spaces, ignoring '~' hyphen marks."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_NextPowerOfTwo.c",
+    "verdict": "stateless",
+    "reason": "Returns the smallest power of two that is at least n (n up to 2^24)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_NoopTargetPickerCallback.c",
+    "verdict": "stateless",
+    "reason": "Target picker callback that accepts nothing and returns 0 (EXACT)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_NormalizeWindowButtonWidths.c",
+    "verdict": "stateless",
+    "reason": "Widens every text button of a window to the widest one plus 8 pixels (at least 0x80) and centers its text."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OffsetAnimationSlot.c",
+    "verdict": "stateless",
+    "reason": "Adds two deltas to the x and y position words of animation slot index (EXACT); plain position data."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OnLostRenderToSurface.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "On device loss calls the lost-device method (vtable +0x1c) of the render-to-surface object when one exists."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c",
+    "verdict": "lookup",
+    "reason": "Packs r, g, b into the pixel word of the current render format (0x17 RGB565, 0x18 RGB555, 0x15 and 0x16 32 bit with or without alpha), or 0xffffffff for other formats."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Sets d2_TutorialPaused to 0, which the lesson machine's can_run guard reads as tutorial updates switched off."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PointInRect.c",
+    "verdict": "stateless",
+    "reason": "Returns 1 when a point lies inside a rectangle given by left, top, width and height, edges included."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-graveyard-picker-dialog",
+    "reason": "Fills the graveyard slot list of the picker: one button per occupied slot of the chosen type with a care marker, clamps and marks the selected row, clears unused rows and keeps the scroll position when the type did not change."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateGeldleiheRows.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-geldleihe-wechsel-dialog",
+    "reason": "Builds the target town list of the Wechsel desk: one row per entry until the first empty one, with a selectable money icon (slider field when a4 is set), the goods name and the town name, ids kept in the rows the dialog tests."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateKreditCards.c",
+    "verdict": "stateless",
+    "reason": "Shows up to max (at most 9) active credits of a borrower as card frames with a text window each giving lender, amount, rate and due date, and returns the ids in the caller's rows."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-net-lobby-setup-chat-target",
+    "reason": "Rebuilds the lobby player rows (coat of arms button, title and name, ready mark), records the local player's row index, makes the other rows clickable and re-checks the row of the current private chat target."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateOwnerBuildingList.c",
+    "verdict": "stateless",
+    "reason": "Lists the buildings of an owner that are not flagged hidden with icon, name and value text, returns their count and optionally fills the caller's array with clickable icon ids bound to each building."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateProdSettingBars.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-prod-settings-dialog",
+    "reason": "Fills the production settings bar list: for up to seven goods an icon toggle checked when the good is not locked and a 0 to 100 percent slider with its stored share, enabled only for unlocked goods; empty rows get -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PositionFormWindows.c",
+    "verdict": "stateless",
+    "reason": "Positions every top level window of a form with the centering flags (child windows are left alone)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PositionWindow.c",
+    "verdict": "stateless",
+    "reason": "Moves a window to the screen center horizontally (flag 1) and/or vertically (flag 2), keeping its own coordinate on the other axis."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ProjectMapCoordToScreen.c",
+    "verdict": "stateless",
+    "reason": "Converts an object's grid position to city map screen coordinates (scale 5.33, stretched by up to 51 pixels toward the edges) and stores them at +0x10/+0x14."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PromptNetworkHost.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-server-browser",
+    "reason": "Modal host address prompt: preloads Network/Host from the ini (default 127.0.0.1), closes on right click or Escape, and on OK or Enter stores the typed host in nt_IniHostName and the ini and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PruneBookmarkSlots.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "Clears every camera bookmark whose building is gone, whose object is gone, or that the local player may no longer see (UI flag bit 1)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_QueryElementResourceSize.c",
+    "verdict": "stateless",
+    "reason": "GOLD: returns the size of a picture control's resource, or of its current frame for animation kinds 5 and 8."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c",
+    "verdict": "stateless",
+    "reason": "GOLD: fills a surface description from the surface object's GetSurfaceDesc method and returns 1 on success, 0 without a surface."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_QueueDirtyRect.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "GOLD: clamps a rectangle to the clip area and stores it with its owning control in the first free of 0x300 dirty rectangle slots, skipping controls that are not visible."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_QueueScaledQuad.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Queues a scaled quad into d2_QueuedQuads, flushing when the count reaches 0x400, then increments d2_QueuedQuadCount and d2_DrawDepthIndex."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_QueueTexturedQuad.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Queues a textured quad into d2_QueuedQuads, flushing at 0x400 entries, then increments d2_QueuedQuadCount and d2_DrawDepthIndex (native inc of 0x772608 at 0x47bdba)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReadBmpDimensions.c",
+    "verdict": "stateless",
+    "reason": "Opens a BMP file, reads the info header and returns height<<16|width for an 8 bit plane with no or RLE8 compression, -2 for other formats and -1 when the file cannot be opened."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RebuildQuadVertexBuffer.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:430)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
+    "verdict": "machine",
+    "machine": "ui-d2-rent-grave-dialog",
+    "reason": "Holds the two rent grave dialog loops (d2_RunRentGraveDialog, d2_OpenRentAGraveDialog) whose selected grave slot 0 to 3 is rebuilt by d2_RefreshRentAGraveOptions and d2_UpdateRentGraveOptions on each slot click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseQuadVertexBuffer.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Calls Release on tp_d2_QuadVertexBuffer; reached through d2_ReleaseQuadVertexBufferThunk when the lost device is reset."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseQuadVertexBufferThunk.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:430)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseRenderToSurface.c",
+    "verdict": "stateless",
+    "reason": "Releases the d2_RenderToSurface COM object at resource shutdown (vfs_ShutdownResources.c:316), stores the returned reference count in d3_LastReleaseRefCount and clears the pointer."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseSurface.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-texture-surface-refcount",
+    "reason": "Unlocks a locked surface record (+0x3c), releases its two COM surfaces unless +0x40 marks them borrowed and frees the record; called when the surface count drops to zero."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RemoveElement.c",
+    "verdict": "part-of",
+    "machine": "ui-element-destroy",
+    "reason": "Wrapper that destroys one GUI control slot through d2_DestroyElement (d2_DestroyGuiElement in GOLD)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RemoveShapeFromBank.c",
+    "verdict": "stateless",
+    "reason": "Deletes one shape from a shape bank by moving the following shape data and offset table down and lowering count and size; no caller exists in the reconstructed source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderAndPresentFrame.c",
+    "verdict": "stateless",
+    "reason": "Draws all GUI elements and presents the frame outside the main frame loop, used by loading screens, progress bars and blocking waits."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderCandidateStatCards.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-graveyard-dialog",
+    "reason": "Fills the 8 candidate rows of the rent a grave form record (holder, record pointer, card id) from the grave group and draws a card per candidate with five stat bars, the player's money, the AD year and the fee percentage; called from d2_CreateRentAGraveDialog."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderDialogIconsAndText.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-dice-step",
+    "reason": "Clears the dice window, prints the step text and draws three random die faces (0x75b to 0x760) while the Wirtshaus dice step rolls."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderDiceRollIcons.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-dice-step",
+    "reason": "Clears the dice window and draws the kept dice of the roll record (faces from +0xc, or blank 0x761 when the game kind is not 6) plus one random die for the Wirtshaus dice step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderFloatingMessages.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-person-speech-label",
+    "reason": "GOLD edition of the speech label pass: drops any of the 64 label slots older than 300 ticks and draws the rest above their character in the active scene."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderFormRecord.c",
+    "verdict": "stateless",
+    "reason": "GOLD window background draw (STUB C; native 0x4713b0 checked): clears, blits or texture-draws the window face, tiles its background shape, draws the border and image and restores the clip rect without writing any lasting state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderPlayerDiceIcons.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-dice-step",
+    "reason": "Clears the dice window and draws the player's kept dice (faces from +0xc, or blank 0x761 when the game kind is not 6) for the Wirtshaus dice step."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderTutorialDebugInfo.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Debug text dump of the tutorial step state: current and goal exec state names (d2_TutorialState[0] and [1]) and the animation index, state, start time and object, or a not running line when d2_TutorialActive is 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReorderControlInWindow.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "GOLD counterpart of d2_InsertControlAfterWindow: takes a control out of the z order stack and reinserts it above the topmost control of its owner window or the window itself."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReorderControlStack.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "Moves one control to the top of the occupied part of the z order stack, closing the gap it leaves; d2_BringWindowToFront calls it for every child of the raised window."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetAuxiliaryDialogSlots.c",
+    "verdict": "stateless",
+    "reason": "Sets 16 records of 0x38 bytes at 0x776720 to field 0 = 0 and fields +0x10 and +0x20 = -1. In GOLDTL native code nothing calls or references the function (0x005bebc0), and a scan of every GOLDTL function for addresses 0x776710 to 0x776a9c finds only its own stores, so the table is neither read nor written elsewhere."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c",
+    "verdict": "stateless",
+    "reason": "GOLD screen wipe: clears the screen surface, draws all sprites, presents, clears the screen surface again and clears the UI drawing surface; used at engine open and town view return."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetDrawState.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-queue",
+    "reason": "Called once per frame from main_RunFrameLoop.c:472, it sets d2_DrawDepthIndex back to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetElementTriple.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-route-point-edit-dialog",
+    "reason": "Sets the three element ids of a route ware slot to -1 so d2_EditRoutePointDialog recreates the slot on its next pass."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetFormBackground.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-paged-panel",
+    "reason": "Blits both page buffers of a form back to their surfaces and clears the two captured page texture names (+0x1b4, +0x1f4) before d2_SetFormTextures captures new ones."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetQuadDeviceState.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quad-vb-bound",
+    "reason": "When d2_QuadVertexBufferBound is set, clears stream source 0 and texture stage 0 on the device and clears the flag that d2_BindQuadVertexBuffer sets."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetRenderToSurface.c",
+    "verdict": "part-of",
+    "machine": "app-window-activation",
+    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc.c:430)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-routing-settings-dialog",
+    "reason": "Clears the route radio group when d2_RouteRadioGroupId is set and marks it unused with -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "GOLD screen reset: clears overlay, display counters, input, status banner and tooltip, sets CursorOsBypass to 1 and widens the mouse bounds to the viewport."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetSelectedControl.c",
+    "verdict": "part-of",
+    "machine": "ui-selected-control",
+    "reason": "GOLD counterpart of d2_ClearSelectedControl: clears the selected control's highlight flag and pointer and restores the saved mouse bounds when the hover anchor was set."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetSelectionAndInput.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-button-action",
+    "reason": "Sets d2_DialogButtonAction to -1, clears the input state and the last key scancode so a dialog starts without a pending click or key."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetTextLog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-lobby-chat-log",
+    "reason": "Empties the lobby chat ring by zeroing lb_ChatLogWriteIndex and lb_ChatLogCount; called when d2_RunNetLobbySetup opens."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_NextTextLogRecord.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-lobby-chat-log",
+    "reason": "Advances the chat read cursor, wrapping 15 to 0, and returns the next ring record or 0 once the cursor reaches the write index."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetUiInputAndBounds.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "GOLDDETL screen reset: clears overlay, display counters, input, status banner and tooltip, sets CursorOsBypass to 1 and widens the mouse bounds to the viewport."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResizeWindow.c",
+    "verdict": "stateless",
+    "reason": "Resizes a used window (grown to fit its children, snapped to the frame grid in TL and DETL, clamped to the screen), reallocates its surface with the old contents and updates the clip and size of the window control and its children."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResolveResourceData.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-resource-cache",
+    "reason": "GOLD resolver: applies the resolution tier, follows a kind 5 or 8 alias to its linked entry, loads the entry through d2_Show when its data is 0 and returns the data, the resolved id and d2_ResourceOffset."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResolveResourceEntry.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-resource-cache",
+    "reason": "TL and DETL resolver: applies the resolution tier, follows a kind 5 or 8 alias to its linked entry, loads the entry through d2_Show when its data is 0 and returns the data, the id and d2_ResourceOffset."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_GetResourceData.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-resource-cache",
+    "reason": "Returns the data of a resource entry after applying the resolution tier and alias link, loading it through d2_Show on first use (the not-loaded to loaded transition of the cache entry)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateDealSummaryList.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Rebuilds the deal summary list of the Panel_AP form: clears d2_DealSummaryButtons, builds the player's deal summary and stores one list button id and deal record per row, which d2_ShowApPanel matches on click to write back the control value."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_InitScreenControls.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-hud-rect-slots",
+    "reason": "GOLD counterpart of d2_InitHudPanels: allocates the clock HUD rect slot, creates the top bar window, the right bar shape and aux surface, sets the 15 ground plan element ids to -1, empties the dirty bounds and creates the event bar toggle button."
+  }
+]

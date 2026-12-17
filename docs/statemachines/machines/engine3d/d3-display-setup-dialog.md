@@ -78,5 +78,5 @@ stateDiagram-v2
 ## Notes
 
 - Read from GOLDTL 0x0041adc0 (NEAR_MATCHING in GOLDTL and GOLDDETL). The message dispatch is the subtract chain at 0x0041adca-0x0041adfb.
-- The initial value of d3_DisplaySetupLastAdapter (0x6777a8) was not read; the simulator starts it at -1.
+- d3_DisplaySetupLastAdapter (0x006777a8) is -1 in the GOLDTL .data image. Its only accesses are the read at 0x0041ae25 and the store at 0x0041ae42, so it is not reset when the dialog opens again and keeps the adapter of the previous showing.
 - Combo box messages used: 0x147 get selection, 0x14b reset, 0x143 add string, 0x151 set item data, 0x150 get item data, 0x14e set selection.

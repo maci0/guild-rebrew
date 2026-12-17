@@ -10,7 +10,7 @@ GOLD: the book in which the player manages the workers of a building, hires and 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 4 | 10 |  |
+| sequence | 3 (Component) | 4 | 22 |  |
 
 ![Worker roster book (GOLD)](../../svg/ui/ui-d2-worker-roster-book.svg)
 
@@ -31,6 +31,18 @@ stateDiagram-v2
     s2 --> s1: prompt-closed
     s1 --> s1: page-action
     s1 --> s3: [close_requested]
+    s1 --> s1: slot-click [slot_empty]
+    s1 --> s1: slot-click [!slot_empty && slot_worker && promotable]
+    s1 --> s1: slot-click [!slot_empty && slot_worker && !promotable]
+    s1 --> s1: slot-click [!slot_empty && !slot_worker]
+    s1 --> s1: search-click [selected_slot != -1 && search_running]
+    s1 --> s1: search-click [selected_slot != -1 && !search_running]
+    s1 --> s1: dismiss-click [selected_slot != -1 && confirmed]
+    s1 --> s1: dismiss-click [selected_slot != -1 && !confirmed]
+    s1 --> s1: promote-click [selected_slot != -1 && away]
+    s1 --> s1: promote-click [selected_slot != -1 && !away && !years_check_of…]
+    s1 --> s1: promote-click [selected_slot != -1 && !away && (years_check_of…]
+    s1 --> s1: promote-click [selected_slot != -1 && !away && (years_check_of…]
     s3 --> [*]
 ```
 
@@ -47,16 +59,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Book closed | enter |  | Book open | The book opens with its page forms. The set up code before the loop was not verified. |  | `d2_OpenBook` | `0x005aacd0` |
+| 0 | Book closed | enter |  | Book open | The book opens. The building type record's category byte (table 0x7e3f30) selects page 1: Buch\Personalbuch_1_Diebesgilde for categories 4, 0x13 and 0x10, else Buch\Personalbuch_1, followed by pages 2 to 4 (0x005aad47 to 0x005aad9e). Page 1 gets the wage gauge (list item 3/2, range 50 to 150, value building +0x3d), for other categories a five step setting (list item 3/3, value +0x41, range 0 to 4, labels from 0x1440a78), the bonus option (text 0x1a20) and, except for categories 5 and 9, a gauge with the label text at 0x1440a74; for the thieves categories list items 3/3 and 3/1 are destroyed (0x005ab009 to 0x005ab044). Every page gets the heading 0x1a1d and "Page n" (0x1a37). Then one gauge per worker place (building type +0x231 plus +0x232, at most 12) is created on pages 2 to 4, two per row and two rows per page, all in one radio group with nothing selected (0x005ab0ae to 0x005ab1d6), and d2_InitWorkerOverlaySlots and d2_SetOverlayAnimation(0, 0) run before the loop. |  | `d2_OpenBook` `d2_UpdatePagedPanel` `d2_DispatchTutorialInput` `gm_FormatEntityName` `gm_FindBuildingOwner` `d2_SetElementValue` `d2_SetElementPipeStrings` `d2_CreateGauge` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_InitWorkerOverlaySlots` `d2_SetOverlayAnimation` | `0x005aad9e` |
 | 1 | Book open | right-click | `tutorial_allows_close` | Book open | The player right-clicks to put the book away. During the tutorial this is only accepted when the current lesson allows it. | `close_requested = 1` | `d2_CanCloseWindowDuringTutorial` | `0x005ab218` |
 | 2 | Book open | right-click |  | Book open | The tutorial does not allow closing the book yet. The click is ignored. |  |  | `0x005ab218` |
 | 3 | Book open | key-right |  | Book open | The player turns to the next pages. |  | `d2_TurnBookPagesForward` | `0x005ab218` |
 | 4 | Book open | key-left |  | Book open | The player turns back to the previous pages. |  | `d2_TurnBookPagesBack` | `0x005ab218` |
 | 5 | Book open | page-button |  | Book open | The player clicks a page corner. The book turns the pages with its animation. |  | `d2_HandleBookPageButton` `d2_UpdatePagedPanel` | `0x005ab218` |
-| 6 | Book open | soeldner-button |  | Mercenary amount prompt | The player wants to hire mercenaries. The amount prompt opens on top of the book. |  | `d2_PromptSoeldnerAmountDialog` | `0x005ab4f7` |
-| 7 | Mercenary amount prompt | prompt-closed |  | Book open | The prompt closed. What the book does with the amount (the code after 0x005ab4f7) was not verified. A credit move call exists in that region. |  | `cm_RequestMoveCredits` | `0x005ab4f7` |
-| 8 | Book open | page-action |  | Book open | The player uses a button on a page. Hire and fire requests are sent to the server and the person slots are refreshed. Which button does what was not verified. |  | `cm_RequestCopyEntityData` `cm_SendCopyEntityData` `d2_PopulateBookActionGauge` | `0x005ab275` |
+| 6 | Book open | soeldner-button |  | Mercenary amount prompt | The player wants to pay the workers a bonus. The amount prompt opens on top of the book. |  | `d2_PromptSoeldnerAmountDialog` | `0x005ab4f7` |
+| 7 | Mercenary amount prompt | prompt-closed |  | Book open | The prompt closed. For a nonzero amount that gm_CheckEntityStock finds in the player's purse (0x005ab549), every listed worker gets amount / workers through cm_RequestMoveCredits and cm_RequestCopyEntityData with a third of that share (log action pay_worker), the master the same (pay_meister), and the player's own cm_RequestMoveCredits pays the whole amount (0x005ab68b). Amount 0 or too little money sends nothing. |  | `cm_RequestMoveCredits` | `0x005ab4f7` |
+| 8 | Book open | page-action |  | Book open | The player uses a button on a page. Verified handlers: a changed value of control [esp+0x50] is sent as entity field +0x3d (cm_RequestChangeAttribute, 0x005ab2d4); button [esp+0x48] sends a copy entity request of kind 7 when no kind 7 action of the building runs, else shows text 0x1939 (0x005ab6f5 to 0x005ab818); button [esp+0x34] asks for confirmation and sends kind 0x31 (HE_ENTLASSEN, dismiss) for the master (0x005ab876 to 0x005ab937). The person slots are then rebuilt and refreshed. |  | `cm_RequestCopyEntityData` `cm_SendCopyEntityData` `d2_PopulateBookActionGauge` | `0x005ab275` |
 | 9 | Book open | automatic | `close_requested` | Book put away | The loop ends. The radio group is released, the two gauge values are sent as an attribute change, the tutorial is told, the book closes and the camera returns to the room. | `wages_sent = 1` | `d2_ClearRadioGroup` `cm_BeginPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DispatchTutorialInput` `d2_CloseBook` `d3_EndCameraAndUiMode` | `0x005ac1ba` |
+| 10 | Book open | slot-click | `slot_empty` | Book open | The player clicks an empty place. The option texts of pages 2 to 4 are cleared and the option "Spend %T to look for %u %3s" (0x1a22) appears with the hire wage from gm_GetHireWage and the profession text 0x20d plus building type +0x230. selected_slot holds the clicked place (0 stands for any index). | `selected_slot = 0` | `gm_GetHireWage` `io_AppendText` `d2_GetWindowListItem` | `0x005abc13` |
+| 11 | Book open | slot-click | `!slot_empty && slot_worker && promotable` | Book open | The player clicks a worker of the lower profession. The options "Dismiss %1N4!" (0x1a21) and "Promote %1N4!" (0x1a25) appear. | `selected_slot = 0` | `io_AppendText` `d2_GetWindowListItem` | `0x005abc7f` |
+| 12 | Book open | slot-click | `!slot_empty && slot_worker && !promotable` | Book open | The player clicks another worker. Only "Dismiss %1N4!" (0x1a21) appears. | `selected_slot = 0` | `io_AppendText` `d2_GetWindowListItem` | `0x005abc7f` |
+| 13 | Book open | slot-click | `!slot_empty && !slot_worker` | Book open | The clicked place holds a person whose slot byte +0x18 is not 1. The options are cleared and none is offered. | `selected_slot = 0` |  | `0x005abc7f` |
+| 14 | Book open | search-click | `selected_slot != -1 && search_running` | Book open | A worker search already runs for the building. The clicked place is added to it (dword +0xb0 + slot * 4 of that action set to 1), the options are cleared and the tutorial gets event 0x22. | `selected_slot = -1` | `he_StartHandlungSearch` `d2_DispatchTutorialInput` | `0x005abd3c` |
+| 15 | Book open | search-click | `selected_slot != -1 && !search_running` | Book open | No search runs yet. A kind 6 action (worker search) is sent for the building with this place marked, byte +0x59 set to 1 and the profession byte from building type +0x230; the actor is -1 when gm_CheckEntityType accepts the building, else the player character. The options are cleared and the tutorial gets event 0x22. | `selected_slot = -1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` | `0x005abe0b` |
+| 16 | Book open | dismiss-click | `selected_slot != -1 && confirmed` | Book open | The player confirms the yes/no popup (text pointer at 0x1440a98). The options are cleared and a kind 0x31 action (HE_ENTLASSEN, dismiss) is sent for the person in the selected place. | `selected_slot = -1` | `cm_SendCopyEntityData` | `0x005abf52` |
+| 17 | Book open | dismiss-click | `selected_slot != -1 && !confirmed` | Book open | The player answers no. Nothing is sent and the options stay. |  |  | `0x005abe8b` |
+| 18 | Book open | promote-click | `selected_slot != -1 && away` | Book open | The person is not in the building. The message 0x42c4 ("%1N3 must be in the building to be promoted!") is shown and nothing is sent. |  | `io_FormatTextBuffer` | `0x005abfb7` |
+| 19 | Book open | promote-click | `selected_slot != -1 && !away && !years_check_off && years < 4` | Book open | The person has fewer than 4 years (+0x174). The message 0x1a27 ("The promotion requires %i years of apprenticeship!", with 4) is shown. |  | `io_FormatTextBuffer` | `0x005abff4` |
+| 20 | Book open | promote-click | `selected_slot != -1 && !away && (years_check_off \|\| years >= 4) && confirmed` | Book open | The popup 0x1a28 (male, byte +9 is 0) or 0x1a29 (female) names the higher profession (building type +0x22f) and the old and new wage, both gm_GetTypeWageBase times building +0x3d times the factor at 0x5ece60. On yes a kind 0x32 action (promotion) is sent for the person with byte +0x36 set to 2, and the options are cleared. | `selected_slot = -1` | `gm_GetTypeWageBase` `io_FormatTextBuffer` `cm_SendCopyEntityData` | `0x005ac161` |
+| 21 | Book open | promote-click | `selected_slot != -1 && !away && (years_check_off \|\| years >= 4) && !confirmed` | Book open | The player answers no to the promotion popup. Nothing is sent. |  | `gm_GetTypeWageBase` `io_FormatTextBuffer` | `0x005ac0dc` |
 
 ## Events
 
@@ -67,9 +91,13 @@ stateDiagram-v2
 | `key-right` | Right arrow key | Scancode 0xcd. |
 | `key-left` | Left arrow key | Scancode 0xcb. |
 | `page-button` | Page corner button | A button action handled by d2_HandleBookPageButton. |
-| `soeldner-button` | Soeldner (mercenary) button | The button whose handler calls d2_PromptSoeldnerAmountDialog at 0x005ab4f7. |
+| `soeldner-button` | Pay bonus button | The pay button (element id in local [esp+0x58]). Its handler runs only when the book lists at least one worker and the sign bit of byte 0x6f23f8 is clear, and calls d2_PromptSoeldnerAmountDialog at 0x005ab4f7. |
 | `prompt-closed` | Amount prompt returns | d2_PromptSoeldnerAmountDialog returned an amount or 0. |
 | `page-action` | Other button on a page | Any other button action of the book pages (hire, fire, assign). |
+| `slot-click` | Person slot clicked | d2_DialogButtonAction is set and d2_CurrentElementId (0x5fe710) is the selection element (+4) of one of the 12 slot records (0x005abbb9 to 0x005abcf3). |
+| `search-click` | Search option clicked | The current element is the search option [esp+0x28] (text 0x1a22) and a slot is selected (0x005abcf9). |
+| `dismiss-click` | Dismiss option clicked | The current element is the dismiss option [esp+0x1c] (text 0x1a21), a slot is selected and the sign bit of byte 0x6f23f8 is clear (0x005abe58 to 0x005abe73). |
+| `promote-click` | Promote option clicked | The current element is the promote option [esp+0x20] (text 0x1a25) and a slot is selected (0x005abf67). |
 
 ## Variables
 
@@ -78,6 +106,15 @@ stateDiagram-v2
 | `tutorial_allows_close` | input | bool | 1 |  | d2_CanCloseWindowDuringTutorial() returned 1. |
 | `close_requested` | internal | int | 0 | 0..1 | Close flag at 0x6f22a0 (d2_DialogCloseRequested in GOLD). |
 | `wages_sent` | output | bool | 0 |  | The two gauge values were sent with cm_RequestChangeAttribute on exit. |
+| `slot_empty` | input | bool | 0 |  | The clicked person slot (record at [esp+0x26c] + slot * 0x5c) holds no person. |
+| `slot_worker` | input | bool | 1 |  | Byte +0x18 of the clicked slot record is 1, so the slot shows a dismissable worker. |
+| `promotable` | input | bool | 0 |  | The person's byte +0x165 equals byte +0x230 of the building type record, the lower worker profession of this building. |
+| `search_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building. |
+| `away` | input | bool | 0 |  | The person has a scene object (+0x184) whose building field +0x2c is not this building. |
+| `years` | input | int | 0 | 0.. | Person field +0x174, compared with 4 before a promotion. |
+| `years_check_off` | input | bool | 0 |  | The dword 0x6f2448 is nonzero; then the years test is skipped. |
+| `confirmed` | input | bool | 0 |  | The yes/no popup shown by fcn.00521180 returned nonzero. |
+| `selected_slot` | internal | int | -1 | -1..11 | [esp+0x18], the person slot whose options are shown; -1 when none. |
 
 ## Sources
 
@@ -93,5 +130,6 @@ stateDiagram-v2
 
 - GOLD only (Europa1400Gold.exe, 5520 bytes). The C body is truncated and has status SIZE_MISMATCH, so this machine is read from native code.
 - Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d2_CloseBook at 0x005ac247.
-- Unverified remainder: the set up code 0x005aacd0 to 0x005ab218 (form and page creation), and the branch conditions of the button handlers between 0x005ab275 and 0x005ac16d. For that range only the call sites named above are known. Which element id triggers which request, the guards on money and worker counts, and the use of the mercenary amount are not established.
+- Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.
 - The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218.
+- fcn.00521180 (GOLD, no C) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question.

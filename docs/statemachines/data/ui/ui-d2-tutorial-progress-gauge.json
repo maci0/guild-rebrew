@@ -91,6 +91,6 @@
     }
   ],
   "notes": [
-    "d2_OpenTutorialProgress and d2_CloseTutorialProgress were not read; the handle fields state[26] and state[27] are inferred from this file and d2_StartTutorial."
+    "d2_OpenTutorialProgress (GOLDTL 0x00580560, RELOC) loads the tutorial progress form into state[26], centres it and adds a value gauge into state[27] (x = width / 2 - 200, y 5, length 0x190, range 0..0x190, resource 0x75, flags 0x42). d2_CloseTutorialProgress (0x005805e0, RELOC) destroys the form in state[26] (+0x68) and sets it to -1 only if it is not already -1; state[27] is left stale."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Effects and battle objects: the 9 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
+  "summary": "Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
   "sources": [
     {
       "function": "d3_UpdateCannonProjectiles",
@@ -33,6 +33,13 @@
       "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",
       "module": "GOLDTL",
       "va": "0x00454460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_InitRenderVertexBuffer.c",
+      "function": "d3_InitRenderVertexBuffer",
+      "module": "GOLDDETL",
+      "va": "0x00447b30",
       "basis": "source"
     },
     {
@@ -96,6 +103,11 @@
       "doc": "Game code starts an effect: Particle emitter lifecycle."
     },
     {
+      "id": "to-d3-render-vertex-buffer-cursor",
+      "label": "Particle vertex buffer write cursor",
+      "doc": "Game code starts an effect: Particle vertex buffer write cursor."
+    },
+    {
       "id": "to-d3-rock-debris-particles",
       "label": "Rock debris particles",
       "doc": "Game code starts an effect: Rock debris particles."
@@ -156,6 +168,12 @@
       "label": "Particle emitter lifecycle",
       "doc": "Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped).",
       "machine": "d3-particle-emitter-lifecycle"
+    },
+    {
+      "id": "d3-render-vertex-buffer-cursor",
+      "label": "Particle vertex buffer write cursor",
+      "doc": "Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites.",
+      "machine": "d3-render-vertex-buffer-cursor"
     },
     {
       "id": "d3-rock-debris-particles",
@@ -236,6 +254,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Particle emitter lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-render-vertex-buffer-cursor",
+      "event": "to-d3-render-vertex-buffer-cursor",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-render-vertex-buffer-cursor",
+      "to": "idle",
+      "event": "done",
+      "doc": "Particle vertex buffer write cursor has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

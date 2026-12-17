@@ -1,400 +1,400 @@
 {
- "id": "ui-d2-trade-inventory-transfer",
- "title": "Trade panel: moving goods by click",
- "level": 4,
- "parent": "ui-d2-trade-inventory-panel",
- "subsystem": "ui",
- "kind": "dispatcher",
- "summary": "What one click in the trade panel does with the amounts the player has picked up. Goods can sit in three places (storage, cart cargo, character inventory); the place holding picked amounts is the source and the clicked place is the target.",
- "sources": [
-  {
-   "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
-   "function": "d2_RunTradeInventoryPanel",
-   "module": "GOLDTL",
-   "va": "0x005ba910",
-   "basis": "native"
-  }
- ],
- "variables": [
-  {
-   "name": "storagePicked",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "Frame field v38: amounts are picked in the storage grid."
-  },
-  {
-   "name": "cartPicked",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "has_cart_selection: amounts are picked on cart cargo places."
-  },
-  {
-   "name": "invPicked",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "has_active_item_slots: amounts are picked in the character inventory."
-  },
-  {
-   "name": "free",
-   "role": "input",
-   "type": "bool",
-   "init": 1,
-   "doc": "The storage is the player's own (v4c)."
-  },
-  {
-   "name": "deliver",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "The player may deliver to this storage (v3c)."
-  },
-  {
-   "name": "priced",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "Transfers are sales at a price (v40)."
-  },
-  {
-   "name": "cartBusy",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "The clicked cart is occupied (cart byte +0x20 bit 1)."
-  },
-  {
-   "name": "accepted",
-   "role": "input",
-   "type": "bool",
-   "init": 1,
-   "doc": "The storage accepts this good: no filter object 0xff exists or it lists the good."
-  },
-  {
-   "name": "lucky",
-   "role": "input",
-   "type": "bool",
-   "init": 0,
-   "doc": "gm_RandomFloat01() < 0.25: this transfer gets the level bonus of the player as a price multiplier."
-  },
-  {
-   "name": "moved",
-   "role": "output",
-   "type": "int",
-   "init": 0,
-   "doc": "Transfers started in this visit."
-  }
- ],
- "events": [
-  {
-   "id": "click-cart",
-   "label": "Click a cart",
-   "doc": "The player clicks the picture of a cart in the list."
-  },
-  {
-   "id": "click-storage",
-   "label": "Click the storage side",
-   "doc": "The player clicks into the panel window holding the storage grid."
-  },
-  {
-   "id": "click-inventory",
-   "label": "Click the inventory window",
-   "doc": "The player clicks into the inventory window of the character."
-  },
-  {
-   "id": "done",
-   "label": "Transfer handled",
-   "doc": "The commands are sent and the frame goes on."
-  }
- ],
- "initial": "idle",
- "states": [
-  {
-   "id": "idle",
-   "label": "Waiting for a click",
-   "doc": "The player may pick amounts with the item controls and then click a target."
-  },
-  {
-   "id": "storage-to-cart",
-   "label": "Storage to cart",
-   "doc": "Picked storage goods are loaded on the clicked cart by ob_TransportFromLager."
-  },
-  {
-   "id": "storage-to-inventory",
-   "label": "Storage to inventory",
-   "doc": "Picked storage goods go into the character inventory."
-  },
-  {
-   "id": "inventory-to-storage",
-   "label": "Inventory to storage",
-   "doc": "Picked inventory goods are put into the storage, as much as fits (gm_eval_SlotVoll)."
-  },
-  {
-   "id": "inventory-to-cart",
-   "label": "Inventory to cart",
-   "doc": "Picked inventory goods are loaded on the clicked cart, as much as fits."
-  },
-  {
-   "id": "cart-to-storage",
-   "label": "Cart to storage",
-   "doc": "Picked cart cargo is unloaded into the storage; at a market or counter this is a sale."
-  },
-  {
-   "id": "cart-to-inventory",
-   "label": "Cart to inventory",
-   "doc": "Picked cart cargo goes into the character inventory, limited by gm_CheckInventoryCapacity."
-  },
-  {
-   "id": "refused",
-   "label": "Refused with a message",
-   "doc": "The click cannot be carried out and the player is told why."
-  }
- ],
- "transitions": [
-  {
-   "from": "idle",
-   "to": "refused",
-   "event": "click-cart",
-   "guard": "cartBusy",
-   "calls": [
-    "d2_ShowStatusBanner"
-   ],
-   "doc": "An occupied cart cannot be loaded or marked; the banner txt_TradeInventoryBannerText appears.",
-   "src": "0x005bc314"
-  },
-  {
-   "from": "idle",
-   "to": "refused",
-   "event": "click-cart",
-   "guard": "storagePicked && !cartPicked && !deliver && !free",
-   "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowStatusBanner"
-   ],
-   "doc": "Banner 0xee with the building name: the player has no right to move goods of this building.",
-   "src": "0x005bc363"
-  },
-  {
-   "from": "idle",
-   "to": "storage-to-cart",
-   "event": "click-cart",
-   "guard": "storagePicked && !cartPicked",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "gm_QueryEntities",
-    "d2_ClearSelectedControl",
-    "gm_RandomFloat01",
-    "ob_TransportFromLager"
-   ],
-   "doc": "The picked storage goods are loaded on the cart. One time in four the level bonus is passed as multiplier, otherwise 1.0.",
-   "src": "0x005bc370"
-  },
-  {
-   "from": "idle",
-   "to": "idle",
-   "event": "click-cart",
-   "guard": "!storagePicked && !invPicked && !cartPicked",
-   "doc": "With nothing picked up, clicking a cart marks or unmarks it for the cart buttons.",
-   "src": "0x005bc3fa"
-  },
-  {
-   "from": "idle",
-   "to": "inventory-to-cart",
-   "event": "click-cart",
-   "guard": "invPicked",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "gm_GetSeasonPrice",
-    "gm_eval_SlotVoll",
-    "cm_SendSellObjekt"
-   ],
-   "doc": "The picked inventory goods are loaded on the cart. Native requires v3c != -1 and a held left button.",
-   "src": "0x005bc700"
-  },
-  {
-   "from": "idle",
-   "to": "inventory-to-storage",
-   "event": "click-storage",
-   "guard": "invPicked && free",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "gm_GetSeasonPrice",
-    "gm_eval_SlotVoll",
-    "cm_SendSellObjekt"
-   ],
-   "doc": "In the own building the picked inventory goods are stored, if the storage accepts the good and has room.",
-   "src": "0x005bc494"
-  },
-  {
-   "from": "idle",
-   "to": "refused",
-   "event": "click-storage",
-   "guard": "invPicked",
-   "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
-   ],
-   "doc": "Message box 0xef: inventory goods cannot be put into a storage that is not the player's own.",
-   "src": "0x005bc5c1"
-  },
-  {
-   "from": "idle",
-   "to": "refused",
-   "event": "click-inventory",
-   "guard": "storagePicked && !invPicked && !cartPicked && !deliver && !free",
-   "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowStatusBanner"
-   ],
-   "doc": "Banner 0xee: the player may not take goods out of this building.",
-   "src": "0x005bc625"
-  },
-  {
-   "from": "idle",
-   "to": "storage-to-inventory",
-   "event": "click-inventory",
-   "guard": "storagePicked && !invPicked && !cartPicked",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "d2_ClearSelectedControl",
-    "gm_RandomFloat01",
-    "ob_TransportFromLager",
-    "io_ClearInputState"
-   ],
-   "doc": "The picked storage goods go to the character, with the same one in four bonus rule as for carts.",
-   "src": "0x005bc632"
-  },
-  {
-   "from": "idle",
-   "to": "idle",
-   "event": "click-storage",
-   "guard": "cartPicked && !priced && !free",
-   "calls": [
-    "ResetDisplayCounters",
-    "io_ClearInputState"
-   ],
-   "doc": "The storage neither buys nor belongs to the player, so the picked cart amounts are only reset.",
-   "src": "0x005bcacf"
-  },
-  {
-   "from": "idle",
-   "to": "refused",
-   "event": "click-storage",
-   "guard": "cartPicked && !accepted",
-   "calls": [
-    "io_FormatTextBuffer",
-    "d2_ShowModalMessageBox"
-   ],
-   "doc": "Message box 0xeb with the name of the good: this storage does not take that good.",
-   "src": "0x005bca90"
-  },
-  {
-   "from": "idle",
-   "to": "cart-to-storage",
-   "event": "click-storage",
-   "guard": "cartPicked",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "gm_GetSeasonPrice",
-    "gm_eval_SlotVoll",
-    "gm_ConvertUnitsToAmount",
-    "d2_DispatchTutorialEvent",
-    "cm_SendSellObjekt",
-    "d2_ShowStatusBanner",
-    "sb_PlayVoice"
-   ],
-   "doc": "Every free cart unloads its picked cargo, as much as the storage holds. Price per unit: 0 in the own building, 0.9 times the season price at the market, season price times the building factor (float +0x49) elsewhere, and the season price of the counter town for import and export. If the lucky bonus would add at least one currency unit, the price is multiplied, banner 0xed shows the extra gain and a voice plays. The tutorial can veto each good (events 0x28 in stall mode, 0x26 in cart mode).",
-   "src": "0x005bc240"
-  },
-  {
-   "from": "idle",
-   "to": "cart-to-inventory",
-   "event": "click-inventory",
-   "guard": "cartPicked && !invPicked && (priced || free)",
-   "actions": [
-    "moved++"
-   ],
-   "calls": [
-    "gm_CheckInventoryCapacity",
-    "cm_SendSellObjekt",
-    "ResetDisplayCounters",
-    "io_ClearInputState"
-   ],
-   "doc": "Picked cargo of every free cart goes to the character, as much as the character can carry, at price 0.",
-   "src": "0x005bcb82"
-  },
-  {
-   "from": "storage-to-cart",
-   "to": "idle",
-   "event": "done",
-   "doc": "The load order is sent; the grid is refreshed next frame.",
-   "src": "0x005bc1d7"
-  },
-  {
-   "from": "storage-to-inventory",
-   "to": "idle",
-   "event": "done",
-   "doc": "The inventory counters are zeroed and the click is consumed.",
-   "src": "0x005bc1d7"
-  },
-  {
-   "from": "inventory-to-storage",
-   "to": "idle",
-   "event": "done",
-   "doc": "The moved inventory controls are reset.",
-   "src": "0x005bc1d3"
-  },
-  {
-   "from": "inventory-to-cart",
-   "to": "idle",
-   "event": "done",
-   "doc": "The moved inventory controls are reset.",
-   "src": "0x005bc1d7"
-  },
-  {
-   "from": "cart-to-storage",
-   "to": "idle",
-   "event": "done",
-   "calls": [
-    "ResetDisplayCounters",
-    "io_ClearInputState"
-   ],
-   "doc": "All counters are cleared and the click is consumed.",
-   "src": "0x005bcacf"
-  },
-  {
-   "from": "cart-to-inventory",
-   "to": "idle",
-   "event": "done",
-   "doc": "All counters are cleared and the click is consumed.",
-   "src": "0x005bcd16"
-  },
-  {
-   "from": "refused",
-   "to": "idle",
-   "event": "done",
-   "doc": "The message is shown and nothing moved.",
-   "src": "0x005bc1d3"
-  }
- ],
- "notes": [
-  "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
-  "The three picked flags are inferred names: v38 is the result of the storage grid sync functions, has_cart_selection comes from the cart cargo controls and has_active_item_slots from d2_UpdateActiveItemSlots.",
-  "Cart clicks arrive as dialog button actions on the cart control; storage and inventory clicks are tested through d2_HoveredWindow with io_LeftButtonClicked or io_LeftButtonPressed. The cart to inventory case tests the current element against the inventory window id at 0x6abb00.",
-  "cm_SendSellObjekt is called as (target, source, good, amount, town, price) in most cases. The cart to inventory call in the C mirror passes (player, good, cart, amount, town, 0); the native argument order at 0x005bcb82 was not checked.",
-  "In cart to storage, a refused good shows its message and the loop continues with the next cargo place, so one click can both move and refuse.",
-  "Unverified: which good each control stands for is taken from the control image id minus 0xdf, as in the C mirror."
- ]
+  "id": "ui-d2-trade-inventory-transfer",
+  "title": "Trade panel: moving goods by click",
+  "level": 4,
+  "parent": "ui-d2-trade-inventory-panel",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "What one click in the trade panel does with the amounts the player has picked up. Goods can sit in three places (storage, cart cargo, character inventory); the place holding picked amounts is the source and the clicked place is the target.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
+      "function": "d2_RunTradeInventoryPanel",
+      "module": "GOLDTL",
+      "va": "0x005ba910",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "storagePicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Frame field v38: amounts are picked in the storage grid."
+    },
+    {
+      "name": "cartPicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "has_cart_selection: amounts are picked on cart cargo places."
+    },
+    {
+      "name": "invPicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "has_active_item_slots: amounts are picked in the character inventory."
+    },
+    {
+      "name": "free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The storage is the player's own (v4c)."
+    },
+    {
+      "name": "deliver",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player may deliver to this storage (v3c)."
+    },
+    {
+      "name": "priced",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Transfers are sales at a price (v40)."
+    },
+    {
+      "name": "cartBusy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked cart is occupied (cart byte +0x20 bit 1)."
+    },
+    {
+      "name": "accepted",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The storage accepts this good: no filter object 0xff exists or it lists the good."
+    },
+    {
+      "name": "lucky",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() < 0.25: this transfer gets the level bonus of the player as a price multiplier."
+    },
+    {
+      "name": "moved",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Transfers started in this visit."
+    }
+  ],
+  "events": [
+    {
+      "id": "click-cart",
+      "label": "Click a cart",
+      "doc": "The player clicks the picture of a cart in the list."
+    },
+    {
+      "id": "click-storage",
+      "label": "Click the storage side",
+      "doc": "The player clicks into the panel window holding the storage grid."
+    },
+    {
+      "id": "click-inventory",
+      "label": "Click the inventory window",
+      "doc": "The player clicks into the inventory window of the character."
+    },
+    {
+      "id": "done",
+      "label": "Transfer handled",
+      "doc": "The commands are sent and the frame goes on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for a click",
+      "doc": "The player may pick amounts with the item controls and then click a target."
+    },
+    {
+      "id": "storage-to-cart",
+      "label": "Storage to cart",
+      "doc": "Picked storage goods are loaded on the clicked cart by ob_TransportFromLager."
+    },
+    {
+      "id": "storage-to-inventory",
+      "label": "Storage to inventory",
+      "doc": "Picked storage goods go into the character inventory."
+    },
+    {
+      "id": "inventory-to-storage",
+      "label": "Inventory to storage",
+      "doc": "Picked inventory goods are put into the storage, as much as fits (gm_eval_SlotVoll)."
+    },
+    {
+      "id": "inventory-to-cart",
+      "label": "Inventory to cart",
+      "doc": "Picked inventory goods are loaded on the clicked cart, as much as fits."
+    },
+    {
+      "id": "cart-to-storage",
+      "label": "Cart to storage",
+      "doc": "Picked cart cargo is unloaded into the storage; at a market or counter this is a sale."
+    },
+    {
+      "id": "cart-to-inventory",
+      "label": "Cart to inventory",
+      "doc": "Picked cart cargo goes into the character inventory, limited by gm_CheckInventoryCapacity."
+    },
+    {
+      "id": "refused",
+      "label": "Refused with a message",
+      "doc": "The click cannot be carried out and the player is told why."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "refused",
+      "event": "click-cart",
+      "guard": "cartBusy",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "An occupied cart cannot be loaded or marked; the banner txt_TradeInventoryBannerText appears.",
+      "src": "0x005bc314"
+    },
+    {
+      "from": "idle",
+      "to": "refused",
+      "event": "click-cart",
+      "guard": "storagePicked && !cartPicked && !deliver && !free",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Banner 0xee with the building name: the player has no right to move goods of this building.",
+      "src": "0x005bc363"
+    },
+    {
+      "from": "idle",
+      "to": "storage-to-cart",
+      "event": "click-cart",
+      "guard": "storagePicked && !cartPicked",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "d2_ClearSelectedControl",
+        "gm_RandomFloat01",
+        "ob_TransportFromLager"
+      ],
+      "doc": "The picked storage goods are loaded on the cart. One time in four the level bonus is passed as multiplier, otherwise 1.0.",
+      "src": "0x005bc370"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "click-cart",
+      "guard": "!storagePicked && !invPicked && !cartPicked",
+      "doc": "With nothing picked up, clicking a cart marks or unmarks it for the cart buttons.",
+      "src": "0x005bc3fa"
+    },
+    {
+      "from": "idle",
+      "to": "inventory-to-cart",
+      "event": "click-cart",
+      "guard": "invPicked",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "gm_eval_SlotVoll",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "The picked inventory goods are loaded on the cart. Native requires v3c != -1 and a held left button.",
+      "src": "0x005bc700"
+    },
+    {
+      "from": "idle",
+      "to": "inventory-to-storage",
+      "event": "click-storage",
+      "guard": "invPicked && free",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "gm_eval_SlotVoll",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "In the own building the picked inventory goods are stored, if the storage accepts the good and has room.",
+      "src": "0x005bc494"
+    },
+    {
+      "from": "idle",
+      "to": "refused",
+      "event": "click-storage",
+      "guard": "invPicked",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Message box 0xef: inventory goods cannot be put into a storage that is not the player's own.",
+      "src": "0x005bc5c1"
+    },
+    {
+      "from": "idle",
+      "to": "refused",
+      "event": "click-inventory",
+      "guard": "storagePicked && !invPicked && !cartPicked && !deliver && !free",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Banner 0xee: the player may not take goods out of this building.",
+      "src": "0x005bc625"
+    },
+    {
+      "from": "idle",
+      "to": "storage-to-inventory",
+      "event": "click-inventory",
+      "guard": "storagePicked && !invPicked && !cartPicked",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "d2_ClearSelectedControl",
+        "gm_RandomFloat01",
+        "ob_TransportFromLager",
+        "io_ClearInputState"
+      ],
+      "doc": "The picked storage goods go to the character, with the same one in four bonus rule as for carts.",
+      "src": "0x005bc632"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "click-storage",
+      "guard": "cartPicked && !priced && !free",
+      "calls": [
+        "ResetDisplayCounters",
+        "io_ClearInputState"
+      ],
+      "doc": "The storage neither buys nor belongs to the player, so the picked cart amounts are only reset.",
+      "src": "0x005bcacf"
+    },
+    {
+      "from": "idle",
+      "to": "refused",
+      "event": "click-storage",
+      "guard": "cartPicked && !accepted",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Message box 0xeb with the name of the good: this storage does not take that good.",
+      "src": "0x005bca90"
+    },
+    {
+      "from": "idle",
+      "to": "cart-to-storage",
+      "event": "click-storage",
+      "guard": "cartPicked",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "gm_eval_SlotVoll",
+        "gm_ConvertUnitsToAmount",
+        "d2_DispatchTutorialEvent",
+        "cm_SendSellObjekt",
+        "d2_ShowStatusBanner",
+        "sb_PlayVoice"
+      ],
+      "doc": "Every free cart unloads its picked cargo, as much as the storage holds. Price per unit: 0 in the own building, 0.9 times the season price at the market, season price times the building factor (float +0x49) elsewhere, and the season price of the counter town for import and export. If the lucky bonus would add at least one currency unit, the price is multiplied, banner 0xed shows the extra gain and a voice plays. The tutorial can veto each good (events 0x28 in stall mode, 0x26 in cart mode).",
+      "src": "0x005bc240"
+    },
+    {
+      "from": "idle",
+      "to": "cart-to-inventory",
+      "event": "click-inventory",
+      "guard": "cartPicked && !invPicked && (priced || free)",
+      "actions": [
+        "moved++"
+      ],
+      "calls": [
+        "gm_CheckInventoryCapacity",
+        "cm_SendSellObjekt",
+        "ResetDisplayCounters",
+        "io_ClearInputState"
+      ],
+      "doc": "Picked cargo of every free cart goes to the character, as much as the character can carry, at price 0.",
+      "src": "0x005bcb82"
+    },
+    {
+      "from": "storage-to-cart",
+      "to": "idle",
+      "event": "done",
+      "doc": "The load order is sent; the grid is refreshed next frame.",
+      "src": "0x005bc1d7"
+    },
+    {
+      "from": "storage-to-inventory",
+      "to": "idle",
+      "event": "done",
+      "doc": "The inventory counters are zeroed and the click is consumed.",
+      "src": "0x005bc1d7"
+    },
+    {
+      "from": "inventory-to-storage",
+      "to": "idle",
+      "event": "done",
+      "doc": "The moved inventory controls are reset.",
+      "src": "0x005bc1d3"
+    },
+    {
+      "from": "inventory-to-cart",
+      "to": "idle",
+      "event": "done",
+      "doc": "The moved inventory controls are reset.",
+      "src": "0x005bc1d7"
+    },
+    {
+      "from": "cart-to-storage",
+      "to": "idle",
+      "event": "done",
+      "calls": [
+        "ResetDisplayCounters",
+        "io_ClearInputState"
+      ],
+      "doc": "All counters are cleared and the click is consumed.",
+      "src": "0x005bcacf"
+    },
+    {
+      "from": "cart-to-inventory",
+      "to": "idle",
+      "event": "done",
+      "doc": "All counters are cleared and the click is consumed.",
+      "src": "0x005bcd16"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "done",
+      "doc": "The message is shown and nothing moved.",
+      "src": "0x005bc1d3"
+    }
+  ],
+  "notes": [
+    "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
+    "The three picked flags are inferred names: v38 is the result of the storage grid sync functions, has_cart_selection comes from the cart cargo controls and has_active_item_slots from d2_UpdateActiveItemSlots.",
+    "Cart clicks arrive as dialog button actions on the cart control; storage and inventory clicks are tested through d2_HoveredWindow with io_LeftButtonClicked or io_LeftButtonPressed. The cart to inventory case tests the current element against the inventory window id at 0x6abb00.",
+    "cm_SendSellObjekt is called as (target, source, good, amount, town, price) in the other three calls of the C mirror. The native cart to inventory call (0x005bcc4b to 0x005bcc71) passes (local player entity, id of the cart's entity of type 0x1dd from gm_QueryEntities(cart +0x14, 1, 0, 0x1dd), good, amount after gm_CheckInventoryCapacity, town, 0), and so does the C mirror.",
+    "In cart to storage, a refused good shows its message and the loop continues with the next cargo place, so one click can both move and refuse.",
+    "Each cargo control stands for the good given by its image id (control +8) minus 0xdf: the cart list sets the image to good + 0xdf (0x005bba82, 0x005bbb57, 0x005bbd5e) and the transfers subtract 0xdf again (0x005bc2c0, 0x005bcbf1, 0x005bcf2b)."
+  ]
 }

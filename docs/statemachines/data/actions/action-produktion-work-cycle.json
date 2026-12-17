@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Failed-command path: the building owner exists and bit 0 of its +0x1b4 byte is set."
+      "doc": "Failed-command path: the building owner exists and bit 0 of its +0x1b4 byte is set (see character-script-flag)."
     },
     {
       "name": "fail_reason_8",
@@ -322,7 +322,7 @@
   "notes": [
     "he_RunProduktion is NEAR_MATCHING in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion.c agrees with the control flow that was checked.",
     "A finished command (status 1) leaves its id in +0xc4. The id is replaced by the next ProdObjekt command; until then it suppresses the SellObjekt call at 0x572581.",
-    "gm_eval_SlotVoll's return convention is taken from use only: 0 leads to the two storage messages. The German texts 0x1bb2 to 0x1bb4 were not read.",
+    "gm_eval_SlotVoll(store, item, requested) (RELOC, GOLDTL 0x0050e000, spiel.c) returns how many of the requested units fit: with an existing entry min(requested, slot capacity - held), without one 0 when the store already holds as many stacks as its slot limit (+0x1c, or +0x1d for the other goods class of store type 0x2a), else min(capacity, requested); 0 also when the store is in no building. With requested 1, 0 therefore means a full entry (text 0x1bb3, English: \"Your storeroom is full! ... the storage slot for the following goods is exhausted\") or no free slot (0x1bb4: \"Your storeroom is full! ... there is no room for storing the following goods\"). 0x1bb2 reads \"Raw materials lacking! There are not enough raw materials ... for the production of the following goods\".",
     "The failed-command path checks only the two slot conditions, not the ingredients; a failure with store_problem 3 reaches the reason-8 branch."
   ]
 }

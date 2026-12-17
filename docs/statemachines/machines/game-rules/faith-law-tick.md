@@ -65,7 +65,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `year` | input | int | 0 | 0..400 | gm_GameTime first field, the round counter. |
-| `law` | input | int | 0 | 0 = faith 0 is the state religion, 1 = faith 1 is the state religion, 2 = free choice | Value of law entry 2. |
+| `law` | input | int | 0 | 0 = faith 0 (katholisch, Catholic) is the state religion, 1 = faith 1 (evangelisch, Protestant) is the state religion, 2 = free choice | Value of law entry 2. |
 | `batch` | internal | int | 0 | 0..80 | gm_QueuedCommandCount, commands queued since the last flush. |
 
 ## Sources
@@ -80,4 +80,4 @@ stateDiagram-v2
 - Gold calls gm_SubmitCrimeReport where GoldTL and GoldDETL call gm_TryRecordCrime.
 - The command queue is flushed whenever more than 64 commands are queued (lines 78 and 114).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
-- Which faith is Catholic and which Protestant was not established here.
+- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges.c:32-38). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (cm_ParseChurchDebugArgument.c:30-49).

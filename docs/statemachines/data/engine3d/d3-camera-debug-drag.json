@@ -1,11 +1,11 @@
 {
   "id": "d3-camera-debug-drag",
-  "title": "Middle button drag latch of d3_UpdateMouseDragCamera",
+  "title": "Right button drag latch of d3_UpdateMouseDragCamera",
   "level": 4,
   "parent": "d3-camera-controller",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the middle button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.",
+  "summary": "d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the right button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.",
   "sources": [
     {
       "function": "d3_UpdateMouseDragCamera",
@@ -17,11 +17,11 @@
   ],
   "variables": [
     {
-      "name": "middle",
+      "name": "right_drag",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "io_MiddleButtonHeld."
+      "doc": "io_MiddleButtonHeld (0x14ce8e8), the right button drag latch."
     },
     {
       "name": "ret",
@@ -44,13 +44,13 @@
       "id": "released",
       "label": "Not dragging",
       "value": "0",
-      "doc": "The middle button is up. The camera is not touched."
+      "doc": "The right button is up. The camera is not touched."
     },
     {
       "id": "dragging",
       "label": "Dragging",
       "value": "1",
-      "doc": "The middle button is held. Mouse movement moves the camera; with the left button it uses the second motion."
+      "doc": "The right button is held. Mouse movement moves the camera; with the left button it uses the second motion."
     }
   ],
   "transitions": [
@@ -58,18 +58,18 @@
       "from": "released",
       "to": "dragging",
       "event": "frame",
-      "guard": "middle",
+      "guard": "right_drag",
       "actions": [
         "ret = 1"
       ],
-      "doc": "The middle button was pressed: the latch is set so the start position is taken only once.",
+      "doc": "The right button was pressed: the latch is set so the start position is taken only once.",
       "src": "0x0052b262"
     },
     {
       "from": "dragging",
       "to": "released",
       "event": "frame",
-      "guard": "!middle",
+      "guard": "!right_drag",
       "actions": [
         "ret = 0"
       ],
@@ -94,13 +94,14 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "The middle button is up, so the camera stays where it is.",
+      "doc": "The right button is up, so the camera stays where it is.",
       "src": "0x0052b230"
     }
   ],
   "notes": [
     "C status SIZE_MISMATCH; only a GOLDTL address is listed. Read from bytes: the latch 0x00774740 set at 0x0052b262 and cleared at 0x0052b3ee.",
-    "Unverified remainder: the two motion branches (left held with Tab, and middle only, C lines 44 to 150) including the save of the pose to the player entity were read from the C text only.",
-    "Its relation to d3-camera-mouse-drag is open: both read the middle button, and no call site of this function was found, so it may be an older variant kept in the binary."
+    "Unverified remainder: the two motion branches (left held with Tab, and right only, C lines 44 to 150) including the save of the pose to the player entity were read from the C text only.",
+    "Its relation to d3-camera-mouse-drag is open: both read the right button, and no call site of this function was found, so it may be an older variant kept in the binary.",
+    "The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only."
   ]
 }

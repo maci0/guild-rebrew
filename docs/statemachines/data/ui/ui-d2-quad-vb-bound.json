@@ -1,0 +1,106 @@
+{
+  "id": "ui-d2-quad-vb-bound",
+  "title": "2D quad vertex buffer binding",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "d2_QuadVertexBufferBound remembers whether the 2D quad vertex buffer and its vertex format (0x144) are set on the Direct3D device, so the 2D quad drawing calls set them only once per batch. d2_ResetQuadDeviceState unbinds the stream and texture when a batch ends or the draw state is reset.",
+  "stateVar": "d2_QuadVertexBufferBound",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c",
+      "function": "d2_BindQuadVertexBuffer",
+      "module": "GOLDTL",
+      "va": "0x0047c4e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ResetQuadDeviceState.c",
+      "function": "d2_ResetQuadDeviceState",
+      "module": "GOLDTL",
+      "va": "0x0047c520",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bound",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 while stream 0 points at tp_d2_QuadVertexBuffer (stride 0x1c) and the vertex shader is FVF 0x144."
+    }
+  ],
+  "events": [
+    {
+      "id": "bind",
+      "label": "d2_BindQuadVertexBuffer()",
+      "doc": "A 2D quad is about to be drawn (d2_DrawSurfaceQuad, d2_DrawTexturedQuad, d2_FlushQueuedQuads)."
+    },
+    {
+      "id": "reset",
+      "label": "d2_ResetQuadDeviceState()",
+      "doc": "The queued quads were flushed or d2_ResetDrawState runs, so the device is handed back to the 3D renderer."
+    }
+  ],
+  "initial": "unbound",
+  "states": [
+    {
+      "id": "unbound",
+      "label": "0 unbound",
+      "value": "0",
+      "doc": "The device does not hold the 2D quad buffer."
+    },
+    {
+      "id": "bound",
+      "label": "1 bound",
+      "value": "1",
+      "entry": [
+        "bound = 1"
+      ],
+      "doc": "The 2D quad buffer and format are set on the device; further quads draw without setting them again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unbound",
+      "to": "bound",
+      "event": "bind",
+      "calls": [
+        "IDirect3DDevice8::SetStreamSource",
+        "IDirect3DDevice8::SetVertexShader"
+      ],
+      "src": "d2_BindQuadVertexBuffer.c:21",
+      "doc": "The first 2D quad of a batch binds the buffer and the vertex format."
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "bind",
+      "src": "d2_BindQuadVertexBuffer.c:14",
+      "doc": "Already bound, nothing is sent to the device."
+    },
+    {
+      "from": "bound",
+      "to": "unbound",
+      "event": "reset",
+      "actions": [
+        "bound = 0"
+      ],
+      "calls": [
+        "IDirect3DDevice8::SetStreamSource",
+        "IDirect3DDevice8::SetTexture"
+      ],
+      "src": "d2_ResetQuadDeviceState.c:21",
+      "doc": "Stream 0 and texture stage 0 are cleared so the 3D renderer starts from a clean device."
+    },
+    {
+      "from": "unbound",
+      "to": "unbound",
+      "event": "reset",
+      "src": "d2_ResetQuadDeviceState.c:13",
+      "doc": "Nothing is bound, nothing to clear."
+    }
+  ]
+}

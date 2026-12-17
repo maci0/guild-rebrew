@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Speed index 0 | `0` | normal | Slowest game speed. |  |
-| Speed index 1 | `1` | normal | Slow game speed. |  |
+| Speed index 0 | `0` | normal | Slowest game speed, 1155 ms per simulation tick. |  |
+| Speed index 1 | `1` | normal | Slow game speed, 937 ms per simulation tick. |  |
 | Speed index 2 | `2` | initial | Normal game speed, the value at program start (770 ms per simulation tick). |  |
-| Speed index 3 | `3` | normal | Fast game speed. |  |
-| Speed index 4 | `4` | normal | Fastest game speed. |  |
+| Speed index 3 | `3` | normal | Fast game speed, 577 ms per simulation tick. |  |
+| Speed index 4 | `4` | normal | Fastest game speed, 385 ms per simulation tick. |  |
 
 ## Transitions
 
@@ -92,6 +92,6 @@ stateDiagram-v2
 ## Notes
 
 - Initial values: cm_GameSpeedIndex = 2 and cm_SimulationTickIntervalMs = 770 (command.c:1812-1814).
-- The interval comes from cm_GameSpeedTickMs[index]. The table contents were not read.
+- The interval comes from cm_GameSpeedTickMs[index] = {1155, 937, 770, 577, 385} ms, read from the binaries (GOLDTL 0x664ea8, used at 0x004c98a7; SERVER 0x10025718) and equal to game_float_constants.c:31.
 - cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (cm_client_request_packets.c:79-85). The index only changes when message 0x12 executes (command.c:5596-5602 on the server, GOLDTL 0x004c989a on the client).
 - The transitions show the request and its effect as one step.

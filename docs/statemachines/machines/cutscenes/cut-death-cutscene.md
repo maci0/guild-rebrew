@@ -86,7 +86,7 @@ stateDiagram-v2
 | 10 | Bell tolls | automatic | `heir` | Family tree | There is an heir and no way back. |  | `gm_CountChildren` `d2_RunStammbaumDialog` | `0x004e2e5e` |
 | 11 | Bell tolls | automatic | `second_chance` | Scene ends | Without an heir the second chance is used without asking. | `alive = 1`<br>`second_chance = 0` | `d2_ShowMessageBox` `cm_RequestChangeAttribute` `cm_RequestChangeBits` | `0x004e2f02` |
 | 12 | Bell tolls | automatic | `single` | Game over | Nobody is left to carry on the name. | `game_over = 1` | `d2_ShowMessageBox` `main_ExitToFrameHandler` | `0x004e2fb0` |
-| 13 | Bell tolls | automatic |  | Scene ends | In a network game the property of the dead family is dissolved and the others play on. | `game_over = 1` | `gm_LiquidateEntityAssets` `d2_ShowMessageBox` | `0x004e2fc5` |
+| 13 | Bell tolls | automatic |  | Scene ends | In a network game the property of the dead family goes to the city and the player starts over with the same character, restored to full health, while the session goes on. | `game_over = 1` | `gm_LiquidateEntityAssets` `d2_ShowMessageBox` | `0x004e2fc5` |
 | 14 | Second chance? | step |  | Answer | The player has answered. |  |  | `0x004e2e32` |
 | 15 | Answer | automatic | `accepts` | Scene ends | The dead person returns with full health. This works only once. | `alive = 1`<br>`second_chance = 0` | `cm_RequestChangeAttribute` `cm_RequestChangeBits` | `0x004e2ea5` |
 | 16 | Answer | automatic |  | Family tree | The player lets the dead rest. |  | `d2_RunStammbaumDialog` | `0x004e2e34` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `heir` | input | bool | 1 |  | The dead person has at least one child on record. |
-| `second_chance` | input | bool | 0 |  | Bit 1 of the entity flags is set and bit 2 is not: a return to life is prepared and has not been used. |
+| `second_chance` | input | bool | 0 |  | Bit value 1 of the entity flags (+0x1cc) is set and bit value 2 is not: the dynasty paid the Pakt mit dem Tod demand and has not used it yet. |
 | `accepts` | input | bool | 1 |  | The player answers yes when asked whether to use the second chance. He is only asked when there is an heir. |
 | `single` | input | bool | 1 |  | Single player game. |
 | `alive` | output | bool | 0 |  | The person lives again with full health. |
@@ -121,6 +121,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Calls and branches of the native code agree with the C body. Register moves and constants were not compared one by one.
-- What gives a character the second chance (entity flag bit 1) was not traced.
-- Whether the network player leaves the session after the liquidation is decided elsewhere and was not read.
+- Calls and branches of the native code agree with the C body. The constants were also compared and agree: time thresholds 8 to 0x14 (0x004e2b9d), loop flags 0x702c6, waits 0xbb8, 0x2af8 and 0x2cec, the six _TOD_HS sound slots and delays, the fog ramp of 0x339 ticks with factor 1/825 (0x664f28), text ids 0x40fb, 0x40fc, 0x40f5, 0x1ab3 and 0x1ab4, the field offsets 0x1c, 0x24 and 0x1cc, health 100 (0x004e2ea1, 0x004e2f4c) and the Stammbaum dialog argument 0xa.
+- The second chance is the Pakt mit dem Tod (pact with death): he_AcceptDeathPactPayment (he_AcceptDeathPactPayment.c:39, RELOC in GOLDTL 0x00579390) sets bit value 1 of the entity flags at +0x1cc when a character pays the demand of the graveyard character, through the prompt of a human player (he_HandleDeathPactPrompt) or the coin flip of an AI character (he_RunDeathPact.c:153). This cutscene sets bit value 2 when the pact is used, so it works once.
+- In a network game the player does not leave the session. After gm_LiquidateEntityAssets (GOLDTL 0x00509fc0, SIZE_MISMATCH; its native calls were listed and contain only command requests, no network or lobby call) the cutscene ends normally at 0x004e2fdc and the game goes on. With reset flag 1 that function hands buildings and treasury to the city, gives the character a fixed sum (0x5dc units through gm_ConvertUnitsToAmount) and resets his health to 100 and his other attributes, so the player continues with the same character. Only the single player branch sets main_ExitGameLoopFlag and leaves through main_ExitToFrameHandler(main_RunGameLoop).

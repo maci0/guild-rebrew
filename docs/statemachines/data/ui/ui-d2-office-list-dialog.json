@@ -111,12 +111,12 @@
     {
       "id": "hold-on-row",
       "label": "Flag 0x14ce8e8 held on a row",
-      "doc": "The player holds a button down on a person card to inspect that person. The C source names the flag io_MiddleButtonHeld. d2_CurrentElementId equals the row's h2 handle."
+      "doc": "The player holds the right mouse button on a person card (longer than 0x0f timer ticks or dragged) to inspect that person. The C source names the flag io_MiddleButtonHeld, but it is the right button hold flag. d2_CurrentElementId equals the row's h2 handle."
     },
     {
       "id": "release",
       "label": "Flag 0x14ce8e8 clear",
-      "doc": "The player lets go of the button that was held on a person card."
+      "doc": "The player lets go of the right button that was held on a person card."
     },
     {
       "id": "click-row",
@@ -402,7 +402,7 @@
     "GOLDTL 0x005cadc0 and GOLDDETL 0x005ac850 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing. The C body shows the same branches.",
     "In list mode a click is only handled while flag 0x14ce8e8 is clear. In detail mode it is only handled while the flag is held, because a clear flag leaves detail mode first (0x005cb302).",
     "A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.",
-    "The meaning of 0x14ce8e8 is taken from the C name io_MiddleButtonHeld and was not checked against the input code.",
+    "0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. io_PopQueuedInputState (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by io_ClearInputState and io_UpdateMouseClickState, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.",
     "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set."
   ]
 }

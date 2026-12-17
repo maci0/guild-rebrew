@@ -22,15 +22,15 @@
       "type": "int",
       "init": 1,
       "values": {
-        "4": "object protection decays",
-        "16": "object protection decays",
-        "19": "object protection decays",
-        "5": "owner credit top up",
-        "11": "city service building",
-        "12": "city service building",
-        "13": "city service building",
-        "29": "graveyard",
-        "30": "rented workshop"
+        "4": "thieves (Thieves' Guild, Hide-Out, Smugglers' Hole): object protection decays",
+        "16": "Robber Baron's Fortress: object protection decays",
+        "19": "town watch (Guard House, Town Watch, Garrison): object protection decays",
+        "5": "banks (Money Lender, Money Exchange, Banking House): owner credit top up",
+        "11": "Woodland Area: city service building",
+        "12": "Quarry: city service building",
+        "13": "Mine: city service building",
+        "29": "graveyard (Graveyard, God's Acre, Churchyard)",
+        "30": "residence (Country Seat, Castle, Magnificent Palace): pays its workshop owner"
       },
       "min": 0,
       "max": 40,
@@ -57,8 +57,8 @@
       "init": 2,
       "values": {
         "0": "none assigned",
-        "1": "assigned, flag 1 of +0x1b4 clear",
-        "2": "assigned and flagged"
+        "1": "assigned, bit 0 of +0x1b4 clear (master stays out of the business)",
+        "2": "assigned and bit 0 set (master runs the business, see character-script-flag)"
       },
       "min": 0,
       "max": 2,
@@ -153,7 +153,7 @@
       "init": 0,
       "min": 0,
       "max": 1000000,
-      "doc": "Money in the cash objects 0xe8 and 0xf0 of the building."
+      "doc": "Money in the cash objects 0xe8 (Donation Box) and 0xf0 (Chancel) of the building."
     },
     {
       "name": "mood",
@@ -264,9 +264,9 @@
     },
     {
       "id": "business-kind",
-      "label": "Rented workshop or own staff?",
+      "label": "Residence or own staff?",
       "kind": "choice",
-      "doc": "A rented workshop (category 0x1e) settles with its workshop owner, all others pay workers."
+      "doc": "A residence (category 0x1e: Country Seat, Castle, Magnificent Palace) settles with the person ahm_GetWorkshopOwner returns, all others pay workers."
     },
     {
       "id": "staff",
@@ -378,7 +378,7 @@
         "gm_FindBuildingOwner",
         "cm_RequestChangeAttribute"
       ],
-      "doc": "The manager of a city service building has flag 1 of +0x1b4 set again. The meaning of the flag is not established.",
+      "doc": "The manager of a city service building gets bit 0 of +0x1b4 set again, so the city building is always run by its master (see character-script-flag).",
       "src": "0x005424f7"
     },
     {
@@ -487,7 +487,7 @@
         "ahm_CalcWorkshopOutputScore",
         "cm_RequestTransferCurrencyNoKill"
       ],
-      "doc": "The holder of a rented workshop pays the workshop owner according to its output.",
+      "doc": "The residence pays the person ahm_GetWorkshopOwner returns an amount from ahm_CalcWorkshopOutputScore. ui-d2-alchemy-order hires an alchemist for the same building class.",
       "src": "0x005428e9"
     },
     {
@@ -585,7 +585,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "cm_RequestChangeAttribute"
       ],
-      "doc": "A person in the third slot group is paid the same way, but his mood does not change.",
+      "doc": "A person of the third slot group (works here but holds neither of the building type's two worker roles) is paid the same way, but his mood does not change.",
       "src": "0x00542edc"
     },
     {
@@ -646,6 +646,6 @@
     "Quirk in native and C: the quit test is -rand(74) < relation, so the chance to quit or steal falls as the relation gets worse and is zero at -73 or below.",
     "An ownerless building of the city can get both steps of the ownership test; the machine shows the stronger one.",
     "Workers of kind 0x14 in the first two slot groups are not paid, but their wage is still stored at +0x19c and their mood still changes.",
-    "The meaning of the third slot group and of the roles at +0x165 is not established. The command queue is stepped with a 20 ms pause whenever more than 32 commands have piled up."
+    "gm_CollectBuildingObjectSlots (GoldTL 0x00505d00, RELOC) sorts the persons whose workplace +0x16c is the building by role byte +0x165: the first slot group holds the role named at prototype byte +0x22f, the second the role at +0x230, a person whose profession +0x164 matches prototype byte +0x223 or +0x224 is the master (special slot), and everyone else lands in the third group (gm_CollectBuildingObjectSlots.c:57-75). The role values are jobs (name text 0x20d + job, read from the game's text data); the skilled roles are 1 Journeyman Thief, 2 Apprentice Thief, 0xf Companion, 0x10 Apprentice Robber, 0x13 Mercenary and 0x14 Town Bailiff, the workers of the thieves, Robber Baron's Fortress and town watch buildings. Building class names are from A_Geb.dat (first byte, name text type * 14 + 0x48e). The command queue is stepped with a 20 ms pause whenever more than 32 commands have piled up."
   ]
 }

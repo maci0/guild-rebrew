@@ -108,7 +108,7 @@ stateDiagram-v2
 | `click-load-game` | Click Load Game (slot 1) | The player wants to continue a saved game. |
 | `click-tutorial` | Click Tutorial (slot 2) | The player wants to play a tutorial. |
 | `click-network` | Click Network (slot 3) | The player wants to host or join a network game. |
-| `click-game-options` | Click Game Options (slot 4) | The player opens the game options. |
+| `click-game-options` | Click Game Options (slot 4) | The player opens the game options. In save tool mode the Create Save with INI button lies on top of this one and takes the clicks. |
 | `click-graphics-options` | Click Graphics Options (slot 5) | The player opens the graphics options. |
 | `click-sound-options` | Click Sound Options (slot 6) | The player opens the sound options. |
 | `click-credits` | Click Credits (slot 7) | The player wants to see the credits. |
@@ -147,5 +147,5 @@ stateDiagram-v2
 
 - The teardown test reads main_MenuMusicTrack, not the local roll. With music disabled the global keeps whatever value it had before the call. The model treats it as 0 in that case.
 - The click tests run in a fixed if/else order: New Game, Tutorial, Create Save with INI, Create Save for Network, Load Game, Network, Graphics Options, Sound Options, Game Options, Quit, Check Textfile, Credits. Button ids that were not created stay -1 and never match because the dispatch requires d2_CurrentElementId != -1.
-- In save tool mode the Game Options button (slot 4) is still created first and the Create Save with INI button is added on the same slot. The radio group then lists New Game, Load Game, Tutorial, Network, Game Options, both Create Save buttons, Credits and Quit, so Check Textfile is clickable but not in the group. How the two buttons on slot 4 overlap on screen depends on d2_AddMainMenuButton, which was not read here.
+- In save tool mode the Game Options button (slot 4) is still created first and the Create Save with INI button is added on the same slot. The radio group then lists New Game, Load Game, Tutorial, Network, Game Options, both Create Save buttons, Credits and Quit, so Check Textfile is clickable but not in the group. d2_AddMainMenuButton (GOLDTL 0x0053a3a0, RELOC) places slot n at x 0x20, y n * 0x2b + 10 with resource 0xbf and width 0x12c, so the two slot 4 buttons occupy exactly the same rectangle. The later Create Save with INI button is on top: d2_AddWindowTextButton (0x00468df0) allocates through d2_AllocateElement (above the highest used z-order entry) and d2_AddWindowChild then calls d2_InsertControlAfterWindow (0x00465efb), which places it right after the window's last child in d2_ZOrderStack. d2_RenderAllElements draws the stack from index 0 upward and d2_HitTestGui tests it from 0x2ff downward, so Create Save with INI hides Game Options and takes the clicks on that rectangle.
 - Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). The function exists in GOLDTL (0x0053a400) and GOLDDETL (0x00521c00) only.

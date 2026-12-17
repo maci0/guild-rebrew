@@ -24,7 +24,15 @@
       "init": 1,
       "min": 0,
       "max": 5,
-      "doc": "rec->f_4 of the slot from gm_FindOrCreateEntitySlot."
+      "doc": "rec->f_4 of the slot from gm_FindOrCreateEntitySlot: the combat order the player gave this fighter. A new slot starts at 0.",
+      "values": {
+        "0": "0 no order",
+        "1": "1 move to map cell",
+        "2": "2 attack target",
+        "3": "3 escape",
+        "4": "4 conquer object",
+        "7": "7 guard"
+      }
     },
     {
       "name": "haveSlot",
@@ -57,27 +65,27 @@
     },
     {
       "id": "s1",
-      "label": "1: banner 0x1174",
+      "label": "1 Moving",
       "value": "1",
-      "doc": "Combat slot state 1. The banner shows text 0x1174 with the fighter's weapon and name; the wording of that text was not read."
+      "doc": "The fighter has a move order to a clicked map cell. The banner shows text 0x1174 with the fighter's weapon and name, '... advances.' (key _K_C2C_INFOZEILE_GEHEN in the game's text data)."
     },
     {
       "id": "s2",
-      "label": "2: banner 0x1177 with opponent",
+      "label": "2 Attacking",
       "value": "2",
-      "doc": "Combat slot state 2: the fighter has an opponent. The banner names both fighters and their weapons and the opponent model is tinted red."
+      "doc": "Combat slot state 2: the fighter has an opponent. The banner names both fighters and their weapons (text 0x1177, '... attacks ...!') and the opponent model is tinted red."
     },
     {
       "id": "s3",
-      "label": "3: banner 0x1175",
+      "label": "3 Escaping",
       "value": "3",
-      "doc": "Combat slot state 3. The banner shows text 0x1175; its wording was not read."
+      "doc": "The fighter has an escape order. The banner shows text 0x1175, '... escapes!' (key _K_C2C_INFOZEILE_FLUCHT)."
     },
     {
       "id": "s4",
-      "label": "4: banner 0x117c",
+      "label": "4 Conquering",
       "value": "4",
-      "doc": "Combat slot state 4. The banner shows text 0x117c; its wording was not read."
+      "doc": "The fighter has an order to take a conquer object (scene object sp_CONQUER). The banner shows text 0x117c, '... leads a battle of conquest!' (key _K_C2C_INFOZEILE_EINGANGSFELD_EROBERN)."
     },
     {
       "id": "none",
@@ -163,6 +171,6 @@
     }
   ],
   "notes": [
-    "This function only reads the combat slot state; the writers are not covered by this machine. The meaning of values 1 to 4 was not derived here beyond the texts they select."
+    "This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder.c:95 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder.c:74 to 111 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder.c:48 (escape), 4 from cut_AssignConquerTarget.c:44 (conquer object), 7 from cut_AssignGuardOrder.c:45 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0."
   ]
 }

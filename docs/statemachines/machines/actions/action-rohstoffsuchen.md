@@ -84,7 +84,7 @@ stateDiagram-v2
 | `closed` | input | bool | 0 |  | The current hour is at or after gm_BuildingCloseHours[season] or before gm_BuildingOpenHours[season] (float tables at 0x696550 and 0x696540). |
 | `record_valid` | input | bool | 1 |  | house (+0x08) is not 0xffff and owner (+0x0c) is not -1. |
 | `workers` | input | int | 2 | 0..4 | Actor ids at +0x8c that still resolve during the run call. |
-| `idle_workers` | input | int | 0 | 0..4 | Resolved actors with role 0x1b or 0x1c whose +0x1b4 bit 0 is set. They do not add yield. |
+| `idle_workers` | input | int | 0 | 0..4 | Resolved actors with role 0x1b or 0x1c whose +0x1b4 bit 0 is set. They do not add yield (see character-script-flag). |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. |
 | `store_found` | input | bool | 1 |  | gm_QueryEntities(building list, 2, 6, 0, 0x2a) found the store object. |
 | `elapsed` | input | int | 5 | 0..120 | gm_GetElapsedMinutes since the last update time at +0xb8. |
@@ -107,6 +107,6 @@ stateDiagram-v2
 
 - he_RunRohstoffsuchen is SIZE_MISMATCH in GOLDTL and GOLDDETL (0x0055f600), so the run transitions were read from the GOLDTL disassembly. Its control flow agrees with the C body.
 - The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).
-- The return value of gm_eval_SlotVoll is used as the delivered amount. The simulator assumes it equals the yield when the store has room; a partial amount was not checked.
+- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:175-185). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
 - The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.
 - The run handler has no ADDRESS annotation for GOLD and functions.tsv lists none.

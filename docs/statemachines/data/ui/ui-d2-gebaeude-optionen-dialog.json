@@ -675,8 +675,5 @@
     "The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.",
     "The scan listed this file for a state write; no persistent dialog state exists besides the rebuilt handle set.",
     "Loop flags 0x657c7. Tutorial input 0x10 is dispatched on open and close for an own building."
-  ],
-  "findings": [
-    "Difference to the C body: the C tests gm_ClientModeFlags >= 0, the native code tests the sign of its low byte (0x005c4566, 0x005c456e)."
   ]
 }

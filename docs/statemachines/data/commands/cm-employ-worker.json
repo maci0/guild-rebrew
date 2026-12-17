@@ -142,7 +142,7 @@
     {
       "id": "attached",
       "label": "Worker attached, status 1",
-      "doc": "The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4."
+      "doc": "The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4 (the stored Meisterbrief settings, bit 0 of which is character-script-flag)."
     },
     {
       "id": "failed-create",

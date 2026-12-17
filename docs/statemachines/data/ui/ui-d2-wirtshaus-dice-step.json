@@ -181,6 +181,6 @@
   "notes": [
     "The redraw interval starts at 2 ticks and is multiplied by 1.5 after every redraw.",
     "The wait loops call main_RunFrameLoop(0, 0x777c7) with no handler, so this is not a dialog of its own; it runs inside the dice game dialog.",
-    "Modes 3 and 4 differ only in the text id (0x1885, 0x1886). What each text says was not looked up."
+    "Modes 3 and 4 differ only in the text id. In Text_M08_Wirtshaus_Wuerfelspiel.res, 0x1885 (_WS_GAME_EVT_ENOUGH) is \"%s raises the stake by %T and grins...\" and 0x1886 (_WS_GAME_EVT_RETREAT) is \"%s gives up with a shake of the head...\", so mode 3 shows the named player raising the stake without throwing and mode 4 the named player giving up. Modes 1 and 2 use 0x1883 (_WS_GAME_EVT_FIRST, \"%s throws...\") and 0x1884 (_WS_GAME_EVT_PLAY_AND_PAY, raises the stake and throws)."
   ]
 }

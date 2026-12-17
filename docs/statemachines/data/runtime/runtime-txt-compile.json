@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "sequence",
-  "summary": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). Every failure shows a message box and ends the function.",
+  "summary": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.",
   "sources": [
     {
       "function": "txt_OpenText",
@@ -40,7 +40,8 @@
         "6": "too many text entries",
         "7": "text bank allocation",
         "8": ".res file write",
-        "9": "header file write"
+        "9": "header file write",
+        "10": "string longer than 0xfff bytes"
       },
       "doc": "Which step fails in this run."
     },
@@ -189,7 +190,7 @@
     },
     {
       "from": "definition",
-      "to": "failed",
+      "to": "sources",
       "guard": "fail_at == 3",
       "actions": [
         "box = 3"
@@ -197,8 +198,8 @@
       "calls": [
         "MessageBoxA"
       ],
-      "doc": "The definition file holds more #define lines than the fixed table takes.",
-      "src": "0x0042c468"
+      "doc": "The definition file holds more than 0x60 #define lines. The box is shown after the line was already stored, and the scan goes on (0x0042c479); the run does not end here.",
+      "src": "0x0042c473"
     },
     {
       "from": "definition",
@@ -232,7 +233,7 @@
         "sprintf",
         "MessageBoxA"
       ],
-      "doc": "A text file breaks the syntax: a plain syntax error, a line that is too long, an unbalanced comment, a missing ';', too many labels (\"Zuviele Label! Zeile:%i\") or a string that is too long. The box names file and line.",
+      "doc": "A text line ends without ';' (0x0042d177) or a text has too many labels (\"Zuviele Label! Zeile:%i\", 0x0042d1d7). The box names file and line. Other syntax boxes (plain syntax error, line too long, missing /* or */) are shown with the caption \"Error in textfile\" and parsing continues with the next line.",
       "src": "0x0042d160"
     },
     {
@@ -319,13 +320,20 @@
       ],
       "doc": "The label count is stored (0x0042d53c) and the ready flag set to 1 (0x0042d548).",
       "src": "0x0042d548"
+    },
+    {
+      "from": "sources",
+      "to": "failed",
+      "guard": "fail_at == 10",
+      "doc": "A text grows past 0xfff bytes. The message \"String too long in file %s in line %i\" is only formatted, no box is shown; the text buffer is freed and the function returns 0.",
+      "src": "0x0042d247"
     }
   ],
   "notes": [
     "txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.",
     "Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.",
-    "The message boxes use MessageBoxA with style 0x30 and the caption \"Error\", \"Error in textfile\" or \"txt_OpenText\". The return value on failure was not traced for each path.",
+    "The message boxes use MessageBoxA with style 0x30 and the caption \"Error\", \"Error in textfile\", \"txt_OpenText\" or \"txt_openText\". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three \"String too long\" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (lines 242, 264, 356, 362, 374, 379) and native code agree that the define limit and several syntax boxes do not end the run.",
     "The output directory strings are \"%s\\resources\\textbin_%s\\\" and \"\\project\\DieGilde\\gfx\\textbin\\\" (0x0042c130, 0x0042c15a).",
-    "GOLD: the same compiler is txt_CompileTextResources at 0x0042cbc0 (SIZE_MISMATCH). It was not compared instruction by instruction with the GOLDTL function. GOLDDETL has txt_OpenText at 0x00425eb0."
+    "GOLD txt_CompileTextResources (0x0042cbc0, SIZE_MISMATCH) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff."
   ]
 }

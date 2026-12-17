@@ -107,6 +107,6 @@
   ],
   "notes": [
     "C status NEAR_MATCHING; only a GOLDTL address is listed. The request test at 0x004172f1, its clear at 0x00417305, the alive bit set at 0x0041741a and the clear at 0x00417509 were read from bytes. The eight random draws (calls to 0x0064d3f8) feed the seed values.",
-    "The function returns 1 on every path. The name says lens flare, but the behaviour is a bouncing spark burst; which effect uses it was not traced."
+    "The function returns 1 on every path, so it never ends its effect itself. Its only installer is d3_CreateLensFlareEmitter (GOLDTL 0x004177d0, RELOC; pointer pushed at 0x004177f7), which creates the particle system \"Ref-Map-Linse\" (Linse, lens) at position (-37, 35, 0). That creator has no call reference and no stored pointer in the GOLDTL image, so the effect is never created in the shipped game."
   ]
 }

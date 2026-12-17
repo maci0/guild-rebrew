@@ -45,9 +45,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Retire expired rulers | step | `!hold` | 1 Spawn historical office holders | Rulers whose term has run out are retired. The next step follows two hours later. |  | `amt_RetireExpiredRulers` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices.c:24` |
 | 1 | 1 Spawn historical office holders | step | `!hold` | 2 Nominate candidates | Historical office holders enter the game. The next step follows two hours later. |  | `amt_SpawnHistoricalOfficeHolders` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices.c:29` |
-| 2 | 2 Nominate candidates | step | `!hold` | 3 Vacate special office | Due time set with sim_SetSyncParams(0x16, 0, 0). |  | `amt_NominateSpecialOfficeCandidates` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:34` |
-| 3 | 3 Vacate special office | step | `!hold` | 4 Assign special offices | Due time set with sim_SetSyncParams(6, 5, 0), then the first field of the due time is incremented. |  | `amt_VacateSpecialOffice` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:40` |
-| 4 | 4 Assign special offices | step | `!hold` | 0 Retire expired rulers | Due time set with sim_SetSyncParams(0xa, 0, 0). |  | `amt_AssignSpecialOffices` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:45` |
+| 2 | 2 Nominate candidates | step | `!hold` | 3 Vacate special office | Special office candidates are nominated. sim_SetSyncParams(0x16, 0, 0) sets the due time to 22:00 of the same day. |  | `amt_NominateSpecialOfficeCandidates` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:34` |
+| 3 | 3 Vacate special office | step | `!hold` | 4 Assign special offices | The special office is vacated. sim_SetSyncParams(6, 5, 0) and the day increment set the due time to 06:05 of the next day. |  | `amt_VacateSpecialOffice` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:40` |
+| 4 | 4 Assign special offices | step | `!hold` | 0 Retire expired rulers | Special offices are assigned. sim_SetSyncParams(0xa, 0, 0) sets the due time to 10:00 of the same day, where the cycle starts again. |  | `amt_AssignSpecialOffices` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:45` |
 
 ## Events
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 ## Notes
 
 - The handler has no cancel case and never frees the record.
-- The create handler he_InitSpecialOffices is not covered by this machine. The meaning of the sim_SetSyncParams arguments (probably hour and minute of day) was not traced.
+- sim_SetSyncParams(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created after 10:00 gets the due time 10:00:00 of the next day and action_state 0; an earlier one keeps the request time.

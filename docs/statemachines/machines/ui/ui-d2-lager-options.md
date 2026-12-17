@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `ownerBlocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) != 0. |
+| `ownerBlocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) != 0: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `haveStorage` | input | bool | 1 |  | A storage object (type 0x2a or 0x116) was found for the building. |
 | `axis` | input | int | 1 | 0 = cancelled, 1 = first axis, 2 = second axis | Result of d2_RunRoomSlotDialog. |
 | `money8000` | input | bool | 1 |  | gm_CheckEntityStock(player, 8000, town) != 0. |

@@ -428,8 +428,5 @@
   "notes": [
     "After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.",
     "The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story."
-  ],
-  "findings": [
-    "cut_RunTurnRound.c:235 advances the pointer to the done flag by one int per participant, while the native loop around 0x004e585b advances it by a whole 0x35c byte answer slot, so the C tests the wrong field from the second participant on."
   ]
 }

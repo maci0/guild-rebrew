@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2: this peer drives the action. Peers without the bit only free the record."
+      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Peers without the bit only free the record."
     },
     {
       "name": "actor_found",
@@ -282,7 +282,6 @@
     "In mode 0 the follow-up message for a player actor (text 0x1d5c) is posted to the target's entity id, as written in he_RunDuellChallenge.c:98.",
     "cm_RequestModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn.c adds 4 plus a personal bonus each round), not the life of the character; the word Health in its name is wrong.",
     "Create handler registered for action kind 0x45; the per-step handler is he_RunDuellChallenge, which owns the states after this decision.",
-    "Both armed outcomes set bit 0x100 on the first entity and bit 0x200 on the second (lines 94 and 95). The state value 2 is written directly at line 43, not sent with cm_SendSetHE.",
-    "The meaning of flags & 2 is not established in this file. The values of f_b4 come from amt_SendAction0x45, see the parent machine."
+    "Both armed outcomes set bit 0x100 on the first entity and bit 0x200 on the second (lines 94 and 95). The state value 2 is written directly at line 43, not sent with cm_SendSetHE."
   ]
 }

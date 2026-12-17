@@ -542,8 +542,5 @@
     "The test at 0x543bd1 uses mask 0x41, which already contains bit 0x40, so the separate bit 0x40 branch at 0x543cc0 cannot be reached.",
     "Which menu choice sets mode bit 0x08 is outside this slice. WinMain sets it in the auto start mode (value 9).",
     "gm_InitGameSession clears main_ExitGameLoopFlag and main_QuitAppFlag (gm_InitGameSession.c:43), which is why an ended session returns to the menu unless the pause menu sets main_QuitAppFlag again."
-  ],
-  "findings": [
-    "Native differs from the C source at the session end: the two termination message boxes (\"A player has left the game\" and \"A network error has occured\") are shown when mode bit 0x04 is set (test at 0x5446e9), not when it is clear."
   ]
 }
