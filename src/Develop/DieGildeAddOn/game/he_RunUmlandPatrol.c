@@ -197,12 +197,12 @@ void he_RunUmlandPatrol(char* obj)
 				return;
 			}
 			rec = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_d8);
-			if (!(rec != 0)) {
-				((HE_ACTION_RECORD*) obj)->f_d4 = *(int*) rec;
-				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
+			if (rec == 0) {
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, (obj));
 				return;
 			}
-			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, (obj));
+			((HE_ACTION_RECORD*) obj)->f_d4 = *(int*) rec;
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
 			return;
 		case 4:
 			gm_AddTime(time, 0, 5, 0);
