@@ -620,10 +620,10 @@ done_loop:
 					if ((*(D2_CONTROL_TL*) e2).clip_left > left) {
 						left = (*(D2_CONTROL_TL*) e2).clip_left;
 					}
-					if ((*(D2_CONTROL_TL*) e2).clip_top < top) {
+					if ((*(D2_CONTROL_TL*) e2).clip_top > top) {
 						top = (*(D2_CONTROL_TL*) e2).clip_top;
 					}
-					if ((*(D2_CONTROL_TL*) e2).clip_right > right) {
+					if ((*(D2_CONTROL_TL*) e2).clip_right < right) {
 						right = (*(D2_CONTROL_TL*) e2).clip_right;
 					}
 					if ((*(D2_CONTROL_TL*) e2).clip_bottom < bottom) {
@@ -653,7 +653,7 @@ done_loop:
 				}
 				if (((D2_CONTROL_TL*) ent)->flags_1d0 & 2) {
 					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent ||
-						!((D2_CONTROL_TL*) ent)->value_038) {
+						((D2_CONTROL_TL*) ent)->value_038) {
 						if (!((D2_CONTROL_TL*) ent)->disabled) {
 							if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
 								((D2_CONTROL_TL*) ent)->value_03c = 1;
@@ -741,7 +741,7 @@ done_loop:
 							0
 						);
 					}
-					goto draw_dimmed_progress_overlay;
+					goto draw_caption;
 				}
 				if (((D2_CONTROL_TL*) ent)->value_03c) {
 					d2_DrawHighlightSprite(
@@ -818,6 +818,7 @@ done_loop:
 						);
 					}
 				}
+			draw_caption:
 				if (ent[0x8c]) {
 					if (((D2_CONTROL_TL*) ent)->font) {
 						d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
