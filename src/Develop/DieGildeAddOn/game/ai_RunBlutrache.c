@@ -1,48 +1,62 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT*gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_ModifyHealth(int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int __ftol(void);
 void cm_RequestCopyEntityData(int, int, int, int);
-void he_ShowZigeunerGroupMessage(void *, int, int *);
+void he_ShowZigeunerGroupMessage(void*, int, int*);
 
 /* ADDRESS: GOLDTL 0x004ab7d0 */
 /* ADDRESS: GOLDDE 0x00499b10 */
-int ai_RunBlutrache(int actor, char *a2, char *a3)
+int ai_RunBlutrache(int actor_address, char* primary_request, char* additional_participants_request)
 {
-	int h;
-	ENTITY_SLOT* entity;
-	int participants[4];
-	int count;
+	int health_cost;
+	ENTITY_SLOT* target_entity;
+	int revenge_participants[4];
+	int participant_count;
 	int i;
-	int t;
+	int damage;
 
-	h = *(int *) (a2 + 0x10);
-	if (a3 == 0 || actor == 0)
+	health_cost = *(int*) (primary_request + 0x10);
+	if (additional_participants_request == 0 || actor_address == 0) {
 		return 0;
-	entity = gm_LookupEntityRecordById(*(int *) (a2 + 4));
-	if (entity == 0)
-		return 0;
-	participants[0] = (int) gm_LookupEntityRecordById(*(int *) (a2 + 0xc));
-	if (participants[0] == 0)
-		return 0;
-	count = 1;
-	participants[1] = (int) gm_LookupEntityRecordById(*(int *) (a2 + 8));
-	if (participants[1] == 0)
-		count = 2;
-	participants[count] = (int) gm_LookupEntityRecordById(*(int *) (a3 + 0xc));
-	if (participants[count] == 0)
-		count++;
-	participants[count] = (int) gm_LookupEntityRecordById(*(int *) (a3 + 8));
-	if (participants[count] == 0)
-		count++;
-	gm_ModifyHealth(*(int *) (actor + 4), -h);
-	cm_RequestChangeBits(*(int *) (actor + 4), 0x1cc, 4, 8, 0);
-	for (i = 0; i < count; i++) {
-		t = 0x32 - (int) (gm_CalcSkillDuelScore((char *) actor, (char *) participants[i], 4) * -50.0f);
-		cm_RequestCopyEntityData(entity->entity_index.u16, *(unsigned short *) participants[i], -t, 1);
 	}
-	he_ShowZigeunerGroupMessage(entity, count, participants);
+	target_entity = gm_LookupEntityRecordById(*(int*) (primary_request + 4));
+	if (target_entity == 0) {
+		return 0;
+	}
+	revenge_participants[0] = (int) gm_LookupEntityRecordById(*(int*) (primary_request + 0xc));
+	if (revenge_participants[0] == 0) {
+		return 0;
+	}
+	participant_count = 1;
+	revenge_participants[1] = (int) gm_LookupEntityRecordById(*(int*) (primary_request + 8));
+	if (revenge_participants[1] == 0) {
+		participant_count = 2;
+	}
+	revenge_participants[participant_count] =
+		(int) gm_LookupEntityRecordById(*(int*) (additional_participants_request + 0xc));
+	if (revenge_participants[participant_count] == 0) {
+		participant_count++;
+	}
+	revenge_participants[participant_count] =
+		(int) gm_LookupEntityRecordById(*(int*) (additional_participants_request + 8));
+	if (revenge_participants[participant_count] == 0) {
+		participant_count++;
+	}
+	gm_ModifyHealth(*(int*) (actor_address + 4), -health_cost);
+	cm_RequestChangeBits(*(int*) (actor_address + 4), 0x1cc, 4, 8, 0);
+	for (i = 0; i < participant_count; i++) {
+		damage =
+			0x32 - (int) (gm_CalcSkillDuelScore((char*) actor_address, (char*) revenge_participants[i], 4) * -50.0f);
+		cm_RequestCopyEntityData(
+			target_entity->entity_index.u16,
+			*(unsigned short*) revenge_participants[i],
+			-damage,
+			1
+		);
+	}
+	he_ShowZigeunerGroupMessage(target_entity, participant_count, revenge_participants);
 	return 0x44;
 }
