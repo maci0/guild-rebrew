@@ -92,12 +92,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunLawTargetSelectDialog` | native disassembly | RELOC | GOLDTL `0x005cff20` | [`d2_RunLawTargetSelectDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_RunLawTargetSelectDialog.c:282 passes the picked slot pointer (gm_EntitySlotTable + id * 0x21c) as the first callback argument, the same value it stores as the result, matching native GOLDTL 0x005d03dd..0x005d03f3.
-
 ## Notes
 
 - The slot pointer is stored at 0x005d03e4 before the callback test, so the function also returns the last picked slot when a callback is used and the dialog is later closed by a right click.
