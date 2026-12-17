@@ -2122,7 +2122,6 @@ d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _s_
 d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_ConfirmTextMsgBoxLock
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
 d2_quick_slots_gelage.c.obj : error LNK2001: unresolved external symbol _d2_InventoryItemButtons
-d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _d2_CreateGuiWindow
 d2_paintbox_drawing.c.obj : error LNK2001: unresolved external symbol _d2_ResourceOffset
 d2_CreateElementCore.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCount
 d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _d2_WindowMetricsView
@@ -2170,7 +2169,6 @@ d2_DrawCameraPanArrows.c.obj : error LNK2001: unresolved external symbol _flt_52
 d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _d2_SelectedEntityUiFlags
 d2_DrawCityCoatOfArms.c.obj : error LNK2001: unresolved external symbol _s_6a2e24
 d2_DrawCityCoatOfArms.c.obj : error LNK2001: unresolved external symbol _s_6a2e38
-d2_ShowCabinetSpyDialog.c.obj : error LNK2001: unresolved external symbol _d2_EqualizeWindowButtonWidths
 d2_DrawCityHistoryCharts.c.obj : error LNK2001: unresolved external symbol _d2_WindowVerticalMetricsView
 d2_DrawCityHistoryCharts.c.obj : error LNK2001: unresolved external symbol _d2_PlotRadius
 d2_DrawCursorAndCounters.c.obj : error LNK2001: unresolved external symbol _g_14a567c
@@ -2544,7 +2542,6 @@ d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_so
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_sp_STADTTURM
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_stadt_s
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_STADTAUSWAHL_s_INFO_0
-d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitScreenControls
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_NET
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _str_CTY
 d2_RunChooseHistoryDialog.c.obj : error LNK2001: unresolved external symbol _d2_HistoryMessageBoxForm
@@ -3046,7 +3043,6 @@ d2_StartZollkasseTargetSelect.c.obj : error LNK2001: unresolved external symbol 
 d2_StartZunftLevel2Action.c.obj : error LNK2001: unresolved external symbol _g_7d4190
 d2_StartZunftLevel2Action.c.obj : error LNK2001: unresolved external symbol _g_14aac9c
 d2_SubRefcount.c.obj : error LNK2001: unresolved external symbol _str_d2_SubRefcount_invalid_refcount
-d2_SweepFadeOverlays.c.obj : error LNK2001: unresolved external symbol _d2_FreeOverlaySprite
 d2_UpdateActiveItemSlots.c.obj : error LNK2001: unresolved external symbol _g_14b52c4
 d2_UpdateAnimations.c.obj : error LNK2001: unresolved external symbol _d2_AnimLastTick
 d2_UpdateAnimations.c.obj : error LNK2001: unresolved external symbol _tb_AnimationTicks

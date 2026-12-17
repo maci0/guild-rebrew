@@ -4206,21 +4206,6 @@ int cm_LastEntityId = 0;
 
 int cm_LastObjectId = 0;
 
-int __cdecl d2_CreateGuiWindow(void* a, char* b)
-{
-	return 0;
-}
-
-int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d)
-{
-	return 0;
-}
-
-int __cdecl d2_FreeOverlaySprite(int a)
-{
-	return 0;
-}
-
 int d2_TutorialSampleBanks[6] = {0};
 
 float d3_ZeroVec4[4] = {0};
@@ -4293,11 +4278,6 @@ struct ALLOC_GROUP_NODE m_AllocRoot = {0};
 char str_6776b8[] = {0};
 
 /* Function stubs */
-int __cdecl d2_InitScreenControls(int a, char* b)
-{
-	return 0;
-}
-
 /* Comparison scaffold only. Placeholder storage and functions so one
  * client link can resolve symbols that no configured provider defines.
  * An array extent is the first file-scope declaration the generator

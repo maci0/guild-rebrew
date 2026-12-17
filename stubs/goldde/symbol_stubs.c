@@ -3944,21 +3944,6 @@ void ch_EnsureCharacterMeshes(char* character)
 	(void) character;
 }
 
-int __cdecl d2_CreateGuiWindow(void* a, char* b)
-{
-	return 0;
-}
-
-int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d)
-{
-	return 0;
-}
-
-int __cdecl d2_FreeOverlaySprite(int a)
-{
-	return 0;
-}
-
 void d2_WindowScrollChangedNoop(int index)
 {
 	(void) index;
@@ -4043,11 +4028,6 @@ void __cdecl cut_RunProzess(char* event)
 
 void __cdecl d2_AppendShapeToBank(void* a, void* b)
 {
-}
-
-int __cdecl d2_InitScreenControls(int a, char* b)
-{
-	return 0;
 }
 
 void __cdecl d2_LoadingScreenTimerCallback(void)
