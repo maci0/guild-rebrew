@@ -272,7 +272,7 @@ void he_RunMarktSupervisor(char* action)
 			}
 			if (rec.f20 * 1.5f < rec.f24) {
 				if (gm_RandomFloat01() > (rec.f20 * 1.5f) / rec.f24) {
-					rec.f24 = (float) t < rec.f20 * dbl_0_5 ? rec.f20 * flt_0_8 : rec.f20 * 0.400000006f;
+					rec.f24 = (float) t > rec.f20 * dbl_0_5 ? rec.f20 * 0.400000006f : rec.f20 * flt_0_8;
 				}
 			}
 			else if (rec.f20 * 0.400000006f > rec.f24) {
