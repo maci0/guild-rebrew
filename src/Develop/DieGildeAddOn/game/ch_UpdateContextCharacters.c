@@ -74,10 +74,10 @@ void ch_UpdateContextCharacters(void)
 	}
 	for (cp = ch_ContextCharacters; (int) cp < (int) &d3_DaylightCloudFactor; cp++) {
 		e = *cp;
+		found = 0;
 		if (e == (char*) found) {
 			continue;
 		}
-		found = 0;
 		s = gm_GetEquippedCombatGear(e);
 		if (s != (char*) found && *(int*) s == 0x172) {
 			t = 0;
