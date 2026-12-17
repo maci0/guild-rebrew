@@ -511,10 +511,16 @@ void cut_RunOfficeSessions(char* event)
 										);
 										io_AppendText((char*) 0x12c8);
 										if (*(int*) (s80 + 4) == 1) {
-											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12cb), *(unsigned short*) s18);
+											io_AppendText(
+												(char*) ((int) cut_RandMod(2) + 0x12cb),
+												*(unsigned short*) s18
+											);
 										}
 										else if (*(int*) (s80 + 4) == 2) {
-											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12cf), *(unsigned short*) s18);
+											io_AppendText(
+												(char*) ((int) cut_RandMod(2) + 0x12cf),
+												*(unsigned short*) s18
+											);
 										}
 										d2_SetForm(s60, 2);
 										d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 0);
@@ -536,7 +542,10 @@ void cut_RunOfficeSessions(char* event)
 											);
 										}
 										else if (*(int*) (s80 + 4) == 2) {
-											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12d1), *(unsigned short*) s10);
+											io_AppendText(
+												(char*) ((int) cut_RandMod(2) + 0x12d1),
+												*(unsigned short*) s10
+											);
 										}
 										d2_SetForm(s60, 2);
 										d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 1);
