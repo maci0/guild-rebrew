@@ -27,19 +27,19 @@ typedef struct Msg {
 } Msg;
 
 typedef struct Ent {
-	unsigned short id;
+	unsigned short entity_index;
 	char pad2[2];
-	int x4;
+	int entity_id;
 	char pad8;
-	unsigned char x9;
+	unsigned char gender;
 	char padA[0x15c];
-	unsigned char x166;
+	unsigned char role_template_index;
 	char pad167[0xb5];
 } Ent;
 
 typedef struct Rec18 {
 	char pad0[8];
-	unsigned char x8;
+	unsigned char role_level;
 	char pad9[0xf];
 } Rec18;
 
@@ -105,14 +105,14 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		return 0;
 	}
 	{
-		if (!amt_GetRoleTemplate(((Ent*) entity)->x166, &q)) {
+		if (!amt_GetRoleTemplate(((Ent*) entity)->role_template_index, &q)) {
 			i = 7;
 		}
 		else {
-			if (q.x8 < 4) {
+			if (q.role_level < 4) {
 				i = 0;
 			}
-			else if (q.x8 < 7) {
+			else if (q.role_level < 7) {
 				i = 2;
 			}
 			else {
@@ -127,9 +127,9 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		b.b = 1;
 		b.f = 0.05f;
 		a.type = 7;
-		a.a = ((Ent*) entity)->x4;
+		a.a = ((Ent*) entity)->entity_id;
 		a.b = 1;
-		r = ai_SelectBestMethod(k, ((Ent*) entity)->id, 2, &b, &a);
+		r = ai_SelectBestMethod(k, ((Ent*) entity)->entity_index, 2, &b, &a);
 		if (r != 0) {
 			*out1 = b;
 			*out2 = a;
@@ -151,27 +151,27 @@ pick_used:
 	if (i == 9) {
 		unsigned short picked;
 		int mask;
-		mask = (((Ent*) entity)->x9 ? 1 : 2) | 0xf00500;
+		mask = (((Ent*) entity)->gender ? 1 : 2) | 0xf00500;
 		if (ai_SelectRankedCandidates(entity, 1, &mask, 10.0f, (gm_RandomMod(0x20) & 0xffff) + 40.0f, &picked) == 0) {
 			return 0;
 		}
 		b.type = 7;
-		b.a = ((Ent*) gm_EntitySlotTable)[picked].x4;
+		b.a = ((Ent*) gm_EntitySlotTable)[picked].entity_id;
 		b.b = -1;
 	}
 	else if (i == 10) {
 		int mask;
 		unsigned short picked;
-		mask = (((Ent*) entity)->x9 == 1 ? 2 : 1) | 0xf00500;
+		mask = (((Ent*) entity)->gender == 1 ? 2 : 1) | 0xf00500;
 		if (ai_SelectRankedCandidates(entity, 1, &mask, 10.0f, (gm_RandomMod(0x20) & 0xffff) + 40.0f, &picked) == 0) {
 			return 0;
 		}
 		b.type = 7;
-		b.a = ((Ent*) gm_EntitySlotTable)[picked].x4;
+		b.a = ((Ent*) gm_EntitySlotTable)[picked].entity_id;
 		b.b = -1;
 	}
 	else if (i == 8) {
-		r = ai_SelectBestMethod(k, ((Ent*) entity)->id, 3, &a, &b);
+		r = ai_SelectBestMethod(k, ((Ent*) entity)->entity_index, 3, &a, &b);
 		if (r != 0) {
 			*out1 = a;
 			*out2 = b;
