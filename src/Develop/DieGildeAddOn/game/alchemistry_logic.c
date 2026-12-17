@@ -184,13 +184,13 @@ int* ahm_FindRecipeSlotImpl(char* entity, int key)
 } /* Preserve subsequent diagnostic line numbers. */
 int ahm_HasFreeRecipeSeat(char* entity)
 {
-	int amt_CountTownHallSeats(char* entity);
+	int ahm_CountActiveSlots(char* entity);
 	int used;
 
 	if (ahm_CheckFlag(entity) == 0) {
 		return 0;
 	}
-	used = amt_CountTownHallSeats(entity);
+	used = ahm_CountActiveSlots(entity);
 	return (int) (ahm_GetRecipeQuality(entity, 2) * 6.0f) > used;
 }
 

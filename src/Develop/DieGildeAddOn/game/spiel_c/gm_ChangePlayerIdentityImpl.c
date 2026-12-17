@@ -59,7 +59,7 @@ int gm_GetOppositeStatIndex(int);
 
 void gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
-void amt_ClearEntityLinks(char*);
+void amt_ClearEntityOffices(char*);
 
 int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 {
@@ -114,7 +114,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	if (*(unsigned short*) (from_ent + 0x50) != *(unsigned short*) (to_ent + 0x50)) {
 		*(unsigned short*) (to_ent + 0x50) = *(unsigned short*) (from_ent + 0x50);
 	}
-	amt_ClearEntityLinks(from_ent);
+	amt_ClearEntityOffices(from_ent);
 
 	memcpy(rec_a, to_ent, 0x21c);
 	*(int*) (rec_a + 4) = *(int*) (from_ent + 4);

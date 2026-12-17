@@ -42,12 +42,12 @@
 /INCLUDE:_amt_ValidateOfficeCandidate
 /INCLUDE:_amt_ValidateAndAssignOffice
 /INCLUDE:_amt_ValidateCommand
-/INCLUDE:_amt_ExecuteOfficeAssignment
-/INCLUDE:_amt_FindEntity26
-/INCLUDE:_amt_FindEntity27
+/INCLUDE:_amt_ApplyOfficeAssignment
+/INCLUDE:_amt_SetType26OfficeHolder
+/INCLUDE:_amt_SetOfficeType0x27Handle
 /INCLUDE:_amt_SwapOfficeHolders
-/INCLUDE:_amt_ClearEntityLinks
-/INCLUDE:_amt_UpdateEntityLinks
+/INCLUDE:_amt_ClearEntityOffices
+/INCLUDE:_amt_ReleaseEntityOffices
 /INCLUDE:_amt_fio_LoadAemter
 /INCLUDE:_ahm_ResetEntityState
 /INCLUDE:_ahm_CheckFlag
