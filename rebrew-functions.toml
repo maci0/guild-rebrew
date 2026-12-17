@@ -697942,28 +697942,32 @@ file = "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c"
 symbol = "_he_RunHausbrand"
 name = "he_RunHausbrand"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
-blocker = "SIZE_MISMATCH, best body: obj 2296 vs 2300 (-4), 570/2300 bytes match (was 2260 and 289), 46 reloc sites, cflags /O2 /Gd recorded. Layout now matches the reference: frame sub esp,0x518 and lea local bases 0x34/0x76/0xb4/0x12c/0x148 all equal after both 0x5x pos arrays became float pos[3] (the earlier /O2 /Gd /Oy- override forced a frame pointer and has been replaced). Remaining gap is 4 bytes: the reference case-0 pos initializer stores a fourth zero float at [esp+0x24] (pos is 4 floats there) while keeping frame 0x518; with pos[4] this build makes the frame 0x51c and shifts every array base by 4, so the exact local sizing is still unresolved. Everything after that offset also diverges on callee-saved register allocation (reference keeps zero in eax transiently, this build caches 0 in ebp). Needs full-body reconstruction to reach NEAR (60 percent); current 24.8 percent."
-blocker_delta = 4
+updated_by = "test"
+updated_at = "2026-12-17T08:03:40+00:00"
+status = "RELOC"
+similarity = 98.688046
 
 ["GOLDTL.0x0056cfc0".verification]
-source_hash = "288a8581280af78aad84a2ba8c787c35ca81968d2361486fd57bd38eb259707a"
+source_hash = "580bfc78d18b70989541c6060f5b12d75d48b5432f6a14291c97952ae30c07ab"
 reference_hash = "1c8f59ef23a5badfc1a8958c2d7d5537d6743a4187ffd3b3869a8e6967d41f5a"
 reference_size = "2300"
-headers_hash = "7a89e20e4527aef3f3de7879effb55fe7ce08872b3fd6ee01e99b023951f4071"
-compiler_hash = "65a1000bf28aa2b83554b7df27aa95b5e00a20caca95c781df314ebdfa19993e"
+headers_hash = "ab0d72e3f43666a50296a2c623420efd5bdf831c5114ee6f9f58e312d1398c2d"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x56cfc0"
 context_hash = ""
-defines = "[]"
-input_hash = "2df8ea341f1aa5f0c4707e74765ff05e047c5d73f0b8c8d5867423dbb5dcbec0"
-status = "STUB"
+defines = "(none)"
+input_hash = "f9d74669aab50c4448dac5c65ff731b0b883d777eed3c08ec88da434f452de95"
+aligned_pairs = 677
+target_instructions = 687
+candidate_instructions = 685
+hunks = 1
+similarity = 98.688046
+status = "RELOC"
 writer = "test"
-measured_at = "2026-11-03T23:52:38+00:00"
+measured_at = "2026-12-17T08:04:30+00:00"
 
 [["GOLDTL.0x0056cfc0".status_history]]
 old_status = "STUB"
@@ -697987,6 +697991,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-03T22:23:10.915079+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0056cfc0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T08:03:40.782875+00:00"
 updated_by = "test"
 ["GOLDTL.0x005944d0"]
 size = 2311
@@ -1111602,12 +1111612,11 @@ file = "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c"
 name = "he_RunHausbrand"
 kind = "FUNCTION"
 symbol = "_he_RunHausbrand"
-status = "STUB"
-updated_by = "fix-sizes"
-updated_at = "2026-12-02T23:05:26+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-17T08:03:49+00:00"
 size = 2300
-similarity = 88.12818645302258
-blocker = "German twin of GOLDTL 0x56cfc0, sharing its body: the TL blocker applies unchanged. The reference case-0 pos initializer stores a fourth zero float while keeping frame 0x518, so local sizing is unresolved, and callee-saved register allocation diverges after it (reference keeps zero in eax, this build caches 0 in ebp)."
+similarity = 98.688046
 
 [["GOLDDETL.0x00552fc0".status_history]]
 old_status = "MISSING_SIZE"
@@ -1111615,27 +1111624,32 @@ new_status = "STUB"
 changed_at = "2026-12-01T08:35:47.939893+00:00"
 updated_by = "test"
 
+[["GOLDDETL.0x00552fc0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T08:03:49.210257+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00552fc0".verification]
-source_hash = "75cad4bea166490208d2e33062562e0d39f8ae0c2b6c16f8fe01675c5e3ffbf9"
-reference_hash = "f012261895b0c13dbb75c1b99652b4ead6c9a3c0e907257aa58cfa0ef4f7b638"
-reference_size = "2304"
-headers_hash = "dada83495e4774c04c2410d5fc737b4a4beba45e2ae43f6c8e53d501fa0cc3a9"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+source_hash = "580bfc78d18b70989541c6060f5b12d75d48b5432f6a14291c97952ae30c07ab"
+reference_hash = "35dc0fdd7ea1d5dce4d51f043445051a00bbc8815f384204b2bd01d424c37b8f"
+reference_size = "2300"
+headers_hash = "ab0d72e3f43666a50296a2c623420efd5bdf831c5114ee6f9f58e312d1398c2d"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x552fc0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "9588a1d3e9e3f472d7673d229c4be29ef78e2d2299737ecca27f83d5adcbe48d"
-aligned_pairs = 605
+input_hash = "032d8e3aaa62341b2311bd3adf49a008c470aa0e7deaa14170aca5902d79f80f"
+aligned_pairs = 677
 target_instructions = 687
-candidate_instructions = 686
-hunks = 72
-similarity = 88.12818645302258
-status = "STUB"
+candidate_instructions = 685
+hunks = 1
+similarity = 98.688046
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-01T10:05:23+00:00"
+measured_at = "2026-12-17T08:04:35+00:00"
 ["GOLDDETL.0x004a1330"]
 file = "src/Develop/DieGildeAddOn/game/hst_ParseDate.c"
 name = "hst_ParseDate"
