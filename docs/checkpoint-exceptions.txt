@@ -79,6 +79,6 @@ GOLDTL 0x005e6ba0 Reviewed 2026-12-18: d2_OpenPokerDialog EXACT -> RELOC 359/359
 GOLDTL 0x005e0090 Reviewed 2026-12-18: ls_AssignSavegameSlot EXACT -> SIZE_MISMATCH 176/161 (aligned 87.77) after naked _emit bytes became C
 GOLD 0x005d3b50 Reviewed 2026-12-18: ls_AssignSavegameSlot NEAR_MATCHING -> SIZE_MISMATCH 176/161 after naked _emit bytes became C
 GOLDDETL 0x005c15f0 Reviewed 2026-12-18: ls_AssignSavegameSlot NEAR_MATCHING -> SIZE_MISMATCH 176/161 after naked _emit bytes became C
-GOLDTL 0x0041bb70 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> SIZE_MISMATCH 144/317 after hand-written __asm with _emit bytes became C
-GOLDDETL 0x00419810 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> SIZE_MISMATCH 144/317 after hand-written __asm with _emit bytes became C
+GOLDTL 0x0041bb70 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> RELOC 317/317 after the _emit transcription became C with its original inline __asm blocks
+GOLDDETL 0x00419810 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> RELOC 317/317 after the _emit transcription became C with its original inline __asm blocks
 GOLDTL 0x0047a320 Reviewed 2026-12-18: d2_BlitRleSprite EXACT -> SIZE_MISMATCH 297/586 after hand-written __asm with _emit bytes became C; three unreachable native blend loops are not reproduced

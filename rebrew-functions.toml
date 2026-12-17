@@ -658803,32 +658803,32 @@ symbol = "_gfx_UnpackPixelRgb"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-12-17T19:53:04+00:00"
-status = "SIZE_MISMATCH"
+updated_at = "2026-12-17T23:54:37+00:00"
+status = "RELOC"
 blocker = "Application code — pending per-function decompilation"
-similarity = 31.0559
+similarity = 100.0
 
 ["GOLDTL.0x0041bb70".verification]
-source_hash = "fd25ac72e24136fbaa6d1173d80a2e9b9f15dff206f6f5b8150e648f12767d60"
+source_hash = "ad1bbe4507de20fa614ed3d865a844c80760651df24d8ae9c8a70bf979ff8c21"
 reference_hash = "be6fcdac51532a62ed02139b4ef48be10954de9f045f64071131e53bb65c5b70"
 reference_size = "317"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x41bb70"
 context_hash = ""
 defines = "(none)"
-input_hash = "40b6b8f5c9d8ddc31a10e234fabed2b456f9a917e68f99b2f06690d83342b565"
-aligned_pairs = 25
+input_hash = "2fe480df88bad616296c5fffbf72e56ae72f9161048cfe12014f3fa946ad69fe"
+aligned_pairs = 108
 target_instructions = 108
-candidate_instructions = 53
-hunks = 11
-similarity = 31.0559
-status = "SIZE_MISMATCH"
+candidate_instructions = 108
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T20:19:35+00:00"
+measured_at = "2026-12-17T23:54:37+00:00"
 
 [["GOLDTL.0x0041bb70".status_history]]
 old_status = "STUB"
@@ -658840,6 +658840,12 @@ updated_by = "test"
 old_status = "EXACT"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:53:04.494731+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0041bb70".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T23:54:37.601402+00:00"
 updated_by = "test"
 ["GOLDTL.0x005b1ce0"]
 size = 306
@@ -1093828,32 +1093834,32 @@ kind = "FUNCTION"
 symbol = "_gfx_UnpackPixelRgb"
 size = 317
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "SIZE_MISMATCH"
-similarity = 31.0559
+status = "RELOC"
+similarity = 100.0
 updated_by = "test"
-updated_at = "2026-12-17T19:53:09+00:00"
+updated_at = "2026-12-17T23:54:42+00:00"
 
 ["GOLDDETL.0x00419810".verification]
-source_hash = "fd25ac72e24136fbaa6d1173d80a2e9b9f15dff206f6f5b8150e648f12767d60"
+source_hash = "ad1bbe4507de20fa614ed3d865a844c80760651df24d8ae9c8a70bf979ff8c21"
 reference_hash = "ca6dd07f4794cbc1e3d1980adf4b37c6078b29589a70244e3283a6b22eaaced6"
 reference_size = "317"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x419810"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f91f8bea163ff6c0f5d9afce6f3f7e21d002c2332f370e5fb225a7ef57d4039b"
-aligned_pairs = 25
+input_hash = "18eaf0e7abcb277ea29ccbd094b1fdb32f30b02b1a15dcdf2fde48a77572bce3"
+aligned_pairs = 108
 target_instructions = 108
-candidate_instructions = 53
-hunks = 11
-similarity = 31.0559
-status = "SIZE_MISMATCH"
+candidate_instructions = 108
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T20:19:39+00:00"
+measured_at = "2026-12-17T23:54:42+00:00"
 
 [["GOLDDETL.0x00419810".status_history]]
 old_status = "NEAR_MATCHING"
@@ -1093865,6 +1093871,12 @@ updated_by = "test"
 old_status = "EXACT"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:53:09.832103+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x00419810".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T23:54:42.845014+00:00"
 updated_by = "test"
 ["GOLDDETL.0x004a9c70"]
 file = "src/Develop/Units/m_alloc/gm_AllocAmbientAnimals.c"
