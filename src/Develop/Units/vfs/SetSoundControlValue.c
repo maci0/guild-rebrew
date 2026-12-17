@@ -13,7 +13,6 @@ void SetSoundControlValue(int, unsigned int);
 int vfs_CloseStream(void*);
 
 int vfs_ReadUint32BE(int);
-int vfs_FlushAndClose(int);
 
 /* Stores a sound-object control value, resetting the object for a nonzero value.
  * The vfs file location is a legacy reconstruction label. */
@@ -21,7 +20,8 @@ int vfs_FlushAndClose(int);
 /* ADDRESS: GOLDDE 0x004170d0 */
 void SetSoundControlValue(int stream, unsigned int value)
 {
-	if (value != 0)
+	if (value != 0) {
 		d3snd_PlaySource((char*) stream, 0, 0, 0);
+	}
 	*(unsigned int*) (stream + 0x50) = value;
 }
