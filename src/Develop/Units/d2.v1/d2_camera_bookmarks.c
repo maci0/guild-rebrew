@@ -64,7 +64,11 @@ void d2_ResetSelectionAndInput(void);
 void d2_ClearRadioGroup(int);
 int d2_ClearWindowChildren(int, int);
 int d2_CreateRadioGroup(int, ...);
+#if defined(REBREW_GOLD)
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 void d2_AddToRadioGroup(int, int);
 void* gm_SearchTable67(int);
 void* gm_FindRecordById(int);
@@ -124,7 +128,11 @@ void d2_RunGebHotkeysDialog(void)
 	int group_offset;
 	int i;
 	int radio_group_offset;
+#if defined(REBREW_GOLD)
+	BUILDING_RECORD* building = 0;
+#else
 	BUILDING_RECORD* building;
+#endif
 	unsigned short* entity_type;
 	int lower_scroll_button_id;
 	int upper_scroll_button_id;
