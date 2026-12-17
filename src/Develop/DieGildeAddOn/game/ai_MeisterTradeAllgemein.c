@@ -324,7 +324,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						continue;
 					}
 					price = w->qty3c;
-					if (price <= gm_GetStorageSlotCapacity(bld, w->id) / 4) {
+					if (price <= gm_GetStorageSlotCapacity(bld, w->id) * 3 / 4) {
 						continue;
 					}
 					tmp = price / 4;
