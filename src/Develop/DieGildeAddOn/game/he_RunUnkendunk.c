@@ -1,6 +1,5 @@
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
@@ -50,8 +49,14 @@ void he_RunUnkendunk(char* obj)
 			cm_RequestChangePlayerHe(slot->entity_id.s32, 0, 0);
 			cm_RequestCancelEntityEvent(slot->entity_id.s32);
 			if (e != 0) {
-				ch_StartMovement(slot->entity_id.s32, *(int*) (slot->current_building.p + 1), *(int*) (e + 2), 0, 0,
-								 "Unkendunk");
+				ch_StartMovement(
+					slot->entity_id.s32,
+					*(int*) (slot->current_building.p + 1),
+					*(int*) (e + 2),
+					0,
+					0,
+					"Unkendunk"
+				);
 			}
 		}
 	}
