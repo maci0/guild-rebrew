@@ -690736,27 +690736,34 @@ file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 symbol = "_he_RunGebaeudeKaufangebot"
 name = "he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:07:24+00:00"
+status = "SIZE_MISMATCH"
+blocker = "4 bytes short (1384/1388): native flushes the 0x14-byte cm_RequestChangeBits pop (add esp,0x14) before the accepted-offer he_FreeAction call at 0x56472c; the candidate merges both into add esp,0x18. if/else, goto, label and inline-helper shapes all compile to the merged form; every other instruction matches"
+similarity = 97.844827
+blocker_delta = 4
 
 ["GOLDTL.0x00564460".verification]
-source_hash = "711178450d668a38f4c7f720c75686a070b566c2b369e83064c3e6b900e6b1d7"
+source_hash = "094792d7d5d8d4b70f85d260b7eeef065fda00c2408e7f1a4804885b96f36617"
 reference_hash = "7be0af124b1d42ce02942ddc0b60be1917fa8063d930abea86a72be360417907"
 reference_size = "1388"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0e8a99954f54c9a4a83e18dc30c2c78d371ee084f27f0d787482cfc91082426c"
+headers_hash = "ee9e02f7fe0ffc52c1be2ebbfb86866260d1096f78b15fed561b1e595afac59a"
+compiler_hash = "19ebdccf2639e352bab319dd1952a061230bba9807f20fe704541b8829a3ae57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x564460"
 context_hash = ""
-defines = "[]"
-input_hash = "f8f455269f6cd109798afb21d064dd1381e7865e72b1a2b779d9ef5703300bcb"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-02T07:45:57+00:00"
+defines = "(none)"
+input_hash = "afdc4aa4fe391fa568b43a41eb4ae990d2c657debe40255fddffb77d1446174a"
+aligned_pairs = 454
+target_instructions = 464
+candidate_instructions = 464
+hunks = 3
+similarity = 97.844827
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:06:59+00:00"
 
 [["GOLDTL.0x00564460".status_history]]
 old_status = "STUB"
@@ -690768,6 +690775,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-01T07:47:47.870999+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00564460".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:06:59.462130+00:00"
 updated_by = "test"
 ["GOLDTL.0x005c99a0"]
 size = 1384
@@ -860531,36 +860544,37 @@ kind = "FUNCTION"
 ["GOLD.0x0055c220"]
 size = 1392
 updated_by = "blocker"
-updated_at = "2026-12-03T05:22:40+00:00"
+updated_at = "2026-12-17T08:07:51+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 name = "he_RunGebaeudeKaufangebot"
 symbol = "_he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 93.17443120260022
-blocker = "Application code — pending per-function decompilation (GOLD twin matches 345/1392 bytes, 430 aligned pairs)"
+status = "SIZE_MISMATCH"
+similarity = 98.58849
+blocker = "shares the GoldTL body; 1384/1392 bytes. The only instruction difference is the cm_RequestChangeBits pop that native flushes (add esp,0x14) before the accepted-offer he_FreeAction call, as at GoldTL 0x564460; the rest is jump-table alignment padding"
+blocker_delta = 8
 
 ["GOLD.0x0055c220".verification]
-source_hash = "44c1146834487eb75e2d9a3aa5c07298134fe67077af2501f51d53f48560843f"
+source_hash = "094792d7d5d8d4b70f85d260b7eeef065fda00c2408e7f1a4804885b96f36617"
 reference_hash = "cca5b4857102ca0c0e4077a605c9203f836b5c191e1aa1ecf5c0254ac5bbf74e"
 reference_size = "1392"
-headers_hash = "c4c523ac4df7b011338f00a822a72befbbe64985a69784845948a731ace9138c"
-compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
+headers_hash = "ee9e02f7fe0ffc52c1be2ebbfb86866260d1096f78b15fed561b1e595afac59a"
+compiler_hash = "5f254c27130847eea8673c589a254ec3d576d1dedad4001f2c11df1eb9c027a9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x55c220"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bbc7ceb55a0b2eb254d5000c54908bf89f682b0d0bbdc05d106b9c5ef3a052a0"
-aligned_pairs = 430
+input_hash = "200ffe6192ce41a4aeb33da662628bb0c6fcbd840c5fcc8fe80c0b570249a646"
+aligned_pairs = 454
 target_instructions = 457
-candidate_instructions = 466
-hunks = 23
-similarity = 93.17443120260022
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-03T05:22:36+00:00"
+candidate_instructions = 464
+hunks = 3
+similarity = 98.58849
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:07:08+00:00"
 
 [["GOLD.0x0055c220".binding_history]]
 action = "retire"
@@ -860627,6 +860641,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 name = "he_RunGebaeudeKaufangebot"
 symbol = "_he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
+
+[["GOLD.0x0055c220".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:07:08.585630+00:00"
+updated_by = "test"
 ["GOLD.0x005a4710"]
 size = 783
 updated_by = "test"
