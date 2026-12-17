@@ -116,9 +116,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		case 9:
 			gm_CountBuildingWorkers((char*) old);
 			break;
-		case 20:
-		case 21:
-		case 140:
+		case 40:
 			if (slot->ptr_184 != 0) {
 				obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 				if (obj != -1) {
@@ -130,19 +128,12 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				*(int*) (old + 0x70) = -1;
 			}
 			break;
-		case 22:
-		case 136:
-		case 137:
-		case 141:
-		case 143:
+		case 20:
+		case 21:
+		case 140:
 			gm_CountBuildingWorkers((char*) old);
 			if (he_CountActionActors((char*) old) <= 0) {
 				*(pos14_7f4c00*) (old + 0x52) = gm_GameTime;
-				cm_SendSetHE(-1, (char*) old);
-			}
-			break;
-		case 40:
-			if (he_CountActionActors((char*) old) <= 0) {
 				cm_SendSetHE(-1, (char*) old);
 			}
 			break;
@@ -150,6 +141,15 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		case 73:
 		case 117:
 		case 161:
+			if (he_CountActionActors((char*) old) <= 0) {
+				cm_SendSetHE(-1, (char*) old);
+			}
+			break;
+		case 22:
+		case 136:
+		case 137:
+		case 141:
+		case 143:
 			he_FreeAction((char*) old);
 			break;
 		}
