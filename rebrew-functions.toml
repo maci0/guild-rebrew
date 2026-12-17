@@ -635409,30 +635409,36 @@ updated_by = "test"
 size = 4699
 note = "Goal70 native-only role mapping: GUI range / progress widget renderer. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Loads min/max/current/range geometry from the selected GUI record; computes filled/remaining lengths; draws horizontal/vertical tiled or colored regions and optional numeric/percent captions; clears its dirty marker. The %i%% format is supporting role evidence, not a unique name. Complete executable extent 4699 bytes; inventory span 4704 bytes, with alignment kept separate. Related Gold native body 0x46a9f0 (4716 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Gold GUI records use stride0x2ec versus TL0x2f4, with compact signed-short coordinates and different field offsets. This pairing does not justify copying a TL layout or asserting exact object bytes in Gold. Kuna undefined10 return is not adopted as a C return contract. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
 name = "d2_DrawValueGauge"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:03:04+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawValueGauge.c"
 symbol = "_d2_DrawValueGauge"
 kind = "FUNCTION"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
+status = "SIZE_MISMATCH"
+blocker = "Block layout in the gauge body and icon hit-test region (native 0x4681cc to 0x468554): native orders the per-icon hit tests and their fills differently and keeps separate centred-label computations that the candidate merges, so the candidate is 76 bytes short with 1022 of 1584 instructions aligned"
+similarity = 64.70402
 
 ["GOLDTL.0x00467920".verification]
-source_hash = "c0f7a1b5f90f9fd2337cf5c7fc5ba8fde2545ea139da529024ee59d6953b40a6"
+source_hash = "850312c30b3cbd43d4f98e7268b89b06993db251e4630354313b59b715eda3bc"
 reference_hash = "e3acb4183fbfe2f0c54dbefc60ee701cd2c7d1652d4926b1feaa89e401fcb5f2"
 reference_size = "4699"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "f50c2dbaa6ea8bf6ccfc4ba0db6e4db1483d5ad3bd0fd8ead39c06935676e707"
+headers_hash = "8097932f1663410c470ce617dd354928c9cfe7ecdf1a9b384b08edab714a49db"
+compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x467920"
 context_hash = ""
-defines = "[]"
-input_hash = "08724fc26b5db2ce0836c38e21a424f9c50b896fff2f6441130f19032f651790"
-status = "STUB"
+defines = "(none)"
+input_hash = "e63d741af3ae672b997e3b48b02727a2592ef463f020ee141157ebc4bb9e949f"
+aligned_pairs = 1022
+target_instructions = 1584
+candidate_instructions = 1575
+hunks = 341
+similarity = 64.70402
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-04T18:25:55+00:00"
+measured_at = "2026-12-17T08:03:00+00:00"
 
 [["GOLDTL.0x00467920".status_history]]
 old_status = "STUB"
@@ -635444,6 +635450,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-02T14:26:45.332545+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00467920".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:03:00.217301+00:00"
 updated_by = "test"
 ["GOLDTL.0x005d0660"]
 size = 4389
@@ -696758,32 +696770,32 @@ symbol = "_cut_ExecuteCutscene"
 name = "cut_ExecuteCutscene"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-10T14:49:15+00:00"
-status = "STUB"
-blocker = "Existing __asm block reproduces the native inline rep stos clear of the 0x480-dword scene table; body still differs in size"
-similarity = 73.8013698630137
+updated_at = "2026-12-17T08:01:51+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Block layout: native places the skip-mode mark/resume block after the scene setup and reaches it by jumps from the participant checks; MSVC6 places the goto-target block right after those checks, and a store-then-test if/else variant is not jump-threaded (measured 76.09 similarity but 2020 bytes), so the body differs in layout and is 5 bytes short. Raw-address macros still stand in for about 20 operands without data rows"
+similarity = 74.935842
 
 ["GOLDTL.0x004e5a00".verification]
-source_hash = "8198ac06525aec21048f02b1c2378d295744572d34dea6214dbb8c01927dc143"
+source_hash = "8fdc5153de5e851dc89cbfca14ecf640e7a547599fdce1fff515c98bcdfbd9d5"
 reference_hash = "1f4c69a3ae5f95f65594de253eba1c465d21ba7b367245637fbee1aaff783175"
 reference_size = "2033"
-headers_hash = "ab54467650d1f76002c97912a3535155eccc98a91254d92855602cdc2d63ccee"
-compiler_hash = "acb48bf53eb63cd1fe6691ee15506889240f226303c27b17085affa2a05b37dc"
+headers_hash = "07104515c847c513cd88d834091a50a2fd5a0d9c79fe9c7a11677788fd6ef76a"
+compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e5a00"
 context_hash = ""
-defines = "[]"
-input_hash = "1fad39ef91cb3516c91359a7577c261dcf2c48bfb3829f34b62a040188a2ccf5"
-aligned_pairs = 431
+defines = "(none)"
+input_hash = "231482b5c91b536f092d4a1f56815dc20bd9067a833cd68e23f967d9d63cedd7"
+aligned_pairs = 438
 target_instructions = 582
-candidate_instructions = 586
-hunks = 116
-similarity = 73.8013698630137
-status = "STUB"
+candidate_instructions = 587
+hunks = 115
+similarity = 74.935842
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-14T03:28:03+00:00"
+measured_at = "2026-12-17T08:01:41+00:00"
 
 [["GOLDTL.0x004e5a00".status_history]]
 old_status = "STUB"
@@ -696795,6 +696807,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-12T21:43:32.358237+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004e5a00".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:01:41.419606+00:00"
 updated_by = "test"
 ["GOLDTL.0x00434ba0"]
 size = 2053
@@ -700086,33 +700104,33 @@ file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 symbol = "_ch_ReplanBlockedPath"
 name = "ch_ReplanBlockedPath"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 63.271420011983224
+updated_by = "blocker"
+updated_at = "2026-12-17T08:02:34+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Register and frame allocation: native keeps the occupied-cell counter in esi, the blockers cursor in a stack slot and the cell walk pointer at the record base; the candidate swaps those roles, shifting frame slots by 4 to 8 bytes, and is 5 bytes short. A separate loop counter for the occupied-cell walk compiled identically"
+similarity = 77.671068
 
 ["GOLDTL.0x00408540".verification]
-source_hash = "9d6cd93960e8e58dc58006a92a9ba98b5f81d3c7edb043a33a2fd9f9b3351e30"
+source_hash = "3fbb2ec7821eeecc4e789499b7d33f2922255407fbf54aed4485207398111e57"
 reference_hash = "0345f705a5cfde93e1faaf39fcc93c830082f6ed6de48f9e2a297626ebdce3fa"
 reference_size = "2776"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "00e0f61af27093da2ed9e32ef43d241f7dd73b00b4948021a8a5405a45761046"
+headers_hash = "3729f4ef2f862e5b1396866cbb1c82172a45f8cd630f9da57eae835d33623957"
+compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x408540"
 context_hash = ""
-defines = "[]"
-input_hash = "5a2220651d44892ccfce64e19dc538782e4860a9340a9285cf88c4493540b911"
-aligned_pairs = 528
+defines = "(none)"
+input_hash = "45ef2fc188942e80a0d213100043a66c7c2e77fc1296e709d6eabe89e53ec178"
+aligned_pairs = 647
 target_instructions = 833
-candidate_instructions = 836
-hunks = 123
-similarity = 63.271420011983224
-status = "STUB"
+candidate_instructions = 833
+hunks = 125
+similarity = 77.671068
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-19T08:39:52+00:00"
+measured_at = "2026-12-17T08:02:31+00:00"
 
 [["GOLDTL.0x00408540".status_history]]
 old_status = "STUB"
@@ -700124,6 +700142,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-14T03:57:32.559880+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00408540".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:02:31.439976+00:00"
 updated_by = "test"
 ["GOLDTL.0x00595330"]
 size = 2795
