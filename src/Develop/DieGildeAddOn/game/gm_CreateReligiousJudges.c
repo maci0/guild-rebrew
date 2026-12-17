@@ -5,7 +5,7 @@ extern char* gm_RichterEvangelisch;
 
 int cm_RequestAllocSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
 void cm_PollCommandQueue(void);
-void ls_ID2Ptr(void);
+int cm_ExecCommand(void);
 int* cm_GetCommandResult(int h);
 
 void cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
@@ -24,7 +24,7 @@ void gm_CreateReligiousJudges(void)
 	while (!cm_AreQueuedCommandsDone()) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	gm_RichterKatholisch = (char*) cm_GetCommandResult(a);
 	gm_RichterEvangelisch = (char*) cm_GetCommandResult(b);
@@ -41,6 +41,6 @@ void gm_CreateReligiousJudges(void)
 	while (!cm_AreQueuedCommandsDone()) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 }

@@ -17,7 +17,7 @@ extern int cm_StartingBonusChoices[];
 
 unsigned short gm_RandomMod(int);
 int cm_PollCommandQueue(void);
-unsigned int ls_ID2Ptr(void);
+int cm_ExecCommand(void);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_RequestMoveCredits(int, int, char, int);
@@ -88,7 +88,7 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	cm_BeginCommandSync();
 	for (i = 0; i < count; i++) {
@@ -110,6 +110,6 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 }

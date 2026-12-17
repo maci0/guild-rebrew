@@ -25,7 +25,7 @@ void cm_AppendPacketFieldValue(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 int cm_RequestAllocSpieler(int, int, int, short, int, char, int, int);
 void cm_PollCommandQueue(void);
-void ls_ID2Ptr(void);
+int cm_ExecCommand(void);
 Figure* cm_GetCommandResult(int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_StepCommandQueue(void);
@@ -61,7 +61,7 @@ void gm_InitCityOfficialsAndCitizens(void)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	gm_RichterKatholisch = (char*) cm_GetCommandResult(catholic_judge_cmd);
 	gm_RichterEvangelisch = (char*) cm_GetCommandResult(evang_judge_cmd);
@@ -78,7 +78,7 @@ void gm_InitCityOfficialsAndCitizens(void)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	cm_BeginCommandSync();
 	for (i = 0; i < 8; i++) {

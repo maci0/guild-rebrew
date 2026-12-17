@@ -46,7 +46,7 @@ void d3_InheritSceneNodeData(void);
 void cm_RequestAllocRaum(int, int, int, int);
 int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
 void cm_PollCommandQueue(void);
-void ls_ID2Ptr(void);
+int cm_ExecCommand(void);
 void* gm_FindNextFilteredEntity(void);
 Figure* cm_GetCommandResult(int);
 void cm_RequestMoveCredits(int, int, char, int);
@@ -111,7 +111,7 @@ int gm_LoadCityMap(char* map)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	cm_BeginCommandSync();
 	(*(Figure**) &gm_CityEntity) = cm_GetCommandResult(h);
@@ -120,7 +120,7 @@ int gm_LoadCityMap(char* map)
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		ls_ID2Ptr();
+		cm_ExecCommand();
 	}
 	cm_EndCommandSync();
 	for (i = 1; i < 4; i++) {
