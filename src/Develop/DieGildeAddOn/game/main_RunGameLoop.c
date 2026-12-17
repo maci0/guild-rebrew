@@ -655,7 +655,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	l_inc:
 		(*(int*) &main_PlayerTurnIndex) += 1;
 	l_gate:
-		if (!(main_ExitGameLoopFlag != 0)) {
+		if (main_ExitGameLoopFlag != 0) {
 			(*(int*) &main_PlayerTurnIndex) = *(int*) &main_PlayerTurnIndex;
 			goto l_step;
 		}
