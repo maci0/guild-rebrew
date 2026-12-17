@@ -269,7 +269,7 @@ void he_RunDailyRoutine(char* action)
 			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
 			gm_AddTime(action + 0x52, 0, 5, 0);
 		}
-		if (!((float) (gm_GameTimeHour & 0xffff) < gm_BuildingCloseHours[hour] + 2.0f)) {
+		if ((float) (gm_GameTimeHour & 0xffff) > gm_BuildingCloseHours[hour] + 2.0f) {
 			p = (char*) (DAILY_7F4E04 - 8);
 			while ((int) p < DAILY_85A204 - 8) {
 				if ((p[9] != 0 || p[8] != 0) && *(int*) (p + 0x10) != 0 && *(int*) (p + 0x14) != 0 &&
