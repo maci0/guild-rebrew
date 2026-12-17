@@ -8,7 +8,11 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
 void d2_SetForm(int, int);
+#if defined(REBREW_GOLD)
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDETL 0x005ab080 */
