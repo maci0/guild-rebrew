@@ -313,16 +313,11 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 				*(int*) (((list * 8 - list) * 5 + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4 + PLAYER_RADIO_IDS)
 			);
 			id = *(int*) &d2_MenuPlayerSetup[0];
-			if ((char) id == -1) {
-				d2_PlayerCoatOfArms = n;
-			}
-			else {
-				d2_PlayerCoatOfArms = n;
-				result = 1;
-			}
-			if ((char) id == -1) {
+			d2_PlayerCoatOfArms = n;
+			if ((char) id != -1) {
 				result = a1;
 			}
+			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {
