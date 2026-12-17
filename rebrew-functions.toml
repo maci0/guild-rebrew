@@ -633364,14 +633364,14 @@ kind = "FUNCTION"
 size = 6455
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "io_FormatTextBuffer"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:26:14+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
 status = "STUB"
-blocker = "third callee-saved register unreachable: the loop index sits in esi where native saves ebx too (chkstk 0x3330 against 0x332c), so every inlined rep movs spills it and case-local k lands in edx"
-blocker_delta = 2108
+blocker = "Prologue, saved registers and frame match (chkstk 0x332c, loop index in ebx). Native shares 9 strlen+rep movs copy tails where this build emits 13: the S/s grammar_state 0 copy jumps into the slot98 case tail at 0x51c256, which reloads i from [esp+0x10]; this build inlines it and three others. The S/s 'e > -1' test is laid out with the sprintf(str_s_s) arm first in native. Object 6487 bytes against 6455, 171 hunks."
+blocker_delta = 32
 
 ["GOLDTL.0x0051af00".verification]
 source_hash = "d34710a457cf9cb599f9a5a78eedca778d56c84aa22b9faeba82d2b725634006"
