@@ -164,7 +164,11 @@ L_174:
 		if (i == 8 || (p != 0 && *p == 6) || sv_HoveredInteriorItem != 0) {
 			match = 1;
 		}
+#if defined(REBREW_GOLD)
+		if ((*(unsigned char*) (selected + 0x211) & 1) != 0 && match == 0) {
+#else
 		if ((*(unsigned char*) (selected + 0x214) & 0x40) != 0 && match == 0) {
+#endif
 			d3_AnimateCameraToNode(selected, d3_CameraAnimDuration);
 			d2_ActiveCameraSceneObject = d2_HoveredSceneObject;
 			selected = d2_HoveredSceneObject;
