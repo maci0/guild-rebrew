@@ -32,7 +32,7 @@ extern float d3_ProjectionMatrix[16];
 
 int gm_GetEntityControlMask(int who, char* obj);
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
-Vec3* __stdcall D3DXVec3ProjectDispatch(Vec3* out, Vec3* v, void* vp, Mat4* proj, Mat4* view, Mat4* world);
+Vec3* __stdcall D3DXVec3Project(Vec3* out, Vec3* v, void* vp, Mat4* proj, Mat4* view, Mat4* world);
 
 typedef Vec3* (*BoxFn)(char* obj, char* mesh, int arg);
 
@@ -83,15 +83,16 @@ void d3_UpdateSelectionBoxCharacters(void)
 			continue;
 		}
 		d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
-		b = (*(BoxFn*) (*(char**) (*(char**) (e + 0x1cc) + 0x318) + 0x1f0))(e, *(char**) (e + 0x1cc), *(int*) (e + 0x1ec) + 0x48);
+		b = (*(BoxFn*) (*(char**) (*(char**) (e + 0x1cc) + 0x318) +
+						0x1f0))(e, *(char**) (e + 0x1cc), *(int*) (e + 0x1ec) + 0x48);
 		if (b == 0) {
 			continue;
 		}
 		s.x = 0.0f;
 		s.y = 0.0f;
 		s.z = 0.0f;
-		m.m[1] = m.m[2] = m.m[3] = m.m[4] = m.m[6] = m.m[7] = m.m[8] = m.m[9] = m.m[11] = m.m[12] =
-			m.m[13] = m.m[14] = 0.0f;
+		m.m[1] = m.m[2] = m.m[3] = m.m[4] = m.m[6] = m.m[7] = m.m[8] = m.m[9] = m.m[11] = m.m[12] = m.m[13] = m.m[14] =
+			0.0f;
 		m.m[0] = m.m[5] = m.m[10] = m.m[15] = 1.0f;
 		/* the reference adds the first corner eight times: b never advances */
 		for (i = 0; i < 8; i++) {
@@ -106,7 +107,7 @@ void d3_UpdateSelectionBoxCharacters(void)
 		v.y = s.y;
 		v.z = s.z;
 		if (v.z >= 0.0f) {
-			D3DXVec3ProjectDispatch(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
+			D3DXVec3Project(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
 			if (v.z >= 0.0f && v.z <= 1.0f && x0 <= v.x && x1 >= v.x && y0 <= v.y && y1 >= v.y) {
 				obj[0x188] = 1;
 			}

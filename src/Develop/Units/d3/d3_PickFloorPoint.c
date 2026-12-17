@@ -21,7 +21,7 @@ extern float d3_FrameMaxDepth;
 double sqrt(double);
 float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
 float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
-float* __stdcall D3DXVec3ProjectDispatch(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
+float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
 /* ADDRESS: GOLDDE 0x0043a430 */
@@ -94,14 +94,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 						v[0] = cur[0];
 						v[1] = (float) *height * floor->cellZAxisY.f32 + cur[1];
 						v[2] = cur[2];
-						D3DXVec3ProjectDispatch(
-							p,
-							v,
-							(D3_PICK_VIEWPORT*) d3_D3DViewport,
-							d3_ProjectionMatrix,
-							view,
-							world
-						);
+						D3DXVec3Project(p, v, (D3_PICK_VIEWPORT*) d3_D3DViewport, d3_ProjectionMatrix, view, world);
 						if (p[0] >= (float) ((D3_PICK_VIEWPORT*) d3_D3DViewport)->x &&
 							p[0] <= (float) (((D3_PICK_VIEWPORT*) d3_D3DViewport)->x +
 											 ((D3_PICK_VIEWPORT*) d3_D3DViewport)->width) &&
