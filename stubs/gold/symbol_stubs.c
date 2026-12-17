@@ -1152,6 +1152,9 @@ int g_1467414 = 0;
 int g_146741c = 0;
 int g_1467420 = 0;
 int g_1467424 = 0;
+int g_1467440[1] = {0};
+int g_1467488 = 0;
+int g_1467dbc = 0;
 short g_14683c0 = 0;
 short g_14683c2 = 0;
 char * g_14a5310[1] = {0};
@@ -2225,6 +2228,8 @@ short io_ActiveCursorX = 0;
 short io_ActiveCursorY = 0;
 short io_ActiveInputCursorX = 0;
 int io_ActiveInputState[1] = {0};
+int io_ClickOriginX = 0;
+int io_ClickOriginY = 0;
 short io_CursorXGold = 0;
 short io_CursorYGold = 0;
 void* io_DirectInput = 0;
@@ -2301,9 +2306,12 @@ int io_LeftButtonDoubleClicked = 0;
 int io_LeftButtonDragLock = 0;
 int io_LeftButtonHeld = 0;
 int io_LeftButtonPressed = 0;
+int io_LeftClickDownTick = 0;
+int io_LeftDoubleClickTick = 0;
 char io_LeftKeyDown = 0;
 char io_MessageFormatBuf[1] = {0};
 int io_MiddleButtonHeld = 0;
+int io_MiddleClickDownTick = 0;
 int io_MouseBottomBound = 0;
 void* io_MouseDevice = 0;
 int io_MouseEventHandle = 0;
@@ -2339,6 +2347,7 @@ int io_PolledRightButtonReleased = 0;
 int io_RightButtonHeld = 0;
 int io_RightButtonPressed = 0;
 int io_RightButtonReleased = 0;
+int io_RightClickDownTick = 0;
 char io_RightKeyDown = 0;
 char io_RightShiftKeyDown = 0;
 char io_ShiftKeyDown[1] = {0};
@@ -2926,6 +2935,10 @@ char str_cd2_satisfaktion_mp3[21] = {0};
 char str_ch_Create_Character[20] = {0};
 char str_ch_Create_Too_many_characters[1] = {0};
 char str_ch_GetNewPath[14] = {0};
+char str_ch_Move2Universe_Could_not_change_universe[49] = {0};
+char str_ch_Move2Universe_Invalid_universe_0[43] = {0};
+char str_ch_Move2Universe_invalid_combination_of_ids_and[117] = {0};
+char str_ch_Move2Universe_invalid_combination_of_ids_and_2[117] = {0};
 char str_ch_Update_invalid_c_universe[1] = {0};
 char str_ch_t_waypoints[1] = {0};
 char str_clear_dunkle_ecke[1] = {0};
@@ -2983,8 +2996,6 @@ char str_d2_fadeinfo[1] = {0};
 char str_d2_shp_GrabBit8_ShapeHeader[29] = {0};
 char str_d2_shp_NewShape[16] = {0};
 char str_d3_AddObjectDrawData[21] = {0};
-char str_d3_CloneObject[15] = {0};
-char str_d3_CloneObject_lightinfo[26] = {0};
 char str_d3e_RegisterEvent_eventtable[1] = {0};
 char str_d3e_RegisterSceneEvent_eventtable[35] = {0};
 char str_d3s_Cache[1] = {0};
@@ -3528,13 +3539,16 @@ int __cdecl CheckGameDisc(void) { return 1; }
 /* Placeholder for extern const GUID IID_IDirect3D3. 16-byte GUID type, not an image owner. */
 unsigned char IID_IDirect3D3[16] = {0};
 
+
 /* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
 unsigned char IID_IDirectDraw4[16] = {0};
+
 
 int __cdecl amt_ApplyForOffice(int a, int b)
 {
 	return 0;
 }
+
 
 int ch_MorphFrameValue = -1;
 
@@ -3549,61 +3563,75 @@ int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int
 	return 0;
 }
 
+
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, void* src, int a6, int a7, void* dst)
 {
 }
+
 
 void __cdecl d2_CenterDialogWindows(void* obj)
 {
 }
 
+
 void __cdecl d2_CenterForm(int a, int b)
 {
 }
+
 
 void __cdecl d2_ClearRoutePointSlot(int a)
 {
 }
 
+
 void __cdecl d2_ClearSelectedControl(void)
 {
 }
+
 
 int __cdecl d2_CreateElement(short a, short b, int c)
 {
 	return 0;
 }
 
+
 char* __cdecl d2_CreateSurface(void* d, int kind)
 {
 	return (void*) 0;
 }
 
+
 void __cdecl d2_CreateWindowScrollbar(int a, int b, int c, int d)
 {
 }
 
+
 void __cdecl d2_DestroyElement(int a)
 {
 }
+
 
 int __cdecl d2_DestroyForm(void* a)
 {
 	return 0;
 }
 
+
 void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
 {
 }
+
 
 void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
 {
 }
 
+
 int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
 {
 	return 0;
 }
+
 
 int d2_HudRectSlots[65][4] = {0};
 
@@ -3611,9 +3639,11 @@ void __cdecl d2_InitPlayerBar(char* a, int b)
 {
 }
 
+
 void __cdecl d2_InitWindowBounds(int a)
 {
 }
+
 
 int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }
 
@@ -3622,14 +3652,17 @@ int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigne
 	return 0;
 }
 
+
 void __cdecl d2_PositionControl(int a, int b, int c)
 {
 }
+
 
 int __cdecl d2_ReleaseSurface(void* o)
 {
 	return 0;
 }
+
 
 char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }
 
@@ -3638,19 +3671,23 @@ int __cdecl d2_SetElementEnabled(int element, int a)
 	return 0;
 }
 
+
 int __cdecl d2_SetElementFont(int a, int b)
 {
 	return 0;
 }
 
+
 void __cdecl d2_SetGroupVisibility(int a0, int a1)
 {
 }
+
 
 int __cdecl d2_SetSlotVisibility(int slot, int flag)
 {
 	return 0;
 }
+
 
 int d2_TutorialSampleBanks[6] = {0};
 
@@ -3658,14 +3695,17 @@ void __cdecl d3_BindEntitySceneObject(void* a, void* b, int c)
 {
 }
 
+
 int __cdecl d3_CreateSceneModelObject(int a0, float * a1, float * a2, char * a3)
 {
 	return 0;
 }
 
+
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* d, void* e)
 {
 }
+
 
 float d3_ZeroVec4[4] = {0};
 
@@ -3674,6 +3714,7 @@ char __cdecl d3sm_3D2SuperMap(char * a, float * b, int * c, int * d, float * e)
 	return 0;
 }
 
+
 unsigned char evt_DefaultEmitterConfig[0xa4] = {0};
 
 int __cdecl gm_CanBuildBuildingType(int k, int id)
@@ -3681,21 +3722,26 @@ int __cdecl gm_CanBuildBuildingType(int k, int id)
 	return 0;
 }
 
+
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
+
 
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
 {
 }
 
+
 void __cdecl init_SetPflanzenMap(void* slot, int mode)
 {
 }
+
 
 void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }
 
 #include "Develop/Units/m_alloc/group_node.h"
 struct ALLOC_GROUP_NODE m_AllocRoot = {0};
+
 
 char txt_TextSourceDir[256] = {0};
 
