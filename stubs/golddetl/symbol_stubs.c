@@ -506,7 +506,7 @@ int d2_RadioGroupLastMouseY = 0;
 char d2_RadioGroups[1] = {0};
 char* d2_RedrawInfo1 = 0;
 char* d2_RedrawInfo2 = 0;
-int d2_RenderToSurface = 0;
+void* d2_RenderToSurface = 0;
 int d2_RenderedFrameCounter = 0;
 char d2_ResourceBaseDir[1] = {0};
 int d2_ResourceCacheBytes = 0;
@@ -1346,6 +1346,7 @@ int g_1015f78[1] = {0};
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
 int g_10161cc[1] = {0};
+int g_10162e0[1] = {0};
 int g_102cbc4[8] = {0};
 int g_102cbcc[1] = {0};
 char g_102ce50[1] = {0};
@@ -1674,6 +1675,17 @@ char* g_14b5a08 = 0;
 char* g_14b5a14 = 0;
 char* g_14b5a18 = 0;
 int g_14b5a20 = 0;
+int g_14b5a24 = 0;
+int g_14b5a28 = 0;
+int g_14b5a2c = 0;
+int g_14b5a48 = 0;
+int g_14b5a4c = 0;
+int g_14b5a50 = 0;
+int g_14b5a54 = 0;
+int g_14b5a58 = 0;
+int g_14b5a5c = 0;
+int g_14b5a80 = 0;
+int g_14b5a84 = 0;
 int g_14b5ab4 = 0;
 int g_14b5ac0 = 0;
 int g_14b5ac4 = 0;
@@ -1729,6 +1741,9 @@ float g_14ce890[3] = {0};
 short g_14ce8c0 = 0;
 short g_14ce8c2 = 0;
 int g_14ce8e8 = 0;
+int g_14ce980[1] = {0};
+int g_14ce9c8 = 0;
+int g_14cf2fc = 0;
 short g_14cf900 = 0;
 short g_14cf902 = 0;
 int g_538060 = 0;
@@ -1805,6 +1820,7 @@ float g_6ad634 = 0;
 int g_6b5c48 = 0;
 int g_6b5c80 = 0;
 int g_6b5c84 = 0;
+int g_6b7fb8 = 0;
 int g_6b8010 = 0;
 float g_6b86c8 = 0;
 float g_6b86cc = 0;
@@ -1908,12 +1924,15 @@ int g_7f4c06 = 0;
 int g_7f4c08 = 0;
 int g_7f4c0a = 0;
 short g_7f4c0c = 0;
+unsigned char g_7f4ca0[1] = {0};
 char g_7f4cf4[1] = {0};
 char g_7f4e06[1] = {0};
 char g_7f4e09[1] = {0};
 int g_7f4e0c[1] = {0};
 void* g_7f4e1c[1] = {0};
+char g_7f4e28[1] = {0};
 int g_7f4e68[1] = {0};
+unsigned char g_85a0a0[1] = {0};
 char g_85a0a2[1] = {0};
 char g_85a210[1] = {0};
 char g_85a224[1] = {0};
@@ -1983,6 +2002,7 @@ int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
 int g_active_player_count = 0;
+int g_aed32c = 0;
 int g_alloc_root_count = 0;
 int g_alloc_root_count_max = 0;
 int g_alloc_root_name = 0;
@@ -2219,7 +2239,7 @@ int gm_SeasonTable[1] = {0};
 char gm_SeasonalMarketTables[1] = {0};
 int gm_ShapeBankIndex = 0;
 char gm_SimCityStatsRecord[1] = {0};
-char gm_SlotTableKindView[1] = {0};
+int gm_SlotTableKindView[768] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowProbability = 0;
 int gm_SyncGameTime = 0;
@@ -2318,6 +2338,8 @@ int int_67769c[1] = {0};
 short io_ActiveCursorX = 0;
 short io_ActiveCursorY = 0;
 int io_ActiveInputState[1] = {0};
+int io_ClickOriginX = 0;
+int io_ClickOriginY = 0;
 void* io_DirectInput = 0;
 int io_DirectInputInstance = 0;
 char io_DownKeyDown = 0;
@@ -2337,11 +2359,14 @@ int io_LeftButtonDoubleClicked = 0;
 int io_LeftButtonDragLock = 0;
 int io_LeftButtonHeld = 0;
 int io_LeftButtonPressed = 0;
+int io_LeftClickDownTick = 0;
 char io_LeftControlKeyDown = 0;
+int io_LeftDoubleClickTick = 0;
 char io_LeftKeyDown = 0;
 int io_MessageBoxClickPending = 0;
 char io_MessageFormatBuf[1] = {0};
 int io_MiddleButtonHeld = 0;
+int io_MiddleClickDownTick = 0;
 int io_MouseAcquireFlags = 0;
 void* io_MouseDevice = 0;
 int io_MouseEventHandle = 0;
@@ -2379,12 +2404,16 @@ unsigned char io_OptShowCursorTxt = 0;
 unsigned char io_OptShowGebInfo = 0;
 int io_PolledCursorState[1] = {0};
 short io_PolledCursorY = 0;
+int io_PolledLeftButtonClicked = 0;
+int io_PolledLeftButtonHeld = 0;
+int io_PolledRightButtonHeld = 0;
 int io_PolledRightButtonReleased = 0;
 int io_RepeatKeyScancode = 0;
 int io_RepeatKeyTick = 0;
 int io_RightButtonHeld = 0;
 int io_RightButtonPressed = 0;
 int io_RightButtonReleased = 0;
+int io_RightClickDownTick = 0;
 char io_RightKeyDown = 0;
 char io_RightShiftKeyDown = 0;
 char io_ShiftKeyDown[1] = {0};
@@ -2955,7 +2984,7 @@ char str_PreloadAnimation_Invalid_character[1] = {0};
 char str_Produktion[1] = {0};
 char str_Pruegel[7] = {0};
 char str_QUICKSAVE[1] = {0};
-char str_RAUSWURF[9] = {0};
+char str_RAUSWURF[1] = {0};
 char str_RCPID[1] = {0};
 char str_RCP_li[1] = {0};
 char str_Random_decision_interrupt_running_track_s_propab[1] = {0};
@@ -3045,7 +3074,7 @@ char str_Verkauf_von_s[15] = {0};
 char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54] = {0};
 char str_Voicesample_not_found[1] = {0};
 char str_Voicesample_not_found_variation[1] = {0};
-char str_WAHRSAGERIN_FLUCH_0_d[23] = {0};
+char str_WAHRSAGERIN_FLUCH_0_d[1] = {0};
 char str_WARE_[1] = {0};
 char str_WASSER[7] = {0};
 char str_Y_Z_s[1] = {0};
@@ -3949,6 +3978,21 @@ void d2_WindowScrollChangedNoop(int index)
 }
 
 /* Function stubs */
+float* __stdcall D3DXMatrixMultiplyDispatch(float* a, float* b, float* c)
+{
+	return (void*) 0;
+}
+
+float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float d)
+{
+	return (void*) 0;
+}
+
+float* __stdcall D3DXVec3ProjectDispatch(float* a, float* b, void* c, float* d, float* e, float* f)
+{
+	return (void*) 0;
+}
+
 int __cdecl PrintInt(void)
 {
 	return 0;
