@@ -15604,3 +15604,14 @@ io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _io_P
 io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _io_PolledLeftButtonHeld
 io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _io_PolledRightButtonHeld
 io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _io_RightClickDownTick
+gm_ObjInflictTargetAffliction.c.obj : error LNK2001: unresolved external symbol _fcn_00505230
+gm_ObjInflictTargetAffliction.c.obj : error LNK2001: unresolved external symbol _fcn_005b22d0
+gm_ObjInflictTargetAffliction.c.obj : error LNK2001: unresolved external symbol _g_5eb94c
+gm_ObjInflictTargetAffliction.c.obj : error LNK2001: unresolved external symbol _g_a68d2c
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f261c
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f2620
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6fab40
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_74db40
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_74e1e0
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_7585e4
+ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_758ca4

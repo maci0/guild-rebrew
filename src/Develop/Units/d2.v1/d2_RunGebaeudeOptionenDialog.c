@@ -100,13 +100,13 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 void gm_BuyBuilding(int a, int b, int c, int d, int e);
 int gm_AccumulateTyped2(char* a);
 void d2_RunTechTreeDialog(char* a0, int a1);
-void d2_ShowSellGebaeudeDialog(char* a);
+void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_Panel_gebaeude_optionen_pergament[34];
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 void d2_RunSellGebaeudeDialog(char* a);
 void d2_ShowTechTreeEffects(int a);
-void d2_RunFireExtinguishDialog(char* a);
+void d2_RunFireExtinguishDialog(BUILDING_RECORD* e);
 int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005c3f10 */

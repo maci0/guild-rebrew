@@ -91,20 +91,21 @@ void io_FormatTextBuffer(char*, int, ...);
 /* ADDRESS: GOLDDETL 0x005b1930 */
 int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
 {
+	char _pad_5[12];
+	int _dummy_3;
 	int n;
 	int flag;
 	int holder;
 	int result;
 	int v;
+	int progress;
 	int width;
 	int dlg;
 	unsigned int btn;
 	int name;
 	register int slider;
-	int progress;
 	int dy;
 	int y;
-	register int chosen;
 	char text[0x20];
 	D2_LAW_SLOT_ITEM slots[16];
 	register unsigned short u1;
@@ -113,6 +114,8 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 	D2_LAW_HOUSE_SLOT* h;
 	D2_LAW_SLOT_ITEM* s;
 	int i;
+	int sel;
+	int shown;
 
 	result = 0;
 	holder = -1;
@@ -193,15 +196,15 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 			if (n != 0) {
 				y = 0x1e;
 				for (i = 0; i < n; i++) {
-					s = &slots[i];
 					flag = 1;
-					if (a2 == 0 || *(int*) (a2 + 4) == 0 ||
-						((v = (flag = ((
-								   int (*)(int, int, char, int)
-							   ) gm_MatchesTargetFilter)(gm_LocalPlayerSlot, s->id, (char) (int) a2, (int) rec)) |
-							  (*(int*) a2)) != 0)) {
+					shown = 1;
+					if (a2 != 0 && *(int*) (a2 + 4) != 0) {
+						flag = gm_MatchesTargetFilter(gm_LocalPlayerSlot, (unsigned short) slots[i].id, a2, (int) rec);
+						shown = flag | *(int*) a2;
+					}
+					if (shown != 0) {
 						btn = d2_AddElementToWindow(0x96, y, 0x5db, d2_CurrentWindowId);
-						s->btn = btn;
+						slots[i].btn = btn;
 						if (flag) {
 							if (holder == -1) {
 								holder = d2_CreateRadioGroup(1, btn);
@@ -211,22 +214,24 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 							}
 						}
 						{
-							progress = gm_CalcEntityFavor(gm_LocalPlayerSlot, s->id, 1);
-							s->label =
+							register int _reg_51;
+							progress = gm_CalcEntityFavor(gm_LocalPlayerSlot, slots[i].id, 1);
+							slots[i].label =
 								(d2_AddElementToWindow) (0x98,
 														 y + 1,
-														 *(int*) ((char*) gm_EntitySlotTable + s->id * 0x21c + 0x18c),
+														 *(int*) ((char*) gm_EntitySlotTable + slots[i].id * 0x21c + 0x18c),
 														 d2_CurrentWindowId);
 						}
-						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) str_1N3, s->id);
-						name = d2_ShowTxt(0x9e - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
-						s->name = name;
+						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) str_1N3, slots[i].id);
+						name = d2_ShowTxt(0x96 -(0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
+						slots[i].name = name;
 						((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;
 						(((D2_CONTROL_TL*) (d2_Controls))[name]).width = 0xa0;
 						d2_SetElementFont(name, 0x56);
-						((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (!flag);
+						((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = flag;
 						{
-							((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = flag;
+							register int _reg_2;
+							((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (!flag);
 							slider = d2_AddWindowValueGauge(
 								0x8c,
 								dy + y + 4,
@@ -238,10 +243,11 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 								d2_CurrentWindowId
 							);
 						}
-						s->slider = slider;
+						slots[i].slider = slider;
 						d2_SetElementValue(slider, 0, 0x64, progress);
 						d2_SetElementEnabled(slider, 0);
 						{
+							register int _reg_65;
 							d2_PositionControl(
 								((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x -
 									((((D2_CONTROL_TL*) (d2_Controls))[slider]).width - width) / 2 + 0x96,
@@ -263,23 +269,25 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
+			sel = -1;
 			for (i = 0; i < n; i++) {
 				if (d2_CurrentElementId == slots[i].btn) {
-					if (i > -1) {
-						result = (int) ((char*) gm_EntitySlotTable + 0x21c * slots[i].id);
-						if (cb != 0) {
-							cb(chosen, (int) rec);
-							flag = 1;
-							if (holder != -1) {
-								d2_ClearRadioGroup(holder);
-							}
-							holder = -1;
-						}
-						else {
-							d2_DialogCloseRequested = 1;
-						}
-					}
+					sel = i;
 					break;
+				}
+			}
+			if (sel > -1) {
+				result = (int) ((char*) gm_EntitySlotTable + 0x21c * slots[sel].id);
+				if (cb != 0) {
+					cb(result, (int) rec);
+					flag = 1;
+					if (holder != -1) {
+						d2_ClearRadioGroup(holder);
+					}
+					holder = -1;
+				}
+				else {
+					d2_DialogCloseRequested = 1;
 				}
 			}
 		}

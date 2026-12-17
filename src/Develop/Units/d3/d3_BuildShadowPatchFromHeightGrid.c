@@ -65,12 +65,12 @@ int d3_BuildShadowPatchFromHeightGrid(
 	int height;
 	int h0;
 	int h1;
+	int h2;
 	int h3;
 	int th;
 	int wp;
 	int hp;
-	float fx;
-	float fy;
+	float p[4];
 	float fz;
 	float sx;
 	float su;
@@ -101,23 +101,23 @@ int d3_BuildShadowPatchFromHeightGrid(
 		goto cleanup;
 	}
 
-	fx = (float) rect[0] * scale[0] + offset[0];
-	fy = (d3_WBufferEnabled ? 2.5f : 1.5f) + offset[1];
+	p[0] = (float) rect[0] * scale[0] + offset[0];
+	p[1] = (d3_WBufferEnabled ? 2.5f : 1.5f) + offset[1];
 	fz = (float) rect[2] * scale[2] + offset[2];
-	y = rect[2];
 	u2 = uv->v;
 	sz = fz;
 	sv = uv->v;
+	y = rect[2];
 
 	while (y <= rect[3]) {
 		x = rect[0];
-		sx = fx;
+		sx = p[0];
 		su = uv->u;
 		while (x <= rect[1]) {
 			height = *(unsigned char*) (base + y * stride + x);
 			hf = (float) height;
 			((GOLDTL_TerrainVertex*) verts)->x = sx;
-			((GOLDTL_TerrainVertex*) verts)->y = hf * scale[1] + fy;
+			((GOLDTL_TerrainVertex*) verts)->y = hf * scale[1] + p[1];
 			((GOLDTL_TerrainVertex*) verts)->z = sz;
 			((GOLDTL_TerrainVertex*) verts)->diffuse = diffuse;
 			((GOLDTL_TerrainVertex*) verts)->u = su;
@@ -138,7 +138,6 @@ int d3_BuildShadowPatchFromHeightGrid(
 	ops->Unlock(vb);
 	verts = 0;
 	th = (25.0f / scale[1]);
-	wp = w + 1;
 
 	i = 0;
 	while (i < h) {
@@ -147,8 +146,8 @@ int d3_BuildShadowPatchFromHeightGrid(
 			do {
 				h0 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j);
 				h1 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j + 1);
-				y = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
-				if (abs(h0 - h1) <= th && abs(h0 - y) <= th && abs(h1 - y) <= th) {
+				h2 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
+				if (abs(h0 - h1) <= th && abs(h0 - h2) <= th && abs(h1 - h2) <= th) {
 					((unsigned short*) idxs)[0] = (i * wp + j);
 					((unsigned short*) idxs)[1] = (i * wp + j + 1);
 					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);
@@ -156,7 +155,7 @@ int d3_BuildShadowPatchFromHeightGrid(
 					count++;
 				}
 				h3 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j + 1);
-				if (abs(h3 - h1) <= th && abs(h3 - y) <= th && abs(h1 - y) <= th) {
+				if (abs(h3 - h1) <= th && abs(h3 - h2) <= th && abs(h1 - h2) <= th) {
 					((unsigned short*) idxs)[0] = (i * wp + j + 1);
 					((unsigned short*) idxs)[1] = ((i + 1) * wp + j + 1);
 					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);
