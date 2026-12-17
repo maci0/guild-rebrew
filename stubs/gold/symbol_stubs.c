@@ -796,7 +796,9 @@ unsigned short d3sndw_SlotCount = 0;
 char* d3sndw_SlotStates = 0;
 char* d3sndw_SlotWaterIds = 0;
 const double dbl_0_0 = 0;
+double dbl_0_0005 = 0;
 const double dbl_0_001 = 0;
+double dbl_0_0025 = 0;
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
 const double dbl_0_0254 = 0;
@@ -1020,6 +1022,8 @@ float g_1009510 = 0;
 float g_1009530 = 0;
 float g_10095a4 = 0;
 float g_10095c4 = 0;
+float g_1009638 = 0;
+float g_1009658 = 0;
 float g_10096cc = 0;
 float g_10096ec = 0;
 float g_1009760 = 0;
@@ -1576,8 +1580,6 @@ int g_6f0468 = 0;
 int g_6f0720 = 0;
 int g_6f0748 = 0;
 int g_6f1b88 = 0;
-int g_6f1b90 = 0;
-char* g_6f1b94 = 0;
 int g_6f1b98 = 0;
 int g_6f1bb8 = 0;
 int g_6f1bbc = 0;
@@ -3014,6 +3016,7 @@ char str_f3_alwin_t_d[13] = {0};
 char str_fmt_02i[1] = {0};
 char str_fmt_i[1] = {0};
 char str_fmt_i_pct[5] = {0};
+char str_fmt_s_i[1] = {0};
 char str_gamedata_network[1] = {0};
 char str_gamedata_network_s_SAV[1] = {0};
 char str_gamedata_network_s_SRV[1] = {0};
@@ -3621,10 +3624,6 @@ int __cdecl d2_ReleaseSurface(void* o)
 	return 0;
 }
 
-void __cdecl d2_ResetRouteRadioGroup(void)
-{
-}
-
 char* __cdecl d2_SelectFont(int idx)
 {
 	(void) idx;
@@ -3853,11 +3852,6 @@ int __cdecl ai_RunBildung(int* actor, int* req)
 	return 0;
 }
 
-int __cdecl ai_RunBlutrache(int actor, char* a2, char* a3)
-{
-	return 0;
-}
-
 int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	return 0;
@@ -3869,11 +3863,6 @@ int __cdecl ai_RunDummyVergnuegen(void)
 }
 
 int __cdecl ai_RunEhrerbietung(char* entity, char* action)
-{
-	return 0;
-}
-
-int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 {
 	return 0;
 }
@@ -4290,10 +4279,6 @@ void __cdecl d2_ClearLastSpriteSize(int a, int b, int c, void* d)
 }
 
 void __cdecl d2_ClearScreen(void)
-{
-}
-
-void __cdecl d2_ClearStatusTextSlots(void)
 {
 }
 
@@ -5055,11 +5040,6 @@ int __cdecl d3_FindTextureVariant(int a, char b)
 	return 0;
 }
 
-char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
-{
-	return 0;
-}
-
 int __cdecl d3_FreeMeshObject(int a)
 {
 	return 0;
@@ -5367,14 +5347,6 @@ void __cdecl evt_RunScriptLine(char* a, int b)
 {
 }
 
-void __cdecl evt_SetScriptFlowState1(void)
-{
-}
-
-void __cdecl evt_SetScriptFlowState2(void)
-{
-}
-
 void __cdecl fcn_00468ea0(int a, int b, int c, int d)
 {
 }
@@ -5424,10 +5396,6 @@ void __cdecl gm_AdvanceRulerHistoricalEntry(void)
 {
 }
 
-void __cdecl gm_AllocAmbientAnimals(void)
-{
-}
-
 unsigned short __cdecl gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h)
 {
 	return 0;
@@ -5460,16 +5428,6 @@ float __cdecl gm_CalcEntityFlatDistance(int a, unsigned int b)
 float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 {
 	return 0.0f;
-}
-
-int __cdecl gm_CalcTownSlotProductionSupply(int a, int b)
-{
-	return 0;
-}
-
-int __cdecl gm_CalcTownSlotTargetStock(int a, int b)
-{
-	return 0;
 }
 
 int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
@@ -5576,15 +5534,7 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 {
 }
 
-void __cdecl gm_ResetWarehouseStock(void)
-{
-}
-
 void __cdecl gm_ResolveDuelHit(int action_context)
-{
-}
-
-void __cdecl gm_ResolveHeadSetIcons(void* a)
 {
 }
 
@@ -6231,11 +6181,6 @@ void __cdecl msx_InitSample(int sample_handle)
 {
 }
 
-int __cdecl msx_OpenDigOutput(int* out, int channels, int bits, int rate)
-{
-	return 0;
-}
-
 void __cdecl msx_PauseStream(int handle, int mode)
 {
 }
@@ -6317,10 +6262,6 @@ void __cdecl sb_LoadSampleBank(int a, int b)
 }
 
 void __cdecl sb_StartVoice(void* voice_state, int fadeIn, int loopLimit)
-{
-}
-
-void __cdecl tb_ShutdownTimer(void)
 {
 }
 
