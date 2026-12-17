@@ -77,6 +77,8 @@
       "event": "frame",
       "guard": "cloak && own_side",
       "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_GetEntityControlMask",
         "d3_SetSubtreeVisible",
         "d3_ChangeObjectTransparency"
       ],
@@ -89,11 +91,15 @@
       "event": "frame",
       "guard": "cloak && distance < 100",
       "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_GetEntityControlMask",
+        "gm_EntitiesDifferByOwnerPtr",
         "gm_CalcEntityFlatDistance",
+        "d3_SetSubtreeVisible",
         "d3_ChangeObjectTransparency"
       ],
       "src": "0x004d02b7",
-      "doc": "An enemy within 100 units notices the hidden man."
+      "doc": "An enemy within 100 units notices the hidden man. His opacity is 255 minus 2.55 per unit of distance to the nearest living enemy."
     },
     {
       "from": "*",
@@ -101,6 +107,10 @@
       "event": "frame",
       "guard": "cloak",
       "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_GetEntityControlMask",
+        "gm_EntitiesDifferByOwnerPtr",
+        "gm_CalcEntityFlatDistance",
         "d3_SetSubtreeVisible"
       ],
       "src": "0x004d0251",
@@ -111,7 +121,10 @@
       "to": "visible",
       "event": "frame",
       "src": "0x004d015a",
-      "doc": "Without the item there is nothing to hide."
+      "doc": "Without the item there is nothing to hide.",
+      "calls": [
+        "gm_GetEquippedCombatGear"
+      ]
     }
   ],
   "notes": [

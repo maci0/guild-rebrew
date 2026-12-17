@@ -77,4 +77,4 @@ stateDiagram-v2
 
 - The server does not keep a socket. SendBroadcastPacket (broadcast.c:13) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. broadcast.c also defines CloseBroadcastSocket for the same global, which is the server build's copy of nt_CloseBroadcastSocket.
 - nt_InitBroadcastSocket does not check setsockopt or bind.
-- The meaning of the records sent by he_BroadcastLeaderboard was not analysed here. It belongs to another slice.
+- he_BroadcastLeaderboard (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.

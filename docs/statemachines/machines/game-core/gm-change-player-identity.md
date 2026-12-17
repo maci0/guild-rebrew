@@ -12,7 +12,7 @@ Swaps two characters so that the heir continues in the slot, id and role of the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Heir takes over (gm_ChangePlayerIdentityImpl)](../../svg/game-core/gm-change-player-identity.svg)
 
@@ -55,12 +55,12 @@ stateDiagram-v2
 | Hand residences to the town |  | normal | Every residence (category 2) bound to the old head's slot is given to the town entity. |  |
 | Find the heir |  | normal | The heir is looked up by id. The head's total wealth is computed first so it can be carried over. |  |
 | Clear offices |  | normal | The heir joins the head's family number if it differs, and the old head loses all offices (Aemter). |  |
-| Build both records |  | normal | The continuing record is the heir's data under the head's id, slot index, role, rank byte and home. The occupation is kept from whichever of the two is further along in the same occupation group. The outgoing record is the head's data under the heir's id with role 9. |  |
+| Build both records |  | normal | The continuing record is the heir's data under the head's id, slot index, role, rank byte and home pointer (+0x170). That pointer was zeroed by gm_AssignBuildingOwner if it named one of the residences just handed to the town. The occupation is kept from whichever of the two is further along in the same occupation group. The outgoing record is the head's data under the heir's id with role 9. |  |
 | Write both slots |  | normal | Both prepared records are written into the slot table. |  |
 | Fix inventory owners |  | normal | The belongings in both slots get the id of the slot they now sit in as parent. |  |
 | Swap family references |  | normal | In every slot's eight relation ids the two ids are exchanged, so everybody's parent, spouse and child links follow the people. |  |
 | Carry over kind 9 items |  | normal | Objects of kind 9 held by the old head are added to the continuing character. gm_SumTreasury sums the same kind as the treasury, so this is the money. |  |
-| Set wealth and retire the old head |  | normal | The continuing slot gets the wealth computed earlier, 4 action points (+0x194) and cleared flags. The old head is killed with data kept. |  |
+| Set wealth and retire the old head |  | normal | The continuing slot gets the wealth computed earlier, 4 action points (+0x194) and cleared flags. The old head is killed with its record kept (gm_KillSpieler mode 0), which frees its object list, so belongings other than the kind 9 items copied before are lost. |  |
 | Slot index returned |  | final | The dynasty continues under the heir. |  |
 | Error returned |  | final | One of the two characters does not exist. |  |
 

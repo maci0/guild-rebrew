@@ -12,7 +12,7 @@ A model with vertex animation (flag 2 in its flags, original mesh present) gets 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 10 | `((D3_MESH*) model)->blendedMesh (+0x268)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Blended mesh of an animated model](../../svg/engine3d/d3-blended-mesh-lifecycle.svg)
 
@@ -48,11 +48,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No blended mesh | attach | `animated_model` | Blended mesh exists | Attaching an animation creates the blend target in advance. |  | `d3_CreateObjectMesh` | `d3_anim_frames.c:223` |
-| 1 | No blended mesh | draw | `object_animated && animated_model` | Blended mesh exists | The first draw of an animated object creates the mesh (also after a device reset dropped it) and fills it. |  | `d3_CreateObjectMesh` `d3_BlendMeshVertices` | `d3_GetObjectMesh.c:29` |
-| 2 | No blended mesh | draw |  | No blended mesh | A static object or a model without blending draws the original mesh. | returns `original mesh` |  | `d3_GetObjectMesh.c:45` |
-| 3 | Blended mesh exists | draw | `object_animated && lock_ok` | Blended mesh exists | The vertex buffer is locked, filled with the blended pose and unlocked; the blended mesh is drawn. | returns `blended mesh` | `d3_BlendMeshVertices` | `d3_GetObjectMesh.c:37` |
-| 4 | Blended mesh exists | draw | `object_animated` | Blended mesh exists | The lock failed, so the blended mesh is drawn with its previous contents. | returns `blended mesh` |  | `d3_GetObjectMesh.c:40` |
-| 5 | Blended mesh exists | draw |  | Blended mesh exists | A non-animated object of the same model still draws the original mesh. | returns `original mesh` |  | `d3_GetObjectMesh.c:45` |
+| 1 | No blended mesh | draw | `object_animated && animated_model` | Blended mesh exists | The first draw of an animated object creates the mesh (also after a device reset dropped it) and fills it. |  | `d3_CreateObjectMesh` `d3_BlendMeshVertices` | `0x00436995` |
+| 2 | No blended mesh | draw |  | No blended mesh | A static object or a model without blending draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
+| 3 | Blended mesh exists | draw | `object_animated && lock_ok` | Blended mesh exists | The vertex buffer is locked, filled with the blended pose and unlocked; the blended mesh is drawn. | returns `blended mesh` | `d3_BlendMeshVertices` | `0x004369d9` |
+| 4 | Blended mesh exists | draw | `object_animated` | Blended mesh exists | The lock failed, so the blended mesh is drawn with its previous contents. | returns `blended mesh` |  | `0x004369e7` |
+| 5 | Blended mesh exists | draw |  | Blended mesh exists | A non-animated object of the same model still draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
 | 6 | Blended mesh exists | attach |  | Blended mesh exists | The blend target already exists. |  |  | `d3_anim_frames.c:222` |
 | 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects.c:35` |
 | 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh.c:60` |
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `attach` | d3_AttachAnimationToContext | An animation starts on an object that uses the model. |
 | `draw` | d3_GetObjectMesh(object) | The renderer, shadow or picking code asks which mesh to draw for an object of the model. |
 | `device-reset` | d3_ResetDeviceObjects | The Direct3D device was lost and device objects are released before the reset. |
-| `free-model` | d3_ReleaseAGFMesh | The model is unloaded. |
+| `free-model` | d3_ReleaseAGFMesh | The last reference to the model is released (d3_ReleaseAGFMesh returns early while the count at +0x1e0 stays above 0) and the model is unloaded. |
 
 ## Variables
 
@@ -89,3 +89,4 @@ stateDiagram-v2
 - d3_GetObjectMesh (SIZE_MISMATCH) was read from GOLDTL native 0x00436930; it follows the C body.
 - d3_ReleaseAGFMesh tests bit 2 of +0x2a1 directly and d3_GetObjectMesh tests D3_MESH.flags, which is the same byte (+0x2a1).
 - GOLD (d3_anim_frames.c GOLD branch at 0x00435550) uses the same lazy creation.
+- When d3_CreateObjectMesh returns 0 on an animated draw, the call falls through to the original mesh (0x004369b3); with a null object or no model at +0x318 it returns 0 (0x00436947, 0x00436955).

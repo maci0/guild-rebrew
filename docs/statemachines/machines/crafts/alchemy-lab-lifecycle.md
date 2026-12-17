@@ -12,7 +12,7 @@ An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at buil
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 8 | `building+0x65 (ALCHEMY info record), first dword = alchemist entity id` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist laboratory lifecycle](../../svg/crafts/alchemy-lab-lifecycle.svg)
 
@@ -43,12 +43,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No alchemist | hire | `!lab_ok \|\| !slot_free` | No alchemist | The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff. | `ret = 0xffff` |  | `alchemistry_logic.c:331` |
-| 1 | No alchemist | hire |  | Alchemist at work | A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist. | `alchemist = 1`<br>`recipes = 1`<br>`ret = 1` | `m_alloc` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:568` |
-| 2 | Alchemist at work | hire | `lab_ok && slot_free` | Alchemist at work | Hiring into a staffed laboratory overwrites the record with the new alchemist. The code does not dismiss the old character here. | `recipes = 1`<br>`ret = 1` |  | `alchemistry_logic.c:560` |
+| 1 | No alchemist | hire |  | Alchemist at work | A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist. | `alchemist = 1`<br>`recipes = 1`<br>`ret = 1` | `gm_ResolveEntityById` `gm_RandomMod` `gm_RandomQuadratic` `gm_ff_Objekt` `init_SpawnBuildingCharacter` `ch_AssignHeadIcon` `m_alloc` `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:568` |
+| 2 | Alchemist at work | hire | `lab_ok && slot_free` | Alchemist at work | Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here. | `recipes = 1`<br>`ret = 1` |  | `alchemistry_logic.c:560` |
 | 3 | Alchemist at work | hire |  | Alchemist at work | The hire fails and the current alchemist stays. | `ret = 0xffff` |  | `alchemistry_logic.c:331` |
-| 4 | Alchemist at work | command |  | Alchemist at work | A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. | `ret = 0` |  | `ahm_DispatchCommand.c:32` |
+| 4 | Alchemist at work | command |  | Alchemist at work | A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2. | `ret = 0` |  | `ahm_DispatchCommand.c:32` |
 | 5 | No alchemist | command |  | No alchemist | Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist). | `ret = -2` |  | `ahm_DispatchCommand.c:29` |
-| 6 | Alchemist at work | fire |  | No alchemist | The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game. | `alchemist = 0`<br>`recipes = 0`<br>`ret = 1` | `gm_RemoveObjectByType` `gm_KillSpieler` | `ahm_HandleFireCommand.c:8` |
+| 6 | Alchemist at work | fire |  | No alchemist | The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game. | `alchemist = 0`<br>`recipes = 0`<br>`ret = 1` | `gm_RemoveObjectByType` `gm_KillSpieler` | `ahm_HandleFireCommand.c:18` |
 | 7 | No alchemist | load |  | Alchemist at work | Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record. | `alchemist = 1` | `ls_ReadVfsDataChecked` `m_alloc` | `alchemistry_logic.c:967` |
 
 ## Events
@@ -68,7 +68,7 @@ stateDiagram-v2
 | `slot_free` | input | bool | 1 |  | The character table (0x300 entries) has an unused entry or a dead one (kind 0xf) to reuse. |
 | `recipes` | output | int | 0 | 0..6 | How many of the six recipe places of the laboratory are in use. |
 | `alchemist` | output | bool | 0 |  | The laboratory has a living alchemist working in it. |
-| `ret` | output | int | 0 |  | Last result: new character index, 1, 0, or 0xffff for a failed hire. |
+| `ret` | output | int | 0 |  | Last result: a hire returns the new character index (the simulator shows 1) or 0xffff on failure; firing returns 1; a command returns 0, -1 (no such character), -2 (not a staffed alchemist) or -3 (unknown command tag). |
 
 ## Sources
 

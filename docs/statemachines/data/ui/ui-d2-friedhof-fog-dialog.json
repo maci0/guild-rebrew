@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Orders action 0x90 from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges whose product sets the cost. The order button sends the packet.",
+  "summary": "Orders action 0x90, the cemetery's \"fog of horror\", from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges, radius and intensity, whose product sets the cost. The order button sends the packet.",
   "sources": [
     {
       "function": "d2_OpenFriedhofFogDialog",
@@ -38,7 +38,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Setting of the first three step gauge chosen by the player. What it scales is not named in the code."
+      "doc": "Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog.c:183)."
     },
     {
       "name": "gauge2",
@@ -47,7 +47,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Setting of the second three step gauge chosen by the player. What it scales is not named in the code."
+      "doc": "Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog.c:184)."
     },
     {
       "name": "blocker_ok",
@@ -232,6 +232,6 @@
     }
   ],
   "notes": [
-    "The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order. The meaning of the two gauges is not named in the code."
+    "The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60."
   ]
 }

@@ -38,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 3 of the object flag byte at +0x210 (copied to the context's update bit)."
+      "doc": "Mask 8 of the object flag byte at +0x210 (copied to the context's update bit)."
     },
     {
       "name": "has_face",

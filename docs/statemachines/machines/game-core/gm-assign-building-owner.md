@@ -12,7 +12,7 @@ Binds a building to an owner and a character slot. It updates the slot's residen
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_AssignBuildingOwner steps](../../svg/game-core/gm-assign-building-owner.svg)
 
@@ -65,10 +65,10 @@ stateDiagram-v2
 | 4 | Clear old slot's residence pointer | step | `is_residence` | Update residence pointer | The building is a residence, so it may become the owner's main residence. |  |  | `spiel.c:3711` |
 | 5 | Clear old slot's residence pointer | step | `!is_residence` | Release master figure | Workshops and other buildings do not affect the owner's residence. |  |  | `spiel.c:3720` |
 | 6 | Update residence pointer | step |  | Release master figure | The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one. | `best_set = !current_better` | `gm_UpdateResidenceOwnerDecor` | `spiel.c:3714` |
-| 7 | Release master figure | step |  | Re-own carts | The master who ran the building is released from duty when a player dynasty takes over. |  | `gm_FindBuildingOwner` | `spiel.c:3731` |
+| 7 | Release master figure | step |  | Re-own carts | The master who ran the building is released from duty when a player dynasty takes over. |  | `gm_FindBuildingOwner` `gm_FindEntityByOwner` | `spiel.c:3731` |
 | 8 | Re-own carts | step | `is_client` | Update pennant | Carts based at this building now belong to the new owner and are repainted in the owner's colour. |  | `d3_SelectSceneContext` `ch_EnsureCharacterMeshes` `SelectTextureSet` | `spiel.c:3758` |
 | 9 | Re-own carts | step | `!is_client` | Returned | Carts based at this building now belong to the new owner. |  |  | `spiel.c:3570` |
-| 10 | Update pennant | step |  | Returned | The model treats state 5 like 6 and 7 through slot_is_dynasty. | `pennant = placed && slot_is_dynasty` | `d3_DestroyEntityWimpelNodes` `d3_CreateEntityFlagPennant` | `spiel.c:3759` |
+| 10 | Update pennant | step |  | Returned | The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test. | `pennant = placed && slot_is_dynasty` | `d3_DestroyEntityWimpelNodes` `d3_CreateEntityFlagPennant` | `spiel.c:3759` |
 
 ## Events
 

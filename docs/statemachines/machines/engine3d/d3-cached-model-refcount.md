@@ -12,7 +12,7 @@ A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_Rel
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 7 | `model +0x1e0 (reference count)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cached AGF model reference count](../../svg/engine3d/d3-cached-model-refcount.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loaded | acquire | `!cached && load_ok` | Loaded and referenced | The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_LODMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way. | `refs = refs + 1` | `d3_LoadCachedModel` `d3_LoadAGF` | `d3_AcquireModel.c:29` |
-| 1 | Not loaded | acquire | `!cached && !load_ok` | Not loaded | The AGF file is missing or fails to load and 0 is returned. |  | `d3_LoadCachedModel` | `d3_AcquireModel.c:27` |
+| 1 | Not loaded | acquire | `!cached && !load_ok` | Not loaded | The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:31-45). |  | `d3_LoadCachedModel` | `d3_AcquireModel.c:27` |
 | 2 | Loaded and referenced | acquire | `cached` | Loaded and referenced | A cache hit returns the model without raising the count. |  |  | `d3_AcquireModel.c:20` |
 | 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart.c:143` |
 | 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart.c:106` |
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `acquire` | d3_AcquireModel(base, alt) | A caller (for example gm_InitGameSession, cut_SetupBattleArena, the animal model queue) asks for a model by name. |
-| `release` | model->release (+0x1ec) | d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown. |
+| `release` | model->release (+0x1ec) | d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by gv_SpawnIfPending (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied. |
 | `attach` | d3_AttachModelPart(entity, part, id) | A scene object (read by rd_object through d3_AttachCachedModelParts) takes an already cached model as its main part, extra part or LOD part. |
 
 ## Variables

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-combat-turn-frame.json`](../../data/ui/ui-d2-comb
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Fight and cannon screens](map-ui-combat.md)
 
-Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.
+Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-combat-turn-frame)
 
@@ -40,14 +40,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Turn running | frame | `clock_expired \|\| cancelled` | Turn screen closing | Time is up or a side gave up, so the turn screen is closed. |  |  | `d2_UpdateCombatFrame.c:51` |
 | 1 | Turn running | frame |  | Turn running | All combat overlays are refreshed for this frame. |  | `d2_SetElementValue` `d3_UpdateCameraAtScreenEdges` `d2_UpdateCombatUnitHud` `cut_UpdateCombatHoverTarget` `d2_SelectClickedCombatWorker` `cut_UpdateCombatSelectionBox` `cut_UpdateCombatEffects` `d2_UpdateEntityOverlays` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` | `d2_UpdateCombatFrame.c:41` |
-| 2 | Turn running | special-click |  | Turn running | The player's entity slot of the fight is sent to the server with order code 5. |  | `gm_FindOrCreateEntitySlot` `cm_SendUpdateCutsceneEntitySlot` | `d2_UpdateCombatFrame.c:58` |
+| 2 | Turn running | special-click |  | Turn running | The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. |  | `gm_FindOrCreateEntitySlot` `cm_SendUpdateCutsceneEntitySlot` | `d2_UpdateCombatFrame.c:58` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | d2_UpdateCombatFrame(record) | One frame of the combat screen. |
-| `special-click` | click on the special action button | The player presses the button d2_CombatSpecialActionBtnId. |
+| `special-click` | click on the special action button | The player presses the button d2_CombatSpecialActionBtnId, the give up button. |
 
 ## Variables
 
@@ -64,4 +64,4 @@ stateDiagram-v2
 
 ## Notes
 
-- What order code 5 means (for example flee or surrender) is not named in the code.
+- Order codes of a fight: 0 idle, 1 walk, 2 attack, 3 flee, 4 conquer, 5 surrender (the give up button), 6 loot, 7 step back, 8 cheer.

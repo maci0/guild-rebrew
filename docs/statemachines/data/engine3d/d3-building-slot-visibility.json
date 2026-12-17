@@ -43,14 +43,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities found the item or room in the viewed building."
+      "doc": "gm_QueryEntities found the item or room in the viewed building. An ordinary item missing from the item list is also looked up as a room (filter 6) in the building record +0x5d before it is hidden."
     },
     {
       "name": "may_enter",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The object is of kind 2 or 6, the player is inside a building and gm_GetEntityUiFlags reports bit 0x4000."
+      "doc": "The object is of kind 2 or 6, the player is inside a building and gm_GetEntityUiFlags reports mask 0x4000."
     },
     {
       "name": "name_rule",
@@ -149,7 +149,7 @@
         "gm_QueryEntities",
         "d3_SetSubtreeVisible"
       ],
-      "doc": "The room or object exists but cannot be entered from here: it is shown without a click target.",
+      "doc": "The room or object exists but cannot be entered from here: it is shown. Its pick mask +0x224 is set to 0 (no click target) unless it is a kind 2 or 6 object inside a building interior, where the mask is left unchanged.",
       "src": "d3_UpdateBuildingSlotVisibility.c:168"
     },
     {
@@ -176,7 +176,7 @@
       "calls": [
         "d3_SetSubtreeVisible"
       ],
-      "doc": "The building does not have the item: the slot stays empty. Kind 0x21 slots and nodes whose byte +0x216 equals 1 are not hidden.",
+      "doc": "The building does not have the item: the slot stays empty. Its slot link +0x204 is cleared. Kind 0x21 slots are left alone, and nodes whose dword +0x218 equals 1 keep their visibility.",
       "src": "d3_UpdateBuildingSlotVisibility.c:191"
     },
     {

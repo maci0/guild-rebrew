@@ -103,12 +103,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `io_UpdateMouseClickState` | native disassembly | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The Gold branch of the C (REBREW_GOLD, io_UpdateMouseClickState.c:107) clears the press time (0x6310c8) unconditionally after the left button block. Gold native 0x00410ac0 has no such store (0x00410c0a falls through to the right button code), so the press timer survives between calls as modelled here. The GoldTL branch of the C matches native.
-
 ## Notes
 
 - Read from the GoldTL bytes at 0x411b80 (the function is SIZE_MISMATCH in all three client editions).

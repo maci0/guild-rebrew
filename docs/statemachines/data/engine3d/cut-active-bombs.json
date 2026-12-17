@@ -5,7 +5,7 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+  "summary": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
   "stateVar": "d3_ActiveBombs[i].object",
   "sources": [
     {

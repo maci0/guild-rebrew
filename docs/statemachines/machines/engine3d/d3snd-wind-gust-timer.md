@@ -12,7 +12,7 @@ A timer inside the rain sound update that plays a single wind gust (Boehe) now a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `d3snd_WindGustLastTick` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wind gust timer](../../svg/engine3d/d3snd-wind-gust-timer.svg)
 

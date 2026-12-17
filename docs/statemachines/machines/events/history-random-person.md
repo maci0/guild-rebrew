@@ -12,7 +12,7 @@ Five placeholder handlers pick a random person with a certain office or professi
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random office holder or cleric](../../svg/events/history-random-person.svg)
 
@@ -102,4 +102,5 @@ stateDiagram-v2
 - Line references point at hst_HandleRndGildenmeister; the other four handlers repeat the same search with another test.
 - Tests: guild master office field +0x169 in 0x1e to 0x21; office holders field +0x166 above 0 and not 0xf, 0x15 or 0x1a, plus sex 1 (Amtstraegerin) or 0 (Amtstraeger); church professions class 0xd to 0x12.
 - hst_HandleRndGildenmeister does not test whether the person is already in a group; the other four handlers do.
-- hst_HandleRndAmtsperson returns 0 for mode 2.
+- hst_HandleRndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.
+- For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_person_token_handlers.c:822); the others test the office byte (+0x169 or +0x166).

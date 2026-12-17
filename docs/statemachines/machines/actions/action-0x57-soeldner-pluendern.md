@@ -68,7 +68,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `keep_roll` | input | int | 1 | 0..1 | gm_RandomMod(2) in the create handler. 0 keeps the record, any other value frees it at once, so only about half of the people are plundered. |
-| `buildings` | input | int | 1 | 0..16 | Number of buildings of the person that qualify: building type category 1 by gm_GetBuildingTypeCategory, or prototype category 9. At most 16 are collected; one of them is picked at random. |
+| `buildings` | input | int | 1 | 0..16 | Number of buildings of the person that qualify: workshops (gm_GetBuildingTypeCategory 1: classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20) or the long-distance trader's warehouse (prototype class 9, building types 0x1A..0x1C). At most 16 are collected; one of them is picked at random. |
 | `has_storage` | input | bool | 1 |  | The picked building holds a storage object of prototype 0x2a, or else one of prototype 0x116. |
 | `player_kind` | input | bool | 1 |  | The person's entity record has kind 6 (entity_state == 6), the kind given to a player character created on this machine. |
 | `value_lost` | output | int | 0 |  | Sum of season price times taken amount over all wares removed, as computed for the message. 0 means nothing was taken and no message is shown. |
@@ -87,6 +87,6 @@ stateDiagram-v2
 - The C name cm_RequestSellObjekt is misleading: the function is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers.c:174, and it removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).
 - Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:49). No code path that sets such a state for kind 0x57 was found, so it is not modeled.
 - value_lost is the season price sum used only for the message text; no money is moved.
-- The building filter mixes gm_GetBuildingTypeCategory(type) == 1 with the prototype's own category byte == 9. Which building classes these are in game terms was not traced.
+- The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; spiel.c:3352), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).
 - The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.
 - GOLD 0x00548e00 and GOLDDETL 0x005371d0 are the same 560-byte run handler; the create handler is 61 bytes in GOLD and GOLDTL.

@@ -12,7 +12,7 @@ A child object can follow a named attach point of its parent model (for example 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Attach point binding and child pose](../../svg/engine3d/d3-child-anim-pose.svg)
 

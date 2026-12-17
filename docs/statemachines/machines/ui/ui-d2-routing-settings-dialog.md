@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-routing-settings-dialog.json`](../../data/ui/ui-d
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal settings dialog of a trade route. A five step gauge edits byte p+0x31, one button toggles byte p+0x33 through a set attribute command, one button clears all route points and one closes. On exit a changed gauge value is sent to the server.
+Modal settings dialog of a trade route. A five step gauge edits the route's frequency (byte p+0x31, 0 to 4), one button switches the route on or off (byte p+0x33) through a set attribute command, one button clears all route points and one closes. On exit a changed gauge value is sent to the server.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-routing-settings-dialog)
 
@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `mode33` | internal | bool | 0 |  | Byte p+0x33. Selects the mode text 0x42ec + value and the toggle button label g_14b5ed8[value]. The dialog only sends the inverted value. The record changes when the command is applied. |
-| `gauge_changed` | input | bool | 0 |  | d2_GetControlValue(list) differs from byte p+0x31 when the loop ends. |
+| `mode33` | internal | bool | 0 |  | Byte p+0x33: whether the route is active. Selects the mode text 0x42ec + value and the toggle button label g_14b5ed8[value]. The dialog only sends the inverted value. The record changes when the command is applied. |
+| `gauge_changed` | input | bool | 0 |  | d2_GetControlValue(list) differs from the route frequency byte p+0x31 (0 to 4) when the loop ends. |
 | `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. The clear button writes 2. |
 | `route_cleared` | output | bool | 0 |  | The route point list was freed and rebuilt with one point. |
 | `toggle_sent` | output | int | 0 |  | Number of set attribute commands sent for p+0x33. |
@@ -90,4 +90,4 @@ stateDiagram-v2
 
 - The loop is a while loop: main_RunFrameLoop runs before the first input check.
 - GOLD includes d2_gold_gauge_calls.h for the gauge helpers. The control flow in the source is the same for GOLD, GOLDDETL and GOLDTL, all RELOC.
-- The meaning of the gauge steps and of byte p+0x33 is not named in this file. The labels come from g_14b5eb4 to g_14b5ec4 and g_14b5ed8.
+- Byte p+0x31 of the cart is the route's frequency, 0 to 4, and p+0x33 tells whether the route is active. The labels come from g_14b5eb4 to g_14b5ec4 and g_14b5ed8.

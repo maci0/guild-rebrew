@@ -48,11 +48,11 @@
 <text class="fa-ac" x="753.5" y="278.0" text-anchor="middle">/ cur++ …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M971.0,282.0 C444.0,306.0 444.0,317.0 444.0,326.5 C444.0,336.0 444.0,344.0 444.0,352.0 C444.0,360.0 444.0,368.0 444.0,377.5 C444.0,387.0 444.0,398.0 403.0,420.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M971.0,282.0 C444.0,306.0 444.0,317.0 444.0,326.5 C444.0,336.0 444.0,344.0 444.0,352.0 C444.0,360.0 444.0,368.0 444.0,377.5 C444.0,387.0 444.0,398.0 403.0,420.0"/>
-<rect class="fa-lbg" x="400.0" y="328.0" width="88" height="48" rx="4"/>
-<text class="fa-ev" x="444.0" y="342.0" text-anchor="middle">segment-end</text>
-<text class="fa-gd" x="444.0" y="356.0" text-anchor="middle">[hold]</text>
-<text class="fa-ac" x="444.0" y="370.0" text-anchor="middle">/ count-- …</text>
+<path class="fa-line" d="M971.0,282.0 C468.0,306.0 468.0,317.0 468.0,326.5 C468.0,336.0 468.0,344.0 468.0,352.0 C468.0,360.0 468.0,368.0 468.0,377.5 C468.0,387.0 468.0,398.0 403.0,420.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M971.0,282.0 C468.0,306.0 468.0,317.0 468.0,326.5 C468.0,336.0 468.0,344.0 468.0,352.0 C468.0,360.0 468.0,368.0 468.0,377.5 C468.0,387.0 468.0,398.0 403.0,420.0"/>
+<rect class="fa-lbg" x="400.0" y="328.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="468.0" y="342.0" text-anchor="middle">segment-end</text>
+<text class="fa-gd" x="468.0" y="356.0" text-anchor="middle">[hold]</text>
+<text class="fa-ac" x="468.0" y="370.0" text-anchor="middle">/ cur = count - 1 …</text>
 </g>
 <g class="fa-edge" data-i="3">
 <path class="fa-line" d="M892.0,246.8 C617.0,246.8 614.0,253.4 614.0,260.0 C614.0,266.6 617.0,273.2 892.0,273.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M892.0,246.8 C617.0,246.8 614.0,253.4 614.0,260.0 C614.0,266.6 617.0,273.2 892.0,273.2"/>

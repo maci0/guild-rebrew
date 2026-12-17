@@ -5,7 +5,7 @@
   "parent": "cut-combat-attack",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Last step of a throw. A bomb or a pot appears in the world and the host takes one piece from the stock of the thrower.",
+  "summary": "Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c",
@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The weapon is a pot (0x176), otherwise a bomb (0x174)."
+      "doc": "The weapon is the pot grenade (0x176), otherwise the timed bomb (0x174)."
     },
     {
       "name": "is_host",
@@ -69,9 +69,9 @@
     },
     {
       "id": "pot-flies",
-      "label": "Pot flies",
+      "label": "Pot grenade flies",
       "kind": "final",
-      "doc": "The pot flies to the chosen place."
+      "doc": "The pot grenade flies to the chosen place."
     }
   ],
   "transitions": [
@@ -84,11 +84,12 @@
         "stock = stock - 1"
       ],
       "calls": [
+        "gm_FindEntityActiveItem",
         "cm_RequestChangeAttribute",
         "cut_SpawnBombThrow"
       ],
       "src": "cut_FinishPotThrow.c:32",
-      "doc": "The pot leaves the hand and the host counts one less."
+      "doc": "The pot grenade leaves the hand and the host counts one less."
     },
     {
       "from": "swing",
@@ -99,7 +100,7 @@
         "cut_SpawnBombThrow"
       ],
       "src": "cut_FinishPotThrow.c:32",
-      "doc": "The pot leaves the hand."
+      "doc": "The pot grenade leaves the hand."
     },
     {
       "from": "swing",
@@ -111,6 +112,8 @@
       ],
       "calls": [
         "d3_SpawnBombObject",
+        "sb_PlayVoice",
+        "gm_FindEntityActiveItem",
         "cm_RequestChangeAttribute"
       ],
       "src": "cut_FinishBombThrow.c:31",
@@ -121,13 +124,15 @@
       "to": "bomb-flies",
       "event": "release",
       "calls": [
-        "d3_SpawnBombObject"
+        "d3_SpawnBombObject",
+        "sb_PlayVoice"
       ],
       "src": "cut_FinishBombThrow.c:31",
       "doc": "The bomb is thrown."
     }
   ],
   "notes": [
-    "What a bomb does afterwards is described in cut-active-bombs."
+    "What a bomb does afterwards is described in cut-active-bombs.",
+    "The host takes a piece only when the thrower has an active item (gm_FindEntityActiveItem), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine."
   ]
 }

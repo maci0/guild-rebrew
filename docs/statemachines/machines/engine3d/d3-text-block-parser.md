@@ -12,7 +12,7 @@ d3_ParseTextBlock reads one brace block of a text model or material file line by
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text model block parser](../../svg/engine3d/d3-text-block-parser.svg)
 

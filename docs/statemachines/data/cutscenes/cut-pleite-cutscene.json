@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Single player game (bit 8 of the mode flags)."
+      "doc": "Single player game (mask 8 of gm_ClientModeFlags). The message text is chosen by mask 4 (network game) instead."
     },
     {
       "name": "game_over",
@@ -104,8 +104,15 @@
       "to": "enter",
       "event": "start",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "sb_LoadLocalizedSampleBank",
+        "msx_StartMusicIfAllowed",
         "cut_StartSceneCutscene",
-        "evt_StartGfxScript"
+        "d3_BlendSceneLightingPreset",
+        "d3_InterpolateSceneFog",
+        "d3_InitSkyLayer",
+        "evt_StartGfxScript",
+        "cut_WaitForTimeoutOrInput"
       ],
       "src": "cut_RunPleiteCutscene.c:82",
       "doc": "The scene opens."
@@ -199,10 +206,19 @@
         "game_over = 1"
       ],
       "calls": [
+        "cut_FadeToBlack",
+        "evt_StopScriptIfActive",
+        "cut_WaitForScript",
+        "d3_DestroySkyLayer",
+        "d3_DestroySceneRain",
+        "cut_CleanupCutscene",
+        "d3snd_StopTrackedVoices",
+        "sb_ReleaseSampleBank",
+        "msx_RestoreMusicIfAllowed",
         "main_ExitToFrameHandler"
       ],
       "src": "cut_RunPleiteCutscene.c:127",
-      "doc": "The game is lost."
+      "doc": "The scene is torn down, the family head's health is set to 0 and the game is left for the main menu."
     },
     {
       "from": "message",
@@ -212,10 +228,19 @@
         "game_over = 1"
       ],
       "calls": [
+        "cut_FadeToBlack",
+        "evt_StopScriptIfActive",
+        "cut_WaitForScript",
+        "d3_DestroySkyLayer",
+        "d3_DestroySceneRain",
+        "cut_CleanupCutscene",
+        "d3snd_StopTrackedVoices",
+        "sb_ReleaseSampleBank",
+        "msx_RestoreMusicIfAllowed",
         "gm_LiquidateEntityAssets"
       ],
       "src": "cut_RunPleiteCutscene.c:131",
-      "doc": "House and goods of the family are sold off."
+      "doc": "The scene is torn down and house and goods of the family are sold off."
     }
   ]
 }

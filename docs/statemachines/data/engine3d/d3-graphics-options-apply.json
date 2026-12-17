@@ -95,6 +95,20 @@
       "type": "bool",
       "init": 0,
       "doc": "Argument of d3_SetHighlightMode."
+    },
+    {
+      "name": "fog_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_FogDistanceScale was recomputed from the fog slider in this call; it is left alone while the player is inside a building."
+    },
+    {
+      "name": "height_reevaluated",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SetCameraHeightFraction was called in this call, which happens only in the world view."
     }
   ],
   "events": [
@@ -187,7 +201,10 @@
         "d3_ConfigureSceneRenderQuality"
       ],
       "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
-      "src": "d3_ApplyGraphicsOptions.c:94"
+      "src": "d3_ApplyGraphicsOptions.c:94",
+      "actions": [
+        "fog_set = !in_building"
+      ]
     },
     {
       "from": "quality",
@@ -208,7 +225,10 @@
         "d3_SetFloorMipmapping"
       ],
       "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",
-      "src": "d3_ApplyGraphicsOptions.c:104"
+      "src": "d3_ApplyGraphicsOptions.c:104",
+      "actions": [
+        "height_reevaluated = in_world_hud"
+      ]
     },
     {
       "from": "camera",

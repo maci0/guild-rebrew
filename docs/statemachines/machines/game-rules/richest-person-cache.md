@@ -12,7 +12,7 @@ gm_FindRichestEntity keeps the richest living person in a cached record pointer 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `RICHEST_CACHE (GOLDTL 0x773d5c)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Richest person cache](../../svg/game-rules/richest-person-cache.svg)
 
@@ -58,9 +58,9 @@ stateDiagram-v2
 | `cache_year` | internal | int | 0 |  | RICHEST_CACHE_YEAR (GOLDTL 0x69643c): the game year (gm_GameTime first field) of the last scan. |
 | `cache_value` | output | int | 0 |  | RICHEST_CACHE_VALUE (GOLDTL 0x696440): wealth of the cached person from gm_CalcPersonWealth, or 0xc80 when the last scan found nobody. |
 | `year` | input | int | 0 |  | Current game year, the first field of gm_GameTime. |
-| `cached_valid` | input | bool | 1 |  | The cached record still holds a live slot (id not 0xffff) and its byte +8 is nonzero. |
+| `cached_valid` | input | bool | 1 |  | The cached record still holds a used slot (id not 0xffff) and its byte +8 is nonzero. Only the slot is checked, so a slot reused by another person passes. |
 | `best_wealth` | input | int | 0 |  | Highest gm_CalcPersonWealth value found by the scan. |
-| `candidate_found` | input | bool | 1 |  | The scan found a used slot with kind byte below 10 and byte +8 above 0. |
+| `candidate_found` | input | bool | 1 |  | The scan found a used slot with kind byte below 10, byte +8 nonzero and gm_CalcPersonWealth above -100000 (start value 0xfffe7960 at 0x004fd40f). Ties keep the lowest slot index. |
 
 ## Sources
 

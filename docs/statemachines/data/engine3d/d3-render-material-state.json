@@ -190,7 +190,7 @@
         "env_map = in_envmap"
       ],
       "src": "d3_SetRenderMaterialState.c:51",
-      "doc": "Another transparent surface: blending stays on, no device call for the blend mode."
+      "doc": "Another transparent surface: blending stays on, but the source and destination blend factors 5 and 6 (and fog on, when the pass uses fog) are written to the device again on every such call; only the additive state is cached."
     },
     {
       "from": "additive",

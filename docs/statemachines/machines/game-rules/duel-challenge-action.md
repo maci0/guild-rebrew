@@ -12,7 +12,7 @@ gm_RunDuelChallengeAction insults a person, which may lead to a duel. AI persons
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Insult action (Beleidigung, may lead to a duel)](../../svg/game-rules/duel-challenge-action.svg)
 
@@ -47,9 +47,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | run |  | AI or human? | A person decides to insult someone, which may lead to a duel. |  |  | `gm_RunDuelChallengeAction.c:38` |
 | 1 | Returned | run |  | AI or human? | The privilege of insult (Beleidigung) is invoked again. |  |  | `gm_RunDuelChallengeAction.c:38` |
-| 2 | AI or human? | automatic | `kind != 6 && kind != 7 && !target_found` | Returned | The AI opponent no longer exists; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` |  | `gm_RunDuelChallengeAction.c:52` |
-| 3 | AI or human? | automatic | `kind != 6 && kind != 7` | Returned | The AI challenger sends the challenge with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points. | `ret = 0x10`<br>returns `0x10` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` | `gm_RunDuelChallengeAction.c:74` |
-| 4 | AI or human? | automatic |  | Opponent picker open | A human challenger is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm, sends the insult action 0x47 with two random insult texts and takes 2 action points. |  | `d2_OpenTargetPicker` `d2_ShowDuelChallengeDialog` | `gm_RunDuelChallengeAction.c:83` |
+| 2 | AI or human? | automatic | `kind != 6 && kind != 7 && !target_found` | Returned | The AI opponent no longer exists; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` | `gm_LookupEntityRecordById` | `gm_RunDuelChallengeAction.c:52` |
+| 3 | AI or human? | automatic | `kind != 6 && kind != 7` | Returned | The AI challenger sends the insult action 0x47 with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points. The AI path checks neither its action points nor whether the target is already bound to a duel. | `ret = 0x10`<br>returns `0x10` | `gm_LookupEntityRecordById` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestModifyHealth` | `gm_RunDuelChallengeAction.c:74` |
+| 4 | AI or human? | automatic |  | Opponent picker open | A human challenger (kind 6, and also kind 7 on this machine) is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm with at least 2 action points, sends the insult action 0x47 with two random insult texts, waits for the command, takes 2 action points and reports text 0x1d6a. With fewer than 2 points message 0x74 appears and the scroll stays open. |  | `io_FormatTextBuffer` `d2_OpenTargetPicker` `d2_ShowDuelChallengeDialog` `d2_ShowModalMessageBox` `d2_LoadForm` `io_AppendText` `d2_CheckActionBlocker` `gm_RandomMod` `cm_SendCopyEntityData` `cm_GetCommandStatus` `cm_StepCommandQueue` `cm_RequestModifyHealth` `d2_DestroyForm` | `gm_RunDuelChallengeAction.c:83` |
 | 5 | Opponent picker open | picker-closed | `picked_flag` | Returned | The picked person is already bound to a duel. The code returns 0x81, which makes the privilege panel rebuild its list. | `ret = 0x81`<br>returns `0x81` |  | `gm_RunDuelChallengeAction.c:85` |
 | 6 | Opponent picker open | picker-closed |  | Returned | Any other outcome, including a challenge sent from the dialog, returns 2: the privilege stays listed as usable. | `ret = 2`<br>returns `2` |  | `gm_RunDuelChallengeAction.c:87` |
 

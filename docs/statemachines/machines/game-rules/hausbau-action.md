@@ -10,9 +10,9 @@ Hausbau (house building) action record. Each tick of gm_HandleHausbau runs the s
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 10 | 21 | `HE_ACTION_RECORD.action_state (+0x70)` |
+| fsm | 3 (Component) | 10 | 22 | `HE_ACTION_RECORD.action_state (+0x70)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hausbau construction action](../../svg/game-rules/hausbau-action.svg)
 
@@ -41,9 +41,10 @@ stateDiagram-v2
     s4 --> s8: tick [!pending_busy && !building_ok]
     s4 --> s8: tick [!pending_busy && !model_ok]
     s4 --> s5: tick [!pending_busy && 1]
-    s5 --> s8: tick [!pending_busy && !building_ok || !lot_ok]
+    s5 --> s8: tick [!pending_busy && (!building_ok || !lot_ok)]
     s5 --> s6: tick [!pending_busy && 1]
     s6 --> s6: clear-script-done [clearing ＞ 0]
+    s6 --> s6: tick [!pending_busy && clearing ＞ 0]
     s6 --> s8: tick [!pending_busy && clearing == 0 && !lot_ok]
     s6 --> s7: tick [!pending_busy && clearing == 0]
     s7 --> s9: tick [!pending_busy && work_ready && stage + stages_g…]
@@ -81,18 +82,19 @@ stateDiagram-v2
 | 6 | 3 Await building record | tick | `!pending_busy && !flag4 && cmd_status == 2` | -1 / -2 Abort | The host refused to create the building. Construction is cancelled. |  | `cm_SendSetHE` | `0x0057469c` |
 | 7 | 3 Await building record | tick | `!pending_busy && !flag4 && cmd_status == 1 && !building_ok` | -1 / -2 Abort | The command finished but returned no building, for example because all 256 slots are taken. Construction is cancelled. |  | `cm_SendSetHE` | `0x005746cb` |
 | 8 | 3 Await building record | tick | `!pending_busy && !flag4 && cmd_status == 1` | 4 Create scene model | The new building exists. Its id is stored in the action (+0xb8 and +0x10). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x005746d4` |
-| 9 | 4 Create scene model | tick | `!pending_busy && !building_ok` | -1 / -2 Abort | The building record vanished before the model was made. The action aborts locally, without a command. |  |  | `0x00574722` |
-| 10 | 4 Create scene model | tick | `!pending_busy && !model_ok` | -1 / -2 Abort | The 3D model of the building could not be created. Construction is cancelled. |  | `he_CreateGebaeudeSceneModel` `cm_SendSetHE` | `0x00574755` |
-| 11 | 4 Create scene model | tick | `!pending_busy && 1` | 5 Start lot clearing | The construction site appears in the town. The time per build stage is set from the prototype's build time divided by the number of stage meshes (10 minutes per stage in the all controllable debug mode). | `stage = 0` | `he_CreateGebaeudeSceneModel` `d3_BindEntitySceneObject` `d3_CountBuildStageMeshes` `gm_AddTime` | `0x0057480f` |
-| 12 | 5 Start lot clearing | tick | `!pending_busy && !building_ok \|\| !lot_ok` | -1 / -2 Abort | The building or its Bauplatz (building lot) cannot be found. Construction is cancelled. |  | `cm_SendSetHE` | `0x00574954` |
-| 13 | 5 Start lot clearing | tick | `!pending_busy && 1` | 6 Wait for lot clearing | One removal script starts for each plant or tree on the lot, with d3_AnimateBuildStage as its completion callback. The next check is due in 10 minutes. | `clearing = lot_objects` | `lc_GetGebaeudeBauplatz` `d3_VisitSceneObjects` `evt_LoadGfxScript` `evt_RunGfxScript` `gm_AddTime` | `0x00574aaa` |
-| 14 | 6 Wait for lot clearing | clear-script-done | `clearing > 0` | 6 Wait for lot clearing | One plant has finished its removal animation. | `clearing--` |  | `d3_AnimateBuildStage.c:21` |
-| 15 | 6 Wait for lot clearing | tick | `!pending_busy && clearing == 0 && !lot_ok` | -1 / -2 Abort | The lot disappeared while it was being cleared. Construction is cancelled. |  | `cm_SendSetHE` | `0x00574b1c` |
-| 16 | 6 Wait for lot clearing | tick | `!pending_busy && clearing == 0` | 7 Raise build stages | The lot is clear. The plant objects are deleted and the work clock starts. While scripts still run the tick only pushes the due time on by 20 minutes (0x00574ad2). |  | `d3_VisitSceneObjects` `d3_DestroyObject` `gm_AddTime` | `0x00574c1d` |
-| 17 | 7 Raise build stages | tick | `!pending_busy && work_ready && stage + stages_gained > stage_count` | Action freed | The building is finished: it gets its final look with season textures and a pennant, the under construction bit (bit 2 of +0x5a) is cleared, and the owner and other players get a news message. For residences (types 4 to 7) the owner's home pointer is updated. | `stage += stages_gained`<br>`freed = 1` | `d3_UpdateBuildStageMeshes` `evt_RequestScriptExit` `rd_ConnectBuildingToSupermap` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `sim_PriorityUpdate` `he_FreeAction` | `0x00575358` |
-| 18 | 7 Raise build stages | tick | `!pending_busy && work_ready` | 7 Raise build stages | Enough work time has passed for another stage, so the building visibly grows. From stage 2 on a crane script (id in +0xbc) runs. | `stage += stages_gained` | `d3_UpdateBuildStageMeshes` `gm_AddTime` | `0x00574e6a` |
-| 19 | 7 Raise build stages | tick | `!pending_busy && !work_ready` | 7 Raise build stages | Not enough work time yet. The action checks again in 30 minutes. |  | `gm_AddTime` | `0x00574c6a` |
-| 20 | -1 / -2 Abort | tick | `!pending_busy && 1` | Action freed | The crane script stops, the scaffolding is hidden (stage set past the last one) and the authoritative side has the building record destroyed. | `freed = 1` | `evt_RequestScriptExit` `d3_UpdateBuildStageMeshes` `cm_RequestDestroyBuilding` `he_FreeAction` | `0x0057540c` |
+| 9 | 4 Create scene model | tick | `!pending_busy && !building_ok` | -1 / -2 Abort | The building record vanished before the model was made. The action aborts locally, without a command. |  | `gm_ResolveEntityById` | `0x00574722` |
+| 10 | 4 Create scene model | tick | `!pending_busy && !model_ok` | -1 / -2 Abort | The 3D model of the building could not be created. Construction is cancelled. |  | `gm_ResolveEntityById` `he_CreateGebaeudeSceneModel` `cm_SendSetHE` `d3_SelectSceneContext` | `0x00574755` |
+| 11 | 4 Create scene model | tick | `!pending_busy && 1` | 5 Start lot clearing | The construction site appears in the town and the state advances locally, without a command. The time per build stage is set from the prototype's build time divided by the number of stage meshes (10 minutes per stage in the all controllable debug mode); the next tick is due in 1 minute. | `stage = 0` | `gm_ResolveEntityById` `he_CreateGebaeudeSceneModel` `d3_BindEntitySceneObject` `d3_CountBuildStageMeshes` `gm_AddTime` | `0x0057480f` |
+| 12 | 5 Start lot clearing | tick | `!pending_busy && (!building_ok \|\| !lot_ok)` | -1 / -2 Abort | The building, its Bauplatz (building lot) or a nearby building with a door object cannot be found. Construction is cancelled. |  | `d3_SelectSceneContext` `gm_ResolveEntityById` `lc_GetGebaeudeBauplatz` `d3_TransformPoint` `d3_FindSceneObject` `cm_SendSetHE` | `0x00574954` |
+| 13 | 5 Start lot clearing | tick | `!pending_busy && 1` | 6 Wait for lot clearing | One removal script (SpecialEvents\Hausbau.esc) starts for each counted plant or tree on the lot, with d3_AnimateBuildStage as its completion callback. The state advances locally and the next check is due in 10 minutes. | `clearing = lot_objects` | `lc_GetGebaeudeBauplatz` `d3_FindSceneObject` `d3_VisitSceneObjects` `evt_LoadGfxScript` `evt_CallScriptFunction` `evt_RunGfxScript` `gm_AddTime` `d3_SelectSceneContext` | `0x00574aaa` |
+| 14 | 6 Wait for lot clearing | clear-script-done | `clearing > 0` | 6 Wait for lot clearing | One plant has finished its removal script: the callback moves it by 1.47 units on x and counts it off. | `clearing--` | `d3_AnimateObjectTransform` | `d3_AnimateBuildStage.c:21` |
+| 15 | 6 Wait for lot clearing | tick | `!pending_busy && clearing > 0` | 6 Wait for lot clearing | Clearing scripts are still running. The due time is pushed on by 20 minutes and nothing else happens. State 6 does not test the due time. |  | `gm_AddTime` | `0x00574ad2` |
+| 16 | 6 Wait for lot clearing | tick | `!pending_busy && clearing == 0 && !lot_ok` | -1 / -2 Abort | The building or its lot disappeared while it was being cleared. Construction is cancelled. |  | `gm_AddTime` `d3_SelectSceneContext` `gm_ResolveEntityById` `lc_GetGebaeudeBauplatz` `cm_SendSetHE` | `0x00574b1c` |
+| 17 | 6 Wait for lot clearing | tick | `!pending_busy && clearing == 0` | 7 Raise build stages | The lot is clear. The plant objects are deleted, the work clock (+0x60) starts at the current time with no carried minutes (+0xb4 = 0), and the state advances locally. The next check is due in 10 minutes. |  | `gm_AddTime` `d3_SelectSceneContext` `gm_ResolveEntityById` `lc_GetGebaeudeBauplatz` `d3_VisitSceneObjects` `d3_RemoveSubTreeFromCellTree` `d3_DestroyObject` | `0x00574c1d` |
+| 18 | 7 Raise build stages | tick | `!pending_busy && work_ready && stage + stages_gained > stage_count` | Action freed | The building is finished: the crane script stops, the building gets its final look with season textures, a pennant when the owner is kind 5, 6 or 7, and the geb_bauen effect, and it is joined to the road map. Only the authoritative side clears mask 1 of the 2-byte field +0x5a (under construction), stamps residences (types 4 to 7) with the current time at +0x69, sends news 0x1c2f or 0x1c27 with sound NeuesGebaeude_s to an owner of kind 6, sends news 0x1c30 to every other kind 6 or 7 character when the owner is kind 5 or 6, and requests system message 0xc. On every side a residence becomes the owner's home when the owner has none or the current home's type byte is not higher. | `stage += stages_gained`<br>`freed = 1` | `gm_CalcWorkMinutesBetween` `evt_LoadGfxScript` `evt_CallScriptFunction` `evt_RunGfxScript` `gm_AddTime` `d3_UpdateBuildStageMeshes` `evt_FindScriptById` `evt_RequestScriptExit` `gm_GetSeason` `d3_ApplySeasonTextureSet` `d3_CreateEntityFlagPennant` `d3_ReleaseUnusedSceneObjects` `rd_ConnectBuildingToSupermap` `cm_RequestChangeBits` `cm_RequestChangeAttribute` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `sb_PlayVoice` `cm_RequestSysMessage` `sim_PriorityUpdate` `he_FreeAction` | `0x00575358` |
+| 19 | 7 Raise build stages | tick | `!pending_busy && work_ready` | 7 Raise build stages | Enough work time has passed for another stage, so the building visibly grows; leftover minutes go to +0xb4 and the next check is due after one stage period. Once the stage count is 2 or more and no crane script is recorded, the crane script SpecialEvents\Hausbau_2.esc starts (id in +0xbc). When the stage becomes exactly 2 in the main scene context, the authoritative side requests system message 0xc. | `stage += stages_gained` | `gm_CalcWorkMinutesBetween` `gm_ResolveEntityById` `evt_LoadGfxScript` `evt_CallScriptFunction` `evt_RunGfxScript` `gm_AddTime` `d3_UpdateBuildStageMeshes` `cm_RequestSysMessage` | `0x00574e6a` |
+| 20 | 7 Raise build stages | tick | `!pending_busy && !work_ready` | 7 Raise build stages | Not enough work time yet. The action checks again in 30 minutes. |  | `gm_AddTime` | `0x00574c6a` |
+| 21 | -1 / -2 Abort | tick | `!pending_busy && 1` | Action freed | The crane script stops, the scaffolding is hidden (stage set past the last one) and, when the building record still exists, the authoritative side has it destroyed and requests system message 0xc. | `freed = 1` | `gm_ResolveEntityById` `d3_SelectSceneContext` `evt_FindScriptById` `evt_RequestScriptExit` `d3_UpdateBuildStageMeshes` `cm_RequestDestroyBuilding` `cm_RequestSysMessage` `he_FreeAction` | `0x0057540c` |
 
 ## Events
 
@@ -107,15 +109,15 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `pending_busy` | input | bool | 0 |  | pending_command_id (+0x84) is set and cm_GetCommandStatus is still 0. The tick returns at once. |
 | `due` | input | bool | 1 |  | gm_CompareGameTime(action +0x52, gm_GameTime) <= 0. |
-| `authoritative` | input | bool | 1 |  | Bit 2 of action flags +0x78. Only this side sends requests. |
-| `flag4` | input | bool | 0 |  | Bit 4 of action flags +0x78. Blocks the two wait states. Its meaning was not established. |
+| `authoritative` | input | bool | 1 |  | Mask 2 of action flags +0x78. Only this side sends requests, messages and the destroy command. |
+| `flag4` | input | bool | 0 |  | Mask 4 of action flags +0x78. Blocks the two wait states. Its meaning was not established. |
 | `payer_is_city` | input | bool | 0 |  | Action +0xac equals the city entity id: the town itself builds. |
 | `payer_found` | input | bool | 1 |  | gm_LookupEntityRecordById(action +0xac) is not null. |
 | `cmd_status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the command id in +0xcc. |
 | `building_ok` | input | bool | 1 |  | The building record exists (command result, or lookup by id +0xb8). |
 | `model_ok` | input | bool | 1 |  | he_CreateGebaeudeSceneModel succeeded. |
-| `lot_ok` | input | bool | 1 |  | lc_GetGebaeudeBauplatz found the lot and a neighbour building with an anchor object exists. |
-| `lot_objects` | input | int | 2 | 0..32 | Vegetation objects found on the lot. |
+| `lot_ok` | input | bool | 1 |  | gm_ResolveEntityById finds the building, lc_GetGebaeudeBauplatz finds its lot, and (state 5 only) the nearest building with a dummy_TUER (door) object exists. |
+| `lot_objects` | input | int | 2 | 0..32 | Vegetation objects that lc_CollectVegetationObjects finds on the lot and whose field +0x218 is not 1; each gets one clearing script. Objects with +0x218 equal to 1 are not counted. |
 | `clearing` | internal | int | 0 | 0..32 | Byte +0xd0, running lot clearing scripts. |
 | `work_ready` | input | bool | 1 |  | Work minutes since +0x60 plus carry +0xb4 reach the stage period +0xc0. |
 | `stage` | internal | int | 0 | 0..40 | Field +0xc8, finished build stages. |
@@ -137,3 +139,4 @@ stateDiagram-v2
 - In state 0 a tick before the due time or on the non authoritative side does nothing.
 - The stage period is prototype period * 0x3fc / stage count.
 - Compared with the GoldTL listing after masking absolute addresses: GoldDETL 0x0055a440 has the same 1215 instructions plus table padding. Gold 0x0056c0d0 differs only in two scene model details of the completion step and in register choice; every state test, command and jump target matches, so the machine holds for all three editions.
+- State 5 counts a plant in +0xd0 even when SpecialEvents\Hausbau.esc fails to load (0x00574a43 runs after the failed load at 0x00574a14). No callback then counts it off, so the action would stay in state 6 for good, pushing its due time on by 20 minutes per tick.

@@ -12,7 +12,7 @@ The fixed steps of gm_Open. Each step either advances or returns a distinct nega
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 13 | 17 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_Open load sequence](../../svg/game-core/gm-open-load-sequence.svg)
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Alloc lpObjektePROT |  | normal | Makes room for the 732 object kinds the game knows. lpObjektePROT = m_alloc(0xb9dc): 0x2dc prototypes of 0x41 bytes. |  |
 | Alloc lpObjekteINST |  | normal | Makes room for all goods, rooms and other objects of the world, 20488 at most. lpObjekteINST = m_alloc(0x14f218): 0x5008 records of 0x43 bytes, zero filled. |  |
 | Read A_Obj.dat |  | normal | The object prototypes of the chosen map are read from disk: every good, room and item type with its kind and ingredients. |  |
-| Build maker tables |  | normal | Works out which building is needed at least to make each object. gm_InitObjektHersteller fills gm_ManufacturerPrototypeByType (25 ints, ten fixed entries) and gm_ObjektNr2MinimalHersteller (732 ints): for each object the lowest building prototype index that lists it as a component, default 0x58. |  |
+| Build maker tables |  | normal | Works out which building is needed at least to make each object. gm_InitObjektHersteller fills gm_ManufacturerPrototypeByType (25 ints, zeroed, then ten fixed prototype indices) and gm_ObjektNr2MinimalHersteller (732 ints, first 0x58). For each of the first +0x22 component words of every building prototype it computes base = gm_ManufacturerPrototypeByType[object byte +0x21] plus (length of the run of equal-category prototypes starting at base) times (position of the listing prototype in its own run of equal-category prototypes) divided by that run's length, and keeps the smallest value per object. Objects still at 0x58 afterwards get gm_ManufacturerPrototypeByType[object byte +0x21] directly, which is 0 for the 15 classes without a fixed entry. |  |
 | Reset character slots |  | normal | All 768 character slots and the 16 dynasty records are emptied so the new world starts without people. |  |
 | Patch prototype room counts |  | normal | Log text: 'Das dusselige Datendesign hinbiegen'. For each of the 0x58 prototypes add to byte +0x21 the number of component words that have bit 0x8000 set, are not 0xfd and whose object kind is 2 or 6. |  |
 | Seed RNG |  | normal | The random generator is seeded from the system timer so each game differs. |  |

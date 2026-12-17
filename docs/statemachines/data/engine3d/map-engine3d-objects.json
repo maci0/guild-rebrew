@@ -274,7 +274,7 @@
     {
       "id": "anm-queued-animal-models",
       "label": "Queued animal models",
-      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue and handed to gv_SpawnIfPending later. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows.",
       "machine": "anm-queued-animal-models"
     },
     {
@@ -316,7 +316,7 @@
     {
       "id": "d3-object-teardown",
       "label": "Scene object unlink and teardown",
-      "doc": "How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "doc": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
       "machine": "d3-object-teardown"
     }
   ],

@@ -51,9 +51,8 @@
 </g>
 <g class="fa-edge" data-i="3">
 <path class="fa-line" d="M267.0,68.0 C118.0,90.0 118.0,101.0 118.0,109.3 C118.0,117.7 118.0,123.3 118.0,129.0 C118.0,134.7 118.0,140.3 118.0,148.7 C118.0,157.0 118.0,168.0 146.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M267.0,68.0 C118.0,90.0 118.0,101.0 118.0,109.3 C118.0,117.7 118.0,123.3 118.0,129.0 C118.0,134.7 118.0,140.3 118.0,148.7 C118.0,157.0 118.0,168.0 146.0,190.0"/>
-<rect class="fa-lbg" x="24.0" y="112.0" width="187" height="34" rx="4"/>
-<text class="fa-gd" x="117.5" y="126.0" text-anchor="middle">[room_found &amp;&amp; scene_ready]</text>
-<text class="fa-ac" x="117.5" y="140.0" text-anchor="middle">/ inside = 1</text>
+<rect class="fa-lbg" x="24.0" y="119.0" width="187" height="20" rx="4"/>
+<text class="fa-gd" x="117.5" y="133.0" text-anchor="middle">[room_found &amp;&amp; scene_ready]</text>
 </g>
 <g class="fa-edge" data-i="4">
 <path class="fa-line" d="M302.0,68.0 C271.0,90.0 271.0,101.0 271.0,109.3 C271.0,117.7 271.0,123.3 271.0,129.0 C271.0,134.7 271.0,140.3 271.0,148.7 C271.0,157.0 271.0,168.0 206.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,68.0 C271.0,90.0 271.0,101.0 271.0,109.3 C271.0,117.7 271.0,123.3 271.0,129.0 C271.0,134.7 271.0,140.3 271.0,148.7 C271.0,157.0 271.0,168.0 206.0,190.0"/>

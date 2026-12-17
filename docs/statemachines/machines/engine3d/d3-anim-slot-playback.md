@@ -12,7 +12,7 @@ Playback state of one animation slot (0x7c bytes, three per draw part) of a scen
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 29 | `slot+0x6d, slot+0x74` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Model animation slot playback](../../svg/engine3d/d3-anim-slot-playback.svg)
 
@@ -149,7 +149,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Animation slot blend weight fade](d3-anim-slot-weight-fade.md): Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot.
-- [Animation slot node follow window](d3-anim-slot-node-follow.md): While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the object is moved along animation track slot+0x1c relative to the node at slot+0x30. Entering the window stores the node position and sets bit 0x40 of slot+0x74. Reaching the end frame clears the bit, the node and all three indexes.
+- [Animation slot node follow window](d3-anim-slot-node-follow.md): While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the node at slot+0x30 is moved along animation track slot+0x1c: its new position is the position it had on entering the window plus the track point's offset since the start frame, turned by the animated object's and the node's matrices. Entering the window stores the node position in slot+0x20..0x28 and sets mask 0x40 of slot+0x74. Reaching the end frame clears the mask, the node and all three indexes.
 
 ## Notes
 

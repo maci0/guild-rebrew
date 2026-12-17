@@ -5,7 +5,7 @@
   "parent": "cut-duel",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Works out a duel without showing it. The one who is better with the pistol wins, and the loser gives up his office.",
+  "summary": "Works out a duel without showing it (cut_MainDuell calls it in skip mode). The duellist with the higher skill 3 wins, and the loser gives up his office.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_HandleDuellOfficeLoss.c",
@@ -30,7 +30,7 @@
       "init": 5,
       "min": 0,
       "max": 100,
-      "doc": "Fighting skill (skill 3) of the first duellist."
+      "doc": "Skill 3 (gm_GetEntitySkill index 3) of the first duellist."
     },
     {
       "name": "skill_b",
@@ -88,7 +88,7 @@
       "id": "compare",
       "label": "Comparing skills",
       "kind": "choice",
-      "doc": "The better shot wins. At equal skill the first duellist loses."
+      "doc": "The duellist with the higher skill 3 wins. At equal skill the first duellist loses."
     },
     {
       "id": "consequence",

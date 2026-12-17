@@ -12,7 +12,7 @@ d3_UpdateExplosionParticles moves the fragments of an explosion outward along st
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Explosion fragment track](../../svg/engine3d/d3-explosion-particles.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Expanding | update | `elapsed < duration` | Expanding | The blast is still running: every fragment is placed at start plus direction times progress. | `ret = 1`<br>returns `1` |  | `d3_UpdateExplosionParticles.c:48` |
+| 0 | Expanding | update | `elapsed < duration` | Expanding | The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added. | `ret = 1`<br>returns `1` |  | `d3_UpdateExplosionParticles.c:48` |
 | 1 | Expanding | update |  | Burned out | The current tick has reached start time plus duration, which ends the explosion. | `ret = 0`<br>returns `0` |  | `d3_UpdateExplosionParticles.c:59` |
 
 ## Events
@@ -63,4 +63,4 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x00415f30 and GOLDDETL 0x004159f0 are RELOC twins; the GOLD struct has a different field order (see the #if at line 26).
-- Positions are only written while progress lies in 0..1 (line 48); how progress is eased is in lines 36 to 47.
+- Positions are only written while progress lies in 0..1 (line 48); progress is eased as 1 - (cos((p + 1) * pi/2) + 1), which equals sin(p * pi/2) (line 49). The elapsed time is unsigned, so a tick before the start time gives a huge progress: nothing is written, but the callback still returns 1.

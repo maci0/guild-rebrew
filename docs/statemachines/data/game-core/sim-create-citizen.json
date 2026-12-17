@@ -54,6 +54,13 @@
       "doc": "The allocator returns a slot (not 0xffff)."
     },
     {
+      "name": "parents_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sim_FindAndMatchParents found both parents within its 16 tries each. When it did not, it returns 0, not 0xffff, so the caller goes on with slot 0."
+    },
+    {
       "name": "ret",
       "role": "output",
       "type": "bool",
@@ -129,11 +136,11 @@
       "from": "from-parents",
       "to": "failed",
       "event": "step",
-      "guard": "!alloc_ok",
+      "guard": "parents_found && !alloc_ok",
       "calls": [
         "sim_FindAndMatchParents"
       ],
-      "doc": "No parents were found or no slot is free.",
+      "doc": "Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child.",
       "src": "sim.c:745"
     },
     {
@@ -241,6 +248,7 @@
   ],
   "notes": [
     "The server version ignores its workplace argument and bit 2 (sim.c:741).",
+    "sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:217, sim.c:246, sim.c:316, sim.c:347), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.",
     "Clients allocate through gm_AllocClientSpieler, GOLD through gm_CreateCharacterEntity (sim_CreateCitizenFromFlags.c). The flag handling is the same in all three bodies."
   ]
 }

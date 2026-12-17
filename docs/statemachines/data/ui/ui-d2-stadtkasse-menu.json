@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while byte +0x166 of the local player's entity slot is nonzero and opens the Gildenkasse dialog on a click.",
+  "summary": "Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while the local player holds a public office (byte +0x166 of his entity slot nonzero) and opens the Gildenkasse dialog on a click.",
   "sources": [
     {
       "function": "d2_RunStadtkasseMenu",
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Byte +0x166 of the local player's entity slot is nonzero. Otherwise the handle is 0 and no click can match."
+      "doc": "The local player holds a public office: byte +0x166 of his entity slot (office held, 0 for none) is nonzero. Otherwise the handle is 0 and no click can match."
     },
     {
       "name": "opened",
@@ -59,7 +59,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The chest is offered as a hotspot only to a player whose slot byte +0x166 is set. That byte feeds amt_GetRoleLevel elsewhere, so it is most likely the held office. Frame mask 0x67fff."
+      "doc": "The chest is offered as a hotspot only to a player who holds a public office (slot byte +0x166). Frame mask 0x67fff."
     },
     {
       "id": "closed",
@@ -105,6 +105,6 @@
     }
   ],
   "notes": [
-    "The meaning of slot byte +0x166 is not named in the source."
+    "Slot byte +0x166 is the public office held, 0 for none; +0x167 is the highest office so far, +0x168 the office applied for and +0x169 the guild office (0x1E..0x21)."
   ]
 }

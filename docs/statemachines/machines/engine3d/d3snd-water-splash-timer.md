@@ -12,7 +12,7 @@ Water ids of 4 and above are not looped. When such a water is found at a shore, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `d3snd_AmbientLastUpdateTick` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Water splash one-shot timer](../../svg/engine3d/d3snd-water-splash-timer.svg)
 
@@ -61,8 +61,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3snd_UpdateAmbientSources` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00419990` | [`d3snd_UpdateAmbientSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateAmbientSources.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d3snd_UpdateAmbientSources.c:291 divides the sine sum by the just computed volume when it builds the one-shot pan; native GoldTL 0x0041a052 divides by the merged direction count (stack slot written at 0x00419f02, the same divisor the looped path uses at 0x00419f81).
+
 ## Notes
 
 - 0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.
 - Which waters have ids of 4 and above (for example wells or fountains) is not known from this code.
-- The C text computes the pan from the volume variable in this branch. The native operand order was not re-derived.
+- Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayVoice gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078).

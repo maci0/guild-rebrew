@@ -87,7 +87,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Last result: new character index, 1, 0, or 0xffff for a failed hire."
+      "doc": "Last result: a hire returns the new character index (the simulator shows 1) or 0xffff on failure; firing returns 1; a command returns 0, -1 (no such character), -2 (not a staffed alchemist) or -3 (unknown command tag)."
     }
   ],
   "events": [
@@ -148,7 +148,14 @@
         "ret = 1"
       ],
       "calls": [
+        "gm_ResolveEntityById",
+        "gm_RandomMod",
+        "gm_RandomQuadratic",
+        "gm_ff_Objekt",
+        "init_SpawnBuildingCharacter",
+        "ch_AssignHeadIcon",
         "m_alloc",
+        "gm_RemoveObjectByType",
         "gm_AddObjekt",
         "gm_ObjectsAvailble"
       ],
@@ -164,7 +171,7 @@
         "recipes = 1",
         "ret = 1"
       ],
-      "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist. The code does not dismiss the old character here.",
+      "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here.",
       "src": "alchemistry_logic.c:560"
     },
     {
@@ -184,7 +191,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect.",
+      "doc": "A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2.",
       "src": "ahm_DispatchCommand.c:32"
     },
     {
@@ -211,7 +218,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game.",
-      "src": "ahm_HandleFireCommand.c:8"
+      "src": "ahm_HandleFireCommand.c:18"
     },
     {
       "from": "vacant",

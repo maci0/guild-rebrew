@@ -12,7 +12,7 @@ gm_HandleAllianceCommand reacts to five commands about a Stammtisch (regulars' t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 7 | 14 | `cmd` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alliance command dispatch](../../svg/game-rules/alliance-command-dispatch.svg)
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 | 7 | Route by command | automatic | `cmd == 0x636c6572` | 'cler' 0x636c6572 | The group is dissolved. Command code 'cler' 0x636c6572. |  |  | `gm_HandleAllianceCommand.c:153` |
 | 8 | 'cler' 0x636c6572 | automatic |  | Idle | Every human member gets text 0x189d. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand.c:157` |
 | 9 | Route by command | automatic | `cmd == 0x65786563` | 'exec' 0x65786563 | The group's event takes place. Command code 'exec' 0x65786563. |  |  | `gm_HandleAllianceCommand.c:173` |
-| 10 | 'exec' 0x65786563 | automatic |  | Idle | Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor rises by 3 in both directions between the owner and each member and between every pair of members. |  | `gm_GetSeasonPrice` `cm_RequestTransferCurrencyNoKill` `cm_RequestCopyEntityData` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand.c:183` |
+| 10 | 'exec' 0x65786563 | automatic |  | Idle | Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor (relationship matrix, cm_RequestCopyEntityData mode 1 adds 3, capped at 126) rises by 3 in both directions between the owner and each member. The member loop runs over ordered pairs and sends both directions each time, so between two members favor rises by 6 in each direction. |  | `gm_GetSeasonPrice` `cm_RequestTransferCurrencyNoKill` `cm_RequestCopyEntityData` `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand.c:183` |
 | 11 | Route by command | automatic | `cmd == 0x6e657720` | 'new ' 0x6e657720 | A new group is announced. Command code 'new ' 0x6e657720. |  |  | `gm_HandleAllianceCommand.c:205` |
 | 12 | 'new ' 0x6e657720 | automatic |  | Idle | Every human player except the owner gets text 0x1898 with a jump to the building. |  | `he_MessageBoxQuickjump` | `gm_HandleAllianceCommand.c:212` |
 | 13 | Route by command | automatic |  | Idle | Unknown command codes are ignored. |  |  | `gm_HandleAllianceCommand.c:219` |

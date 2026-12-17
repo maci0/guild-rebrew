@@ -301,6 +301,7 @@
     "The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.",
     "d3_UpdateDriftEmitter (d3_particle_emitters.c:314) has the same flag handling as the directed variant (lines 331, 367, 586 to 596). It differs only in spawn geometry.",
     "d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.",
+    "Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in d3_TriggerEmitter.c).",
     "TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_tracked. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle)."
   ]
 }

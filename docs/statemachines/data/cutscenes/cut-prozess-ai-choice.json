@@ -208,7 +208,7 @@
         "ai_ShouldAcquitTrial"
       ],
       "src": "cut_HandleProzessEvent.c:57",
-      "doc": "A judge finds a confessed defendant guilty. Otherwise sympathy and skill of the parties count."
+      "doc": "A judge votes guilty (0) when trial field +0x48 or +0x8 is 1; that these fields mean a confession was not traced. Otherwise the judge's own favour toward defendant and accuser, their skill 4 duel scores against him and the square of the severity (times 0.0025, added to the accuser) decide, with a 0.1 shift for a defendant carrying object 0x22e."
     },
     {
       "from": "route",

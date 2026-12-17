@@ -10,9 +10,9 @@ Finds the side that has lost a battle. A side loses when none of its fighters ca
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 4 | 6 |  |
+| fsm | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Deciding a battle](../../svg/cutscenes/cut-combat-winner.svg)
 
@@ -29,6 +29,7 @@ stateDiagram-v2
     s1 --> s2: [own_fighters ≤ 0]
     s1 --> s0
     s2 --> s3: confirmed
+    s0 --> s3: confirmed
     s3 --> [*]
 ```
 
@@ -38,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Undecided |  | initial | Both sides can still win. |  |
 | Counting |  | choice | The host counts who is left. |  |
-| Surrender sent |  | normal | The losing side is ordered to give up. |  |
+| Surrender sent |  | normal | The losing side is ordered to give up (slot order 5). Until cut_CombatCancelledEntity is set, the host counts again every frame and sends the order again. |  |
 | Decided |  | final | The loser is known and stays the loser. |  |
 
 ## Transitions
@@ -51,6 +52,7 @@ stateDiagram-v2
 | 3 | Counting | automatic | `own_fighters <= 0` | Surrender sent | No defender is left standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:85` |
 | 4 | Counting | automatic |  | Undecided | Both sides can go on fighting. |  |  | `cut_ResolveCombatWinner.c:107` |
 | 5 | Surrender sent | confirmed |  | Decided | The surrender is carried out and the battle ends. |  |  | `cut_ResolveCombatWinner.c:58` |
+| 6 | Undecided | confirmed |  | Decided | A surrender that arrives from elsewhere (cut_CancelActorActions, run by cutscene action 7) ends the battle too: once cut_CombatCancelledEntity is set, that entity is returned before any counting. |  |  | `cut_ResolveCombatWinner.c:58` |
 
 ## Events
 

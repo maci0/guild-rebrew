@@ -12,7 +12,7 @@ d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Animation weight blend start](../../svg/engine3d/d3-anim-weight-blend-start.svg)
 

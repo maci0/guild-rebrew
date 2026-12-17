@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 332" width="554" height="332" role="img" aria-labelledby="t d" data-machine="d3-camera-height-follow" data-body="0 74 554 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 813 332" width="813" height="332" role="img" aria-labelledby="t d" data-machine="d3-camera-height-follow" data-body="0 74 813 258">
 <title id="t">Camera height following the terrain</title><desc id="d">d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged terrain. Each call moves it 1/15 of the remaining difference, at most 10 units, and stops inside a 5 unit dead band.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,40 +25,47 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="554" height="332" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · engine3d · 2 states · 4 transitions</text>
+<rect class="fa-bg" width="813" height="332" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · engine3d · 2 states · 5 transitions</text>
 <text class="fa-title" x="24" y="53">Camera height following the terrain</text>
-<line class="fa-rule" x1="24" y1="66" x2="261" y2="66"/><line class="fa-rule" x1="293" y1="66" x2="530" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="277.0" cy="66.0" r="7"/><circle cx="277.0" cy="66.0" r="2.4"/><line x1="284.0" y1="66.0" x2="287.0" y2="66.0"/><line x1="281.9" y1="70.9" x2="284.1" y2="73.1"/><line x1="277.0" y1="73.0" x2="277.0" y2="76.0"/><line x1="272.1" y1="70.9" x2="269.9" y2="73.1"/><line x1="270.0" y1="66.0" x2="267.0" y2="66.0"/><line x1="272.1" y1="61.1" x2="269.9" y2="58.9"/><line x1="277.0" y1="59.0" x2="277.0" y2="56.0"/><line x1="281.9" y1="61.1" x2="284.1" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="390.5" y2="66"/><line class="fa-rule" x1="422.5" y1="66" x2="789" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="406.5" cy="66.0" r="7"/><circle cx="406.5" cy="66.0" r="2.4"/><line x1="413.5" y1="66.0" x2="416.5" y2="66.0"/><line x1="411.4" y1="70.9" x2="413.6" y2="73.1"/><line x1="406.5" y1="73.0" x2="406.5" y2="76.0"/><line x1="401.6" y1="70.9" x2="399.4" y2="73.1"/><line x1="399.5" y1="66.0" x2="396.5" y2="66.0"/><line x1="401.6" y1="61.1" x2="399.4" y2="58.9"/><line x1="406.5" y1="59.0" x2="406.5" y2="56.0"/><line x1="411.4" y1="61.1" x2="413.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
 <path class="fa-line" d="M247.0,146.0 C247.0,146.0 242.3,168.0 200.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M247.0,146.0 C247.0,146.0 242.3,168.0 200.0,190.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M176.0,54.0 C408.0,76.0 408.0,87.0 408.0,96.5 C408.0,106.0 408.0,114.0 408.0,122.0 C408.0,130.0 408.0,138.0 408.0,147.5 C408.0,157.0 408.0,168.0 441.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M176.0,54.0 C408.0,76.0 408.0,87.0 408.0,96.5 C408.0,106.0 408.0,114.0 408.0,122.0 C408.0,130.0 408.0,138.0 408.0,147.5 C408.0,157.0 408.0,168.0 441.0,190.0"/>
+<path class="fa-line" d="M429.0,54.0 C667.0,76.0 667.0,87.0 667.0,96.5 C667.0,106.0 667.0,114.0 667.0,122.0 C667.0,130.0 667.0,138.0 667.0,147.5 C667.0,157.0 667.0,168.0 470.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.0,54.0 C667.0,76.0 667.0,87.0 667.0,96.5 C667.0,106.0 667.0,114.0 667.0,122.0 C667.0,130.0 667.0,138.0 667.0,147.5 C667.0,157.0 667.0,168.0 470.0,190.0"/>
+<rect class="fa-lbg" x="544.0" y="98.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="666.5" y="112.0" text-anchor="middle">adjust</text>
+<text class="fa-gd" x="666.5" y="126.0" text-anchor="middle">[has_camera &amp;&amp; (diff &gt; 5 || diff &lt;…]</text>
+<text class="fa-ac" x="666.5" y="140.0" text-anchor="middle">/ height_step = diff / 15 &gt; 10 ? …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M408.0,54.0 C408.0,76.0 408.0,93.5 408.0,108.1 C408.0,122.7 408.0,134.3 408.0,145.7 C408.0,157.0 408.0,168.0 412.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M408.0,54.0 C408.0,76.0 408.0,93.5 408.0,108.1 C408.0,122.7 408.0,134.3 408.0,145.7 C408.0,157.0 408.0,168.0 412.0,190.0"/>
 <rect class="fa-lbg" x="285.0" y="98.0" width="245" height="48" rx="4"/>
 <text class="fa-ev" x="407.5" y="112.0" text-anchor="middle">adjust</text>
 <text class="fa-gd" x="407.5" y="126.0" text-anchor="middle">[has_camera &amp;&amp; (diff &gt; 5 || diff &lt;…]</text>
 <text class="fa-ac" x="407.5" y="140.0" text-anchor="middle">/ height_step = diff / 15 &gt; 10 ? …</text>
 </g>
-<g class="fa-edge" data-i="1">
-<path class="fa-line" d="M148.0,54.0 C148.0,76.0 148.0,99.0 148.0,122.0 C148.0,145.0 148.0,168.0 148.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M148.0,54.0 C148.0,76.0 148.0,99.0 148.0,122.0 C148.0,145.0 148.0,168.0 148.0,190.0"/>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M387.0,54.0 C148.0,76.0 148.0,87.0 148.0,98.3 C148.0,109.7 148.0,121.3 148.0,135.9 C148.0,150.5 148.0,168.0 148.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M387.0,54.0 C148.0,76.0 148.0,87.0 148.0,98.3 C148.0,109.7 148.0,121.3 148.0,135.9 C148.0,150.5 148.0,168.0 148.0,190.0"/>
 <rect class="fa-lbg" x="86.0" y="98.0" width="123" height="48" rx="4"/>
 <text class="fa-ev" x="147.5" y="112.0" text-anchor="middle">adjust</text>
 <text class="fa-gd" x="147.5" y="126.0" text-anchor="middle">[has_camera]</text>
 <text class="fa-ac" x="147.5" y="140.0" text-anchor="middle">/ height_step = 0</text>
 </g>
-<g class="fa-edge" data-i="2">
+<g class="fa-edge" data-i="3">
 <path class="fa-line" d="M95.0,204.7 C85.0,204.7 82.0,208.3 82.0,212.0 C82.0,215.7 85.0,219.3 95.0,219.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M95.0,204.7 C85.0,204.7 82.0,208.3 82.0,212.0 C82.0,215.7 85.0,219.3 95.0,219.3"/>
 <rect class="fa-lbg" x="24.0" y="202.0" width="55" height="20" rx="4"/>
 <text class="fa-ev" x="51.5" y="216.0" text-anchor="middle">adjust</text>
 </g>
-<g class="fa-edge" data-i="3">
+<g class="fa-edge" data-i="4">
 <path class="fa-line" d="M354.0,204.7 C344.0,204.7 341.0,208.3 341.0,212.0 C341.0,215.7 344.0,219.3 354.0,219.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M354.0,204.7 C344.0,204.7 341.0,208.3 341.0,212.0 C341.0,215.7 344.0,219.3 354.0,219.3"/>
 <rect class="fa-lbg" x="283.0" y="202.0" width="55" height="20" rx="4"/>
 <text class="fa-ev" x="310.5" y="216.0" text-anchor="middle">adjust</text>
 </g>
 <circle class="fa-dot" cx="247" cy="138" r="6"/>
-<g class="fa-any"><rect x="120" y="24" width="84" height="30" rx="15"/><text x="162" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-any"><rect x="366" y="24" width="84" height="30" rx="15"/><text x="408" y="43" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="settled">
 <rect x="95" y="190" width="158" height="44" rx="22"/>
 <text x="174" y="217" text-anchor="middle">Height settled</text>

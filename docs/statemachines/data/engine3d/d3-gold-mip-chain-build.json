@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "GetAttachedSurface (vtable +0x30, caps 0x401000) returned a smaller level."
+      "doc": "The surface pointer is not null and GetAttachedSurface (vtable +0x30, caps 0x401000) returned a smaller level."
     },
     {
       "name": "caller_locked",
@@ -90,7 +90,7 @@
       "to": "idle",
       "event": "build",
       "guard": "!has_next",
-      "doc": "The surface has no smaller level attached: the chain is complete and the call returns.",
+      "doc": "The surface pointer is null (0x004371e3) or GetAttachedSurface finds no smaller level (0x00437200): the chain is complete and the call returns.",
       "src": "0x004371d0"
     },
     {

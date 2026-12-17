@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-view-matrix-cache.json`](../../data/eng
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md) / [Scene object spawn and node kind](d3-object-spawn.md)
 
-Two flag bits remember that an object's world matrix and its camera relative matrix are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
+Two flag masks of +0x216 remember that an object's world matrix (0x20) and its camera relative matrix (0x40) are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-view-matrix-cache)
 
@@ -12,7 +12,7 @@ Two flag bits remember that an object's world matrix and its camera relative mat
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object world and camera matrix cache](../../svg/engine3d/d3-object-view-matrix-cache.svg)
 
@@ -31,17 +31,17 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Not cached |  | initial | Bit 5 or bit 6 of +0x216 is clear. |  |
-| Cached |  | normal | Bits 5 (world matrix at +8) and 6 (camera matrix at +0x48) of +0x216 are set. |  |
+| Not cached |  | initial | Mask 0x20 or mask 0x40 of +0x216 is clear. |  |
+| Cached |  | normal | Masks 0x20 (world matrix at +8) and 0x40 (camera matrix at +0x48) of +0x216 are set. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not cached | update |  | Cached | The object moved or was never transformed: its world matrix and camera relative matrix are computed and marked valid. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform.c:148` |
+| 0 | Not cached | update |  | Cached | The object moved or was never transformed: the missing matrices are computed and marked valid. The world matrix is rebuilt only when mask 0x20 is clear; the camera matrix is always rebuilt on this path. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform.c:148` |
 | 1 | Cached | update | `!force && same_camera` | Cached | The object's place relative to this camera is already known, so nothing is calculated. |  |  | `d3_UpdateObjectCameraTransform.c:94` |
-| 2 | Cached | update |  | Cached | The world matrix is rebuilt only when forced. Without a camera, or for objects with bit 5 of +0x214, the world matrix is copied unchanged. | `builds++` | `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform.c:123` |
-| 3 | Cached | invalidate |  | Not cached | Bit 6 (camera matrix) is always cleared and bit 2 of +0x214 set. Bit 5 (world matrix) is cleared only when the second argument is nonzero, as d3_InvalidateSubTreeFlags passes it for a moved or rotated object. |  |  | `d3_InvalidateNodeRenderCacheCallback.c:9` |
+| 2 | Cached | update |  | Cached | Forced, or asked for another camera: when forced the world matrix is rebuilt too (d3_ComposeObserverMatrix), and the camera matrix is recomputed for the new camera. Without a camera, or for objects with mask 0x20 of +0x214, the world matrix is copied unchanged. | `builds++` | `d3_ComposeObserverMatrix` `D3DXMatrixMultiply` | `d3_UpdateObjectCameraTransform.c:123` |
+| 3 | Cached | invalidate |  | Not cached | Mask 0x40 (camera matrix) is always cleared and mask 4 of +0x214 set. Mask 0x20 (world matrix) is cleared only when the second argument is nonzero, as d3_InvalidateSubTreeFlags passes it for a moved or rotated object. |  |  | `d3_InvalidateNodeRenderCacheCallback.c:9` |
 
 ## Events
 
@@ -67,6 +67,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_InvalidateNodeRenderCacheCallback (GOLDTL 0x00438a80, EXACT) clears the bits: bit 6 always, bit 5 only when asked. It runs through d3_VisitSceneObjects from d3_InvalidateSubTreeFlags and d3_InvalidateSceneRenderCache. d3_InitSceneObject masks +0x216 with 0xf0, which leaves bits 5 and 6 untouched.
+- d3_InvalidateNodeRenderCacheCallback (GOLDTL 0x00438a80, EXACT) clears the masks: 0x40 always, 0x20 only when asked. It runs through d3_VisitSceneObjects from d3_InvalidateSubTreeFlags and d3_InvalidateSceneRenderCache. d3_InitSceneObject masks +0x216 with 0xf0, which leaves masks 0x20 and 0x40 untouched.
 - GOLD (0x00439870) keeps the bits at 0x80 of +0x212 and 1 of +0x213 and uses d3_BuildViewMatrix and d3_MultiplyAffineMatrices. GOLDDETL twin at 0x00431350.
 - d3_UpdateCharacterBoxSelection calls it for every candidate character before projecting its bounds.

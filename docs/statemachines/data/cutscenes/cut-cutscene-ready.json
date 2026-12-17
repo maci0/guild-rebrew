@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A human participant is in another cutscene right now."
+      "doc": "A human participant is in another cutscene right now. A computer participant busy elsewhere is neither struck off nor waited for."
     },
     {
       "name": "missing",
@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Another participant who can take over as host was found."
+      "doc": "cut_CheckMaster found a new host: the first human participant (state 6 or 7) on the list, or, when there is none, the last listed participant it looked up, even a computer character. Nothing happens when that lookup failed or gives the old host."
     },
     {
       "name": "status",

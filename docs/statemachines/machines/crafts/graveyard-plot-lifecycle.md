@@ -12,7 +12,7 @@ A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holde
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 11 | `plot entry +4 (holder id)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Grave plot tenancy and condition](../../svg/crafts/graveyard-plot-lifecycle.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 | Held | set-holder | `valid` | Held | The plot passes to another holder. |  |  | `friedhof_logic.c:1362` |
 | 2 | Held | clear-holder | `valid` | -1 No holder | The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay. |  |  | `friedhof_logic.c:1362` |
 | 3 | -1 No holder | clear-holder | `valid` | -1 No holder | Releasing a free plot changes nothing. |  |  | `friedhof_logic.c:1362` |
-| 4 | Held | extend | `valid` | Held | The paid-until time moves forward. When the command carries a price the holder pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it. | `paid_until += duration`<br>`paid = cost` | `gm_SubObjectNoKill` `gm_AddObjekt` | `friedhof_logic.c:1223` |
+| 4 | Held | extend | `valid` | Held | The paid-until time moves forward. When the command carries a price, the character named in the command (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it. | `paid_until += duration`<br>`paid = cost` | `gm_SubObjectNoKill` `gm_AddObjekt` | `friedhof_logic.c:1223` |
 | 5 | -1 No holder | extend | `valid` | -1 No holder | The handler does not test for a holder; it needs the paying entity named in the command to exist. | `paid_until += duration`<br>`paid = cost` |  | `friedhof_logic.c:1223` |
 | 6 | Held | condition | `valid` | Held | The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass. | `condition = min(255, max(0, condition + delta))` |  | `friedhof_logic.c:1544` |
 | 7 | -1 No holder | condition | `valid` | -1 No holder | An unrented plot also decays or is cared for. | `condition = min(255, max(0, condition + delta))` |  | `friedhof_logic.c:1544` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `valid` | input | bool | 1 |  | The command passes the handler checks: graveyard with a private owner, category 0x1d, record present, section of the plot active, plot found. |
 | `duration` | input | int | 10 | 0..1000 | Years by which the tenancy is set or prolonged (command word +0x11); plot word +0xa holds a year counter (gm_GameTime first dword, year minus 1400). |
-| `cost` | input | int | 0 | 0.. | Price the tenant pays for the extension. |
+| `cost` | input | int | 0 | 0.. | Price paid for the rent or extension by the character named in the command (command dword +0x13). Nothing is charged when it is 0 or less. |
 | `delta` | input | int | -5 | -255..255 | Signed condition change of the update command. |
 | `year` | input | int | 0 | 0.. | Current year counter (first dword of gm_GameTime, year minus 1400). |
 | `same_family` | input | bool | 1 |  | The plot's word +8 (copied from the renter's record +0x50) equals word +0x50 of the person to be buried. |

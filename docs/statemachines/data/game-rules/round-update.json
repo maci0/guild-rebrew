@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_ClientModeFlags bit 4: a network game."
+      "doc": "gm_ClientModeFlags mask 4: a network game."
     },
     {
       "name": "disc_roll",
@@ -93,7 +93,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "nt_NetSyncFlags bit 8 is set or there is no client socket: this machine owns the simulation."
+      "doc": "nt_NetSyncFlags mask 8 is set or there is no client socket: this machine owns the simulation."
     },
     {
       "name": "show_ui",
@@ -257,25 +257,37 @@
       "from": "reset",
       "to": "disc-check",
       "doc": "Flagged events are dispatched and the disc check decides how to go on.",
-      "src": "gm_RunRoundUpdate.c:58"
+      "src": "gm_RunRoundUpdate.c:118"
     },
     {
       "from": "disc-check",
       "to": "disc-prompt",
       "guard": "!multiplayer && disc_roll > 6 && !disc_ok",
       "doc": "The disc is missing, so the player is asked to insert it.",
-      "src": "gm_RunRoundUpdate.c:121"
+      "src": "gm_RunRoundUpdate.c:120",
+      "calls": [
+        "CheckGameDisc",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ]
     },
     {
       "from": "disc-check",
       "to": "cutscenes",
       "calls": [
+        "sv_WaitForNetworkSync",
         "cut_ResetEventSlots",
         "cut_RunPendingCutscenes",
+        "d2_ClearSurface",
+        "d2_SetBackdropResource",
         "he_TickEventDeals",
-        "he_TickApEvents"
+        "he_TickApEvents",
+        "d2_LoadForm",
+        "io_AppendText",
+        "gm_PackGameTime",
+        "d2_DestroyForm"
       ],
-      "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first.",
+      "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown.",
       "src": "gm_RunRoundUpdate.c:139"
     },
     {
@@ -320,11 +332,17 @@
       "from": "cutscenes",
       "to": "season-prices",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "init_AllocateGebaeudeSceneSlot",
+        "d3_SelectSceneContext",
+        "d3_InitUniverse",
         "plt_UpdatePlantStages",
+        "d3_DeinitUniverse",
+        "gm_FindNextFilteredEntity",
         "gm_UpdateAllTownSeasonPrices"
       ],
       "doc": "The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season.",
-      "src": "gm_RunRoundUpdate.c:194"
+      "src": "gm_RunRoundUpdate.c:170"
     },
     {
       "from": "owner-pass",
@@ -358,7 +376,7 @@
         "gm_UpdateEconomyStats"
       ],
       "doc": "With the counters advanced, money, offices and titles are settled.",
-      "src": "gm_RunRoundUpdate.c:36"
+      "src": "gm_RunRoundUpdate.c:217"
     },
     {
       "from": "host-check",
@@ -430,8 +448,8 @@
         "hst_ShowDueHistoryScroll",
         "gm_ApplyHourlyEntityUpdates"
       ],
-      "doc": "A history scroll is shown if one is due for this year, the host applies the hourly character updates, and the next round starts.",
-      "src": "gm_RunRoundUpdate.c:47"
+      "doc": "When the round forms may be shown, a history scroll is shown if one is due for this year (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts.",
+      "src": "gm_RunRoundUpdate.c:286"
     },
     {
       "from": "final-scroll",
@@ -441,10 +459,12 @@
         "exit_game = 1"
       ],
       "calls": [
-        "main_PlayOutroMovie"
+        "d2_DestroyForm",
+        "main_PlayOutroMovie",
+        "gm_ApplyHourlyEntityUpdates"
       ],
-      "doc": "The outro movie plays and the game loop is told to exit.",
-      "src": "gm_RunRoundUpdate.c:57"
+      "doc": "The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before the function returns.",
+      "src": "gm_RunRoundUpdate.c:283"
     }
   ],
   "notes": [

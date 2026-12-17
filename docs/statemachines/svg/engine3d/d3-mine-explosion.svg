@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="d3-mine-explosion" data-body="0 74 420 258">
-<title id="t">Mine slot fuse and explosion</title><desc id="d">d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation. When the animation reports finished, the mine blows up: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, characters within 100 units are hurt and the mine object is destroyed.</desc>
+<title id="t">Pot grenade slot fuse and explosion</title><desc id="d">d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but the weapon it looks up is the pot grenade. Each slot holds a grenade object whose fuse is an object animation. When the animation reports finished, the grenade goes off: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, fighters within 100 units are hurt and the grenade object is destroyed. The timed bomb (item 0x174) is handled separately by cut_UpdateActiveBombs (cut-active-bombs).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,17 +27,17 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="420" height="332" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · engine3d · 2 states · 4 transitions</text>
-<text class="fa-title" x="24" y="53">Mine slot fuse and explosion</text>
+<text class="fa-title" x="24" y="53">Pot grenade slot fuse and explosion</text>
 <line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
-<g class="fa-body" transform="translate(23.5,74)">
+<g class="fa-body" transform="translate(26.5,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M341.0,146.0 C341.0,146.0 337.0,168.0 301.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,146.0 C341.0,146.0 337.0,168.0 301.0,190.0"/>
+<path class="fa-line" d="M335.0,146.0 C335.0,146.0 331.0,168.0 295.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M335.0,146.0 C335.0,146.0 331.0,168.0 295.0,190.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M270.0,190.0 C270.0,168.0 270.0,154.0 270.0,142.3 C270.0,130.7 270.0,121.3 270.0,111.2 C270.0,101.0 270.0,90.0 226.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M270.0,190.0 C270.0,168.0 270.0,154.0 270.0,142.3 C270.0,130.7 270.0,121.3 270.0,111.2 C270.0,101.0 270.0,90.0 226.0,68.0"/>
-<rect class="fa-lbg" x="237.0" y="112.0" width="66" height="34" rx="4"/>
-<text class="fa-ev" x="270.0" y="126.0" text-anchor="middle">place</text>
-<text class="fa-ac" x="270.0" y="140.0" text-anchor="middle">/ live++</text>
+<path class="fa-line" d="M264.0,190.0 C264.0,168.0 264.0,154.0 264.0,142.3 C264.0,130.7 264.0,121.3 264.0,111.2 C264.0,101.0 264.0,90.0 226.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M264.0,190.0 C264.0,168.0 264.0,154.0 264.0,142.3 C264.0,130.7 264.0,121.3 264.0,111.2 C264.0,101.0 264.0,90.0 226.0,68.0"/>
+<rect class="fa-lbg" x="231.0" y="112.0" width="66" height="34" rx="4"/>
+<text class="fa-ev" x="264.0" y="126.0" text-anchor="middle">place</text>
+<text class="fa-ac" x="264.0" y="140.0" text-anchor="middle">/ live++</text>
 </g>
 <g class="fa-edge" data-i="1">
 <path class="fa-line" d="M131.0,38.7 C121.0,38.7 118.0,42.3 118.0,46.0 C118.0,49.7 121.0,53.3 131.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M131.0,38.7 C121.0,38.7 118.0,42.3 118.0,46.0 C118.0,49.7 121.0,53.3 131.0,53.3"/>
@@ -46,20 +46,20 @@
 <text class="fa-gd" x="69.5" y="57.0" text-anchor="middle">[!fuse_done]</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M178.0,68.0 C178.0,90.0 178.0,104.0 178.0,115.7 C178.0,127.3 178.0,136.7 178.0,146.8 C178.0,157.0 178.0,168.0 238.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M178.0,68.0 C178.0,90.0 178.0,104.0 178.0,115.7 C178.0,127.3 178.0,136.7 178.0,146.8 C178.0,157.0 178.0,168.0 238.0,190.0"/>
-<rect class="fa-lbg" x="132.0" y="112.0" width="91" height="34" rx="4"/>
+<path class="fa-line" d="M178.0,68.0 C178.0,90.0 178.0,104.0 178.0,115.7 C178.0,127.3 178.0,136.7 178.0,146.8 C178.0,157.0 178.0,168.0 232.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M178.0,68.0 C178.0,90.0 178.0,104.0 178.0,115.7 C178.0,127.3 178.0,136.7 178.0,146.8 C178.0,157.0 178.0,168.0 232.0,190.0"/>
+<rect class="fa-lbg" x="138.0" y="112.0" width="79" height="34" rx="4"/>
 <text class="fa-ev" x="177.5" y="126.0" text-anchor="middle">update</text>
-<text class="fa-ac" x="177.5" y="140.0" text-anchor="middle">/ blasts++ …</text>
+<text class="fa-ac" x="177.5" y="140.0" text-anchor="middle">/ blasts++</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M206.0,204.7 C196.0,204.7 193.0,208.3 193.0,212.0 C193.0,215.7 196.0,219.3 206.0,219.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,204.7 C196.0,204.7 193.0,208.3 193.0,212.0 C193.0,215.7 196.0,219.3 206.0,219.3"/>
-<rect class="fa-lbg" x="135.0" y="202.0" width="55" height="20" rx="4"/>
-<text class="fa-ev" x="162.5" y="216.0" text-anchor="middle">update</text>
+<path class="fa-line" d="M200.0,204.7 C190.0,204.7 187.0,208.3 187.0,212.0 C187.0,215.7 190.0,219.3 200.0,219.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M200.0,204.7 C190.0,204.7 187.0,208.3 187.0,212.0 C187.0,215.7 190.0,219.3 200.0,219.3"/>
+<rect class="fa-lbg" x="129.0" y="202.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="156.5" y="216.0" text-anchor="middle">update</text>
 </g>
-<circle class="fa-dot" cx="341" cy="138" r="6"/>
+<circle class="fa-dot" cx="335" cy="138" r="6"/>
 <g class="fa-state fa-initial" data-id="empty">
-<rect x="206" y="190" width="127" height="44" rx="22"/>
-<text x="269.5" y="217" text-anchor="middle">Empty slot</text>
+<rect x="200" y="190" width="127" height="44" rx="22"/>
+<text x="263.5" y="217" text-anchor="middle">Empty slot</text>
 </g>
 <g class="fa-state" data-id="armed">
 <rect x="131" y="24" width="142" height="44" rx="22"/>

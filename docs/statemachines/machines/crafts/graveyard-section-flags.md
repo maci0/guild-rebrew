@@ -12,7 +12,7 @@ A graveyard record has four section active bytes (+0x18 to +0x1b) for plot types
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 4 | 12 | `graveyard record +0x19, +0x1a, +0x1b` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard section activation](../../svg/crafts/graveyard-section-flags.svg)
 

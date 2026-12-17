@@ -5,7 +5,7 @@
   "parent": "action-0x90-building-aura",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.",
+  "summary": "Create handler of action kind 0x90, the cemetery's \"fog of horror\". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -122,6 +122,6 @@
   ],
   "notes": [
     "Create handler registered for action kind 0x90; the per-step handler is he_RunAction0x90, which owns the states after this decision.",
-    "Kind 0x91 is registered with he_StartNecromancerFog and he_UpdateNecromancerFog, which suggests 0x90 is the necromancer fog cast; the name is not confirmed in this file."
+    "Kind 0x90 is the cemetery's fog of horror (ordered in ui-d2-friedhof-fog-dialog with target +0x58, radius +0x5c and intensity +0x60); kind 0x91 is registered with he_StartNecromancerFog and he_UpdateNecromancerFog."
   ]
 }

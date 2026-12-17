@@ -67,14 +67,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The callback's index is within the adapter's mode list."
+      "doc": "The callback returned an index that is not negative and below the adapter's mode count (+0x500)."
     },
     {
       "name": "caps_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Adapter record field +0x4cc is at least 8 and bits 8 and 0x10 of +0x4c8 are set."
+      "doc": "Adapter record field +0x4cc is at least 8 and field +0x4c8 has both mask 0x8 and mask 0x10 set (0x0041ab75-0x0041ab91)."
     },
     {
       "name": "triple",
@@ -259,7 +259,7 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "The windowed mode callback found no mode matching the desktop, so creation is given up with result 0.",
+      "doc": "The windowed mode callback returned a negative index or one past the adapter's mode list, so creation is given up with result 0.",
       "src": "0x0041aa5f"
     },
     {

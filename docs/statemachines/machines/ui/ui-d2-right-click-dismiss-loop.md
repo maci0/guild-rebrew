@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-right-click-dismiss-loop.json`](../../data/ui/ui-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests the close when the right mouse button is released. Callers use it after they built a read only form.
+Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests the close when the right mouse button is released. It is meant to follow a read only form, but no code in GoldTL calls it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-right-click-dismiss-loop)
 
@@ -70,3 +70,4 @@ stateDiagram-v2
 
 - The function does not clear d2_DialogCloseRequested itself. Any other code that sets it during the frame also ends the loop.
 - Only a GOLDTL address is recorded for this function.
+- d2_RunRightClickDismissLoop (0x005c8090) is referenced only from inside itself (its own address passed to main_RunFrameLoop at 0x005c80a9); no other call, jump or data reference exists in GoldTL, so it is probably unused in the shipped game.

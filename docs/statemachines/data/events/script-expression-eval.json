@@ -333,7 +333,7 @@
       "actions": [
         "op = 2"
       ],
-      "doc": "A child script name sets the scope for the next variable and skips the dot.",
+      "doc": "A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x.",
       "src": "evt_EvaluateExpression.c:201"
     },
     {
@@ -433,6 +433,7 @@
   ],
   "notes": [
     "Evaluation is strictly left to right: 2 + 3 * 4 gives 20.",
+    "The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression.c:81).",
     "The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.",
     "Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.",
     "Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.",

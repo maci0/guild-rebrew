@@ -12,7 +12,7 @@ When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_Reso
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `ENTITY_TABLE_ENTRY.f_58` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tavern deal direction bias](../../svg/game-rules/wirtshaus-offer-direction.svg)
 
@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  |  | `gm_ResolveWirtshausOffer.c:49` |
-| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_ConvertUnitsToAmount` | `gm_ResolveWirtshausOffer.c:54` |
-| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` |  | `gm_ResolveWirtshausOffer.c:69` |
-| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` |  | `gm_ResolveWirtshausOffer.c:76` |
+| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  | `gm_GetEntityTableEntry` | `gm_ResolveWirtshausOffer.c:49` |
+| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_GetEntityTableEntry` `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` | `gm_ResolveWirtshausOffer.c:54` |
+| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer.c:69` |
+| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer.c:76` |
 
 ## Events
 

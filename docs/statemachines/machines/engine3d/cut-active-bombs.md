@@ -4,7 +4,7 @@ Generated from [`data/engine3d/cut-active-bombs.json`](../../data/engine3d/cut-a
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
 
-A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.
+A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-active-bombs)
 
@@ -12,7 +12,7 @@ A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick).
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `d3_ActiveBombs[i].object` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Thrown bomb slot](../../svg/engine3d/cut-active-bombs.svg)
 

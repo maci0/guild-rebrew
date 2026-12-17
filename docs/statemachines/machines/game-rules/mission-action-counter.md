@@ -12,7 +12,7 @@ Campaign missions of five kinds count deeds of the player: gm_IncrementMissionAc
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `mission + 0x1c` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission deed counter](../../svg/game-rules/mission-action-counter.svg)
 
@@ -55,15 +55,15 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `deed` | gm_IncrementMissionActionCount(entity, kind) | A blackmail, a trial, a won defence or a wedding has just happened. |
+| `deed` | gm_IncrementMissionActionCount(entity, kind) | A blackmail, a trial, a recorded crime of the local player, a won defence or a wedding has just happened. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_mission` | input | bool | 1 |  | gm_FindMissionByEntityId finds a mission for the character. |
+| `has_mission` | input | bool | 1 |  | gm_FindMissionByEntityId finds a mission whose entity id (mission +4) equals the character's id (record +4). The callers pass the character record. |
 | `mission_kind` | input | int | 11 | 0..64 | Kind of the active mission (mission +0). |
-| `kind` | input | int | 11 | 11 = 0xb Erpressung (blackmail) started, 19 = 0x13 Prozess (trial), 23 = 0x17 unknown, 28 = 0x1c battle ended as defender, 40 = 0x28 wedding | Deed kind passed by the caller. |
+| `kind` | input | int | 11 | 11 = 0xb Erpressung (blackmail) started, 19 = 0x13 Prozess (trial), 23 = 0x17 crime recorded with the local player as offender, 28 = 0x1c battle ended as defender, 40 = 0x28 wedding | Deed kind passed by the caller. |
 | `count` | output | int | 0 |  | Mission +0x1c: deeds counted. |
 | `ret` | output | int | 0 | 0..1 | Return value: 1 for a counting kind, else 0. |
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). No caller for 0x17 was found.
+- Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). cm_ExAddStraftat (command.c, GoldTL 0x004c9a10 RELOC, call at 0x004c9a62) passes 0x17 when a new crime entry is added and its offender (source +0x26) is the local player (kind 6).
 - Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP.

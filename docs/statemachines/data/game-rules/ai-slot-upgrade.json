@@ -28,7 +28,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 8 of owner +0x1c8: an upgrade was already bought this round."
+      "doc": "Mask 8 of owner +0x1c8: an upgrade was already bought this round. The function sets it by a local write, not through cm_RequestChangeBits."
     },
     {
       "name": "roll",
@@ -55,7 +55,7 @@
       "init": 1,
       "min": -8,
       "max": 8,
-      "doc": "Free slot columns: prototype limit +0x240 minus current and already ordered columns."
+      "doc": "Free slot columns: limit +0x240 of the owner's home prototype minus byte +0x1c of the building argument and the columns of extension actions (type 0x12) already running for the home."
     },
     {
       "name": "room_y",
@@ -64,7 +64,7 @@
       "init": 0,
       "min": -8,
       "max": 8,
-      "doc": "Free slot rows: prototype limit +0x241 minus current and already ordered rows."
+      "doc": "Free slot rows: limit +0x241 of the owner's home prototype minus byte +0x1d of the building argument and the rows of extension actions already running for the home."
     },
     {
       "name": "budget",
@@ -131,14 +131,21 @@
       "to": "idle",
       "guard": "!has_building || used || roll < chance",
       "doc": "No building, already upgraded this round, or the roll failed.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:64"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:64",
+      "calls": [
+        "gm_RandomMod"
+      ]
     },
     {
       "from": "gate",
       "to": "idle",
       "guard": "(room_x <= 0 && room_y <= 0) || budget < 24000",
       "doc": "The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:81"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:81",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ]
     },
     {
       "from": "gate",
@@ -149,18 +156,23 @@
         "used = 1"
       ],
       "calls": [
+        "cm_SendLogAction",
         "cm_SendCopyEntityData",
         "cm_RequestMoveCredits",
-        "he_MessageBoxQuickjump"
+        "main_GetLanguage",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_SendTraceEnd"
       ],
       "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
       "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
     }
   ],
   "notes": [
-    "The latch bit 8 of +0x1c8 is cleared by the round change mask; see round-entity-flag-reset.",
+    "The latch mask 8 of +0x1c8 is cleared by the round change mask; see round-entity-flag-reset.",
     "cm_RequestMoveCredits moves 8000 once even when two directions are bought, while the internal budget is reduced by 8000 per direction.",
     "Texts 0x1bbc (one direction) and 0x1bbd (several) are used for both language cases of the switch.",
-    "dx != 0 is also true for a negative remainder; the guard before only excludes the case where both are zero or negative."
+    "dx != 0 is also true for a negative remainder; the guard before only excludes the case where both are zero or negative.",
+    "The current size is read from the building argument (+0x1c, +0x1d) and the extension action names that building (+2), while the limit, the running extensions, the payer and the message use the owner's home. The two agree only when the caller passes the home. For a language other than 0 or 1 no text is formatted and the message box gets an uninitialised buffer."
   ]
 }

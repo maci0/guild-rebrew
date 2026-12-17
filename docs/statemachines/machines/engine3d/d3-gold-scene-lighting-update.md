@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-gold-scene-lighting-update.json`](../../data/e
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every case.
+GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every mode when a floor is loaded.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-scene-lighting-update)
 
@@ -12,7 +12,7 @@ GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 6 | `d3_LightingUpdatePending` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene relight request (GOLD)](../../svg/engine3d/d3-gold-scene-lighting-update.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `mode` | input | int | 1 | 0 = only in editor mode, 1 = deferred relight, 2 = immediate relight (any value above 1) | The caller's choice of how urgently objects must be relit. |
 | `editor` | input | bool | 0 |  | d3_EditorModeEnabled. |
-| `has_floor` | input | bool | 1 |  | d3_CurrentFloor is set. |
+| `has_floor` | input | bool | 1 |  | d3_CurrentFloor is set. Every update calls d3_RebuildFloorLightMask only when it is; with no floor that call listed in calls is skipped (GOLD.d3_UpdateSceneLighting.c:52). |
 | `updates` | output | int | 0 |  | LightingUpdateCount, incremented on every call. |
 
 ## Sources
@@ -77,5 +77,5 @@ stateDiagram-v2
 
 - d3_LightingUpdatePending (GOLD 0x00633b14, named g_633b14 in d3_ResetSceneState.c) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.
 - The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).
-- d3_RebuildFloorLightMask (GOLD 0x00441860, SIZE_MISMATCH) was read in C only: it returns early when bit 2 of the floor render flags is set or the floor has no light mask, otherwise it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
+- d3_RebuildFloorLightMask (GOLD 0x00441860, SIZE_MISMATCH): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.
 - The Direct3D 8 editions have a separate UpdateSceneLighting (DieGildeAddOn/game/UpdateSceneLighting.c) not covered by this machine.

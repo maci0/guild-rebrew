@@ -35,7 +35,7 @@
     {
       "id": "enter",
       "label": "d2_RunKerkerplanHotspot(a)",
-      "doc": "gm_RunGebaeudeVisit enters the loop for the visited building."
+      "doc": "gm_RunGebaeudeVisit enters the loop for a visited building of type 0xb7."
     },
     {
       "id": "frame",
@@ -45,7 +45,7 @@
     {
       "id": "click",
       "label": "sv_ClickedObjekt == hotspot id",
-      "doc": "The player clicks the Kerkerplan hotspot."
+      "doc": "The player clicks the Kerkerplan hotspot. The click is tested in the same frame, right after the hotspot is registered, and only when sv_ClickedObjekt is nonzero."
     }
   ],
   "initial": "outside",
@@ -100,6 +100,7 @@
       "from": "waiting",
       "to": "dialog",
       "event": "click",
+      "guard": "loop_alive",
       "actions": [
         "dialogs++"
       ],
@@ -113,7 +114,15 @@
       "from": "dialog",
       "to": "waiting",
       "event": "frame",
+      "guard": "loop_alive",
       "doc": "The dialog returned and the hotspot is offered again.",
+      "src": "lc_location.c:29"
+    },
+    {
+      "from": "dialog",
+      "to": "outside",
+      "event": "frame",
+      "doc": "The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again.",
       "src": "lc_location.c:29"
     }
   ],

@@ -267,10 +267,13 @@
     },
     {
       "from": "paces",
-      "to": "result",
+      "to": "round-asked",
       "event": "step",
-      "src": "0x004e0cfa",
-      "doc": "The paces are done."
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004e0d04",
+      "doc": "The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot."
     },
     {
       "from": "result",
@@ -361,7 +364,7 @@
         "cut_CleanupCutscene"
       ],
       "src": "0x004e127f",
-      "doc": "The quarrel is settled. The relation between both improves by 15 points each way."
+      "doc": "The quarrel is settled. On the hosting machine only (0x004e1269), the relation between both improves by 15 points each way."
     }
   ],
   "notes": [

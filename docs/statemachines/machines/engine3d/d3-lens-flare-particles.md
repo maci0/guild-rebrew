@@ -12,7 +12,7 @@ d3_UpdateLensFlareParticles (reconstruction name) updates a burst of bright part
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Spark burst particles](../../svg/engine3d/d3-lens-flare-particles.svg)
 
@@ -33,15 +33,15 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Dead particle | `+0x51 bit 0 = 0` | initial | The slot is empty and invisible until the next burst. |  |
-| Flying particle | `+0x51 bit 0 = 1` | normal | The particle is visible, falls, bounces on the floor height and dims a little every frame. |  |
+| Dead particle | `+0x51 mask 1 clear` | initial | The slot is empty and invisible until the next burst. |  |
+| Flying particle | `+0x51 mask 1 set` | normal | The particle is visible, falls, bounces on the floor height and dims a little every frame. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | request |  | same state | The owner asks for a new burst. Live particles are not disturbed; dead ones are relaunched on the next update. | `spawn_requested = 1` |  | `0x004172f1` |
-| 1 | Dead particle | update | `spawn_requested` | Flying particle | A burst was requested: the dead particle is relaunched with random direction and speed. The request is consumed once for the whole system at 0x00417305. | `spawn_requested = 0` |  | `0x0041741a` |
+| 1 | Dead particle | update | `spawn_requested` | Flying particle | A burst was requested: the dead particle is relaunched at a random point of a 4 by 3 by 4 box with random velocity, size 1 to 2 and alpha 127 to 254, and is stepped in the same update. The request is consumed once for the whole system at 0x00417305. | `spawn_requested = 0` |  | `0x0041741a` |
 | 2 | Dead particle | update |  | Dead particle | No burst pending: the slot stays empty. |  |  | `0x0041730e` |
 | 3 | Flying particle | update | `alpha <= 0` | Dead particle | The particle has dimmed to nothing and is removed. |  |  | `0x00417509` |
 | 4 | Flying particle | update |  | Flying particle | The particle keeps flying: position advanced, bounce applied at the floor height, alpha reduced. |  |  | `0x00417445` |

@@ -12,7 +12,7 @@ The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_H
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 3 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle law change](../../svg/events/history-law-command.svg)
 

@@ -75,7 +75,7 @@
     {
       "id": "build-records",
       "label": "Build both records",
-      "doc": "The continuing record is the heir's data under the head's id, slot index, role, rank byte and home. The occupation is kept from whichever of the two is further along in the same occupation group. The outgoing record is the head's data under the heir's id with role 9."
+      "doc": "The continuing record is the heir's data under the head's id, slot index, role, rank byte and home pointer (+0x170). That pointer was zeroed by gm_AssignBuildingOwner if it named one of the residences just handed to the town. The occupation is kept from whichever of the two is further along in the same occupation group. The outgoing record is the head's data under the heir's id with role 9."
     },
     {
       "id": "swap-slots",
@@ -100,7 +100,7 @@
     {
       "id": "finish",
       "label": "Set wealth and retire the old head",
-      "doc": "The continuing slot gets the wealth computed earlier, 4 action points (+0x194) and cleared flags. The old head is killed with data kept."
+      "doc": "The continuing slot gets the wealth computed earlier, 4 action points (+0x194) and cleared flags. The old head is killed with its record kept (gm_KillSpieler mode 0), which frees its object list, so belongings other than the kind 9 items copied before are lost."
     },
     {
       "id": "done",

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue and handed to gv_SpawnIfPending later. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
+  "summary": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
   "stateVar": "gm_QueuedAnimalModelCount",
   "sources": [
     {
@@ -53,7 +53,7 @@
     {
       "id": "spawn",
       "label": "anm_SpawnQueuedAnimals()",
-      "doc": "The queued models are handed to the code that places pending animals."
+      "doc": "The queued model references are released: each non-null entry whose reference count is above 0 goes to d3_ReleaseAGFMesh. Despite the names nothing is spawned."
     },
     {
       "id": "queue-defaults",
@@ -76,7 +76,7 @@
     {
       "id": "drained",
       "label": "Handed over",
-      "doc": "All entries were passed on and zeroed, but the count still covers them."
+      "doc": "All entries were released and zeroed, but the count still covers them."
     }
   ],
   "transitions": [
@@ -98,9 +98,10 @@
       "to": "drained",
       "event": "spawn",
       "calls": [
-        "gv_SpawnIfPending"
+        "gv_SpawnIfPending",
+        "d3_ReleaseAGFMesh"
       ],
-      "doc": "Every non-null entry is passed to gv_SpawnIfPending and then set to 0.",
+      "doc": "Every non-null entry is passed to gv_SpawnIfPending, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0.",
       "src": "anm_animal_queue.c:31"
     },
     {
@@ -128,12 +129,16 @@
         "anm_SpawnQueuedAnimals",
         "anm_QueueAnimalModel"
       ],
-      "doc": "Earlier entries are handed over first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein).",
+      "doc": "Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein).",
       "src": "anm_animal_queue.c:43"
     }
   ],
   "notes": [
     "The only store to gm_QueuedAnimalModelCount (0x007728f4) in GOLDTL is the increment at 0x004bcad3, so nothing resets the count and each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. gm_QueuedAnimalModels (0x01006920) is char *[32] (128 bytes), so a fifth call of anm_QueueDefaultAnimalModels would write past its end. No call or stored pointer to anm_QueueDefaultAnimalModels (0x004bcb20) exists in the GOLDTL image, and the other two functions are called only from it, so the queue is unreached code in GOLDTL.",
-    "The three functions have GOLDTL addresses only."
+    "The three functions have GOLDTL addresses only.",
+    "d3_AcquireModel raises the model reference count only when it loads the model; a cache hit returns it unchanged (see d3-cached-model-refcount), so releasing a queued model that was already cached drops a reference the queue did not add."
+  ],
+  "findings": [
+    "gv_SpawnIfPending.c:12 calls gv_SpawnEntities (a SERVER function), but GOLDTL native 0x0044c456 jumps to d3_ReleaseAGFMesh (0x0044a120); the RELOC status hides the wrong call target."
   ]
 }

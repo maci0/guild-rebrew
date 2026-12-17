@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 709 672" width="709" height="672" role="img" aria-labelledby="t d" data-machine="d3-anim-slot-node-follow" data-body="0 74 709 598">
-<title id="t">Animation slot node follow window</title><desc id="d">While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the object is moved along animation track slot+0x1c relative to the node at slot+0x30. Entering the window stores the node position and sets bit 0x40 of slot+0x74. Reaching the end frame clears the bit, the node and all three indexes.</desc>
+<title id="t">Animation slot node follow window</title><desc id="d">While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the node at slot+0x30 is moved along animation track slot+0x1c: its new position is the position it had on entering the window plus the track point's offset since the start frame, turned by the animated object's and the node's matrices. Entering the window stores the node position in slot+0x20..0x28 and sets mask 0x40 of slot+0x74. Reaching the end frame clears the mask, the node and all three indexes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

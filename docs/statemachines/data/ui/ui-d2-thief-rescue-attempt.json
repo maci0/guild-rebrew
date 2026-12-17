@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 times 2."
+      "doc": "d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2."
     },
     {
       "name": "roll_wins",
@@ -201,6 +201,6 @@
     }
   ],
   "notes": [
-    "The function name says thief rescue, but the code frees the local player's own captured character; the menu text is contact_AUSBRECHEN (break out). Entity byte +0x1b1 is the remaining captivity count. The meaning of that byte is inferred from its use as cost and block length."
+    "The function name says thief rescue, but the code frees the local player's own captured character; the menu text is contact_AUSBRECHEN (break out). Entity byte +0x1b1 is the number of rounds the person is still away (jail, kidnapped, held for ransom); command 0x5B adds to it and each round start takes one off."
   ]
 }

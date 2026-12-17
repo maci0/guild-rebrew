@@ -10,9 +10,9 @@ Two counters hand out family numbers. gm_CurrentHumanFamilyCount numbers the dyn
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 8 | `gm_CurrentHumanFamilyCount, gm_NextNonHumanFamilyId` |
+| fsm | 4 (Micro) | 2 | 10 | `gm_CurrentHumanFamilyCount, gm_NextNonHumanFamilyId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Family number counters](../../svg/game-core/gm-family-id-counters.svg)
 
@@ -30,6 +30,8 @@ stateDiagram-v2
     s1 --> s1: assign [kind == 1]
     s1 --> s1: assign
     any_state --> s0: reset
+    any_state --> s1: load [loaded_human ≥ 0x10]
+    any_state --> s0: load
 ```
 
 ## States
@@ -51,6 +53,8 @@ stateDiagram-v2
 | 5 | All 16 dynasties taken | assign | `kind == 1` | All 16 dynasties taken | Common families are not limited. | `fam = other`<br>`other++` |  | `spiel.c:5816` |
 | 6 | All 16 dynasties taken | assign |  | All 16 dynasties taken | The person belongs to no family. | `fam = 0x7fff` |  | `spiel.c:5812` |
 | 7 | any state | reset |  | Dynasty records left | Both counters restart at 0 and the 16 dynasty records are blanked. | `human = 0`<br>`other = 0` |  | `spiel.c:4166` |
+| 8 | any state | load | `loaded_human >= 0x10` | All 16 dynasties taken | A loaded game already has all 16 dynasties. | `human = loaded_human` |  | `loadsave.c:2843` |
+| 9 | any state | load |  | Dynasty records left | A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value. | `human = loaded_human` |  | `loadsave.c:2842` |
 
 ## Events
 
@@ -58,6 +62,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `assign` | new parentless person | gm_AllocSpieler needs a family number for a person created without a parent pair. |
 | `reset` | gm_KillAllSpieler() | The world is opened and all families are forgotten. |
+| `load` | game state received | srv_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game. |
 
 ## Variables
 
@@ -66,7 +71,8 @@ stateDiagram-v2
 | `kind` | input | int | 0 | 0 = role 5, 6 or 7 (dynasty), 1 = role below 0xa (common family), 2 = role 0xa or above (no family) | Which rule applies to the new person. |
 | `human` | internal | int | 0 | 0..16 | gm_CurrentHumanFamilyCount. |
 | `other` | internal | int | 0 |  | gm_NextNonHumanFamilyId. |
-| `fam` | output | int | 0 |  | Family word written to the slot, 0xffff when refused. |
+| `loaded_human` | input | int | 0 |  | gm_CurrentHumanFamilyCount as stored in a received or loaded game. |
+| `fam` | output | int | 0 |  | Family word written to the slot. 0xffff marks a refusal in the model only: the slot's word is then left at 0 and gm_AllocSpieler returns 0xffff. |
 
 ## Sources
 

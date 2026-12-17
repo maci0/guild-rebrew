@@ -5,7 +5,7 @@
   "parent": "script-statement-dispatch",
   "subsystem": "events",
   "kind": "dispatcher",
-  "summary": "The keyword switch of evt_ExecuteStatements. A keyword token carries the index of the word in the engine's keyword table: 0 do, 1 while, 2 if, 3 return, 4 else, 5 #include, 6 #singlestep, 7 #normalstep, 8 #multistep. Ids 1 to 8 have handlers.",
+  "summary": "The keyword switch of evt_ExecuteStatements. A keyword token carries the index of the word in the engine's keyword table: 0 do, 1 while, 2 if, 3 return, 4 else, 5 #include, 6 #singlestep, 7 #normalstep, 8 #multistep. Ids 1 to 8 have handlers. evt_ReadToken only produces ids 1 to 8: its keyword loop starts at the while slot (GOLDTL 0x0042681c, mov edi 0x14cb3b0), so do is never read as a keyword.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
@@ -99,7 +99,7 @@
       "id": "else",
       "label": "Else",
       "value": "4",
-      "doc": "An else branch. If the if branch before it was taken, the else body is skipped: a following if keyword skips a whole block, otherwise everything up to the next semicolon is skipped.",
+      "doc": "An else branch. evt_TrySkipIfFalseBlock reads the condition word of block slot count + 1 of the current frame (frame + count * 16 + 0x44, block slots start at +0x30), one slot above the entry the closed if wrote at slot count. If that word is nonzero the else body is skipped: a following if keyword skips a whole brace block, otherwise everything up to the next semicolon. The if's own condition is not read.",
       "kind": "final"
     },
     {
@@ -127,7 +127,7 @@
       "id": "multistep",
       "label": "#multistep",
       "value": "8",
-      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode, waits or stops.",
+      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript.c:43-46).",
       "kind": "final"
     },
     {
@@ -225,12 +225,13 @@
         "evt_LogScriptError",
         "evt_RequestScriptExit"
       ],
-      "doc": "Keyword 0 (do) and any id above 8 end the script with an error.",
+      "doc": "Any keyword id outside 1 to 8 ends the script with an error. evt_ReadToken never produces such an id, so this branch is not reached from script text.",
       "src": "evt_ExecuteStatements.c:102"
     }
   ],
   "notes": [
     "The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The function is SIZE_MISMATCH in C; its native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.",
+    "Else condition slot: evt_TrySkipIfFalseBlock.c reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.",
     "The keyword spellings were read from the binary (0x006796e8 to 0x00679735).",
     "evt_ParseIfHead (evt_ReadToken.c:228, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0."
   ]

@@ -4,7 +4,7 @@ Generated from [`data/game-rules/verhoer-action.json`](../../data/game-rules/ver
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Crimes, privileges and laws](map-game-rules-law.md) / [Privileg handler dispatch](privilege-dispatch.md)
 
-gm_HandleVerhoer lets an office holder summon another office holder for a Verhoer (interrogation). It costs 8 action points (entity value +0x194), sends an office command for the target office and marks the privilege as used for this round.
+gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another office holder. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used for this round (mask 0x40000 of +0x1cc).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/verhoer-action)
 
@@ -12,7 +12,7 @@ gm_HandleVerhoer lets an office holder summon another office holder for a Verhoe
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 18 | `entity + 0x1cc & 0x40000` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Verhoer (interrogation) action](../../svg/game-rules/verhoer-action.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
     s3 --> s5: [!slot_found]
     s3 --> s4
     s4 --> s5: click-ok [blocker_ok]
-    s4 --> s4: click-ok
+    s4 --> s4: click-ok [!blocker_ok]
     s4 --> s5: click-cancel
     s4 --> s5: right-click
 ```
@@ -63,20 +63,20 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | run |  | AI or player? | An office holder invokes the interrogation privilege. | `ret = 0` |  | `gm_HandleVerhoer.c:55` |
 | 1 | Returned | run |  | AI or player? | The interrogation privilege is invoked again. | `ret = 0` |  | `gm_HandleVerhoer.c:55` |
-| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc drops bit 0x40000, so the person may interrogate again. | `used = 0` |  | `gm_RunRoundUpdate.c:111` |
+| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again. | `used = 0` |  | `gm_RunRoundUpdate.c:111` |
 | 3 | AI or player? | automatic | `!is_player && used` | Returned | The AI person already interrogated someone this round; the request is refused. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer.c:70` |
 | 4 | AI or player? | automatic | `!is_player && x194 < 8` | Returned | The AI person has fewer than 8 points and cannot afford it. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer.c:73` |
-| 5 | AI or player? | automatic | `!is_player && !target_ok` | Returned | The AI target does not exist or holds no office; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` |  | `gm_HandleVerhoer.c:77` |
-| 6 | AI or player? | automatic | `!is_player && !slot_found` | Returned | No office seat matches the target office class; 0x40 reports the failure. | `ret = 0x40`<br>returns `0x40` |  | `gm_HandleVerhoer.c:83` |
-| 7 | AI or player? | automatic | `!is_player` | Returned | The AI person orders the interrogation: the office command is sent, 8 points are paid and the round flag is set. A human target is told by message 0x1e10. | `slot_arg = hour > 0xd ? 0xff : 3`<br>`x194 -= 8`<br>`used = 1`<br>`ret = 0x10`<br>returns `0x10` | `amt_SendOfficeCommand` `gm_ModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` | `gm_HandleVerhoer.c:92` |
+| 5 | AI or player? | automatic | `!is_player && !target_ok` | Returned | The AI target does not exist or holds no office; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoer.c:77` |
+| 6 | AI or player? | automatic | `!is_player && !slot_found` | Returned | No office seat matches the target office class; 0x40 reports the failure. | `ret = 0x40`<br>returns `0x40` | `amt_FindOfficeSlotByType` | `gm_HandleVerhoer.c:83` |
+| 7 | AI or player? | automatic | `!is_player` | Returned | The AI person orders the interrogation: the office command removes the target from his seat, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10. | `slot_arg = hour > 0xd ? 0xff : 3`<br>`x194 -= 8`<br>`used = 1`<br>`ret = 0x10`<br>returns `0x10` | `amt_SendOfficeCommand` `gm_ModifyHealth` `cm_RequestChangeBits` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_HandleVerhoer.c:92` |
 | 8 | AI or player? | automatic | `used` | Returned | The player already interrogated someone this round; a message box says so. | `ret = 0x81`<br>returns `0x81` | `d2_ShowModalMessageBox` | `gm_HandleVerhoer.c:98` |
 | 9 | AI or player? | automatic |  | Target picker open | The player is asked to choose whom to interrogate. |  | `d2_OpenTargetPicker` | `gm_HandleVerhoer.c:103` |
 | 10 | Target picker open | pick-cancel |  | Returned | No target was chosen; the privilege stays available. | `ret = 2`<br>returns `2` |  | `gm_HandleVerhoer.c:105` |
 | 11 | Target picker open | pick-target |  | Office lookup | A person was chosen; the game looks up the office seat. |  |  | `gm_HandleVerhoer.c:107` |
-| 12 | Office lookup | automatic | `!slot_found` | Returned | The chosen person holds no office that can be summoned. | `ret = 0x40`<br>returns `0x40` |  | `gm_HandleVerhoer.c:108` |
+| 12 | Office lookup | automatic | `!slot_found` | Returned | The chosen person holds no office that can be summoned. | `ret = 0x40`<br>returns `0x40` | `amt_FindOfficeSlotByType` | `gm_HandleVerhoer.c:108` |
 | 13 | Office lookup | automatic |  | Confirm dialog open | The confirmation form opens with the name of the target. | `ret = 2` | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleVerhoer.c:110` |
-| 14 | Confirm dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: the office command is sent, 8 points are paid, the round flag is set and the dialog closes once the flag change is acknowledged. | `slot_arg = hour > 0xd ? 0xff : 3`<br>`x194 -= 8`<br>`used = 1`<br>`ret = 0x91`<br>returns `0x91` | `d2_CheckActionBlocker` `amt_SendOfficeCommand` `gm_ModifyHealth` `cm_RequestChangeBits` `cm_StepCommandQueue` `he_PostEntityMessage` `d2_DestroyForm` | `gm_HandleVerhoer.c:128` |
-| 15 | Confirm dialog open | click-ok |  | Confirm dialog open | The player confirms but cannot afford 8 points; the dialog stays open. |  |  | `gm_HandleVerhoer.c:120` |
+| 14 | Confirm dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: the office command removes the target from his seat, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10. | `slot_arg = hour > 0xd ? 0xff : 3`<br>`x194 -= 8`<br>`used = 1`<br>`ret = 0x91`<br>returns `0x91` | `d2_CheckActionBlocker` `amt_SendOfficeCommand` `gm_ModifyHealth` `cm_RequestChangeBits` `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `he_PostEntityMessage` `d2_DestroyForm` | `gm_HandleVerhoer.c:128` |
+| 15 | Confirm dialog open | click-ok | `!blocker_ok` | Confirm dialog open | The player confirms but has fewer than 8 points; message 0x74 says so and the dialog stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleVerhoer.c:120` |
 | 16 | Confirm dialog open | click-cancel |  | Returned | The player cancels; nothing is spent. | returns `2` | `d2_DestroyForm` | `gm_HandleVerhoer.c:134` |
 | 17 | Confirm dialog open | right-click |  | Returned | A right click dismisses the confirmation without ordering anything. | returns `2` | `d2_DestroyForm` | `gm_HandleVerhoer.c:138` |
 
@@ -97,12 +97,12 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_player` | input | bool | 1 |  | Entity state byte +2 equals 6: the local player acts. |
-| `used` | internal | bool | 0 |  | Flag 0x40000 of entity +0x1cc: an interrogation was already ordered this round. |
+| `used` | internal | bool | 0 |  | Mask 0x40000 of entity +0x1cc: an interrogation was already ordered this round. |
 | `x194` | internal | int | 8 | 0..64 | Action points of the character (+0x194). |
 | `target_ok` | input | bool | 1 |  | AI: the chosen target exists and holds an office (class +0x166 nonzero). |
 | `slot_found` | input | bool | 1 |  | amt_FindOfficeSlotByType found the office seat of the target. |
 | `hour` | input | int | 10 | 0..23 | gm_GameTimeHour, the hour of the game day. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, 8) allows the action (the player can afford 8 points). |
+| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, 8) is nonzero: the player has at least 8 action points. Otherwise it shows text 0x74 in a message box. |
 | `slot_arg` | output | int | 0 |  | Fourth argument of amt_SendOfficeCommand: 3 during the day, 0xff after hour 13. Its meaning is not established here. |
 | `ret` | output | int | 0 | 2 = cancelled, 16 = 0x10 AI done, 32 = 0x20 refused, 64 = 0x40 office not found, 96 = 0x60 target missing, 129 = 0x81 already used, 145 = 0x91 player done | Return value. |
 

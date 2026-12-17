@@ -20,9 +20,16 @@
     {
       "name": "xb0",
       "role": "input",
-      "type": "bool",
+      "type": "int",
       "init": 0,
-      "doc": "Field +0xb0 of the card game state. When set, the round runs without pausing for input; when clear, the sequencer adds flag 0x20 so the dialog waits for the human player. Its exact game meaning (human at the table or spectated game) is not verified."
+      "doc": "Field +0xb0 of the card game state: the seat that opens the round, rolled 0 to 2 by gm_ResetCardGameRound. When it is 0 the player sets the stake in the dialog, so the sequencer adds flag 0x20 and the dialog waits for his input; when a guest opens, the dialog shows the guest's stake and continues.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "the player opens",
+        "1": "guest 1 opens",
+        "2": "guest 2 opens"
+      }
     },
     {
       "name": "ret",
@@ -124,7 +131,7 @@
         "ret = xb0 ? 0x10 : 0x21"
       ],
       "src": "gm_StepCardGameRound.c:17",
-      "doc": "Opens the round. The return flags tell the dialog whether to wait for the human player (0x21) or continue directly (0x10)."
+      "doc": "Opens the round. The return flags tell the dialog to wait for the player to set the stake (0x21, the player opens) or to continue with a guest's stake (0x10)."
     },
     {
       "from": "s1",
@@ -264,6 +271,7 @@
     }
   ],
   "notes": [
-    "The meaning of the returned flag bits (0x01, 0x08, 0x10, 0x20) is inferred from how d2_RunCardGameDialog uses them and is not yet verified bit by bit."
+    "The meaning of the returned flag bits (0x01, 0x08, 0x10, 0x20) is inferred from how d2_RunCardGameDialog uses them and is not yet verified bit by bit.",
+    "The deck has 24 cards, 6 ranks by 4 suits; three players get five cards each. Hands rank high card, pair, two pairs, three of a kind, straight, full house, flush, four of a kind, straight flush (maintainer's reading; the rating is in card-game-ai-hand-rating)."
   ]
 }

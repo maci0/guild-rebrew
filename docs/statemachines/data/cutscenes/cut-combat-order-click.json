@@ -188,5 +188,9 @@
       "src": "cut_DispatchTacticalOrder.c:106",
       "doc": "A friend or an unimportant object was clicked. Nothing happens."
     }
+  ],
+  "notes": [
+    "cut_UpdateCombatSelectionBox calls this once for every selected fighter of the player. When it returns 1 the fighter acknowledges with the voice sample K_C2C_BEFEHL_ERHALTEN and is deselected (+0x188 = 0).",
+    "Escape, conquest and goods clicks return 1 without checking the sender's result: gm_IssueEscapeOrder, cut_AssignConquerTarget and he_QueueTradeWareCommand can still send nothing (no map cell; he_QueueTradeWareCommand also refuses while fighter field +0x1ac is set), and the fighter is deselected all the same. Only the attack order checks its result (-1 keeps the fighter selected)."
   ]
 }

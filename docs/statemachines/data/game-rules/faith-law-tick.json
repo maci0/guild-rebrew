@@ -146,7 +146,7 @@
         "cm_RequestChangeAttribute",
         "cm_StepCommandQueue"
       ],
-      "doc": "Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gets a new piety between 0.25 and 0.75.",
+      "doc": "Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gains a random 0.25 to 0.75 piety. cm_RequestChangeFloat adds its value to the field (cm_ExChangeFloat), so the new piety is the old one plus that amount.",
       "src": "gm_ApplyFaithLaw.c:85"
     },
     {

@@ -12,7 +12,7 @@ gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the pe
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 17 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round change update](../../svg/game-rules/round-update.svg)
 
@@ -88,17 +88,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Round running | round-end |  | Per round reset | The round is over; the reset loop walks all 768 character slots. |  | `gm_UpdateBuildingGridStats` `srv_FormatStatEntity` `he_DispatchFlaggedEvents` | `gm_RunRoundUpdate.c:106` |
-| 1 | Per round reset | automatic |  | Copy protection roll | Flagged events are dispatched and the disc check decides how to go on. |  |  | `gm_RunRoundUpdate.c:58` |
-| 2 | Copy protection roll | automatic | `!multiplayer && disc_roll > 6 && !disc_ok` | Insert disc prompt | The disc is missing, so the player is asked to insert it. |  |  | `gm_RunRoundUpdate.c:121` |
-| 3 | Copy protection roll | automatic |  | Pending cutscenes and round form | No check this round, or the disc is present. In a network game the machines wait for each other first. |  | `cut_ResetEventSlots` `cut_RunPendingCutscenes` `he_TickEventDeals` `he_TickApEvents` | `gm_RunRoundUpdate.c:139` |
+| 1 | Per round reset | automatic |  | Copy protection roll | Flagged events are dispatched and the disc check decides how to go on. |  |  | `gm_RunRoundUpdate.c:118` |
+| 2 | Copy protection roll | automatic | `!multiplayer && disc_roll > 6 && !disc_ok` | Insert disc prompt | The disc is missing, so the player is asked to insert it. |  | `CheckGameDisc` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_RunRoundUpdate.c:120` |
+| 3 | Copy protection roll | automatic |  | Pending cutscenes and round form | No check this round, or the disc is present. In a network game the machines wait for each other first (sync 0x24087). The round start form is shown only when the round forms may be shown. |  | `sv_WaitForNetworkSync` `cut_ResetEventSlots` `cut_RunPendingCutscenes` `d2_ClearSurface` `d2_SetBackdropResource` `he_TickEventDeals` `he_TickApEvents` `d2_LoadForm` `io_AppendText` `gm_PackGameTime` `d2_DestroyForm` | `gm_RunRoundUpdate.c:139` |
 | 4 | Insert disc prompt | box-closed | `!retry` | Game loop ends | The player cancelled the prompt and the game quits to the menu. | `exit_game = 1` | `main_ExitToFrameHandler` | `gm_RunRoundUpdate.c:126` |
 | 5 | Insert disc prompt | box-closed | `disc_ok` | Pending cutscenes and round form | The disc was found on the retry. |  |  | `gm_RunRoundUpdate.c:132` |
 | 6 | Insert disc prompt | box-closed |  | Insert disc prompt | Still no disc: wait one second and ask again. |  |  | `gm_RunRoundUpdate.c:131` |
 | 7 | Town prices and plants | automatic |  | Host or client? | A sample of the city figures is stored for the history charts. |  | `gm_PushCityHistorySample` | `gm_RunRoundUpdate.c:195` |
-| 8 | Pending cutscenes and round form | automatic |  | Town prices and plants | The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season. |  | `plt_UpdatePlantStages` `gm_UpdateAllTownSeasonPrices` | `gm_RunRoundUpdate.c:194` |
+| 8 | Pending cutscenes and round form | automatic |  | Town prices and plants | The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season. |  | `gm_StartFilteredEntitySearch` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` `d3_InitUniverse` `plt_UpdatePlantStages` `d3_DeinitUniverse` `gm_FindNextFilteredEntity` `gm_UpdateAllTownSeasonPrices` | `gm_RunRoundUpdate.c:170` |
 | 9 | Building pass for every owner | automatic |  | Ageing and kinship | All owners are settled; now the characters themselves are updated. |  | `gm_UpdateActiveEntities` `gm_RefreshEntityChainStats` | `gm_RunRoundUpdate.c:210` |
 | 10 | Ageing and kinship | automatic |  | Advance round counters | The yearly statistics are closed after ageing is done. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate.c:216` |
-| 11 | Advance round counters | automatic |  | Remaining yearly passes on the host | With the counters advanced, money, offices and titles are settled. |  | `gm_UpdateBuildingSubsidies` `gm_CollectAllTaxes` `amt_UpdateAllOffices` `he_RunDailyActionMaintenance` `gm_UpdateAllTitles` `ai_RollNpcActionFlags` `gm_UpdateEconomyStats` | `gm_RunRoundUpdate.c:36` |
+| 11 | Advance round counters | automatic |  | Remaining yearly passes on the host | With the counters advanced, money, offices and titles are settled. |  | `gm_UpdateBuildingSubsidies` `gm_CollectAllTaxes` `amt_UpdateAllOffices` `he_RunDailyActionMaintenance` `gm_UpdateAllTitles` `ai_RollNpcActionFlags` `gm_UpdateEconomyStats` | `gm_RunRoundUpdate.c:217` |
 | 12 | Host or client? | automatic | `is_host` | Building pass for every owner | The host starts the yearly passes. Settled Straftaten (crimes) are pruned first. |  | `cm_PruneCompletedStraftaten` `gm_UpdateOwnerBuildings` | `gm_RunRoundUpdate.c:197` |
 | 13 | Host or client? | automatic |  | Advance round counters on a client | A client only advances its round counters (mode 2) and waits for the data of the host. |  | `gm_AdvanceRoundCounters` | `gm_RunRoundUpdate.c:254` |
 | 14 | Advance round counters on a client | automatic |  | Wrap up | The client has nothing more to compute. |  |  | `gm_RunRoundUpdate.c:254` |
@@ -106,8 +106,8 @@ stateDiagram-v2
 | 16 | Disaster scheduler | automatic |  | Immigrants and sync | Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker). |  | `ai_SpawnRoundImmigrants` `cm_RequestCopyEntityData` `gm_ReplenishOfficeCandidates` | `gm_RunRoundUpdate.c:242` |
 | 17 | Immigrants and sync | automatic |  | Wrap up | The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up. |  |  | `gm_RunRoundUpdate.c:251` |
 | 18 | Wrap up | automatic | `show_ui && game_won && !multiplayer` | End of game scroll | The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang. |  | `d2_CreateScrollPerga` `d3snd_QueueSound` | `gm_RunRoundUpdate.c:268` |
-| 19 | Wrap up | automatic |  | Round running | A history scroll is shown if one is due for this year, the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate.c:47` |
-| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. | `exit_game = 1` | `main_PlayOutroMovie` | `gm_RunRoundUpdate.c:57` |
+| 19 | Wrap up | automatic |  | Round running | When the round forms may be shown, a history scroll is shown if one is due for this year (argument 1 on the host, 0 on a client); the host applies the hourly character updates, and the next round starts. |  | `hst_ShowDueHistoryScroll` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate.c:286` |
+| 20 | End of game scroll | scroll-closed |  | Game loop ends | The outro movie plays and the game loop is told to exit. No history scroll follows, but the host still applies the hourly character updates before the function returns. | `exit_game = 1` | `d2_DestroyForm` `main_PlayOutroMovie` `gm_ApplyHourlyEntityUpdates` | `gm_RunRoundUpdate.c:283` |
 
 ## Events
 
@@ -121,11 +121,11 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `multiplayer` | input | bool | 0 |  | gm_ClientModeFlags bit 4: a network game. |
+| `multiplayer` | input | bool | 0 |  | gm_ClientModeFlags mask 4: a network game. |
 | `disc_roll` | input | int | 0 | 0..9 | gm_RandomMod(10). Above 6 the game disc is checked (about three rounds in ten). |
 | `disc_ok` | input | bool | 1 |  | CheckGameDisc found the game disc. The German Gold edition calls a function that always returns 1. |
 | `retry` | input | bool | 1 |  | The player confirmed the insert disc message box. |
-| `is_host` | input | bool | 1 |  | nt_NetSyncFlags bit 8 is set or there is no client socket: this machine owns the simulation. |
+| `is_host` | input | bool | 1 |  | nt_NetSyncFlags mask 8 is set or there is no client socket: this machine owns the simulation. |
 | `show_ui` | input | bool | 1 |  | cut_PendingCutscenesReady: the round forms may be shown. |
 | `game_won` | input | bool | 0 |  | gm_RoundSkipPromptFlag: set when the game is over and the final scroll should be shown. |
 | `disaster_uninit` | input | bool | 0 |  | The first int of the disaster state is -1, so it was never set up. |

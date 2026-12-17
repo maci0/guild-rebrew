@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!on_slider` | Not touching a slider | No enabled slider is under the mouse, so nothing happens. |  |  | `d2_HandleSliderInput.c:121` |
-| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:154` |
-| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:195` |
-| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:207` |
-| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput.c:189` |
+| 0 | any state | frame | `!on_slider` | Not touching a slider | No enabled slider is under the mouse, so nothing happens. |  |  | `d2_HandleSliderInput.c:122` |
+| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:157` |
+| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:198` |
+| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:210` |
+| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput.c:192` |
 
 ## Events
 

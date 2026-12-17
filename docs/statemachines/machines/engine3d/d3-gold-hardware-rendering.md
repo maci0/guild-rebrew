@@ -12,7 +12,7 @@ Gold only. The byte at 0x00633450 says whether the scene is drawn through the Di
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `*(unsigned char*) 0x00633450` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gold hardware rendering switch](../../svg/engine3d/d3-gold-hardware-rendering.svg)
 
@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - The rebuild at d3_SetHardwareRendering.c:39 to 42 runs only when d3_Initialized is set; before init a change only stores the byte.
-- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0), whose only caller is d2_RunCharacterDebugDialog (0x0043c0ae), so outside that debug dialog GOLD always draws through the software path.
+- 0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (GOLD 0x0043bc20, C in GOLD.d3_Init.c; the inventory names that address d2_RunCharacterDebugDialog), which passes the device byte g_63345c after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild.

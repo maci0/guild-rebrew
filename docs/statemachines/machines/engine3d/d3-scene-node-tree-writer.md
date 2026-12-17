@@ -12,7 +12,7 @@ Writes a scene tree to a stream, one record per node, recursing first into the f
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 13 | `kind (local)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene tree writer record types](../../svg/engine3d/d3-scene-node-tree-writer.svg)
 

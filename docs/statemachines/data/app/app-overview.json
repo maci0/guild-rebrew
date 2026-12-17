@@ -162,7 +162,7 @@
     {
       "id": "app-io-append-text-directives",
       "label": "Dialog text directives",
-      "doc": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window.",
+      "doc": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it.",
       "machine": "app-io-append-text-directives"
     },
     {

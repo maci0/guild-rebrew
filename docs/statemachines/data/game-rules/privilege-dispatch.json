@@ -56,7 +56,7 @@
       "values": {
         "1": "not available",
         "2": "available",
-        "9": "already used",
+        "9": "blocked, the person is being blackmailed",
         "10": "available by proxy"
       },
       "doc": "Result code of the handler: 1 not available, 2 available, 9 blocked because the person is being blackmailed, 10 available through a blackmailed person, plus action bits."

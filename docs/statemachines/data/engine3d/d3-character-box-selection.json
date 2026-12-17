@@ -5,7 +5,7 @@
   "parent": "d3-scene-view-context",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected centre lies inside the box. The mark is the byte at +0x188 of the character.",
+  "summary": "While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected reference point lies inside the box. The mark is the byte at +0x188 of the character.",
   "sources": [
     {
       "function": "d3_UpdateCharacterBoxSelection",
@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The centre of its bounding box is in front of the camera and projects inside the box."
+      "doc": "The reference point of its bounds is in front of the camera and projects inside the box. The code means to average the eight bound corners but adds the first corner eight times (lines 94 to 101, the pointer is never advanced), so the point is the first corner, not the centre."
     }
   ],
   "events": [
@@ -82,7 +82,7 @@
       "calls": [
         "gm_GetEntityUiFlags"
       ],
-      "doc": "The mark is cleared first for every character and stays cleared when the box does not cover it or it is not the player's to command.",
+      "doc": "The mark is cleared for every live character in the list and stays cleared when the box does not cover it or it is not the player's to command. Empty list entries and entries whose byte +8 is 0 are skipped and keep their old mark.",
       "src": "d3_UpdateCharacterBoxSelection.c:70"
     },
     {

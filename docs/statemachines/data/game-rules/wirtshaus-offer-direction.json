@@ -78,15 +78,20 @@
       "event": "offer",
       "guard": "!valid",
       "src": "gm_ResolveWirtshausOffer.c:49",
-      "doc": "The request is not a player's deal of a known kind and nothing is offered."
+      "doc": "The request is not a player's deal of a known kind and nothing is offered.",
+      "calls": [
+        "gm_GetEntityTableEntry"
+      ]
     },
     {
       "from": "idle",
       "to": "decide",
       "event": "offer",
       "calls": [
+        "gm_GetEntityTableEntry",
         "gm_PickWirtshausGuest",
         "gm_CalcPersonWealth",
+        "gm_AmountToUnits",
         "gm_ConvertUnitsToAmount"
       ],
       "src": "gm_ResolveWirtshausOffer.c:54",
@@ -101,7 +106,10 @@
         "bias = bias + 20"
       ],
       "src": "gm_ResolveWirtshausOffer.c:69",
-      "doc": "The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase."
+      "doc": "The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase.",
+      "calls": [
+        "gm_RandomFloat01"
+      ]
     },
     {
       "from": "decide",
@@ -111,7 +119,10 @@
         "bias = bias - 20"
       ],
       "src": "gm_ResolveWirtshausOffer.c:76",
-      "doc": "The player buys from the guest. The bias falls, so the next deal is more likely to be a sale."
+      "doc": "The player buys from the guest. The bias falls, so the next deal is more likely to be a sale.",
+      "calls": [
+        "gm_RandomFloat01"
+      ]
     }
   ],
   "notes": [

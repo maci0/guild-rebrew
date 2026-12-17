@@ -110,7 +110,7 @@
     {
       "id": "pick-name",
       "label": "Pick building name",
-      "doc": "Client only. Copies the default name of the prototype's name row. Then collects the row's twelve alias names that no existing building uses and are shorter than 0x20, and picks one by gm_RandomMod(n). Longer names only format 'Building name too long: %s'."
+      "doc": "Client only. Copies the default name of the prototype's name row when the row's first alias is not empty, otherwise leaves the name empty (0x00504545). Then collects the row's twelve alias names that no existing building uses and are shorter than 0x20, and picks one by gm_RandomMod(n). Longer names only format 'Building name too long: %s'."
     },
     {
       "id": "components",
@@ -242,7 +242,8 @@
       "calls": [
         "gm_SetBuildingWorkerLimits",
         "gm_GetBuildingTypeCategory",
-        "gm_AllocBuildingDefaults"
+        "gm_AllocBuildingDefaults",
+        "gm_InitBuildingStartingGoods"
       ],
       "doc": "Worker and storage limits are copied from the prototype and the building receives its starting goods.",
       "src": "spiel.c:3303"

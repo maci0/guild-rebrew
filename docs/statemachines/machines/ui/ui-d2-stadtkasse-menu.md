@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-stadtkasse-menu.json`](../../data/ui/ui-d2-stadtk
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while byte +0x166 of the local player's entity slot is nonzero and opens the Gildenkasse dialog on a click.
+Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while the local player holds a public office (byte +0x166 of his entity slot nonzero) and opens the Gildenkasse dialog on a click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-stadtkasse-menu)
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Menu loop |  | normal | The chest is offered as a hotspot only to a player whose slot byte +0x166 is set. That byte feeds amt_GetRoleLevel elsewhere, so it is most likely the held office. Frame mask 0x67fff. |  |
+| Menu loop |  | normal | The chest is offered as a hotspot only to a player who holds a public office (slot byte +0x166). Frame mask 0x67fff. |  |
 | Closed |  | final | The player left the treasury spot. |  |
 
 ## Transitions
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slot_166` | input | bool | 1 |  | Byte +0x166 of the local player's entity slot is nonzero. Otherwise the handle is 0 and no click can match. |
+| `slot_166` | input | bool | 1 |  | The local player holds a public office: byte +0x166 of his entity slot (office held, 0 for none) is nonzero. Otherwise the handle is 0 and no click can match. |
 | `opened` | output | bool | 0 |  | d2_ShowGildenkasseDialog was started. |
 
 ## Sources
@@ -68,4 +68,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The meaning of slot byte +0x166 is not named in the source.
+- Slot byte +0x166 is the public office held, 0 for none; +0x167 is the highest office so far, +0x168 the office applied for and +0x169 the guild office (0x1E..0x21).

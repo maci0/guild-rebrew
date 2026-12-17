@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 420" width="484" height="420" role="img" aria-labelledby="t d" data-machine="cut-combat-thrown-weapon" data-body="0 74 484 346">
-<title id="t">Thrown weapon leaves the hand</title><desc id="d">Last step of a throw. A bomb or a pot appears in the world and the host takes one piece from the stock of the thrower.</desc>
+<title id="t">Thrown weapon leaves the hand</title><desc id="d">Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -34,14 +34,14 @@
 <path class="fa-line" d="M179.0,40.0 C179.0,40.0 179.0,62.0 179.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M179.0,40.0 C179.0,40.0 179.0,62.0 179.0,84.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M167.0,128.0 C167.0,157.0 167.0,181.8 167.0,206.5 C167.0,231.3 167.0,256.0 167.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M167.0,128.0 C167.0,157.0 167.0,181.8 167.0,206.5 C167.0,231.3 167.0,256.0 167.0,278.0"/>
+<path class="fa-line" d="M167.0,128.0 C167.0,157.0 167.0,176.3 167.0,192.3 C167.0,208.3 167.0,221.2 167.0,233.1 C167.0,245.0 167.0,256.0 152.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M167.0,128.0 C167.0,157.0 167.0,176.3 167.0,192.3 C167.0,208.3 167.0,221.2 167.0,233.1 C167.0,245.0 167.0,256.0 152.0,278.0"/>
 <rect class="fa-lbg" x="99.0" y="186.0" width="136" height="48" rx="4"/>
 <text class="fa-ev" x="167.0" y="200.0" text-anchor="middle">release</text>
 <text class="fa-gd" x="167.0" y="214.0" text-anchor="middle">[pot &amp;&amp; is_host]</text>
 <text class="fa-ac" x="167.0" y="228.0" text-anchor="middle">/ stock = stock - 1</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M145.0,128.0 C55.0,157.0 55.0,171.5 55.0,182.8 C55.0,194.0 55.0,202.0 55.0,210.0 C55.0,218.0 55.0,226.0 55.0,235.5 C55.0,245.0 55.0,256.0 128.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M145.0,128.0 C55.0,157.0 55.0,171.5 55.0,182.8 C55.0,194.0 55.0,202.0 55.0,210.0 C55.0,218.0 55.0,226.0 55.0,235.5 C55.0,245.0 55.0,256.0 128.0,278.0"/>
+<path class="fa-line" d="M145.0,128.0 C55.0,157.0 55.0,171.5 55.0,182.8 C55.0,194.0 55.0,202.0 55.0,210.0 C55.0,218.0 55.0,226.0 55.0,235.5 C55.0,245.0 55.0,256.0 92.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M145.0,128.0 C55.0,157.0 55.0,171.5 55.0,182.8 C55.0,194.0 55.0,202.0 55.0,210.0 C55.0,218.0 55.0,226.0 55.0,235.5 C55.0,245.0 55.0,256.0 92.0,278.0"/>
 <rect class="fa-lbg" x="24.0" y="193.0" width="61" height="34" rx="4"/>
 <text class="fa-ev" x="54.5" y="207.0" text-anchor="middle">release</text>
 <text class="fa-gd" x="54.5" y="221.0" text-anchor="middle">[pot]</text>
@@ -69,8 +69,8 @@
 <text x="298.5" y="305" text-anchor="middle">Bomb lit</text>
 </g>
 <g class="fa-state fa-final" data-id="pot-flies">
-<rect x="88" y="278" width="119" height="44" rx="22"/>
-<rect class="fa-inner" x="91.5" y="281.5" width="112" height="37" rx="18.5"/>
-<text x="147.5" y="305" text-anchor="middle">Pot flies</text>
+<rect x="31" y="278" width="182" height="44" rx="22"/>
+<rect class="fa-inner" x="34.5" y="281.5" width="175" height="37" rx="18.5"/>
+<text x="122" y="305" text-anchor="middle">Pot grenade flies</text>
 </g>
 </g></svg>

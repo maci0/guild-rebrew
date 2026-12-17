@@ -10,9 +10,9 @@ Bekehren (convert) costs 6 points and 6 percent of the actor's wealth and switch
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 5 | 9 |  |
+| sequence | 4 (Micro) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Bekehren action](../../svg/game-rules/bekehren-action.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     s1 --> s4: [!is_local]
     s1 --> s2
     s2 --> s3: ok [blocker_ok && funds_ok]
+    s2 --> s2: ok [!(blocker_ok && funds_ok)]
     s2 --> s3: cancel
     s2 --> s3: right-click
     s3 --> s4
@@ -53,12 +54,13 @@ stateDiagram-v2
 | 0 | Idle | start |  | NPC or player | A church office holder starts Bekehren (conversion of others to the own faith). | `result = 0` |  | `gm_HandleBekehren.c:47` |
 | 1 | NPC or player | automatic | `!is_local && ap < 6` | Returned | The AI person has fewer than the 6 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleBekehren.c:58` |
 | 2 | NPC or player | automatic | `!is_local && !funds_ok` | Returned | The AI person cannot pay 6 percent of its wealth. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleBekehren.c:62` |
-| 3 | NPC or player | automatic | `!is_local` | Returned | The AI person pays and preaches: every AI character of another faith whose resistance roll fails takes the actor's faith. Human players are skipped. Code 0x10 tells the AI caller the action was carried out. | `ap -= 6`<br>`ret = 0x10` | `cm_RequestMoveCredits` `cm_RequestModifyHealth` `cm_RequestChangeAttribute` | `gm_HandleBekehren.c:65` |
-| 4 | NPC or player | automatic |  | Modal dialog open | The player sees a confirmation form whose text 0x1de1 names the price. |  | `d2_LoadForm` | `gm_HandleBekehren.c:98` |
-| 5 | Modal dialog open | ok | `blocker_ok && funds_ok` | Dialog closing | The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and a message box reports the result. | `ap -= 6`<br>`result = 1` | `cm_RequestMoveCredits` `cm_RequestModifyHealth` `cm_RequestChangeAttribute` `d2_ShowModalMessageBox` | `gm_HandleBekehren.c:108` |
-| 6 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleBekehren.c:133` |
-| 7 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren.c:137` |
-| 8 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleBekehren.c:141` |
+| 3 | NPC or player | automatic | `!is_local` | Returned | The AI person pays and preaches: every AI character of another faith whose resistance roll fails takes the actor's faith. Human players are skipped. Code 0x10 tells the AI caller the action was carried out. | `ap -= 6`<br>`ret = 0x10` | `gm_CalcPersonWealth` `gm_AccumulateTyped2` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `gm_HandleBekehren.c:65` |
+| 4 | NPC or player | automatic |  | Modal dialog open | The player sees a confirmation form whose text 0x1de1 names the price. |  | `gm_CalcPersonWealth` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` | `gm_HandleBekehren.c:98` |
+| 5 | Modal dialog open | ok | `blocker_ok && funds_ok` | Dialog closing | The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted. | `ap -= 6`<br>`result = 1` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_RequestModifyHealth` `gm_RandomMod` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `gm_HandleBekehren.c:108` |
+| 6 | Modal dialog open | ok | `!(blocker_ok && funds_ok)` | Modal dialog open | The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open. |  | `d2_CheckActionBlocker` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `gm_HandleBekehren.c:112` |
+| 7 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleBekehren.c:133` |
+| 8 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleBekehren.c:137` |
+| 9 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleBekehren.c:141` |
 
 ## Events
 
@@ -75,10 +77,10 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
 | `ap` | input | int | 9 | 0..20 | Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off. |
-| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
+| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, 6) is nonzero: the player has at least 6 action points (entity +0x194). Otherwise it shows text 0x74 in a message box. |
 | `result` | internal | int | 0 |  | Local result variable. |
 | `ret` | output | int | 0 |  | Return value. |
-| `funds_ok` | input | bool | 1 |  | The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: gm_CheckEntityStock(cost) is nonzero. |
+| `funds_ok` | input | bool | 1 |  | The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: gm_CheckEntityStock(cost) is nonzero; when it fails it shows text 0x75 in a message box. |
 
 ## Sources
 

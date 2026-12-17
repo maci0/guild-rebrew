@@ -12,7 +12,7 @@ Picks a mother and a father for a new citizen by trying random slots, up to 16 t
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random parent pair search](../../svg/game-core/sim-find-and-match-parents.svg)
 
@@ -47,23 +47,23 @@ stateDiagram-v2
 | Looking for second parent |  | normal | Random slots are tried for the second parent, with the shrunken index bound carried over. |  |
 | Create the child |  | choice | Both picks are made and the child is requested. |  |
 | Child slot returned |  | final | The allocator was called with both parent ids, the wanted age and random gender. |  |
-| No parent found |  | final | The search gave up and no child is created. |  |
+| No parent found |  | final | The search gave up and no child is created. The function returns 0, which its callers do not tell apart from slot 0. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Looking for first parent | try | `slot_used && eligible && roll_ok` | Looking for second parent | A suitable adult accepted by the family size roll becomes the first parent. | `attempts = 0` |  | `sim.c:307` |
-| 1 | Looking for first parent | try | `attempts >= 0xf && slot_used && !eligible` | No parent found | The sixteenth try hit an unsuitable person, so there is no first parent. |  |  | `sim.c:316` |
-| 2 | Looking for first parent | try | `attempts >= 0xf` | Looking for second parent | The tries ran out on an empty slot or a failed roll. The code keeps that last pick as first parent anyway, a quirk of the original. | `attempts = 0` |  | `sim.c:289` |
-| 3 | Looking for first parent | try | `!slot_used` | Looking for first parent | An empty slot: the search range shrinks towards the low, populated slots. | `attempts++`<br>`limit = limit * 3 / 4` |  | `sim.c:293` |
-| 4 | Looking for first parent | try |  | Looking for first parent | The candidate is unsuitable or lost the roll, try again. | `attempts++` |  | `sim.c:311` |
-| 5 | Looking for second parent | try | `slot_used && eligible && roll_ok` | Create the child | A suitable adult becomes the second parent. |  |  | `sim.c:338` |
-| 6 | Looking for second parent | try | `attempts >= 0xf && slot_used && !eligible` | No parent found | The sixteenth try hit an unsuitable person, so there is no second parent. |  |  | `sim.c:347` |
-| 7 | Looking for second parent | try | `attempts >= 0xf` | Create the child | The tries ran out. The last pick is used anyway. |  |  | `sim.c:320` |
-| 8 | Looking for second parent | try | `!slot_used` | Looking for second parent | An empty slot shrinks the search range. | `attempts++`<br>`limit = limit * 3 / 4` |  | `sim.c:324` |
-| 9 | Looking for second parent | try |  | Looking for second parent | The candidate is unsuitable or lost the roll, try again. | `attempts++` |  | `sim.c:342` |
-| 10 | Create the child | automatic |  | Child slot returned | The child is created. If a pick was an empty slot its id is -1 and the allocator falls back to a parentless person. | `ret = 1` | `gm_AllocClientSpieler` | `sim.c:351` |
+| 0 | Looking for first parent | try | `slot_used && eligible && roll_ok` | Looking for second parent | A suitable adult accepted by the family size roll becomes the first parent. | `attempts = 0` | `gm_RandomMod` | `sim.c:307` |
+| 1 | Looking for first parent | try | `attempts >= 0xf && slot_used && !eligible` | No parent found | The sixteenth try hit an unsuitable person, so there is no first parent. |  | `gm_RandomMod` | `sim.c:316` |
+| 2 | Looking for first parent | try | `attempts >= 0xf` | Looking for second parent | The tries ran out on an empty slot or a failed roll. The code keeps that last pick as first parent anyway, a quirk of the original. | `attempts = 0` | `gm_RandomMod` | `sim.c:289` |
+| 3 | Looking for first parent | try | `!slot_used` | Looking for first parent | An empty slot: the search range shrinks towards the low, populated slots. | `attempts++`<br>`limit = limit * 3 / 4` | `gm_RandomMod` | `sim.c:293` |
+| 4 | Looking for first parent | try |  | Looking for first parent | The candidate is unsuitable or lost the roll, try again. | `attempts++` | `gm_RandomMod` | `sim.c:311` |
+| 5 | Looking for second parent | try | `slot_used && eligible && roll_ok` | Create the child | A suitable adult becomes the second parent. |  | `gm_RandomMod` | `sim.c:338` |
+| 6 | Looking for second parent | try | `attempts >= 0xf && slot_used && !eligible` | No parent found | The sixteenth try hit an unsuitable person, so there is no second parent. |  | `gm_RandomMod` | `sim.c:347` |
+| 7 | Looking for second parent | try | `attempts >= 0xf` | Create the child | The tries ran out. The last pick is used anyway. |  | `gm_RandomMod` | `sim.c:320` |
+| 8 | Looking for second parent | try | `!slot_used` | Looking for second parent | An empty slot shrinks the search range. | `attempts++`<br>`limit = limit * 3 / 4` | `gm_RandomMod` | `sim.c:324` |
+| 9 | Looking for second parent | try |  | Looking for second parent | The candidate is unsuitable or lost the roll, try again. | `attempts++` | `gm_RandomMod` | `sim.c:342` |
+| 10 | Create the child | automatic |  | Child slot returned | The child is created. If a pick was an empty slot its id is -1 and the allocator falls back to a parentless person. | `ret = 1` | `gm_AllocClientSpieler` `gm_AllocSpieler` | `sim.c:351` |
 
 ## Events
 

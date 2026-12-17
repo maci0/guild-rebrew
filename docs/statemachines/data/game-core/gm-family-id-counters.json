@@ -62,11 +62,18 @@
       "doc": "gm_NextNonHumanFamilyId."
     },
     {
+      "name": "loaded_human",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_CurrentHumanFamilyCount as stored in a received or loaded game."
+    },
+    {
       "name": "fam",
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Family word written to the slot, 0xffff when refused."
+      "doc": "Family word written to the slot. 0xffff marks a refusal in the model only: the slot's word is then left at 0 and gm_AllocSpieler returns 0xffff."
     }
   ],
   "events": [
@@ -79,6 +86,11 @@
       "id": "reset",
       "label": "gm_KillAllSpieler()",
       "doc": "The world is opened and all families are forgotten."
+    },
+    {
+      "id": "load",
+      "label": "game state received",
+      "doc": "srv_RecvGame or ls_WaitAndLoadNetSave reads both counters from a saved or transmitted game."
     }
   ],
   "initial": "open",
@@ -185,6 +197,27 @@
       ],
       "doc": "Both counters restart at 0 and the 16 dynasty records are blanked.",
       "src": "spiel.c:4166"
+    },
+    {
+      "from": "*",
+      "to": "full",
+      "event": "load",
+      "guard": "loaded_human >= 0x10",
+      "actions": [
+        "human = loaded_human"
+      ],
+      "doc": "A loaded game already has all 16 dynasties.",
+      "src": "loadsave.c:2843"
+    },
+    {
+      "from": "*",
+      "to": "open",
+      "event": "load",
+      "actions": [
+        "human = loaded_human"
+      ],
+      "doc": "A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value.",
+      "src": "loadsave.c:2842"
     }
   ],
   "notes": [

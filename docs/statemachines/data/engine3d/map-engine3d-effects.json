@@ -15,13 +15,6 @@
       "basis": "source"
     },
     {
-      "function": "d3_UpdateMineExplosions",
-      "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
-      "module": "GOLDTL",
-      "va": "0x004cf6b0",
-      "basis": "native"
-    },
-    {
       "function": "d3_UpdateAndRenderEffect",
       "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
       "module": "GOLDTL",
@@ -41,6 +34,13 @@
       "module": "GOLDDETL",
       "va": "0x00447b30",
       "basis": "source"
+    },
+    {
+      "function": "d3_UpdateMineExplosions",
+      "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
+      "module": "GOLDTL",
+      "va": "0x004cf6b0",
+      "basis": "native"
     },
     {
       "function": "d3_UpdateRockDebrisParticles",
@@ -88,11 +88,6 @@
       "doc": "Game code starts an effect: Cannon tower volley slots."
     },
     {
-      "id": "to-d3-mine-explosion",
-      "label": "Mine slot fuse and explosion",
-      "doc": "Game code starts an effect: Mine slot fuse and explosion."
-    },
-    {
       "id": "to-d3-particle-effect-lifecycle",
       "label": "Particle effect object lifecycle",
       "doc": "Game code starts an effect: Particle effect object lifecycle."
@@ -106,6 +101,11 @@
       "id": "to-d3-render-vertex-buffer-cursor",
       "label": "Particle vertex buffer write cursor",
       "doc": "Game code starts an effect: Particle vertex buffer write cursor."
+    },
+    {
+      "id": "to-d3-mine-explosion",
+      "label": "Pot grenade slot fuse and explosion",
+      "doc": "Game code starts an effect: Pot grenade slot fuse and explosion."
     },
     {
       "id": "to-d3-rock-debris-particles",
@@ -148,14 +148,8 @@
     {
       "id": "d3-cannon-projectile-slots",
       "label": "Cannon tower volley slots",
-      "doc": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley bit is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest.",
+      "doc": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley mask 2 is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest.",
       "machine": "d3-cannon-projectile-slots"
-    },
-    {
-      "id": "d3-mine-explosion",
-      "label": "Mine slot fuse and explosion",
-      "doc": "d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation.",
-      "machine": "d3-mine-explosion"
     },
     {
       "id": "d3-particle-effect-lifecycle",
@@ -174,6 +168,12 @@
       "label": "Particle vertex buffer write cursor",
       "doc": "Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites.",
       "machine": "d3-render-vertex-buffer-cursor"
+    },
+    {
+      "id": "d3-mine-explosion",
+      "label": "Pot grenade slot fuse and explosion",
+      "doc": "d3_UpdateMineExplosions watches the pot grenades (item 0x176, Topfgranate in A_Obj.dat) placed in a battle; the function name says mine, but the weapon it looks up is the pot grenade. Each slot holds a grenade object whose fuse is an object animation.",
+      "machine": "d3-mine-explosion"
     },
     {
       "id": "d3-rock-debris-particles",
@@ -202,7 +202,7 @@
     {
       "id": "cut-active-bombs",
       "label": "Thrown bomb slot",
-      "doc": "A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+      "doc": "A timed bomb (item 0x174) thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
       "machine": "cut-active-bombs"
     }
   ],
@@ -218,18 +218,6 @@
       "to": "idle",
       "event": "done",
       "doc": "Cannon tower volley slots has finished its step and control returns to the caller."
-    },
-    {
-      "from": "idle",
-      "to": "d3-mine-explosion",
-      "event": "to-d3-mine-explosion",
-      "doc": "Game code starts an effect."
-    },
-    {
-      "from": "d3-mine-explosion",
-      "to": "idle",
-      "event": "done",
-      "doc": "Mine slot fuse and explosion has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -266,6 +254,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Particle vertex buffer write cursor has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-mine-explosion",
+      "event": "to-d3-mine-explosion",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-mine-explosion",
+      "to": "idle",
+      "event": "done",
+      "doc": "Pot grenade slot fuse and explosion has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

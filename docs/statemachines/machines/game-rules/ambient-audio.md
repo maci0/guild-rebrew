@@ -92,7 +92,7 @@ stateDiagram-v2
 ## Notes
 
 - One shot sounds, each with its own timer and probability in the season row: Voegel_s (birds, only when rain is below 350, sometimes doubled), Bellt_s (dog bark), Wiehern_s or Schnauben_s (horse), Gackern_s (chickens). They have no state besides the timer.
-- Season rows of the table (GoldTL 0x00681820): bird probability 0.9, 0.7, 0.3, 0.15 and cricket probability 0.45, 0.9, 0.2, 0.0 for seasons 0 to 3. The numbers fit 0 spring, 1 summer, 2 autumn, 3 winter; the names are inferred from them.
+- Season rows of the table (GoldTL 0x00681820): bird probability 0.9, 0.7, 0.3, 0.15 and cricket probability 0.45, 0.9, 0.2, 0.0 for seasons 0 to 3. Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer).
 - The market crowd voice volume is set from the number of characters near the market (20 per character, capped at 127).
 - In the branch that drops the base loop the original code clears the pointer first and then writes through it (kept in the source with a comment).
 - Height factor: (2000 - camera height - average terrain height) * 0.0005.

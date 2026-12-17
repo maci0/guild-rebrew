@@ -12,7 +12,7 @@ evt_ParseVariableAssignment handles a statement that starts with a variable name
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Script variable statement](../../svg/events/script-variable-assignment.svg)
 
@@ -74,3 +74,5 @@ stateDiagram-v2
 
 - String elements are 0x60 bytes apart; the index is not range checked in this function.
 - The function always returns 0.
+- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment.c:48-62).
+- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment.c:45-47).

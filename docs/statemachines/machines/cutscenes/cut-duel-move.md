@@ -12,7 +12,7 @@ Plays the action one duellist chose for the round. A taunt that works spoils the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 15 | `d[0x94]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action of one duellist](../../svg/cutscenes/cut-duel-move.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
     s1 --> s3: [choice == 2]
     s1 --> s6
     s2 --> s5: shot
-    s5 --> s6: [success && downs]
+    s5 --> s6: [downs]
     s5 --> s6: [success]
     s5 --> s6
     s3 --> s6: end
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 6 | What did he choose? | automatic | `choice == 2` | Taunting | The opponent only laughs. |  |  | `cut_PlayDuelIntroMove.c:115` |
 | 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_PlayDuelIntroMove.c:126` |
 | 8 | Aiming | shot |  | Hit or miss | He pulls the trigger. |  | `cut_ResolveDuelShot` | `cut_ResolveDuelShot.c:56` |
-| 9 | Hit or miss | automatic | `success && downs` | Pause | The hit decides the duel. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot.c:117` |
+| 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot.c:117` |
 | 10 | Hit or miss | automatic | `success` | Pause | The opponent is wounded and staggers. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll` | `gm_ApplyEntityHealthDelta` | `cut_ResolveDuelShot.c:104` |
 | 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_QueuePlayAnimation` | `cut_ResolveDuelShot.c:109` |
 | 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_PlayDuelIntroMove.c:126` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | `success` | input | bool | 1 |  | The skill check went well: skill 2 for dodging, skill 4 against skill 4 for taunting, skill 3 for shooting. |
 | `opp_dodges` | input | bool | 0 |  | The opponent dodged successfully in this round. |
 | `roll` | input | int | 10 | 0..29 | Random part of the damage. |
-| `downs` | input | bool | 0 |  | The hit is too much for the opponent. |
+| `downs` | input | bool | 0 |  | gm_CheckDuelKnockout finds the opponent's health ratio below 0.2. It runs after the hit roll but before this shot's damage is applied, and also after a miss. |
 | `taunted` | output | bool | 0 |  | The opponent is irritated and aims worse (two thirds of his chance). |
 | `dodged` | output | bool | 0 |  | The duellist is harder to hit seriously. |
 | `damage` | output | int | 0 | 0..100 | Share of the full health the shot takes, in percent. |

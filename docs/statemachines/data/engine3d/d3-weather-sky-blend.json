@@ -196,7 +196,11 @@
       "from": "sky-check",
       "to": "idle",
       "guard": "!sky",
-      "doc": "Indoors there is no sky, so only rain and snow were updated. Before this test both effects get opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain.",
+      "calls": [
+        "d3_SetSnowEffectOptions",
+        "d3_SetRainEffectOptions"
+      ],
+      "doc": "Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls.",
       "src": "d3_UpdateWeatherAndSkyBlend.c:117"
     },
     {

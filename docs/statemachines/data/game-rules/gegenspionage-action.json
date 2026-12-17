@@ -130,6 +130,7 @@
       "calls": [
         "cm_RequestModifyHealth",
         "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendSetHE",
         "cm_SendCopyEntityData"
       ],
@@ -140,7 +141,9 @@
       "from": "branch",
       "to": "dialog",
       "calls": [
-        "d2_LoadForm"
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
       ],
       "doc": "The human player is asked to confirm the counter espionage.",
       "src": "gm_HandleGegenspionage.c:107"
@@ -155,13 +158,29 @@
         "ret = 2"
       ],
       "calls": [
+        "d2_CheckActionBlocker",
+        "io_FormatTextBuffer",
         "cm_RequestModifyHealth",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendSetHE",
         "cm_SendCopyEntityData",
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba).",
       "src": "gm_HandleGegenspionage.c:117"
+    },
+    {
+      "from": "dialog",
+      "to": "dialog",
+      "event": "ok",
+      "guard": "!blocker_ok",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open.",
+      "src": "gm_HandleGegenspionage.c:118"
     },
     {
       "from": "dialog",
@@ -185,6 +204,7 @@
     }
   ],
   "notes": [
-    "The player path always returns 2 (gm_HandleGegenspionage.c:156)."
+    "The player path always returns 2 (gm_HandleGegenspionage.c:156).",
+    "The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage.c:98-100); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (lines 131-133)."
   ]
 }

@@ -12,7 +12,7 @@ d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surfa
 | --- | --- | ---: | ---: | --- |
 | protocol | 4 (Micro) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Surface lock with lost surface recovery (GOLD)](../../svg/engine3d/dd-gold-surface-lock-retry.svg)
 

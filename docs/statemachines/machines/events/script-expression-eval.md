@@ -12,7 +12,7 @@ evt_EvaluateExpression computes the value of one script expression: a command ar
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 23 | `locals level (last delimiter) and op (pending operator)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Script expression evaluator](../../svg/events/script-expression-eval.svg)
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | 11 | Reading | token | `tok == 1 && (delim == 10 \|\| delim == 11)` | Expression end | A comma ends one argument, a semicolon ends the statement. After a semicolon the evaluator also pops a brace-less while entry and jumps back to the loop head, like the statement loop does. | returns `value` |  | `evt_EvaluateExpression.c:87` |
 | 12 | Reading | token | `tok == 12` | Expression end | The script text ended in the middle of an expression. | returns `value` |  | `evt_EvaluateExpression.c:255` |
 | 13 | Reading | token | `tok == 1 && delim != 12` | Reading | An arithmetic operator or another delimiter is remembered as the pending operator. It also clears the child script prefix. | `op = delim` |  | `evt_EvaluateExpression.c:254` |
-| 14 | Reading | token | `tok == 11` | Reading | A child script name sets the scope for the next variable and skips the dot. | `op = 2` |  | `evt_EvaluateExpression.c:201` |
+| 14 | Reading | token | `tok == 11` | Reading | A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x. | `op = 2` |  | `evt_EvaluateExpression.c:201` |
 | 15 | Reading | token | `op == 2` | Reading | Plain value: the operand becomes the running value. This is the state at the start and after an assignment sign. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = n`<br>`op = 0` |  | `evt_EvaluateExpression.c:232` |
 | 16 | Reading | token | `op == 4` | Reading | Addition. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value + n`<br>`op = 0` |  | `evt_EvaluateExpression.c:235` |
 | 17 | Reading | token | `op == 6` | Reading | Subtraction. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates. | `value = value - n`<br>`op = 0` |  | `evt_EvaluateExpression.c:238` |
@@ -120,6 +120,7 @@ stateDiagram-v2
 ## Notes
 
 - Evaluation is strictly left to right: 2 + 3 * 4 gives 20.
+- The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression.c:81).
 - The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.
 - Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.
 - Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.

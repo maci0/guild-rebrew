@@ -12,7 +12,7 @@ d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is reme
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 7 | `d3_DebugHotkeyLastScancode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Debug render hotkeys](../../svg/engine3d/d3-debug-camera-hotkeys.svg)
 
@@ -47,8 +47,8 @@ stateDiagram-v2
 | 1 | any state | frame | `scancode == 0x14` | Scancode remembered | T switches texturing off or on, which shows the scene with plain shaded polygons. | `last = scancode`<br>`no_textures = !no_textures` |  | `0x00448c4f` |
 | 2 | any state | frame | `scancode == 0x15` | Scancode remembered | The key with scancode 0x15 turns distance fog off or on. | `last = scancode`<br>`fog = !fog` | `d3_SetFogEnabled` | `0x00448c66` |
 | 3 | any state | frame | `scancode == 0x1f` | Scancode remembered | S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset. | `last = scancode` | `d3_TraverseSceneObjects` `d3_InvalidateSceneRenderCache` `d3_ResetRenderStates` | `0x00448c04` |
-| 4 | any state | frame | `scancode == 0x2e` | Scancode remembered | C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene. | `last = scancode`<br>`node_selected = !node_selected` |  | `0x00448bb6` |
-| 5 | any state | frame | `scancode == 0x30` | Scancode remembered | B flips bit 0x02 of the render quality flags and rebuilds render state. What that bit switches was not established. | `last = scancode`<br>`quality_bit2 = !quality_bit2` | `d3_InvalidateSceneRenderCache` `d3_ResetRenderStates` | `0x00448b87` |
+| 4 | any state | frame | `scancode == 0x2e` | Scancode remembered | C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene. When the camera is selected and no kind 4 node exists, the selection stays on the camera (0x00448bdc). | `last = scancode`<br>`node_selected = !node_selected` |  | `0x00448bb6` |
+| 5 | any state | frame | `scancode == 0x30` | Scancode remembered | B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates.c:41-54, 90). | `last = scancode`<br>`quality_bit2 = !quality_bit2` | `d3_InvalidateSceneRenderCache` `d3_ResetRenderStates` | `0x00448b87` |
 | 6 | any state | frame |  | Scancode remembered | Any other scancode, including key release, is only remembered. | `last = scancode` |  | `0x00448b10` |
 
 ## Events
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `last` | internal | int | -1 |  | d3_DebugHotkeyLastScancode. |
 | `no_textures` | output | bool | 0 |  | d3_NoTextures. |
 | `fog` | output | bool | 1 |  | Fog enable flag at 0x6b7ff9. |
-| `quality_bit2` | output | bool | 0 |  | Bit 0x02 of the first render quality flag byte. |
+| `quality_bit2` | output | bool | 0 |  | Mask 0x02 of the first render quality flag byte (d3_RenderQualityFlags): anisotropic texture filtering. d3_ResetRenderStates copies the edited flags back and sets d3_AnisotropicFilterEnabled from this mask. |
 | `node_selected` | output | bool | 0 |  | d3_DebugSelectedNode points at a model node instead of the camera. |
 
 ## Sources

@@ -129,5 +129,5 @@ stateDiagram-v2
 
 - RELOC in GoldTL (0x5186c0), GoldDETL (0x503130) and Gold (0x514ec0).
 - The range test rejects index 0xfffe first, so the placeholder branch for 0xfffe that follows it cannot be reached.
-- No C source calls this function by name. Its callers were not searched in the binary.
+- No C source calls this function by name. In GoldTL it is called at 0x0052dfa9 (d2_ShowBuildingInfoPanel), 0x0052e68b (d2_OpenBuildingInfoPanel), 0x0052e865 (d2_OpenPersonInfoPanel), 0x0052eab7 and 0x0052ef09 (d2_UpdateSelectionPanel area), the building and person panels.
 - The text bank base numbers come in pairs selected by byte +9 of the slot (sex). In the game's text data the lower base of each pair is the male bank (keys _TITEL_MAENNLICH 0x114, _BERUFE_MAENNLICH 0x130, _PERSONAL_MAENNLICH 0x20d, _AEMTER_MAENNLICH 0x253) and the higher the female bank (0x11e, 0x18f, 0x230, 0x27b), so byte +9 is 0 for men and nonzero for women.

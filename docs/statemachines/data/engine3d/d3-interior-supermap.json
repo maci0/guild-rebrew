@@ -5,7 +5,7 @@
   "parent": "d3-select-scene-context-steps",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch, depending on whether the new context has a floor.",
+  "summary": "The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch and after every scene load, depending on whether the scene has a floor. Engine shutdown frees it.",
   "stateVar": "d3_InteriorSupermap",
   "sources": [
     {
@@ -21,6 +21,22 @@
       "function": "d3_InitUniverse",
       "module": "GOLDTL",
       "va": "0x0043aa30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_LoadScene.c",
+      "function": "d3_LoadScene",
+      "module": "GOLDTL",
+      "va": "0x00448360",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/d3s_ReleaseCache.c",
+      "function": "d3s_ReleaseCache",
+      "module": "GOLDTL",
+      "va": "0x00456cf0",
       "status": "RELOC",
       "basis": "source"
     }
@@ -51,6 +67,16 @@
       "id": "init-universe",
       "label": "d3_InitUniverse(flags)",
       "doc": "The current scene's released runtime data is rebuilt, which also decides whether the interior needs its walk map."
+    },
+    {
+      "id": "scene-load",
+      "label": "d3_LoadScene",
+      "doc": "A scene file was read into the current context."
+    },
+    {
+      "id": "release-cache",
+      "label": "d3s_ReleaseCache",
+      "doc": "The shadow cache is released, called by d3_Shutdown."
     }
   ],
   "initial": "absent",
@@ -118,6 +144,55 @@
       ],
       "doc": "A background scene was made live again and it is an indoor scene, so its shadow map is recomputed.",
       "src": "d3_InitUniverse.c:33"
+    },
+    {
+      "from": "absent",
+      "to": "present",
+      "event": "scene-load",
+      "guard": "!has_floor",
+      "calls": [
+        "d3sm_CreateMap"
+      ],
+      "doc": "The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
+      "src": "d3_LoadScene.c:219"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "scene-load",
+      "doc": "The loaded scene has a floor and no map exists.",
+      "src": "d3_LoadScene.c:222"
+    },
+    {
+      "from": "present",
+      "to": "present",
+      "event": "scene-load",
+      "guard": "!has_floor",
+      "calls": [
+        "d3sm_Rebuild"
+      ],
+      "doc": "The loaded scene has no floor; the existing map is rebuilt.",
+      "src": "d3_LoadScene.c:216"
+    },
+    {
+      "from": "present",
+      "to": "absent",
+      "event": "scene-load",
+      "calls": [
+        "gv_Free3Fields"
+      ],
+      "doc": "The loaded scene has a floor, so the map is freed.",
+      "src": "d3_LoadScene.c:223"
+    },
+    {
+      "from": "present",
+      "to": "absent",
+      "event": "release-cache",
+      "calls": [
+        "gv_Free3Fields"
+      ],
+      "doc": "Engine shutdown releases the shadow cache and frees the map.",
+      "src": "d3s_ReleaseCache.c:37"
     }
   ],
   "notes": [

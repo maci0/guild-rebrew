@@ -12,7 +12,7 @@ Gold only: a Windows dialog in which the player picks the DirectDraw driver (com
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 8 | `dd_LastDriver, dialog lifetime` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Display device selection dialog (Gold)](../../svg/engine3d/dd-select-device-dialog.svg)
 
@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not set up | init | `device_only` | Choosing device only | The devices of the existing Direct3D object are listed. The last device without flag bit 4 is preselected. |  | `GetDlgItem` `SetWindowTextA` `EnableWindow` `ShowCursor` `EnumDevices` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc.c:181` |
-| 1 | Not set up | init |  | Choosing driver and device | All enumerated drivers are listed as description (name), the first is selected, and a driver change is sent to fill the device list. | `last = 0` | `GetDlgItem` `SetWindowTextA` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc.c:217` |
+| 0 | Not set up | init | `device_only` | Choosing device only | The devices of the existing Direct3D object are listed. The last device with mask 4 of its flag byte clear is preselected. |  | `GetDlgItem` `SetWindowTextA` `EnableWindow` `ShowCursor` `EnumDevices` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc.c:181` |
+| 1 | Not set up | init |  | Choosing driver and device | All enumerated drivers are listed as description (name), the first is selected, and a driver change for index 0 is sent to the dialog itself to fill the device list (the driver-changed transition). dd_LastDriver starts at -1 in the image and nothing resets it, so on a later opening whose previous choice was driver 0 that message returns at once and the device list stays empty until the player picks another driver. |  | `GetDlgItem` `SetWindowTextA` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc.c:217` |
 | 2 | Choosing driver and device | driver-changed | `sel != last` | Choosing driver and device | Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released. | `last = sel` | `DirectDrawCreate` `QueryInterface` `EnumDevices` `Release` `SendMessageA` | `dd_SelectDeviceDialogProc.c:109` |
 | 3 | Choosing driver and device | ok |  | Choosing driver and device | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc.c:169` |
 | 4 | Choosing device only | ok |  | Choosing device only | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc.c:169` |
 | 5 | Choosing driver and device | close | `key_ok` | Closed | The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc.c:239` |
 | 6 | Choosing device only | close | `key_ok` | Closed | Only the device GUID is stored as d3d_Guid. The driver entry is left alone. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc.c:253` |
-| 7 | any state | close |  | Closed | The registry key could not be opened, so the dialog closes without saving. |  | `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc.c:269` |
+| 7 | any state | close |  | Closed | Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice. |  | `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc.c:269` |
 
 ## Events
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | `device_only` | input | bool | 0 |  | DialogArgument4 is nonzero: a DirectDraw object already exists and only the device is chosen. |
 | `sel` | input | int | 0 | 0..7 | Selected index of the driver combo. |
 | `last` | internal | int | -1 | -1..7 | dd_LastDriver: driver index whose devices are listed. |
-| `key_ok` | input | bool | 1 |  | io_OpenRegistryKey(dd_vesa, 2) succeeded. |
+| `key_ok` | input | bool | 1 |  | The key handle from io_OpenRegistryKey(dd_vesa, 2) is not 0. io_OpenRegistryKey returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail. |
 | `saved` | output | bool | 0 |  | The choices were written to the registry. |
 
 ## Sources

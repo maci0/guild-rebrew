@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-busy-loops.json`](../../data/cutscene
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md)
 
-Two small waiting loops for a battle. One runs until all movements, bombs and mines have finished. The other runs for a fixed time and can be ended with a right click.
+Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-busy-loops)
 
@@ -12,7 +12,7 @@ Two small waiting loops for a battle. One runs until all movements, bombs and mi
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Waiting for battle effects](../../svg/cutscenes/cut-combat-busy-loops.svg)
 
@@ -48,9 +48,9 @@ stateDiagram-v2
 | 1 | No waiting | settle |  | No waiting | The fight is already lost, so nobody waits. |  |  | `cut_RunBattleFrameLoop.c:24` |
 | 2 | No waiting | wait |  | Waiting a fixed time | A pause of fixed length begins. | `left = duration` |  | `cut_RunCombatTickLoop.c:16` |
 | 3 | Waiting for quiet | frame | `busy == 0 \|\| cancelled` | No waiting | Everything has come to rest, or a side gave up. |  |  | `cut_RunBattleFrameLoop.c:44` |
-| 4 | Waiting for quiet | frame |  | Waiting for quiet | Something still moves or burns. |  | `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` | `cut_RunBattleFrameLoop.c:37` |
+| 4 | Waiting for quiet | frame |  | Waiting for quiet | Something still moves or burns. |  | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `gm_LookupEntityRecordIn32SlotTable` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` `cut_UpdateCombatEffects` | `cut_RunBattleFrameLoop.c:37` |
 | 5 | Waiting a fixed time | frame | `left <= 1` | No waiting | The time is over. |  |  | `cut_RunCombatTickLoop.c:23` |
-| 6 | Waiting a fixed time | frame |  | Waiting a fixed time | Time passes. | `left = left - 1` | `cut_UpdateCombatHoverTarget` | `cut_RunCombatTickLoop.c:19` |
+| 6 | Waiting a fixed time | frame |  | Waiting a fixed time | Time passes; bombs, pot grenades and battle effects keep updating. | `left = left - 1` | `main_RunFrameLoop` `d3_UpdateCameraAtScreenEdges` `cut_UpdateCombatHoverTarget` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` `cut_UpdateCombatEffects` | `cut_RunCombatTickLoop.c:19` |
 | 7 | Waiting a fixed time | right-click |  | No waiting | The player skips the rest of the pause. |  |  | `cut_RunCombatTickLoop.c:23` |
 
 ## Events
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `busy` | input | bool | 0 |  | A fighter is still moving, or a bomb or mine is still active. |
+| `busy` | input | bool | 0 |  | A fighter is still moving, or a bomb or pot grenade is still active. |
 | `cancelled` | input | bool | 0 |  | One side has already lost. |
 | `left` | internal | int | 0 | 0..10000 | Ticks left in the timed loop. |
 | `duration` | input | int | 3 | 0..10000 | Requested waiting time in ticks. |
@@ -80,4 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- No caller of either loop exists in the recovered C; native callers were not searched.
+- Neither loop has a caller: a byte scan of GoldTL finds no call, jump or pointer to 0x004d45c0 or 0x004d4640 outside the functions themselves (each only refers to itself), so both are probably unused.
+- The timed loop does not count frames: it stores cut_CurrentTick at entry and stops once cut_CurrentTick >= start + dur (cut_RunCombatTickLoop.c:16,23). The model counts one tick per frame. Ending sets d2_DialogCloseRequested, so the loop leaves on the next main_RunFrameLoop call.

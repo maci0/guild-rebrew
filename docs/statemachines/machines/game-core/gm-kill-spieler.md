@@ -12,7 +12,7 @@ What happens when a character dies or is deleted. The first part marks the death
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_KillSpieler steps](../../svg/game-core/gm-kill-spieler.svg)
 

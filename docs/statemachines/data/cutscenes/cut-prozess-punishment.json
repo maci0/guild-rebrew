@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The convicted person is a human player. The execution then gets flag 128, so the player has to watch it."
+      "doc": "The convicted person has person state 6 or 7 (a human player). The execution event then gets flags 0xa2 instead of 0x22: mask 0x80 makes cut_CutsceneReady wait while a human participant is busy in another scene instead of striking him off. No transition guard depends on it; it changes only the flags of the planned execution."
     },
     {
       "name": "wealth",

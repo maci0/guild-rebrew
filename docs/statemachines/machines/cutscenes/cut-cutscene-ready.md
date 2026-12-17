@@ -12,7 +12,7 @@ The hosting machine checks that all participants of a planned cutscene can atten
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 7 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Attendance check before a cutscene](../../svg/cutscenes/cut-cutscene-ready.svg)
 
@@ -76,10 +76,10 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `locked` | input | bool | 0 |  | Flag 128 of the event: human participants are essential and may not be struck off. |
-| `busy_human` | input | bool | 0 |  | A human participant is in another cutscene right now. |
+| `busy_human` | input | bool | 0 |  | A human participant is in another cutscene right now. A computer participant busy elsewhere is neither struck off nor waited for. |
 | `missing` | input | bool | 0 |  | A participant no longer exists. |
 | `host_present` | input | bool | 1 |  | The host is on the participant list of the event. |
-| `substitute` | input | bool | 1 |  | Another participant who can take over as host was found. |
+| `substitute` | input | bool | 1 |  | cut_CheckMaster found a new host: the first human participant (state 6 or 7) on the list, or, when there is none, the last listed participant it looked up, even a computer character. Nothing happens when that lookup failed or gives the old host. |
 | `status` | input | int | 1 | 1 = accepted, 2 = refused | Reply of the network command that asks all machines to get ready. |
 | `result` | output | int | 0 | 0 = not possible now, 1 = go ahead, -1 = new host requested, try again soon | Answer given to the scheduler. |
 

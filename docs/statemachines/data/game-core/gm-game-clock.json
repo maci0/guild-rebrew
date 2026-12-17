@@ -182,20 +182,20 @@
       "from": "carry",
       "to": "season-1",
       "guard": "day % 4 == 1",
-      "doc": "It is summer, one round into the cycle of four.",
+      "doc": "The round counter is one past a multiple of four, the second quarter of the cycle.",
       "src": "spiel.c:254"
     },
     {
       "from": "carry",
       "to": "season-2",
       "guard": "day % 4 == 2",
-      "doc": "It is autumn, two rounds into the cycle of four.",
+      "doc": "The round counter is two past a multiple of four, the third quarter of the cycle.",
       "src": "spiel.c:254"
     },
     {
       "from": "carry",
       "to": "season-3",
-      "doc": "Three rounds into the cycle.",
+      "doc": "The round counter is three past a multiple of four, the fourth quarter of the cycle.",
       "src": "spiel.c:254"
     }
   ],

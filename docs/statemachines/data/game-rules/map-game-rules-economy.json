@@ -152,7 +152,7 @@
     {
       "id": "bank-loan-offer-cache",
       "label": "Money lender offer cache",
-      "doc": "A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once.",
+      "doc": "A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once per round; the round end clears the three amounts.",
       "machine": "bank-loan-offer-cache"
     },
     {

@@ -12,7 +12,7 @@ When a cutscene is cleaned up, all gfx scripts (scripted camera moves and actor 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ending waiting gfx scripts](../../svg/cutscenes/cut-evt-script-exit.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | Script present | cleanup | `active && state == -2 && has_exit` | Playing the exit part | The scene is over and the script may leave the stage in an orderly way. |  | `evt_RequestScriptExit` | `cut_ExitPendingEvtScripts.c:25` |
 | 1 | Script present | cleanup | `active && state == -2` | Slot free | The script has no closing part and is removed at once. |  | `evt_RequestScriptExit` | `evt_RequestScriptExit.c:37` |
 | 2 | Script present | cleanup |  | Script present | The script is not waiting, so it is left alone. |  |  | `cut_ExitPendingEvtScripts.c:25` |
-| 3 | Playing the exit part | exit-done |  | Slot free | The closing part is over. |  |  | `evt_RequestScriptExit.c:25` |
+| 3 | Playing the exit part | exit-done |  | Slot free | A later evt_RequestScriptExit call for the script (from the script itself through ecmd_ExitScript, or from another stop command) finds mask 2 set and frees it. |  |  | `evt_RequestScriptExit.c:37` |
 
 ## Events
 
@@ -57,9 +57,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `active` | input | bool | 1 |  | Bit 1 of the script flags: the script belongs to the running scene. |
+| `active` | input | bool | 1 |  | Script flags (+0x124) mask 1, evt_SCRIPT_RUNNING. Only slots with an id other than -1 are examined. |
 | `state` | input | int | -2 | 0 = running, -2 = waits until somebody ends it | Wait state of the script. |
-| `has_exit` | input | bool | 1 |  | The script has its own exit section, for example to walk an actor off the stage. |
+| `has_exit` | input | bool | 1 |  | The script has an "exit" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_RequestScriptExit frees the script at once. The exit section starts running in the same call (evt_RunGfxScript). |
 
 ## Sources
 

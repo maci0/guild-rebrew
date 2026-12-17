@@ -69,7 +69,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "cut_GetBuildingCombatType of party two's building (+0x10c).",
+      "doc": "cut_GetBuildingCombatType of the building at cutscene +0x10c, the aggressor's (party one's) home building, which also receives the plunder in a cart raid. The value is kept from the last fight when the building is not found.",
       "min": 0,
       "max": 2,
       "values": {
@@ -83,7 +83,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "cut_GetBuildingCombatType of the building at +0x14.",
+      "doc": "cut_GetBuildingCombatType of the target building at cutscene +0x14. The value is kept from the last fight when the building is not found.",
       "min": 0,
       "max": 2,
       "values": {
@@ -187,7 +187,7 @@
     {
       "id": "carts",
       "label": "Place carts and goods",
-      "doc": "All nine WARE markers are hidden, then each raided cart gets a small, medium or large cart model and up to three goods crates on shuffled WARE markers that can be clicked."
+      "doc": "All nine WARE markers are hidden, then each raided cart gets a small, medium or large cart model and up to three goods crates on shuffled WARE markers that can be clicked. A cart whose record no longer has goods is struck from the cutscene's cart list (set to -1), and an unused dummy_KARREN marker is hidden."
     },
     {
       "id": "border",
@@ -197,7 +197,7 @@
     {
       "id": "done",
       "label": "Arena ready",
-      "doc": "The damage scale is set from the building's tech effect 6 plus 1.4, or 1.0 without a building.",
+      "doc": "The damage scale is set from tech effect 6 of the target building (+0x14) plus 1.4, or 1.0 without a building.",
       "kind": "final"
     }
   ],
@@ -344,7 +344,7 @@
         "sb_LoadLocalizedSampleBank"
       ],
       "src": "0x004d23a7",
-      "doc": "Both buildings have the same combat type, so party two's five banks are reused."
+      "doc": "Both buildings have the same combat type, so the five banks loaded for the building at +0x10c are reused for the other side."
     },
     {
       "from": "voices",
@@ -367,6 +367,7 @@
         "cm_BeginCommandSync",
         "cm_SendSellObjekt",
         "cm_EndCommandSync",
+        "cm_AreQueuedCommandsDone",
         "cm_StepCommandQueue"
       ],
       "src": "0x004d25a9",
@@ -401,7 +402,15 @@
       "calls": [
         "d3_TraverseSceneObjects",
         "d3_FindSceneObject",
-        "d3_LoadObjectFile"
+        "d3_SetObjectVisible",
+        "gm_ShuffleBytes",
+        "gm_QueryEntities",
+        "gm_FindRecordById",
+        "gm_NextEntityQueryMatch",
+        "d3_TransformPoint",
+        "d3_LoadObjectFile",
+        "d3_SetNodePosition",
+        "d3_SetSubtreeVisible"
       ],
       "src": "0x004d270b",
       "doc": "The units standing in the arena scene are collected into ch_ContextCharacters."

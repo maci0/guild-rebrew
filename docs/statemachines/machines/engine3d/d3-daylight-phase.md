@@ -12,7 +12,7 @@ d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeli
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Daylight phase and scene lighting](../../svg/engine3d/d3-daylight-phase.svg)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Daily lamp fade stage](d3-daylight-lamp-stage.md): d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, and the first phase change at phase 3 or later gives them a random negative rate. The random spread keeps the lamps of a town from all changing in the same frame.
-- [Lightning flash and thunder](d3-lightning-flash.md): During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting.
+- [Lightning flash and thunder](d3-lightning-flash.md): During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.
 - [Sun rays after rain](d3-sun-rays-window.md): On the town map, between 11 and 17 o'clock, when the hourly precipitation table has an entry for this hour and none for the next and the minute is past 30, the sun may break through: with a chance of about one in four per frame a Sonnenstrahlen (sun rays) object is created. The hour is remembered and the rays are stopped after half past the following hour.
 
 ## Notes

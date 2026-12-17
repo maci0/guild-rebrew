@@ -75,7 +75,7 @@
     {
       "id": "request",
       "label": "gm_FindFallbackPublicBuilding(entity, &id, &sub)",
-      "doc": "A character needs a place to go, for example to spend free time."
+      "doc": "A character needs a place to go. Callers are he_HandleEntlassen (after a dismissal), he_RunWorkerQuitAction, he_UpdateGebAbreissen (building torn down) and he_GetEntityHomeTarget."
     },
     {
       "id": "probe",

@@ -28,7 +28,7 @@
         "1": "other weapon",
         "2": "one-time weapon 0x16e or 0x172",
         "3": "bomb (0x174)",
-        "4": "pot (0x176)"
+        "4": "pot grenade (0x176)"
       },
       "doc": "Weapon in hand."
     },
@@ -129,9 +129,9 @@
     },
     {
       "id": "pot",
-      "label": "Throwing a pot",
+      "label": "Throwing a pot grenade",
       "machine": "cut-combat-thrown-weapon",
-      "doc": "The fighter throws a pot at a place."
+      "doc": "The fighter throws a pot grenade (item 0x176, Topfgranate) at a place."
     },
     {
       "id": "recover",
@@ -160,10 +160,13 @@
       "to": "bomb",
       "guard": "weapon == 3 && hit",
       "calls": [
-        "ch_CreateQueuedAction"
+        "ch_CreateQueuedAction",
+        "d3sm_3D2SuperMap",
+        "gm_FindBestBalancedTile",
+        "cm_RequestChTalkAction"
       ],
       "src": "cut_StartCombatAttack.c:139",
-      "doc": "The bomb goes off only if the host allowed the throw."
+      "doc": "The bomb is thrown only if the host allowed it. On the hosting machine the fighter is at once sent to a nearby balanced tile and his order is cleared; if his position is off the walk map the function returns before that."
     },
     {
       "from": "route",
@@ -174,6 +177,8 @@
       ],
       "calls": [
         "ch_CreateQueuedAction",
+        "ch_CreateAction",
+        "cut_RandMod",
         "sb_PlayVoice"
       ],
       "src": "cut_StartCombatAttack.c:170",
@@ -188,7 +193,11 @@
         "order_kept = weapon == 2 ? 0 : 1"
       ],
       "calls": [
-        "ch_CreateQueuedAction"
+        "gm_RandomMod",
+        "d3snd_QueueSound",
+        "ch_CreateQueuedAction",
+        "ch_CreateAction",
+        "cut_RandMod"
       ],
       "src": "cut_StartCombatAttack.c:101",
       "doc": "The blow hits. The health bar of the target drops at once."
@@ -198,7 +207,11 @@
       "to": "strike",
       "guard": "weapon < 3 && in_range && idle",
       "calls": [
-        "ch_CreateQueuedAction"
+        "gm_RandomMod",
+        "d3snd_QueueSound",
+        "ch_CreateQueuedAction",
+        "ch_CreateAction",
+        "cut_RandMod"
       ],
       "src": "cut_StartCombatAttack.c:113",
       "doc": "The blow misses."
@@ -227,18 +240,20 @@
         "order_kept = 0"
       ],
       "calls": [
-        "gm_FindBestBalancedTile",
-        "cm_RequestChTalkAction"
+        "cut_FinishBombThrow"
       ],
-      "src": "cut_StartCombatAttack.c:161",
-      "doc": "The bomb flies. The fighter walks to a safer place and waits for a new order."
+      "src": "cut_StartCombatAttack.c:142",
+      "doc": "The bomb leaves the hand; the fighter waits for a new order."
     },
     {
       "from": "pot",
       "to": "recover",
       "event": "impact",
       "src": "cut_StartCombatAttack.c:179",
-      "doc": "The pot flies."
+      "doc": "The pot grenade flies.",
+      "calls": [
+        "cut_FinishPotThrow"
+      ]
     },
     {
       "from": "recover",
@@ -249,6 +264,7 @@
     }
   ],
   "notes": [
-    "Line 135 reads the weapon record without the null check of line 74. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at lines 74 and 104 are therefore dead code."
+    "Line 135 reads the weapon record without the null check of line 74. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at lines 74 and 104 are therefore dead code.",
+    "Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack.c:70-73). Only the host clears the order of a bomb thrower (line 149)."
   ]
 }

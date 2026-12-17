@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 1 of the script flags: the script belongs to the running scene."
+      "doc": "Script flags (+0x124) mask 1, evt_SCRIPT_RUNNING. Only slots with an id other than -1 are examined."
     },
     {
       "name": "state",
@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The script has its own exit section, for example to walk an actor off the stage."
+      "doc": "The script has an \"exit\" definition and its exit was not requested before (flags mask 2 clear). Otherwise evt_RequestScriptExit frees the script at once. The exit section starts running in the same call (evt_RunGfxScript)."
     }
   ],
   "events": [
@@ -116,8 +116,8 @@
       "from": "exiting",
       "to": "freed",
       "event": "exit-done",
-      "src": "evt_RequestScriptExit.c:25",
-      "doc": "The closing part is over."
+      "src": "evt_RequestScriptExit.c:37",
+      "doc": "A later evt_RequestScriptExit call for the script (from the script itself through ecmd_ExitScript, or from another stop command) finds mask 2 set and frees it."
     }
   ]
 }

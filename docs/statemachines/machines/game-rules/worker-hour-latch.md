@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour a servant of the same household is picked and, one time in four, its script flag is set to 0. What the servant then does is decided by its script and was not read here. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival.c:51` |
-| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without a servant or without luck still sets the latch. | `latched = 1` |  | `gm_UpdateWorkerArrival.c:41` |
+| 0 | Armed | update | `(hour == 7 \|\| hour == 12 \|\| hour == 18) && servant_found && lucky` | Handled this hour | At a shift hour a churchyard helper of the same home is picked and, one time in four, its script flag is set to 0. What the helper then does is decided by its script and was not read here. | `latched = 1`<br>`triggers++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival.c:51` |
+| 1 | Armed | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | A shift hour without an idle helper or without luck still sets the latch. | `latched = 1` |  | `gm_UpdateWorkerArrival.c:41` |
 | 2 | Armed | update |  | Armed | No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00. |  |  | `gm_UpdateWorkerArrival.c:35` |
 | 3 | Handled this hour | update | `hour == 7 \|\| hour == 12 \|\| hour == 18` | Handled this hour | Same hour again: nothing happens. |  |  | `gm_UpdateWorkerArrival.c:38` |
 | 4 | Handled this hour | update |  | Armed | The hour has passed and the latch is cleared for the next shift hour. | `latched = 0` |  | `gm_UpdateWorkerArrival.c:35` |
@@ -56,10 +56,10 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `hour` | input | int | 7 | 0..23 | Hour of the game clock. |
-| `servant_found` | input | bool | 0 |  | A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, bit 0 of +0x1b4 set (the assistant is idling) and a job at that home exists (see character-script-flag). |
+| `servant_found` | input | bool | 0 |  | A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14 (a churchyard helper, as seen in running games), bit 0 of +0x1b4 set (the helper is idling) and a job at that home exists (see character-script-flag). |
 | `lucky` | input | bool | 0 |  | gm_RandomFloat01() > 0.75. |
 | `latched` | internal | bool | 0 |  | Bit 0x1000 is set. |
-| `triggers` | output | int | 0 |  | Times he_SetEntityScriptFlag(found, 0) was called, putting an idling assistant back to work (see character-script-flag). |
+| `triggers` | output | int | 0 |  | Times he_SetEntityScriptFlag(found, 0) was called, putting an idling churchyard helper back to work (see character-script-flag). |
 
 ## Sources
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The function name is inferred. Role 0x1c with kind 0x14 is read as a household servant because kind 0x14 records are aged like people but take no AI turns; this is an inference.
+- The function name is inferred. Kind 0x14 records are the churchyard helpers (seen in running games); they are aged like people but take no AI turns.

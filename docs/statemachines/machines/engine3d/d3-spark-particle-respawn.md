@@ -12,7 +12,7 @@ d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises an
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Continuous spark particle respawn](../../svg/engine3d/d3-spark-particle-respawn.svg)
 
@@ -30,14 +30,14 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Waiting to respawn | `+0x51 bit 0 = 0` | initial | The particle burned out in an earlier call and is not drawn in this frame. |  |
-| Glowing | `+0x51 bit 0 = 1` | normal | The particle is visible and moving while its brightness decays. |  |
+| Waiting to respawn | `+0x51 mask 1 clear` | initial | The particle burned out in an earlier call and is not drawn in this frame. |  |
+| Glowing | `+0x51 mask 1 set` | normal | The particle is visible and moving while its brightness decays. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting to respawn | update |  | Glowing | A burned out particle is given a new random start so the effect never thins out. |  |  | `d3_UpdateParticleEmitter.c:60` |
+| 0 | Waiting to respawn | update |  | Glowing | A burned out particle is given a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; a brightness of 0 makes it die again on the next one. |  |  | `d3_UpdateParticleEmitter.c:60` |
 | 1 | Glowing | update | `bright` | Glowing | The particle still glows: it moves on and loses some brightness. |  |  | `d3_UpdateParticleEmitter.c:31` |
 | 2 | Glowing | update |  | Waiting to respawn | The brightness reached 0. The particle disappears for one frame before it is reseeded. |  |  | `d3_UpdateParticleEmitter.c:35` |
 

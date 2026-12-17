@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `points_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 times 2. |
+| `points_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 (rounds the character is still held) times 2. |
 | `roll_wins` | input | bool | 0 |  | gm_RandomFloat01() < (skill 4 + skill 3 + skill 2) * 0.2 + 0.15. |
 | `outcome` | output | int | 0 | 0 = none, 1 = freed, 2 = failed, 3 = not attempted | How the breakout ended: the captive was freed, the attempt failed, or it was not tried at all. |
 
@@ -86,4 +86,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The function name says thief rescue, but the code frees the local player's own captured character; the menu text is contact_AUSBRECHEN (break out). Entity byte +0x1b1 is the remaining captivity count. The meaning of that byte is inferred from its use as cost and block length.
+- The function name says thief rescue, but the code frees the local player's own captured character; the menu text is contact_AUSBRECHEN (break out). Entity byte +0x1b1 is the number of rounds the person is still away (jail, kidnapped, held for ransom); command 0x5B adds to it and each round start takes one off.

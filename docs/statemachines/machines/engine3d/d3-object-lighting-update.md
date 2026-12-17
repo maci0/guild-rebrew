@@ -10,9 +10,9 @@ GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 5 | 7 |  |
+| sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD per object vertex relighting](../../svg/engine3d/d3-object-lighting-update.svg)
 
@@ -30,7 +30,8 @@ stateDiagram-v2
     s2 --> s3: step [light_count ＞ 0]
     s2 --> s4: step
     s3 --> s4: step
-    s4 --> s0: step
+    s4 --> s0: step [hardware]
+    s4 --> s0: step [!hardware]
 ```
 
 ## States
@@ -38,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The object is not being relit. Its vertex colours from the last update stay in use. |  |
-| LOD and view |  | normal | Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when bit 2 of +0x210 is set, mesh callback +0x1ec when bit 5 is set. Ambient colour written to every vertex. |  |
+| LOD and view |  | normal | Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex. |  |
 | Collect lights |  | normal | First pass counts lights with d3_CollectAffectingLights (visit mask 10). |  |
 | Accumulate lights |  | normal | List allocated, second collect pass, d3_AccumulateObjectLights, list freed. |  |
 | Vertex colours |  | normal | Hardware: RGB scaled so the largest channel is at most 255. Software: luminance 0.3 R + 0.59 G + 0.11 B clamped to 255. |  |
@@ -53,7 +54,8 @@ stateDiagram-v2
 | 3 | Collect lights | step | `light_count > 0` | Accumulate lights | At least one light reaches the object: add each light's contribution to the vertices. |  | `m_alloc` `d3_AccumulateObjectLights` `m_FreeTracked` | `0x0045337e` |
 | 4 | Collect lights | step |  | Vertex colours | No light reaches the object: it keeps the plain ambient colour. |  |  | `0x00453347` |
 | 5 | Accumulate lights | step |  | Vertex colours | All light contributions are summed; convert the sums into displayable vertex colours. |  |  | `0x00453394` |
-| 6 | Vertex colours | step |  | Idle | Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented. | `lit = 1`<br>`ret = 1` | `d3_ApplyMaterialVertexColors` `d3_UpdateChildObjectLightCallback` | `0x0045352c` |
+| 6 | Vertex colours | step | `hardware` | Idle | Hardware rendering: the RGB sums are scaled down so the largest channel is at most 255. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented. | `lit = 1`<br>`ret = 1` | `d3_ApplyMaterialVertexColors` `d3_UpdateChildObjectLightCallback` | `0x0045352c` |
+| 7 | Vertex colours | step | `!hardware` | Idle | Software rendering: the luminance 0.3 R + 0.59 G + 0.11 B, clamped to 255, is stored instead. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented. | `lit = 1`<br>`ret = 1` | `d3_ApplyMaterialVertexColors` `d3_UpdateChildObjectLightCallback` | `0x0045348d` |
 
 ## Events
 
@@ -67,11 +69,11 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_page` | input | bool | 1 |  | A LOD page is set at +0x1cc or d3_SelectObjectLod returns one. |
-| `no_light_flag` | input | bool | 0 |  | Bit 1 of the byte at +0x212: the object is excluded from relighting. |
+| `no_light_flag` | input | bool | 0 |  | Mask 2 of the byte at +0x212: the object is excluded from relighting. |
 | `light_count` | input | int | 1 | 0..16 | Lights found by d3_CollectAffectingLights. |
 | `hardware` | input | bool | 1 |  | Byte 0x00633450: hardware rendering. |
 | `ret` | output | int | 0 |  | Return value. |
-| `lit` | output | bool | 0 |  | Bit 2 of the byte at +0x210 was set by a finished update. |
+| `lit` | output | bool | 0 |  | Mask 4 of the byte at +0x210 was set by a finished update. |
 
 ## Sources
 

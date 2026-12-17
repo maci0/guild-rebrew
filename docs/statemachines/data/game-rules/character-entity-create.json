@@ -37,7 +37,17 @@
       "init": 1,
       "min": 0,
       "max": 22,
-      "doc": "First argument, written to kind byte +2."
+      "doc": "First argument, written to kind byte +2: 0 worker, 1 master or foreman, 2 house owner outside the dynasties, 3 adult citizen, 4 immigrant, 5 computer dynasty, 6 local human player, 7 another human player, 8 child of a family, 0x0A the town, 0x0B cart escort fighter, 0x0C judge, 0x0D hired agent, 0x0E the dark corner's rogue, 0x0F dead, 0x10 hired person, 0x11 agent, 0x12 newborn, 0x13 council applicant, 0x14 churchyard helper (see entity-kind-lifecycle).",
+      "values": {
+        "3": "adult citizen",
+        "5": "computer dynasty",
+        "6": "local human player",
+        "7": "another human player",
+        "15": "0x0F dead",
+        "16": "0x10 hired person",
+        "19": "0x13 council applicant",
+        "20": "0x14 churchyard helper"
+      }
     },
     {
       "name": "preset_found",
@@ -206,7 +216,7 @@
     {
       "from": "init",
       "to": "general",
-      "doc": "Everyone else starts from a zeroed record with a fresh id and the lowest title (2 for kinds 3, 0x10 and 0x13). A building passed in becomes the home (+0x170) when its category is 1, or the workplace (+0x16c) when its category is 4 to 0x16 other than 0xa, 0xf and 0x11 (0x00507a58..0x00507aa4).",
+      "doc": "Everyone else continues here, including kind 0x10 when no preset is left (its kind byte is already 3). The zeroed record, fresh id and title 2 for kinds 3, 0x10 and 0x13 were set before the kind branch for every kind (0x00507718..0x00507843); this path resets the title level +0xd to 1 (0x00507aaa). A building passed in becomes the home (+0x170) when its category is 1, or the workplace (+0x16c) when its category is 4 to 0x16 other than 0xa, 0xf and 0x11 (0x00507a58..0x00507aa4).",
       "src": "0x00507a58"
     },
     {
@@ -218,7 +228,7 @@
         "gm_RandomMod",
         "gm_RandomFloat01"
       ],
-      "doc": "A child is born. It takes faith and two other traits (+0xc, +0x1d0, +0x217) from a dynasty parent, or else from the parent with the higher byte +0xd, mixes its 14 attributes from both parents with a random weight, records both parents (+0x60, +0x64), enters itself in a free or dead child slot of each parent, gets favor 96 to 127 in both directions with each parent and a random favor of -32 to 31 with everyone else, and inherits family word, family field +0x54, generation +1 and surname from a parent. It then skips the founder steps and joins the first name step at 0x0050844d.",
+      "doc": "A child is born. It takes faith and two other traits (+0xc, +0x1d0 and the feud action mask +0x217) from a dynasty parent, or else from the parent with the higher title level (+0xd), mixes its 14 attributes from both parents with a random weight, records both parents (+0x60, +0x64), enters itself in a free or dead child slot of each parent, gets favor 96 to 127 in both directions with each parent and a random favor of -32 to 31 with everyone else, and inherits family word, family field +0x54, generation +1 and surname from a parent. It then skips the founder steps and joins the first name step at 0x0050844d.",
       "src": "0x00507b7c"
     },
     {
@@ -229,7 +239,7 @@
         "gm_RandomStatModifier",
         "gm_RandomMod"
       ],
-      "doc": "No parents: the person is a founder with random attributes from the template of its profession or category.",
+      "doc": "Not both parents: the person is a founder with random attributes from the template of its profession or category. If the second parent argument (fourth argument) resolves, the founder still gets that person's generation +1 in +0x58 and is entered in the first free child slot (+0x68 to +0x78) of that person (0x005082ee..0x0050831d).",
       "src": "0x00508072"
     },
     {
@@ -285,7 +295,7 @@
   "notes": [
     "Read from Gold 0x00507690 (3872 bytes, C status SIZE_MISMATCH). The function has no GoldTL or GoldDETL address in the repository.",
     "Verified in the listing: the two slot searches, the -1 returns at 0x0050770c and 0x0050835e, the kind 0x10 and 0x15/0x16 branches, both parent lookups at 0x00507b4d and 0x00507b60, the family id branches at 0x00508321..0x0050836a and the call to ahm_ResetEntityState at 0x00508524.",
-    "Read since the first pass: the building assignment (0x00507a58..0x00507aa4), the child path (0x00507b7c..0x0050806d: trait copy, 14 attribute mix with gm_RandomFloat01, parent and child links, favor rows in 0x7e5360, family copy at 0x00507e7b, surname copy, jump to 0x0050844d), the founder tail (0x005083c0..0x0050844d: +0x1c = 1000.0, +0x20 = 12.0, random surname from 0x95 entries) and the player_families increment at 0x005083ba. Still not compared instruction by instruction: the x87 constants of the attribute mix and of the founder rolls (0x00508072..0x00508321), and the meaning of fields +0xd, +0x54 and +0x217.",
-    "The reading of kinds 5, 6 and 7 as dynasties and of 0x0f as dead follows their use in this function and in the privilege handlers. Other kind values were not named."
+    "Read since the first pass: the building assignment (0x00507a58..0x00507aa4), the child path (0x00507b7c..0x0050806d: trait copy, 14 attribute mix with gm_RandomFloat01, parent and child links, favor rows in 0x7e5360, family copy at 0x00507e7b, surname copy, jump to 0x0050844d), the founder tail (0x005083c0..0x0050844d: +0x1c = 1000.0, +0x20 = 12.0, random surname from 0x95 entries) and the player_families increment at 0x005083ba. Still not compared instruction by instruction: the x87 constants of the attribute mix and of the founder rolls (0x00508072..0x00508321), and the meaning of field +0x54. +0xd is the title level (its name is text 0x114 + level, 0x11e + level for a woman) and +0x217 the action mask a computer player uses once a feud is open, copied to +0x218 (see ai-entity-feud).",
+    "Kind names follow the maintainer's reading of the native code (see entity-kind-lifecycle); 5, 6 and 7 as dynasties and 0x0f as dead also match their use in this function and in the privilege handlers."
   ]
 }

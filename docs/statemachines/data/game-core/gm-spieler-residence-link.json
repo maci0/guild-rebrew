@@ -42,6 +42,13 @@
       "module": "SERVER",
       "va": "0x10017240",
       "basis": "source"
+    },
+    {
+      "function": "cm_ExSetWohnsitz",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "SERVER",
+      "va": "0x1000f480",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -58,6 +65,13 @@
       "type": "bool",
       "init": 1,
       "doc": "The residence offered has a prototype index at least as high as the current one."
+    },
+    {
+      "name": "is_house",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building named by the set residence command is a category 1 house. Only houses have a resident limit and counter; any other building is accepted without a check."
     },
     {
       "name": "residents",
@@ -77,6 +91,11 @@
       "id": "spawn-at",
       "label": "gm_AllocSpieler(..., location)",
       "doc": "A person is created inside a given house."
+    },
+    {
+      "id": "set-wohnsitz",
+      "label": "cm_ExSetWohnsitz(building, resident)",
+      "doc": "The server executes the set residence command: a character is given a new home building."
     },
     {
       "id": "own-residence",
@@ -151,6 +170,39 @@
     },
     {
       "from": "homeless",
+      "to": "homeless",
+      "event": "set-wohnsitz",
+      "guard": "is_house && !has_room",
+      "doc": "The house is full, so the command is refused with the log line \"Residence is full\" and nothing changes.",
+      "src": "command.c:6452"
+    },
+    {
+      "from": "housed",
+      "to": "housed",
+      "event": "set-wohnsitz",
+      "guard": "is_house && !has_room",
+      "doc": "The new house is full, so the command is refused and the character keeps his home.",
+      "src": "command.c:6452"
+    },
+    {
+      "from": "homeless",
+      "to": "housed",
+      "event": "set-wohnsitz",
+      "actions": [
+        "residents = residents + (is_house ? 1 : 0)"
+      ],
+      "doc": "The character gets the building as home. A house counts one more resident; any other building is linked without a count.",
+      "src": "command.c:6470"
+    },
+    {
+      "from": "housed",
+      "to": "housed",
+      "event": "set-wohnsitz",
+      "doc": "The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one.",
+      "src": "command.c:6470"
+    },
+    {
+      "from": "homeless",
       "to": "housed",
       "event": "own-residence",
       "doc": "The first residence becomes the dynasty's home.",
@@ -191,6 +243,7 @@
   ],
   "notes": [
     "gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5329).",
+    "ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:407), gm_AllocSpieler clears both when a slot is taken (spiel.c:5525), and loading a game clears the field (loadsave.c:416, 2146, 2710).",
     "gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:2965). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here."
   ]
 }

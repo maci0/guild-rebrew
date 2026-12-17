@@ -12,7 +12,7 @@ The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 17 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Grave plot upkeep decision](../../svg/crafts/graveyard-plot-round-update.svg)
 

@@ -99,7 +99,7 @@ stateDiagram-v2
 | `hate_enough` | input | bool | 1 |  | relation[enemy][self]/2 + delta[enemy][self] is below -50 - rand(0x20). |
 | `new_length` | input | int | 20 | 15..45 | Length computed at declaration. |
 | `enemy_valid` | input | bool | 1 |  | The stored enemy still exists and holds an office, has +0x169 set, or is of kind 5, 6 or 7. |
-| `reconciled` | input | bool | 0 |  | delta[enemy][self] plus the delta stored at +0x214 at declaration is above 0: the relation improved since the feud began. |
+| `reconciled` | input | bool | 0 |  | delta[enemy][self] plus the base favour stored at +0x214 at declaration is above 0: the relation improved since the feud began. |
 | `roll` | input | int | 1 | 1..2 | gm_RandomMod(2) + 1, the build-up step. |
 | `run_inc` | input | int | 2 | 1 = 1 method ran, current and saved method differ, 2 = 2 method ran, current method equals saved method, 3 = 3 no saved method or its run callback returned 0 | Amount ai_RunSelectedMethod adds to the counter +0x215 when it is called in a turn where this routine returned the enemy (ai_FeudTargetEntity, GOLDTL 0x77261c, set by ai_UpdateEntityTurn) and the enemy id equals +0x210. |
 | `ret` | output | int | 0 |  | Return value: 1 stands for the enemy entity pointer (feud active this turn), 0 for NULL. |

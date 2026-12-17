@@ -12,7 +12,7 @@ A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewp
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 9 | `0x00631222` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Frame clear and present cycle (GOLD)](../../svg/engine3d/dd-gold-frame-present.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Viewport not cleared this frame | `0` | initial | The buffer still holds the last frame's picture. |  |
-| Viewport cleared | `1` | normal | The viewport rectangle was filled with the background colour; more clear calls in this frame are ignored so that already drawn content survives. |  |
+| Viewport cleared | `1` | normal | The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls in this frame are ignored so that already drawn content survives. |  |
 | Presenting the frame |  | normal | The finished frame is being copied or flipped to the screen. | [Present by display mode (GOLD)](dd-gold-present-dispatch.md) |
 
 ## Transitions
@@ -48,9 +48,9 @@ stateDiagram-v2
 | 0 | Viewport cleared | clear |  | Viewport cleared | Already cleared this frame: the call returns at once. |  |  | `0x0041e100` |
 | 1 | Viewport not cleared this frame | clear | `mode > 4` | Viewport cleared | For an unknown display mode nothing is filled, but the flag is still set. |  |  | `0x0041e11b` |
 | 2 | Viewport not cleared this frame | clear | `!has_buffer` | Viewport not cleared this frame | Without a buffer or surface the call returns and leaves the flag clear. |  |  | `0x0041e100` |
-| 3 | Viewport not cleared this frame | clear | `mode == 0` | Viewport cleared | GDI mode: the rectangle is filled in the DIB, walking rows in the direction the DIB is stored. |  |  | `0x0041e1f2` |
+| 3 | Viewport not cleared this frame | clear | `mode == 0` | Viewport cleared | GDI mode: the rectangle (or the whole buffer when none is given) is set to zero bytes, walking rows in the direction the DIB is stored; the colour arguments are ignored. |  |  | `0x0041e1f2` |
 | 4 | Viewport not cleared this frame | clear | `mode == 1 \|\| mode == 3` | Viewport cleared | Surface modes: DirectDraw fills the rectangle with the colour packed for the surface format. |  | `d3_PackSurfaceRgb` `dd_FillSurfaceRect` | `0x0041e340` |
-| 5 | Viewport not cleared this frame | clear |  | Viewport cleared | Memory buffer modes 2 and 4: the rectangle is filled in the engine's frame buffer. |  |  | `0x0041e128` |
+| 5 | Viewport not cleared this frame | clear |  | Viewport cleared | Memory buffer modes 2 and 4: the rectangle (or the whole buffer when none is given) is set to zero bytes in the engine's frame buffer; the colour arguments are ignored. |  |  | `0x0041e128` |
 | 6 | Viewport not cleared this frame | present |  | Presenting the frame | The frame is shown. The cleared flag and the neighbouring flag at 0x00631223 are reset first. |  |  | `0x0041e3b9` |
 | 7 | Viewport cleared | present |  | Presenting the frame | The frame is shown and the cleared flag is reset for the next frame. |  |  | `0x0041e3b9` |
 | 8 | Presenting the frame | shown |  | Viewport not cleared this frame | Presenting is over, whether or not it succeeded. |  |  | `0x0041e651` |
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `clear` | d3_ClearSoftwareViewport(rect, r, g, b) | The 3D renderer asks for the viewport to be filled with the background colour. |
+| `clear` | d3_ClearSoftwareViewport(rect, r, g, b) | The 3D renderer asks for the viewport to be cleared, with a colour that only the surface modes use. |
 | `present` | dd_PresentDrawingBuffer() | The frame is complete and should appear on screen. |
 | `shown` | present returns | The present call returned. |
 

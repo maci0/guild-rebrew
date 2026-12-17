@@ -12,7 +12,7 @@ The S hotkey steps through three combinations of d3_ShadowRenderEnabled and the 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 3 | `d3_ShadowRenderEnabled, quality flags & 0x1c` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Debug shadow switch cycle](../../svg/engine3d/d3-debug-shadow-toggle.svg)
 

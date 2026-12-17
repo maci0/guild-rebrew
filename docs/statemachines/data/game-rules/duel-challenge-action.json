@@ -124,7 +124,10 @@
       ],
       "returns": "0x60",
       "doc": "The AI opponent no longer exists; 0x60 reports a bad target.",
-      "src": "gm_RunDuelChallengeAction.c:52"
+      "src": "gm_RunDuelChallengeAction.c:52",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "entry",
@@ -134,21 +137,34 @@
         "ret = 0x10"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_RandomMod",
         "cm_SendCopyEntityData",
         "cm_RequestModifyHealth"
       ],
       "returns": "0x10",
-      "doc": "The AI challenger sends the challenge with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points.",
+      "doc": "The AI challenger sends the insult action 0x47 with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points. The AI path checks neither its action points nor whether the target is already bound to a duel.",
       "src": "gm_RunDuelChallengeAction.c:74"
     },
     {
       "from": "entry",
       "to": "picker",
       "calls": [
+        "io_FormatTextBuffer",
         "d2_OpenTargetPicker",
-        "d2_ShowDuelChallengeDialog"
+        "d2_ShowDuelChallengeDialog",
+        "d2_ShowModalMessageBox",
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CheckActionBlocker",
+        "gm_RandomMod",
+        "cm_SendCopyEntityData",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "cm_RequestModifyHealth",
+        "d2_DestroyForm"
       ],
-      "doc": "A human challenger is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm, sends the insult action 0x47 with two random insult texts and takes 2 action points.",
+      "doc": "A human challenger (kind 6, and also kind 7 on this machine) is shown the opponent picker. Its callback d2_ShowDuelChallengeDialog refuses a person already bound to a duel (text 0x1d7f); otherwise it shows the challenge scroll and, on confirm with at least 2 action points, sends the insult action 0x47 with two random insult texts, waits for the command, takes 2 action points and reports text 0x1d6a. With fewer than 2 points message 0x74 appears and the scroll stays open.",
       "src": "gm_RunDuelChallengeAction.c:83"
     },
     {

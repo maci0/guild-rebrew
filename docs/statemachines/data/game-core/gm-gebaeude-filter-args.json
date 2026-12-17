@@ -269,6 +269,7 @@
     }
   ],
   "notes": [
-    "Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2."
+    "Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2.",
+    "When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2843)."
   ]
 }

@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `result_kind` | input | int | 0 | 0 = no object, 1 = Spieler or character record, 2 = Gebaeude record, 3 = Objekt record, 4 = Handlung record, 5 = plant record, 6 = Straftat record, 7 = character scene instance (cm_ExSpawnBuildingCharacter with status 2, cm_ExChrGotoBuilding with status 1), 8 = cutscene reply; the pointer is 0 except for cm_ExSendCutInfo, which returns the participant slot, 9 = cutscene record | Byte 1 the handler writes into the slot. |
+| `result_kind` | input | int | 0 | 0 = no object, 1 = Spieler or character record, 2 = Gebaeude record, 3 = Objekt record, 4 = Handlung record, 5 = plant record, 6 = Straftat record, 7 = character scene instance, a heap pointer (commands 0x34 cm_ExSpawnBuildingCharacter with status 2 and 0x35 cm_ExChrGotoBuilding with status 1), 8 = cutscene reply; the pointer is 0 except for cm_ExSendCutInfo, which returns the participant slot, 9 = cutscene record | Byte 1 the handler writes into the slot. |
 | `kind` | output | int | 0 |  | Slot byte 1 (f1). |
 | `has_result` | output | bool | 0 |  | Slot result pointer at +6 is nonzero. |
 

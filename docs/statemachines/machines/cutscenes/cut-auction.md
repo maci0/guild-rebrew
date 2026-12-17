@@ -12,7 +12,7 @@ Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the hig
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Auction of a lease (Auktion)](../../svg/cutscenes/cut-auction.svg)
 
@@ -112,4 +112,4 @@ stateDiagram-v2
 ## Notes
 
 - The reduced price is 90 percent of the full one (constant 0.9 at 0x00664090). The other tenth goes to the office holder.
-- If nobody bids in a later round, the stored bid of the former leader becomes -1 while he stays the winner (0x004e3a19, 0x004e3b24). He would then be charged -1. This follows from reading the code and was not tested in the game.
+- If nobody bids in a later round, the stored bid of the former leader becomes -1 while he stays the winner (0x004e3a19, 0x004e3b24). Confirmed by replaying a recorded game: the winner stands with -1 as the price, -1 is written into the building and the payment is sent with amount -1.

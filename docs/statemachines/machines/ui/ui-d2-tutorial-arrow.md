@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `path_invalid` | 1 No arrow | The lesson says no arrow applies right now, so the arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow.c:41` |
-| 1 | any state | hide |  | 1 No arrow | The arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow.c:140` |
-| 2 | any state | show |  | 2 Resting at start | The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in. |  | `d2_CreateElement` `d2_PositionControl` | `d2_UpdateTutorialArrow.c:69` |
-| 3 | any state | tick | `path_changed` | 2 Resting at start | The lesson switched to another path: the arrow restarts its cycle on the new path. |  |  | `d2_UpdateTutorialArrow.c:47` |
-| 4 | 2 Resting at start | tick | `rest_elapsed` | 3 Gliding | The rest at the start is over, the glide begins. |  |  | `d2_UpdateTutorialArrow.c:92` |
-| 5 | 3 Gliding | tick | `glide_elapsed` | 4 Resting at target | The glide time is over. The arrow is put exactly on the end point. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow.c:113` |
-| 6 | 3 Gliding | tick |  | 3 Gliding | The arrow is moved to the curve point for the elapsed fraction of the glide time. |  | `d2_EvalCubicBezier2D` `d2_PositionControl` | `d2_UpdateTutorialArrow.c:101` |
-| 7 | 4 Resting at target | tick | `rest_elapsed` | 2 Resting at start | The rest at the target is over. The arrow jumps back to the start and the cycle repeats. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow.c:129` |
+| 0 | any state | tick | `path_invalid` | 1 No arrow | The lesson says no arrow applies right now, so the arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow.c:46` |
+| 1 | any state | hide |  | 1 No arrow | The arrow element is destroyed. |  | `d2_DestroyElement` | `d2_UpdateTutorialArrow.c:145` |
+| 2 | any state | show |  | 2 Resting at start | The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in. |  | `d2_CreateElement` `d2_PositionControl` | `d2_UpdateTutorialArrow.c:74` |
+| 3 | any state | tick | `path_changed` | 2 Resting at start | The lesson switched to another path: the arrow restarts its cycle on the new path. |  |  | `d2_UpdateTutorialArrow.c:52` |
+| 4 | 2 Resting at start | tick | `rest_elapsed` | 3 Gliding | The rest at the start is over, the glide begins. |  |  | `d2_UpdateTutorialArrow.c:97` |
+| 5 | 3 Gliding | tick | `glide_elapsed` | 4 Resting at target | The glide time is over. The arrow is put exactly on the end point. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow.c:118` |
+| 6 | 3 Gliding | tick |  | 3 Gliding | The arrow is moved to the curve point for the elapsed fraction of the glide time. |  | `d2_EvalCubicBezier2D` `d2_PositionControl` | `d2_UpdateTutorialArrow.c:106` |
+| 7 | 4 Resting at target | tick | `rest_elapsed` | 2 Resting at start | The rest at the target is over. The arrow jumps back to the start and the cycle repeats. |  | `d2_PositionControl` | `d2_UpdateTutorialArrow.c:134` |
 
 ## Events
 

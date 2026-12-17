@@ -12,7 +12,7 @@ Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 be
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `slot+0x34, slot+0x38` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Animation slot blend weight fade](../../svg/engine3d/d3-anim-slot-weight-fade.svg)
 

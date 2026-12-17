@@ -35,7 +35,7 @@
         "0": "attack",
         "1": "loot goods",
         "2": "conquer a point",
-        "3": "give up the order",
+        "3": "cheer",
         "4": "guard",
         "5": "escape"
       },
@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "A target of the wanted kind (enemy, throwing place, goods, conquest point or exit) was found."
+      "doc": "A target of the wanted kind (enemy, throwing place, goods, conquest point, exit, or for guarding a balanced tile within 8 cells) was found."
     },
     {
       "name": "order",
@@ -88,13 +88,13 @@
       "values": {
         "0": "unchanged",
         "2": "attack",
-        "3": "escape",
+        "3": "flee",
         "4": "conquer",
-        "6": "carry off goods",
-        "7": "guard a place",
-        "8": "leave the order"
+        "6": "loot (carry off goods)",
+        "7": "step back (to a guard place)",
+        "8": "cheer"
       },
-      "doc": "Order code sent to the battle."
+      "doc": "Order code sent to the battle: 0 idle, 1 walk, 2 attack, 3 flee, 4 conquer, 5 surrender, 6 loot, 7 step back, 8 cheer. 0 here means no new order."
     }
   ],
   "events": [
@@ -207,7 +207,7 @@
     {
       "from": "route",
       "to": "sent",
-      "guard": "task == 4",
+      "guard": "task == 4 && found",
       "actions": [
         "order = 7"
       ],
@@ -215,7 +215,7 @@
         "cut_AssignGuardOrder"
       ],
       "src": "cut_AssignCombatUnitOrder.c:93",
-      "doc": "Task: guard a good place near the current position."
+      "doc": "Task: guard. The fighter steps back (order 7) to a good place near the current position."
     },
     {
       "from": "route",
@@ -228,13 +228,13 @@
         "cut_SendExitSlotCommand"
       ],
       "src": "cut_AssignCombatUnitOrder.c:96",
-      "doc": "Task: drop the current order."
+      "doc": "Task: cheer. The fighter gets order 8 and cheers."
     },
     {
       "from": "route",
       "to": "kept",
       "src": "cut_AssignCombatUnitOrder.c:77",
-      "doc": "There is no exit, no goods or no conquest point within reach."
+      "doc": "There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1)."
     },
     {
       "from": "attack",
@@ -279,7 +279,7 @@
     }
   ],
   "notes": [
-    "The meaning of task 3 and order 8 is not certain. The function name says that the fighter leaves his order slot.",
+    "Task 3 gives order 8, cheer; order 7 is step back. The function name says that the fighter leaves his order slot, which the order codes do not support.",
     "gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell.c:42) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.",
     "The test at line 30 is wide: a fighter without a character object also passes it and would be read through a null pointer at line 40."
   ]

@@ -10,9 +10,9 @@ In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 4 (Micro) | 3 | 15 | `obj[0x212] & 0x1c` |
+| flags | 4 (Micro) | 3 | 17 | `obj[0x212] & 0x1c` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene object supermap flags (GOLD)](../../svg/engine3d/d3-object-supermap-flags.svg)
 
@@ -33,7 +33,9 @@ stateDiagram-v2
     s2 --> s1: set-blocked [(tag & 1) == 0 && layer != 0]
     s2 --> s0: set-blocked [(tag & 1) == 0 && layer == 0]
     s0 --> s1: mark-building [is_wall_proto]
-    s0 --> s1: mark-building [!is_wall_proto]
+    s0 --> s1: mark-building [!is_wall_proto && !tor_unmapped]
+    s1 --> s1: mark-building [!tor_unmapped]
+    s2 --> s2: mark-building [!tor_unmapped]
     s1 --> s1: project [(layer & map_mask) != 0]
     s1 --> s1: project [(layer & map_mask) == 0]
     s0 --> s0: project
@@ -62,11 +64,13 @@ stateDiagram-v2
 | 7 | Blocked | set-blocked | `(tag & 1) == 0 && layer != 0` | Transient layer | The obstacle mark is removed and the transient layer applies again. | `blocked = 0` |  | `ecmd_SetBlocked.c:20` |
 | 8 | Blocked | set-blocked | `(tag & 1) == 0 && layer == 0` | Layer 0 | The obstacle mark is removed from an object on layer 0. | `blocked = 0` |  | `ecmd_SetBlocked.c:20` |
 | 9 | Layer 0 | mark-building | `is_wall_proto` | Transient layer | Parts of a type 0x1f building go on both transient layers. | `layer = 3` |  | `d3_MarkGebaeudeGateFlagsCb.c:31` |
-| 10 | Layer 0 | mark-building | `!is_wall_proto` | Transient layer | Other building parts, and unmapped gb_ parts whose name has no _TOR_, go on layer 1. | `layer = 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:22` |
-| 11 | Transient layer | project | `(layer & map_mask) != 0` | Transient layer | The object is skipped: this supermap ignores its layer. | returns `1` |  | `0x0045e22b` |
-| 12 | Transient layer | project | `(layer & map_mask) == 0` | Transient layer | This supermap does not mask the object's layer, so its faces are projected. |  |  | `0x0045e238` |
-| 13 | Layer 0 | project |  | Layer 0 | Layer 0 objects are always projected. |  |  | `0x0045e238` |
-| 14 | Blocked | project |  | Blocked | Blocked objects are always projected and their vertices carry the blocked bit. |  |  | `0x0045e230` |
+| 10 | Layer 0 | mark-building | `!is_wall_proto && !tor_unmapped` | Transient layer | Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set). | `layer = 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:22` |
+| 11 | Transient layer | mark-building | `!tor_unmapped` | Transient layer | The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest. | `layer = is_wall_proto ? 3 : 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:22` |
+| 12 | Blocked | mark-building | `!tor_unmapped` | Blocked | The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap. | `layer = is_wall_proto ? 3 : 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:22` |
+| 13 | Transient layer | project | `(layer & map_mask) != 0` | Transient layer | The object is skipped: this supermap ignores its layer. | returns `1` |  | `0x0045e22b` |
+| 14 | Transient layer | project | `(layer & map_mask) == 0` | Transient layer | This supermap does not mask the object's layer, so its faces are projected. |  |  | `0x0045e238` |
+| 15 | Layer 0 | project |  | Layer 0 | Layer 0 objects are always projected. |  |  | `0x0045e238` |
+| 16 | Blocked | project |  | Blocked | Blocked objects are always projected and their vertices carry the blocked bit. |  |  | `0x0045e230` |
 
 ## Events
 
@@ -87,6 +91,7 @@ stateDiagram-v2
 | `tag` | input | int | 0 | 0..255 | Byte argument of the script command; SetTransient keeps its low two bits, SetBlocked its low bit. |
 | `map_mask` | input | int | 0 | 0..3 | Layer mask byte +0x30 of the supermap being built. |
 | `is_wall_proto` | input | bool | 0 |  | The gb_ scene object belongs to a building prototype of type 0x1f. |
+| `tor_unmapped` | input | bool | 0 |  | The gb_ object has no building prototype (byte +0x4b is not 2) and its name contains _TOR_ (gate); the callback leaves such gate parts unchanged. |
 
 ## Sources
 
@@ -105,3 +110,4 @@ stateDiagram-v2
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
 - Other C writers of the same byte: ch_SetAttachedObject, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
 - d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:159) grows the scene bounds only from objects with layer 0 or the blocked bit.
+- d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.

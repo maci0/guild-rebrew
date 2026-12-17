@@ -161,7 +161,7 @@
         "d3_StepObjectBasisTransform",
         "d3_SetObjectRotation"
       ],
-      "doc": "The cursor delta, scaled to pi per screen width or height, rotates the node. The three fixed view cameras and nodes without the field +0x218 cannot be rotated.",
+      "doc": "While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated.",
       "src": "d3_debug_object_input.c:97"
     },
     {
@@ -176,7 +176,7 @@
         "d3_StepObjectBasisTransform",
         "d3_SetNodePosition"
       ],
-      "doc": "The cursor delta moves the node. Faster mouse movement is amplified up to three times.",
+      "doc": "While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times.",
       "src": "d3_debug_object_input.c:130"
     },
     {

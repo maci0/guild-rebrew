@@ -165,7 +165,7 @@
         "gm_RefreshLocalMarketStock"
       ],
       "doc": "A recipe is learned that needs no research. It is added to the laboratory's product list at once.",
-      "src": "alchemistry_logic.c:650"
+      "src": "alchemistry_logic.c:680"
     },
     {
       "from": "empty",
@@ -179,7 +179,7 @@
         "gm_RefreshLocalMarketStock"
       ],
       "doc": "The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed.",
-      "src": "alchemistry_logic.c:649"
+      "src": "alchemistry_logic.c:679"
     },
     {
       "from": "research",
@@ -277,8 +277,9 @@
     }
   ],
   "notes": [
-    "Research time: ahm_CalcResearchDuration gives 0x3840 (14400) minus a recipe dependent part, reduced by up to half through essence 0. ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.",
+    "Research time: ahm_CalcResearchDuration gives 14400 plus (1 - recipe prototype +4) * 14400, so 14400 to 28800 for a prototype value from 1 down to 0, then reduced by up to half through essence 0 (constants 1.0, -14400.0 and 0.5 at 0x6628a0, 0x665280, 0x6628cc). ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.",
     "The unit of the 14400 base is not stated in the code.",
-    "The percent variables stand for floats. The game stores 0.0 to 1.0."
+    "The percent variables stand for floats. The game stores 0.0 to 1.0.",
+    "The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken. The SERVER twin of ahm_AllocateEntitySlot (alchemistry_logic.c:640) calls gm_ObjectsAvailble where the client calls gm_RefreshLocalMarketStock."
   ]
 }

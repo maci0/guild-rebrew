@@ -12,7 +12,7 @@ gm_BeginPlayerTurn runs once when a new round starts for the local player. It fa
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 14 | 19 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player turn begin sequence](../../svg/game-rules/player-turn-begin.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No round start has run yet. |  |
-| Season and prototypes |  | choice | The new season is read and the player's auction and deal offers for the round are dealt. |  |
+| Season and prototypes |  | choice | The new season is read and the player's auction and deal offers for the round are dealt. In a network game after the first tick the clock copy used for the season and the scroll is moved one step ahead. |  |
 | Fade to black |  | normal | The player sees the town view fade to black. |  |
 | First network sync |  | choice | In a network game the round start waits here for the other players. |  |
 | Waiting for network sync |  | normal | The game waits until all network players reach the round start. |  |
@@ -79,23 +79,23 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | call |  | Season and prototypes | The first round of the game begins for the player. |  |  | `0x00540020` |
 | 1 | Turn running | call |  | Season and prototypes | A new round begins for the player. |  |  | `0x00540020` |
-| 2 | Season and prototypes | automatic | `cut_ready && !summary_shown` | Fade to black | The screen is still lit, so it fades to black first. In a network game after the first tick the clock copy is moved one step ahead. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` `d2_StartScreenFade` | `0x00540106` |
-| 3 | Season and prototypes | automatic |  | First network sync | No fade is needed: cutscenes are pending or the round summary already darkened the screen. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` | `0x005400c2` |
+| 2 | Season and prototypes | automatic | `cut_ready && !summary_shown` | Fade to black | The screen is still lit, so it fades to black first. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` `d2_StartScreenFade` | `0x00540106` |
+| 3 | Season and prototypes | automatic |  | First network sync | No fade: cut_ready is zero or the round summary already darkened the screen. |  | `gm_GetSeason` `gm_QuerySeason` `ahm_DealPlayerPrototypes` | `0x005400c2` |
 | 4 | Fade to black | fade-done |  | First network sync | The screen is black. The round backdrop picture (resource 0x79d) is put up and faded in. |  | `d2_SetBackdropResource` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `0x00540130` |
 | 5 | First network sync | automatic | `net_game` | Waiting for network sync | A network game waits for the other players. |  | `sv_WaitForNetworkSync` | `0x0054016a` |
 | 6 | First network sync | automatic |  | Round summary and sys message 0 | A single player game goes straight on: deal summary, daylight for the season, richest person, and the round start message to the host. |  | `gm_BuildDealSummary` `gm_UpdateDaylightSchedule` `gm_QuerySeason` `gm_FindRichestEntity` `cm_RequestSysMessage` | `0x00540187` |
 | 7 | Waiting for network sync | sync-done |  | Round summary and sys message 0 | All players are in step. The deal summary, daylight and richest person are computed and the round start message is sent. |  | `gm_BuildDealSummary` `gm_UpdateDaylightSchedule` `gm_QuerySeason` `gm_FindRichestEntity` `cm_RequestSysMessage` | `0x00540187` |
 | 8 | Round summary and sys message 0 | command-done |  | Ensure standing actions | The host has stamped the round start time. The game clock is paused while the player reads the scroll. | `clock_paused = 1` | `cm_GetCommandStatus` `cm_StepCommandQueue` `tb_SetCallbackPaused` | `0x00540209` |
-| 9 | Ensure standing actions | automatic | `cut_ready` | Round scroll open | The standing actions are in place and the round scroll is opened. It lists opening hours, the player's value at +0x190 and action points (+0x194), each pending event of the player and up to 9 deal summary lines. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_ToggleActionPopupBar` `d2_CreateScrollPerga` `io_AppendText` | `0x00540600` |
-| 10 | Ensure standing actions | automatic |  | Settle costs and queue events | Cutscenes are pending, so the round scroll is skipped. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_ToggleActionPopupBar` | `0x005405eb` |
+| 9 | Ensure standing actions | automatic | `cut_ready` | Round scroll open | The standing actions are in place and the round scroll is opened. It lists opening hours, the player's value at +0x190 and action points (+0x194), each pending event of the player and up to 9 deal summary lines. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_SetFormVisibility` `d2_ToggleActionPopupBar` `d2_CreateScrollPerga` `io_AppendText` | `0x00540600` |
+| 10 | Ensure standing actions | automatic |  | Settle costs and queue events | cut_ready is zero, so the round scroll is skipped. |  | `he_StartHandlungSearch` `cm_SendCopyEntityData` `d2_SetFormVisibility` `d2_ToggleActionPopupBar` | `0x005405eb` |
 | 11 | Round scroll open | accept |  | Fade after scroll | The player closes the scroll with its button or the Enter key. |  | `d2_StartScreenFade` | `0x0054087c` |
 | 12 | Fade after scroll | fade-done |  | Settle costs and queue events | The scroll and the backdrop picture are removed. |  | `d2_DestroyScrollPerga` `d2_ClearBackdropResource` | `0x005408a7` |
 | 13 | Settle costs and queue events | automatic | `net_game` | Waiting for second sync | The player pays the summed costs of pending events, up to 3 random events are drawn, the host gets the second round message, and a network game waits for the others. |  | `he_SumEventCostsForSubject` `cm_RequestTransferCurrencyNoKill` `gm_SendRandomTurnEvents` `cm_RequestSysMessage` `sv_WaitForNetworkSync` | `0x0054092a` |
 | 14 | Settle costs and queue events | automatic |  | Restore HUD and world | The player pays the summed costs of pending events, up to 3 random events are drawn and the host gets the second round message. |  | `he_SumEventCostsForSubject` `cm_RequestTransferCurrencyNoKill` `gm_SendRandomTurnEvents` `cm_RequestSysMessage` | `0x00540914` |
 | 15 | Waiting for second sync | sync-done |  | Restore HUD and world | All network players are ready for the town view. |  |  | `0x00540960` |
-| 16 | Restore HUD and world | automatic | `mission != 5 && mission > -1` | NPC upkeep and budgets | The town view and interface return. A mission game also makes sure the mission watcher action (type 0x4c) exists for the player. |  | `d3_ResetWorldSceneState` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_StartScreenFade` `he_StartHandlungSearch` `cm_SendCopyEntityData` | `0x005409eb` |
-| 17 | Restore HUD and world | automatic |  | NPC upkeep and budgets | The town view and interface return. A free game needs no mission action. |  | `d3_ResetWorldSceneState` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_StartScreenFade` | `0x00540960` |
-| 18 | NPC upkeep and budgets | automatic |  | Turn running | Each AI person may start a paid repair (action 0x1c) on a worn building, gets its building budgets refilled and has its per round flags cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades. | `history_due = 1` | `ch_SetVisible` `gm_AccumulateTyped2` `gm_CalculateGebaeudeValue` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `he_GetEntityHomeTarget` `ch_CancelActionQueue` `ch_CreateAction` `cm_RequestKillSpieler` `amt_NotifyLowRankEligibility` `msx_FadeMasterVolumeIfTrackActive` | `0x00541107` |
+| 16 | Restore HUD and world | automatic | `mission != 5 && mission > -1` | NPC upkeep and budgets | The town view and interface return. A mission game also makes sure the mission watcher action (type 0x4c) exists for the player. |  | `d3_ResetWorldSceneState` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `d2_SetFormVisibility` `he_StartHandlungSearch` `cm_SendCopyEntityData` | `0x005409eb` |
+| 17 | Restore HUD and world | automatic |  | NPC upkeep and budgets | The town view and interface return. A free game needs no mission action. |  | `d3_ResetWorldSceneState` `d2_UpdateHudVisibility` `d2_RestoreHudPanels` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `d2_SetFormVisibility` | `0x00540960` |
+| 18 | NPC upkeep and budgets | automatic |  | Turn running | Each AI person may start a paid repair (action 0x1c) on a building whose condition (+0x5c) is below a gm_RandomMod(0x5a) roll, and gets its building budgets refilled. Every person has bits 0x1800 of +0x1c8 cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades. | `history_due = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_IsLocalSimEntity` `ch_SetVisible` `gm_NextEntityQueryMatch` `gm_AccumulateTyped2` `gm_GetBuildingTypeCategory` `ai_IsEntityTurnActive` `gm_RandomMod` `gm_GetEntityMood` `gm_CalculateGebaeudeValue` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` `gm_FindNextFilteredEntity` `gm_CanEvaluateMaster` `he_GetEntityHomeTarget` `evt_FindScriptById` `evt_RequestScriptExit` `ch_CancelActionQueue` `ch_CreateAction` `cm_RequestKillSpieler` `amt_NotifyLowRankEligibility` `msx_FadeMasterVolumeIfTrackActive` | `0x00541107` |
 
 ## Events
 
@@ -111,7 +111,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `cut_ready` | input | bool | 1 |  | cut_PendingCutscenesReady (0x006a3420) is nonzero. Gates the fades and the round scroll. |
+| `cut_ready` | input | bool | 1 |  | cut_PendingCutscenesReady (0x006a3420) is nonzero. Gates the fades and the round scroll. No writer exists in the recovered code, so what a zero value means in the game is not established. |
 | `summary_shown` | input | bool | 0 |  | gm_RoundSummaryShown (0x00774978): the screen is already dark from the round summary. |
 | `net_game` | input | bool | 0 |  | Bit 4 of gm_ClientModeFlags (0x007747b0): a network game. |
 | `flag80` | input | bool | 0 |  | Bit 0x80 of gm_ClientModeFlags. Suppresses three standing actions. Its meaning was not established. |

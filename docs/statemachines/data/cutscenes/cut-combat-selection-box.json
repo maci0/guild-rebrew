@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The clicked target allows an order."
+      "doc": "The clicked target allows an order. The code asks cut_DispatchTacticalOrder once per selected own living fighter: each fighter that accepts confirms by voice and is deselected, one that refuses stays selected. The model treats the answer as the same for all."
     },
     {
       "name": "selected",
@@ -99,6 +99,7 @@
         "selected = 0"
       ],
       "calls": [
+        "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
       "src": "cut_UpdateCombatSelectionBox.c:35",
@@ -152,8 +153,10 @@
         "selected = 0"
       ],
       "calls": [
+        "gm_GetEntityControlMask",
         "cut_DispatchTacticalOrder",
-        "d3snd_PlaySoundEffect"
+        "d3snd_PlaySoundEffect",
+        "d3_SetObjectGreyTint"
       ],
       "src": "cut_UpdateCombatSelectionBox.c:57",
       "doc": "All selected fighters take the order, say so, and are no longer selected."

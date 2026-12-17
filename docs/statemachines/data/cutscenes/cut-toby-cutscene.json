@@ -80,7 +80,7 @@
         "cut_StartSceneCutscene",
         "cut_RunTurnRound"
       ],
-      "src": "cut_RunTobyCutscene.c:9",
+      "src": "cut_RunTobyCutscene.c:10",
       "doc": "Scene is ready, the first round starts."
     },
     {
@@ -93,7 +93,7 @@
       "calls": [
         "cut_RunTurnRound"
       ],
-      "src": "cut_RunTobyCutscene.c:10",
+      "src": "cut_RunTobyCutscene.c:11",
       "doc": "First round finished."
     },
     {
@@ -106,7 +106,7 @@
       "calls": [
         "cut_WaitTicks"
       ],
-      "src": "cut_RunTobyCutscene.c:11",
+      "src": "cut_RunTobyCutscene.c:12",
       "doc": "Second round finished."
     },
     {
@@ -116,7 +116,7 @@
       "calls": [
         "cut_CleanupCutscene"
       ],
-      "src": "cut_RunTobyCutscene.c:13",
+      "src": "cut_RunTobyCutscene.c:14",
       "doc": "Pause is over, the scene is released."
     }
   ],

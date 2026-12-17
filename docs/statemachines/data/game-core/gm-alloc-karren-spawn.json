@@ -45,7 +45,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The parent chain reaches a building record."
+      "doc": "gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (spiel.c:2354, 0x00503333)."
+    },
+    {
+      "name": "char_ancestor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The walk up the parent ids meets an id that gm_ResolveEntityById resolves to a character slot."
     },
     {
       "name": "indoor_type",
@@ -86,7 +93,7 @@
     {
       "id": "find-building",
       "label": "Walk up to building",
-      "doc": "Follows parent ids (+6) through objects until a building record resolves. A character slot as ancestor logs 'Karren in Spieler erzeugt?!?' on the servers."
+      "doc": "Follows parent ids (+6) through objects until a building record resolves or an id resolves to nothing. A character slot as ancestor does not advance the walk id, so the loop never ends."
     },
     {
       "id": "load-object",
@@ -114,6 +121,12 @@
       "doc": "Client. Inside a non indoor type building the puller is hidden. Model +0x2c is the building id for indoor types, else -1. +0x30 is -1."
     },
     {
+      "id": "hang",
+      "label": "Endless walk",
+      "kind": "final",
+      "doc": "The walk resolves the same character id again and again. The servers log 'Karren in Spieler erzeugt?!?' on every pass; the clients loop silently. The game hangs."
+    },
+    {
       "id": "done",
       "label": "Break",
       "kind": "final",
@@ -133,12 +146,23 @@
     },
     {
       "from": "find-building",
+      "to": "hang",
+      "event": "step",
+      "guard": "char_ancestor",
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
+      "doc": "A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever.",
+      "src": "spiel.c:2318"
+    },
+    {
+      "from": "find-building",
       "to": "load-object",
       "event": "step",
       "calls": [
         "gm_ResolveEntityById"
       ],
-      "doc": "The game finds the building the cart stands in, so the cart knows its home.",
+      "doc": "The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1.",
       "src": "spiel.c:2311"
     },
     {

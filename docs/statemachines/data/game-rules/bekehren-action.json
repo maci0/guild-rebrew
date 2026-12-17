@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
+      "doc": "d2_CheckActionBlocker(entity, 6) is nonzero: the player has at least 6 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "result",
@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: gm_CheckEntityStock(cost) is nonzero."
+      "doc": "The actor can pay the cost. NPC: gm_AccumulateTyped2 >= cost. Player: gm_CheckEntityStock(cost) is nonzero; when it fails it shows text 0x75 in a message box."
     }
   ],
   "events": [
@@ -154,8 +154,13 @@
         "ret = 0x10"
       ],
       "calls": [
+        "gm_CalcPersonWealth",
+        "gm_AccumulateTyped2",
         "cm_RequestMoveCredits",
         "cm_RequestModifyHealth",
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute"
       ],
       "doc": "The AI person pays and preaches: every AI character of another faith whose resistance roll fails takes the actor's faith. Human players are skipped. Code 0x10 tells the AI caller the action was carried out.",
@@ -165,7 +170,10 @@
       "from": "branch",
       "to": "dialog",
       "calls": [
-        "d2_LoadForm"
+        "gm_CalcPersonWealth",
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
       ],
       "doc": "The player sees a confirmation form whose text 0x1de1 names the price.",
       "src": "gm_HandleBekehren.c:98"
@@ -180,13 +188,32 @@
         "result = 1"
       ],
       "calls": [
+        "d2_CheckActionBlocker",
+        "gm_CheckEntityStock",
         "cm_RequestMoveCredits",
         "cm_RequestModifyHealth",
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and a message box reports the result.",
+      "doc": "The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted.",
       "src": "gm_HandleBekehren.c:108"
+    },
+    {
+      "from": "dialog",
+      "to": "dialog",
+      "event": "ok",
+      "guard": "!(blocker_ok && funds_ok)",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "gm_CheckEntityStock",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open.",
+      "src": "gm_HandleBekehren.c:112"
     },
     {
       "from": "dialog",

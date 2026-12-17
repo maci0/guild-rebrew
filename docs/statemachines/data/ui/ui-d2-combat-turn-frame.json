@@ -5,7 +5,7 @@
   "parent": "map-ui-combat",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.",
+  "summary": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off.",
   "sources": [
     {
       "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
@@ -40,7 +40,7 @@
     {
       "id": "special-click",
       "label": "click on the special action button",
-      "doc": "The player presses the button d2_CombatSpecialActionBtnId."
+      "doc": "The player presses the button d2_CombatSpecialActionBtnId, the give up button."
     }
   ],
   "initial": "running",
@@ -93,11 +93,11 @@
         "gm_FindOrCreateEntitySlot",
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "doc": "The player's entity slot of the fight is sent to the server with order code 5.",
+      "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender.",
       "src": "d2_UpdateCombatFrame.c:58"
     }
   ],
   "notes": [
-    "What order code 5 means (for example flee or surrender) is not named in the code."
+    "Order codes of a fight: 0 idle, 1 walk, 2 attack, 3 flee, 4 conquer, 5 surrender (the give up button), 6 loot, 7 step back, 8 cheer."
   ]
 }

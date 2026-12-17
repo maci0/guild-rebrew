@@ -67,7 +67,7 @@
       "type": "int",
       "init": 0,
       "min": 0,
-      "doc": "Price the tenant pays for the extension."
+      "doc": "Price paid for the rent or extension by the character named in the command (command dword +0x13). Nothing is charged when it is 0 or less."
     },
     {
       "name": "delta",
@@ -209,7 +209,7 @@
         "gm_SubObjectNoKill",
         "gm_AddObjekt"
       ],
-      "doc": "The paid-until time moves forward. When the command carries a price the holder pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
+      "doc": "The paid-until time moves forward. When the command carries a price, the character named in the command (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
       "src": "friedhof_logic.c:1223"
     },
     {

@@ -147,7 +147,7 @@
       "calls": [
         "d3_AttachAnimationToContext"
       ],
-      "doc": "The animation is put on the model with queue = 1 and loop = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10, the low poly variant layer 8, the matching variant layer 0x10 only for mode 1.",
+      "doc": "The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06).",
       "src": "PreloadAnim.c:35"
     },
     {
@@ -171,6 +171,7 @@
   "notes": [
     "PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
     "d3_PreloadLowPolyAnims (NEAR_MATCHING in all editions) was read from GOLDTL 0x00404b60: per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
-    "d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 26)."
+    "d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 65).",
+    "d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0."
   ]
 }

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-friedhof-fog-dialog.json`](../../data/ui/ui-d2-fr
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Orders action 0x90 from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges whose product sets the cost. The order button sends the packet.
+Orders action 0x90, the cemetery's "fog of horror", from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges, radius and intensity, whose product sets the cost. The order button sends the packet.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-friedhof-fog-dialog)
 
@@ -75,8 +75,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `already_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, 0x90, 3, building id) found an action. |
 | `target_picked` | input | bool | 1 |  | d2_RunCityScrollMapDialog returned a building record. |
-| `gauge1` | input | int | 0 | 0..2 | Setting of the first three step gauge chosen by the player. What it scales is not named in the code. |
-| `gauge2` | input | int | 0 | 0..2 | Setting of the second three step gauge chosen by the player. What it scales is not named in the code. |
+| `gauge1` | input | int | 0 | 0..2 | Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog.c:183). |
+| `gauge2` | input | int | 0 | 0..2 | Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog.c:184). |
 | `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, cost) returned 1. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `cost` | output | int | 0 |  | (gauge2 + 2) * (gauge1 + 2), shown every frame. |
@@ -90,4 +90,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order. The meaning of the two gauges is not named in the code.
+- The source header comment calls this an arena betting page. The strings and the 0x90 action show a graveyard order: kind 0x90 is the fog of horror; the request carries the target building at +0x58, the radius at +0x5c and the intensity at +0x60.

@@ -594,7 +594,7 @@
   "notes": [
     "State changes are direct writes; the handler never calls cm_SendSetHE.",
     "State -2 is freed only after the entity lookup and the +0x20c check (he_RunCharacterDeath.c:52 to 60), so a busy entity delays it.",
-    "Meaning of entity+0x20c (labelled in_cutscene here) and of the staged packet bytes 8 and 0xa0 is inferred from use, not from a header.",
+    "Entity field +0x20c (labelled in_cutscene here) is the id of the cutscene the person is in, -1 for none: command 0x59 joins and 0x58 ends it (see cm-cutscene-entity-lock). The meaning of the staged packet bytes 8 and 0xa0 is inferred from use, not from a header.",
     "Kind 0x71 (he_AllocDiePlayer, he_RunDeathAnimation) is a separate action handled by another fork."
   ]
 }

@@ -10,9 +10,9 @@ Plays the death scene and decides how the family goes on. A character with a sti
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 2 (Feature) | 12 | 19 |  |
+| sequence | 2 (Feature) | 12 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Death of a family head (Tod)](../../svg/cutscenes/cut-death-cutscene.svg)
 
@@ -49,8 +49,8 @@ stateDiagram-v2
     s7 --> s9: [accepts]
     s7 --> s8
     s8 --> s9: heir-chosen
+    s10 --> s11: step
     s9 --> s11: step
-    s10 --> [*]
     s11 --> [*]
 ```
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Answer |  | choice | The answer decides between return and succession. |  |
 | Family tree |  | normal | The player chooses the heir who leads the family from now on. |  |
 | Scene ends |  | normal | Picture and sound are cleaned up. |  |
-| Game over |  | final | A message tells the player that the family has died out, and the main menu appears. |  |
+| Game over |  | normal | A message tells the player that the family has died out. main_ExitGameLoopFlag (0x774954) is set and main_ExitToFrameHandler is called; when it returns the scene is still cleaned up like every other ending, and the game loop then leaves for the main menu. |  |
 | Over |  | final | The town returns. |  |
 
 ## Transitions
@@ -93,7 +93,8 @@ stateDiagram-v2
 | 15 | Answer | automatic | `accepts` | Scene ends | The dead person returns with full health. This works only once. | `alive = 1`<br>`second_chance = 0` | `cm_RequestChangeAttribute` `cm_RequestChangeBits` | `0x004e2ea5` |
 | 16 | Answer | automatic |  | Family tree | The player lets the dead rest. |  | `d2_RunStammbaumDialog` | `0x004e2e34` |
 | 17 | Family tree | heir-chosen |  | Scene ends | The heir takes over. |  |  | `0x004e2e66` |
-| 18 | Scene ends | step |  | Over | The scene is put away and the music returns. |  | `cut_FadeToBlack` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `0x004e2fdc` |
+| 18 | Game over | step |  | Over | After the exit request the scene is put away the same way as in the other endings. |  | `cut_FadeToBlack` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `0x004e2fb8` |
+| 19 | Scene ends | step |  | Over | The scene is put away and the music returns. |  | `cut_FadeToBlack` `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `0x004e2fdc` |
 
 ## Events
 

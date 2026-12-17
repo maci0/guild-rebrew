@@ -80,6 +80,13 @@
   ],
   "variables": [
     {
+      "name": "can_draw",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GOLD d3_RenderFloor gate: the floor texture byte at 0x633450 is set and an active camera exists (0x004439e9-0x004439fd)."
+    },
+    {
       "name": "lod_reset",
       "role": "output",
       "type": "bool",
@@ -138,6 +145,14 @@
       ],
       "doc": "The floor data changed, so the bit is set and the chunk LOD steps are kept.",
       "src": "d3_IsFloorBlockUniform.c:155"
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "render",
+      "guard": "!can_draw",
+      "doc": "GOLD: without floor textures (byte 0x633450) or without an active camera the draw returns at once and the bit stays set.",
+      "src": "0x004439f0"
     },
     {
       "from": "dirty",

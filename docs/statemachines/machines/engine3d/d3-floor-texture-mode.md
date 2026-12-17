@@ -12,7 +12,7 @@ A global byte (GOLD 0x0063373c) holds the floor texture mode, set from the floor
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD floor texture mode switch](../../svg/engine3d/d3-floor-texture-mode.svg)
 

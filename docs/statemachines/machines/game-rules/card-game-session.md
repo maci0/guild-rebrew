@@ -12,7 +12,7 @@ Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 12 | `gm_CardGameState` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tavern card game session](../../svg/game-rules/card-game-session.svg)
 
@@ -56,13 +56,13 @@ stateDiagram-v2
 | 1 | Seated, round ready | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:63` |
 | 2 | Round settled | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:63` |
 | 3 | Validate owner | automatic | `!owner_ok` | No game | The caller is not the local player, so no game is created and gm_CardGameState stays null. | returns `0` |  | `gm_InitCardGame.c:72` |
-| 4 | Validate owner | automatic |  | Seated, round ready | The budget is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled. | `step = 0`<br>`pot = 0`<br>`result = 4` | `gm_SumQueryEntryValues` `gm_ConvertUnitsToAmount` `gm_FindHeadIconIndex` `gm_ResetCardGameRound` | `gm_InitCardGame.c:141` |
+| 4 | Validate owner | automatic |  | Seated, round ready | The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first. | `step = 0`<br>`pot = 0`<br>`result = 4` | `gm_SumQueryEntryValues` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` `gm_RandomMod` `gm_FindHeadIconIndex` `gm_ResetCardGameRound` | `gm_InitCardGame.c:141` |
 | 5 | Seated, round ready | step |  | Round in progress | The first step asks the dialog to start the round. | `step = 1` |  | `gm_StepCardGameRound.c:16` |
 | 6 | Round in progress | step | `step == 1` | Round in progress | Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat. | `pot = stake * 3`<br>`balance -= stake`<br>`step = 2` | `gm_CollectCardGameAnte` `cm_RequestTransferCurrencyNoKill` `gm_DealInitialCards` | `gm_card_game_settlement.c:40` |
 | 7 | Round in progress | step | `step < 10` | Round in progress | Betting, fourth card, card exchange and fifth card follow one step at a time. | `step++` |  | `gm_StepCardGameRound.c:26` |
 | 8 | Round in progress | step | `step == 10 && winner == 0` | Round settled | Showdown: the player holds the best hand and receives the whole pot. All cards return to the deck. | `step = 11`<br>`result = 0`<br>`balance += pot` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` `cm_RequestTransferCurrencyNoKill` | `gm_card_game_settlement.c:56` |
 | 9 | Round in progress | step | `step == 10` | Round settled | Showdown: a guest holds the best hand, so the player gets nothing back. All cards return to the deck. | `step = 11`<br>`result = winner` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` | `gm_card_game_settlement.c:55` |
-| 10 | Round settled | reset |  | Seated, round ready | Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat is rolled again. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:37` |
+| 10 | Round settled | reset |  | Seated, round ready | Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat (+0xb0, 0 to 2; 0 means the player opens and sets the stake) is rolled again. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:37` |
 | 11 | Round in progress | reset |  | Seated, round ready | The round is abandoned and the table is reset. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:37` |
 
 ## Events
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `owner_ok` | input | bool | 1 |  | The owner is a valid local player record (state byte +2 equals 6) and the game buffer exists. |
-| `stake` | input | int | 100 | 0..100000 | Game field +0xac: the ante each seat pays, set to budget / (7 + rand(3)). |
+| `stake` | input | int | 100 | 0..100000 | Game field +0xac: the ante and bet unit each seat pays. gm_InitCardGame sets it and the limit +0xa4 to budget / (7 + rand(3)); in a round that the player opens (+0xb0 = 0) d2_RunCardGameDialog replaces it with the amount the player picks. |
 | `winner` | input | int | 0 | 0 = local player, 1 = guest 1, 2 = guest 2 | Result of gm_ResolveCardGameWinner: seat index of the best hand. |
 | `step` | internal | int | 0 | 0..11 | Game field +0x00, the round step counter of card-game-round. |
 | `pot` | internal | int | 0 |  | Game field +0xa0: money on the table. |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Card deck slot owner](card-deck-slot.md): Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange and round reset.
+- [Card deck slot owner](card-deck-slot.md): Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange, round settlement and table reset.
 
 ## Notes
 

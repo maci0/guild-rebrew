@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_ShadowTextureSize is nonzero, node kind below 5, node and light have bit 0 of +0x215, node has model data and the light radius at +0x94 is not 0."
+      "doc": "d3_ShadowTextureSize is nonzero, node kind below 5, node and light have mask 1 of +0x215, node has model data and the light radius at +0x94 is not 0."
     },
     {
       "name": "free_slot",
@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of the node byte +0x215: use the shared blob texture Schatten."
+      "doc": "Mask 2 of the node byte +0x215: use the shared blob texture Schatten."
     },
     {
       "name": "tex_ready",
@@ -117,8 +117,8 @@
         "d3_LoadOrReuseTexture",
         "d3_LoadTextureSurfaceTl"
       ],
-      "src": "d3_UpdateNodeShadowMap.c:165",
-      "doc": "A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow."
+      "src": "d3_UpdateNodeShadowMap.c:269",
+      "doc": "A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update."
     },
     {
       "from": "unbound",
@@ -128,15 +128,15 @@
       "calls": [
         "d3_AcquireCachedShadowTexture"
       ],
-      "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize.",
-      "src": "d3_UpdateNodeShadowMap.c:194"
+      "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update.",
+      "src": "d3_UpdateNodeShadowMap.c:299"
     },
     {
       "from": "unbound",
       "to": "unbound",
       "event": "update",
       "doc": "Not eligible or all four slots taken: return 0.",
-      "src": "d3_UpdateNodeShadowMap.c:146"
+      "src": "d3_UpdateNodeShadowMap.c:243"
     },
     {
       "from": "bound",
@@ -150,7 +150,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap.c:272",
+      "src": "d3_UpdateNodeShadowMap.c:387",
       "doc": "The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground."
     },
     {
@@ -165,7 +165,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap.c:262",
+      "src": "d3_UpdateNodeShadowMap.c:369",
       "doc": "The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh."
     },
     {
@@ -173,13 +173,14 @@
       "to": "bound",
       "event": "update",
       "doc": "Nothing changed or texture not ready: keep the existing shadow.",
-      "src": "d3_UpdateNodeShadowMap.c:268"
+      "src": "d3_UpdateNodeShadowMap.c:375"
     }
   ],
   "notes": [
     "A slot is free when its texture pointer is 0. The release of slots is not in this file; the cached texture entry carries a last used tick (+8) for the cache owner.",
-    "Direction tolerance is 0.01 for directional lights (bit 2 of the light byte +0x215) and 1.0 for point lights.",
+    "Direction tolerance is 0.01 for directional lights (mask 4 of the light byte +0x215) and 1.0 for point lights.",
     "The function always returns 0. GOLDDETL twin at 0x0044ca50. GOLD 0x0045c610 (SIZE_MISMATCH) was compared natively with GOLDTL: same slot search, texture binding (d3_LoadTexture and d3_LoadTextureSurface for blobs, d3_AcquireCachedShadowTexture otherwise), the same transform and tolerance calls, then d3_RenderObjectShadowMap and d3_SubmitShadowDecal; it also returns 0 (0x0045c9a9). Differences: GOLD tests bit 2 of +0x211 instead of bit 0 of +0x215, keeps the four slots at model data +0x754 with stride 0x80 (GOLDTL +0x1384, stride 0x9c), skips the node when the face count at (0x00633448)->+0x1ec->+0x100 has reached 2 * cells - 2 (cells at 0x00633dc4, test at 0x0045c679), and after a successful decal submit sets bit 2 of (0x00633448)+0x210 (0x0045c99f). The listed GOLD size of 976 bytes includes a separate 48 byte routine at 0x0045c9b0 that adds a flagged object to the light list at 0x00fb91e0.",
-    "GOLD d3_UpdateObjectShadowMaps calls it for each of the lights listed at 0x00fb91e0 when bit 2 of the object byte +0x211 is set."
+    "GOLD d3_UpdateObjectShadowMaps calls it for each of the lights listed at 0x00fb91e0 when bit 2 of the object byte +0x211 is set.",
+    "GOLD submits the decal (d3_SubmitShadowDecal) on every update that reaches the change test, also when the shadow map is not re-rendered: the unchanged branches jump to the submit at 0x0045c986 (0x0045c8e3, 0x0045c8ee, 0x0045c956, 0x0045c960). GOLDTL submits only after a re-render. A zero largest cell LOD skips the submit in both."
   ]
 }

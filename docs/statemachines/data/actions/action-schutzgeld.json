@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Record flag 4 (+0x78). The init and run handlers do nothing while it is set, except for the -1 / -2 cleanup."
+      "doc": "Record flag 4 (+0x78): the record is held back. The init and run handlers do nothing while it is set, except for the -1 / -2 cleanup."
     },
     {
       "name": "cmd_done",
@@ -579,7 +579,7 @@
     "The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.",
     "With answer 1 from the dialog, both he_RunSchutzgeldDialog (line 90) and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and simply subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog.c:97-99 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.",
     "If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.",
-    "The meaning of record flags 2 and 4 (+0x78) is not visible in these functions.",
+    "Record flag 4 (+0x78) means the record is held back, so the handlers skip it. The meaning of flag 2 is not settled.",
     "he_InitSchutzgeld carries only a GOLDDETL ADDRESS annotation in its file; functions.tsv lists GOLD 0x0054b3c0, GOLDTL 0x00553420 and GOLDDETL 0x005397d0, all RELOC. he_RunSchutzgeld has no GOLD entry."
   ]
 }

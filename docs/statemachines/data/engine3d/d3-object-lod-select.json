@@ -61,7 +61,7 @@
       "init": 0,
       "min": 0,
       "max": 3,
-      "doc": "Two flag bits: 0 automatic, 1 to 3 force LOD 0 to 2 (GOLDTL bits 2-3 of +0x215, GOLD bits 4-5 of +0x213)."
+      "doc": "Two flag bits: 0 automatic, 1 to 3 force LOD 0 to 2 (GOLDTL mask 0xc of +0x217 at 0x00438317, GOLD mask 0x30 of +0x213)."
     },
     {
       "name": "has_camera",

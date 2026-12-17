@@ -326,8 +326,5 @@
     "The press point (0x6b5ca4, 0x6b5ca8) is shared with the right and middle button detectors, so pressing another button moves the reference point.",
     "The function does nothing while io_InputSuspended (0x6b5c90) is set.",
     "A release of the right button after a right drag also clears the left held and left drag fields (0x411d97)."
-  ],
-  "findings": [
-    "The Gold branch of the C (REBREW_GOLD, io_UpdateMouseClickState.c:107) clears the press time (0x6310c8) unconditionally after the left button block. Gold native 0x00410ac0 has no such store (0x00410c0a falls through to the right button code), so the press timer survives between calls as modelled here. The GoldTL branch of the C matches native."
   ]
 }

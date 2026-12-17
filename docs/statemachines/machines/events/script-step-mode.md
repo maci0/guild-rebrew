@@ -12,7 +12,7 @@ Each script has a step mode at +0xc84 that sets its pace. Normal (0) runs one st
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `script +0xc84` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Script step mode](../../svg/events/script-step-mode.svg)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
 | Single step | `1` | normal | Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
-| Multi step | `2` | normal | A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the script is running and not waiting. |  |
+| Multi step | `2` | normal | A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:43-46). |  |
 
 ## Transitions
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `has_exit_def` | input | bool | 0 |  | The script defines an exit function that has not run yet. |
 | `mode` | output | int | 0 | 0 = normal, 1 = single step, 2 = multi step | Pace of the script, stored at script +0xc84. |
 | `commands_wait` | output | bool | 0 |  | Action commands park the script until the action is done. |
-| `loops_in_step` | output | bool | 0 |  | evt_RunGfxScript repeats the statement loop within one step. |
+| `loops_in_step` | output | bool | 0 |  | evt_RunGfxScript repeats the statement loop within one step, without testing the wait field between passes. |
 
 ## Sources
 

@@ -23,6 +23,14 @@
       "va": "0x00439490",
       "status": "RELOC",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/GOLD.d3_Init.c",
+      "function": "d3_Init",
+      "module": "GOLD",
+      "va": "0x0043bc20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
     }
   ],
   "variables": [
@@ -82,7 +90,7 @@
         "d3_InitRenderVertexBuffer"
       ],
       "doc": "The 0x58 byte config is copied and the window rectangle clamped to the screen, the object, model and animation lists are reset to their sentinels, light buffers for 0x200 lights (at most 8 active) and textures are created, default render states applied and fog switched on. After the flag is set the viewport and field of view are computed and all 64 scene context slots are zeroed.",
-      "src": "d3_Init.c:130"
+      "src": "d3_Init.c:131"
     },
     {
       "from": "up",
@@ -92,7 +100,7 @@
         "ret = 1"
       ],
       "doc": "The function has no guard against a second call; it would reset every list and context again.",
-      "src": "d3_Init.c:67"
+      "src": "d3_Init.c:68"
     },
     {
       "from": "up",
@@ -100,9 +108,21 @@
       "event": "shutdown",
       "calls": [
         "d3_SelectSceneContext",
-        "d3_DisposeObject"
+        "d3_DisposeObject",
+        "d3_FreeMeshObject",
+        "d3_ReleaseRenderDeviceContext",
+        "d3_FreeSkyDome",
+        "m_FreeTracked",
+        "d3_ReleaseRenderVertexBuffer",
+        "d3_ReleaseAGFMesh",
+        "d3_ReleaseAnim",
+        "m_pool_free_all",
+        "d3_DestroySkySystem",
+        "d3s_ReleaseCache",
+        "d3_ReleaseAllRenderTextures",
+        "d3_ResetLightBuffers"
       ],
-      "doc": "The flag is cleared first, then every used scene context is selected in turn and its objects are disposed.",
+      "doc": "The flag is cleared first. Every other used scene context is selected in turn and its objects, mesh objects, floor, sky and +0x3c8 block are freed; then the original context is selected again and treated the same way, the render vertex buffer is released, every cached model (through its release callback) and animation is freed, the render node pool, sky system, texture cache, render textures and light buffers are released.",
       "src": "d3_Shutdown.c:183"
     },
     {
@@ -114,8 +134,8 @@
     }
   ],
   "notes": [
-    "Only the head of d3_Shutdown (lines 170-190) was read for this machine; the rest of its teardown is not described here.",
-    "GOLD reads the flag under the name d3_GoldInitialized (d3_RenderDefaultFrame.c:15). No GOLD address is recorded for d3_Init.",
-    "GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start, although the function table binds it to d2_RunCharacterDebugDialog. main_InitGraphicsAndUi calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object."
+    "d3_Shutdown (GOLDTL, d3_Shutdown.c:174-241) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.",
+    "GOLD reads the flag under the name d3_GoldInitialized (d3_RenderDefaultFrame.c:15).",
+    "GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is GOLD.d3_Init.c (SIZE_MISMATCH). main_InitGraphicsAndUi calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (GOLD.d3_Init.c:128-131, :216)."
   ]
 }

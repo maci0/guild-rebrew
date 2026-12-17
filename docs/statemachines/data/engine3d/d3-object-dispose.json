@@ -66,7 +66,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 2 of the flag byte at +0x214 (GOLD +0x210)."
+      "doc": "Mask 0x2 of the flag byte at +0x214 (GOLD +0x210): the object is linked into a scene list."
     },
     {
       "name": "has_child",
@@ -80,7 +80,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "naechstes pointer is nonzero and the sibling's flag bit 1 is clear."
+      "doc": "naechstes pointer is nonzero and mask 0x1 of the sibling's flag byte (+0x214, GOLD +0x210) is clear."
     }
   ],
   "events": [
@@ -110,7 +110,7 @@
     {
       "id": "callbacks-run",
       "label": "Own dispose callback run",
-      "doc": "The first pointer of the +0x1ec block is called if set, the +0x1d4 block is freed and a scene kind of 1 is replaced by the stored art value."
+      "doc": "The first pointer of the +0x1ec block is called if set, the +0x1d4 block is freed and a scene kind of 1 is replaced by the stored art value unless that value is d3_OBJECT_HIDDEN."
     },
     {
       "id": "detached",
@@ -187,7 +187,7 @@
         "d3_CleanupObjectAuxSlots",
         "m_FreeTracked"
       ],
-      "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching 0xc0. zusatz_flag bit 1 cleans the object's own aux slots. The +0x1e8 block is freed.",
+      "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",
       "src": "d3_DisposeObject.c:159"
     },
     {

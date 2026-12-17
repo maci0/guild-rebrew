@@ -10,9 +10,9 @@ Bit 0 of the floor's renderFlags says that the floor's chunk geometry must be re
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 4 (Micro) | 2 | 4 | `floor->renderFlags & 1 (GOLD floor+0x1c70)` |
+| flags | 4 (Micro) | 2 | 5 | `floor->renderFlags & 1 (GOLD floor+0x1c70)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Floor geometry dirty bit](../../svg/engine3d/d3-floor-geometry-dirty.svg)
 
@@ -24,6 +24,7 @@ stateDiagram-v2
     [*] --> s0
     any_state --> s1: invalidate-chunks
     any_state --> s1: geometry-changed
+    s1 --> s1: render [!can_draw]
     s1 --> s0: render
     s0 --> s0: render
 ```
@@ -41,8 +42,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | invalidate-chunks |  | Rebuild pending | Sets the bit and the previous LOD step of all 64 chunks to 0xff (TL floor+0x28f, GOLD floor+0x13f). | `lod_reset = 1` |  | `d3_InvalidateFloorChunks.c:30` |
 | 1 | any state | geometry-changed |  | Rebuild pending | The floor data changed, so the bit is set and the chunk LOD steps are kept. | `lod_reset = 0` |  | `d3_IsFloorBlockUniform.c:155` |
-| 2 | Rebuild pending | render |  | Geometry current | GOLD: the draw rebuilds every chunk's LOD geometry and clears the bit at the end of the pass. | `lod_reset = 0` | `d3_UpdateFloorChunkLods` | `0x00445f79` |
-| 3 | Geometry current | render |  | Geometry current | GOLD: the chunk rebuild is skipped. |  |  | `0x00443d2b` |
+| 2 | Rebuild pending | render | `!can_draw` | Rebuild pending | GOLD: without floor textures (byte 0x633450) or without an active camera the draw returns at once and the bit stays set. |  |  | `0x004439f0` |
+| 3 | Rebuild pending | render |  | Geometry current | GOLD: the draw rebuilds every chunk's LOD geometry and clears the bit at the end of the pass. | `lod_reset = 0` | `d3_UpdateFloorChunkLods` | `0x00445f79` |
+| 4 | Geometry current | render |  | Geometry current | GOLD: the chunk rebuild is skipped. |  |  | `0x00443d2b` |
 
 ## Events
 
@@ -56,6 +58,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
+| `can_draw` | input | bool | 1 |  | GOLD d3_RenderFloor gate: the floor texture byte at 0x633450 is set and an active camera exists (0x004439e9-0x004439fd). |
 | `lod_reset` | output | bool | 0 |  | The last invalidation also set every chunk's previous LOD step to 0xff (d3_InvalidateFloorChunks only). |
 
 ## Sources

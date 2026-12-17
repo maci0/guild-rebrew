@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 476" width="725" height="476" role="img" aria-labelledby="t d" data-machine="d3-gold-scene-lighting-update" data-body="0 74 725 402">
-<title id="t">Scene relight request (GOLD)</title><desc id="d">GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every case.</desc>
+<title id="t">Scene relight request (GOLD)</title><desc id="d">GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every mode when a floor is loaded.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

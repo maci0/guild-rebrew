@@ -66,7 +66,7 @@
       "init": 100,
       "min": 0,
       "max": 100000,
-      "doc": "Game field +0xac: the ante each seat pays, set to budget / (7 + rand(3))."
+      "doc": "Game field +0xac: the ante and bet unit each seat pays. gm_InitCardGame sets it and the limit +0xa4 to budget / (7 + rand(3)); in a round that the player opens (+0xb0 = 0) d2_RunCardGameDialog replaces it with the amount the player picks."
     },
     {
       "name": "winner",
@@ -203,11 +203,13 @@
       ],
       "calls": [
         "gm_SumQueryEntryValues",
+        "gm_AmountToUnits",
         "gm_ConvertUnitsToAmount",
+        "gm_RandomMod",
         "gm_FindHeadIconIndex",
         "gm_ResetCardGameRound"
       ],
-      "doc": "The budget is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled.",
+      "doc": "The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first.",
       "src": "gm_InitCardGame.c:141"
     },
     {
@@ -291,7 +293,7 @@
         "step = 0",
         "pot = 0"
       ],
-      "doc": "Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat is rolled again.",
+      "doc": "Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat (+0xb0, 0 to 2; 0 means the player opens and sets the stake) is rolled again.",
       "src": "gm_ResetCardGameRound.c:37"
     },
     {

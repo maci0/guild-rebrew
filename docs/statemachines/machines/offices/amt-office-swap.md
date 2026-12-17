@@ -98,4 +98,4 @@ stateDiagram-v2
 - amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.
 - The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.
 - The server body amt_SwapOfficeHolders (aemter.c:1275) does the same without the notification.
-- The calling dialog is named d2_RunGegenspionageDialog in the sources. Why a counter espionage dialog swaps offices was not followed in the ui slice.
+- The calling dialog d2_RunGegenspionageDialog (GOLDTL 0x005d7640) is the privilege "change seats": it loads the form privillegien\sessel_vertauschen (0x005d7778), so the source name is misleading (see ui-d2-gegenspionage-dialog).

@@ -146,7 +146,7 @@
     {
       "id": "ui-d2-combat-turn-frame",
       "label": "Combat turn frame update",
-      "doc": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.",
+      "doc": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off.",
       "machine": "ui-d2-combat-turn-frame"
     },
     {

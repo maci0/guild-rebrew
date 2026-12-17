@@ -2,9 +2,9 @@
 
 Generated from [`data/actions/he-start-action0x90.json`](../../data/actions/he-start-action0x90.json). Do not edit.
 
-[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x90 building aura pulses](action-0x90-building-aura.md)
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x90 fog of horror pulses](action-0x90-building-aura.md)
 
-Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
+Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-action0x90)
 
@@ -71,4 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - Create handler registered for action kind 0x90; the per-step handler is he_RunAction0x90, which owns the states after this decision.
-- Kind 0x91 is registered with he_StartNecromancerFog and he_UpdateNecromancerFog, which suggests 0x90 is the necromancer fog cast; the name is not confirmed in this file.
+- Kind 0x90 is the cemetery's fog of horror (ordered in ui-d2-friedhof-fog-dialog with target +0x58, radius +0x5c and intensity +0x60); kind 0x91 is registered with he_StartNecromancerFog and he_UpdateNecromancerFog.

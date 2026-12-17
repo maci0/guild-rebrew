@@ -36,13 +36,13 @@
     {
       "id": "dead",
       "label": "Waiting to respawn",
-      "value": "+0x51 bit 0 = 0",
+      "value": "+0x51 mask 1 clear",
       "doc": "The particle burned out in an earlier call and is not drawn in this frame."
     },
     {
       "id": "alive",
       "label": "Glowing",
-      "value": "+0x51 bit 0 = 1",
+      "value": "+0x51 mask 1 set",
       "doc": "The particle is visible and moving while its brightness decays."
     }
   ],
@@ -51,7 +51,7 @@
       "from": "dead",
       "to": "alive",
       "event": "update",
-      "doc": "A burned out particle is given a new random start so the effect never thins out.",
+      "doc": "A burned out particle is given a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; a brightness of 0 makes it die again on the next one.",
       "src": "d3_UpdateParticleEmitter.c:60"
     },
     {

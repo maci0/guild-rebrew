@@ -76,7 +76,7 @@
     {
       "id": "set",
       "label": "Essence stored",
-      "doc": "One essence byte of the laboratory was replaced. Essence 0 shortens research, essence 1 scales the recipe bonus and essence 2 limits the number of recipes and speeds research; the role of essence 3 was not found in the files read."
+      "doc": "One essence byte of the laboratory was replaced. Essence 0 shortens research, essence 1 scales the recipe bonus and essence 2 limits the number of recipes and speeds research, and essence 3 caps what the Domizil skill dialog adds per purchase. All four add to the workshop output score."
     },
     {
       "id": "bad",
@@ -137,7 +137,7 @@
         "written = 11",
         "ret = 1"
       ],
-      "doc": "Essence 3 is set. Its use was not found in the files read.",
+      "doc": "Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square.",
       "src": "alchemistry_logic.c:627"
     },
     {
@@ -151,8 +151,8 @@
     }
   ],
   "notes": [
-    "ahm_RequestApplyColorComponent clamps the fraction to 0.0..1.0 before sending.",
-    "Readers divide the byte by 252 (ahm_GetRecipeQuality, 1/252 = 0.003968254).",
+    "ahm_RequestApplyColorComponent returns -1 without sending when ahm_CheckFlag fails for the object; otherwise it clamps the fraction to 0.0..1.0 and sends the command.",
+    "Readers divide the byte by 252 (ahm_GetEssenceValue at 0x004ec8a0, 1/252 = 0.003968254).",
     "The code calls these values colour components; the load and score code calls them essences."
   ]
 }

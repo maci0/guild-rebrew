@@ -4,7 +4,7 @@ Generated from [`data/game-rules/entity-defect-flags.json`](../../data/game-rule
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-Four bit fields in the dword at +0x2c of a person hold the levels of four illnesses (modes 2 to 5: Dysentery, Pneumonia, Cough, Hair Loss). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties. A cure clears one field, and the aging update halves every level.
+Four bit fields in the dword at +0x2c of a person hold the levels of four illnesses (modes 2 to 5: Dysentery, Pneumonia, Cough, Hair Loss). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes level times the mode's health factor off health (15 for mode 2, 20 for mode 3, 10 for mode 4, 0 for mode 5, so Hair Loss costs no health). gm_GetEntitySkill reads the levels as skill penalties. A cure clears one field, and the aging update halves every level.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/entity-defect-flags)
 
@@ -12,7 +12,7 @@ Four bit fields in the dword at +0x2c of a person hold the levels of four illnes
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 3 | 13 | `ENTITY_RECORD dword +0x2c: bits 4..7 mode 2 Dysentery, bits 8..11 mode 3 Pneumonia, bits 12..13 mode 4 Cough, bits 14..16 mode 5 Hair Loss` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Entity defect levels](../../svg/game-rules/entity-defect-flags.svg)
 
@@ -76,8 +76,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `defects` | internal | int | 0 | 0..4 | How many of the four fields are nonzero. |
-| `kind_ok` | input | bool | 1 |  | gm_GetKindRecord(mode) returns the record with the maximum level and the health factor. |
-| `level` | input | int | 1 | 0..7 | gm_RandomMod(max level * 0.5), the level rolled for the new defect. |
+| `kind_ok` | input | bool | 1 |  | gm_GetKindRecord(mode) returns the record with the maximum level and the health factor. It fails only for an index of 10 or more, so for modes 2 to 5 it always succeeds and the !kind_ok paths cannot occur. |
+| `level` | input | int | 1 | 0..7 | gm_RandomMod(max level * 0.5), the level rolled for the new defect: 0 to 7 for modes 2 and 3 (max 16), 0 to 1 for mode 4 (max 4), 0 to 3 for mode 5 (max 8). |
 | `ret` | output | int | 0 |  | The mode (2 to 5) that was set, or 0. |
 | `faded` | input | int | 0 | 0..4 | How many of the four fields hold level 1 when the aging update runs; those drop to 0. |
 
@@ -93,6 +93,6 @@ stateDiagram-v2
 ## Notes
 
 - The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (lines 58 to 69).
-- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog.c:233-291, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; client_tables.c:1745). gm_GetEntitySkill uses bits 4..7 and 8..11 with factor 1/30 per level, bits 12..13 with factor 1/6 and bits 20..22 (Forgetfulness) with factor 0.0555 (lines 72 to 88). Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
+- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog.c:233-291, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; client_tables.c:1745). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (lines 69 to 89); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
 - Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit.c:48-67); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog.c:59, 82); gm_ObjCureFirstAffliction (object 0x17e, offer_tables.c:59) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity.c:95-177). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
 - The file lists only GoldTL and GoldDETL addresses; functions.tsv also has Gold 0x005054f0.

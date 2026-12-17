@@ -4,7 +4,7 @@ Generated from [`data/game-rules/gebaeude-visit-room-dispatch.json`](../../data/
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Buildings, goods and the market](map-game-rules-economy.md) / [Gebaeude (building) visit](gebaeude-visit.md)
 
-Inside a building the type id of the current room object selects one of 42 room menus, or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.
+Inside a building the type id of the current room object selects one of 44 room menus (45 room types; 0xe5 and 0xe6 share the church menu), or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gebaeude-visit-room-dispatch)
 
@@ -12,7 +12,7 @@ Inside a building the type id of the current room object selects one of 42 room 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 8 | `*(u16*) room_object` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Room menu dispatcher](../../svg/game-rules/gebaeude-visit-room-dispatch.svg)
 

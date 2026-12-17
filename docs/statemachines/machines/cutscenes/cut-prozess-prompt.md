@@ -12,7 +12,7 @@ Shows the decision dialog that fits the current phase of the trial to the human 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 24 | `action[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Questions to a human in court](../../svg/cutscenes/cut-prozess-prompt.svg)
 

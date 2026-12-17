@@ -211,7 +211,7 @@
     {
       "id": "ch-context-characters-update",
       "label": "Context character update",
-      "doc": "GOLD only. ch_UpdateContextCharacters runs once per frame over the 32 entries of ch_ContextCharacters.",
+      "doc": "ch_UpdateContextCharacters (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters.",
       "machine": "ch-context-characters-update"
     },
     {
@@ -229,7 +229,7 @@
     {
       "id": "ch-held-object-attachment",
       "label": "Held object attachment",
-      "doc": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment name is ob_<OBJECT NAME> in upper case; the current name is held at +0x64 of the character.",
+      "doc": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear.",
       "machine": "ch-held-object-attachment"
     },
     {

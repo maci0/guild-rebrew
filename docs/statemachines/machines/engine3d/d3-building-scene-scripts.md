@@ -12,7 +12,7 @@ Inside a building every visible character can run one location script that anima
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character work animation scripts in buildings](../../svg/engine3d/d3-building-scene-scripts.svg)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `wants_script` | input | bool | 1 |  | A job name was chosen for the character and it should be animated now. |
 | `file_exists` | input | bool | 1 |  | The script file locations\<scene>\<job><k>_<scene>.esc or its variant 0 exists and loads. |
-| `must_stop` | input | bool | 0 |  | The character works in this building and either is no employee type (byte +0x180 is 0), the closing hour of the season has passed, or a type 4 action with pending work waits. |
+| `must_stop` | input | bool | 0 |  | The character works in this building and either has character type byte +0x180 = 0 (the same type that gets meister, faulenzen or pause at line 147), the closing hour of the season has passed, or a type 4 action with pending work waits. |
 | `is_job_script` | input | bool | 1 |  | The running script name contains one of the he_ActionJobNames entries. |
 | `started` | output | int | 0 |  | Scripts started. |
 
@@ -78,8 +78,9 @@ stateDiagram-v2
 
 ## Notes
 
-- Job name selection (lines 88 to 166): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and bit 0 of +0x1b4 always gets faulenzen.
+- Job name selection (lines 88 to 166): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and mask 1 of +0x1b4 gets faulenzen whenever it has no script yet (lines 162 to 166).
 - The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (lines 198 to 208). The script path root is x:\engine\gfx\scripts\.
+- The free variant scan (lines 178 to 197) stops at the first other character whose script name has a non-digit after the job name, so later characters are not checked; a digit 8 or 9 is written past the 8 entry flag array; with all 8 variants taken k is 8. A missing variant file falls back to variant 0 even when that spot is in use.
 - Every 500 game ticks the function also notifies the scene hook with code 6 (lines 73 to 80).
 - A stored script id whose script no longer exists is neither restarted nor cleared by this function (lines 169 to 172).
 - GOLD 0x0052b530 and GOLDDETL 0x005195e0 are RELOC twins.

@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-16 machines, 76 states, 238 transitions. 81 of 81 source files ruled on.
+16 machines, 76 states, 239 transitions. 81 of 81 source files ruled on.
 
 ## Hierarchy
 
@@ -44,4 +44,4 @@ Generated. Do not edit.
 | [Graveyard section activation](graveyard-section-flags.md) | flags | 4 | 4 | 12 | source | A graveyard record has four section active bytes (+0x18 to +0x1b) for plot types 0 to 3. gv_ActivateSection opens sections 1 to 3. A plot command is only accepted when gv_CheckSlotActive finds the section of its plot type allocated and active. |
 | [Graveyard upkeep command throttle](graveyard-command-batch.md) | fsm | 4 | 2 | 5 | native | The upkeep pass counts the commands it sends. Before handling a plot with 0x40 or more commands outstanding it waits until the last sent command has been executed, pumping the command queue itself, and then starts counting again. |
 | [Hire alchemist command (ahm_ExAllocAlchemist)](alchemy-alloc-alchemist.md) | sequence | 3 | 7 | 11 | source | ahm_ExAllocAlchemist executes the hire command for an alchemist. It checks the target laboratory, takes a character table entry, fills in a new character, resets the laboratory record and gives the laboratory the alchemist's first recipe. The result is the new character's index, or 0xffff on failure. |
-| [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md) | sequence | 4 | 3 | 5 | source | d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends. |
+| [Kerkerplan (dungeon plan) hotspot loop](kerkerplan-hotspot-loop.md) | sequence | 4 | 3 | 6 | source | d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends. |

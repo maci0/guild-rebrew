@@ -12,7 +12,7 @@ d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. H
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Right button camera drag](../../svg/engine3d/d3-camera-mouse-drag.svg)
 
@@ -54,8 +54,8 @@ stateDiagram-v2
 | 4 | Turning the camera | frame | `right_drag && !left` | Dragging the map | The left button was released while the right one is still held: back to sliding the map. |  |  | `0x0052c211` |
 | 5 | Dragging the map | frame | `!right_drag` | No drag | The right button was released. The mouse limits are restored and the cursor is put back where the drag began. | `cursor_bypass = 1`<br>`ret = 0`<br>returns `0` | `io_SetMouseCursorPos` | `0x0052c2bd` |
 | 6 | Turning the camera | frame | `!right_drag` | No drag | Releasing the right button ends the turn drag as well; the orbit flag is cleared at 0x0052c2de. | `cursor_bypass = 1`<br>`ret = 0`<br>returns `0` | `io_SetMouseCursorPos` | `0x0052c2bd` |
-| 7 | No drag | frame |  | No drag | No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player. | `ret = 1` | `d3_SetCameraHeightFraction` | `0x0052c55f` |
-| 8 | Dragging the map | frame |  | Dragging the map | The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. The moved flag (0x00774760) is raised at 0x0052c976. | `ret = 1` | `D3DXMatrixTranspose` `d3_WrapYawDelta` `CompareVector3WithinTolerance` `d3_SetNodePosition` `gm_GetEntityTableEntry` | `0x0052c8b3` |
+| 7 | No drag | frame |  | No drag | No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player. The return value is the sticky moved flag adjusted by the wheel counts. |  | `d3_SetCameraHeightFraction` | `0x0052c55f` |
+| 8 | Dragging the map | frame |  | Dragging the map | The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch during the slide (0x0052c4e9 onward, C lines 246 to 267). The moved flag (0x00774760) is raised at 0x0052c976. | `ret = 1` | `d3_SetCameraHeightFraction` `D3DXMatrixTranspose` `d3_WrapYawDelta` `CompareVector3WithinTolerance` `d3_SetNodePosition` `gm_GetEntityTableEntry` | `0x0052c8b3` |
 | 9 | Turning the camera | frame |  | Turning the camera | The turn drag continues: the yaw follows the horizontal mouse offset from the anchor (0.0035 radian per pixel), height and pitch fractions follow the vertical offset plus 5 per wheel notch (0.0015 per pixel). The new transform is applied and stored in the local player's record when it differs from the current one. | `ret = 1` | `CompareVector3WithinTolerance` `d3_SetNodePosition` `d3_SetObjectRotation` `gm_GetEntityTableEntry` | `0x0052c44a` |
 
 ## Events
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `right_drag` | input | bool | 0 |  | io_MiddleButtonHeld (0x14ce8e8), the right button drag latch. |
 | `left` | input | bool | 0 |  | io_LeftButtonHeld. |
 | `cursor_bypass` | output | bool | 1 |  | CursorOsBypass: 0 while the game holds the cursor for the drag. |
-| `ret` | output | int | 0 |  | Return value: nonzero when the camera moved, the wheel turned or a turn drag is active. |
+| `ret` | output | int | 0 |  | Return value: moved flag - wheel up + wheel down + orbit flag. The moved flag 0x00774760 is set by every pan frame and nothing clears it, so after the first pan it stays 1 for the rest of the session. d3_UpdateCameraController ignores the value. |
 
 ## Sources
 

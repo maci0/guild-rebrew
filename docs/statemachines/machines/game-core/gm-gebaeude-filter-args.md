@@ -12,7 +12,7 @@ gm_StartFilteredEntitySearch reads arg_count tagged arguments. Each tag selects 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 9 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building filter tag dispatcher](../../svg/game-core/gm-gebaeude-filter-args.svg)
 
@@ -110,3 +110,4 @@ stateDiagram-v2
 ## Notes
 
 - Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2.
+- When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2843).

@@ -5,7 +5,7 @@
   "parent": "script-slot-lifecycle",
   "subsystem": "events",
   "kind": "dispatcher",
-  "summary": "evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; numbers become integers, other tokens stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.",
+  "summary": "evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; tokens whose first character is a digit become integers through atoi, all others (also a leading minus sign) stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c",
@@ -122,7 +122,7 @@
     {
       "id": "failed",
       "label": "Not started",
-      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found.",
+      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:37) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free).",
       "kind": "final"
     },
     {

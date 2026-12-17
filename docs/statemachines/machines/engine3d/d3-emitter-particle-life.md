@@ -12,7 +12,7 @@ One particle slot (0x54 bytes) of a directed or drift emitter. A dead slot is sp
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 8 | `particle+0x51 bit 0x01` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Emitter particle life phases](../../svg/engine3d/d3-emitter-particle-life.svg)
 
@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_spawn` | input | bool | 1 |  | spawned_count < spawn_limit, and when bit 0x80 of +0xd4 is set also the trigger bit 0x02 of +0xd5. |
-| `prewarm` | input | bool | 0 |  | Bits 0x60 of +0xd4. The particle is born with a random age and radius. |
+| `can_spawn` | input | bool | 1 |  | Fewer than spawn_limit slots were spawned so far in this update (spawned_count is a local counter reset on every call; spawn_limit is the slot count, or count * capacity fraction when mask 0x80 of +0xd4 is set). With mask 0x80 the trigger mask 0x02 of +0xd5 must also be set; the update clears that trigger at its end, so it releases one burst. |
+| `prewarm` | input | bool | 0 |  | Mask 0x60 of +0xd4. The particle is born with a random age and radius. The update clears mask 0x20 at its end, so that part prewarms one update only; mask 0x40 stays. |
 | `age` | input | int | 0 | 0.. | tick minus birthTick. |
 | `fade_in_end` | input | int | 100 | 1.. | fadeInEndAge (+0xc4). |
 | `fade_out_start` | input | int | 300 | 1.. | fadeOutStartAge (+0xc8). |

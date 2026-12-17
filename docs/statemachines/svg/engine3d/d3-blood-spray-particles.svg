@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 575 410" width="575" height="410" role="img" aria-labelledby="t d" data-machine="d3-blood-spray-particles" data-body="0 74 575 336">
-<title id="t">Blood spray burst</title><desc id="d">Callback of the blood spray effect shown when a character is hit. Bit 0 of the emitter field f_20 is a burst request and the remaining bits hold half the particle capacity. Drops fall under gravity and die below the ground; a requested burst reseeds up to half the slots; the effect ends when no burst is pending and every drop is dead.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 410" width="457" height="410" role="img" aria-labelledby="t d" data-machine="d3-blood-spray-particles" data-body="0 74 457 336">
+<title id="t">Blood spray burst</title><desc id="d">Callback of the blood spray effect (&quot;Blut&quot;, 200 particle slots) that d3_SpawnBlutEffect creates when a character is shot, killed or collapses in a cutscene. d3_SpawnBlutEffect sets the emitter field f_20 to burst size * 2 | 1: mask 1 is the burst request and the remaining bits are the burst size (callers pass 0x40). Drops fall under gravity and die below y -10; the requested burst seeds the free slots among the first burst-size slots; the effect ends when no burst is pending and every drop is dead.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,48 +25,42 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="575" height="410" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · engine3d · 2 states · 4 transitions</text>
+<rect class="fa-bg" width="457" height="410" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · engine3d · 2 states · 3 transitions</text>
 <text class="fa-title" x="24" y="53">Blood spray burst</text>
-<line class="fa-rule" x1="24" y1="66" x2="271.5" y2="66"/><line class="fa-rule" x1="303.5" y1="66" x2="551" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="287.5" cy="66.0" r="7"/><circle cx="287.5" cy="66.0" r="2.4"/><line x1="294.5" y1="66.0" x2="297.5" y2="66.0"/><line x1="292.4" y1="70.9" x2="294.6" y2="73.1"/><line x1="287.5" y1="73.0" x2="287.5" y2="76.0"/><line x1="282.6" y1="70.9" x2="280.4" y2="73.1"/><line x1="280.5" y1="66.0" x2="277.5" y2="66.0"/><line x1="282.6" y1="61.1" x2="280.4" y2="58.9"/><line x1="287.5" y1="59.0" x2="287.5" y2="56.0"/><line x1="292.4" y1="61.1" x2="294.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="212.5" y2="66"/><line class="fa-rule" x1="244.5" y1="66" x2="433" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="228.5" cy="66.0" r="7"/><circle cx="228.5" cy="66.0" r="2.4"/><line x1="235.5" y1="66.0" x2="238.5" y2="66.0"/><line x1="233.4" y1="70.9" x2="235.6" y2="73.1"/><line x1="228.5" y1="73.0" x2="228.5" y2="76.0"/><line x1="223.6" y1="70.9" x2="221.4" y2="73.1"/><line x1="221.5" y1="66.0" x2="218.5" y2="66.0"/><line x1="223.6" y1="61.1" x2="221.4" y2="58.9"/><line x1="228.5" y1="59.0" x2="228.5" y2="56.0"/><line x1="233.4" y1="61.1" x2="235.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M474.0,40.0 C474.0,40.0 474.0,62.0 474.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M474.0,40.0 C474.0,40.0 474.0,62.0 474.0,86.0"/>
+<path class="fa-line" d="M356.0,40.0 C356.0,40.0 356.0,62.0 356.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M356.0,40.0 C356.0,40.0 356.0,62.0 356.0,86.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M418.0,104.9 C408.0,104.9 405.0,106.4 405.0,108.0 C405.0,109.6 408.0,111.1 418.0,111.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M418.0,104.9 C408.0,104.9 405.0,106.4 405.0,108.0 C405.0,109.6 408.0,111.1 418.0,111.1"/>
-<rect class="fa-lbg" x="304.0" y="91.0" width="98" height="34" rx="4"/>
-<text class="fa-ev" x="353.0" y="105.0" text-anchor="middle">hit</text>
-<text class="fa-ac" x="353.0" y="119.0" text-anchor="middle">/ request = 1</text>
+<path class="fa-line" d="M356.0,130.0 C356.0,154.0 356.0,177.0 356.0,200.0 C356.0,223.0 356.0,246.0 356.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M356.0,130.0 C356.0,154.0 356.0,177.0 356.0,200.0 C356.0,223.0 356.0,246.0 356.0,268.0"/>
+<rect class="fa-lbg" x="278.0" y="176.0" width="155" height="48" rx="4"/>
+<text class="fa-ev" x="355.5" y="190.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="355.5" y="204.0" text-anchor="middle">[!request &amp;&amp; all_dead]</text>
+<text class="fa-ac" x="355.5" y="218.0" text-anchor="middle">/ ret = 0 …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M474.0,130.0 C474.0,154.0 474.0,177.0 474.0,200.0 C474.0,223.0 474.0,246.0 474.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M474.0,130.0 C474.0,154.0 474.0,177.0 474.0,200.0 C474.0,223.0 474.0,246.0 474.0,268.0"/>
-<rect class="fa-lbg" x="396.0" y="176.0" width="155" height="48" rx="4"/>
-<text class="fa-ev" x="473.5" y="190.0" text-anchor="middle">update</text>
-<text class="fa-gd" x="473.5" y="204.0" text-anchor="middle">[!request &amp;&amp; all_dead]</text>
-<text class="fa-ac" x="473.5" y="218.0" text-anchor="middle">/ ret = 0 …</text>
-</g>
-<g class="fa-edge" data-i="2">
-<path class="fa-line" d="M418.0,98.6 C290.0,98.6 287.0,103.3 287.0,108.0 C287.0,112.7 290.0,117.4 418.0,117.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M418.0,98.6 C290.0,98.6 287.0,103.3 287.0,108.0 C287.0,112.7 290.0,117.4 418.0,117.4"/>
+<path class="fa-line" d="M300.0,103.6 C290.0,103.6 287.0,105.8 287.0,108.0 C287.0,110.2 290.0,112.4 300.0,112.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,103.6 C290.0,103.6 287.0,105.8 287.0,108.0 C287.0,110.2 290.0,112.4 300.0,112.4"/>
 <rect class="fa-lbg" x="129.0" y="84.0" width="155" height="48" rx="4"/>
 <text class="fa-ev" x="206.5" y="98.0" text-anchor="middle">update</text>
 <text class="fa-gd" x="206.5" y="112.0" text-anchor="middle">[request &amp;&amp; many_free]</text>
 <text class="fa-ac" x="206.5" y="126.0" text-anchor="middle">/ request = 0 …</text>
 </g>
-<g class="fa-edge" data-i="3">
-<path class="fa-line" d="M418.0,92.3 C115.0,92.3 112.0,100.1 112.0,108.0 C112.0,115.9 115.0,123.7 418.0,123.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M418.0,92.3 C115.0,92.3 112.0,100.1 112.0,108.0 C112.0,115.9 115.0,123.7 418.0,123.7"/>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M300.0,94.8 C115.0,94.8 112.0,101.4 112.0,108.0 C112.0,114.6 115.0,121.2 300.0,121.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,94.8 C115.0,94.8 112.0,101.4 112.0,108.0 C112.0,114.6 115.0,121.2 300.0,121.2"/>
 <rect class="fa-lbg" x="24.0" y="91.0" width="85" height="34" rx="4"/>
 <text class="fa-ev" x="66.5" y="105.0" text-anchor="middle">update</text>
 <text class="fa-ac" x="66.5" y="119.0" text-anchor="middle">/ ret = 1 …</text>
 </g>
-<circle class="fa-dot" cx="474" cy="32" r="6"/>
+<circle class="fa-dot" cx="356" cy="32" r="6"/>
 <g class="fa-state fa-initial" data-id="spraying">
-<rect x="418" y="86" width="111" height="44" rx="22"/>
-<text x="473.5" y="113" text-anchor="middle">Spraying</text>
+<rect x="300" y="86" width="111" height="44" rx="22"/>
+<text x="355.5" y="113" text-anchor="middle">Spraying</text>
 </g>
 <g class="fa-state fa-final" data-id="finished">
-<rect x="418" y="268" width="111" height="44" rx="22"/>
-<rect class="fa-inner" x="421.5" y="271.5" width="104" height="37" rx="18.5"/>
-<text x="473.5" y="295" text-anchor="middle">Finished</text>
+<rect x="300" y="268" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="303.5" y="271.5" width="104" height="37" rx="18.5"/>
+<text x="355.5" y="295" text-anchor="middle">Finished</text>
 </g>
 </g></svg>

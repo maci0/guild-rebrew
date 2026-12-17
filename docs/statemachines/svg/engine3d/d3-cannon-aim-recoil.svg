@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 548" width="501" height="548" role="img" aria-labelledby="t d" data-machine="d3-cannon-aim-recoil" data-body="0 74 501 474">
-<title id="t">Cannon aiming view recoil</title><desc id="d">In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_UpdateCannonAimCamera rebuilds that view every frame and, after a shot, plays a recoil: the view kicks back for the first four ticks and settles over the rest of 0x54 (84) ticks.</desc>
+<title id="t">Cannon aiming view recoil</title><desc id="d">In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_UpdateCannonAimCamera rebuilds that view every frame and, after a shot, plays a recoil: the cannon model (node +0x98) is pushed back along the horizontal aim direction, rising over the first four ticks and returning over the rest of 0x54 (84) ticks. The camera itself is not shaken, and the aim vectors are frozen while the recoil plays.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

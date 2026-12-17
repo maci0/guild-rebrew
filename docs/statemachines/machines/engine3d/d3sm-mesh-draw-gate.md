@@ -12,7 +12,7 @@ d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3s
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 | `none (control flow)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Software height viewport: mesh and triangle gates](../../svg/engine3d/d3sm-mesh-draw-gate.svg)
 
@@ -69,9 +69,9 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_data` | input | bool | 1 |  | The object has a mesh and a matrix. |
 | `excluded` | input | bool | 0 |  | viewport.flags & (object.flags & 3) is nonzero: the object is excluded from this pass. |
-| `always` | input | bool | 0 |  | Object flag bit 4: draw in an excluded pass anyway. |
+| `always` | input | bool | 0 |  | Object flag mask 4 (byte +0x216): draw in an excluded pass anyway. |
 | `steep` | input | bool | 0 |  | The triangle normal's Y part is below 0.05 in size: a nearly vertical face. |
-| `no_widen` | input | bool | 0 |  | Object flag bit 0x10: steep faces are not widened. |
+| `no_widen` | input | bool | 0 |  | Object flag mask 0x10: steep faces are not widened. |
 | `front` | input | bool | 1 |  | The signed screen area is negative: the triangle faces the viewport. |
 | `on_image` | input | bool | 1 |  | All three corners lie inside 0 to width on both axes. |
 | `drawn` | output | int | 0 | 0.. | Triangles sent to the rasterizer. |

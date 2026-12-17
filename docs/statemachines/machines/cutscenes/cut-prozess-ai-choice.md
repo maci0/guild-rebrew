@@ -12,7 +12,7 @@ Answers the questions of the trial for a computer character. The phase of the tr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 10 | `ev[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Computer decisions in court](../../svg/cutscenes/cut-prozess-ai-choice.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 3 | Is it my decision? | automatic | `phase == 1` | Answer given | The accuser decides by chance whether to pay for torture. | `answer = decision` | `IsRandomSecondChoice` | `cut_HandleProzessEvent.c:32` |
 | 4 | Is it my decision? | automatic | `phase == 2` | Answer given | The accuser picks any instrument. | `answer = decision` | `ai_SelectRandomTorture` | `cut_HandleProzessEvent.c:37` |
 | 5 | Is it my decision? | automatic | `phase == 3` | Answer given | The torturer goes easy if he likes the defendant clearly better than the accuser. Their relation then improves by 35 points. | `answer = decision` | `ai_ShouldSpareTrialTorture` `cm_RequestCopyEntityData` | `cut_HandleProzessEvent.c:42` |
-| 6 | Is it my decision? | automatic | `phase == 4` | Answer given | A judge finds a confessed defendant guilty. Otherwise sympathy and skill of the parties count. | `answer = decision` | `ai_ShouldAcquitTrial` | `cut_HandleProzessEvent.c:57` |
+| 6 | Is it my decision? | automatic | `phase == 4` | Answer given | A judge votes guilty (0) when trial field +0x48 or +0x8 is 1; that these fields mean a confession was not traced. Otherwise the judge's own favour toward defendant and accuser, their skill 4 duel scores against him and the square of the severity (times 0.0025, added to the accuser) decide, with a 0.1 shift for a defendant carrying object 0x22e. | `answer = decision` | `ai_ShouldAcquitTrial` | `cut_HandleProzessEvent.c:57` |
 | 7 | Is it my decision? | automatic | `phase == 5` | Answer given | The judge gives a milder sentence to people he likes and avoids sentences that would have no effect. | `answer = decision` | `ai_ChooseProzessSentence` | `cut_HandleProzessEvent.c:63` |
 | 8 | Is it my decision? | automatic | `phase == 6` | Answer given | The unused question is answered by chance. | `answer = decision` | `gm_RandomMod` | `cut_HandleProzessEvent.c:50` |
 | 9 | Is it my decision? | automatic |  | Answer given | No such phase exists. |  |  | `cut_HandleProzessEvent.c:22` |

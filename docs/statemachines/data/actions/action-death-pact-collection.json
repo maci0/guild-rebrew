@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Collects the death pact debt from the owner when the record comes due. The create handler sets the due time to now + 72 hours. On the first dispatch the owner either pays the amount at +0xac from the treasury of the active town, or up to five related characters listed at owner +0x68 (the owner itself if none is found) take a health delta of -1001. The record is freed in the same call.",
+  "summary": "Collects the death pact debt from the owner when the record comes due. The request comes from the third seance (d2_RunSeanceTreasureDialog, GOLDTL 0x0058e790): the player receives a quarter of his wealth (0.25 at 0x006628bc), held to 160000..800000, and this action collects the same amount 72 hours later. On the first dispatch the owner either pays the amount at +0xac from the treasury of the active town, or his living children (up to five ids at owner +0x68) take a health delta of -1001; without any children he takes it himself. The record is freed in the same call.",
   "stateVar": "*(int*) (action + 0x70)",
   "sources": [
     {
@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "At least one of the five ids at owner +0x68 is not -1 and resolves to a record."
+      "doc": "At least one of the five child ids at owner +0x68 is not -1 and resolves to a record."
     },
     {
       "name": "result",
@@ -170,7 +170,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "doc": "Each resolvable id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001).",
+      "doc": "The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001).",
       "src": "he_RunDeathPactCollection.c:39"
     },
     {
@@ -184,7 +184,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "doc": "No relative found: the owner takes the -1001 delta.",
+      "doc": "The debtor cannot pay and has no living children: he takes the -1001 delta himself.",
       "src": "he_RunDeathPactCollection.c:46"
     },
     {
@@ -229,7 +229,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunDeathPactCollection.c:39",
-      "doc": "Death takes its due from the family: every listed relative of the debtor receives a lethal health loss."
+      "doc": "Death takes its due from the family: every listed child of the debtor receives a lethal health loss."
     },
     {
       "from": "sm2",
@@ -243,13 +243,13 @@
         "he_FreeAction"
       ],
       "src": "he_RunDeathPactCollection.c:46",
-      "doc": "The debtor has no living relatives listed, so the debtor receives the lethal health loss."
+      "doc": "The debtor has no living children listed, so the debtor receives the lethal health loss."
     }
   ],
   "notes": [
     "The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection.c:18-23). No writer of such a value was found in the files read, so those states are not modelled.",
     "On the health penalty path he_FreeAction is called twice (lines 48 and 51). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.",
-    "The code that creates the 0x8e request was not located in this slice part.",
+    "The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.",
     "GOLDDETL 0x0055ffe0 is the same function. No GOLD row exists in the function table."
   ]
 }

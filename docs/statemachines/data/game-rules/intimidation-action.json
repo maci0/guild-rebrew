@@ -117,7 +117,10 @@
       ],
       "returns": "0x60",
       "doc": "The AI victim no longer exists; 0x60 reports a bad target.",
-      "src": "gm_RunIntimidationAction.c:59"
+      "src": "gm_RunIntimidationAction.c:59",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "entry",
@@ -127,20 +130,31 @@
         "ret = 0x10"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestModifyHealth",
         "cm_SendCopyEntityData"
       ],
       "returns": "0x10",
-      "doc": "The AI person pays 2 action points and the intimidation action 0x4b against the victim is sent.",
+      "doc": "The AI person pays 2 action points and the intimidation action 0x4b against the victim is sent. The AI path does not check that the person has 2 points.",
       "src": "gm_RunIntimidationAction.c:74"
     },
     {
       "from": "entry",
       "to": "picker",
       "calls": [
-        "d2_OpenTargetPicker"
+        "io_FormatTextBuffer",
+        "d2_OpenTargetPicker",
+        "d2_ShowIntimidationDialog",
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CheckActionBlocker",
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData",
+        "gm_AddTime",
+        "d2_ShowModalMessageBox",
+        "d2_DestroyForm"
       ],
-      "doc": "A human player is shown the victim picker.",
+      "doc": "A human player (kind 6, and also kind 7 on this machine) is shown the victim picker. Its callback d2_ShowIntimidationDialog shows the form furcht_einfloessen; on confirm (button 2) with at least 2 action points it takes the points, sends action 0x4b and reports text 0x1d63 with the time 24 hours ahead; with fewer points message 0x74 appears and the form stays open.",
       "src": "gm_RunIntimidationAction.c:82"
     },
     {
@@ -152,7 +166,7 @@
         "ret = 1"
       ],
       "returns": "1",
-      "doc": "A victim was chosen and the intimidation dialog ran.",
+      "doc": "A victim was chosen. The return value 1 does not tell whether the player confirmed the intimidation dialog or cancelled it.",
       "src": "gm_RunIntimidationAction.c:83"
     },
     {

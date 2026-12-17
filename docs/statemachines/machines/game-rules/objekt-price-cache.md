@@ -12,7 +12,7 @@ Each object prototype caches its computed base price in price_cache (+0x38). The
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `lpObjektePROT[id].price_cache` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object base price cache](../../svg/game-rules/objekt-price-cache.svg)
 
@@ -71,4 +71,6 @@ stateDiagram-v2
 - Ingredient prices are added at the caller's percentage before caching, so the cached base of a product depends on the percentage of the first query that reached it.
 - No C code clears price_cache; it returns to the file value only when gm_InitGameData reloads the prototypes from A_Obj.dat.
 - The producing building comes from the per-item table built by gm_InitItemBuildingMap (GOLD 0x919f80, GOLDTL g_99e0a0). The GOLD build uses the literal factor 896 * 0.0013888888888888887 where GOLDTL reads g_665be0 * g_665bd8.
+- When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (eval_ObjektPreis2Credits.c:182).
+- Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (eval_ObjektPreis2Credits.c:171).
 - An ingredient id 0xffff only formats an error message into a local buffer that is never shown.

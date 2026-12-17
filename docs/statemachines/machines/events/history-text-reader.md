@@ -12,7 +12,7 @@ Each town has a history text file (historie\text_H_<town>) with dated entries. A
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 15 | `hst_HistoryTextActive` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Town chronicle reader](../../svg/events/history-text-reader.svg)
 
@@ -57,12 +57,12 @@ stateDiagram-v2
 | 1 | Chronicle on | load |  | Chronicle on | The cursor is set to the first entry of the town's file and the four person groups are emptied. | `entries_passed = 0` | `txt_FindTextBank` | `hst_LoadHistoryText.c:57` |
 | 2 | Chronicle off | load |  | Chronicle off | Loading sets the cursor but never switches the chronicle on by itself. | `entries_passed = 0` |  | `hst_LoadHistoryText.c:57` |
 | 3 | Chronicle off | enable |  | Chronicle on | The chronicle is allowed to appear in this game. |  | `hst_SetHistoryScrollModeFlag` | `0x005452de` |
-| 4 | Chronicle on | disable |  | Chronicle off | The chronicle is suppressed for a session started with client mode flag 4. What this flag stands for is not decided here. |  | `hst_SetHistoryScrollModeFlag` | `0x00543905` |
+| 4 | Chronicle on | disable |  | Chronicle off | The chronicle is suppressed for a session started with mask 4 of the client mode byte (test al, 4 at 0x005438f3). What this mask stands for is not decided here. |  | `hst_SetHistoryScrollModeFlag` | `0x00543905` |
 | 5 | Chronicle off | read |  | Chronicle off | Nothing to read: the caller does not open a scroll. | `result = 3`<br>returns `3` |  | `0x004b3740` |
 | 6 | Chronicle on | read | `!date_ok` | Chronicle off | The label at the cursor is not a date. The file is considered broken or finished and the chronicle is switched off. | `result = 4`<br>returns `4` | `hst_ParseDate` | `0x004b37fe` |
 | 7 | Chronicle on | read |  | Compare entry date | A dated entry was found; its year decides what happens. |  | `hst_ParseDate` | `0x004b3768` |
 | 8 | Compare entry date | automatic | `age == 1 && !pass_ok` | Move to next entry | The entry is due, but a placeholder could not be filled (for example no person holds the named Amt, office). The entry is dropped silently. | `result = 5` | `hst_ParseTextPasses` | `0x004b3784` |
-| 9 | Compare entry date | automatic | `age == 1 && text_empty` | Move to next entry | The entry is due but has no text, so it is not shown. Its command line has already run. | `result = 6` |  | `0x004b3793` |
+| 9 | Compare entry date | automatic | `age == 1 && text_empty` | Move to next entry | The entry is due but has no text, so it is not shown. Its command line has already run if the caller asked for command lines (hst_ParseTextPasses runs it before the text is tested). | `result = 6` |  | `0x004b3793` |
 | 10 | Compare entry date | automatic | `age == 1` | Move to next entry | An event of last year is due. Its text is built with real names of town people and, if the caller asks for it, its command line is executed. | `result = 1` | `hst_ParseTextPasses` `hst_ParseCommandline_2nd_Pass` | `0x004b376a` |
 | 11 | Compare entry date | automatic | `age < 1` | Chronicle on | The next entry lies in this year or the future. The cursor stays on it until its time comes. | `result = 2`<br>returns `2` |  | `0x004b378d` |
 | 12 | Compare entry date | automatic |  | Move to next entry | The entry is two or more years old and was missed, so it is skipped. | `result = 0` |  | `0x004b3791` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `load` | hst_LoadHistoryText() | The game loop prepares the chronicle of the active town for a game. |
 | `enable` | hst_SetHistoryScrollModeFlag(1) | WinMain switches the chronicle on in its start-up path. |
-| `disable` | hst_SetHistoryScrollModeFlag(0) | main_RunGameLoop switches the chronicle off when client mode flag 4 is set. |
+| `disable` | hst_SetHistoryScrollModeFlag(0) | main_RunGameLoop switches the chronicle off when mask 4 of the client mode byte (0x7747b0) is set. |
 | `read` | hst_ReadNextChronicleEntry / hst_ReadDueText | A scroll window asks for the next entry that is due. |
 
 ## Variables

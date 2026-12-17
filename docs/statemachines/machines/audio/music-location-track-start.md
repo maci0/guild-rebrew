@@ -97,5 +97,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The meaning of the entity search (2, 4, gm_LocalPlayerSlot, 5, id) is not named in the code. The model calls its result owned.
+- The entity search (2, 4, gm_LocalPlayerSlot, 5, id) asks whether the local player owns a building of the given class (confirmed by the maintainer). The model calls its result owned.
 - Both start paths set tp_msx_CurrentTrack and tp_msx_BackgroundTrack to the started track.

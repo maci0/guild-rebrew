@@ -12,7 +12,7 @@ d3_BeginScenePass opens a Direct3D scene and sets the fog and depth render state
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Direct3D scene pass bracket](../../svg/engine3d/d3-scene-pass.svg)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No scene open | begin |  | Scene open | The device's BeginScene runs, texture stage 0 is cleared and the material is reset to the scene ambient color. Fog enable (render state 0x1c) follows the argument and the fog color (0x22) is set when fog is on. With depth testing on, depth writes (0xe) are enabled unless only ambient is rendered, and state 0x2f is set to 0x10 in the ambient-only case. | `fog_active = fog`<br>`z_mode = depth ? (wbuffer ? 2 : 1) : 0`<br>`lighting_flag = depth` | `d3_SetScaledMaterial` | `d3_BeginScenePass.c:23` |
+| 0 | No scene open | begin |  | Scene open | The device's BeginScene runs, texture stage 0 is cleared and the material is reset to the scene ambient color. Fog enable (render state 0x1c) follows the argument and the fog color (0x22) is set when fog is on. With depth testing on, depth writes (0xe) are enabled unless only ambient is rendered, and state 0x2f is set to 0x10 in the ambient-only case, 0 otherwise; with depth testing off neither state is written. | `fog_active = fog`<br>`z_mode = depth ? (wbuffer ? 2 : 1) : 0`<br>`z_write = depth ? !ambient_only : -1`<br>`lighting_flag = depth` | `d3_SetScaledMaterial` | `d3_BeginScenePass.c:23` |
 | 1 | Scene open | end |  | No scene open | Fog is switched off, texture stage 0 and the vertex and index stream bindings are cleared (vtable slots 0xf4, 0x154, 0x14c) and the device's EndScene runs. | `fog_active = 0` |  | `d3_EndScenePass.c:14` |
 
 ## Events
@@ -56,6 +56,7 @@ stateDiagram-v2
 | `ambient_only` | input | bool | 0 |  | d3_RenderAmbientOnly. |
 | `fog_active` | output | bool | 0 |  | d3_ScenePassFogActive. |
 | `z_mode` | output | int | 0 | 0 = depth test off, 1 = z-buffer, 2 = w-buffer | Value written to render state 7. |
+| `z_write` | output | int | 0 | 0 = depth writes off, 1 = depth writes on, -1 = not set (depth test off) | Value written to render state 0xe; with the depth test off the state is not touched. |
 | `lighting_flag` | output | bool | 0 |  | d3_LightingEnabled, a copy of the third argument. |
 
 ## Sources

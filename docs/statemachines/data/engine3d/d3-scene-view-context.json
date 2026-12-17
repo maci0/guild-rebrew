@@ -103,8 +103,13 @@
       ],
       "calls": [
         "d3_SetCameraHeightFraction",
+        "ch_EnsureCharacterMeshes",
         "ch_SetVisible",
+        "d3_UpdateEntityTextureVariant",
+        "d3_TraverseSceneObjects",
         "d3_SetExteriorLightingDefaults",
+        "d3_UpdateTerrainSeasonTextures",
+        "d3_UpdateSceneDetailLevel",
         "d3_UpdateDaylightPhase",
         "d3_PrecacheAllSceneTextures"
       ],
@@ -129,9 +134,14 @@
       ],
       "calls": [
         "d3_SetInteriorLightingDefaults",
+        "d3_FindSceneObject",
+        "d3_SetSubtreeVisible",
+        "d3_TraverseSceneObjects",
         "ch_CollectContextCharacters",
         "d3_UpdateBuildingSlotVisibility",
-        "ch_SetVisible"
+        "gm_UpdateResidenceOwnerDecor",
+        "ch_SetVisible",
+        "ch_PlaceOnGround"
       ],
       "doc": "A room of the building is shown: interior light, no terrain fog, furniture according to what is installed, and only the people who are in this building.",
       "src": "d3_UpdateBuildingView.c:105"
@@ -147,9 +157,14 @@
       ],
       "calls": [
         "d3_SetExteriorLightingDefaults",
+        "d3_FindSceneObject",
+        "d3_SetSubtreeVisible",
+        "d3_TraverseSceneObjects",
         "ch_CollectContextCharacters",
         "d3_UpdateBuildingSlotVisibility",
-        "ch_SetVisible"
+        "gm_UpdateResidenceOwnerDecor",
+        "ch_SetVisible",
+        "ch_PlaceOnGround"
       ],
       "doc": "The building's own scene is shown with exterior light. Up to 4 (category 1) or 8 employees are made visible; other characters of the scene are hidden.",
       "src": "d3_UpdateBuildingView.c:105"

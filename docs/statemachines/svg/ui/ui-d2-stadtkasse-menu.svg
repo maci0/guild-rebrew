@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 230" width="803" height="230" role="img" aria-labelledby="t d" data-machine="ui-d2-stadtkasse-menu" data-body="0 74 803 156">
-<title id="t">Stadtkasse menu loop</title><desc id="d">Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while byte +0x166 of the local player's entity slot is nonzero and opens the Gildenkasse dialog on a click.</desc>
+<title id="t">Stadtkasse menu loop</title><desc id="d">Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while the local player holds a public office (byte +0x166 of his entity slot nonzero) and opens the Gildenkasse dialog on a click.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

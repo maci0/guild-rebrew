@@ -10,9 +10,9 @@ One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 2 (Feature) | 3 | 3 | `keyframe+0x51 bit 0x01` |
+| fsm | 2 (Feature) | 3 | 3 | `keyframe+0x51 mask 0x01` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Smoke puff activity window](../../svg/engine3d/d3-smoke-particle-window.svg)
 
@@ -32,7 +32,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Inactive |  | initial | The puff is not shown. Active bit (byte +0x51 bit 0) clear: before the start tick or after the window. |  |
+| Inactive |  | initial | The puff is not shown. Active mask 1 of byte +0x51 clear: before the start tick or after the window. |  |
 | Rising |  | normal | The puff is growing denser. level = gain * scale * progress. |  |
 | Decaying |  | normal | The puff is thinning out. level = (1 - (progress - peakProgress) * decay) * scale. |  |
 

@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x20 of byte +0x2d of the animation record: the animation reached its end."
+      "doc": "Mask 0x20 of byte +0x2d of the animation record: the animation reached its end."
     },
     {
       "name": "animating",
@@ -130,7 +130,10 @@
       "actions": [
         "animating = 1"
       ],
-      "doc": "A timed move to a target pose begins. Bit 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced.",
+      "calls": [
+        "d3_CreateObjectAnimation"
+      ],
+      "doc": "A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced.",
       "src": "d3_StartCameraAnimation.c:68"
     },
     {
@@ -139,6 +142,9 @@
       "event": "start-anim",
       "actions": [
         "animating = 1"
+      ],
+      "calls": [
+        "d3_CreateObjectAnimation"
       ],
       "doc": "A new move replaces the one that was playing.",
       "src": "d3_StartCameraAnimation.c:68"
@@ -152,7 +158,11 @@
         "animating = 1",
         "ret = 1"
       ],
-      "doc": "A script starts a camera flight between two waypoints, used for cutscenes and establishing shots.",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3_CreateObjectAnimation"
+      ],
+      "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",
       "src": "0x00414f93"
     },
     {
@@ -214,6 +224,9 @@
       "event": "stop",
       "actions": [
         "animating = 0"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation"
       ],
       "doc": "The animation is cancelled and the player regains control at once.",
       "src": "d3_RemoveCameraAnim.c:14"

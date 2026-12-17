@@ -201,7 +201,8 @@
       "to": "retag-carts",
       "event": "step",
       "calls": [
-        "gm_FindBuildingOwner"
+        "gm_FindBuildingOwner",
+        "gm_FindEntityByOwner"
       ],
       "doc": "The master who ran the building is released from duty when a player dynasty takes over.",
       "src": "spiel.c:3731"
@@ -238,7 +239,7 @@
         "d3_DestroyEntityWimpelNodes",
         "d3_CreateEntityFlagPennant"
       ],
-      "doc": "The model treats state 5 like 6 and 7 through slot_is_dynasty.",
+      "doc": "The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test.",
       "src": "spiel.c:3759"
     }
   ],

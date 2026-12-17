@@ -50,13 +50,13 @@
     {
       "id": "dead",
       "label": "Dead particle",
-      "value": "+0x51 bit 0 = 0",
+      "value": "+0x51 mask 1 clear",
       "doc": "The slot is empty and invisible until the next burst."
     },
     {
       "id": "alive",
       "label": "Flying particle",
-      "value": "+0x51 bit 0 = 1",
+      "value": "+0x51 mask 1 set",
       "doc": "The particle is visible, falls, bounces on the floor height and dims a little every frame."
     }
   ],
@@ -79,7 +79,7 @@
       "actions": [
         "spawn_requested = 0"
       ],
-      "doc": "A burst was requested: the dead particle is relaunched with random direction and speed. The request is consumed once for the whole system at 0x00417305.",
+      "doc": "A burst was requested: the dead particle is relaunched at a random point of a 4 by 3 by 4 box with random velocity, size 1 to 2 and alpha 127 to 254, and is stepped in the same update. The request is consumed once for the whole system at 0x00417305.",
       "src": "0x0041741a"
     },
     {

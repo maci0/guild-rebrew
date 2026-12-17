@@ -74,6 +74,13 @@
       "doc": "A quarter of gm_SumQueryEntryValues(gunner +0x178) covers the cost."
     },
     {
+      "name": "ids_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The gunner and cannon passed to ai_FireCannonVolley are the ones the stored solution was computed for (0x00772848 equals the gunner id, 0x0077284c the building id)."
+    },
+    {
       "name": "ammo_kind",
       "role": "input",
       "type": "int",
@@ -211,6 +218,17 @@
       "event": "compute",
       "doc": "A valid shot is found. Origin, velocity, direction, spread axis, damage, cost, power, ammunition kind and effect index are stored together with the gunner and building ids.",
       "src": "gm_ComputeCannonShot.c:168"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "fire",
+      "guard": "!ids_match",
+      "actions": [
+        "balls = 0"
+      ],
+      "src": "0x004a656b",
+      "doc": "A solution is stored, but for another gunner or another cannon, so ai_FireCannonVolley returns 0 without firing. The stored solution stays."
     },
     {
       "from": "ready",

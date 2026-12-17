@@ -92,7 +92,7 @@
     {
       "id": "init-hersteller",
       "label": "Build maker tables",
-      "doc": "Works out which building is needed at least to make each object. gm_InitObjektHersteller fills gm_ManufacturerPrototypeByType (25 ints, ten fixed entries) and gm_ObjektNr2MinimalHersteller (732 ints): for each object the lowest building prototype index that lists it as a component, default 0x58."
+      "doc": "Works out which building is needed at least to make each object. gm_InitObjektHersteller fills gm_ManufacturerPrototypeByType (25 ints, zeroed, then ten fixed prototype indices) and gm_ObjektNr2MinimalHersteller (732 ints, first 0x58). For each of the first +0x22 component words of every building prototype it computes base = gm_ManufacturerPrototypeByType[object byte +0x21] plus (length of the run of equal-category prototypes starting at base) times (position of the listing prototype in its own run of equal-category prototypes) divided by that run's length, and keeps the smallest value per object. Objects still at 0x58 afterwards get gm_ManufacturerPrototypeByType[object byte +0x21] directly, which is 0 for the 15 classes without a fixed entry."
     },
     {
       "id": "kill-all-spieler",

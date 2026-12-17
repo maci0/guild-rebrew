@@ -100,7 +100,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The lesson says no arrow applies right now, so the arrow element is destroyed.",
-      "src": "d2_UpdateTutorialArrow.c:41"
+      "src": "d2_UpdateTutorialArrow.c:46"
     },
     {
       "from": "*",
@@ -110,7 +110,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The arrow element is destroyed.",
-      "src": "d2_UpdateTutorialArrow.c:140"
+      "src": "d2_UpdateTutorialArrow.c:145"
     },
     {
       "from": "*",
@@ -121,7 +121,7 @@
         "d2_PositionControl"
       ],
       "doc": "The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in.",
-      "src": "d2_UpdateTutorialArrow.c:69"
+      "src": "d2_UpdateTutorialArrow.c:74"
     },
     {
       "from": "*",
@@ -129,7 +129,7 @@
       "event": "tick",
       "guard": "path_changed",
       "doc": "The lesson switched to another path: the arrow restarts its cycle on the new path.",
-      "src": "d2_UpdateTutorialArrow.c:47"
+      "src": "d2_UpdateTutorialArrow.c:52"
     },
     {
       "from": "at-start",
@@ -137,7 +137,7 @@
       "event": "tick",
       "guard": "rest_elapsed",
       "doc": "The rest at the start is over, the glide begins.",
-      "src": "d2_UpdateTutorialArrow.c:92"
+      "src": "d2_UpdateTutorialArrow.c:97"
     },
     {
       "from": "gliding",
@@ -148,7 +148,7 @@
         "d2_PositionControl"
       ],
       "doc": "The glide time is over. The arrow is put exactly on the end point.",
-      "src": "d2_UpdateTutorialArrow.c:113"
+      "src": "d2_UpdateTutorialArrow.c:118"
     },
     {
       "from": "gliding",
@@ -159,7 +159,7 @@
         "d2_PositionControl"
       ],
       "doc": "The arrow is moved to the curve point for the elapsed fraction of the glide time.",
-      "src": "d2_UpdateTutorialArrow.c:101"
+      "src": "d2_UpdateTutorialArrow.c:106"
     },
     {
       "from": "at-target",
@@ -170,7 +170,7 @@
         "d2_PositionControl"
       ],
       "doc": "The rest at the target is over. The arrow jumps back to the start and the cycle repeats.",
-      "src": "d2_UpdateTutorialArrow.c:129"
+      "src": "d2_UpdateTutorialArrow.c:134"
     }
   ],
   "notes": [

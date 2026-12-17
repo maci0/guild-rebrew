@@ -158,14 +158,13 @@
       "event": "segment-end",
       "guard": "hold",
       "actions": [
-        "count--",
-        "cur = count",
+        "cur = count - 1",
         "next = min(cur + 1, count - 1)"
       ],
       "calls": [
         "d3_StepAnimFrame"
       ],
-      "doc": "A one-shot path reached its last point and ends. The record count is decremented, the cursor moves to the new count and the clock to that record's duration minus 1.",
+      "doc": "A one-shot path reached its last point and ends. The cursor moves to the last record (count - 1, the record count itself is not changed) and the clock to that record's duration minus 1.",
       "src": "0x004335c1"
     },
     {

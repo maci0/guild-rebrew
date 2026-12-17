@@ -12,7 +12,7 @@ The game clock is a 14-byte block: round counter, hour, minute, second. Adding t
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 5 | `gm_CurrentYear % 4` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Game clock and season](../../svg/game-core/gm-game-clock.svg)
 
@@ -48,9 +48,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | add |  | Carry time units | Time moves on. Sixty seconds make a minute, sixty minutes an hour, and every 24 hours start the next round, which is also the next year on the calendar. | `minute = minute + (s + second) / 60`<br>`second = (s + second) % 60`<br>`hour = hour + (m + minute) / 60`<br>`minute = (m + minute) % 60`<br>`hour = hour + h`<br>`day = day + (hour >= 24 ? hour / 24 : 0)`<br>`hour = hour >= 24 ? hour % 24 : hour`<br>`borrow = hour < 0 ? (0 - 1 - hour) / 24 + 1 : 0`<br>`day = day - borrow`<br>`hour = hour + borrow * 24`<br>`year = day + 0x578` |  | `sim.c:1174` |
 | 1 | Carry time units | automatic | `day % 4 == 0` | Season 0 (month 1) | The round counter is a multiple of four. |  |  | `spiel.c:254` |
-| 2 | Carry time units | automatic | `day % 4 == 1` | Season 1 (month 4) | It is summer, one round into the cycle of four. |  |  | `spiel.c:254` |
-| 3 | Carry time units | automatic | `day % 4 == 2` | Season 2 (month 7) | It is autumn, two rounds into the cycle of four. |  |  | `spiel.c:254` |
-| 4 | Carry time units | automatic |  | Season 3 (month 10) | Three rounds into the cycle. |  |  | `spiel.c:254` |
+| 2 | Carry time units | automatic | `day % 4 == 1` | Season 1 (month 4) | The round counter is one past a multiple of four, the second quarter of the cycle. |  |  | `spiel.c:254` |
+| 3 | Carry time units | automatic | `day % 4 == 2` | Season 2 (month 7) | The round counter is two past a multiple of four, the third quarter of the cycle. |  |  | `spiel.c:254` |
+| 4 | Carry time units | automatic |  | Season 3 (month 10) | The round counter is three past a multiple of four, the fourth quarter of the cycle. |  |  | `spiel.c:254` |
 
 ## Events
 

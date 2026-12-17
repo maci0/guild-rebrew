@@ -12,7 +12,7 @@ While gm_AllocGebaeude walks the up to 0x40 component words of the building prot
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 3 | 7 | `s.flag (server), room_mode (client)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Component walk room flag](../../svg/game-core/gm-alloc-gebaeude-room-mode.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No room seen | `0` | initial | No room has been met yet, so the building is still a flat container: listed furnishings go straight into the building. |  |
-| Room seen | `1` | normal | At least one room exists. From here on furnishings belong to rooms and are created by gm_AllocRaum, not by this walk. |  |
+| Room seen | `1` | normal | A room component has been listed (created or not). From here on furnishings belong to rooms: gm_AllocRaum creates them for each flagged room, this walk never does. |  |
 | Walk ended |  | final | The component list is used up. The building now has its rooms and loose objects. |  |
 
 ## Transitions
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 3 | No room seen | component |  | No room seen | A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building. | `i++`<br>`objects += auto_create` | `gm_AllocObjekt` | `spiel.c:3190` |
 | 4 | Room seen | component | `comp_end \|\| i >= 0x40` | Walk ended | A zero entry or the 64th entry ends the prototype's component list. |  |  | `spiel.c:3169` |
 | 5 | Room seen | component | `comp_skip` | Room seen | A 0xffff entry is an unused slot in the prototype and is skipped. | `i++` |  | `spiel.c:3172` |
-| 6 | Room seen | component |  | Room seen | A further room is built when flagged. Plain components are passed over here because the room before them already created them. | `i++`<br>`rooms += is_room && auto_create` | `gm_AllocRaum` | `spiel.c:3184` |
+| 6 | Room seen | component |  | Room seen | A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all. | `i++`<br>`rooms += is_room && auto_create` | `gm_AllocRaum` | `spiel.c:3184` |
 
 ## Events
 

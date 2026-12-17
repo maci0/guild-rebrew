@@ -5,13 +5,27 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley bit is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest.",
+  "summary": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley mask 2 is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest. A slot whose release mask 4 is set is freed (id -1) once it has no volley.",
   "sources": [
     {
       "function": "d3_UpdateCannonProjectiles",
       "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
       "module": "GOLDTL",
       "va": "0x004efde0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReleaseLightSlot",
+      "file": "src/Develop/Units/d3/d3_ReleaseLightSlot.c",
+      "module": "GOLDTL",
+      "va": "0x004efd70",
+      "basis": "source"
+    },
+    {
+      "function": "d3_AcquireSlot170",
+      "file": "src/Develop/Units/d3/d3_AcquireSlot170.c",
+      "module": "GOLDTL",
+      "va": "0x004f0960",
       "basis": "source"
     }
   ],
@@ -30,14 +44,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the slot flags: the slot owns a light slot (muzzle flash) that is to be released."
+      "doc": "Mask 4 of the slot flags: release requested. d3_ReleaseLightSlot (a misleading name, RELOC at 0x004efd70) sets this mask and frees the slot (id -1, flags 0) unless one of its balls is in state 2 or 3."
     },
     {
       "name": "as_attacker",
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0 of the slot flags. It is passed to gm_ApplyCannonImpact as the first argument and cleared with the volley bit; its exact meaning is set by the caller that fires."
+      "doc": "Mask 1 of the slot flags. It is passed to gm_ApplyCannonImpact as the first argument and cleared with the volley mask; its exact meaning is set by the caller that fires."
     },
     {
       "name": "volleys",
@@ -51,12 +65,17 @@
     {
       "id": "fire",
       "label": "Volley started",
-      "doc": "Game code not covered by this machine sets bit 1 of the slot flags and puts the ball entries into state 1."
+      "doc": "Game code not covered by this machine sets mask 2 of the slot flags and puts the ball entries into state 1."
     },
     {
       "id": "update",
       "label": "d3_UpdateCannonProjectiles()",
       "doc": "Runs from the game loop. Elapsed game minutes also refill three per slot values toward 1.0, most likely reload progress."
+    },
+    {
+      "id": "acquire",
+      "label": "d3_AcquireSlot170(id)",
+      "doc": "cm_ExDispatchSlotNCt assigns a free slot to a cannon id (or finds the slot already holding it)."
     }
   ],
   "initial": "ready",
@@ -64,15 +83,21 @@
     {
       "id": "ready",
       "label": "No volley",
-      "value": "flags bit 1 = 0",
+      "value": "flags mask 2 clear",
       "doc": "The cannon position is assigned (id is not -1) but nothing is in the air. Only the reload values advance."
     },
     {
       "id": "volley",
       "label": "Volley in flight",
-      "value": "flags bit 1 = 1",
-      "doc": "At least one cannonball of this slot may be flying. Each ball is stepped and drawn until it lands or leaves the map.",
+      "value": "flags mask 2 set",
+      "doc": "At least one cannonball of this slot may be flying. Each ball is stepped and drawn until it lands (state 2) or ends without impact (state 3).",
       "machine": "d3-projectile-flight"
+    },
+    {
+      "id": "unassigned",
+      "label": "Slot free",
+      "value": "id -1",
+      "doc": "The slot belongs to no cannon and is skipped by the update until d3_AcquireSlot170 hands it out again."
     }
   ],
   "transitions": [
@@ -88,6 +113,21 @@
     },
     {
       "from": "volley",
+      "to": "unassigned",
+      "event": "update",
+      "guard": "at_rest >= 3 && light_bit",
+      "actions": [
+        "as_attacker = 0",
+        "volleys++"
+      ],
+      "doc": "The volley is over and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). When all three entries were already idle at the start of the update the call runs twice (lines 104 and 177).",
+      "src": "d3_UpdateCannonProjectiles.c:175",
+      "calls": [
+        "d3_ReleaseLightSlot"
+      ]
+    },
+    {
+      "from": "volley",
       "to": "ready",
       "event": "update",
       "guard": "at_rest >= 3",
@@ -95,10 +135,7 @@
         "as_attacker = 0",
         "volleys++"
       ],
-      "calls": [
-        "d3_ReleaseLightSlot"
-      ],
-      "doc": "All three balls have landed or were never fired, so the volley is over. The flash light of the slot is released when it had one.",
+      "doc": "All three balls have landed or were never fired, so the volley is over and masks 1 and 2 are cleared.",
       "src": "d3_UpdateCannonProjectiles.c:175"
     },
     {
@@ -108,21 +145,24 @@
       "calls": [
         "d3_StepBallisticProjectile",
         "d3_StepProjectileHeun",
+        "d3_CreateSceneModelObject",
+        "d3_SetNodePosition",
+        "d3_DestroyObject",
         "gm_ApplyCannonImpact"
       ],
-      "doc": "Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator.",
+      "doc": "Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator. A ball that lands (state 2) loses its model, goes to gm_ApplyCannonImpact and the slot callback and counts as at rest. A ball that ends in state 3 loses its model and fires the callback with no impact; it counts as at rest only from the next update.",
       "src": "d3_UpdateCannonProjectiles.c:97"
     },
     {
       "from": "ready",
-      "to": "ready",
+      "to": "unassigned",
       "event": "update",
       "guard": "light_bit",
       "calls": [
         "d3_ReleaseLightSlot"
       ],
-      "doc": "No volley is running but the slot still holds a flash light, which is released.",
-      "src": "d3_UpdateCannonProjectiles.c:93"
+      "doc": "No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0).",
+      "src": "src/Develop/Units/d3/d3_ReleaseLightSlot.c:31"
     },
     {
       "from": "ready",
@@ -130,11 +170,23 @@
       "event": "update",
       "doc": "Nothing to do for this slot besides the reload values.",
       "src": "d3_UpdateCannonProjectiles.c:91"
+    },
+    {
+      "from": "unassigned",
+      "to": "ready",
+      "event": "acquire",
+      "calls": [
+        "d3_AcquireSlot170"
+      ],
+      "doc": "A cannon claims the free slot; its id is stored and the flags stay 0.",
+      "src": "src/Develop/Units/d3/d3_AcquireSlot170.c:30"
     }
   ],
   "notes": [
     "Slots with id -1 are unused and skipped (line 83). The function switches to scene context 0 (the town map) for the update and restores the previous context after.",
     "The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (lines 85 to 90). Their reader is not covered by this machine, so the reload reading is an inference.",
-    "GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (lines 123 to 131)."
+    "GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (lines 123 to 131).",
+    "The state 3 branch writes data[i * 4 + 2] = -1 and the state 2 branch writes *data = -1 without checking data for null (lines 143 and 170).",
+    "d3_AcquireSlot170 tests free >= -1, which is always true, so with all eight slots taken it writes the id to gm_CannonTowers[-1] (d3_AcquireSlot170.c:29)."
   ]
 }

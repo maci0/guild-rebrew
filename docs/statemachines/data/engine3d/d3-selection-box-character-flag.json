@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the centre of its bounding box projects into the rectangle in front of the camera.",
+  "summary": "While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the reference point of its bounds (meant as the box centre, in fact the first corner, see notes) projects into the rectangle in front of the camera.",
   "stateVar": "character[0x188]",
   "sources": [
     {
@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetEntityControlMask for the local player has bit 0x800."
+      "doc": "gm_GetEntityControlMask for the local player has mask 0x800."
     },
     {
       "name": "in_scene",
@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The projected box centre has depth 0 to 1 and lies within the rectangle."
+      "doc": "The projected reference point (the first bound corner) has depth 0 to 1 and lies within the rectangle."
     }
   ],
   "events": [

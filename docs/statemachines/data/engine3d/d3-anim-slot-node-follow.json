@@ -5,8 +5,8 @@
   "parent": "d3-anim-slot-playback",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the object is moved along animation track slot+0x1c relative to the node at slot+0x30. Entering the window stores the node position and sets bit 0x40 of slot+0x74. Reaching the end frame clears the bit, the node and all three indexes.",
-  "stateVar": "slot+0x74 bit 0x40",
+  "summary": "While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the node at slot+0x30 is moved along animation track slot+0x1c: its new position is the position it had on entering the window plus the track point's offset since the start frame, turned by the animated object's and the node's matrices. Entering the window stores the node position in slot+0x20..0x28 and sets mask 0x40 of slot+0x74. Reaching the end frame clears the mask, the node and all three indexes.",
+  "stateVar": "slot+0x74 mask 0x40",
   "sources": [
     {
       "function": "d3_UpdateSceneObjectAnimCallback",
@@ -59,14 +59,14 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "slot+0x30 is not null."
+      "doc": "slot+0x30 is not null: the scene node that is carried by the track."
     },
     {
       "name": "moved",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_SetNodePosition was called on this update."
+      "doc": "d3_SetNodePosition was called on the node at slot+0x30 in this update."
     }
   ],
   "events": [
@@ -91,18 +91,18 @@
     {
       "id": "unarmed",
       "label": "Unarmed",
-      "doc": "The animation does not move the object along a track. One of the three indexes is -1 or the node is null."
+      "doc": "The animation carries no node along a track. One of the three indexes is -1 or the node is null."
     },
     {
       "id": "armed",
       "label": "Armed",
-      "doc": "A stretch of the animation is marked during which the object will be carried along. Playback has not reached it yet. Window set, bit 0x40 clear."
+      "doc": "A stretch of the animation is marked during which a node will be carried along. Playback has not reached it yet. Window set, mask 0x40 clear."
     },
     {
       "id": "following",
       "label": "Following",
       "value": "0x40",
-      "doc": "The object is being carried along a point of the animated model, relative to a reference node. Bit 0x40 of slot+0x74 set."
+      "doc": "The node at slot+0x30 is being moved with a point of the animated model, starting from where it stood on entry. Mask 0x40 of slot+0x74 set."
     }
   ],
   "transitions": [
@@ -130,7 +130,7 @@
         "track = 0",
         "node = 1"
       ],
-      "doc": "Code marks a frame range, a track and a reference node for carrying the object. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null.",
+      "doc": "Code marks a frame range, a track and a node that the animation will carry, for example an item held in a hand. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null.",
       "src": "0x00432a24"
     },
     {
@@ -146,7 +146,7 @@
         "d3_TransformDirection",
         "d3_SetNodePosition"
       ],
-      "doc": "Playback entered the marked range. The reference position is remembered and the object starts moving with the track. Copies node+0x4c..0x54 into slot+0x20..0x28 before the first move.",
+      "doc": "Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame.",
       "src": "0x00432a86"
     },
     {
@@ -163,7 +163,7 @@
         "d3_SetNodePosition"
       ],
       "src": "0x00432aa1",
-      "doc": "The animation is still inside the window, so the object keeps being carried along the animated track point."
+      "doc": "Playback went back before the marked range, so the node is left alone for now."
     },
     {
       "from": "following",
@@ -178,7 +178,7 @@
         "moved = 0"
       ],
       "src": "0x00432a61",
-      "doc": "The window is over. The object is let go and the window is cleared so it cannot fire again."
+      "doc": "The window is over. The node is let go where it stands and the window is cleared so it cannot fire again."
     },
     {
       "from": "armed",
@@ -187,7 +187,7 @@
       "actions": [
         "moved = 0"
       ],
-      "doc": "Playback is outside the marked range, so the object is left alone. Before the start frame nothing happens. At or past the end frame with bit 0x40 clear nothing happens either, so the window stays armed.",
+      "doc": "Playback is outside the marked range, so the node is left alone. Before the start frame nothing happens. At or past the end frame with mask 0x40 clear nothing happens either, so the window stays armed.",
       "src": "0x00432a52"
     },
     {

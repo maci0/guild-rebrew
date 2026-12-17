@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 539 332" width="539" height="332" role="img" aria-labelledby="t d" data-machine="d3-object-view-matrix-cache" data-body="0 74 539 258">
-<title id="t">Object world and camera matrix cache</title><desc id="d">Two flag bits remember that an object's world matrix and its camera relative matrix are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.</desc>
+<title id="t">Object world and camera matrix cache</title><desc id="d">Two flag masks of +0x216 remember that an object's world matrix (0x20) and its camera relative matrix (0x40) are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

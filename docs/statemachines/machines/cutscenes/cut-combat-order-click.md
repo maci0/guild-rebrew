@@ -12,7 +12,7 @@ Gives an order to one selected fighter after a left click on the battle map. Wha
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Order by mouse click](../../svg/cutscenes/cut-combat-order-click.svg)
 
@@ -76,3 +76,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cut_DispatchTacticalOrder` | C source | RELOC | GOLDTL `0x004d15c0` | [`cut_DispatchTacticalOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_DispatchTacticalOrder.c) |
+
+## Notes
+
+- cut_UpdateCombatSelectionBox calls this once for every selected fighter of the player. When it returns 1 the fighter acknowledges with the voice sample K_C2C_BEFEHL_ERHALTEN and is deselected (+0x188 = 0).
+- Escape, conquest and goods clicks return 1 without checking the sender's result: gm_IssueEscapeOrder, cut_AssignConquerTarget and he_QueueTradeWareCommand can still send nothing (no map cell; he_QueueTradeWareCommand also refuses while fighter field +0x1ac is set), and the fighter is deselected all the same. Only the attack order checks its result (-1 keeps the fighter selected).

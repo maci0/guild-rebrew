@@ -10,9 +10,9 @@ The third label of a chronicle entry is a command line with space separated word
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 3 (Component) | 30 | 59 |  |
+| dispatcher | 3 (Component) | 30 | 60 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle command line](../../svg/events/history-command-dispatch.svg)
 
@@ -50,6 +50,7 @@ stateDiagram-v2
     state "PEST" as s28
     state "INVENTAR_PLUS" as s29
     [*] --> s0
+    s0 --> s0: parse [!label_ok]
     s0 --> s0: parse [group_given && !group_ok]
     s0 --> s1: parse
     s1 --> s2: word
@@ -139,7 +140,7 @@ stateDiagram-v2
 | NACHFRAGE | `18` | normal | Demand (Nachfrage) for weapons, books or finished goods changes, and market prices follow. | [Chronicle demand change](history-demand-command.md) |
 | SOELDNER_PLUENDERN | `19` | normal | Mercenaries loot the town: every living person gets the event HE_EVT_SOELDNER_PLUENDERN between 10:00 and 13:00. |  |
 | SOELDNER_MARODIEREN | `20` | normal | Mercenaries maraud: every living person gets the event HE_EVT_SOELDNER_MARODIEREN between 13:00 and 16:00. |  |
-| FERNHANDEL_RAUBRITTER | `21` | normal | Robber barons (Raubritter) threaten long distance trade in one compass direction or in all of them. |  |
+| FERNHANDEL_RAUBRITTER | `21` | normal | Meant to let robber barons (Raubritter) threaten long distance trade in one compass direction (N, S, O, W) or all (A). The handler reads the count with atoi on the direction letter itself (hst_CmdFernhandelRaubritter.c, GOLDTL 0x004b1961 pushes s + 1), which gives 0, so the event 0x51 is never sent and the command has no effect. |  |
 | SPENDE_ANSEHEN | `22` | normal | Up to eight players are asked at 12:00 for a donation (Spende) that affects their reputation. |  |
 | BETEILIGUNG | `23` | normal | Up to eight players get a message at 10:00 that offers them a share (Beteiligung) in an undertaking. |  |
 | KOMMENTARE | `24` | normal | Commentary for the entry's date is looked up, and if there is some the event HE_EVT_KOMMENTARE is sent. |  |
@@ -150,65 +151,66 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No command line | parse | `group_given && !group_ok` | No command line | The line refers to a person group that does not exist or was never filled, so none of its commands run. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:626` |
-| 1 | No command line | parse |  | Reading words | The group is found (or none is needed) and the commands are read. |  |  | `hst_ParseCommandline_1st_Pass.c:638` |
-| 2 | Reading words | word |  | Find the command | A complete word is looked up in the command table. |  |  | `hst_ParseCommandline_1st_Pass.c:658` |
-| 3 | Reading words | end |  | No command line | All effects of the chronicle entry have been started. | returns `1` |  | `hst_ParseCommandline_1st_Pass.c:701` |
-| 4 | Find the command | automatic | `cmd == 0` | FEST | The word FEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleFest` | `hst_HandleFest.c:14` |
-| 5 | Find the command | automatic | `cmd == 1` | BELAGERUNG_START | The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleBelagerungStart` | `hst_HandleBelagerungStart.c:13` |
-| 6 | Find the command | automatic | `cmd == 2` | AUFSTAND | The word AUFSTAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufstand` | `hst_HandleAufstand.c:13` |
-| 7 | Find the command | automatic | `cmd == 3` | BRAND | The word BRAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdBrand` | `hst_CmdBrand.c:13` |
-| 8 | Find the command | automatic | `cmd == 4` | WIRBELSTURM | The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleWirbelsturm` | `hst_HandleWirbelsturm.c:13` |
-| 9 | Find the command | automatic | `cmd == 5` | STADTKASSE | The word STADTKASSE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdStadtkasse` | `hst_CmdStadtkasse.c:15` |
-| 10 | Find the command | automatic | `cmd == 6` | VERMOEGEN_STEUER | The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegenSteuer` | `hst_HandleVermoegenSteuer.c:13` |
-| 11 | Find the command | automatic | `cmd == 7` | VERMOEGEN | The word VERMOEGEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegen` | `hst_HandleVermoegen.c:14` |
-| 12 | Find the command | automatic | `cmd == 8` | ANSEHEN_BEI_AMTSTRAEGERN | The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAnsehenBeiAmtstraegern` | `hst_HandleAnsehenBeiAmtstraegern.c:16` |
-| 13 | Find the command | automatic | `cmd == 9` | KILL_PLAYER | The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleKillPlayer` | `hst_HandleKillPlayer.c:11` |
-| 14 | Find the command | automatic | `cmd == 10` | STRAFE_HINRICHTUNG | The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeHinrichtung` | `hst_person_token_handlers.c:1022` |
-| 15 | Find the command | automatic | `cmd == 11` | STRAFE_KERKER | The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeKerker` | `hst_HandleStrafeKerker.c:15` |
-| 16 | Find the command | automatic | `cmd == 12` | AMTSTRAEGER_INVENTAR_PLUS | The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdAmtstraegerInventarPlus` | `hst_CmdAmtstraegerInventarPlus.c:14` |
-| 17 | Find the command | automatic | `cmd == 13` | GESETZ | The word GESETZ calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetz` | `hst_HandleGesetz.c:25` |
-| 18 | Find the command | automatic | `cmd == 14` | GESETZ_REL | The word GESETZ_REL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetzRel` | `hst_HandleGesetzRel.c:27` |
-| 19 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `cm_ParseChurchDebugArgument` | `cm_ParseChurchDebugArgument.c:27` |
-| 20 | Find the command | automatic | `cmd == 16` | AUFRUHR | The word AUFRUHR calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufruhr` | `hst_HandleAufruhr.c:13` |
-| 21 | Find the command | automatic | `cmd == 17` | GILDENSITZE_BRACH | The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGildensitzeBrach` | `hst_HandleGildensitzeBrach.c:25` |
-| 22 | Find the command | automatic | `cmd == 18` | NACHFRAGE | The word NACHFRAGE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_AdjustMarketCategoryPrices` | `hst_AdjustMarketCategoryPrices.c:33` |
-| 23 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `he_ScheduleSellObjektForPersons` | `he_ScheduleSellObjektForPersons.c:25` |
-| 24 | Find the command | automatic | `cmd == 20` | SOELDNER_MARODIEREN | The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdSoeldnerMarodieren` | `hst_CmdSoeldnerMarodieren.c:18` |
-| 25 | Find the command | automatic | `cmd == 21` | FERNHANDEL_RAUBRITTER | The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdFernhandelRaubritter` | `hst_CmdFernhandelRaubritter.c:14` |
-| 26 | Find the command | automatic | `cmd == 22` | SPENDE_ANSEHEN | The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_SendPlayerRoundNotice` | `hst_SendPlayerRoundNotice.c:22` |
-| 27 | Find the command | automatic | `cmd == 23` | BETEILIGUNG | The word BETEILIGUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_SendPlayerMorningEvents` | `gm_SendPlayerMorningEvents.c:22` |
-| 28 | Find the command | automatic | `cmd == 24` | KOMMENTARE | The word KOMMENTARE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_TriggerDueEvent` | `hst_TriggerDueEvent.c:29` |
-| 29 | Find the command | automatic | `cmd == 25` | PEST | The word PEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_ParsePlagueCommand` | `gm_ParsePlagueCommand.c:11` |
-| 30 | Find the command | automatic | `cmd == 26` | INVENTAR_PLUS | The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdInventarPlus` | `hst_CmdInventarPlus.c:13` |
-| 31 | Find the command | automatic |  | Reading words | An unknown word is skipped without an error. |  |  | `hst_ParseCommandline_1st_Pass.c:662` |
-| 32 | FEST | automatic |  | Reading words | The handler for FEST has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 33 | BELAGERUNG_START | automatic |  | Reading words | The handler for BELAGERUNG_START has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 34 | AUFSTAND | automatic |  | Reading words | The handler for AUFSTAND has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 35 | BRAND | automatic |  | Reading words | The handler for BRAND has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 36 | WIRBELSTURM | automatic |  | Reading words | The handler for WIRBELSTURM has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 37 | STADTKASSE | automatic |  | Reading words | The handler for STADTKASSE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 38 | VERMOEGEN_STEUER | automatic |  | Reading words | The handler for VERMOEGEN_STEUER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 39 | VERMOEGEN | automatic |  | Reading words | The handler for VERMOEGEN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 40 | ANSEHEN_BEI_AMTSTRAEGERN | automatic |  | Reading words | The handler for ANSEHEN_BEI_AMTSTRAEGERN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 41 | KILL_PLAYER | automatic |  | Reading words | The handler for KILL_PLAYER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 42 | STRAFE_HINRICHTUNG | automatic |  | Reading words | The handler for STRAFE_HINRICHTUNG has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 43 | STRAFE_KERKER | automatic |  | Reading words | The handler for STRAFE_KERKER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 44 | AMTSTRAEGER_INVENTAR_PLUS | automatic |  | Reading words | The handler for AMTSTRAEGER_INVENTAR_PLUS has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 45 | GESETZ | automatic |  | Reading words | The handler for GESETZ has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 46 | GESETZ_REL | automatic |  | Reading words | The handler for GESETZ_REL has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 47 | GLAUBENSWECHSEL | automatic |  | Reading words | The handler for GLAUBENSWECHSEL has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 48 | AUFRUHR | automatic |  | Reading words | The handler for AUFRUHR has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 49 | GILDENSITZE_BRACH | automatic |  | Reading words | The handler for GILDENSITZE_BRACH has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 50 | NACHFRAGE | automatic |  | Reading words | The handler for NACHFRAGE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 51 | SOELDNER_PLUENDERN | automatic |  | Reading words | The handler for SOELDNER_PLUENDERN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 52 | SOELDNER_MARODIEREN | automatic |  | Reading words | The handler for SOELDNER_MARODIEREN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 53 | FERNHANDEL_RAUBRITTER | automatic |  | Reading words | The handler for FERNHANDEL_RAUBRITTER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 54 | SPENDE_ANSEHEN | automatic |  | Reading words | The handler for SPENDE_ANSEHEN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 55 | BETEILIGUNG | automatic |  | Reading words | The handler for BETEILIGUNG has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 56 | KOMMENTARE | automatic |  | Reading words | The handler for KOMMENTARE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 57 | PEST | automatic |  | Reading words | The handler for PEST has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
-| 58 | INVENTAR_PLUS | automatic |  | Reading words | The handler for INVENTAR_PLUS has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:664` |
+| 0 | No command line | parse | `!label_ok` | No command line | Command lines are switched off, or the label is missing or too long, so the entry has no effects. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:232` |
+| 1 | No command line | parse | `group_given && !group_ok` | No command line | The line refers to a person group that does not exist or was never filled, so none of its commands run. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 2 | No command line | parse |  | Reading words | The group is found (or none is needed) and the commands are read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 3 | Reading words | word |  | Find the command | A complete word is looked up in the command table. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 4 | Reading words | end |  | No command line | All effects of the chronicle entry have been started. | returns `1` |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 5 | Find the command | automatic | `cmd == 0` | FEST | The word FEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleFest` | `hst_HandleFest.c:14` |
+| 6 | Find the command | automatic | `cmd == 1` | BELAGERUNG_START | The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleBelagerungStart` | `hst_HandleBelagerungStart.c:13` |
+| 7 | Find the command | automatic | `cmd == 2` | AUFSTAND | The word AUFSTAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufstand` | `hst_HandleAufstand.c:13` |
+| 8 | Find the command | automatic | `cmd == 3` | BRAND | The word BRAND calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdBrand` | `hst_CmdBrand.c:13` |
+| 9 | Find the command | automatic | `cmd == 4` | WIRBELSTURM | The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleWirbelsturm` | `hst_HandleWirbelsturm.c:13` |
+| 10 | Find the command | automatic | `cmd == 5` | STADTKASSE | The word STADTKASSE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdStadtkasse` | `hst_CmdStadtkasse.c:15` |
+| 11 | Find the command | automatic | `cmd == 6` | VERMOEGEN_STEUER | The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegenSteuer` | `hst_HandleVermoegenSteuer.c:13` |
+| 12 | Find the command | automatic | `cmd == 7` | VERMOEGEN | The word VERMOEGEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleVermoegen` | `hst_HandleVermoegen.c:14` |
+| 13 | Find the command | automatic | `cmd == 8` | ANSEHEN_BEI_AMTSTRAEGERN | The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAnsehenBeiAmtstraegern` | `hst_HandleAnsehenBeiAmtstraegern.c:16` |
+| 14 | Find the command | automatic | `cmd == 9` | KILL_PLAYER | The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleKillPlayer` | `hst_HandleKillPlayer.c:11` |
+| 15 | Find the command | automatic | `cmd == 10` | STRAFE_HINRICHTUNG | The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeHinrichtung` | `hst_person_token_handlers.c:1022` |
+| 16 | Find the command | automatic | `cmd == 11` | STRAFE_KERKER | The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleStrafeKerker` | `hst_HandleStrafeKerker.c:15` |
+| 17 | Find the command | automatic | `cmd == 12` | AMTSTRAEGER_INVENTAR_PLUS | The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdAmtstraegerInventarPlus` | `hst_CmdAmtstraegerInventarPlus.c:14` |
+| 18 | Find the command | automatic | `cmd == 13` | GESETZ | The word GESETZ calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetz` | `hst_HandleGesetz.c:25` |
+| 19 | Find the command | automatic | `cmd == 14` | GESETZ_REL | The word GESETZ_REL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGesetzRel` | `hst_HandleGesetzRel.c:27` |
+| 20 | Find the command | automatic | `cmd == 15` | GLAUBENSWECHSEL | The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `cm_ParseChurchDebugArgument` | `cm_ParseChurchDebugArgument.c:27` |
+| 21 | Find the command | automatic | `cmd == 16` | AUFRUHR | The word AUFRUHR calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleAufruhr` | `hst_HandleAufruhr.c:13` |
+| 22 | Find the command | automatic | `cmd == 17` | GILDENSITZE_BRACH | The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_HandleGildensitzeBrach` | `hst_HandleGildensitzeBrach.c:25` |
+| 23 | Find the command | automatic | `cmd == 18` | NACHFRAGE | The word NACHFRAGE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_AdjustMarketCategoryPrices` | `hst_AdjustMarketCategoryPrices.c:33` |
+| 24 | Find the command | automatic | `cmd == 19` | SOELDNER_PLUENDERN | The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `he_ScheduleSellObjektForPersons` | `he_ScheduleSellObjektForPersons.c:25` |
+| 25 | Find the command | automatic | `cmd == 20` | SOELDNER_MARODIEREN | The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdSoeldnerMarodieren` | `hst_CmdSoeldnerMarodieren.c:18` |
+| 26 | Find the command | automatic | `cmd == 21` | FERNHANDEL_RAUBRITTER | The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdFernhandelRaubritter` | `hst_CmdFernhandelRaubritter.c:14` |
+| 27 | Find the command | automatic | `cmd == 22` | SPENDE_ANSEHEN | The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_SendPlayerRoundNotice` | `hst_SendPlayerRoundNotice.c:22` |
+| 28 | Find the command | automatic | `cmd == 23` | BETEILIGUNG | The word BETEILIGUNG calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_SendPlayerMorningEvents` | `gm_SendPlayerMorningEvents.c:22` |
+| 29 | Find the command | automatic | `cmd == 24` | KOMMENTARE | The word KOMMENTARE calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_TriggerDueEvent` | `hst_TriggerDueEvent.c:29` |
+| 30 | Find the command | automatic | `cmd == 25` | PEST | The word PEST calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `gm_ParsePlagueCommand` | `gm_ParsePlagueCommand.c:11` |
+| 31 | Find the command | automatic | `cmd == 26` | INVENTAR_PLUS | The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument. | `executed = executed + 1` | `hst_CmdInventarPlus` | `hst_CmdInventarPlus.c:13` |
+| 32 | Find the command | automatic |  | Reading words | An unknown word is skipped without an error. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 33 | FEST | automatic |  | Reading words | The handler for FEST has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 34 | BELAGERUNG_START | automatic |  | Reading words | The handler for BELAGERUNG_START has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 35 | AUFSTAND | automatic |  | Reading words | The handler for AUFSTAND has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 36 | BRAND | automatic |  | Reading words | The handler for BRAND has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 37 | WIRBELSTURM | automatic |  | Reading words | The handler for WIRBELSTURM has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 38 | STADTKASSE | automatic |  | Reading words | The handler for STADTKASSE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 39 | VERMOEGEN_STEUER | automatic |  | Reading words | The handler for VERMOEGEN_STEUER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 40 | VERMOEGEN | automatic |  | Reading words | The handler for VERMOEGEN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 41 | ANSEHEN_BEI_AMTSTRAEGERN | automatic |  | Reading words | The handler for ANSEHEN_BEI_AMTSTRAEGERN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 42 | KILL_PLAYER | automatic |  | Reading words | The handler for KILL_PLAYER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 43 | STRAFE_HINRICHTUNG | automatic |  | Reading words | The handler for STRAFE_HINRICHTUNG has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 44 | STRAFE_KERKER | automatic |  | Reading words | The handler for STRAFE_KERKER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 45 | AMTSTRAEGER_INVENTAR_PLUS | automatic |  | Reading words | The handler for AMTSTRAEGER_INVENTAR_PLUS has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 46 | GESETZ | automatic |  | Reading words | The handler for GESETZ has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 47 | GESETZ_REL | automatic |  | Reading words | The handler for GESETZ_REL has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 48 | GLAUBENSWECHSEL | automatic |  | Reading words | The handler for GLAUBENSWECHSEL has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 49 | AUFRUHR | automatic |  | Reading words | The handler for AUFRUHR has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 50 | GILDENSITZE_BRACH | automatic |  | Reading words | The handler for GILDENSITZE_BRACH has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 51 | NACHFRAGE | automatic |  | Reading words | The handler for NACHFRAGE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 52 | SOELDNER_PLUENDERN | automatic |  | Reading words | The handler for SOELDNER_PLUENDERN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 53 | SOELDNER_MARODIEREN | automatic |  | Reading words | The handler for SOELDNER_MARODIEREN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 54 | FERNHANDEL_RAUBRITTER | automatic |  | Reading words | The handler for FERNHANDEL_RAUBRITTER has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 55 | SPENDE_ANSEHEN | automatic |  | Reading words | The handler for SPENDE_ANSEHEN has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 56 | BETEILIGUNG | automatic |  | Reading words | The handler for BETEILIGUNG has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 57 | KOMMENTARE | automatic |  | Reading words | The handler for KOMMENTARE has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 58 | PEST | automatic |  | Reading words | The handler for PEST has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
+| 59 | INVENTAR_PLUS | automatic |  | Reading words | The handler for INVENTAR_PLUS has returned. Its result is ignored and the next word is read. |  |  | `hst_ParseCommandline_1st_Pass.c:244` |
 
 ## Events
 
@@ -223,6 +225,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `cmd` | input | int | 0 | 0 = FEST, 1 = BELAGERUNG_START, 2 = AUFSTAND, 3 = BRAND, 4 = WIRBELSTURM, 5 = STADTKASSE, 6 = VERMOEGEN_STEUER, 7 = VERMOEGEN, 8 = ANSEHEN_BEI_AMTSTRAEGERN, 9 = KILL_PLAYER, 10 = STRAFE_HINRICHTUNG, 11 = STRAFE_KERKER, 12 = AMTSTRAEGER_INVENTAR_PLUS, 13 = GESETZ, 14 = GESETZ_REL, 15 = GLAUBENSWECHSEL, 16 = AUFRUHR, 17 = GILDENSITZE_BRACH, 18 = NACHFRAGE, 19 = SOELDNER_PLUENDERN, 20 = SOELDNER_MARODIEREN, 21 = FERNHANDEL_RAUBRITTER, 22 = SPENDE_ANSEHEN, 23 = BETEILIGUNG, 24 = KOMMENTARE, 25 = PEST, 26 = INVENTAR_PLUS, 27 = unknown word | Index of the command word in hst_CommandNames. |
+| `label_ok` | input | bool | 1 |  | hst_CommandlineErrorFlag is not 0, the command label exists and it is at most 0x17c0 characters long. |
 | `group_given` | input | bool | 1 |  | The line starts with a _SET or _USE group tag. |
 | `group_ok` | input | bool | 1 |  | The group number is 0 to 3 and the group is in use. |
 | `executed` | output | int | 0 | 0.. | Commands handed to a handler on this line. |
@@ -275,3 +278,4 @@ stateDiagram-v2
 - The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers.c:272-287 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.
 - hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).
 - This machine has 30 states because the table has 27 handlers.
+- A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass.c:244-244).

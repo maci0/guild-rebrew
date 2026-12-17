@@ -10,9 +10,9 @@ Asks every participant of a cutscene for a decision, once each. It serves trials
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| protocol | 3 (Component) | 12 | 21 | `cut_DuelTurnPhase` |
+| protocol | 3 (Component) | 12 | 22 | `cut_DuelTurnPhase` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Turn round of a cutscene](../../svg/cutscenes/cut-combat-turn-round.svg)
 
@@ -52,6 +52,7 @@ stateDiagram-v2
     s9 --> s10: decided
     s8 --> s11: all-done
     s10 --> s11: all-done
+    s10 --> s10: frame
     s11 --> [*]
 ```
 
@@ -86,17 +87,18 @@ stateDiagram-v2
 | 7 | Next participant | automatic | `exists == 0` | Next participant | This person is gone. The place is struck off the list. | `i++` | `gm_LookupEntityRecordById` | `0x004e52bd` |
 | 8 | Next participant | automatic | `human` | Player decides | The player is asked and gets a full turn of time. |  |  | `0x004e52fb` |
 | 9 | Next participant | automatic |  | Computer decides | A computer character is asked. |  |  | `0x004e531e` |
-| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `io_AppendText` | `0x004e5332` |
-| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `io_AppendText` | `0x004e5332` |
-| 12 | Host plays the AI | decided | `local_takes_part` | Own decision | The host has sent the answers of the computer characters. Other machines skip this part. |  | `cm_RequestSendCutInfo` | `0x004e54e8` |
+| 10 | Player decides | decided |  | Next participant | The answer of the player appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
+| 11 | Computer decides | decided |  | Next participant | The answer of the computer character appears in the text window. | `i++` | `d2_SetForm` `io_AppendText` | `0x004e5332` |
+| 12 | Host plays the AI | decided | `local_takes_part` | Own decision | The host has sent the answers of the computer characters. Other machines skip this part. |  | `gm_LookupEntityRecordById` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_AppendPendingPlayerNames` `main_RunFrameLoop` | `0x004e54e8` |
 | 13 | Host plays the AI | decided |  | Waiting for the others | The local player only watches this event. |  |  | `0x004e5527` |
-| 14 | Own decision | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` | `0x004e55bd` |
+| 14 | Own decision | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x004e55bd` |
 | 15 | Waiting for the predecessor | frame | `local_takes_part && prev_done` | Own turn | The person before has finished, so the local player is next. |  |  | `0x004e5754` |
 | 16 | Waiting for the predecessor | frame | `is_host` | Waiting for the predecessor | The host answers for the next computer character whose predecessor is done. |  | `cut_FindPrevActiveSlot` `cm_RequestSendCutInfo` | `0x004e58c3` |
 | 17 | Waiting for the predecessor | frame |  | Waiting for the predecessor | Others are still thinking. |  | `d2_AppendPendingPlayerNames` | `0x004e5685` |
-| 18 | Own turn | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `cm_RequestSendCutInfo` | `0x004e578d` |
+| 18 | Own turn | decided |  | Waiting for the others | The own answer goes out to all machines. |  | `gm_LookupEntityRecordById` `d2_AppendPendingPlayerNames` `cm_StageRawPacketPayload` `cm_RequestSendCutInfo` `cm_GetCommandStatus` `cm_StepCommandQueue` `main_RunFrameLoop` | `0x004e578d` |
 | 19 | Waiting for the predecessor | all-done |  | Round complete | All answers arrived while the local player was watching. |  | `cut_AreAllPlayersDone` | `0x004e5933` |
 | 20 | Waiting for the others | all-done |  | Round complete | The last answer has arrived and the story goes on. |  | `cut_AreAllPlayersDone` `cut_SetRandSeed` | `0x004e55ee` |
+| 21 | Waiting for the others | frame |  | Waiting for the others | Answers are still missing: the player sees the waiting banner and the names of those who have not decided yet. |  | `cut_AreAllPlayersDone` `d2_AppendPendingPlayerNames` `d2_ShowStatusBanner` `main_RunFrameLoop` | `0x004e55f4` |
 
 ## Events
 
@@ -141,3 +143,5 @@ stateDiagram-v2
 
 - After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.
 - The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story.
+- A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_InitCutsceneRegistry registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.
+- Types without an AI handler (combat type 3 among them) skip the AI call; the computer participant's slot is still marked done and, in network games, sent.

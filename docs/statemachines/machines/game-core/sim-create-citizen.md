@@ -12,7 +12,7 @@ Creates a citizen for the simulation. Bit 0 of the flags asks for a child of two
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Citizen creation by flags](../../svg/game-core/sim-create-citizen.svg)
 
@@ -28,7 +28,7 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: step [(flags & 1) != 0]
     s0 --> s2: step
-    s1 --> s6: step [!alloc_ok]
+    s1 --> s6: step [parents_found && !alloc_ok]
     s1 --> s3: step [(flags & 2) != 0]
     s1 --> s4: step [(flags & 4) != 0 && is_client]
     s1 --> s5: step
@@ -60,7 +60,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Read flags | step | `(flags & 1) != 0` | Born to two citizens | The citizen is to be a child of residents. |  |  | `sim.c:743` |
 | 1 | Read flags | step |  | Generated without parents | The citizen is to be generated from scratch. |  |  | `sim.c:754` |
-| 2 | Born to two citizens | step | `!alloc_ok` | Null returned | No parents were found or no slot is free. |  | `sim_FindAndMatchParents` | `sim.c:745` |
+| 2 | Born to two citizens | step | `parents_found && !alloc_ok` | Null returned | Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child. |  | `sim_FindAndMatchParents` | `sim.c:745` |
 | 3 | Born to two citizens | step | `(flags & 2) != 0` | Force occupation and role | The child exists and the caller wants a specific job for it. |  | `sim_FindAndMatchParents` | `sim.c:748` |
 | 4 | Born to two citizens | step | `(flags & 4) != 0 && is_client` | Place figure in building | The child exists and is to appear in a building. |  | `sim_FindAndMatchParents` | `sim.c:821` |
 | 5 | Born to two citizens | step |  | Record returned | The child is born and needs no special job or place. | `ret = 1` | `sim_FindAndMatchParents` | `sim.c:769` |
@@ -84,6 +84,7 @@ stateDiagram-v2
 | `flags` | input | int | 0 | 0..7 | Bit 0 from parents, bit 1 set role and occupation, bit 2 spawn in building. |
 | `is_client` | input | bool | 1 |  | Client build. |
 | `alloc_ok` | input | bool | 1 |  | The allocator returns a slot (not 0xffff). |
+| `parents_found` | input | bool | 1 |  | sim_FindAndMatchParents found both parents within its 16 tries each. When it did not, it returns 0, not 0xffff, so the caller goes on with slot 0. |
 | `ret` | output | bool | 0 |  | 1 when a slot record is returned. |
 
 ## Sources
@@ -101,4 +102,5 @@ stateDiagram-v2
 ## Notes
 
 - The server version ignores its workplace argument and bit 2 (sim.c:741).
+- sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:217, sim.c:246, sim.c:316, sim.c:347), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
 - Clients allocate through gm_AllocClientSpieler, GOLD through gm_CreateCharacterEntity (sim_CreateCitizenFromFlags.c). The flag handling is the same in all three bodies.

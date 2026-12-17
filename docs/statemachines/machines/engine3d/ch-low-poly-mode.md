@@ -12,7 +12,7 @@ ch_SetLowPolyMode applies the character detail option to every character slot an
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 | `ch_LowPolyMode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Low poly character mode](../../svg/engine3d/ch-low-poly-mode.svg)
 

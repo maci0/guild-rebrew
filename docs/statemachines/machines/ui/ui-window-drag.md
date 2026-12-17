@@ -82,5 +82,5 @@ stateDiagram-v2
 - The drag state is one set of globals, not per window. Only one window can be dragged at a time.
 - On the release call the model restores the bounds to fixed numbers. The game restores whatever was saved on the press.
 - GOLD (0x005a7b30): same logic with window offsets +0x258 (X) and +0x248 (Y) and GOLD globals (d2_GoldWindowDragActive and others).
-- The meaning of g_100f1e8 and g_100f1ec (cursor position restored on release) is not named in the data tables.
+- g_100f1e8 is the x position of the mouse cursor in pixels, read by the cursor drawing; g_100f1ec is taken to be its y (inference). The release call writes the saved cursor back to them.
 - The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels.

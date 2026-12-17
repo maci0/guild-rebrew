@@ -12,7 +12,7 @@ The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle demand change](../../svg/events/history-demand-command.svg)
 
@@ -80,10 +80,10 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `syntax_ok` | input | bool | 1 |  | Dash, PLUS or MINUS, a known goods class and the underscores are in place. |
 | `category` | input | int | 0 | 0 = WAFFEN (weapons), 1 = BUECHER (books), 2 = ENDPRODUKTE (finished goods) | Class of goods whose demand changes. |
-| `percent` | input | int | 20 | -100..100 | Change in percent, negative for MINUS. |
+| `percent` | input | int | 20 |  | Change in percent, negative for MINUS. Read with atoi and not limited, so MINUS above 100 gives a negative price. |
 | `traded` | input | bool | 1 |  | The market place (one of 85) holds an object and is active. |
 | `in_class` | input | bool | 1 |  | The object belongs to the goods class: a weapon table entry, object kind 8 (books) or kind 0x20 (finished goods). |
-| `price_percent` | output | int | 100 | 0..200 | New price of the last changed object in percent of its base price. |
+| `price_percent` | output | int | 100 |  | New price of the last changed object in percent of its base price. |
 | `changed` | output | int | 0 | 0..85 | How many traded goods got a new price from this command. |
 
 ## Sources

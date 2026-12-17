@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-lod-bounds-refresh.json`](../../data/en
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object already handled in the current tick only gets bit 0x40 added to its visibility byte.
+Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3_UpdateFrustumCellVisibility (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-lod-bounds-refresh)
 
@@ -12,7 +12,7 @@ Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object i
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 7 | `object+0x214 bits 0x04, 0x08` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object LOD and bounds refresh](../../svg/engine3d/d3-object-lod-bounds-refresh.svg)
 
@@ -42,11 +42,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Clean | invalidate |  | Dirty | Something moved the object, so its screen placement must be worked out again. |  |  | `0x004384ad` |
-| 1 | Dirty | visit | `!has_lod` | Dirty | The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Nothing is written. | `recomputed = 0`<br>`vis40 = 0` |  | `0x00438478` |
-| 2 | Dirty | visit | `same_tick` | Clean | The object was already prepared in this game tick (for example for another camera), so it is only marked and not recomputed. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
+| 1 | Dirty | visit | `!has_lod` | Dirty | The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Only d3_FrameUpdatedObjectCount is raised. | `recomputed = 0`<br>`vis40 = 0` |  | `0x00438478` |
+| 2 | Dirty | visit | `same_tick` | Clean | The object's scene cell was found wholly outside the view this frame, so the object is marked as outside (mask 0x40) without its own frustum test. The transform dirty mask still moves from 0x04 to 0x08. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
 | 3 | Dirty | visit |  | Clean | The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300. | `recomputed = 1`<br>`vis40 = 0` | `d3_SelectObjectLod` `d3_UpdateObjectCameraTransform` `d3_TestObjectFrustum` | `0x0043850e` |
-| 4 | Clean | visit | `has_lod && same_tick` | Clean | An unmoved object that was already prepared in this tick is only marked again. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
-| 5 | Clean | visit | `has_lod && always` | Clean | This object is flagged to be re-placed on every visit even when it did not move. | `recomputed = 1`<br>`vis40 = 0` | `d3_UpdateObjectCameraTransform` `d3_TestObjectFrustum` | `0x004384fc` |
+| 4 | Clean | visit | `has_lod && same_tick` | Clean | An unmoved object whose scene cell lies wholly outside the view this frame is marked as outside without its own test. | `recomputed = 0`<br>`vis40 = 1` |  | `0x004384e5` |
+| 5 | Clean | visit | `has_lod && always` | Clean | This object is flagged to be re-placed on every visit even when it did not move. | `recomputed = 1`<br>`vis40 = 0` | `d3_SelectObjectLod` `d3_UpdateObjectCameraTransform` `d3_TestObjectFrustum` | `0x004384fc` |
 | 6 | Clean | visit |  | Clean | Nothing changed, so the last visibility result is reused. Returns the stored visibility byte. | `recomputed = 0`<br>`vis40 = 0` |  | `0x004385c6` |
 
 ## Events
@@ -61,10 +61,10 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_lod` | input | bool | 1 |  | d3_SelectObjectLod returned a draw part. |
-| `same_tick` | input | bool | 0 |  | Draw data field +0xb0 equals d3_CurrentTick. |
+| `same_tick` | input | bool | 0 |  | Draw data field +0xb0 equals d3_CurrentTick: d3_UpdateFrustumCellVisibility stamped the object this frame because its scene cell lies wholly outside the camera view. |
 | `always` | input | bool | 0 |  | Bit 0x10 of object+0x214. |
 | `recomputed` | output | bool | 0 |  | Camera transform and frustum test were redone. |
-| `vis40` | output | bool | 0 |  | Bit 0x40 was ORed into the visibility byte at draw data +0x163d. |
+| `vis40` | output | bool | 0 |  | Mask 0x40 (outside the view) was ORed into the visibility byte at draw data +0x163d. |
 
 ## Sources
 
@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - Read from GoldTL 0x00438450 (C status SIZE_MISMATCH). The branch structure matches the C text.
-- Each visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount and increments d3_FrameUpdatedObjectCount.
+- Every visit increments d3_FrameUpdatedObjectCount (0x00438466); a visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount.

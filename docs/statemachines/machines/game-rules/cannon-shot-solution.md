@@ -10,9 +10,9 @@ gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a targ
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 2 | 13 | `gm_CachedCannonActorId, gm_CachedCannonBuildingId` |
+| fsm | 3 (Component) | 2 | 14 | `gm_CachedCannonActorId, gm_CachedCannonBuildingId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cannon shot solution cache](../../svg/game-rules/cannon-shot-solution.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     any_state --> s0: compute [!can_fire]
     any_state --> s0: compute [!funds_ok]
     any_state --> s1: compute
+    s1 --> s1: fire [!ids_match]
     s1 --> s1: fire [ammo_kind == 1]
     s1 --> s1: fire [ammo_kind == 2]
     s1 --> s1: fire [ammo_kind == 3]
@@ -56,11 +57,12 @@ stateDiagram-v2
 | 5 | any state | compute | `!can_fire` | No solution | The gunner cannot pay for the shot. gm_CanFireCannonShot needs 2 to 6 action points (+0x194), depending on the cannon type, and enough money for the calculated price. Any older solution is discarded. |  | `gm_CanFireCannonShot` | `gm_ComputeCannonShot.c:150` |
 | 6 | any state | compute | `!funds_ok` | No solution | The shot costs more than a quarter of the gunner's available money. Any older solution is discarded. |  | `gm_SumQueryEntryValues` | `gm_ComputeCannonShot.c:154` |
 | 7 | any state | compute |  | Solution stored | A valid shot is found. Origin, velocity, direction, spread axis, damage, cost, power, ammunition kind and effect index are stored together with the gunner and building ids. |  |  | `gm_ComputeCannonShot.c:168` |
-| 8 | Solution stored | fire | `ammo_kind == 1` | Solution stored | The cannon fires one ball, spawned 50 units ahead of the muzzle along the stored velocity and scattered by the building's spread. The stored solution stays stored for the next volley. | `balls = 1` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a65e4` |
-| 9 | Solution stored | fire | `ammo_kind == 2` | Solution stored | The cannon fires two balls 40 units ahead of the muzzle, set 5 units to each side along the spread axis. | `balls = 2` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a66cb` |
-| 10 | Solution stored | fire | `ammo_kind == 3` | Solution stored | The cannon fires three balls 40 units ahead of the muzzle: one 5 units forward along the shot direction and two 3 units back, set 5 units to each side along the spread axis. | `balls = 3` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a68af` |
-| 11 | Solution stored | fire |  | Solution stored | Any other stored ammunition kind fires nothing and the function returns 0. | `balls = 0` |  | `0x004a68b2` |
-| 12 | No solution | fire |  | No solution | The stored ids do not match the gunner and cannon, so ai_FireCannonVolley returns without firing. | `balls = 0` |  | `0x004a656b` |
+| 8 | Solution stored | fire | `!ids_match` | Solution stored | A solution is stored, but for another gunner or another cannon, so ai_FireCannonVolley returns 0 without firing. The stored solution stays. | `balls = 0` |  | `0x004a656b` |
+| 9 | Solution stored | fire | `ammo_kind == 1` | Solution stored | The cannon fires one ball, spawned 50 units ahead of the muzzle along the stored velocity and scattered by the building's spread. The stored solution stays stored for the next volley. | `balls = 1` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a65e4` |
+| 10 | Solution stored | fire | `ammo_kind == 2` | Solution stored | The cannon fires two balls 40 units ahead of the muzzle, set 5 units to each side along the spread axis. | `balls = 2` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a66cb` |
+| 11 | Solution stored | fire | `ammo_kind == 3` | Solution stored | The cannon fires three balls 40 units ahead of the muzzle: one 5 units forward along the shot direction and two 3 units back, set 5 units to each side along the spread axis. | `balls = 3` | `gm_CalcArtillerySpread` `gm_GetCannonPowerScale` `d3_SpawnPhysicsParticle` `d3_PerturbParticleVelocity` `gm_CalcArtilleryVolleyCost` `gm_SendCannonVolleys` | `0x004a68af` |
+| 12 | Solution stored | fire |  | Solution stored | Any other stored ammunition kind fires nothing and the function returns 0. | `balls = 0` |  | `0x004a68b2` |
+| 13 | No solution | fire |  | No solution | The stored ids do not match the gunner and cannon, so ai_FireCannonVolley returns without firing. | `balls = 0` |  | `0x004a656b` |
 
 ## Events
 
@@ -80,6 +82,7 @@ stateDiagram-v2
 | `ammo_ok` | input | bool | 1 |  | gm_CalcArtilleryVolleyCost does not exceed the stock float of the rolled ammunition kind. |
 | `can_fire` | input | bool | 1 |  | gm_CanFireCannonShot returns nonzero and yields damage and cost. |
 | `funds_ok` | input | bool | 1 |  | A quarter of gm_SumQueryEntryValues(gunner +0x178) covers the cost. |
+| `ids_match` | input | bool | 1 |  | The gunner and cannon passed to ai_FireCannonVolley are the ones the stored solution was computed for (0x00772848 equals the gunner id, 0x0077284c the building id). |
 | `ammo_kind` | input | int | 1 | 1 = one ball, 2 = two balls side by side, 3 = three balls | Stored ammunition kind gm_CannonAmmoKind (0x00772894), rolled by gm_ComputeCannonShot. It sets how many projectiles one volley spawns. |
 | `balls` | output | int | 0 | 0..3 | Number of projectiles the last fire call spawned and passed to gm_SendCannonVolleys; 0 when nothing was fired. |
 

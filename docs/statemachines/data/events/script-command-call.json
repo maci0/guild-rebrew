@@ -135,7 +135,7 @@
       "calls": [
         "evt_EvaluateExpression"
       ],
-      "doc": "The arguments are ready: integers and floats as 32 bit values, bytes sign extended, strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
+      "doc": "The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand.c:68), strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
       "src": "evt_ExecuteCommand.c:88"
     },
     {
@@ -152,7 +152,7 @@
       "from": "invoke",
       "to": "waiting",
       "guard": "wants_wait",
-      "doc": "A command set the wait field outside single step mode and is not Sleep. The arguments are not saved here; what the repeat call then uses was not traced.",
+      "doc": "A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_InvokeExternalCommand, called by evt_RunGfxScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced.",
       "src": "evt_ExecuteCommand.c:118"
     },
     {

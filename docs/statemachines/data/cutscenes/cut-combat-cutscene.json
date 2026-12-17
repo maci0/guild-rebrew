@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "1 when the target building still exists, party one still has at least one living fighter in its list (+0xc0) and, for a cart raid, every listed cart still exists and carries goods."
+      "doc": "1 when the target building still exists, party one's list (+0xc0) still holds at least one fighter whose record exists and, for a cart raid, every listed cart still exists and carries goods."
     },
     {
       "name": "skip_mode",
@@ -135,7 +135,7 @@
     {
       "id": "auto-resolve",
       "label": "Auto resolve",
-      "doc": "Without a visible cutscene every living fighter loses 0 to 180 health and the side with the higher strength total plus dice wins. Both sides' gear wears."
+      "doc": "Without a visible cutscene every living fighter loses 0 to 180 health and the side with the higher strength total plus dice wins. Gear wear is checked for party two's fighters (list +0x80); the second loop tests party one's slots but looks up party two's fighter at the same index, so party one's gear never wears here and party two's can be checked twice."
     },
     {
       "id": "auto-done",
@@ -205,7 +205,13 @@
         "outcome = 1"
       ],
       "src": "cut_RunCombatCutscene.c:145",
-      "doc": "A cart is gone or empty, the building is gone or the aggressor has no fighter left."
+      "doc": "A cart is gone or empty, the building is gone or the aggressor has no fighter left.",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_FindRecordById",
+        "gm_CalcEntityInventoryStats",
+        "gm_StartFilteredEntitySearch"
+      ]
     },
     {
       "from": "validate",
@@ -232,9 +238,12 @@
         "outcome = 2"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_CalcCombatStrength",
+        "gm_RandomMod",
         "gm_ApplyEntityHealthDelta",
         "gm_CheckCombatGearWear",
+        "gm_StartFilteredEntitySearch",
         "gm_TransferAndSellAssets",
         "cut_PlunderBuildingCarts"
       ],
@@ -270,6 +279,7 @@
       "event": "advance",
       "calls": [
         "cut_SetRandSeed",
+        "cut_RefreshCombatContextCharacters",
         "cut_RunTurnRound"
       ],
       "src": "cut_RunCombatCutscene.c:166",
@@ -317,6 +327,9 @@
       "to": "plunder-msg",
       "guard": "plundered != 0 && raider_is_human",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "io_FormatTextBuffer",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatCutscene.c:185",
@@ -343,7 +356,9 @@
       ],
       "calls": [
         "msx_StopAmbientTrack",
+        "evt_LoadGfxScript",
         "evt_RunScript",
+        "evt_WaitAndCancelScript",
         "cut_CleanupCombatScene"
       ],
       "src": "cut_RunCombatFlightOutro.c:18",

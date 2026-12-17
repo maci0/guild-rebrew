@@ -5,7 +5,7 @@
   "parent": "card-game-session",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange and round reset.",
+  "summary": "Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange, round settlement and table reset.",
   "stateVar": "gm_CardGameSlots[i].count",
   "sources": [
     {
@@ -112,8 +112,13 @@
     },
     {
       "id": "reset",
-      "label": "Round reset or settlement",
-      "doc": "gm_ResetCardGameRound or gm_SettleCardGameRound collects all cards."
+      "label": "gm_ResetCardGameRound(game)",
+      "doc": "gm_InitCardGame resets the table: every card goes back to the deck and the deck counter is refilled to 24."
+    },
+    {
+      "id": "settle",
+      "label": "gm_SettleCardGameRound()",
+      "doc": "The round sequencer pays out the pot at step 10 and marks every card as in the deck again, without touching the deck counter."
     }
   ],
   "initial": "deck",
@@ -184,8 +189,8 @@
         "deck_left = 24",
         "face_up = 0"
       ],
-      "doc": "The round ends or restarts and the card goes back into the deck.",
-      "src": "gm_card_game_settlement.c:65"
+      "doc": "The table is reset and the card goes back into the deck.",
+      "src": "gm_ResetCardGameRound.c:52"
     },
     {
       "from": "discarded",
@@ -195,7 +200,7 @@
         "deck_left = 24",
         "face_up = 0"
       ],
-      "doc": "The round ends or restarts and the discarded card goes back into the deck.",
+      "doc": "The table is reset and the discarded card goes back into the deck.",
       "src": "gm_ResetCardGameRound.c:52"
     },
     {
@@ -208,6 +213,27 @@
       ],
       "doc": "A reset leaves an undrawn card in the deck and refills the counter.",
       "src": "gm_ResetCardGameRound.c:45"
+    },
+    {
+      "from": "held",
+      "to": "deck",
+      "event": "settle",
+      "actions": [
+        "holder = -1",
+        "face_up = 0"
+      ],
+      "src": "gm_card_game_settlement.c:65",
+      "doc": "After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound."
+    },
+    {
+      "from": "discarded",
+      "to": "deck",
+      "event": "settle",
+      "actions": [
+        "face_up = 0"
+      ],
+      "src": "gm_card_game_settlement.c:65",
+      "doc": "After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value."
     }
   ],
   "notes": [

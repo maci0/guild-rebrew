@@ -12,7 +12,7 @@ The form cutscenes\combat_start shown before a fight. A human aggressor confirms
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat start dialog and escape offer](../../svg/cutscenes/cut-combat-start-dialog.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
     s3 --> s5: pay50
     s3 --> s5: pay90
     s3 --> s6: fight [escorts ＞ 0]
-    s3 --> s8: right-click
+    s3 --> s6: right-click
     s4 --> s5: [(escorts == 0 || ai_roll5 ＞ escort_level) && ai…]
     s4 --> s5: [(escorts == 0 || ai_roll5 ＞ escort_level) && ai…]
     s4 --> s5: [escorts == 0 || ai_roll5 ＞ escort_level]
@@ -70,23 +70,23 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Open form | automatic | `raider_human` | Aggressor confirms | A human aggressor must confirm first. |  | `d2_LoadForm` `d2_DrawCombatParticipants` | `cut_RunCombatStartDialog.c:94` |
-| 1 | Open form | automatic |  | Who answers | A computer aggressor never backs out. |  |  | `cut_RunCombatStartDialog.c:167` |
+| 1 | Open form | automatic |  | Who answers | A computer aggressor never backs out. |  | `d2_LoadForm` `gm_StartFilteredEntitySearch` `cut_GetBuildingCombatType` | `cut_RunCombatStartDialog.c:167` |
 | 2 | Aggressor confirms | accept |  | Who answers | The aggressor wants to fight. | `answer = 1` |  | `cut_RunCombatStartDialog.c:154` |
 | 3 | Aggressor confirms | decline |  | Called off | The aggressor backs out; the fight is marked resolved. | `resolved = 1`<br>`answer = 0` |  | `cut_RunCombatStartDialog.c:158` |
-| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `d2_DrawPartyStoreItems` `gm_GetSeasonPrice` | `cut_RunCombatStartDialog.c:167` |
-| 5 | Who answers | automatic | `flags & 1` | Computer victim decides | A raided computer cart owner decides by dice. |  |  | `cut_RunCombatStartDialog.c:310` |
+| 4 | Who answers | automatic | `(flags & 1) && victim_human` | Victim's escape page | A raided human cart owner may try to escape. |  | `gm_QueryEntities` `gm_SearchTable67` `gm_GetScaledEntitySkill` `d2_DrawPartyStoreItems` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_GetSeasonPrice` `d2_SetSlotVisibility` | `cut_RunCombatStartDialog.c:167` |
+| 5 | Who answers | automatic | `flags & 1` | Computer victim decides | A raided computer cart owner decides by dice. |  | `gm_RandomMod` | `cut_RunCombatStartDialog.c:310` |
 | 6 | Who answers | automatic |  | Fight | Building attacks and ambushes have no escape choice. |  | `d2_DestroyForm` | `cut_RunCombatStartDialog.c:355` |
 | 7 | Victim's escape page | pay10 |  | Escape roll | The victim drops a tenth of the goods. | `offer = 10` |  | `cut_RunCombatStartDialog.c:275` |
 | 8 | Victim's escape page | pay50 |  | Escape roll | The victim drops half of the goods. | `offer = 50` |  | `cut_RunCombatStartDialog.c:278` |
 | 9 | Victim's escape page | pay90 |  | Escape roll | The victim drops the largest share. The page shows 80 percent, the code hands over 90. | `offer = 90` |  | `cut_RunCombatStartDialog.c:281` |
 | 10 | Victim's escape page | fight | `escorts > 0` | Fight | The victim chooses to fight. | `answer = 1` |  | `cut_RunCombatStartDialog.c:268` |
-| 11 | Victim's escape page | right-click |  | Escaped | The page is closed by right click. The return value is 0 but cut_CombatResolved stays clear. | `answer = 0` |  | `cut_RunCombatStartDialog.c:262` |
+| 11 | Victim's escape page | right-click |  | Fight | The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought. | `answer = 0` |  | `cut_RunCombatStartDialog.c:262` |
 | 12 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 0` | Escape roll | No escorts, or the 0..4 roll is above the escort level: drop 10 percent. | `offer = 10` |  | `cut_RunCombatStartDialog.c:327` |
 | 13 | Computer victim decides | automatic | `(escorts == 0 \|\| ai_roll5 > escort_level) && ai_roll4 == 1` | Escape roll | Same test, roll 1: drop 90 percent. | `offer = 90` |  | `cut_RunCombatStartDialog.c:330` |
 | 14 | Computer victim decides | automatic | `escorts == 0 \|\| ai_roll5 > escort_level` | Escape roll | Same test, roll 2 or 3: drop 50 percent. | `offer = 50` |  | `cut_RunCombatStartDialog.c:333` |
 | 15 | Computer victim decides | automatic |  | Fight | The computer owner trusts its escort and fights. | `answer = 1` |  | `cut_RunCombatStartDialog.c:324` |
-| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `cut_PlunderBuildingCarts` `d2_ShowMessageBox` | `cut_RunCombatStartDialog.c:283` |
-| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `d2_ShowMessageBox` | `cut_RunCombatStartDialog.c:298` |
+| 16 | Escape roll | automatic | `accept_roll + 10 <= offer` | Escaped | The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 "The escape is successful!". | `resolved = 1`<br>`plundered = 1`<br>`answer = 0` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `d2_ShowMessageBox` `cut_PlunderBuildingCarts` | `cut_RunCombatStartDialog.c:283` |
+| 17 | Escape roll | automatic |  | Fight | The escape fails and the fight follows. A human victim reads 0x1143 "The load is too heavy!"; for a computer victim the amount is set to -1. | `answer = 1`<br>`plundered = victim_human ? 0 : -1` | `gm_RandomMod` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatStartDialog.c:298` |
 
 ## Events
 
@@ -127,7 +127,7 @@ stateDiagram-v2
 
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
 - The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.
-- After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round. The state name bought_off is kept only for the return value.
+- After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round; the model sends this path to the battle state.
 - The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.
 - Texts 0x112e to 0x1143 were read from the game's text data (Text_K_Kampf, keys _K_B1_EVENT_* for the aggressor and _K_B2A_* for the victim). The victim's choices are worded as leaving goods behind to escape, not as a ransom; 0x1131 and 0x113e name the escort training from 0x1128..0x112c (very poorly .. excellently).
 - GOLD uses button action 0 for accept, GOLDTL and GOLDDETL use 2.

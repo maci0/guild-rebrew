@@ -86,7 +86,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "delta[enemy][self] plus the delta stored at +0x214 at declaration is above 0: the relation improved since the feud began."
+      "doc": "delta[enemy][self] plus the base favour stored at +0x214 at declaration is above 0: the relation improved since the feud began."
     },
     {
       "name": "roll",

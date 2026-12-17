@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Object flag bit 4: draw in an excluded pass anyway."
+      "doc": "Object flag mask 4 (byte +0x216): draw in an excluded pass anyway."
     },
     {
       "name": "steep",
@@ -51,7 +51,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Object flag bit 0x10: steep faces are not widened."
+      "doc": "Object flag mask 0x10: steep faces are not widened."
     },
     {
       "name": "front",

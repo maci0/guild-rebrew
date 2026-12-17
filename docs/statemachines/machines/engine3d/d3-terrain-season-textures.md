@@ -12,7 +12,7 @@ The eight terrain texture slots of the floor carry a season suffix in their file
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 12 | `suffix of floor->textureNames[i]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Terrain textures by season](../../svg/engine3d/d3-terrain-season-textures.svg)
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 ## Notes
 
 - The state is not stored in a variable. The function finds it by searching the slot names for a suffix (lines 39, 82, 125, 168), stopping at the first match.
-- The meaning of the season numbers is taken from the suffixes: FRUEHLING is German for spring, HERBST for autumn. Summer as the unsuffixed season 1 follows from that.
+- Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer); the suffixes agree: FRUEHLING is German for spring, HERBST for autumn, and summer is the unsuffixed season 1.
 - If a suffixed file is missing the slot gets the plain name, so the next call sees no suffix and reloads all slots again. The model shows the intended state.
 - d3_UpdateSeasonTextures first walks the scene objects twice (mask 0xc0) with d3_ApplyVegetationTextureSet and d3_ApplySeasonTextureSet. Those callbacks are not covered by this machine.
 - The initial state summer is a placeholder. The real one comes from the texture names in the loaded floor.

@@ -59,7 +59,7 @@
     {
       "id": "interval",
       "label": "350 ticks passed",
-      "doc": "The host starts the next interval."
+      "doc": "A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). A frame that skips that tick value skips the interval."
     }
   ],
   "initial": "normal",
@@ -159,6 +159,7 @@
     }
   ],
   "notes": [
-    "Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check."
+    "Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.",
+    "Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestReduceLifespan, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass."
   ]
 }

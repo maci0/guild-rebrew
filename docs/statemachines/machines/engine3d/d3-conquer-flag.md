@@ -12,7 +12,7 @@ In battles a flag point is a scene object named in an order record. d3_UpdateCon
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Battle flag point marker](../../svg/engine3d/d3-conquer-flag.svg)
 
@@ -41,8 +41,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `!active` | same state | An unused order record is ignored. |  |  | `0x004d87f0` |
-| 1 | Flag standing | update | `has_unit && same_owner` | Flag standing | The same unit still holds the point. The status banner text 0x11b8 with the unit's name is shown again, but the flag model is kept. |  | `d2_ShowStatusBanner` | `0x004d885e` |
-| 2 | any state | update | `has_unit` | Flag standing | A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit. | `flags_made++` | `d2_ShowStatusBanner` `d3_DestroyObject` `d3_CreateSceneModelObject` `d3_ApplyObjectAnimation` `SelectTextureSet` | `0x004d88c7` |
+| 1 | Flag standing | update | `has_unit && same_owner` | Flag standing | The same unit still holds the point. The status banner text 0x11b8 with the unit's name is shown again, but the flag model is kept. |  | `d3_FindSceneObject` `gm_LookupEntityRecordIn32SlotTable` `io_FormatTextBuffer` `d2_ShowStatusBanner` | `0x004d885e` |
+| 2 | any state | update | `has_unit` | Flag standing | A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit. | `flags_made++` | `d3_FindSceneObject` `gm_LookupEntityRecordIn32SlotTable` `io_FormatTextBuffer` `d2_ShowStatusBanner` `d3_DestroyObject` `d3_TransformPoint` `d3_CreateSceneModelObject` `d3_ApplyObjectAnimation` `SelectTextureSet` | `0x004d88c7` |
 | 3 | Flag standing | update |  | No flag | The point is no longer held by anyone, so its flag is removed. |  | `d3_DestroyObject` | `0x004d899c` |
 | 4 | No flag | update |  | No flag | Nobody holds the point, so it still shows no flag. |  |  | `0x004d89a6` |
 

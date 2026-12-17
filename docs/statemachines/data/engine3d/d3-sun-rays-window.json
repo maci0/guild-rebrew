@@ -109,13 +109,10 @@
       "to": "none",
       "event": "frame",
       "guard": "town && later",
-      "actions": [
-        "rays = 0"
-      ],
       "calls": [
         "StopSonnenstrahlen"
       ],
-      "doc": "An hour has passed since the clearing: the rays fade out and the window is closed.",
+      "doc": "An hour has passed since the clearing and the window is closed. When a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; the object stays and is faded by d3_UpdateSunRays (see d3-sun-rays-fade), so rays stays set here.",
       "src": "d3_UpdateLightningAndThunder.c:65"
     },
     {
@@ -136,6 +133,6 @@
   "notes": [
     "The table is named gm_SnowProbability in the reconstruction but is read here for any season, so it is described as precipitation.",
     "While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (line 28).",
-    "CreateSonnenstrahlen and StopSonnenstrahlen are not covered by this machine."
+    "StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (sonnenstrahlen.c:14 to 19); d3-sun-rays-fade covers the fade and the release."
   ]
 }

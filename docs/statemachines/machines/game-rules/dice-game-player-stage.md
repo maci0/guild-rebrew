@@ -12,7 +12,7 @@ Stage of one of the two players in the Wirtshaus (tavern) dice game. gm_ExecuteD
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 14 | `game +0x28 (player entity +0x0c) and game +0x4c (player entity +0x30)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Dice game player stage](../../svg/game-rules/dice-game-player-stage.svg)
 

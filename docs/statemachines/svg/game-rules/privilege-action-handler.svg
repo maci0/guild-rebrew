@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 702" width="1570" height="702" role="img" aria-labelledby="t d" data-machine="privilege-action-handler" data-body="0 74 1570 628">
-<title id="t">Office privilege handler with per round use flag</title><desc id="d">Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), Gegenspionage (counter espionage), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.</desc>
+<title id="t">Office privilege handler with per round use flag</title><desc id="d">Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), change seats (named Gegenspionage, counter espionage, in the sources), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

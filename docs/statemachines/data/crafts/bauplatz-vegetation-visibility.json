@@ -57,7 +57,7 @@
         "1": "some",
         "2": "all"
       },
-      "doc": "Vegetation objects visible: 0 none, 1 the first 'detail' objects, 2 all."
+      "doc": "Vegetation objects visible: 0 none, 1 only the first object (detail 1), 2 all. Detail 0 shows none even when no building stands on the site."
     }
   ],
   "events": [
@@ -110,7 +110,7 @@
       "calls": [
         "lc_SetVegetationVisible"
       ],
-      "doc": "No building is on the site. The vegetation is shown; with detail below 2 only the first few objects are shown.",
+      "doc": "No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none.",
       "src": "lc_UpdateBuildingVegetation.c:58"
     }
   ],

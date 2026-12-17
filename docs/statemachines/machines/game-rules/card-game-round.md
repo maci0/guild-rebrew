@@ -12,7 +12,7 @@ Advances one round of the tavern card game. Each call runs the step for the curr
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 11 | `gm_CardGameState->state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Card game round sequencer](../../svg/game-rules/card-game-round.svg)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | step |  | 1 Ante and deal | Opens the round. The return flags tell the dialog whether to wait for the human player (0x21) or continue directly (0x10). | `ret = xb0 ? 0x10 : 0x21` |  | `gm_StepCardGameRound.c:17` |
+| 0 | 0 Start | step |  | 1 Ante and deal | Opens the round. The return flags tell the dialog to wait for the player to set the stake (0x21, the player opens) or to continue with a guest's stake (0x10). | `ret = xb0 ? 0x10 : 0x21` |  | `gm_StepCardGameRound.c:17` |
 | 1 | 1 Ante and deal | step |  | 2 First prompt | Collects every player's ante, deals the opening cards, scores the board and lets each player choose a bet. The dialog continues without waiting. | `ret = 0` | `gm_CollectCardGameAnte` `gm_DealInitialCards` `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound.c:20` |
 | 2 | 2 First prompt | step |  | 3 Fourth card | Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input. | `ret = (xb0 ? 0 : 0x20) \| 9` |  | `gm_StepCardGameRound.c:27` |
 | 3 | 3 Fourth card | step |  | 4 Second bet | Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot. | `ret = 0` | `gm_EvaluateCardGameBoard` `ai_EvaluateCardGameFold` `gm_DealFourthCard` `gm_CollectCardGameBets` | `gm_StepCardGameRound.c:30` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `xb0` | input | bool | 0 |  | Field +0xb0 of the card game state. When set, the round runs without pausing for input; when clear, the sequencer adds flag 0x20 so the dialog waits for the human player. Its exact game meaning (human at the table or spectated game) is not verified. |
+| `xb0` | input | int | 0 | 0 = the player opens, 1 = guest 1 opens, 2 = guest 2 opens | Field +0xb0 of the card game state: the seat that opens the round, rolled 0 to 2 by gm_ResetCardGameRound. When it is 0 the player sets the stake in the dialog, so the sequencer adds flag 0x20 and the dialog waits for his input; when a guest opens, the dialog shows the guest's stake and continues. |
 | `ret` | output | int | 0 |  | Flag word returned to the card game dialog after each call. 0 means call again immediately. Observed values: 0x10 continue, 0x21 and 0x29 present cards and wait for the player, 0x09 present without waiting, 0x1c redraw cards, bets and pot. Individual bits are not yet verified. |
 
 ## Sources
@@ -105,3 +105,4 @@ stateDiagram-v2
 ## Notes
 
 - The meaning of the returned flag bits (0x01, 0x08, 0x10, 0x20) is inferred from how d2_RunCardGameDialog uses them and is not yet verified bit by bit.
+- The deck has 24 cards, 6 ranks by 4 suits; three players get five cards each. Hands rank high card, pair, two pairs, three of a kind, straight, full house, flush, four of a kind, straight flush (maintainer's reading; the rating is in card-game-ai-hand-rating).

@@ -10,9 +10,9 @@ Two cursors walk the lists of historical office holders and historical rulers. E
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 8 | `gm_NextHistoricalOfficeId / gm_NextHistoricalRulerId` |
+| fsm | 4 (Micro) | 2 | 9 | `gm_NextHistoricalOfficeId / gm_NextHistoricalRulerId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Historical entry cursor](../../svg/game-rules/historical-entry-cursor.svg)
 
@@ -29,6 +29,7 @@ stateDiagram-v2
     any_state --> s0: reset
     any_state --> s0: load-save [saved_pending]
     any_state --> s1: load-save
+    any_state --> s1: load-failed
     any_state --> s1: free
 ```
 
@@ -50,15 +51,17 @@ stateDiagram-v2
 | 4 | any state | reset |  | Next entry pending | The first historical person of each list becomes pending; nobody is current yet after the table load. |  |  | `gm_historical_table.c:29` |
 | 5 | any state | load-save | `saved_pending` | Next entry pending | The savegame continues the list where it stopped. |  |  | `ls_LoadHighOfficeTargets.c:14` |
 | 6 | any state | load-save |  | List exhausted | The savegame holds -1 as pending id or could not be read, so no further historical person appears. |  |  | `ls_LoadHighOfficeTargets.c:10` |
-| 7 | any state | free |  | List exhausted | The lists are gone, so the cursor is cleared. |  |  | `gm_FreeHistoricalTable.c:31` |
+| 7 | any state | load-failed |  | List exhausted | The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there. |  |  | `gm_historical_table.c:27` |
+| 8 | any state | free |  | List exhausted | The lists are gone, so the cursor is cleared. |  |  | `gm_FreeHistoricalTable.c:31` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity (lines 131 and 146). |
-| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists are loaded at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list. |
+| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists are loaded successfully at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list. |
 | `load-save` | ls_LoadHighOfficeTargets(stream) | A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1. |
+| `load-failed` | historical table load fails | ai_LoadHistoricalDfn returns nonzero at start-up. |
 | `free` | gm_FreeHistoricalTable() | The lists are freed and every id is set to -1. |
 
 ## Variables

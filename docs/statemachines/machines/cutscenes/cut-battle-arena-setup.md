@@ -12,7 +12,7 @@ Builds the battlefield for a shown fight: picks the scenario scene from the figh
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 19 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Battle arena setup](../../svg/cutscenes/cut-battle-arena-setup.svg)
 
@@ -62,9 +62,9 @@ stateDiagram-v2
 | Prepare map |  | normal | The boot marker model is acquired, the walk map is created if the scene has none, camera pan speed is set and the arena markers are collected. |  |
 | Sync raided carts |  | normal | The owning machine sends one sell command per raided cart and waits until the command queue is empty. |  |
 | Spawn fighters |  | normal | Party one's fighters appear at dummy_OFFENSE_ENTRY with texture set 5, party two's at dummy_DEFENSE_ENTRY with texture set 4 and a 1.2 times scale factor on field +0x1a0. |  |
-| Place carts and goods |  | normal | All nine WARE markers are hidden, then each raided cart gets a small, medium or large cart model and up to three goods crates on shuffled WARE markers that can be clicked. |  |
+| Place carts and goods |  | normal | All nine WARE markers are hidden, then each raided cart gets a small, medium or large cart model and up to three goods crates on shuffled WARE markers that can be clicked. A cart whose record no longer has goods is struck from the cutscene's cart list (set to -1), and an unused dummy_KARREN marker is hidden. |  |
 | Block border |  | normal | The walk map is rebuilt and the outer rim cells are marked 0xd, not walkable. |  |
-| Arena ready |  | final | The damage scale is set from the building's tech effect 6 plus 1.4, or 1.0 without a building. |  |
+| Arena ready |  | final | The damage scale is set from tech effect 6 of the target building (+0x14) plus 1.4, or 1.0 without a building. |  |
 
 ## Transitions
 
@@ -81,12 +81,12 @@ stateDiagram-v2
 | 8 | Pick scenario | automatic |  | Reset battle tables | No rule matches, so no scenario scene is loaded and the current scene is used. |  |  | `0x004d2115` |
 | 9 | Reset battle tables | advance |  | Load weapon sounds | Tables are cleared. |  | `d3_UpdateSeasonTextures` | `0x004d21f3` |
 | 10 | Load weapon sounds | advance |  | Load voice sets | Weapon banks are loaded. |  | `sb_LoadSampleBank` | `0x004d2269` |
-| 11 | Load voice sets | automatic | `type_two == type_target` | Prepare map | Both buildings have the same combat type, so party two's five banks are reused. | `shared_voices = 1` | `sb_LoadLocalizedSampleBank` | `0x004d23a7` |
+| 11 | Load voice sets | automatic | `type_two == type_target` | Prepare map | Both buildings have the same combat type, so the five banks loaded for the building at +0x10c are reused for the other side. | `shared_voices = 1` | `sb_LoadLocalizedSampleBank` | `0x004d23a7` |
 | 12 | Load voice sets | automatic |  | Prepare map | The sides differ, so a second voice set (DIEBE, RAEUBER or SOELDNER) is loaded. | `shared_voices = 0` | `sb_LoadLocalizedSampleBank` | `0x004d23ad` |
-| 13 | Prepare map | advance | `local_is_host && (flags & 1)` | Sync raided carts | This machine owns the cutscene and the fight is a cart raid. |  | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cm_StepCommandQueue` | `0x004d25a9` |
+| 13 | Prepare map | advance | `local_is_host && (flags & 1)` | Sync raided carts | This machine owns the cutscene and the fight is a cart raid. |  | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_StepCommandQueue` | `0x004d25a9` |
 | 14 | Prepare map | advance |  | Spawn fighters | No cart bookkeeping is needed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2608` |
 | 15 | Sync raided carts | advance |  | Spawn fighters | All queued commands are confirmed. |  | `cut_SpawnCombatActor` `SelectTextureSet` | `0x004d2604` |
-| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_TraverseSceneObjects` `d3_FindSceneObject` `d3_LoadObjectFile` | `0x004d270b` |
+| 16 | Spawn fighters | advance |  | Place carts and goods | The units standing in the arena scene are collected into ch_ContextCharacters. |  | `d3_TraverseSceneObjects` `d3_FindSceneObject` `d3_SetObjectVisible` `gm_ShuffleBytes` `gm_QueryEntities` `gm_FindRecordById` `gm_NextEntityQueryMatch` `d3_TransformPoint` `d3_LoadObjectFile` `d3_SetNodePosition` `d3_SetSubtreeVisible` | `0x004d270b` |
 | 17 | Place carts and goods | advance |  | Block border | Carts and crates are placed. |  | `d3sm_Rebuild` | `0x004d297a` |
 | 18 | Block border | advance |  | Arena ready | The rim is blocked. |  | `gm_GetBuildingTechEffect` | `0x004d2a21` |
 
@@ -104,8 +104,8 @@ stateDiagram-v2
 | `special_site` | input | bool | 0 |  | gm_CheckEntityType on the target building returns nonzero. In that branch the categories 0x10, 0xc, 0xb and 0xd (robber camp, quarry, forest, mine) are tested. |
 | `category` | input | int | 4 | 4 = thieves' den line, 11 = forest plot (Waldstueck), 12 = quarry (Steinbruch), 13 = mine, 16 = robber camp (Raeuberlager), 19 = town guard (Stadtwache) | Category byte of the target building's prototype. |
 | `level` | input | int | 1 | 1..3 | Building level 1 to 3, used for thieves' dens and guard houses. |
-| `type_two` | input | int | 0 | 0 = mercenaries (Soeldner), 1 = robbers (Raeuber), 2 = thieves (Diebe) | cut_GetBuildingCombatType of party two's building (+0x10c). |
-| `type_target` | input | int | 0 | 0 = mercenaries (Soeldner), 1 = robbers (Raeuber), 2 = thieves (Diebe) | cut_GetBuildingCombatType of the building at +0x14. |
+| `type_two` | input | int | 0 | 0 = mercenaries (Soeldner), 1 = robbers (Raeuber), 2 = thieves (Diebe) | cut_GetBuildingCombatType of the building at cutscene +0x10c, the aggressor's (party one's) home building, which also receives the plunder in a cart raid. The value is kept from the last fight when the building is not found. |
+| `type_target` | input | int | 0 | 0 = mercenaries (Soeldner), 1 = robbers (Raeuber), 2 = thieves (Diebe) | cut_GetBuildingCombatType of the target building at cutscene +0x14. The value is kept from the last fight when the building is not found. |
 | `local_is_host` | input | bool | 1 |  | cut_CombatActive (the cutscene's owning player id) equals the local player's id. |
 | `scenario` | output | int | 0 | 0 = none loaded, 1 = STADT, 2 = BERGPASS, 3 = RAEUBERLAGER, 4 = STEINBRUCH, 5 = WALDSTUECK, 6 = MINE, 7 = SCHMUGGLERLOCH, 8 = UNTERSCHLUPF, 9 = DIEBESGILDE, 10 = STADTWACHE_KLEIN, 11 = STADTWACHE_MITTEL, 12 = STADTWACHE_GROSS | Scenario scene that was loaded. |
 | `border` | output | int | 10 | 10..15 | Width in map cells of the blocked rim around the arena (15 in the robber camp). |

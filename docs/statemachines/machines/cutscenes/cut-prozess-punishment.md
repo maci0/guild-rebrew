@@ -12,7 +12,7 @@ Turns the sentence of the judge into consequences for the convicted person. The 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Carrying out a sentence](../../svg/cutscenes/cut-prozess-punishment.svg)
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `sentence` | input | int | 3 | 0..9 | Sentence from 0 (mild) to 9 (death). |
 | `has_office` | input | bool | 1 |  | The convicted person holds an office (Amt). |
-| `human` | input | bool | 1 |  | The convicted person is a human player. The execution then gets flag 128, so the player has to watch it. |
+| `human` | input | bool | 1 |  | The convicted person has person state 6 or 7 (a human player). The execution event then gets flags 0xa2 instead of 0x22: mask 0x80 makes cut_CutsceneReady wait while a human participant is busy in another scene instead of striking him off. No transition guard depends on it; it changes only the flags of the planned execution. |
 | `wealth` | input | int | 10000 | 0..10000000 | Wealth of the convicted person. |
 | `fine` | output | int | 0 | 0..10000000 | Money taken per payment: three percent of the wealth. |
 | `payments` | output | int | 0 | 0..4 | Number of payments. |

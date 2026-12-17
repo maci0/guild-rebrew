@@ -5,7 +5,7 @@
   "parent": "d3-scene-context",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "d3_UniverseStateFlags records which runtime buffers of the current context are released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given.",
+  "summary": "d3_UniverseStateFlags records which runtime buffers of the current context are marked released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given. Only GOLD acts on bit 1; GOLDTL and GOLDDETL store it without touching objects.",
   "stateVar": "d3_UniverseStateFlags",
   "sources": [
     {
@@ -106,19 +106,19 @@
       "id": "s1",
       "label": "1 Object banks released",
       "value": "1",
-      "doc": "The per-object render banks of the current scene were released to save memory; objects must be inflated again before drawing."
+      "doc": "Object banks are marked released. In GOLD the per-object render banks were freed and must be inflated again before drawing; GOLDTL and GOLDDETL free nothing for this bit (they only release the terrain surfaces when a floor exists, whatever the argument)."
     },
     {
       "id": "s2",
       "label": "2 Floor buffers released",
       "value": "2",
-      "doc": "The floor (terrain) geometry buffers of the current scene were released; the terrain must be rebuilt before drawing."
+      "doc": "The floor (terrain) geometry is marked released. GOLD freed the floor geometry buffers; GOLDTL and GOLDDETL call d3_UniverseCleanupNoop and release the terrain surfaces."
     },
     {
       "id": "s3",
       "label": "3 Objects and floor released",
       "value": "3",
-      "doc": "Both object banks and floor geometry are released, the state of a scene that is parked in the background."
+      "doc": "Both groups are marked released, the state of a scene that is parked in the background. What was really freed depends on the edition (see s1 and s2)."
     },
     {
       "id": "route",
@@ -137,7 +137,10 @@
       ],
       "calls": [
         "d3_UniverseCleanupNoop",
-        "d3_ReleaseTerrainSurfaces"
+        "d3_ReleaseTerrainSurfaces",
+        "d3_ReleaseFloorGeometryBuffers",
+        "d3_VisitSceneNodes",
+        "d3_FreeObjectInflatedBanks"
       ],
       "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:25-31). The argument is stored unmasked.",
       "src": "d3_DeinitUniverse.c:45"
@@ -152,9 +155,13 @@
       "calls": [
         "d3_RebuildFloorMeshes",
         "d3_UniverseFloorInitNoop",
-        "d3sm_Rebuild"
+        "d3sm_Rebuild",
+        "d3_InitFloorGeometryBuffers",
+        "d3_VisitSceneNodes",
+        "d3_InflateObject",
+        "d3sm_Build"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:28-36). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt.",
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:28-36). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Build in GOLD, d3_RefreshSceneForFlags.c:38-39).",
       "src": "d3_InitUniverse.c:32"
     },
     {

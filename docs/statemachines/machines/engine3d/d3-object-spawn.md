@@ -12,7 +12,7 @@ d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art,
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene object spawn and node kind](../../svg/engine3d/d3-object-spawn.svg)
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 - [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
 - [Node kind 5 and 6 switch](d3-object-highlight-mode.md): d3_SetHighlightMode visits every scene node with mask 6 and switches r named nodes between kind 5 and kind 6, then relights the scene. The graphics options call it with 0 or 1.
 - [Object LOD page selection](d3-object-lod-select.md): d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.
-- [Object world and camera matrix cache](d3-object-view-matrix-cache.md): Two flag bits remember that an object's world matrix and its camera relative matrix are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
+- [Object world and camera matrix cache](d3-object-view-matrix-cache.md): Two flag masks of +0x216 remember that an object's world matrix (0x20) and its camera relative matrix (0x40) are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.
 
 ## Notes
 

@@ -94,6 +94,8 @@
       "to": "done",
       "guard": "pending <= 0",
       "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
       "src": "cut_RunPendingCutscenes.c:35",
@@ -104,6 +106,7 @@
       "to": "playing",
       "guard": "takes_part",
       "calls": [
+        "cut_IsParticipant",
         "cut_ExecuteCutscene"
       ],
       "src": "cut_RunPendingCutscenes.c:26",
@@ -116,7 +119,9 @@
         "pending = pending - 1"
       ],
       "calls": [
-        "cut_FreeCutscene"
+        "cut_IsParticipant",
+        "cut_FreeCutscene",
+        "cut_FindLowestIdFlaggedCutscene"
       ],
       "src": "cut_RunPendingCutscenes.c:32",
       "doc": "The event concerns somebody else and is deleted unseen."
@@ -130,7 +135,8 @@
         "pending = pending - 1"
       ],
       "calls": [
-        "cut_FreeCutscene"
+        "cut_FreeCutscene",
+        "cut_FindLowestIdFlaggedCutscene"
       ],
       "src": "cut_RunPendingCutscenes.c:30",
       "doc": "The event is over, its entry is released and the next one follows."

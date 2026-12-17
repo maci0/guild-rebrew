@@ -51,7 +51,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value."
+      "doc": "Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller gm_HandleAbbittePrivilege.c:24,36 discards it."
     },
     {
       "name": "amount",
@@ -134,7 +134,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, gm_HandleAbbittePrivilege, discards the value and still reports the privilege as used (2 or 10).",
       "src": "gm_HandleAbbitte.c:39"
     },
     {
@@ -202,7 +202,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
+      "doc": "The form is removed and 1 (carried out) or 0 (cancelled) is returned. gm_HandleAbbittePrivilege ignores this value and returns 2 or 10 either way.",
       "src": "gm_HandleAbbitte.c:77"
     }
   ],

@@ -12,7 +12,7 @@ Shows the ruin of a family that has run out of money. In single player games the
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Bankruptcy scene (Pleite)](../../svg/cutscenes/cut-pleite-cutscene.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `cut_StartSceneCutscene` `evt_StartGfxScript` | `cut_RunPleiteCutscene.c:82` |
+| 0 | Before the scene | start |  | Ruined house | The scene opens. |  | `gm_LookupEntityRecordById` `sb_LoadLocalizedSampleBank` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` `d3_InitSkyLayer` `evt_StartGfxScript` `cut_WaitForTimeoutOrInput` | `cut_RunPleiteCutscene.c:82` |
 | 1 | Ruined house | step |  | First speech | The speaker begins. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene.c:89` |
 | 2 | First speech | step |  | Rain | The weather turns bad. |  | `d3_CreateSceneRain` | `cut_RunPleiteCutscene.c:95` |
 | 3 | Rain | step |  | Second speech | The speaker goes on. |  | `d3snd_QueueSoundIfAllowed` | `cut_RunPleiteCutscene.c:98` |
@@ -68,8 +68,8 @@ stateDiagram-v2
 | 6 | First speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene.c:93` |
 | 7 | Rain | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene.c:96` |
 | 8 | Second speech | right-click |  | Message | The player has seen enough. |  | `d2_ShowMessageBox` | `cut_RunPleiteCutscene.c:101` |
-| 9 | Message | read | `single` | Game over | The game is lost. | `game_over = 1` | `main_ExitToFrameHandler` | `cut_RunPleiteCutscene.c:127` |
-| 10 | Message | read |  | Property dissolved | House and goods of the family are sold off. | `game_over = 1` | `gm_LiquidateEntityAssets` | `cut_RunPleiteCutscene.c:131` |
+| 9 | Message | read | `single` | Game over | The scene is torn down, the family head's health is set to 0 and the game is left for the main menu. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_ReleaseSampleBank` `msx_RestoreMusicIfAllowed` `main_ExitToFrameHandler` | `cut_RunPleiteCutscene.c:127` |
+| 10 | Message | read |  | Property dissolved | The scene is torn down and house and goods of the family are sold off. | `game_over = 1` | `cut_FadeToBlack` `evt_StopScriptIfActive` `cut_WaitForScript` `d3_DestroySkyLayer` `d3_DestroySceneRain` `cut_CleanupCutscene` `d3snd_StopTrackedVoices` `sb_ReleaseSampleBank` `msx_RestoreMusicIfAllowed` `gm_LiquidateEntityAssets` | `cut_RunPleiteCutscene.c:131` |
 
 ## Events
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `single` | input | bool | 1 |  | Single player game (bit 8 of the mode flags). |
+| `single` | input | bool | 1 |  | Single player game (mask 8 of gm_ClientModeFlags). The message text is chosen by mask 4 (network game) instead. |
 | `game_over` | output | bool | 0 |  | The game of this player is over. |
 
 ## Sources

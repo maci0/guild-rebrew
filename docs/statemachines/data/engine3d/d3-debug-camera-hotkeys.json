@@ -59,7 +59,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x02 of the first render quality flag byte."
+      "doc": "Mask 0x02 of the first render quality flag byte (d3_RenderQualityFlags): anisotropic texture filtering. d3_ResetRenderStates copies the edited flags back and sets d3_AnisotropicFilterEnabled from this mask."
     },
     {
       "name": "node_selected",
@@ -151,7 +151,7 @@
         "last = scancode",
         "node_selected = !node_selected"
       ],
-      "doc": "C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene.",
+      "doc": "C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene. When the camera is selected and no kind 4 node exists, the selection stays on the camera (0x00448bdc).",
       "src": "0x00448bb6"
     },
     {
@@ -167,7 +167,7 @@
         "d3_InvalidateSceneRenderCache",
         "d3_ResetRenderStates"
       ],
-      "doc": "B flips bit 0x02 of the render quality flags and rebuilds render state. What that bit switches was not established.",
+      "doc": "B toggles anisotropic texture filtering: mask 0x02 is flipped in a copy of the render quality flags, which d3_ResetRenderStates applies to texture stage 0 and stores back (d3_ResetRenderStates.c:41-54, 90).",
       "src": "0x00448b87"
     },
     {

@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The cached record still holds a live slot (id not 0xffff) and its byte +8 is nonzero."
+      "doc": "The cached record still holds a used slot (id not 0xffff) and its byte +8 is nonzero. Only the slot is checked, so a slot reused by another person passes."
     },
     {
       "name": "best_wealth",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The scan found a used slot with kind byte below 10 and byte +8 above 0."
+      "doc": "The scan found a used slot with kind byte below 10, byte +8 nonzero and gm_CalcPersonWealth above -100000 (start value 0xfffe7960 at 0x004fd40f). Ties keep the lowest slot index."
     }
   ],
   "events": [

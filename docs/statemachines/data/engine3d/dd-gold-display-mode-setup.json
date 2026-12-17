@@ -287,7 +287,11 @@
       "guard": "!step_ok",
       "returns": "0",
       "doc": "Windows could not create the DIB section. The function returns without releasing the window device context.",
-      "src": "0x0041dc50"
+      "src": "0x0041dc50",
+      "calls": [
+        "GetDC",
+        "CreateDIBSection"
+      ]
     },
     {
       "from": "gdi",
@@ -297,6 +301,7 @@
         "ret = 1"
       ],
       "calls": [
+        "GetDC",
         "CreateDIBSection",
         "ReleaseDC",
         "d3_ClearSoftwareViewport",

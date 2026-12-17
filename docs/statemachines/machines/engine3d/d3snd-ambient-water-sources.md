@@ -12,7 +12,7 @@ Finds water near the camera and plays up to two looping water sounds. The camera
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 5 | `d3snd_AmbientVoiceSlotA, d3snd_AmbientVoiceSlotB` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ambient water sound sources](../../svg/engine3d/d3snd-ambient-water-sources.svg)
 

@@ -110,13 +110,13 @@
     {
       "id": "music-scheduler",
       "label": "Background music scheduler",
-      "doc": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame.",
+      "doc": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given.",
       "machine": "music-scheduler"
     },
     {
       "id": "msx-ail-lifecycle",
       "label": "Miles Sound System startup flag",
-      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. Every other wrapper returns -1 while it is 0.",
+      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers.",
       "machine": "msx-ail-lifecycle"
     },
     {

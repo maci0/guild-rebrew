@@ -5,7 +5,7 @@
   "parent": "map-game-rules-combat",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
+  "summary": "Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
   "stateVar": "io_RightShiftKeyDown",
   "sources": [
     {
@@ -148,7 +148,7 @@
       "calls": [
         "cut_UpdateActiveBombs"
       ],
-      "doc": "The player let go of Right Shift, so the mouse works normally again.",
+      "doc": "The player let go of Right Shift. The function stops setting cursor 0x21 and ignores the mouse buttons; it does not reset the cursor itself.",
       "src": "gm_HandleCannonAimInput.c:24"
     },
     {
@@ -207,9 +207,10 @@
       "guard": "right_released",
       "calls": [
         "d3sm_RaycastScreenPoint",
+        "d3_GridPointToWorld",
         "io_ClearInputButtonFlags"
       ],
-      "doc": "The player pointed at nothing the bomb could land on. The click is consumed without effect.",
+      "doc": "The ray met no ground, or the hit point has no grid position. The click is consumed without effect.",
       "src": "gm_HandleCannonAimInput.c:33"
     },
     {
@@ -220,6 +221,7 @@
     }
   ],
   "notes": [
-    "The state is the key itself: the function keeps nothing between frames except the cursor id and the cleared selection."
+    "The state is the key itself: the function keeps nothing between frames except the cursor id and the cleared selection.",
+    "Dead code: rebrew binary xrefs finds no caller of 0x00536740 and the 32-bit value 0x00536740 occurs nowhere in Europa1400Gold_TL.exe, so no table points to it either. functions.tsv lists the function only for GOLDTL. The machine describes what the function would do if called."
   ]
 }

@@ -5,7 +5,7 @@
   "parent": "map-game-rules-economy",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once.",
+  "summary": "A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once per round; the round end clears the three amounts.",
   "stateVar": "bank + 0x71 + slot * 0xc (principal)",
   "sources": [
     {
@@ -40,8 +40,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "min": 1,
-      "doc": "Principal rolled for this slot from the borrower's wealth and the lender's cash."
+      "doc": "Principal rolled for this slot from the borrower's wealth and the lender's cash. It is 0 or negative when the lender has no cash or the borrower's wealth is not positive; such a value is stored but counts as no offer (only positive values and -1 count as set)."
     },
     {
       "name": "any_slot_set",
@@ -108,6 +107,9 @@
         "principal = rolled_principal"
       ],
       "calls": [
+        "gm_QueryEntitySum",
+        "cm_RequestMoveCredits",
+        "he_GetActiveKrediteByLender",
         "gm_CalcPersonWealth",
         "gm_CheckPrivilege",
         "gm_RandomMod",
@@ -158,7 +160,7 @@
   ],
   "notes": [
     "Only player borrowers (kind byte 6 at borrower +2) read or write the stored offers. Computer borrowers (ai_StartKreditNehmen) get freshly rolled offers on every call and nothing is stored.",
-    "No C code resets a slot to 0 after it is taken, so once all three offers are taken the lender makes no further player offers; save and load handling of these bytes was not traced.",
+    "The end of the round clears the three principals (confirmed by replaying a recorded game; the clearing code was not located here), so a lender rolls new offers in the next round once all three are 0. Within a round a taken offer stays -1.",
     "The stored offers and the -1 mark are written directly to the local building record, not through a command, so other clients in a network game do not see them.",
     "For a player borrower in game years below 6, a lender whose owner slot kind is not 6 or 7 is topped up with up to 20 percent of the borrower's wealth (at most 64000) through cm_RequestMoveCredits when its cash is lower than that."
   ]

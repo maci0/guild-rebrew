@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The person holds an office."
+      "doc": "The person's record is found (gm_LookupEntityRecordById of slot field +0x10) and he holds an office (byte +0x166 not 0)."
     },
     {
       "name": "blocked",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The person is blocked, for example in prison."
+      "doc": "Byte +0x1b1 of the person is above 0. It is the block counter that cm_ExBlockCharacter adds to (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote."
     },
     {
       "name": "parties_exist",
@@ -171,7 +171,7 @@
       "to": "done",
       "guard": "guest || holds_office == 0 || blocked",
       "src": "cut_HandleOfficeSessionStep.c:29",
-      "doc": "Guests, people without office and blocked people have no vote."
+      "doc": "Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1."
     },
     {
       "from": "entitled",

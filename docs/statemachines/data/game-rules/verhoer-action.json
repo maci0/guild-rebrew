@@ -5,7 +5,7 @@
   "parent": "privilege-dispatch",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_HandleVerhoer lets an office holder summon another office holder for a Verhoer (interrogation). It costs 8 action points (entity value +0x194), sends an office command for the target office and marks the privilege as used for this round.",
+  "summary": "gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another office holder. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used for this round (mask 0x40000 of +0x1cc).",
   "stateVar": "entity + 0x1cc & 0x40000",
   "sources": [
     {
@@ -36,7 +36,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Flag 0x40000 of entity +0x1cc: an interrogation was already ordered this round."
+      "doc": "Mask 0x40000 of entity +0x1cc: an interrogation was already ordered this round."
     },
     {
       "name": "x194",
@@ -75,7 +75,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, 8) allows the action (the player can afford 8 points)."
+      "doc": "d2_CheckActionBlocker(entity, 8) is nonzero: the player has at least 8 action points. Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "slot_arg",
@@ -201,7 +201,7 @@
       "actions": [
         "used = 0"
       ],
-      "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc drops bit 0x40000, so the person may interrogate again.",
+      "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again.",
       "src": "gm_RunRoundUpdate.c:111"
     },
     {
@@ -235,7 +235,10 @@
       ],
       "returns": "0x60",
       "doc": "The AI target does not exist or holds no office; 0x60 reports a bad target.",
-      "src": "gm_HandleVerhoer.c:77"
+      "src": "gm_HandleVerhoer.c:77",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "entry",
@@ -246,7 +249,10 @@
       ],
       "returns": "0x40",
       "doc": "No office seat matches the target office class; 0x40 reports the failure.",
-      "src": "gm_HandleVerhoer.c:83"
+      "src": "gm_HandleVerhoer.c:83",
+      "calls": [
+        "amt_FindOfficeSlotByType"
+      ]
     },
     {
       "from": "entry",
@@ -262,10 +268,11 @@
         "amt_SendOfficeCommand",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
       "returns": "0x10",
-      "doc": "The AI person orders the interrogation: the office command is sent, 8 points are paid and the round flag is set. A human target is told by message 0x1e10.",
+      "doc": "The AI person orders the interrogation: the office command removes the target from his seat, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10.",
       "src": "gm_HandleVerhoer.c:92"
     },
     {
@@ -318,7 +325,10 @@
       ],
       "returns": "0x40",
       "doc": "The chosen person holds no office that can be summoned.",
-      "src": "gm_HandleVerhoer.c:108"
+      "src": "gm_HandleVerhoer.c:108",
+      "calls": [
+        "amt_FindOfficeSlotByType"
+      ]
     },
     {
       "from": "picked",
@@ -351,20 +361,27 @@
         "amt_SendOfficeCommand",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "d2_DestroyForm"
       ],
       "returns": "0x91",
-      "doc": "The player confirms and can afford it: the office command is sent, 8 points are paid, the round flag is set and the dialog closes once the flag change is acknowledged.",
+      "doc": "The player confirms and can afford it: the office command removes the target from his seat, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10.",
       "src": "gm_HandleVerhoer.c:128"
     },
     {
       "from": "dialog",
       "to": "dialog",
       "event": "click-ok",
-      "doc": "The player confirms but cannot afford 8 points; the dialog stays open.",
-      "src": "gm_HandleVerhoer.c:120"
+      "doc": "The player confirms but has fewer than 8 points; message 0x74 says so and the dialog stays open.",
+      "src": "gm_HandleVerhoer.c:120",
+      "guard": "!blocker_ok",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "d2_ShowModalMessageBox"
+      ]
     },
     {
       "from": "dialog",

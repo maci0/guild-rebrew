@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "An action of type 0x3d with the same +0xac exists, the kidnapping this ransom belongs to."
+      "doc": "An action of type 0x3d with the same +0xac exists (the kidnapping this ransom belongs to). It only decides whether this ransom action sends its own state -1 before it is freed; the type 0x3d action itself is not changed."
     },
     {
       "name": "paid",
@@ -135,7 +135,7 @@
       "id": "s3",
       "label": "3 Paid",
       "value": "3",
-      "doc": "The ransom was paid and the victim is free. The kidnapping action still has to be closed."
+      "doc": "The AI victim paid and is free. Next tick the action looks for the matching kidnapping action and frees itself."
     },
     {
       "id": "sm1",
@@ -194,13 +194,20 @@
         "paid = 1"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
         "cm_SendBlockCharacter",
         "cm_RequestTransferCurrencyNoKill",
+        "he_GetEntityHomeTarget",
         "ch_StartMovement",
-        "cm_RequestChangeAttribute"
+        "cm_AppendPacketFieldValue",
+        "gm_GetEntityTableEntry"
       ],
-      "doc": "The player pays: the money goes to the kidnapper, the victim is unblocked and walks home. The code writes state 3 and then -1 before it returns (lines 140 and 163).",
+      "doc": "The player pays: the +0xb0 entity gets message 0x19d4, the money goes to it, the victim is unblocked and walks home when it has a character and a home target. When the guild building exists its fields +0x65 (cleared to -1), +0x69 and +0x4d and the receiver's table entry +0x20 record the ransom. The code writes state 3 and then -1 before it returns (lines 140 and 163), so this path never runs state 3.",
       "src": "gm_HandleLoesegeld.c:74"
     },
     {
@@ -212,6 +219,7 @@
         "freed = 1"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "he_FreeAction"
       ],
       "doc": "The player refuses and the thieves guild building is gone, so the action ends without a message.",
@@ -223,9 +231,11 @@
       "event": "tick",
       "guard": "prompt_active && button != -1",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
         "he_MessageBoxQuickjump"
       ],
-      "doc": "The player refuses to pay. The kidnapper is told with message 0x19d5 when the button is 1.",
+      "doc": "The player refuses to pay (button 1) and the +0xb0 entity gets message box 0x19d5 with a jump to the guild building. Any other button value ends the demand without a message.",
       "src": "gm_HandleLoesegeld.c:163"
     },
     {
@@ -237,6 +247,8 @@
         "freed = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_StartFilteredEntitySearch",
         "he_FreeAction"
       ],
       "doc": "The AI victim would pay, but the thieves guild building is gone. The action ends.",
@@ -251,13 +263,21 @@
         "paid = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
         "cm_SendBlockCharacter",
         "cm_RequestTransferCurrencyNoKill",
+        "he_GetEntityHomeTarget",
         "ch_StartMovement",
-        "cm_RequestChangeAttribute"
+        "cm_AppendPacketFieldValue",
+        "gm_GetEntityTableEntry"
       ],
-      "doc": "The AI victim pays (79 of 100 rolls): the money goes to the kidnapper and the victim is released and walks home.",
+      "doc": "The AI victim pays (79 of 100 rolls): the +0xb0 entity gets message 0x19d4 and the money, the guild building records the ransom, and the victim is unblocked and walks home when it has a character and a home target.",
       "src": "gm_HandleLoesegeld.c:225"
     },
     {
@@ -268,10 +288,12 @@
         "freed = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
-      "doc": "The AI victim refuses (21 of 100 rolls). The kidnapper gets refusal message 0x19d5.",
+      "doc": "The AI victim refuses (21 of 100 rolls). The +0xb0 entity gets refusal message 0x19d5.",
       "src": "gm_HandleLoesegeld.c:231"
     },
     {
@@ -284,10 +306,11 @@
       ],
       "calls": [
         "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "doc": "The matching kidnapping action (type 0x3d) is told to end, then this action is freed in the same call.",
+      "doc": "A kidnapping action (type 0x3d) with the same victim exists. The ransom action sends state -1 for itself (cm_SendSetHE(-1, this action)) and is freed in the same call; the kidnapping action is not touched.",
       "src": "gm_HandleLoesegeld.c:244"
     },
     {
@@ -298,9 +321,11 @@
         "freed = 1"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "he_FreeAction"
       ],
-      "doc": "No kidnapping action is left to close. The ransom action is freed.",
+      "doc": "No kidnapping action with the same victim exists. The ransom action is freed without a command.",
       "src": "gm_HandleLoesegeld.c:241"
     },
     {

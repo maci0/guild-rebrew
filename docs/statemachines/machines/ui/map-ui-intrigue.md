@@ -25,9 +25,9 @@ stateDiagram-v2
     state "Building action target pickers" as s5
     state "Divorce action" as s6
     state "Erpressung dialog" as s7
-    state "Gegenspionage order" as s8
-    state "Kidnapping action start" as s9
-    state "Pamphlet order dialog, action 0x35" as s10
+    state "Kidnapping action start" as s8
+    state "Pamphlet order dialog, action 0x35" as s9
+    state "Sessel vertauschen privilege" as s10
     state "Verhoer privilege dialog" as s11
     state "Zigeuner Blutrache dialog" as s12
     [*] --> s0
@@ -45,11 +45,11 @@ stateDiagram-v2
     s6 --> s0: done
     s0 --> s7: to-ui-d2-erpressung-dialog
     s7 --> s0: done
-    s0 --> s8: to-ui-d2-gegenspionage-dialog
+    s0 --> s8: to-ui-d2-entfuehrung-start
     s8 --> s0: done
-    s0 --> s9: to-ui-d2-entfuehrung-start
+    s0 --> s9: to-ui-d2-action-0x35-dialog
     s9 --> s0: done
-    s0 --> s10: to-ui-d2-action-0x35-dialog
+    s0 --> s10: to-ui-d2-gegenspionage-dialog
     s10 --> s0: done
     s0 --> s11: to-ui-d2-verhoer-dialog
     s11 --> s0: done
@@ -69,9 +69,9 @@ stateDiagram-v2
 | Building action target pickers |  | normal | Entry points of building actions that first need a target. Each one refuses when the building's owner is blocked, then opens a picker with its own filter and hands the pick to its own follow up dialog. Afterwards the HUD is restored. | [Building action target pickers](ui-d2-target-select-launch.md) |
 | Divorce action |  | normal | Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth. | [Divorce action](ui-d2-divorce-action.md) |
 | Erpressung dialog |  | normal | Blackmail action. A computer character rolls against the evidence it holds and either sends the blackmail or loses favour. A player gets a list of persons with known crimes and picks a victim. | [Erpressung (blackmail) dialog](ui-d2-erpressung-dialog.md) |
-| Gegenspionage order |  | normal | Office privilege that sets the two subordinate office holders on a spy hunt. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly. | [Gegenspionage (counter espionage) order](ui-d2-gegenspionage-dialog.md) |
 | Kidnapping action start |  | normal | Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog. | [Kidnapping action start](ui-d2-entfuehrung-start.md) |
 | Pamphlet order dialog, action 0x35 |  | normal | The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d. | [Pamphlet (smear campaign) order dialog, action 0x35](ui-d2-action-0x35-dialog.md) |
+| Sessel vertauschen privilege |  | normal | Office privilege "change seats" (form privillegien\sessel_vertauschen): the holders of the two office ranks below the actor swap their seats (see amt-office-swap). The sources call the function d2_RunGegenspionageDialog (counter espionage), which is misleading. | [Sessel vertauschen (change seats) privilege](ui-d2-gegenspionage-dialog.md) |
 | Verhoer privilege dialog |  | normal | An office holder has another office holder interrogated and gets a hold over him for a day. | [Verhoer (interrogation) privilege dialog](ui-d2-verhoer-dialog.md) |
 | Zigeuner Blutrache dialog |  | normal | Fortune teller order (form Locations\zigeuner\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm. | [Zigeuner Blutrache (curse) dialog](ui-d2-blutrache-curse-dialog.md) |
 
@@ -93,12 +93,12 @@ stateDiagram-v2
 | 11 | Divorce action | done |  | View shown | Divorce action has finished its step and control returns to the caller. |  |  |  |
 | 12 | View shown | to-ui-d2-erpressung-dialog |  | Erpressung dialog | The player opens an order against or for another person. |  |  |  |
 | 13 | Erpressung dialog | done |  | View shown | Erpressung dialog has finished its step and control returns to the caller. |  |  |  |
-| 14 | View shown | to-ui-d2-gegenspionage-dialog |  | Gegenspionage order | The player opens an order against or for another person. |  |  |  |
-| 15 | Gegenspionage order | done |  | View shown | Gegenspionage order has finished its step and control returns to the caller. |  |  |  |
-| 16 | View shown | to-ui-d2-entfuehrung-start |  | Kidnapping action start | The player opens an order against or for another person. |  |  |  |
-| 17 | Kidnapping action start | done |  | View shown | Kidnapping action start has finished its step and control returns to the caller. |  |  |  |
-| 18 | View shown | to-ui-d2-action-0x35-dialog |  | Pamphlet order dialog, action 0x35 | The player opens an order against or for another person. |  |  |  |
-| 19 | Pamphlet order dialog, action 0x35 | done |  | View shown | Pamphlet order dialog, action 0x35 has finished its step and control returns to the caller. |  |  |  |
+| 14 | View shown | to-ui-d2-entfuehrung-start |  | Kidnapping action start | The player opens an order against or for another person. |  |  |  |
+| 15 | Kidnapping action start | done |  | View shown | Kidnapping action start has finished its step and control returns to the caller. |  |  |  |
+| 16 | View shown | to-ui-d2-action-0x35-dialog |  | Pamphlet order dialog, action 0x35 | The player opens an order against or for another person. |  |  |  |
+| 17 | Pamphlet order dialog, action 0x35 | done |  | View shown | Pamphlet order dialog, action 0x35 has finished its step and control returns to the caller. |  |  |  |
+| 18 | View shown | to-ui-d2-gegenspionage-dialog |  | Sessel vertauschen privilege | The player opens an order against or for another person. |  |  |  |
+| 19 | Sessel vertauschen privilege | done |  | View shown | Sessel vertauschen privilege has finished its step and control returns to the caller. |  |  |  |
 | 20 | View shown | to-ui-d2-verhoer-dialog |  | Verhoer privilege dialog | The player opens an order against or for another person. |  |  |  |
 | 21 | Verhoer privilege dialog | done |  | View shown | Verhoer privilege dialog has finished its step and control returns to the caller. |  |  |  |
 | 22 | View shown | to-ui-d2-blutrache-curse-dialog |  | Zigeuner Blutrache dialog | The player opens an order against or for another person. |  |  |  |
@@ -115,9 +115,9 @@ stateDiagram-v2
 | `to-ui-d2-target-select-launch` | Building action target pickers | The player opens an order against or for another person: Building action target pickers. |
 | `to-ui-d2-divorce-action` | Divorce action | The player opens an order against or for another person: Divorce action. |
 | `to-ui-d2-erpressung-dialog` | Erpressung dialog | The player opens an order against or for another person: Erpressung (blackmail) dialog. |
-| `to-ui-d2-gegenspionage-dialog` | Gegenspionage order | The player opens an order against or for another person: Gegenspionage (counter espionage) order. |
 | `to-ui-d2-entfuehrung-start` | Kidnapping action start | The player opens an order against or for another person: Kidnapping action start. |
 | `to-ui-d2-action-0x35-dialog` | Pamphlet order dialog, action 0x35 | The player opens an order against or for another person: Pamphlet (smear campaign) order dialog, action 0x35. |
+| `to-ui-d2-gegenspionage-dialog` | Sessel vertauschen privilege | The player opens an order against or for another person: Sessel vertauschen (change seats) privilege. |
 | `to-ui-d2-verhoer-dialog` | Verhoer privilege dialog | The player opens an order against or for another person: Verhoer (interrogation) privilege dialog. |
 | `to-ui-d2-blutrache-curse-dialog` | Zigeuner Blutrache dialog | The player opens an order against or for another person: Zigeuner Blutrache (curse) dialog. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
@@ -133,9 +133,9 @@ stateDiagram-v2
 | `d2_StartEinbruchTargetSelect` | C source | RELOC | GOLDTL `0x005ad5a0` | [`d2_StartEinbruchTargetSelect.c`](../../../../src/Develop/Units/d2.v1/d2_StartEinbruchTargetSelect.c) |
 | `d2_RunDivorceAction` | C source | RELOC | GOLDTL `0x005d52d0` | [`d2_RunDivorceAction.c`](../../../../src/Develop/Units/d2.v1/d2_RunDivorceAction.c) |
 | `d2_RunErpressungDialog` | C source | RELOC | GOLDTL `0x005d5930` | [`d2_RunErpressungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunErpressungDialog.c) |
-| `d2_RunGegenspionageDialog` | C source | RELOC | GOLDTL `0x005d7640` | [`d2_RunGegenspionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c) |
 | `d2_StartEntfuehrungDialog` | C source | RELOC | GOLDTL `0x005ae960` | [`d2_StartEntfuehrungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c) |
 | `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`d2_RunAction0x35Dialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c) |
+| `d2_RunGegenspionageDialog` | C source | RELOC | GOLDTL `0x005d7640` | [`d2_RunGegenspionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c) |
 | `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_OpenVerhoerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c) |
 | `d2_RunBlutracheDialog` | native disassembly | RELOC | GOLDTL `0x005e5a50` | [`d2_RunBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c) |
 
@@ -148,9 +148,9 @@ stateDiagram-v2
 - [Building action target pickers](ui-d2-target-select-launch.md): Entry points of building actions that first need a target. Each one refuses when the building's owner is blocked, then opens a picker with its own filter and hands the pick to its own follow up dialog. Afterwards the HUD is restored.
 - [Divorce action](ui-d2-divorce-action.md): Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.
 - [Erpressung (blackmail) dialog](ui-d2-erpressung-dialog.md): Blackmail action. A computer character rolls against the evidence it holds and either sends the blackmail or loses favour. A player gets a list of persons with known crimes and picks a victim.
-- [Gegenspionage (counter espionage) order](ui-d2-gegenspionage-dialog.md): Office privilege that sets the two subordinate office holders on a spy hunt. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.
 - [Kidnapping action start](ui-d2-entfuehrung-start.md): Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog.
 - [Pamphlet (smear campaign) order dialog, action 0x35](ui-d2-action-0x35-dialog.md): The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d. The action itself is actions/action-0x35-pamphlet.
+- [Sessel vertauschen (change seats) privilege](ui-d2-gegenspionage-dialog.md): Office privilege "change seats" (form privillegien\sessel_vertauschen): the holders of the two office ranks below the actor swap their seats (see amt-office-swap). The sources call the function d2_RunGegenspionageDialog (counter espionage), which is misleading. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.
 - [Verhoer (interrogation) privilege dialog](ui-d2-verhoer-dialog.md): An office holder has another office holder interrogated and gets a hold over him for a day. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 1 here. Non player entities decide without UI and return a status code. The player picks a target from office group 4, then confirms in a two button dialog.
 - [Zigeuner Blutrache (curse) dialog](ui-d2-blutrache-curse-dialog.md): Fortune teller order (form Locations\zigeuner\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm. Confirm sets a player bit, pays level * 32000 in a foreign building and sends packet type 0x9d, the Zigeuner service action (actions/action-0x9d-zigeuner-visit).
 

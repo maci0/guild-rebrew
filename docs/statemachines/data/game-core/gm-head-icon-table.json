@@ -44,7 +44,7 @@
       "type": "int",
       "init": 10,
       "min": 0,
-      "doc": "Number of 0x80-byte records the file yields."
+      "doc": "Number of complete 0x80-byte records in the file."
     },
     {
       "name": "count",
@@ -90,14 +90,15 @@
       "to": "loaded",
       "event": "load",
       "actions": [
-        "count = file_ok ? records : 0"
+        "count = file_ok ? records + 1 : 0"
       ],
       "calls": [
         "fopen",
         "fread",
+        "fclose",
         "m_alloc"
       ],
-      "doc": "Pass 1 counts 0x80-byte records until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry.",
+      "doc": "Pass 1 counts 0x80-byte reads until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. The read that hits the end of the file is counted too, so the table gets one entry more than the file has records, a second copy of the last record.",
       "src": "sim.c:975"
     },
     {
@@ -105,7 +106,7 @@
       "to": "loaded",
       "event": "load",
       "actions": [
-        "count = file_ok ? records : 0"
+        "count = file_ok ? records + 1 : 0"
       ],
       "doc": "The old table is not freed first.",
       "src": "sim.c:994"
@@ -121,7 +122,9 @@
         "d2_ReadBmp24Dimensions",
         "d2_LoadBmp24Surface",
         "shp_CreateSpriteFromSurface",
-        "d2_AppendShapeToBank"
+        "d2_AppendShapeToBank",
+        "m_FreeTracked",
+        "d2_ReleaseSurface"
       ],
       "doc": "Only when the BMP loads and a sprite is created. The entry name is the file name without extension.",
       "src": "sim.c:960"

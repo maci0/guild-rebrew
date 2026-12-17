@@ -90,7 +90,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The loaded object is the _FALL model variant (init_SetPflanzenMap mode != 0)."
+      "doc": "The loaded object is the _FALL model variant (init_SetPflanzenMap mode != 0), the tree while it is being felled."
     },
     {
       "name": "next_slot_id",
@@ -296,7 +296,7 @@
         "init_SetPflanzenMap"
       ],
       "src": "plt_SetPlantMapSlot.c:81",
-      "doc": "A worker claims the fully grown plant: the plant shows its _FALL model (probably the felled or harvested look) and the worker is recorded as its owner so no second worker takes it."
+      "doc": "A worker claims the fully grown plant: the plant shows its _FALL model, the tree while it is being felled, and the worker is recorded as its owner so no second worker takes it."
     },
     {
       "from": "growing",
@@ -386,6 +386,6 @@
     "has_object assumes d3_LoadObjectFile succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).",
     "d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.",
     "GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. The SERVER and SERVERDE builds have no 3D object: plt_SetPlantMap in plant.c performs the same slot search and the same stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.",
-    "The meaning of the _FALL model (mode != 0) is not named in the code. The command stores a worker id as owner at the same time."
+    "The _FALL model (mode != 0) is the tree while it is being felled. The command stores a worker id as owner at the same time."
   ]
 }

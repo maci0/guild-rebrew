@@ -72,7 +72,7 @@
     {
       "id": "plain",
       "label": "No fog, no depth",
-      "doc": "A flat pass such as 2D overlays: nothing fades with distance and draw order decides what is on top."
+      "doc": "A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off."
     },
     {
       "id": "depth",
@@ -82,7 +82,7 @@
     {
       "id": "fog",
       "label": "Fog only",
-      "doc": "Fog without depth testing. The code allows it. Whether any caller uses it is unknown."
+      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_RenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_RenderSky.c:81)."
     },
     {
       "id": "fog-depth",

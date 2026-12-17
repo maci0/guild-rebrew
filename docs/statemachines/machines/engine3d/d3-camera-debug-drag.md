@@ -66,5 +66,5 @@ stateDiagram-v2
 
 - C status SIZE_MISMATCH; only a GOLDTL address is listed. Read from bytes: the latch 0x00774740 set at 0x0052b262 and cleared at 0x0052b3ee.
 - Unverified remainder: the two motion branches (left held with Tab, and right only, C lines 44 to 150) including the save of the pose to the player entity were read from the C text only.
-- Its relation to d3-camera-mouse-drag is open: both read the right button, and no call site of this function was found, so it may be an older variant kept in the binary.
+- Its relation to d3-camera-mouse-drag is open: both read the right button, and d3_UpdateMouseDragCamera (0x0052b230) has no call, jump or data reference in GoldTL (byte scan), so it is probably an unused variant kept in the binary.
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.

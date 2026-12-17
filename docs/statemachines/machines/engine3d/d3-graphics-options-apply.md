@@ -12,7 +12,7 @@ d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shado
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Apply graphics options to the engine](../../svg/engine3d/d3-graphics-options-apply.svg)
 
@@ -53,9 +53,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Options not being applied | apply |  | Shadow detail mapped | Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it. | `shadow_size = opt_shadow == 0 ? 0 : (opt_shadow == 2 ? 0x40 : 0x20)`<br>`mirror = opt_shadow != 2` | `d3_UpdateSceneDetailLevel` | `d3_ApplyGraphicsOptions.c:65` |
 | 1 | Shadow detail mapped | step |  | Model LOD mode applied | LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models. | `reloaded = (opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)) != lod_mode`<br>`lod_mode = opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:81` |
-| 2 | Model LOD mode applied | step |  | Render quality and fog set | The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent. |  | `d3_ConfigureSceneRenderQuality` | `d3_ApplyGraphicsOptions.c:94` |
+| 2 | Model LOD mode applied | step |  | Render quality and fog set | The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent. | `fog_set = !in_building` | `d3_ConfigureSceneRenderQuality` | `d3_ApplyGraphicsOptions.c:94` |
 | 3 | Render quality and fog set | step |  | Character detail applied | All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option. |  | `ch_SetLowPolyMode` | `d3_ApplyGraphicsOptions.c:98` |
-| 4 | Character detail applied | step |  | Camera limits and floor mipmapping set | Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs. |  | `d3_SetCameraHeightFraction` `d3_SetFloorMipmapping` | `d3_ApplyGraphicsOptions.c:104` |
+| 4 | Character detail applied | step |  | Camera limits and floor mipmapping set | Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs. | `height_reevaluated = in_world_hud` | `d3_SetCameraHeightFraction` `d3_SetFloorMipmapping` | `d3_ApplyGraphicsOptions.c:104` |
 | 5 | Camera limits and floor mipmapping set | step |  | Unused objects released, highlight set | In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on. | `highlight = gfx_details` | `d3_SelectSceneContext` `d3_ReleaseUnusedSceneObjects` `d3_SetHighlightMode` | `d3_ApplyGraphicsOptions.c:112` |
 | 6 | Unused objects released, highlight set | step |  | Options not being applied | Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device. |  | `d3_SetGammaParams` | `d3_ApplyGraphicsOptions.c:122` |
 
@@ -80,6 +80,8 @@ stateDiagram-v2
 | `mirror` | output | bool | 0 |  | ch_DefaultMirrorFlag. |
 | `reloaded` | output | bool | 0 |  | Scene resources were reloaded because the LOD mode changed. |
 | `highlight` | output | bool | 0 |  | Argument of d3_SetHighlightMode. |
+| `fog_set` | output | bool | 0 |  | d3_FogDistanceScale was recomputed from the fog slider in this call; it is left alone while the player is inside a building. |
+| `height_reevaluated` | output | bool | 0 |  | d3_SetCameraHeightFraction was called in this call, which happens only in the world view. |
 
 ## Sources
 

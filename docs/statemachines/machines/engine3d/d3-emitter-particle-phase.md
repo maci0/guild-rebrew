@@ -12,7 +12,7 @@ Each live particle carries five phase angles: opacityPhase, sizePhase and positi
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Emitter particle phase oscillators](../../svg/engine3d/d3-emitter-particle-phase.svg)
 

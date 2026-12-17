@@ -181,7 +181,7 @@
         "cm_RequestCopyEntityData",
         "he_MessageBoxQuickjump"
       ],
-      "doc": "Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor rises by 3 in both directions between the owner and each member and between every pair of members.",
+      "doc": "Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor (relationship matrix, cm_RequestCopyEntityData mode 1 adds 3, capped at 126) rises by 3 in both directions between the owner and each member. The member loop runs over ordered pairs and sends both directions each time, so between two members favor rises by 6 in each direction.",
       "src": "gm_HandleAllianceCommand.c:183"
     },
     {

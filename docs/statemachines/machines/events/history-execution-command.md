@@ -12,7 +12,7 @@ The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The ha
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle execution](../../svg/events/history-execution-command.svg)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | 0 | Check the sentence | automatic | `!person_ok \|\| method > 3` | No execution | The sentence cannot be carried out. | returns `0` | `gm_LookupEntityRecordById` | `hst_person_token_handlers.c:1043` |
 | 1 | Check the sentence | automatic |  | Gather participants | The method word is turned into the number the execution scene understands. | `code = method == 0 ? 3 : (method == 1 ? 0 : (method == 2 ? 2 : 4))` |  | `hst_person_token_handlers.c:1063` |
 | 2 | Gather participants | automatic | `official_found` | Execution scheduled | The last office holder found in the list attends as the official and the execution is queued. | `count = min(4 + players, 16)`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hst_person_token_handlers.c:1091` |
-| 3 | Gather participants | automatic |  | Execution scheduled | No computer character holds an office, so the last player in the list takes the official's place. | `count = min(4 + players, 16) - 1`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hst_person_token_handlers.c:1082` |
+| 3 | Gather participants | automatic |  | Execution scheduled | No computer character holds an office, so the last entry of the list takes the official's place: the last player found, or the Protestant judge when no player was added, who then appears only once. | `count = min(4 + players, 16) - 1`<br>returns `1` | `gm_AddTime` `cm_EnqueueStagedPacket` | `hst_person_token_handlers.c:1082` |
 
 ## Variables
 

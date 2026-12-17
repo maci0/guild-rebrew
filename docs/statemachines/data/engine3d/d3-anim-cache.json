@@ -70,6 +70,20 @@
       "type": "bool",
       "init": 0,
       "doc": "Second argument of d3_ReleaseAnim: 1 frees the animation at once instead of caching it."
+    },
+    {
+      "name": "self_oldest",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "This animation, already counted as unreferenced, has the oldest use tick of all unreferenced animations, so d3_ReleaseUnusedAnimations picks it first."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_AttachAnimationToContext got a context, found the animation by name, its vertex count equals the object mesh's (+0x310) and one of the three slots at +0x390 is free."
     }
   ],
   "events": [
@@ -86,7 +100,7 @@
     {
       "id": "release",
       "label": "d3_ReleaseAnim(anim, force)",
-      "doc": "An animation slot stops playing the animation, or eviction, scene reset or shutdown frees it with force set."
+      "doc": "An animation slot stops playing the animation, or eviction, scene reset, shutdown or a character dropping its morph animation frees it with force set."
     }
   ],
   "initial": "unloaded",
@@ -137,6 +151,7 @@
       "from": "cached",
       "to": "in-use",
       "event": "attach",
+      "guard": "attach_ok",
       "actions": [
         "refs++"
       ],
@@ -147,6 +162,7 @@
       "from": "in-use",
       "to": "in-use",
       "event": "attach",
+      "guard": "attach_ok",
       "actions": [
         "refs++"
       ],
@@ -197,12 +213,22 @@
     },
     {
       "from": "check-budget",
+      "to": "freed",
+      "guard": "self_oldest",
+      "calls": [
+        "d3_ReleaseUnusedAnimations"
+      ],
+      "doc": "The eviction scan also sees this animation, whose count is already 0, and frees it first when its use tick is the oldest. If enough room results the call returns; otherwise d3_ReleaseAnim loops on the freed record.",
+      "src": "d3_ReleaseUnusedAnimations.c:30"
+    },
+    {
+      "from": "check-budget",
       "to": "cached",
       "guard": "evicted_enough",
       "calls": [
         "d3_ReleaseUnusedAnimations"
       ],
-      "doc": "Older unused animations are freed, oldest use tick first, until the rest fits; this one stays cached.",
+      "doc": "Other unused animations are freed, oldest use tick first, until the rest fits; this one stays cached.",
       "src": "d3_ReleaseAnim.c:100"
     },
     {
@@ -219,7 +245,7 @@
       "calls": [
         "m_FreeTracked"
       ],
-      "doc": "Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene or d3_Shutdown frees an unused animation.",
+      "doc": "Eviction by d3_ReleaseUnusedAnimations, d3_ResetScene, d3_Shutdown or a character dropping its morph animation frees an unused animation.",
       "src": "d3_ReleaseUnusedAnimations.c:30"
     }
   ],
@@ -228,6 +254,7 @@
     "d3_ReleaseUnusedAnimations receives d3_AnimCacheBudget minus the size of the released animation; a negative value makes it return 0 at once, which forces the free.",
     "A release without force while refs is already 0 decrements to -1 and runs the budget check again. The initial reference count after loading comes from the new record; that it starts at 0 is assumed and not checked in d3_LoadBinaryAnimStream.",
     "GOLD (0x00434b70, 0x00434af0) has the same logic with the list head at 0xfc26e0 and sentinel 0xfe7440.",
-    "Callers that release without force: d3_RemoveObjectAnimation, d3_ClearObjectDrawRecord, d3_object.c. With force: d3_ReleaseUnusedAnimations, d3_ResetScene.c:83, d3_Shutdown.c:231."
+    "Callers that release without force: d3_RemoveObjectAnimation, d3_ClearObjectDrawRecord, d3_object.c. With force: d3_ReleaseUnusedAnimations, d3_ResetScene.c:83, d3_Shutdown.c:116, and for per-character morph animations ch_ReleaseMorphAnimation.c:21, ch_CheckAniMorph.c:74, ch_StartWalkAnimation.c:55, ch_WalkOnPath58.c:73 and 128, ch_BuildWalkPath.c:66.",
+    "d3_ReleaseAnim passes d3_ReleaseUnusedAnimations a sum that includes the released animation (reference count already 0), and the eviction loop (d3_ReleaseUnusedAnimations.c:16-25) does not skip it. If it is the oldest it is freed inside that call; when the call then returns 0, d3_ReleaseAnim.c:66 decrements the count in the freed record and continues with it (use after free)."
   ]
 }

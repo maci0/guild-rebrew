@@ -12,7 +12,7 @@ Shows one blow, shot or throw on every machine after the host has rolled the res
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![One attack of a fighter](../../svg/cutscenes/cut-combat-attack.svg)
 
@@ -22,7 +22,7 @@ stateDiagram-v2
     state "Choosing the attack" as s1
     state "Striking" as s2
     state "Throwing a bomb" as s3
-    state "Throwing a pot" as s4
+    state "Throwing a pot grenade" as s4
     state "Catching breath" as s5
     [*] --> s0
     s0 --> s1: attack [valid]
@@ -46,7 +46,7 @@ stateDiagram-v2
 | Choosing the attack |  | choice | The weapon decides how the attack looks. |  |
 | Striking |  | normal | The fighter hits or shoots. About one time in ten he shouts a battle cry. |  |
 | Throwing a bomb |  | normal | The fighter lights and throws a bomb. | [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md) |
-| Throwing a pot |  | normal | The fighter throws a pot at a place. | [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md) |
+| Throwing a pot grenade |  | normal | The fighter throws a pot grenade (item 0x176, Topfgranate) at a place. | [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md) |
 | Catching breath |  | normal | The fighter needs a moment before the next attack. |  |
 
 ## Transitions
@@ -55,14 +55,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Ready | attack | `valid` | Choosing the attack | The fighter carries out his attack order. |  |  | `cut_StartCombatAttack.c:61` |
 | 1 | Ready | attack |  | Ready | The order is already gone. |  |  | `cut_StartCombatAttack.c:64` |
-| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb goes off only if the host allowed the throw. |  | `ch_CreateQueuedAction` | `cut_StartCombatAttack.c:139` |
-| 3 | Choosing the attack | automatic | `weapon == 4 && in_range` | Throwing a pot | The target place is near enough for a throw. | `order_kept = 0` | `ch_CreateQueuedAction` `sb_PlayVoice` | `cut_StartCombatAttack.c:170` |
-| 4 | Choosing the attack | automatic | `weapon < 3 && in_range && idle && hit` | Striking | The blow hits. The health bar of the target drops at once. | `target_health = target_health - damage`<br>`order_kept = weapon == 2 ? 0 : 1` | `ch_CreateQueuedAction` | `cut_StartCombatAttack.c:101` |
-| 5 | Choosing the attack | automatic | `weapon < 3 && in_range && idle` | Striking | The blow misses. |  | `ch_CreateQueuedAction` | `cut_StartCombatAttack.c:113` |
+| 2 | Choosing the attack | automatic | `weapon == 3 && hit` | Throwing a bomb | The bomb is thrown only if the host allowed it. On the hosting machine the fighter is at once sent to a nearby balanced tile and his order is cleared; if his position is off the walk map the function returns before that. |  | `ch_CreateQueuedAction` `d3sm_3D2SuperMap` `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack.c:139` |
+| 3 | Choosing the attack | automatic | `weapon == 4 && in_range` | Throwing a pot grenade | The target place is near enough for a throw. | `order_kept = 0` | `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` `sb_PlayVoice` | `cut_StartCombatAttack.c:170` |
+| 4 | Choosing the attack | automatic | `weapon < 3 && in_range && idle && hit` | Striking | The blow hits. The health bar of the target drops at once. | `target_health = target_health - damage`<br>`order_kept = weapon == 2 ? 0 : 1` | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack.c:101` |
+| 5 | Choosing the attack | automatic | `weapon < 3 && in_range && idle` | Striking | The blow misses. |  | `gm_RandomMod` `d3snd_QueueSound` `ch_CreateQueuedAction` `ch_CreateAction` `cut_RandMod` | `cut_StartCombatAttack.c:113` |
 | 6 | Choosing the attack | automatic |  | Ready | The fighter is too far away or still busy, so nothing is shown. |  |  | `cut_StartCombatAttack.c:89` |
 | 7 | Striking | impact |  | Catching breath | The target reacts with blood, a dodge or a fall. |  | `gm_ResolveDuelHit` | `cut_StartCombatAttack.c:133` |
-| 8 | Throwing a bomb | impact |  | Ready | The bomb flies. The fighter walks to a safer place and waits for a new order. | `order_kept = 0` | `gm_FindBestBalancedTile` `cm_RequestChTalkAction` | `cut_StartCombatAttack.c:161` |
-| 9 | Throwing a pot | impact |  | Catching breath | The pot flies. |  |  | `cut_StartCombatAttack.c:179` |
+| 8 | Throwing a bomb | impact |  | Ready | The bomb leaves the hand; the fighter waits for a new order. | `order_kept = 0` | `cut_FinishBombThrow` | `cut_StartCombatAttack.c:142` |
+| 9 | Throwing a pot grenade | impact |  | Catching breath | The pot grenade flies. |  | `cut_FinishPotThrow` | `cut_StartCombatAttack.c:179` |
 | 10 | Catching breath | recovered |  | Ready | The fighter can strike again. |  |  | `cut_StartCombatAttack.c:133` |
 
 ## Events
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `weapon` | input | int | 0 | 0 = fists or close combat weapon, 1 = other weapon, 2 = one-time weapon 0x16e or 0x172, 3 = bomb (0x174), 4 = pot (0x176) | Weapon in hand. |
+| `weapon` | input | int | 0 | 0 = fists or close combat weapon, 1 = other weapon, 2 = one-time weapon 0x16e or 0x172, 3 = bomb (0x174), 4 = pot grenade (0x176) | Weapon in hand. |
 | `valid` | input | bool | 1 |  | The order slot still holds a fighter and an order. |
 | `in_range` | input | bool | 1 |  | Slot byte +0x1d: the target is within reach. |
 | `idle` | input | bool | 1 |  | The fighter has no other movement to finish. |
@@ -94,8 +94,9 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md): Last step of a throw. A bomb or a pot appears in the world and the host takes one piece from the stock of the thrower.
+- [Thrown weapon leaves the hand](cut-combat-thrown-weapon.md): Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.
 
 ## Notes
 
 - Line 135 reads the weapon record without the null check of line 74. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at lines 74 and 104 are therefore dead code.
+- Before the weapon is looked at, the target's shown health (+0x24) is set to the host's value p[10] for every attack report, also for a miss or a skipped attack (cut_StartCombatAttack.c:70-73). Only the host clears the order of a bomb thrower (line 149).

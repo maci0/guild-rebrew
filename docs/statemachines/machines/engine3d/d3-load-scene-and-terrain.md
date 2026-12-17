@@ -12,7 +12,7 @@ d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on contex
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![World scene and terrain load sequence](../../svg/engine3d/d3-load-scene-and-terrain.svg)
 

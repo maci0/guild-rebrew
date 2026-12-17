@@ -5,7 +5,7 @@
   "parent": "d3-camera-controller",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_UpdateCannonAimCamera rebuilds that view every frame and, after a shot, plays a recoil: the view kicks back for the first four ticks and settles over the rest of 0x54 (84) ticks.",
+  "summary": "In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_UpdateCannonAimCamera rebuilds that view every frame and, after a shot, plays a recoil: the cannon model (node +0x98) is pushed back along the horizontal aim direction, rising over the first four ticks and returning over the rest of 0x54 (84) ticks. The camera itself is not shaken, and the aim vectors are frozen while the recoil plays.",
   "sources": [
     {
       "function": "d3_UpdateCannonAimCamera",
@@ -64,13 +64,13 @@
       "id": "kick",
       "label": "Recoil kick",
       "value": "1",
-      "doc": "First four ticks after the shot: the view is thrown back with rising strength."
+      "doc": "First four ticks after the shot: the cannon model is pushed back with rising strength (0.25 per tick of 50 units scaled by 1 - elevation / maximum)."
     },
     {
       "id": "settle",
       "label": "Recoil settling",
       "value": "1",
-      "doc": "The rest of the 84 ticks: the offset decays until the view is back on the barrel line."
+      "doc": "The rest of the 84 ticks: the push back decays with the square of 1 - (elapsed - 4) * 0.0125 until the cannon is back in place."
     }
   ],
   "transitions": [
@@ -81,7 +81,7 @@
       "actions": [
         "recoil = 1"
       ],
-      "doc": "The player fires. The setter is in the cannon UI not covered by this machine; this function only reads the flag.",
+      "doc": "The player fires. d2_CheckKanoneFireInput sets the flag and the start tick when no recoil is playing and the charge +0x20 is at most 0.01; this function only reads the flag.",
       "src": "0x00587a50"
     },
     {
@@ -90,20 +90,22 @@
       "event": "frame",
       "guard": "elapsed < 4",
       "calls": [
-        "d3_UpdateCannonAimMatrices"
+        "d3_NormalizeVector",
+        "d3_SetNodePosition"
       ],
-      "doc": "The kick ramps up over the first four ticks so the jolt is visible but not instant.",
-      "src": "0x00587a50"
+      "doc": "The kick ramps up over the first four ticks so the jolt is visible but not instant. The aim vectors are not rebuilt while the flag is set.",
+      "src": "0x00587dd9"
     },
     {
       "from": "kick",
       "to": "settle",
       "event": "frame",
       "calls": [
-        "d3_UpdateCannonAimMatrices"
+        "d3_NormalizeVector",
+        "d3_SetNodePosition"
       ],
-      "doc": "The kick has peaked and the view starts to swing back.",
-      "src": "0x00587a50"
+      "doc": "Tick 4 is the peak of the push back; from here the cannon starts to return.",
+      "src": "0x00587dfa"
     },
     {
       "from": "settle",
@@ -114,9 +116,9 @@
         "recoil = 0"
       ],
       "calls": [
-        "d3_UpdateCannonAimMatrices"
+        "d3_SetNodePosition"
       ],
-      "doc": "84 ticks after the shot the recoil is over and the flag is cleared, so the player can aim steadily again.",
+      "doc": "84 ticks after the shot the recoil is over: the flag and the start tick are cleared, node +0x9c returns to its rest offset and the cannon to its base position, so the player can fire again.",
       "src": "0x00587db4"
     },
     {
@@ -124,10 +126,11 @@
       "to": "settle",
       "event": "frame",
       "calls": [
-        "d3_UpdateCannonAimMatrices"
+        "d3_NormalizeVector",
+        "d3_SetNodePosition"
       ],
-      "doc": "The view is still swinging back.",
-      "src": "0x00587a50"
+      "doc": "The cannon is still returning to its place.",
+      "src": "0x00587dfa"
     },
     {
       "from": "steady",
@@ -136,13 +139,13 @@
       "calls": [
         "d3_UpdateCannonAimMatrices"
       ],
-      "doc": "No recoil: the aim view is rebuilt from the current barrel angles.",
+      "doc": "No recoil: the aim view and the aim vectors (d3_UpdateCannonAimMatrices, called twice, 0x00587b37 and 0x00587d8c) are rebuilt from the current barrel angles and the cannon sits at its base position.",
       "src": "0x00587a50"
     }
   ],
   "notes": [
     "C status SIZE_MISMATCH in all editions (GOLD 0x0057f3a0, GOLDDETL 0x0056d710). Read from GOLDTL bytes: the recoil flag at +0x7c, start tick +0x78, current tick +0x6c and the end test (start + 0x54 <= now) with the flag clear at 0x00587db4.",
-    "Unverified remainder: the exact addresses of the four tick ramp test and of the decay curve were not noted, so those transitions cite the function entry; the curve shape comes from the C text.",
+    "The four tick ramp test is at 0x00587dd9 (start + 4 > now, unsigned) and the decay at 0x00587dfa to 0x00587e1f. d3_UpdateCannonAimMatrices runs only while +0x7c is 0 (0x00587b34, 0x00587d89), so the aim vectors stay frozen during the recoil.",
     "d3_UpdateCannonAimMatrices (RELOC, 73 bytes) rebuilds the two aim matrices from the state and keeps no state of its own."
   ]
 }

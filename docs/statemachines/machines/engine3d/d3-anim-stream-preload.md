@@ -12,7 +12,7 @@ Helpers that make sure a .baf animation stream is in the animation cache and att
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Animation stream preload and attach](../../svg/engine3d/d3-anim-stream-preload.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 | No request | preload | `cached` | Stream in cache | The stream was loaded earlier and is reused. |  |  | `PreloadAnim.c:25` |
 | 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `PreloadAnim.c:26` |
 | 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `0x00404c25` |
-| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1 and loop = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10, the low poly variant layer 8, the matching variant layer 0x10 only for mode 1. |  | `d3_AttachAnimationToContext` | `PreloadAnim.c:35` |
+| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06). |  | `d3_AttachAnimationToContext` | `PreloadAnim.c:35` |
 | 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is taken off the model at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `PreloadAnim.c:36` |
 | 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `d3_AttachMatchingAnimation.c:53` |
 
@@ -82,4 +82,5 @@ stateDiagram-v2
 
 - PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
 - d3_PreloadLowPolyAnims (NEAR_MATCHING in all editions) was read from GOLDTL 0x00404b60: per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
-- d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 26).
+- d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 65).
+- d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0.

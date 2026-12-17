@@ -12,7 +12,7 @@ A cutscene or script can take the camera away from the player by attaching an an
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scripted camera animation](../../svg/engine3d/d3-camera-animation.svg)
 
@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Bit 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced. | `animating = 1` |  | `d3_StartCameraAnimation.c:68` |
-| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` |  | `d3_StartCameraAnimation.c:68` |
-| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight between two waypoints, used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` |  | `0x00414f93` |
+| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation.c:68` |
+| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` | `d3_CreateObjectAnimation` | `d3_StartCameraAnimation.c:68` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` | `d3_FindSceneObject` `d3_CreateObjectAnimation` | `0x00414f93` |
 | 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `0x00414e38` |
 | 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `0x00414d41` |
 | 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_UpdateCameraAnimAndSunRays.c:22` |
 | 6 | Animation playing | frame |  | Animation playing | The animation is still running; the flag is refreshed every frame. | `animating = 1` |  | `d3_UpdateCameraAnimAndSunRays.c:21` |
 | 7 | Player control | frame |  | Player control | No animation is registered, so there is nothing to check. |  |  | `d3_UpdateCameraAnimAndSunRays.c:20` |
-| 8 | any state | stop |  | Player control | The animation is cancelled and the player regains control at once. | `animating = 0` |  | `d3_RemoveCameraAnim.c:14` |
+| 8 | any state | stop |  | Player control | The animation is cancelled and the player regains control at once. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_RemoveCameraAnim.c:14` |
 | 9 | any state | preset |  | Player control | An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it. | `animating = 0` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b1e3` |
 
 ## Events
@@ -71,7 +71,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `waypoints_found` | input | bool | 1 |  | d3_StartCameraFlight found the named waypoint objects in the scene. |
-| `finished` | input | bool | 0 |  | Bit 0x20 of byte +0x2d of the animation record: the animation reached its end. |
+| `finished` | input | bool | 0 |  | Mask 0x20 of byte +0x2d of the animation record: the animation reached its end. |
 | `animating` | output | bool | 0 |  | d3_CameraAnimating. |
 | `ret` | output | int | 0 |  | Return value of d3_StartCameraFlight. |
 

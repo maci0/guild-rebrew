@@ -211,7 +211,11 @@
         "sel = 0",
         "hint = 0"
       ],
-      "doc": "A was idle but the sample could not be prepared.",
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice.c:48"
     },
     {
@@ -256,7 +260,11 @@
       "actions": [
         "sel = 0"
       ],
-      "doc": "A was idle but the sample could not be prepared. B is not tried.",
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice.c:70"
     },
     {
@@ -299,7 +307,11 @@
       "actions": [
         "sel = 0"
       ],
-      "doc": "B was idle but the sample could not be prepared.",
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
       "src": "d3snd_AcquireAmbientVoice.c:114"
     },
     {

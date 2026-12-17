@@ -12,7 +12,7 @@ Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xa
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 12 | `HE_ACTION_RECORD.action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Loesegeld ransom action](../../svg/game-rules/loesegeld-action.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 Show demand | `0` | initial | The ransom demand has been created and not yet shown to the victim. |  |
 | 1 Await answer | `1` | normal | The human victim sees the ransom popup and has not answered. |  |
 | 2 NPC decides | `2` | normal | An AI victim is about to decide by a dice roll whether to pay. |  |
-| 3 Paid | `3` | normal | The ransom was paid and the victim is free. The kidnapping action still has to be closed. |  |
+| 3 Paid | `3` | normal | The AI victim paid and is free. Next tick the action looks for the matching kidnapping action and frees itself. |  |
 | -1 Answered | `-1` | normal | The demand is settled. The action is only waiting to be freed. |  |
 | Action freed |  | final | The ransom action no longer exists. |  |
 
@@ -59,14 +59,14 @@ stateDiagram-v2
 | 0 | any state | tick | `!(victim_found && receiver_found)` | Action freed | The victim or the kidnapper no longer exists, so the demand is dropped. | `freed = 1` | `he_FreeAction` | `gm_HandleLoesegeld.c:254` |
 | 1 | 0 Show demand | tick | `!victim_is_player && due` | 2 NPC decides | An AI victim gets no popup. The same call goes on with the decision step; fire tick again to run it. |  |  | `gm_HandleLoesegeld.c:57` |
 | 2 | 0 Show demand | tick | `victim_is_player` | 1 Await answer | The human victim gets the popup Diebesgilde_Loesegeld_Msg with text 0x19cb naming the amount. |  | `d2_CreateActionPopupSlot` `io_AppendText` | `gm_HandleLoesegeld.c:62` |
-| 3 | 1 Await answer | tick | `prompt_active && button == 2` | -1 Answered | The player pays: the money goes to the kidnapper, the victim is unblocked and walks home. The code writes state 3 and then -1 before it returns (lines 140 and 163). | `paid = 1` | `he_PostEntityMessage` `cm_SendBlockCharacter` `cm_RequestTransferCurrencyNoKill` `ch_StartMovement` `cm_RequestChangeAttribute` | `gm_HandleLoesegeld.c:74` |
-| 4 | 1 Await answer | tick | `prompt_active && button == 1 && !building_found` | Action freed | The player refuses and the thieves guild building is gone, so the action ends without a message. | `freed = 1` | `he_FreeAction` | `gm_HandleLoesegeld.c:145` |
-| 5 | 1 Await answer | tick | `prompt_active && button != -1` | -1 Answered | The player refuses to pay. The kidnapper is told with message 0x19d5 when the button is 1. |  | `he_MessageBoxQuickjump` | `gm_HandleLoesegeld.c:163` |
-| 6 | 2 NPC decides | tick | `roll > 0x14 && !building_found` | Action freed | The AI victim would pay, but the thieves guild building is gone. The action ends. | `freed = 1` | `he_FreeAction` | `gm_HandleLoesegeld.c:169` |
-| 7 | 2 NPC decides | tick | `roll > 0x14` | 3 Paid | The AI victim pays (79 of 100 rolls): the money goes to the kidnapper and the victim is released and walks home. | `paid = 1` | `he_PostEntityMessage` `cm_SendBlockCharacter` `cm_RequestTransferCurrencyNoKill` `ch_StartMovement` `cm_RequestChangeAttribute` | `gm_HandleLoesegeld.c:225` |
-| 8 | 2 NPC decides | tick |  | Action freed | The AI victim refuses (21 of 100 rolls). The kidnapper gets refusal message 0x19d5. | `freed = 1` | `he_PostEntityMessage` `he_FreeAction` | `gm_HandleLoesegeld.c:231` |
-| 9 | 3 Paid | tick | `kidnap_action` | Action freed | The matching kidnapping action (type 0x3d) is told to end, then this action is freed in the same call. | `freed = 1` | `he_StartHandlungSearch` `cm_SendSetHE` `he_FreeAction` | `gm_HandleLoesegeld.c:244` |
-| 10 | 3 Paid | tick |  | Action freed | No kidnapping action is left to close. The ransom action is freed. | `freed = 1` | `he_FreeAction` | `gm_HandleLoesegeld.c:241` |
+| 3 | 1 Await answer | tick | `prompt_active && button == 2` | -1 Answered | The player pays: the +0xb0 entity gets message 0x19d4, the money goes to it, the victim is unblocked and walks home when it has a character and a home target. When the guild building exists its fields +0x65 (cleared to -1), +0x69 and +0x4d and the receiver's table entry +0x20 record the ransom. The code writes state 3 and then -1 before it returns (lines 140 and 163), so this path never runs state 3. | `paid = 1` | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `cm_RequestTransferCurrencyNoKill` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_AppendPacketFieldValue` `gm_GetEntityTableEntry` | `gm_HandleLoesegeld.c:74` |
+| 4 | 1 Await answer | tick | `prompt_active && button == 1 && !building_found` | Action freed | The player refuses and the thieves guild building is gone, so the action ends without a message. | `freed = 1` | `gm_StartFilteredEntitySearch` `he_FreeAction` | `gm_HandleLoesegeld.c:145` |
+| 5 | 1 Await answer | tick | `prompt_active && button != -1` | -1 Answered | The player refuses to pay (button 1) and the +0xb0 entity gets message box 0x19d5 with a jump to the guild building. Any other button value ends the demand without a message. |  | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `gm_HandleLoesegeld.c:163` |
+| 6 | 2 NPC decides | tick | `roll > 0x14 && !building_found` | Action freed | The AI victim would pay, but the thieves guild building is gone. The action ends. | `freed = 1` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `he_FreeAction` | `gm_HandleLoesegeld.c:169` |
+| 7 | 2 NPC decides | tick | `roll > 0x14` | 3 Paid | The AI victim pays (79 of 100 rolls): the +0xb0 entity gets message 0x19d4 and the money, the guild building records the ransom, and the victim is unblocked and walks home when it has a character and a home target. | `paid = 1` | `gm_RandomMod` `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `cm_RequestTransferCurrencyNoKill` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_AppendPacketFieldValue` `gm_GetEntityTableEntry` | `gm_HandleLoesegeld.c:225` |
+| 8 | 2 NPC decides | tick |  | Action freed | The AI victim refuses (21 of 100 rolls). The +0xb0 entity gets refusal message 0x19d5. | `freed = 1` | `gm_RandomMod` `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `gm_HandleLoesegeld.c:231` |
+| 9 | 3 Paid | tick | `kidnap_action` | Action freed | A kidnapping action (type 0x3d) with the same victim exists. The ransom action sends state -1 for itself (cm_SendSetHE(-1, this action)) and is freed in the same call; the kidnapping action is not touched. | `freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `he_FreeAction` | `gm_HandleLoesegeld.c:244` |
+| 10 | 3 Paid | tick |  | Action freed | No kidnapping action with the same victim exists. The ransom action is freed without a command. | `freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `gm_HandleLoesegeld.c:241` |
 | 11 | -1 Answered | tick |  | Action freed | The settled demand is cleaned up. | `freed = 1` | `he_FreeAction` | `gm_HandleLoesegeld.c:248` |
 
 ## Events
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `button` | input | int | -1 | 1 = refuse, 2 = pay (0 in Gold), -1 = none | d2_DialogButtonAction. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, action +0x10) finds the guild building. |
 | `roll` | input | int | 50 | 0..99 | gm_RandomMod(100) for the NPC decision. |
-| `kidnap_action` | input | bool | 1 |  | An action of type 0x3d with the same +0xac exists, the kidnapping this ransom belongs to. |
+| `kidnap_action` | input | bool | 1 |  | An action of type 0x3d with the same +0xac exists (the kidnapping this ransom belongs to). It only decides whether this ransom action sends its own state -1 before it is freed; the type 0x3d action itself is not changed. |
 | `paid` | output | bool | 0 |  | The ransom was transferred. |
 | `freed` | output | bool | 0 |  | he_FreeAction was called. |
 

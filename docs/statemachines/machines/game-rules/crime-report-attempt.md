@@ -12,7 +12,7 @@ gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). Th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Crime report attempt](../../svg/game-rules/crime-report-attempt.svg)
 
@@ -49,14 +49,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | deed |  | Is it against the law? | A deed is reported to the law. |  | `gm_GetLawEntry` `gm_LookupEntityRecordById` | `gm_TryRecordCrime.c:28` |
+| 0 | Idle | deed |  | Is it against the law? | A deed is reported to the law. |  | `gm_GetLawEntry` `gm_LookupEntityRecordById` `gm_ResolveEntityById` | `gm_TryRecordCrime.c:28` |
 | 1 | Straftat recorded | deed |  | Is it against the law? | Somebody has done another deed that may be a crime, and it is judged anew. |  | `gm_GetLawEntry` | `gm_TryRecordCrime.c:28` |
 | 2 | Nothing recorded | deed |  | Is it against the law? | Somebody has done another deed that may be a crime. That the last one had no consequences does not matter for it. |  | `gm_GetLawEntry` | `gm_TryRecordCrime.c:28` |
 | 3 | Is it against the law? | automatic | `!law_found \|\| cmp < 1 \|\| cmp > 7` | Nothing recorded | No law covers this kind of deed. |  |  | `gm_TryRecordCrime.c:35` |
 | 4 | Is it against the law? | automatic | `(cmp == 1 && value != param) \|\| (cmp == 2 && value == param) \|\| (cmp == 6 && value > param) \|\| (cmp == 5 && value >= param) \|\| (cmp == 4 && value < param) \|\| (cmp == 3 && value <= param) \|\| (cmp == 7 && (value == param \|\| value == 2))` | Nothing recorded | The comparison of the law entry fails, so the deed is legal under the current laws. |  |  | `gm_TryRecordCrime.c:44` |
 | 5 | Is it against the law? | automatic |  | Was it noticed? | The deed is illegal; now it depends on whether anyone noticed. |  | `gm_CalcCrimeReportChance` | `gm_TryRecordCrime.c:83` |
-| 6 | Was it noticed? | automatic | `unnoticed` | Nothing recorded | The culprit was not noticed. |  |  | `gm_TryRecordCrime.c:84` |
-| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten. |  |  | `gm_TryRecordCrime.c:88` |
+| 6 | Was it noticed? | automatic | `unnoticed` | Nothing recorded | The culprit was not noticed. |  | `gm_RandomFloat01` | `gm_TryRecordCrime.c:84` |
+| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten. |  | `gm_HasActiveSpecialObject` `gm_RandomFloat01` | `gm_TryRecordCrime.c:88` |
 | 8 | Was it noticed? | automatic |  | Straftat recorded | The crime is recorded and broadcast. | `recorded = 1` | `cm_SendAddStraftat` | `gm_TryRecordCrime.c:103` |
 
 ## Events

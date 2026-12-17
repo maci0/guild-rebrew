@@ -12,7 +12,7 @@ Each cannonball entry has a state word at +0x5c: 0 idle, 1 flying, 2 hit the ter
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cannonball flight state](../../svg/engine3d/d3-projectile-flight.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle | `0` | initial | No ball in this entry. It counts as at rest for the end of the volley. |  |
 | Flying | `1` | normal | The ball is in the air. The player sees a kugel (ball) model that is created on the first successful step and moved every update. |  |
-| Hit terrain | `2` | normal | The ball struck the ground or a building cell. Its kinetic energy at that moment is stored for the damage calculation. |  |
+| Hit terrain | `2` | normal | The ball struck the terrain. Its kinetic energy at that moment (0.5 * mass +0x54 * speed squared) is stored at +0x58 for the damage calculation. |  |
 | Left the map | `3` | normal | The ball flew outside the terrain grid, so there is nothing to damage. |  |
 
 ## Transitions
@@ -45,9 +45,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | launch |  | Flying | A cannon shot starts. The setter is not covered by this machine; line 108 is where the update loop tests for state 1. | `steps = 0`<br>`has_energy = 0` |  | `d3_UpdateCannonProjectiles.c:108` |
-| 1 | Flying | step | `!on_map` | Left the map | The ball position is no longer over the map. The shot is written off with zero energy. | `has_energy = 0`<br>returns `0` |  | `0x005e98ea` |
-| 2 | Flying | step | `terrain_hit && steps > 50` | Hit terrain | The flight path crossed the terrain. The first 50 steps are exempt so the ball cannot hit the ground right at the muzzle. | `has_energy = 1`<br>returns `0` |  | `0x005e9d64` |
-| 3 | Flying | step |  | Flying | The ball moves one integration step under gravity and drag, and its model is placed at the new position. | `steps++`<br>returns `1` | `d3_TraceTerrainSegment` `d3_CreateSceneModelObject` `d3_SetNodePosition` | `d3_UpdateCannonProjectiles.c:133` |
+| 1 | Flying | step | `!on_map` | Left the map | The ball position at the start of the call is no longer over the map. The shot is written off with zero energy. The map test runs once per call, before the substep loop. | `has_energy = 0`<br>returns `0` |  | `0x005e98ea` |
+| 2 | Flying | step | `terrain_hit && steps > 50` | Hit terrain | A substep's flight path crossed the terrain (height plus clearance above the point). The first 50 steps are exempt so the ball cannot hit the ground right at the muzzle. | `has_energy = 1`<br>returns `0` |  | `0x005e9d64` |
+| 3 | Flying | step |  | Flying | The ball catches up with the game clock: the step function runs one integration substep under gravity and drag for every tick from +0x60 to gm_GameTicks (0x006b7fac), stopping early at a terrain hit, so one call can move the ball many steps or none. The model is then placed at the new position. | `steps++`<br>returns `1` | `d3_TraceTerrainSegment` `d3_CreateSceneModelObject` `d3_SetNodePosition` | `d3_UpdateCannonProjectiles.c:133` |
 | 4 | Left the map | collect |  | Idle | The ball model is removed and the owner's shot record is marked -1 (no target reached) before its callback runs. |  | `d3_DestroyObject` | `d3_UpdateCannonProjectiles.c:147` |
 | 5 | Hit terrain | collect |  | Idle | The ball model is removed and gm_ApplyCannonImpact deals the damage at the impact point; then the owner's callback is told which ball landed. |  | `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles.c:168` |
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `on_map` | input | bool | 1 |  | d3sm_3D2SuperMap could map the ball position to a terrain cell. |
 | `terrain_hit` | input | bool | 0 |  | d3_TraceTerrainSegment found the terrain between the old and new position. |
-| `steps` | internal | int | 0 | 0..100000 | Step counter at +0x64. |
+| `steps` | internal | int | 0 | 0..100000 | Step counter at +0x64, raised once per integration substep. +0x60 counts the game tick the ball has been integrated up to. |
 | `has_energy` | output | bool | 0 |  | +0x58 holds the kinetic energy at impact (nonzero) or 0 when the ball was lost. |
 
 ## Sources
@@ -85,3 +85,4 @@ stateDiagram-v2
 - In GOLDTL d3_StepBallisticProjectile (0x005e9870) and d3_StepProjectileHeun (0x005e9da0) are the same 1318 byte body; the only difference is the time step constant (1/74 at 0x006660ec against 1/148 at 0x006660f0), both with gravity 9.81 (0x006660e8). Their drag and integration arithmetic was not traced further because no state depends on it. d3_StepProjectile (0x005e94b0) and d3_StepProjectilePhysics (0x005e90e0) have no call reference and no stored pointer in the GOLDTL image, so they are never run there.
 - d3_TraceTerrainSegment (RELOC) walks the grid cells between two points and reports the first cell whose height lies above the segment. It keeps no state.
 - The GOLD twins (0x005dc5f0, 0x005dcb20) and GOLDDETL d3_StepProjectileHeun (0x005ca8c0) have the GOLDTL instruction sequence with only relocated addresses changed; GOLD calls d3_SampleHeightmap where GOLDTL calls d3sm_3D2SuperMap. GOLDDETL d3_StepBallisticProjectile (0x005ca390) is listed at 976 bytes, but its body runs to the ret at 0x005ca8b5 (1318 bytes); the listed part matches GOLDTL instruction for instruction. All write state 3 at offset 0x7a and state 2 at offset 0x4f4 of the body.
+- Both live step functions loop gm_GameTicks - (+0x60) times (0x005e98bc, loop back at 0x005e9d2d in d3_StepBallisticProjectile; 0x005e9dec and 0x005ea25d in d3_StepProjectileHeun). When the ball is already up to date the loop does not run and the call returns 1 without moving it.

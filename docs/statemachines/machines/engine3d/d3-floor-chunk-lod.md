@@ -12,7 +12,7 @@ Each of the 64 floor chunks draws at LOD step 1, 2 or 4. d3_SelectFloorChunkLod 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Floor chunk LOD step with hysteresis](../../svg/engine3d/d3-floor-chunk-lod.svg)
 

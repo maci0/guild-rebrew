@@ -83,6 +83,13 @@
       "doc": "The local player takes part, the entry has flag 128, and the player record already names this cutscene."
     },
     {
+      "name": "locked_elsewhere",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local player takes part and the entry has flag 128, but the player record names a different cutscene (or none)."
+    },
+    {
       "name": "late_hour",
       "role": "input",
       "type": "bool",
@@ -264,12 +271,26 @@
     },
     {
       "from": "due-check",
+      "to": "invited-state",
+      "guard": "locked_elsewhere && invited",
+      "src": "cut_UpdateCutscenes.c:98",
+      "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
+    },
+    {
+      "from": "due-check",
+      "to": "planned",
+      "guard": "locked_elsewhere",
+      "src": "cut_UpdateCutscenes.c:98",
+      "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
+    },
+    {
+      "from": "due-check",
       "to": "removed",
       "calls": [
         "cut_FreeCutscene"
       ],
       "src": "cut_UpdateCutscenes.c:110",
-      "doc": "The event does not concern this machine, so it is dropped without being shown."
+      "doc": "The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown."
     },
     {
       "from": "running",

@@ -12,7 +12,7 @@ Inside buildings and in battles the camera is fixed to preset views stored on th
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 40 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Screen edge preset camera views](../../svg/engine3d/d3-camera-edge-preset-view.svg)
 
@@ -152,6 +152,6 @@ stateDiagram-v2
 
 - C status SIZE_MISMATCH in all editions (GOLD 0x00526030, GOLDDETL 0x00514090). Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (CompareVector3WithinTolerance against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
-- When the cursor y equals exactly the top or bottom limit the vertical branch runs without changing the step and replays the glide to the current vertical view (C lines 127 to 129). This case is not modelled.
+- When the cursor y equals exactly the top or bottom limit the vertical branch runs without changing the step, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (C lines 127 to 130, native 0x0052afed to 0x0052b002). This case is not modelled.
 - d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
 - d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (lines 92 to 184).

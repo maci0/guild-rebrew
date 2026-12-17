@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 797 714" width="797" height="714" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-dice-partner-chance" data-body="0 74 797 640">
-<title id="t">Wirtshaus dice partner chance</title><desc id="d">When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). Every visit after 11:00 lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one. Nothing in the client or server code raises it, and a new dynasty record starts at 0.0, so the offer test never passes.</desc>
+<title id="t">Wirtshaus dice partner chance</title><desc id="d">When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshausDialog decides whether a guest offers a game of 17. The chance is a float at +0x5c of the player's dynasty record (gm_GetEntityTableEntry, 16 records of 0xac bytes at 0x0085a0a0). gm_BeginPlayerTurn resets it to 1.0 at the start of every round, so the first visit from 12:00 on with a wealth of at least 10000 always gets an offer. Each visit from 12:00 on then lowers it to x * 0.66 - 0.1 after an offer or x * 0.66 - 0.02 without one.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -26,12 +26,12 @@
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="797" height="714" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · ui · 3 states · 11 transitions</text>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · ui · 3 states · 12 transitions</text>
 <text class="fa-title" x="24" y="53">Wirtshaus dice partner chance</text>
 <line class="fa-rule" x1="24" y1="66" x2="382.5" y2="66"/><line class="fa-rule" x1="414.5" y1="66" x2="773" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="398.5" cy="66.0" r="7"/><circle cx="398.5" cy="66.0" r="2.4"/><line x1="405.5" y1="66.0" x2="408.5" y2="66.0"/><line x1="403.4" y1="70.9" x2="405.6" y2="73.1"/><line x1="398.5" y1="73.0" x2="398.5" y2="76.0"/><line x1="393.6" y1="70.9" x2="391.4" y2="73.1"/><line x1="391.5" y1="66.0" x2="388.5" y2="66.0"/><line x1="393.6" y1="61.1" x2="391.4" y2="58.9"/><line x1="398.5" y1="59.0" x2="398.5" y2="56.0"/><line x1="403.4" y1="61.1" x2="405.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M301.0,132.0 C301.0,132.0 297.0,154.0 261.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M301.0,132.0 C301.0,132.0 297.0,154.0 261.0,176.0"/>
+<path class="fa-line" d="M326.0,132.0 C326.0,132.0 320.8,154.0 274.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M326.0,132.0 C326.0,132.0 320.8,154.0 274.0,176.0"/>
 </g>
 <g class="fa-edge" data-i="0">
 <path class="fa-line" d="M274.0,220.0 C382.0,242.0 382.0,253.0 382.0,262.5 C382.0,272.0 382.0,280.0 382.0,288.0 C382.0,296.0 382.0,304.0 382.0,313.5 C382.0,323.0 382.0,334.0 675.0,358.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M274.0,220.0 C382.0,242.0 382.0,253.0 382.0,262.5 C382.0,272.0 382.0,280.0 382.0,288.0 C382.0,296.0 382.0,304.0 382.0,313.5 C382.0,323.0 382.0,334.0 675.0,358.0"/>
@@ -93,18 +93,24 @@
 <text class="fa-ev" x="44.5" y="596.0" text-anchor="middle">open</text>
 </g>
 <g class="fa-edge" data-i="9">
-<path class="fa-line" d="M211.0,54.0 C211.0,76.0 211.0,95.5 211.0,115.0 C211.0,134.5 211.0,154.0 211.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M211.0,54.0 C211.0,76.0 211.0,95.5 211.0,115.0 C211.0,134.5 211.0,154.0 211.0,176.0"/>
-<rect class="fa-lbg" x="159.0" y="98.0" width="104" height="34" rx="4"/>
-<text class="fa-ev" x="211.0" y="112.0" text-anchor="middle">new-game</text>
-<text class="fa-ac" x="211.0" y="126.0" text-anchor="middle">/ chance = 0 …</text>
+<path class="fa-line" d="M137.0,54.0 C236.0,76.0 236.0,87.0 236.0,97.2 C236.0,107.3 236.0,116.7 236.0,128.3 C236.0,140.0 236.0,154.0 236.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M137.0,54.0 C236.0,76.0 236.0,87.0 236.0,97.2 C236.0,107.3 236.0,116.7 236.0,128.3 C236.0,140.0 236.0,154.0 236.0,176.0"/>
+<rect class="fa-lbg" x="184.0" y="98.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="236.0" y="112.0" text-anchor="middle">new-game</text>
+<text class="fa-ac" x="236.0" y="126.0" text-anchor="middle">/ chance = 0 …</text>
 </g>
 <g class="fa-edge" data-i="10">
-<path class="fa-line" d="M169.0,34.0 C159.0,34.0 156.0,36.5 156.0,39.0 C156.0,41.5 159.0,44.0 169.0,44.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M169.0,34.0 C159.0,34.0 156.0,36.5 156.0,39.0 C156.0,41.5 159.0,44.0 169.0,44.0"/>
-<rect class="fa-lbg" x="112.0" y="29.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="132.5" y="43.0" text-anchor="middle">load</text>
+<path class="fa-line" d="M109.0,54.0 C109.0,76.0 109.0,90.0 109.0,101.7 C109.0,113.3 109.0,122.7 109.0,132.8 C109.0,143.0 109.0,154.0 199.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M109.0,54.0 C109.0,76.0 109.0,90.0 109.0,101.7 C109.0,113.3 109.0,122.7 109.0,132.8 C109.0,143.0 109.0,154.0 199.0,176.0"/>
+<rect class="fa-lbg" x="47.0" y="98.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="108.5" y="112.0" text-anchor="middle">round-start</text>
+<text class="fa-ac" x="108.5" y="126.0" text-anchor="middle">/ chance = 1000 …</text>
 </g>
-<circle class="fa-dot" cx="301" cy="124" r="6"/>
-<g class="fa-any"><rect x="169" y="24" width="84" height="30" rx="15"/><text x="211" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M81.0,34.0 C71.0,34.0 68.0,36.5 68.0,39.0 C68.0,41.5 71.0,44.0 81.0,44.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M81.0,34.0 C71.0,34.0 68.0,36.5 68.0,39.0 C68.0,41.5 71.0,44.0 81.0,44.0"/>
+<rect class="fa-lbg" x="24.0" y="29.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="43.0" text-anchor="middle">load</text>
+</g>
+<circle class="fa-dot" cx="326" cy="124" r="6"/>
+<g class="fa-any"><rect x="81" y="24" width="84" height="30" rx="15"/><text x="123" y="43" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="decide">
 <rect x="161" y="176" width="150" height="44" rx="22"/>
 <text x="236" y="203" text-anchor="middle">Dialog opened</text>

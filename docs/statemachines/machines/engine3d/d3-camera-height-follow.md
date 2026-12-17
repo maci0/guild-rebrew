@@ -10,9 +10,9 @@ d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged t
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 2 | 4 | `d3_CameraHeightStep` |
+| fsm | 3 (Component) | 2 | 5 | `d3_CameraHeightStep` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Camera height following the terrain](../../svg/engine3d/d3-camera-height-follow.svg)
 
@@ -22,7 +22,8 @@ stateDiagram-v2
     state "Height adjusting" as s1
     state "any state" as any_state
     [*] --> s0
-    any_state --> s1: adjust [has_camera && (diff ＞ 5 || diff ＜ -5)]
+    any_state --> s1: adjust [has_camera && (diff ＞ 5 || diff ＜ -5) && !anima…]
+    any_state --> s1: adjust [has_camera && (diff ＞ 5 || diff ＜ -5) && animat…]
     any_state --> s0: adjust [has_camera]
     s0 --> s0: adjust
     s1 --> s1: adjust
@@ -39,10 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5)` | Height adjusting | The difference is outside the dead band. The step is stored, and the camera is moved by it unless a camera flight is running, in which case only the step is recorded. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` `d3_SetNodePosition` | `d3_AdjustCameraHeight.c:45` |
-| 1 | any state | adjust | `has_camera` | Height settled | Close enough: the step is zeroed and the camera is left alone. | `height_step = 0` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight.c:67` |
-| 2 | Height settled | adjust |  | Height settled | Without a camera the function does nothing. |  |  | `d3_AdjustCameraHeight.c:40` |
-| 3 | Height adjusting | adjust |  | Height adjusting | Without a camera the function does nothing and the last step value stays. |  |  | `d3_AdjustCameraHeight.c:40` |
+| 0 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && !animating` | Height adjusting | The difference is outside the dead band and no camera flight runs: the camera is moved up or down by the step and the step is stored. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` `d3_SetNodePosition` | `d3_AdjustCameraHeight.c:45` |
+| 1 | any state | adjust | `has_camera && (diff > 5 \|\| diff < -5) && animating` | Height adjusting | Outside the dead band while a camera flight runs: the flight keeps control of the position, only the step is recorded. | `height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight.c:61` |
+| 2 | any state | adjust | `has_camera` | Height settled | Close enough: the step is zeroed and the camera is left alone. | `height_step = 0` | `d3_SampleAverageTerrainHeight` | `d3_AdjustCameraHeight.c:67` |
+| 3 | Height settled | adjust |  | Height settled | Without a camera the function does nothing. |  |  | `d3_AdjustCameraHeight.c:40` |
+| 4 | Height adjusting | adjust |  | Height adjusting | Without a camera the function does nothing and the last step value stays. |  |  | `d3_AdjustCameraHeight.c:40` |
 
 ## Events
 

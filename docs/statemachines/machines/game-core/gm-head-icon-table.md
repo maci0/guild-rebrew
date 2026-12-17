@@ -12,7 +12,7 @@ Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `gm_HeadIconEntries, gm_HeadIconCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character name table lifecycle](../../svg/game-core/gm-head-icon-table.svg)
 
@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No table | load |  | Table loaded | Pass 1 counts 0x80-byte records until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. | `count = file_ok ? records : 0` | `fopen` `fread` `m_alloc` | `sim.c:975` |
-| 1 | Table loaded | load |  | Table loaded | The old table is not freed first. | `count = file_ok ? records : 0` |  | `sim.c:994` |
-| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `d2_ReadBmp24Dimensions` `d2_LoadBmp24Surface` `shp_CreateSpriteFromSurface` `d2_AppendShapeToBank` | `sim.c:960` |
+| 0 | No table | load |  | Table loaded | Pass 1 counts 0x80-byte reads until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. The read that hits the end of the file is counted too, so the table gets one entry more than the file has records, a second copy of the last record. | `count = file_ok ? records + 1 : 0` | `fopen` `fread` `fclose` `m_alloc` | `sim.c:975` |
+| 1 | Table loaded | load |  | Table loaded | The old table is not freed first. | `count = file_ok ? records + 1 : 0` |  | `sim.c:994` |
+| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `d2_ReadBmp24Dimensions` `d2_LoadBmp24Surface` `shp_CreateSpriteFromSurface` `d2_AppendShapeToBank` `m_FreeTracked` `d2_ReleaseSurface` | `sim.c:960` |
 | 3 | Table loaded | free |  | No table | The count global is not reset by this function, the model zeroes it for display. | `count = 0` | `m_FreeTracked` | `sim.c:1012` |
 
 ## Events
@@ -56,7 +56,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `file_ok` | input | bool | 1 |  | The names file opens. |
-| `records` | input | int | 10 | 0.. | Number of 0x80-byte records the file yields. |
+| `records` | input | int | 10 | 0.. | Number of complete 0x80-byte records in the file. |
 | `count` | output | int | 0 |  | gm_HeadIconCount. |
 
 ## Sources

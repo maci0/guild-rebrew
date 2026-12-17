@@ -12,7 +12,7 @@ Shared flow of a Privileg handler. The request mode selects a query or an execut
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 8 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Privileg request protocol](../../svg/game-rules/privilege-request.svg)
 
@@ -64,12 +64,12 @@ stateDiagram-v2
 | 2 | Read mode | automatic | `mode == 4 \|\| mode == 2` | Proxy path | Query or use through the office of the blackmailed person. |  |  | `gm_HandleAbbittePrivilege.c:28` |
 | 3 | Read mode | automatic |  | 1 Not available | An unknown mode is answered as not available. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:44` |
 | 4 | Own office path | automatic | `!eligible` | 1 Not available | The person does not hold the office this privilege belongs to. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:17` |
-| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (bit 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege.c:20` |
-| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler reports success. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:23` |
+| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege.c:20` |
+| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:23` |
 | 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege.c:26` |
 | 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:29` |
 | 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:32` |
-| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:35` |
+| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:35` |
 | 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege.c:39` |
 
 ## Events
@@ -85,8 +85,8 @@ stateDiagram-v2
 | `mode` | input | int | 1 | 1 = query own, 2 = query by proxy, 3 = execute own, 4 = execute by proxy | First dword of the request. |
 | `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
 | `eligible` | input | bool | 1 |  | The handler's own test on the entity passes, for example office byte +0x166 equals the required Amt (office). |
-| `used` | input | bool | 0 |  | Bit 0x200 of flags +0x1c8: the entity is being blackmailed (set by action 0x45, HE_ERPRESSUNG). |
-| `proxy_flag` | input | bool | 0 |  | Bit 0x100 of flags +0x1c8: the entity is blackmailing somebody (action 0x45, HE_ERPRESSUNG) and may use the victim's office. |
+| `used` | input | bool | 0 |  | Mask 0x200 of flags +0x1c8: the entity is being blackmailed (set by action 0x45, HE_ERPRESSUNG). |
+| `proxy_flag` | input | bool | 0 |  | Mask 0x100 of flags +0x1c8: the entity is blackmailing somebody (action 0x45, HE_ERPRESSUNG) and may use the victim's office. |
 | `proxy_present` | input | bool | 0 |  | Request field +0x21c holds the proxy entity, the blackmailed person found through field +0xb0 of action 0x45. |
 | `proxy_eligible` | input | bool | 0 |  | The same test passes on the proxy entity. |
 | `tooltip` | output | bool | 0 |  | Tooltip text was written to request +0x14. |
@@ -125,7 +125,7 @@ stateDiagram-v2
 - [Bekehren action](bekehren-action.md): Bekehren (convert) costs 6 points and 6 percent of the actor's wealth and switches the faith byte of other characters to the actor's faith when the actor's skill beats a random roll plus theirs.
 - [Frieden stiften action](frieden-stiften-action.md): Frieden stiften (make peace) costs 3 points and raises the favor between two chosen persons by a random 15 to 54 in each direction.
 - [Gegenspionage action](gegenspionage-action.md): Gegenspionage (counter espionage) costs 4 points and ends every spying action (type 0x18) aimed at the actor by setting its due time to now. Each exposed spy gets an action record of type 0x18.
-- [Interrogate someone privilege (drain target points)](drain-target-ap-action.md): An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Bit 0x8000 of flags +0x1c8 marks it as used and blocks a second use.
+- [Interrogate someone privilege (drain target points)](drain-target-ap-action.md): An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Mask 0x8000 of flags +0x1c8 marks it as used and blocks a second use.
 
 ## Notes
 
@@ -136,9 +136,9 @@ stateDiagram-v2
 - Slot 41 gm_DispatchBekehrenAction: office 0x15 Bishop or 0x1a Archbishop, tooltip 0x1de0 "Convert the people", action gm_HandleBekehren.
 - Slot 42 gm_HandleFriedenStiftenPrivilege: office 0x1b Sovereign, tooltip 0x1de3 "Make peace between 2 people", action gm_HandleFriedenStiften.
 - Slot 44 gm_DispatchCourtTrialAction: office 0x12 Deacon or 0x16 Privy Councillor, tooltip 0x1dec "Summon the inquisition", action d2_RunBeweiseSichtenAltDialog.
-- Slot 18 gm_HandleAbsetzenPrivilege: any office (+0x166 != 0), tooltip 0x1d98 "Demand a removal", action d2_ShowAbsetzenDialog. Bit 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.
-- Slot 50 gm_DispatchVerhoerAction: needs bit 0x800 of +0x1cc and not bit 0x40000, tooltip 0x1e0d "Supreme office management" (key _PA_AMTSRAUSWURF, removal from office), action gm_HandleVerhoer. The action result is ORed into the code (res | 2, res | 0xa).
-- Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 gm_HandleBaumeisterPrivilege (office 0x0a Building Master), slot 35 gm_HandleBuergermeisterPrivilege (office 0x0f Mayor), slot 30 and 31 Kerkermeister (office 0x11 Dungeon Master), slot 26 gm_HandleImperialRankPrivilege (+0x169 in 0x1e..0x21, the masters of the Perfumers', Smiths', Stone Masons' and Joiners' guilds), slot 15 gm_HandleLoanCapRank6Privilege (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (bit 0x200 of +0x1cc). In mode 3 they show d2_ShowPrivilegMessage to the local player and return 2.
-- Slot 7 gm_HandleIntimidationPrivilege (title +0x0d >= 3) runs gm_RunIntimidationAction in mode 3. Slot 8 gm_HandleDuelChallengeCommand (title >= 3 and bit 0x400 of +0x1c8 clear) runs gm_RunDuelChallengeAction. Slot 6 gm_HandleChooseProfessionCommand (kind 6 or 5) returns d2_RunProfessionSelectDialog() | 2 in mode 3 for the local player.
+- Slot 18 gm_HandleAbsetzenPrivilege: any office (+0x166 != 0), tooltip 0x1d98 "Demand a removal", action d2_ShowAbsetzenDialog. Mask 0x200000 of +0x1c8 on the entity or proxy returns 1. The action result is ORed into the code (r | 2, r | 10). The office test comes before the tooltip.
+- Slot 50 gm_DispatchVerhoerAction: needs mask 0x800 of +0x1cc and not mask 0x40000, tooltip 0x1e0d "Supreme office management" (key _PA_AMTSRAUSWURF, removal from office), action gm_HandleVerhoer. The action result is ORed into the code (res | 2, res | 0xa).
+- Own office only (modes 1 and 3, no used or proxy checks, every other mode returns 1): slot 34 gm_HandleBaumeisterPrivilege (office 0x0a Building Master), slot 35 gm_HandleBuergermeisterPrivilege (office 0x0f Mayor), slot 30 and 31 Kerkermeister (office 0x11 Dungeon Master), slot 26 gm_HandleImperialRankPrivilege (+0x169 in 0x1e..0x21, the masters of the Perfumers', Smiths', Stone Masons' and Joiners' guilds), slot 15 gm_HandleLoanCapRank6Privilege (title byte +0x0d >= 6), slot 54 gm_HandleHighRolePrivilege (mask 0x200 of +0x1cc). In mode 3 they show d2_ShowPrivilegMessage to the local player and return 2.
+- Slot 7 gm_HandleIntimidationPrivilege (title +0x0d >= 3) runs gm_RunIntimidationAction in mode 3. Slot 8 gm_HandleDuelChallengeCommand (title >= 3 and mask 0x400 of +0x1c8 clear) runs gm_RunDuelChallengeAction. Slot 6 gm_HandleChooseProfessionCommand (kind 6 or 5) returns d2_RunProfessionSelectDialog() | 2 in mode 3 for the local player.
 - Slot 0 gm_HandleCourtshipCommand is SIZE_MISMATCH in C and was read from GoldTL 0x004f7210: modes 1 and 3 only. If spouse id +0x5c is set, the spouse record must exist and either have byte +8 equal to 0 or kind 0x0f, otherwise 1. Mode 3 returns d2_RunCourtshipDialog() | 2. Mode 1 writes tooltip 0x1ce2 with the courted person if an action of type 0x41 belongs to the local player, else tooltip 0x1ce1 "Court a spouse" (0x1ce2 reads "You are wooing" and the name), and returns 2.
 - The office numbers are values of the Amt byte +0x166 (second office class +0x169). Their names are read at run time through amt_OfficeNames, a view into the loaded text table at txt_TextEntries byte offset 0x94c, so office n is text 0x253 + n; the names above were read from the game's text data (key _AEMTER_MAENNLICH). The handler names gm_HandleDrainTargetApPrivilege (slot 39) and gm_DispatchVerhoerAction (slot 50) do not match their tooltips: slot 39 is the interrogation (Verhoer) and slot 50 the removal from office.

@@ -4,15 +4,15 @@ Generated from [`data/engine3d/d3-object-teardown.json`](../../data/engine3d/d3-
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
+How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-teardown)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 3 | 6 | `object->flags0 bit 1` |
+| lifecycle | 2 (Feature) | 3 | 6 | `object->flags0 & 2` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene object unlink and teardown](../../svg/engine3d/d3-object-teardown.svg)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Linked in scene | `flags0 & 2` | initial | The object is part of a scene tree and is visited by updates and rendering. |  |
-| Detached | `!(flags0 & 2)` | normal | The object exists but belongs to no tree. Parent and sibling pointers are cleared. |  |
+| Detached | `!(flags0 & 2)` | normal | The object exists but belongs to no tree. d3_UnlinkObject clears the parent and sibling pointers; d3_RemoveObjectFromList only clears mask 2 and leaves them set. |  |
 | Disposed |  | final | The object was handed to d3_DisposeObject and must not be used again. |  |
 
 ## Transitions
@@ -44,11 +44,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:234` |
-| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined. If the removed object is the active camera, the engine is left without a camera. | `camera_cleared = is_camera` |  | `d3_object.c:144` |
+| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_object.c:144` |
 | 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:209` |
 | 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:209` |
 | 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:263` |
-| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again on the cleared pointers. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:263` |
+| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:263` |
 
 ## Events
 

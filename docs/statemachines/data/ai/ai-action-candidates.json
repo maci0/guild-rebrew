@@ -87,12 +87,12 @@
       "init": 0,
       "doc": "Flag value the current phase assigns to new entries.",
       "values": {
-        "1": "0x01 same branch, other group",
-        "2": "0x02 rival applicant",
-        "4": "0x04 holder of the wanted office; with no application, every person without an office",
-        "16": "0x10 colleague in own group",
-        "64": "0x40 lower or neighbouring office",
-        "128": "0x80 neighbouring level, flag 0x80"
+        "1": "0x01 holder in a neighbouring office group, or any dynasty member (kinds 5 to 7) when the searcher is kind 5",
+        "2": "0x02 voter for the office the searcher applies for",
+        "4": "0x04 person whose held office equals the one applied for; with no application, every person without an office",
+        "16": "0x10 holder in the searcher's own office group",
+        "64": "0x40 next office level up; for a searcher without office, the low officials",
+        "128": "0x80 next office level down"
       }
     }
   ],
@@ -133,17 +133,17 @@
     {
       "id": "level-36",
       "label": "Level 3 or 6: adjacent offices",
-      "doc": "For role level 3 or 6 the holders of up to two further groups whose level differs by at most 1: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40."
+      "doc": "For role level 3 or 6 the holders of the next office level up: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40."
     },
     {
       "id": "level-47",
       "label": "Level 4 or 7: adjacent offices",
-      "doc": "For role level 4 or 7 the holders of up to three further groups whose level differs by at most 1. Flag 0x80."
+      "doc": "For role level 4 or 7 the holders of the next office level down, in up to three further groups. Flag 0x80."
     },
     {
       "id": "applicants",
-      "label": "Rival applicants",
-      "doc": "If the character applies for an office, the other applicants for it get flag 2 (added to an existing entry or as a new entry)."
+      "label": "Voters",
+      "doc": "If the character applies for an office, the office holders who vote on it (amt_CollectOfficeCandidates: up to 6 holders of the voting office kind from the role template, each passing amt_IsNextOfficeStep) get flag 2, added to an existing entry or as a new entry."
     },
     {
       "id": "scan-all",
@@ -231,7 +231,7 @@
         "amt_CollectOfficeSlotsByGroup",
         "amt_GetRoleLevel"
       ],
-      "doc": "Level 3 and 6 offices also watch the offices next to them.",
+      "doc": "Level 3 and 6 offices also watch the next office level up.",
       "src": "0x004a39f5"
     },
     {
@@ -246,7 +246,7 @@
         "amt_CollectOfficeSlotsByGroup",
         "amt_GetRoleLevel"
       ],
-      "doc": "Level 4 and 7 offices watch up to three neighbouring groups.",
+      "doc": "Level 4 and 7 offices watch the next level down in up to three groups.",
       "src": "0x004a3b9b"
     },
     {
@@ -362,7 +362,7 @@
       "calls": [
         "amt_CollectOfficeCandidates"
       ],
-      "doc": "A citizen who applies for an office adds the rival applicants.",
+      "doc": "A citizen who applies for an office adds the voters for that office.",
       "src": "0x004a3e01"
     },
     {
@@ -417,8 +417,8 @@
   "notes": [
     "Status SIZE_MISMATCH in all editions (GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60). The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.",
     "The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates.c:112-142 except the level test listed in findings.",
-    "In the applicant block the score of a new rival entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the rival's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the rival pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.",
-    "The meaning of the flag bits is inferred from which block assigns them. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.",
+    "In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.",
+    "Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.",
     "In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table."
   ],
   "findings": [

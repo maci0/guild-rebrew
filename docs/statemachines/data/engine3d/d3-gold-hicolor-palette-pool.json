@@ -104,7 +104,7 @@
     {
       "id": "full",
       "label": "Pool full",
-      "doc": "count equals capacity; textures whose colors fit no entry get palette 0."
+      "doc": "count equals capacity. A texture whose color count exceeds the free count read at entry[count] gets 0; one that passes that check but fits no open entry opens an entry past the end of the bank."
     },
     {
       "id": "opened",
@@ -201,6 +201,20 @@
         "d3_AddPaletteColor"
       ],
       "doc": "The colors fit an existing entry and are added there.",
+      "src": "0x0045ff60"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "allocate",
+      "actions": [
+        "count++"
+      ],
+      "calls": [
+        "m_alloc",
+        "d3_AddPaletteColor"
+      ],
+      "doc": "The early check passed but no open entry has room: a new entry is opened at index capacity, one past the bank, and the count grows beyond the capacity.",
       "src": "0x0045ff60"
     },
     {

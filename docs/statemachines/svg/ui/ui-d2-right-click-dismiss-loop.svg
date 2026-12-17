@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 544" width="494" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-right-click-dismiss-loop" data-body="0 74 494 470">
-<title id="t">Right click dismiss loop</title><desc id="d">Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests the close when the right mouse button is released. Callers use it after they built a read only form.</desc>
+<title id="t">Right click dismiss loop</title><desc id="d">Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests the close when the right mouse button is released. It is meant to follow a read only form, but no code in GoldTL calls it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

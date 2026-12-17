@@ -12,7 +12,7 @@ GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mir
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 6 | `0x0063344c` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Per-frame clip plane object (GOLD)](../../svg/engine3d/d3-gold-material-clip-plane.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_material` | input | bool | 1 |  | The object has a mesh with a model and one of its materials has bit 0x20 at +0x68. |
-| `refresh` | input | bool | 1 |  | Bit 3 of the object flag byte at +0x210 (copied to the context's update bit). |
+| `refresh` | input | bool | 1 |  | Mask 8 of the object flag byte at +0x210 (copied to the context's update bit). |
 | `has_face` | input | bool | 1 |  | A face with bit 0x80 at +0x24 uses that material. |
 | `clip_ok` | input | bool | 1 |  | d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, no C body) returned a buffer. It returns 0 when no face of the material carries bit 0x80, when every such face has all three vertices outside one frustum plane (vertex outcode byte +0x4c), when fewer than 3 distinct points remain (0x00454d49), when its helper 0x00454880 fails or when fewer than 6 values result (0x00454d94); in practice when the mirror is not in view. |
 | `buffer` | internal | bool | 0 |  | The context holds a clip buffer. |

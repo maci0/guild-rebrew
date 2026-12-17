@@ -47,7 +47,7 @@
     {
       "id": "clear",
       "label": "d3_ClearSoftwareViewport(rect, r, g, b)",
-      "doc": "The 3D renderer asks for the viewport to be filled with the background colour."
+      "doc": "The 3D renderer asks for the viewport to be cleared, with a colour that only the surface modes use."
     },
     {
       "id": "present",
@@ -72,7 +72,7 @@
       "id": "cleared",
       "label": "Viewport cleared",
       "value": "1",
-      "doc": "The viewport rectangle was filled with the background colour; more clear calls in this frame are ignored so that already drawn content survives."
+      "doc": "The viewport rectangle was cleared (zero bytes in GDI and memory buffer modes, the requested colour in surface modes); more clear calls in this frame are ignored so that already drawn content survives."
     },
     {
       "id": "presenting",
@@ -110,7 +110,7 @@
       "to": "cleared",
       "event": "clear",
       "guard": "mode == 0",
-      "doc": "GDI mode: the rectangle is filled in the DIB, walking rows in the direction the DIB is stored.",
+      "doc": "GDI mode: the rectangle (or the whole buffer when none is given) is set to zero bytes, walking rows in the direction the DIB is stored; the colour arguments are ignored.",
       "src": "0x0041e1f2"
     },
     {
@@ -129,7 +129,7 @@
       "from": "dirty",
       "to": "cleared",
       "event": "clear",
-      "doc": "Memory buffer modes 2 and 4: the rectangle is filled in the engine's frame buffer.",
+      "doc": "Memory buffer modes 2 and 4: the rectangle (or the whole buffer when none is given) is set to zero bytes in the engine's frame buffer; the colour arguments are ignored.",
       "src": "0x0041e128"
     },
     {

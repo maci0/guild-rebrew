@@ -12,7 +12,7 @@ Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 11 | `floor->renderFlags bits 2..4, d3_FloorDetailStep` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Terrain mesh detail step](../../svg/engine3d/d3-floor-detail-level.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 2 | Pick step | automatic | `main_ctx && setting == 0` | Apply if changed | Option value 0 selects the coarsest mesh. | `mode = 4`<br>`step = 4` |  | `d3_UpdateSceneDetailLevel.c:115` |
 | 3 | Pick step | automatic | `main_ctx && setting == 1` | Apply if changed | Option value 1 selects the half mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:121` |
 | 4 | Pick step | automatic | `main_ctx && setting == 2` | Apply if changed | Option value 2 selects the full mesh. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:127` |
-| 5 | Pick step | automatic | `main_ctx` | Apply if changed | Any other option value leaves the mode as it was. |  |  | `d3_UpdateSceneDetailLevel.c:102` |
+| 5 | Pick step | automatic | `main_ctx` | Apply if changed | Any other option value leaves the mode and d3_FloorDetailStep as they were. The local step stays 0, so a forced call rebuilds the floor with d3_SetFloorDetailLevel(floor, 0, 1), the full mesh level, whatever the stored mode says. |  |  | `d3_UpdateSceneDetailLevel.c:102` |
 | 6 | Pick step | automatic | `setting == 2` | Apply if changed | A secondary view uses the full mesh only at option value 2. d3_FloorDetailStep is not written on this path. | `mode = 1`<br>`step = 1` |  | `d3_UpdateSceneDetailLevel.c:135` |
 | 7 | Pick step | automatic |  | Apply if changed | A secondary view otherwise uses the half mesh and never the quarter mesh. | `mode = 2`<br>`step = 2` |  | `d3_UpdateSceneDetailLevel.c:140` |
 | 8 | Apply if changed | automatic | `mode == 1` | Step 1, full mesh | The floor is in full mesh mode. d3_SetFloorDetailLevel(floor, step >> 1, 1) runs only if the mode changed or force is set. |  | `d3_SetFloorDetailLevel` | `d3_UpdateSceneDetailLevel.c:146` |

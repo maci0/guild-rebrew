@@ -12,7 +12,7 @@ The water search looks in d3sndw_SlotCount directions around the camera and walk
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 11 | `d3sndw_SlotStates[slot]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Water probe direction state](../../svg/engine3d/d3snd-water-probe-slot.svg)
 

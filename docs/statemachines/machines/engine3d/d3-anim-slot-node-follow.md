@@ -4,15 +4,15 @@ Generated from [`data/engine3d/d3-anim-slot-node-follow.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md) / [Scene update cycle (d3_UpdateScene)](d3-scene-update-cycle.md) / [Model animation slot playback](d3-anim-slot-playback.md)
 
-While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the object is moved along animation track slot+0x1c relative to the node at slot+0x30. Entering the window stores the node position and sets bit 0x40 of slot+0x74. Reaching the end frame clears the bit, the node and all three indexes.
+While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the node at slot+0x30 is moved along animation track slot+0x1c: its new position is the position it had on entering the window plus the track point's offset since the start frame, turned by the animated object's and the node's matrices. Entering the window stores the node position in slot+0x20..0x28 and sets mask 0x40 of slot+0x74. Reaching the end frame clears the mask, the node and all three indexes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-anim-slot-node-follow)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 3 | 7 | `slot+0x74 bit 0x40` |
+| fsm | 4 (Micro) | 3 | 7 | `slot+0x74 mask 0x40` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Animation slot node follow window](../../svg/engine3d/d3-anim-slot-node-follow.svg)
 
@@ -36,20 +36,20 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Unarmed |  | initial | The animation does not move the object along a track. One of the three indexes is -1 or the node is null. |  |
-| Armed |  | normal | A stretch of the animation is marked during which the object will be carried along. Playback has not reached it yet. Window set, bit 0x40 clear. |  |
-| Following | `0x40` | normal | The object is being carried along a point of the animated model, relative to a reference node. Bit 0x40 of slot+0x74 set. |  |
+| Unarmed |  | initial | The animation carries no node along a track. One of the three indexes is -1 or the node is null. |  |
+| Armed |  | normal | A stretch of the animation is marked during which a node will be carried along. Playback has not reached it yet. Window set, mask 0x40 clear. |  |
+| Following | `0x40` | normal | The node at slot+0x30 is being moved with a point of the animated model, starting from where it stood on entry. Mask 0x40 of slot+0x74 set. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | attach |  | Unarmed | A newly attached animation has no follow window. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `d3_anim_frames.c:186` |
-| 1 | Unarmed | arm |  | Armed | Code marks a frame range, a track and a reference node for carrying the object. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null. | `start = 2`<br>`end = 4`<br>`track = 0`<br>`node = 1` |  | `0x00432a24` |
-| 2 | Armed | update | `frame >= start && frame < end` | Following | Playback entered the marked range. The reference position is remembered and the object starts moving with the track. Copies node+0x4c..0x54 into slot+0x20..0x28 before the first move. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432a86` |
-| 3 | Following | update | `frame >= start && frame < end` | Following | The animation is still inside the window, so the object keeps being carried along the animated track point. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432aa1` |
-| 4 | Following | update | `frame >= end` | Unarmed | The window is over. The object is let go and the window is cleared so it cannot fire again. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `0x00432a61` |
-| 5 | Armed | update |  | Armed | Playback is outside the marked range, so the object is left alone. Before the start frame nothing happens. At or past the end frame with bit 0x40 clear nothing happens either, so the window stays armed. | `moved = 0` |  | `0x00432a52` |
+| 1 | Unarmed | arm |  | Armed | Code marks a frame range, a track and a node that the animation will carry, for example an item held in a hand. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null. | `start = 2`<br>`end = 4`<br>`track = 0`<br>`node = 1` |  | `0x00432a24` |
+| 2 | Armed | update | `frame >= start && frame < end` | Following | Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432a86` |
+| 3 | Following | update | `frame >= start && frame < end` | Following | Playback went back before the marked range, so the node is left alone for now. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432aa1` |
+| 4 | Following | update | `frame >= end` | Unarmed | The window is over. The node is let go where it stands and the window is cleared so it cannot fire again. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `0x00432a61` |
+| 5 | Armed | update |  | Armed | Playback is outside the marked range, so the node is left alone. Before the start frame nothing happens. At or past the end frame with mask 0x40 clear nothing happens either, so the window stays armed. | `moved = 0` |  | `0x00432a52` |
 | 6 | Following | update |  | Following | Playback went back before the marked range, so the object is left alone for now. Cursor moved back before the start frame. | `moved = 0` |  | `0x00432a52` |
 
 ## Events
@@ -68,8 +68,8 @@ stateDiagram-v2
 | `start` | internal | int | -1 |  | First animation frame of the window in which the object follows the node (slot+0x14), -1 when no window is set. |
 | `end` | internal | int | -1 |  | Animation frame at which following ends (slot+0x18), -1 when no window is set. |
 | `track` | internal | int | -1 |  | Index of the animation track that supplies the offset from the node (slot+0x1c), -1 when unset. |
-| `node` | internal | bool | 0 |  | slot+0x30 is not null. |
-| `moved` | output | bool | 0 |  | d3_SetNodePosition was called on this update. |
+| `node` | internal | bool | 0 |  | slot+0x30 is not null: the scene node that is carried by the track. |
+| `moved` | output | bool | 0 |  | d3_SetNodePosition was called on the node at slot+0x30 in this update. |
 
 ## Sources
 

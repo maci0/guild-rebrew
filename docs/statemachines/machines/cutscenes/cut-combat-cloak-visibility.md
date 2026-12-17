@@ -12,7 +12,7 @@ A fighter who wears item 0x172 is hidden. His own side sees him half transparent
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hidden fighter](../../svg/cutscenes/cut-combat-cloak-visibility.svg)
 
@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `cloak && own_side` | Half transparent | The player always knows where his own hidden man is. |  | `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004d017b` |
-| 1 | any state | frame | `cloak && distance < 100` | Discovered | An enemy within 100 units notices the hidden man. |  | `gm_CalcEntityFlatDistance` `d3_ChangeObjectTransparency` | `0x004d02b7` |
-| 2 | any state | frame | `cloak` | Invisible | Nobody is near, so he stays unseen. |  | `d3_SetSubtreeVisible` | `0x004d0251` |
-| 3 | any state | frame |  | Visible | Without the item there is nothing to hide. |  |  | `0x004d015a` |
+| 0 | any state | frame | `cloak && own_side` | Half transparent | The player always knows where his own hidden man is. |  | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004d017b` |
+| 1 | any state | frame | `cloak && distance < 100` | Discovered | An enemy within 100 units notices the hidden man. His opacity is 255 minus 2.55 per unit of distance to the nearest living enemy. |  | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `gm_EntitiesDifferByOwnerPtr` `gm_CalcEntityFlatDistance` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004d02b7` |
+| 2 | any state | frame | `cloak` | Invisible | Nobody is near, so he stays unseen. |  | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `gm_EntitiesDifferByOwnerPtr` `gm_CalcEntityFlatDistance` `d3_SetSubtreeVisible` | `0x004d0251` |
+| 3 | any state | frame |  | Visible | Without the item there is nothing to hide. |  | `gm_GetEquippedCombatGear` | `0x004d015a` |
 
 ## Events
 

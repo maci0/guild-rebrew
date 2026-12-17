@@ -12,7 +12,7 @@ At start the TL builds list every graphics adapter and its display modes through
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 10 | `mode list membership, mode[2] depth format` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Display mode filter per adapter](../../svg/engine3d/d3-display-adapter-enumeration.svg)
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `type_ok` | input | bool | 1 |  | CheckDeviceType for the hardware device succeeds with this format. |
 | `windowed` | input | bool | 0 |  | Third argument: the game will run in a window. |
 | `desktop_fmt` | input | bool | 1 |  | The mode has the format of the current desktop mode. |
-| `checks` | input | bool | 1 |  | Caps bit 15 at adapter +0x450 is clear, so depth formats are tested. |
+| `checks` | input | bool | 1 |  | Mask 0x8000 of the caps word at adapter +0x450 is clear, so depth formats are tested. |
 | `d47` | input | bool | 0 |  | Depth format 0x47 passes CheckDeviceFormat and CheckDepthStencilMatch. |
 | `d4d` | input | bool | 0 |  | Depth format 0x4d passes both checks. |
 | `d50_fmt` | input | bool | 1 |  | Depth format 0x50 passes CheckDeviceFormat. |
@@ -99,4 +99,4 @@ stateDiagram-v2
 - After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.
 - Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.
 - The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.
-- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch recorded in findings (re-read at 0x0041a712 to 0x0041a75a, the reading holds). Gold uses DirectDraw, see dd-select-device-dialog.
+- GOLDDETL 0x004180c0 (1360 bytes) was read: it has the same instruction sequence as GOLDTL 0x0041a380 apart from global and string addresses and one trailing alignment byte, so it shares the 0x50 branch modelled above (re-read at 0x0041a712 to 0x0041a75a; the C text, d3_EnumerateDisplayAdapters.c:120-131, has the same inverted logic, so there is no finding). Gold uses DirectDraw, see dd-select-device-dialog.

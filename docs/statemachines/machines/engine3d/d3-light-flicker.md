@@ -10,9 +10,9 @@ Torches and fires flicker: every light of this kind fades between two random bri
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 7 | `light data +0x194 (start tick)` |
+| fsm | 4 (Micro) | 2 | 8 | `light data +0x194 (start tick)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Flickering lights](../../svg/engine3d/d3-light-flicker.svg)
 
@@ -22,6 +22,7 @@ stateDiagram-v2
     state "Fading" as s1
     state "any state" as any_state
     [*] --> s0
+    any_state --> any_state: frame [list_full]
     s0 --> s1: frame [now - start ≥ period]
     s0 --> s0: frame
     s1 --> s1: frame [now - start ≥ period]
@@ -42,13 +43,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Never flickered | frame | `now - start >= period` | Fading | The light comes alive: start and target are both rolled, so lights made together do not flicker alike. | `prev = 100 + roll_a * swing / 100`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f6c` |
-| 1 | Never flickered | frame |  | Never flickered | The game clock is still shorter than one period. The light fades between the values it was created with. | `value = (prev * (period - now) + next * now) / period` |  | `0x00451fdc` |
-| 2 | Fading | frame | `now - start >= period` | Fading | The target is reached. It becomes the new start and the next target is rolled. | `prev = next`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f94` |
-| 3 | Fading | frame |  | Fading | The fade goes on, the brightness is mixed from start and target by the time that has passed. | `value = (prev * (period - (now - start)) + next * (now - start)) / period` |  | `0x00451fdc` |
-| 4 | any state | apply | `!mesh_visible` | same state | The object is hidden or its mesh is simpler than the saved list, so it keeps its colours. |  |  | `0x00452020` |
-| 5 | any state | apply | `hardware` | same state | Graphics card drawing: the light colour times the brightness is added to every corner. The sum is scaled down so no colour passes 255. White corners are skipped. |  |  | `0x0045206b` |
-| 6 | any state | apply |  | same state | Software drawing: each corner gets one grey level from the light, at most 63. |  |  | `0x00452227` |
+| 0 | any state | frame | `list_full` | same state | GOLDTL: d3_UpdateSceneLightFlickers tests the light list count before each light and updates none. Every light keeps its brightness of the last frame. GOLD has no such test. |  |  | `d3_light_flicker.c:84` |
+| 1 | Never flickered | frame | `now - start >= period` | Fading | The light comes alive: start and target are both rolled, so lights made together do not flicker alike. | `prev = 100 + roll_a * swing / 100`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f6c` |
+| 2 | Never flickered | frame |  | Never flickered | The game clock is still shorter than one period. The light fades between the values it was created with. | `value = (prev * (period - now) + next * now) / period` |  | `0x00451fdc` |
+| 3 | Fading | frame | `now - start >= period` | Fading | The target is reached. It becomes the new start and the next target is rolled. | `prev = next`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f94` |
+| 4 | Fading | frame |  | Fading | The fade goes on, the brightness is mixed from start and target by the time that has passed. | `value = (prev * (period - (now - start)) + next * (now - start)) / period` |  | `0x00451fdc` |
+| 5 | any state | apply | `!mesh_visible` | same state | The object is hidden or its mesh is simpler than the saved list, so it keeps its colours. |  |  | `0x00452020` |
+| 6 | any state | apply | `hardware` | same state | Graphics card drawing: the light colour times the brightness is added to every corner. The sum is scaled down so no colour passes 255. White corners are skipped. |  |  | `0x0045206b` |
+| 7 | any state | apply |  | same state | Software drawing: each corner gets one grey level from the light, at most 63. |  |  | `0x00452227` |
 
 ## Events
 
@@ -68,6 +70,7 @@ stateDiagram-v2
 | `roll_b` | input | int | -50 | -100..100 | Second random roll as a percentage of the swing, -100 to 100. |
 | `hardware` | input | bool | 1 |  | GOLD byte 0x00633450: the scene is drawn by the graphics card. |
 | `mesh_visible` | input | bool | 1 |  | GOLD: the lit object has a mesh with enough corners and is not excluded by bit 0x40 of its byte +0x96d. |
+| `list_full` | input | bool | 0 |  | GOLDTL: d3_LightSortCount is not below d3_MaxLightListCount, the light list of the last object is full or not set up. |
 | `start` | internal | int | 0 |  | Tick at which the current fade began. 0 means the light never flickered. |
 | `prev` | internal | int | 100 |  | Brightness at the start of the fade in percent, light +0x68. |
 | `next` | internal | int | 100 |  | Brightness at the end of the fade in percent, light +0x58. |

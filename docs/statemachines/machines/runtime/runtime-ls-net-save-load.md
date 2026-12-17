@@ -76,7 +76,7 @@ stateDiagram-v2
 | Load existing entities |  | choice | Entity slots that already exist on this client are matched with the save (ls_LoadExistingEntities). |  |
 | Load building state |  | choice | The state of the Gebaeude (buildings) is read (ls_LoadClientBuildingEntityState). |  |
 | Load dynamic entities |  | choice | Entities that are created at run time are read (ls_LoadDynamicEntities). |  |
-| Load entity records |  | choice | The entity records themselves are read (ls_LoadEntities). Afterwards every used slot in state 6 is set back to state 5. |  |
+| Load entity records |  | choice | The entity records themselves are read (ls_LoadEntities). Afterwards every used slot of kind 6 (the local human player) is set back to kind 5 (computer dynasty). |  |
 | Load town data |  | choice | The data of the town is read (ls_LoadTownData). |  |
 | Load offices |  | choice | The Aemter (public offices) are read for saves of version 0x10045 or later (amt_fio_LoadAemter). |  |
 | Load scene and terrain |  | choice | The 3D scene and terrain are read unless header bit 4 says the save has none (d3_LoadSceneAndTerrain). |  |
@@ -104,7 +104,7 @@ stateDiagram-v2
 | 13 | Load dynamic entities | automatic | `fail_at == 6` | Load failed | The dynamic entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:109` |
 | 14 | Load dynamic entities | automatic |  | Load entity records | Dynamic entities are loaded. |  |  | `ls_WaitAndLoadNetSave.c:114` |
 | 15 | Load entity records | automatic | `fail_at == 7` | Load failed | The entity records cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:115` |
-| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and state 6 slots were reset to state 5. |  |  | `ls_WaitAndLoadNetSave.c:126` |
+| 16 | Load entity records | automatic |  | Load town data | Entity records are loaded and the local human player records (kind 6) were turned into computer dynasty records (kind 5). |  |  | `ls_WaitAndLoadNetSave.c:126` |
 | 17 | Load town data | automatic | `fail_at == 8` | Load failed | The town block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:127` |
 | 18 | Load town data | automatic |  | Load offices | The town is known. Next come the Aemter (public offices). |  |  | `ls_WaitAndLoadNetSave.c:132` |
 | 19 | Load offices | automatic | `version >= 0x10045 && fail_at == 9` | Load failed | The office block cannot be read. |  | `amt_fio_LoadAemter` `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:133` |
@@ -142,5 +142,5 @@ stateDiagram-v2
 - Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.
 - The wait loop has no timeout. If the host never completes the transfer the client stays in it.
 - The reads at ls_WaitAndLoadNetSave.c:85 to ls_WaitAndLoadNetSave.c:91 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.
-- The meaning of entity states 5 and 6 belongs to the entity lifecycle in another slice.
+- The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.
 - GOLD 0x00520bb0 and GOLDDETL 0x0050ee10 are built from the same source text (status RELOC in all three targets).

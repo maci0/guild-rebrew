@@ -96,7 +96,7 @@
       "id": "room-seen",
       "label": "Room seen",
       "value": "1",
-      "doc": "At least one room exists. From here on furnishings belong to rooms and are created by gm_AllocRaum, not by this walk."
+      "doc": "A room component has been listed (created or not). From here on furnishings belong to rooms: gm_AllocRaum creates them for each flagged room, this walk never does."
     },
     {
       "id": "finished",
@@ -184,7 +184,7 @@
       "calls": [
         "gm_AllocRaum"
       ],
-      "doc": "A further room is built when flagged. Plain components are passed over here because the room before them already created them.",
+      "doc": "A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all.",
       "src": "spiel.c:3184"
     }
   ],

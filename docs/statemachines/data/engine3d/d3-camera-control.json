@@ -168,21 +168,37 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16.",
-      "src": "d3_HandleCameraLevelKey.c:38"
+      "src": "d3_HandleCameraLevelKey.c:37"
     },
     {
       "from": "free",
       "to": "free",
       "event": "level-key",
-      "doc": "Another key, no camera, a different screen or an already level camera: nothing happens.",
-      "src": "d3_HandleCameraLevelKey.c:29"
+      "guard": "key_ok && !tilted",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player pressed '1' but the camera is already level: the tutorial is still told about input 0x16, the camera does not move.",
+      "src": "d3_HandleCameraLevelKey.c:30"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "level-key",
+      "doc": "Another key, no camera or a different screen: nothing happens.",
+      "src": "d3_HandleCameraLevelKey.c:28"
     },
     {
       "from": "animating",
       "to": "animating",
       "event": "level-key",
-      "doc": "The key handler does not test the flight flags itself, but d3_AnimateObjectToTransform refuses a new move of the active camera while a flight runs and returns 0, so the running flight goes on.",
-      "src": "d3_AnimateObjectToTransform.c:66"
+      "doc": "The key handler does not test the flight flags itself: on '1' it still tells the tutorial about input 0x16, but d3_AnimateObjectToTransform refuses a new move of the active camera while a flight runs and returns 0, so the running flight goes on.",
+      "src": "d3_AnimateObjectToTransform.c:66",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d3_AnimateObjectTransform",
+        "d3_AnimateObjectToTransform"
+      ]
     },
     {
       "from": "animating",
@@ -192,9 +208,10 @@
       "calls": [
         "d3_FreeObjectAnimation",
         "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_SetObjectRotation",
+        "sv_ResetSelectionState"
       ],
-      "doc": "The running flight was already heading for the stored place, so it is cut short: the track is freed and the camera is put exactly on the stored position and target rotation.",
+      "doc": "The running flight was already heading for the stored place, so it is cut short: the track is freed, the camera is put exactly on the stored position and target rotation, and a selected item is deselected.",
       "src": "d3_EndCameraAndUiMode.c:37"
     },
     {
@@ -239,7 +256,7 @@
   ],
   "notes": [
     "d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (line 66), turns the object at once to the wrapped target rotation when flag 8 is given (line 101), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (lines 130 to 132).",
-    "The normal end of a flight (track finished) clears the flags somewhere outside the files of this part; only the two exits in d3_EndCameraAndUiMode are shown.",
+    "The normal end of a flight is in d3_UpdateCameraAnimAndSunRays (frees the track and clears both flags once track byte +0x2d has mask 0x20), modelled in d3-camera-animation together with d3_StartCameraFlight, d3_StopCameraFlight and d3_RemoveCameraAnim. Other code also clears both flags and is not modelled here: d3_FocusCameraOnEntity, d3_SnapCameraToEntity, d3_AnimateCameraToObject, d3_UpdateCameraAtScreenEdges, d2_UpdateBuildingCameraAndUi, cut_CleanupCutscene, ch_AnimateCameraView, gm_ShutdownGameRuntime and d2_RunParentProfessionSelection (found by grep).",
     "main_RunFrameLoop.c:431 and :464 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only)."
   ]
 }

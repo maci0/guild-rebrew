@@ -12,7 +12,7 @@ gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildin
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard (Friedhof) plot upkeep pass](../../svg/crafts/graveyard-round-update.svg)
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `plots` | input | int | 3 | 0..200 | Number of valid plot entries still to visit. |
 | `occupied` | input | int | 4 | 0..16 | cm_CountOccupiedBuildingStats(graveyard). |
-| `owner_human` | input | bool | 1 |  | The graveyard has an owner other than the city and that owner's state byte is 6 or 7 (the states the message code treats as a human player). |
+| `owner_human` | input | bool | 1 |  | The graveyard has an owner other than the city and that owner's kind byte +0x02 is 6 or 7 (the local or another human player). |
 | `renewed` | input | int | 0 | 0.. | Plots whose rent was paid by their holder in this pass (count). |
 | `neglect_hits` | input | int | 0 | 0.. | Plots in poor condition that cost the owner standing in this pass (hits). |
 | `spawned` | output | bool | 0 |  | A new occupant was ordered for the graveyard in this round. |
@@ -99,4 +99,4 @@ stateDiagram-v2
 ## Notes
 
 - gv_UpdateGraveyardPlots is NEAR_MATCHING, so the flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for FindSlotEntryFiltered, gv_GetEntryIndexByKind for gm_GetEntitySlotIndex) at the same places.
-- The meaning of entity state 6 and 7 as human player is inferred from he_NotifyContractDefault, which only posts its message for those states.
+- Entity state is the person kind byte +0x02: 6 is the local human player and 7 another human player (see entity-kind-lifecycle).

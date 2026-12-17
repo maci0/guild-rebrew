@@ -12,7 +12,7 @@ Frame around every cutscene. It decides whether the local player sees the scene 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Playing one cutscene](../../svg/cutscenes/cut-execute-cutscene.svg)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting | start |  | Watch or compute | The entry is marked as running and the turn counter starts at zero. |  | `d3_ResetActionTimers` | `0x004e5a84` |
-| 1 | Watch or compute | automatic | `must_run && human_here == 0` | Opening the text window | No local player is involved, but the result matters. The scene is only computed. | `skip = 1` | `cut_ResetEventSlots` | `0x004e5e01` |
+| 1 | Watch or compute | automatic | `must_run && human_here == 0` | Opening the text window | No local player is involved, but the result matters. The scene is only computed: its text window is loaded but hidden. cut_ResetEventSlots runs here only when no other cutscene is running (0x772f40 is 0, 0x004e5e0b). | `skip = 1` | `cut_ResetEventSlots` | `0x004e5e01` |
 | 2 | Watch or compute | automatic |  | Fading to black | The scene will be shown. |  | `d2_StartScreenFade` | `0x004e5c1f` |
 | 3 | Fading to black | faded |  | Preparing the stage | The screen is dark, so the stage can be changed unseen. | `world_paused = single` | `cut_PauseWorldAndCharacters` `tb_OpenFunction` | `0x004e5c7e` |
 | 4 | Preparing the stage | automatic |  | Opening the text window | The stage is ready. In widescreen events the view is narrowed first. |  | `d3_SetViewport` `d2_UpdateHudVisibility` | `0x004e5d2b` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `type` | input | int | 2 | 0 = test scene (Toby), 1 = office session (Aemtersitzung), 2 = court trial (Prozess), 3 = combat (Kampf), 4 = duel (Duell), 5 = execution (Hinrichtung), 6 = wedding (Hochzeit), 7 = birth (Geburt), 8 = death (Tod), 9 = bankruptcy (Pleite), 10 = auction (Auktion), 11 = salon event | Event type, byte +8 of the entry. It selects the handler. |
 | `single` | input | bool | 1 |  | Single player game (bit 8 of gm_ClientModeFlags). Otherwise this is a network game. |
-| `human_here` | input | bool | 1 |  | Single player: a human player is among the participants. Network: the local player is among them. |
+| `human_here` | input | bool | 1 |  | Single player: a participant with person state 6 (state 7 does not count here) is on the list. Network (gm_ClientModeFlags mask 4): the local player is a participant (cut_IsParticipant). |
 | `must_run` | input | bool | 0 |  | Flag 2 of the entry: the event has to be worked out even when nobody here watches. |
 | `widescreen` | input | bool | 1 |  | Flag 32 of the entry: the scene is shown with black bars and without the normal panels. |
 | `skip` | internal | bool | 0 |  | cut_SkipMode. The handler runs without pictures, sounds or waiting times and only produces the result. |

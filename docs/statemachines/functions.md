@@ -617,6 +617,7 @@ Game functions cited as the source of a machine.
 | `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | EXACT |
 | `cm_ExSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExSetHE` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
+| `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
@@ -698,7 +699,7 @@ Game functions cited as the source of a machine.
 | `cut_CutsceneReady` | [Attendance check before a cutscene](machines/cutscenes/cut-cutscene-ready.md) | source | RELOC |
 | `cut_DispatchTacticalOrder` | [Order by mouse click](machines/cutscenes/cut-combat-order-click.md) | source | RELOC |
 | `cut_EvaluateTortureStep` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | RELOC |
-| `cut_ExecuteCombatAttack` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | SIZE_MISMATCH |
+| `cut_ExecuteCombatAttack` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | SIZE_MISMATCH |
 | `cut_ExecuteCutscene` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | native | SIZE_MISMATCH |
 | `cut_ExecuteCutscene` | [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md) | native | SIZE_MISMATCH |
 | `cut_ExecuteProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | RELOC |
@@ -1105,8 +1106,8 @@ Game functions cited as the source of a machine.
 | `d2_RunFriedhofSeanceMenu` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunFriedhofUpgradeWorkerDialog` | [Friedhof improve helper dialog](machines/ui/ui-d2-friedhof-upgrade-worker-dialog.md) | source | RELOC |
 | `d2_RunGebaeudeOptionenDialog` | [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) | native | RELOC |
-| `d2_RunGegenspionageDialog` | [Gegenspionage (counter espionage) order](machines/ui/ui-d2-gegenspionage-dialog.md) | source | RELOC |
 | `d2_RunGegenspionageDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
+| `d2_RunGegenspionageDialog` | [Sessel vertauschen (change seats) privilege](machines/ui/ui-d2-gegenspionage-dialog.md) | source | RELOC |
 | `d2_RunGeldleiheWechselDialog` | [Geldleihe Wechsel dialog](machines/ui/ui-d2-geldleihe-wechsel-dialog.md) | source | RELOC |
 | `d2_RunGeliebteDetailDialog` | [Geliebte (lover) detail dialog](machines/ui/ui-d2-geliebte-detail-dialog.md) | source | RELOC |
 | `d2_RunGeliebteDetailDialog` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | RELOC |
@@ -1501,6 +1502,7 @@ Game functions cited as the source of a machine.
 | `d3_AcquireFloorTileTexture` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | RELOC |
 | `d3_AcquireModel` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | RELOC |
+| `d3_AcquireSlot170` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | RELOC |
 | `d3_AddPaletteColor` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | SIZE_MISMATCH |
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | RELOC |
 | `d3_AdjustCameraHeight` | [Camera height following the terrain](machines/engine3d/d3-camera-height-follow.md) | source | RELOC |
@@ -1602,6 +1604,7 @@ Game functions cited as the source of a machine.
 | `d3_HasAnySceneObjectSlot` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_HasAnySceneObjectSlot` | [Scene scan for an active light slot](machines/engine3d/d3-scene-slot-scan.md) | source | RELOC |
 | `d3_Init` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | RELOC |
+| `d3_Init` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | native | RELOC |
 | `d3_Init` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | RELOC |
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `d3_InitFloorGeometryBuffers` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
@@ -1625,6 +1628,7 @@ Game functions cited as the source of a machine.
 | `d3_LoadAndRegisterBinaryAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | RELOC |
 | `d3_LoadCachedModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | RELOC |
 | `d3_LoadSavedDisplayConfig` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | RELOC |
+| `d3_LoadScene` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | RELOC |
 | `d3_LoadSceneAndTerrain` | [World scene and terrain load sequence](machines/engine3d/d3-load-scene-and-terrain.md) | source | RELOC |
 | `d3_LockSurface` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `d3_LockSurface` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
@@ -1655,6 +1659,7 @@ Game functions cited as the source of a machine.
 | `d3_ReleaseAnim` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | RELOC |
 | `d3_ReleaseAnim` | [Animation cache](machines/engine3d/d3-anim-cache.md) | source | RELOC |
 | `d3_ReleaseAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
+| `d3_ReleaseLightSlot` | [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) | source | RELOC |
 | `d3_ReleaseObjectResources` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | RELOC |
 | `d3_ReleaseObjectResources` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | RELOC |
 | `d3_ReleaseSceneResourceData` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
@@ -1814,7 +1819,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateLightningAndThunder` | [Sun rays after rain](machines/engine3d/d3-sun-rays-window.md) | source | RELOC |
 | `d3_UpdateLightningAndThunder` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | RELOC |
 | `d3_UpdateMineExplosions` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | NEAR_MATCHING |
-| `d3_UpdateMineExplosions` | [Mine slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | NEAR_MATCHING |
+| `d3_UpdateMineExplosions` | [Pot grenade slot fuse and explosion](machines/engine3d/d3-mine-explosion.md) | native | NEAR_MATCHING |
 | `d3_UpdateMouseDragCamera` | [Right button drag latch of d3_UpdateMouseDragCamera](machines/engine3d/d3-camera-debug-drag.md) | native | SIZE_MISMATCH |
 | `d3_UpdateNodeShadowMap` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | SIZE_MISMATCH |
@@ -1851,7 +1856,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | RELOC |
-| `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | NEAR_MATCHING |
+| `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | NEAR_MATCHING |
 | `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | RELOC |
 | `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | NEAR_MATCHING |
@@ -1878,6 +1883,7 @@ Game functions cited as the source of a machine.
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
+| `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | RELOC |
 | `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | SIZE_MISMATCH |
 | `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | SIZE_MISMATCH |
 | `d3sm_GetCellMaterial` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | RELOC |
@@ -2051,6 +2057,7 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | NEAR_MATCHING |
 | `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | NEAR_MATCHING |
 | `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | NEAR_MATCHING |
+| `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | NEAR_MATCHING |
 | `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | native | NEAR_MATCHING |
 | `gm_BoostRandomBuildingLevel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | RELOC |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | RELOC |
@@ -2395,7 +2402,7 @@ Game functions cited as the source of a machine.
 | `gm_UpdateOwnerBuildings` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | SIZE_MISMATCH |
 | `gm_UpdateOwnerBuildings` | [Round change update](machines/game-rules/round-update.md) | native | SIZE_MISMATCH |
 | `gm_UpdateOwnerBuildings` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | SIZE_MISMATCH |
-| `gm_UpdateTaskProgress` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | source | SIZE_MISMATCH |
+| `gm_UpdateTaskProgress` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | SIZE_MISMATCH |
 | `gm_UpdateTaskProgress` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | native | SIZE_MISMATCH |
 | `gm_UpdateTaskProgress` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | native | SIZE_MISMATCH |
 | `gm_UpdateTaskProgress` | [Tactical combat unit task](machines/game-rules/combat-unit-task.md) | native | SIZE_MISMATCH |
@@ -2559,7 +2566,7 @@ Game functions cited as the source of a machine.
 | `he_RunAction0x5a` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | RELOC |
 | `he_RunAction0x6f` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | RELOC |
 | `he_RunAction0x7f` | [Action 0x7f: offer of money at the cost of health](machines/actions/action-0x7f-offer.md) | source | RELOC |
-| `he_RunAction0x90` | [Action 0x90 building aura pulses](machines/actions/action-0x90-building-aura.md) | source | RELOC |
+| `he_RunAction0x90` | [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) | source | RELOC |
 | `he_RunAction0x93` | [Action 0x93 cemetery worker script cycle](machines/actions/action-0x93-friedhof-worker-cycle.md) | native | NEAR_MATCHING |
 | `he_RunAction0x93` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | NEAR_MATCHING |
 | `he_RunAction0x9b` | [Action 0x9b: skills halved for 48 hours](machines/actions/action-0x9b-delayed-notice.md) | source | RELOC |
@@ -2724,7 +2731,7 @@ Game functions cited as the source of a machine.
 | `he_StartAction0x88` | [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) | source | RELOC |
 | `he_StartAction0x88` | [Heimsuchung: create decision (kind 0x88)](machines/actions/he-start-action0x88.md) | source | RELOC |
 | `he_StartAction0x8e` | [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) | source | RELOC |
-| `he_StartAction0x90` | [Action 0x90 building aura pulses](machines/actions/action-0x90-building-aura.md) | source | RELOC |
+| `he_StartAction0x90` | [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) | source | RELOC |
 | `he_StartAction0x90` | [Action 0x90: create decision](machines/actions/he-start-action0x90.md) | source | RELOC |
 | `he_StartAction0x93` | [Action 0x93 cemetery worker script cycle](machines/actions/action-0x93-friedhof-worker-cycle.md) | source | RELOC |
 | `he_StartAction0x9a` | [Action 0x9a: create decision](machines/actions/he-start-action0x9a.md) | source | RELOC |

@@ -12,7 +12,7 @@ One of the six recipe slots of a laboratory record (8 bytes at +0xc + i*8: recip
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 11 | `record + 0xc + i*8 (recipe id), + 0x10 + i*8 (progress float)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemy recipe slot](../../svg/crafts/alchemy-recipe-slot.svg)
 
@@ -48,8 +48,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Empty | learn | `!capacity` | 0 Empty | The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent. |  |  | `ahm_UnlockSlotRecipe.c:32` |
-| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:650` |
-| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:649` |
+| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:680` |
+| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:679` |
 | 3 | Recipe in research | set-progress | `new_pct >= 100` | Recipe fully researched | Research finished: the recipe reaches full progress. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:9` |
 | 4 | Recipe in research | set-progress |  | Recipe in research | Research advanced. The new fraction replaces the old one. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:9` |
 | 5 | Recipe fully researched | set-progress | `new_pct < 100` | Recipe in research | The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:9` |
@@ -92,6 +92,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Research time: ahm_CalcResearchDuration gives 0x3840 (14400) minus a recipe dependent part, reduced by up to half through essence 0. ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.
+- Research time: ahm_CalcResearchDuration gives 14400 plus (1 - recipe prototype +4) * 14400, so 14400 to 28800 for a prototype value from 1 down to 0, then reduced by up to half through essence 0 (constants 1.0, -14400.0 and 0.5 at 0x6628a0, 0x665280, 0x6628cc). ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.
 - The unit of the 14400 base is not stated in the code.
 - The percent variables stand for floats. The game stores 0.0 to 1.0.
+- The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken. The SERVER twin of ahm_AllocateEntitySlot (alchemistry_logic.c:640) calls gm_ObjectsAvailble where the client calls gm_RefreshLocalMarketStock.

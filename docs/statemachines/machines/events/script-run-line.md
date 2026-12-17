@@ -4,7 +4,7 @@ Generated from [`data/events/script-run-line.json`](../../data/events/script-run
 
 [Atlas](../../README.md) / [events](README.md) / [All systems of the game](../app/game-systems.md) / [Event scripts overview](events-overview.md) / [Event script slot lifecycle](script-slot-lifecycle.md)
 
-evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; numbers become integers, other tokens stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.
+evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; tokens whose first character is a digit become integers through atoi, all others (also a leading minus sign) stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/script-run-line)
 
@@ -12,7 +12,7 @@ evt_RunScriptLine starts a loaded script from a text line of arguments. The line
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Script start line](../../svg/events/script-run-line.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | Count arguments |  | initial, choice | The argument line was split on spaces. The number of tokens selects how the script is started. |  |
 | Check script and main |  | choice | The script is parsed and its main function looked up before anything runs. |  |
 | Too many arguments |  | final | More than seven tokens: the switch has no case, so nothing happens and the script stays loaded. |  |
-| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. |  |
+| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:37) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free). |  |
 | Wrong parameter count |  | final | main expects a different number of arguments than the line gave. The error is logged and the script is asked to exit. |  |
 | Started |  | final | main was entered with its arguments bound and the script is flagged running. |  |
 

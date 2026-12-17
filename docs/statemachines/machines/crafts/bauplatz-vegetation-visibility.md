@@ -12,7 +12,7 @@ lc_UpdateBuildingVegetation decides whether the decorative vegetation of a build
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 2 | `visible flag of the site's vegetation objects` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building site vegetation visibility](../../svg/crafts/bauplatz-vegetation-visibility.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `anchor_built \|\| marker_built` | Vegetation hidden | A building was found on the site, so the vegetation is hidden. | `shown = 0` | `d3_TransformPoint` `gm_StartFilteredEntitySearch` `CompareVector3WithinTolerance` `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation.c:33` |
-| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown; with detail below 2 only the first few objects are shown. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation.c:58` |
+| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation.c:58` |
 
 ## Events
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | `anchor_built` | input | bool | 0 |  | A building's scene object lies within 100 units of the site's anchor object (+0x1fc). |
 | `marker_built` | input | bool | 0 |  | A building lies within 100 units of one of the site's objects named bk_ or !bk_. |
 | `detail` | input | int | 2 | 0..2 | Low byte of d3_GfxDetails, the graphics detail option. |
-| `shown` | output | int | 1 | 0 = none, 1 = some, 2 = all | Vegetation objects visible: 0 none, 1 the first 'detail' objects, 2 all. |
+| `shown` | output | int | 1 | 0 = none, 1 = some, 2 = all | Vegetation objects visible: 0 none, 1 only the first object (detail 1), 2 all. Detail 0 shows none even when no building stands on the site. |
 
 ## Sources
 

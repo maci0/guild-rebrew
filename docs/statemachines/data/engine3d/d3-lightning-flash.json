@@ -5,7 +5,7 @@
   "parent": "d3-daylight-phase",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting.",
+  "summary": "During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.",
   "sources": [
     {
       "function": "d3_UpdateLightningAndThunder",

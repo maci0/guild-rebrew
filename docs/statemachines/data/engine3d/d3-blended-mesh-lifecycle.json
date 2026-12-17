@@ -83,7 +83,7 @@
     {
       "id": "free-model",
       "label": "d3_ReleaseAGFMesh",
-      "doc": "The model is unloaded."
+      "doc": "The last reference to the model is released (d3_ReleaseAGFMesh returns early while the count at +0x1e0 stays above 0) and the model is unloaded."
     }
   ],
   "initial": "none",
@@ -127,7 +127,7 @@
         "d3_BlendMeshVertices"
       ],
       "doc": "The first draw of an animated object creates the mesh (also after a device reset dropped it) and fills it.",
-      "src": "d3_GetObjectMesh.c:29"
+      "src": "0x00436995"
     },
     {
       "from": "none",
@@ -135,7 +135,7 @@
       "event": "draw",
       "returns": "original mesh",
       "doc": "A static object or a model without blending draws the original mesh.",
-      "src": "d3_GetObjectMesh.c:45"
+      "src": "0x004369ee"
     },
     {
       "from": "created",
@@ -147,7 +147,7 @@
       ],
       "returns": "blended mesh",
       "doc": "The vertex buffer is locked, filled with the blended pose and unlocked; the blended mesh is drawn.",
-      "src": "d3_GetObjectMesh.c:37"
+      "src": "0x004369d9"
     },
     {
       "from": "created",
@@ -156,7 +156,7 @@
       "guard": "object_animated",
       "returns": "blended mesh",
       "doc": "The lock failed, so the blended mesh is drawn with its previous contents.",
-      "src": "d3_GetObjectMesh.c:40"
+      "src": "0x004369e7"
     },
     {
       "from": "created",
@@ -164,7 +164,7 @@
       "event": "draw",
       "returns": "original mesh",
       "doc": "A non-animated object of the same model still draws the original mesh.",
-      "src": "d3_GetObjectMesh.c:45"
+      "src": "0x004369ee"
     },
     {
       "from": "created",
@@ -208,6 +208,7 @@
   "notes": [
     "d3_GetObjectMesh (SIZE_MISMATCH) was read from GOLDTL native 0x00436930; it follows the C body.",
     "d3_ReleaseAGFMesh tests bit 2 of +0x2a1 directly and d3_GetObjectMesh tests D3_MESH.flags, which is the same byte (+0x2a1).",
-    "GOLD (d3_anim_frames.c GOLD branch at 0x00435550) uses the same lazy creation."
+    "GOLD (d3_anim_frames.c GOLD branch at 0x00435550) uses the same lazy creation.",
+    "When d3_CreateObjectMesh returns 0 on an animated draw, the call falls through to the original mesh (0x004369b3); with a null object or no model at +0x318 it returns 0 (0x00436947, 0x00436955)."
   ]
 }

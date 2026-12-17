@@ -239,7 +239,7 @@
         "sb_SetVoiceVolume",
         "d3snd_PlaySource"
       ],
-      "doc": "The source is audible again and its kept voice is restarted.",
+      "doc": "The source is audible again and its kept one-shot voice is restarted (with the replay field set only hold flag 8 is cleared instead of calling d3snd_PlaySource).",
       "src": "d3_UpdateSoundSourceVolume.c:45"
     },
     {
@@ -250,7 +250,7 @@
       "calls": [
         "sb_SetVoiceVolume"
       ],
-      "doc": "The source is audible again. The kept voice gets its volume back.",
+      "doc": "The source is audible again. The kept voice gets its volume back. A looping kept voice that was stopped is not restarted by this code (d3_UpdateSoundSourceVolume.c:45 requires playbackControl 0), and the keep flag blocks the idle release, so it stays silent while it holds the voice.",
       "src": "d3_UpdateSoundSourceVolume.c:44"
     }
   ],

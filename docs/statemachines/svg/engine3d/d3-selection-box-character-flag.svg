@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 318" width="518" height="318" role="img" aria-labelledby="t d" data-machine="d3-selection-box-character-flag" data-body="0 74 518 244">
-<title id="t">Selection box character flag</title><desc id="d">While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the centre of its bounding box projects into the rectangle in front of the camera.</desc>
+<title id="t">Selection box character flag</title><desc id="d">While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the reference point of its bounds (meant as the box centre, in fact the first corner, see notes) projects into the rectangle in front of the camera.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

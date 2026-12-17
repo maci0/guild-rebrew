@@ -5,7 +5,7 @@
   "parent": "map-engine3d-effects",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays. He walks to a building, the camera is placed on him, he strikes, and the next building is chosen until his visit count is used up.",
+  "summary": "The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays. He moves to a building, is turned to face the next target building, then moves on, until his visit count is used up and he heads back to his start place. Any harm he does is not in this file.",
   "stateVar": "HE_ACTION_RECORD.action_state",
   "sources": [
     {
@@ -56,14 +56,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_PlaceSensenmannCamera succeeded."
+      "doc": "he_PlaceSensenmannCamera succeeded: the reaper and the target building both have a loaded model, and the reaper was set turning toward the target (d3_AnimateObjectTransform on the reaper object). Despite the name it moves no camera."
     },
     {
       "name": "aim_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_AimSensenmann succeeded."
+      "doc": "he_AimSensenmann succeeded: both models are loaded, the reaper's heading toward the target and his start position for the next walk were stored in the record."
     },
     {
       "name": "visits",
@@ -79,7 +79,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Game time units added before the next run."
+      "doc": "Game minutes added (gm_AddTime minutes argument) to the next run time."
     }
   ],
   "events": [
@@ -95,13 +95,13 @@
       "id": "walking",
       "label": "Walking to the target",
       "value": "0",
-      "doc": "The reaper moves toward the current target building, re-run every 2 time units."
+      "doc": "The reaper moves toward the current target building, re-run every 2 game minutes."
     },
     {
       "id": "striking",
-      "label": "At the building",
+      "label": "Turning to the next target",
       "value": "2",
-      "doc": "The reaper arrived, the next target is set and the camera was placed on him. The event waits 15 time units, then aims him at the new target."
+      "doc": "The reaper arrived, the next target is set and he was set turning toward it. The event waits 15 game minutes, then aims him at the new target."
     },
     {
       "id": "ending",
@@ -153,7 +153,7 @@
       "calls": [
         "he_StepSensenmannMove"
       ],
-      "doc": "He has not arrived yet; check again in 2 time units.",
+      "doc": "He has not arrived yet; check again in 2 game minutes.",
       "src": "EvtSensenmann.c:93"
     },
     {
@@ -195,7 +195,7 @@
         "visits -= 1",
         "delay = 2"
       ],
-      "doc": "A target exists but the camera could not be placed; the event ends.",
+      "doc": "A target was chosen but the reaper or the target building has no loaded model, so he cannot be turned toward it; the event ends.",
       "src": "EvtSensenmann.c:149"
     },
     {
@@ -206,7 +206,7 @@
       "actions": [
         "delay = 2"
       ],
-      "doc": "On the way out the camera could not be placed; the event ends.",
+      "doc": "On the way out the reaper or his start place has no loaded model, so he cannot be turned toward it; the event ends.",
       "src": "EvtSensenmann.c:109"
     },
     {
@@ -251,7 +251,7 @@
       "calls": [
         "he_BroadcastReaperEvent"
       ],
-      "doc": "He cannot be aimed at a target: the reaper event is broadcast and the event ends. What the broadcast does is outside this file.",
+      "doc": "He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends.",
       "src": "EvtSensenmann.c:161"
     }
   ],

@@ -12,7 +12,7 @@ d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag b
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object LOD page selection](../../svg/engine3d/d3-object-lod-select.svg)
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `lod_count` | input | int | 3 | 0..3 | LOD count byte of the model data (GOLDTL +0x163c, GOLD +0x96c). |
-| `forced` | input | int | 0 | 0..3 | Two flag bits: 0 automatic, 1 to 3 force LOD 0 to 2 (GOLDTL bits 2-3 of +0x215, GOLD bits 4-5 of +0x213). |
+| `forced` | input | int | 0 | 0..3 | Two flag bits: 0 automatic, 1 to 3 force LOD 0 to 2 (GOLDTL mask 0xc of +0x217 at 0x00438317, GOLD mask 0x30 of +0x213). |
 | `has_camera` | input | bool | 1 |  | d3_ActiveCamera is not null. |
 | `dist_index` | input | int | 0 | 0..5 | Camera distance * LOD count * d3_InvViewportZFar, truncated. |
 | `page_valid` | input | bool | 1 |  | The chosen page has both buffers (GOLDTL +0x310 and +0x314). |

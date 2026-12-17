@@ -5,8 +5,8 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.",
-  "stateVar": "object->flags0 bit 1",
+  "summary": "How a 3D scene object leaves the scene tree. Mask 2 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.",
+  "stateVar": "object->flags0 & 2",
   "sources": [
     {
       "function": "d3_UnlinkObject",
@@ -108,7 +108,7 @@
       "id": "detached",
       "label": "Detached",
       "value": "!(flags0 & 2)",
-      "doc": "The object exists but belongs to no tree. Parent and sibling pointers are cleared."
+      "doc": "The object exists but belongs to no tree. d3_UnlinkObject clears the parent and sibling pointers; d3_RemoveObjectFromList only clears mask 2 and leaves them set."
     },
     {
       "id": "destroyed",
@@ -132,7 +132,7 @@
       "actions": [
         "camera_cleared = is_camera"
       ],
-      "doc": "For object kinds 1 to 8 the neighbours are joined. If the removed object is the active camera, the engine is left without a camera.",
+      "doc": "For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared.",
       "src": "d3_object.c:144"
     },
     {
@@ -182,7 +182,7 @@
         "d3_UnlinkObject",
         "d3_DisposeObject"
       ],
-      "doc": "A detached object is disposed. The unlink step runs again on the cleared pointers.",
+      "doc": "A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again.",
       "src": "d3_object.c:263"
     }
   ],

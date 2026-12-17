@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "cut_PendingCutscenesReady (0x006a3420) is nonzero. Gates the fades and the round scroll."
+      "doc": "cut_PendingCutscenesReady (0x006a3420) is nonzero. Gates the fades and the round scroll. No writer exists in the recovered code, so what a zero value means in the game is not established."
     },
     {
       "name": "summary_shown",
@@ -126,7 +126,7 @@
     {
       "id": "prepare",
       "label": "Season and prototypes",
-      "doc": "The new season is read and the player's auction and deal offers for the round are dealt.",
+      "doc": "The new season is read and the player's auction and deal offers for the round are dealt. In a network game after the first tick the clock copy used for the season and the scroll is moved one step ahead.",
       "kind": "choice"
     },
     {
@@ -220,7 +220,7 @@
         "ahm_DealPlayerPrototypes",
         "d2_StartScreenFade"
       ],
-      "doc": "The screen is still lit, so it fades to black first. In a network game after the first tick the clock copy is moved one step ahead.",
+      "doc": "The screen is still lit, so it fades to black first.",
       "src": "0x00540106"
     },
     {
@@ -231,7 +231,7 @@
         "gm_QuerySeason",
         "ahm_DealPlayerPrototypes"
       ],
-      "doc": "No fade is needed: cutscenes are pending or the round summary already darkened the screen.",
+      "doc": "No fade: cut_ready is zero or the round summary already darkened the screen.",
       "src": "0x005400c2"
     },
     {
@@ -305,6 +305,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "cm_SendCopyEntityData",
+        "d2_SetFormVisibility",
         "d2_ToggleActionPopupBar",
         "d2_CreateScrollPerga",
         "io_AppendText"
@@ -318,9 +319,10 @@
       "calls": [
         "he_StartHandlungSearch",
         "cm_SendCopyEntityData",
+        "d2_SetFormVisibility",
         "d2_ToggleActionPopupBar"
       ],
-      "doc": "Cutscenes are pending, so the round scroll is skipped.",
+      "doc": "cut_ready is zero, so the round scroll is skipped.",
       "src": "0x005405eb"
     },
     {
@@ -385,7 +387,9 @@
         "d3_ResetWorldSceneState",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
+        "d2_ReleaseOverlaySprite",
         "d2_StartScreenFade",
+        "d2_SetFormVisibility",
         "he_StartHandlungSearch",
         "cm_SendCopyEntityData"
       ],
@@ -399,7 +403,9 @@
         "d3_ResetWorldSceneState",
         "d2_UpdateHudVisibility",
         "d2_RestoreHudPanels",
-        "d2_StartScreenFade"
+        "d2_ReleaseOverlaySprite",
+        "d2_StartScreenFade",
+        "d2_SetFormVisibility"
       ],
       "doc": "The town view and interface return. A free game needs no mission action.",
       "src": "0x00540960"
@@ -411,19 +417,34 @@
         "history_due = 1"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "gm_IsLocalSimEntity",
         "ch_SetVisible",
+        "gm_NextEntityQueryMatch",
         "gm_AccumulateTyped2",
+        "gm_GetBuildingTypeCategory",
+        "ai_IsEntityTurnActive",
+        "gm_RandomMod",
+        "gm_GetEntityMood",
         "gm_CalculateGebaeudeValue",
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
+        "gm_GetEntityTableEntry",
+        "gm_FindNextFilteredEntity",
+        "gm_CanEvaluateMaster",
         "he_GetEntityHomeTarget",
+        "evt_FindScriptById",
+        "evt_RequestScriptExit",
         "ch_CancelActionQueue",
         "ch_CreateAction",
         "cm_RequestKillSpieler",
         "amt_NotifyLowRankEligibility",
         "msx_FadeMasterVolumeIfTrackActive"
       ],
-      "doc": "Each AI person may start a paid repair (action 0x1c) on a worn building, gets its building budgets refilled and has its per round flags cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades.",
+      "doc": "Each AI person may start a paid repair (action 0x1c) on a building whose condition (+0x5c) is below a gm_RandomMod(0x5a) roll, and gets its building budgets refilled. Every person has bits 0x1800 of +0x1c8 cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades.",
       "src": "0x00541107"
     }
   ],

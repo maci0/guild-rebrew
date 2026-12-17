@@ -76,7 +76,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the byte at +0x215 of the node."
+      "doc": "Mask 4 of the byte at +0x215 of the node (0x004445bc)."
     },
     {
       "name": "text",

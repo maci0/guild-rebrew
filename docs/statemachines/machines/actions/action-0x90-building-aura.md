@@ -1,10 +1,10 @@
-# Action 0x90 building aura pulses
+# Action 0x90 fog of horror pulses
 
 Generated from [`data/actions/action-0x90-building-aura.json`](../../data/actions/action-0x90-building-aura.json). Do not edit.
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.
+Runs kind 0x90, the cemetery's "fog of horror", registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). The request carries the target building (+0x58), the radius (+0x5c) and the intensity (+0x60). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x90-building-aura)
 
@@ -14,7 +14,7 @@ Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). 
 
 Reviewed: a second reader compared every transition with the code.
 
-![Action 0x90 building aura pulses](../../svg/actions/action-0x90-building-aura.svg)
+![Action 0x90 fog of horror pulses](../../svg/actions/action-0x90-building-aura.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
+- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90, the cemetery's "fog of horror". Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
 
 ## Notes
 

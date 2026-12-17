@@ -12,7 +12,7 @@ d3_LODMode selects which model variants the loaders use. It is set from the regi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `d3_LODMode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Model LOD mode](../../svg/engine3d/d3-lod-mode.svg)
 
@@ -48,9 +48,9 @@ stateDiagram-v2
 | 0 | any state | registry | `reg_mode == 1` | 1 d3io_LOD_SWITCH | The registry asks for distance based switching. | `mode = 1` |  | `d3_ReadRegistryConfig.c:96` |
 | 1 | any state | registry | `reg_mode == 2` | 2 d3io_LOD_LOW | The registry asks for low detail models. | `mode = 2` |  | `d3_ReadRegistryConfig.c:99` |
 | 2 | any state | registry | `reg_mode == 4` | 4 d3io_LOD_HIGH | The registry asks for high detail models. | `mode = 4` |  | `d3_ReadRegistryConfig.c:102` |
-| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:82` |
-| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:85` |
-| 5 | any state | options |  | 0 No LOD selection | Any other option value leaves the local default 0, which is stored like the others. | `reloads += mode != 0`<br>`mode = 0` | `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:87` |
+| 3 | any state | options | `opt_lod == 0` | 2 d3io_LOD_LOW | The player chose the low model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 2`<br>`mode = 2` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:82` |
+| 4 | any state | options | `opt_lod == 1` | 4 d3io_LOD_HIGH | The player chose the high model detail option. If that is a change, the world scene reloads its models. | `reloads += mode != 4`<br>`mode = 4` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:85` |
+| 5 | any state | options |  | 0 No LOD selection | Any other option value leaves the local default 0, which is stored like the others. | `reloads += mode != 0`<br>`mode = 0` | `d3_SelectSceneContext` `d3_ReloadSceneResources` | `d3_ApplyGraphicsOptions.c:87` |
 
 ## Events
 

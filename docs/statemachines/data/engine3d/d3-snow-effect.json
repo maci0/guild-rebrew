@@ -117,6 +117,9 @@
       "from": "alloc",
       "to": "absent",
       "guard": "!info_ok",
+      "calls": [
+        "m_alloc"
+      ],
       "doc": "No memory for the snowfall record, so no snow is created. Returns 0.",
       "src": "d3_CreateSnowEffect.c:73"
     },
@@ -125,6 +128,7 @@
       "to": "absent",
       "guard": "!list_ok",
       "calls": [
+        "m_alloc",
         "m_FreeTracked"
       ],
       "doc": "No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0.",

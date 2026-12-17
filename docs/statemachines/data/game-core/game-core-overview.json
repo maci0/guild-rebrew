@@ -116,7 +116,7 @@
     {
       "id": "gm-market-availability-refresh",
       "label": "Market availability refresh",
-      "doc": "Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when the product is an ingredient of an available one.",
+      "doc": "Recomputes which of the 85 market slots of the active town are available.",
       "machine": "gm-market-availability-refresh"
     },
     {

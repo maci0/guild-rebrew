@@ -141,7 +141,7 @@
     {
       "id": "sit-toggle",
       "label": "Sit toggle",
-      "doc": "The A key flips a marker on the local player and makes the selected person change between sitting and standing.",
+      "doc": "The A key flips the public office byte of the local player and makes the selected person change between sitting and standing.",
       "kind": "choice",
       "machine": "runtime-debug-sit-toggle"
     },
@@ -173,7 +173,7 @@
         "gm_AddTime",
         "cm_EnqueueStagedPacket"
       ],
-      "doc": "D stages a cutscene request of type 4 (sub code 0x22) with the local player as sender and actor and the first other entity slot whose byte +0x166 is set as second participant, timed 30 units after the current game time. Which scene this starts was not established.",
+      "doc": "D stages a cutscene request of type 4 (sub code 0x22) with the local player as sender and actor and the first other person who holds a public office (byte +0x166 nonzero) as second participant, timed 30 units after the current game time. Which scene this starts was not established.",
       "src": "0x00535eeb"
     },
     {
@@ -434,7 +434,7 @@
         "CreateAnimationEvent",
         "ch_QueuePlayAnimation"
       ],
-      "doc": "The marker byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up.",
+      "doc": "The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up.",
       "src": "0x00536498"
     },
     {
@@ -454,19 +454,19 @@
   "notes": [
     "d2_DispatchDebugHotkey is SIZE_MISMATCH. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code. The C source agrees with them.",
     "The key letters assume a QWERTY layout. On a German keyboard the same scancodes carry the same letters for all keys used here.",
-    "The marker byte +0x166 toggled by A is the byte that the D key tests when it picks its second participant.",
+    "Byte +0x166 is the public office held (0 for none; +0x167 is the highest office so far, +0x168 the office applied for, +0x169 the guild office 0x1E..0x21). A toggles it on the local player, and D picks the first other office holder.",
     "The UI slice documents the same function as runtime-d2-debug-hotkey-dispatch. This machine was written independently from the native code.",
     "gm_DispatchDebugMode (0x005365d0) belongs to another slice. It was only read far enough to see the call condition gm_CachedDebugMode == 2.",
     "The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). gm_AddTime (GOLDTL 0x00500bb0, EXACT) takes hours, minutes and seconds of the game clock, so the cutscenes are stamped 30 game minutes ahead.",
     "The C body has status SIZE_MISMATCH. The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c, and every handler was compared with the C text. They agree.",
-    "The function does not clear io_LastKeyScancode, so a handler runs on every call for as long as the scancode stays in the global.",
+    "The function does not clear io_LastKeyScancode (0x014cf950), but io_PollKeyboardInput sets it to 0 at the start of every input drain (0x004124b3, io_PollKeyboardInput.c:63), so a key stays set only until the next drain.",
     "Scancode letters are the DirectInput set 1 keys on a US layout. The key names are added here, the code only has the numbers.",
-    "The purpose of record fields +0x02, +0x08, +0x09, +0x24, +0x50, +0x5c and +0x166 is not named in the source. The meaning of action kinds 0x47 and 0x72 comes from the actions slice.",
+    "Record field +0x02 is the person kind (8 child of a family, 0x0A the town, see entity-kind-lifecycle) and +0x166 the public office. The purpose of +0x08, +0x09, +0x24, +0x50 and +0x5c is not named in the source. The meaning of action kinds 0x47 and 0x72 comes from the actions slice.",
     "The caller is gm_DispatchDebugMode (src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c:34): numpad scancodes 0x4f, 0x50 and 0x52 set gm_CachedDebugMode to 1, 2 and 0, and mode 2 routes keys here. That file belongs to another slice and is not a source of this machine.",
     "The function has a GOLDTL address only.",
     "key-w at 0x00536212: Spawn a test character in the current building (interior building first, else visited building) with cm_SendAllocCharacter(0, building id, sv_SelectedBuilding +2, 0, 4, 0, \"\"). The command queue is stepped until the command has a status. If the new person has a model object, bit 0x10 of its byte +0x8d is set, \"ub_BIERKRUG\" is attached to slot 2, and the animations \"sitzend/hinsetzen\" and \"sitzend/sitz_schreiben\" (argument 4) are queued.",
     "key-s at 0x00536532: cm_RequestSysMessage(0x11, buffer) with a zeroed 0x7c byte buffer whose first dword is -1.",
-    "key-d at 0x00535eeb: Stage a type 4 cutscene packet (byte +0x08 = 4, byte +0x26 = 0x22, +0x14 = -1, byte +0x30 = 2). Sender and first actor are the local player's entity id. The second actor is the first table record that is in use, has a nonzero byte +0x166 and is not the local player. The time stamp is the game time plus 0x1e in the second gm_AddTime field.",
+    "key-d at 0x00535eeb: Stage a type 4 cutscene packet (byte +0x08 = 4, byte +0x26 = 0x22, +0x14 = -1, byte +0x30 = 2). Sender and first actor are the local player's entity id. The second actor is the first table record that is in use, holds a public office (nonzero byte +0x166) and is not the local player. The time stamp is the game time plus 0x1e in the second gm_AddTime field.",
     "key-h at 0x005361ba: Link the local player to a partner: search records after the local slot, up to index 0xfe, for one with byte +0x09 == 1, byte +0x02 != 0x0a and +0x5c == -1. That record gets byte +0x02 = 8, +0x5c = local entity id and the local word +0x50. The local record gets +0x5c = partner entity id and byte +0x08 = 0.",
     "key-k at 0x005362ed: Send message type 0x72 (byte +0x04) with +0x0c = -1, byte +0x36 = 2, sender = local entity id, the game time at +0x28, and the selected person's id (+0x04) at +0x5c.",
     "key-c at 0x005363bd: Stage a type 6 cutscene packet (byte +0x08 = 6, byte +0x26 = 0x20, +0x14 = -1, byte +0x30 = 2). +0x0c and +0x34 are the local player's entity id. +0x38 is the entity id of the first record from index 1 whose byte +0x09 differs from the local player's. Time stamp as for key D.",

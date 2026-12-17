@@ -62,7 +62,7 @@ stateDiagram-v2
 | 7 | 1..max-1 Growing | set-empty |  | 0xff Free slot | The cell is cleared (plant removed or harvested away). The 3D plant disappears and the slot can be reused. | `stage = 255`<br>`owner = -1`<br>`has_object = 0`<br>`fall_model = 0` | `d3_DestroyObject` | `plt_SetPlantMapSlot.c:69` |
 | 8 | max Fully grown | set-empty |  | 0xff Free slot | A fully grown plant is removed from the garden. The 3D plant disappears and the slot can be reused. | `stage = 255`<br>`owner = -1`<br>`has_object = 0`<br>`fall_model = 0` | `d3_DestroyObject` | `plt_SetPlantMapSlot.c:69` |
 | 9 | 1..max-1 Growing | set-mode | `owner == -1` | 1..max-1 Growing | A worker claims a plant that nobody else is working on. plt_ExecutePlantSlotCommand.c:55 returns 1 before this call when the slot already has an owner. | `has_object = 1`<br>`fall_model = 1`<br>`owner = worker` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot.c:81` |
-| 10 | max Fully grown | set-mode | `owner == -1` | max Fully grown | A worker claims the fully grown plant: the plant shows its _FALL model (probably the felled or harvested look) and the worker is recorded as its owner so no second worker takes it. | `has_object = 1`<br>`fall_model = 1`<br>`owner = worker` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot.c:81` |
+| 10 | max Fully grown | set-mode | `owner == -1` | max Fully grown | A worker claims the fully grown plant: the plant shows its _FALL model, the tree while it is being felled, and the worker is recorded as its owner so no second worker takes it. | `has_object = 1`<br>`fall_model = 1`<br>`owner = worker` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot.c:81` |
 | 11 | 1..max-1 Growing | release | `owner == worker` | 1..max-1 Growing | The worker that held the growing plant lets go of it. The plant shows its normal model again and can be claimed by another worker. | `owner = -1`<br>`has_object = 1`<br>`fall_model = 0` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand.c:74` |
 | 12 | max Fully grown | release | `owner == worker` | max Fully grown | The worker that held the fully grown plant lets go of it. The plant shows its normal model again. | `owner = -1`<br>`has_object = 1`<br>`fall_model = 0` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand.c:74` |
 | 13 | 1..max-1 Growing | round-update | `stage + 1 >= max_stage` | max Fully grown | A game round passes and the plant reaches its last growth stage. Its 3D model is reloaded for the new stage. | `stage++`<br>`has_object = 1`<br>`fall_model = 0` | `d3_DestroyObject` `d3_ShowPflanzenMapEntries` | `plt_UpdatePlantStages.c:37` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `owner` | output | int | -1 |  | Slot dword +0x10. -1 means no worker holds the plant. plt_ExecutePlantSlotCommand writes the worker id here. |
 | `worker` | input | int | 7 | 0.. | Owner id carried by the command (cmd+0x1d). |
 | `has_object` | output | bool | 0 |  | The plant in this map cell has a loaded 3D model (slot +0x14), so it can be seen and clicked. |
-| `fall_model` | output | bool | 0 |  | The loaded object is the _FALL model variant (init_SetPflanzenMap mode != 0). |
+| `fall_model` | output | bool | 0 |  | The loaded object is the _FALL model variant (init_SetPflanzenMap mode != 0), the tree while it is being felled. |
 | `next_slot_id` | internal | int | 1 |  | plt_NextPlantSlotId. Incremented each time a free slot is taken. |
 
 ## Sources
@@ -113,4 +113,4 @@ stateDiagram-v2
 - has_object assumes d3_LoadObjectFile succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).
 - d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.
 - GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. The SERVER and SERVERDE builds have no 3D object: plt_SetPlantMap in plant.c performs the same slot search and the same stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.
-- The meaning of the _FALL model (mode != 0) is not named in the code. The command stores a worker id as owner at the same time.
+- The _FALL model (mode != 0) is the tree while it is being felled. The command stores a worker id as owner at the same time.

@@ -49,7 +49,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: nonzero when the camera moved, the wheel turned or a turn drag is active."
+      "doc": "Return value: moved flag - wheel up + wheel down + orbit flag. The moved flag 0x00774760 is set by every pan frame and nothing clears it, so after the first pan it stays 1 for the rest of the session. d3_UpdateCameraController ignores the value."
     }
   ],
   "events": [
@@ -167,13 +167,10 @@
       "from": "free",
       "to": "free",
       "event": "frame",
-      "actions": [
-        "ret = 1"
-      ],
       "calls": [
         "d3_SetCameraHeightFraction"
       ],
-      "doc": "No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player.",
+      "doc": "No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player. The return value is the sticky moved flag adjusted by the wheel counts.",
       "src": "0x0052c55f"
     },
     {
@@ -184,13 +181,14 @@
         "ret = 1"
       ],
       "calls": [
+        "d3_SetCameraHeightFraction",
         "D3DXMatrixTranspose",
         "d3_WrapYawDelta",
         "CompareVector3WithinTolerance",
         "d3_SetNodePosition",
         "gm_GetEntityTableEntry"
       ],
-      "doc": "The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. The moved flag (0x00774760) is raised at 0x0052c976.",
+      "doc": "The drag continues: the mouse offset since the last frame, scaled by the scroll speed option times 2/33, is turned into a ground plane move along the camera's heading and clamped 20 cells inside the scene grid at +0xb0 of the scene. A turned wheel also steps the height fraction by 0.1 per notch during the slide (0x0052c4e9 onward, C lines 246 to 267). The moved flag (0x00774760) is raised at 0x0052c976.",
       "src": "0x0052c8b3"
     },
     {

@@ -12,7 +12,7 @@ gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five stat
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round counters advance](../../svg/game-rules/round-counters-advance.svg)
 
@@ -28,7 +28,7 @@ stateDiagram-v2
     s0 --> s1: call
     s5 --> s1: call
     s1 --> s2
-    s2 --> s3: [flag == 1 || flag == 3]
+    s2 --> s3: [(flag & 1) != 0]
     s2 --> s4
     s3 --> s4
     s4 --> s5
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The step is not running. |  |
-| Shift histories |  | choice | Five 16 entry statistic histories move one place so the newest slot is free for the new year. |  |
+| Shift histories |  | choice | Five 17 entry statistic histories move one place (16 entries are copied down) so the newest slot is free for the new year. |  |
 | Recompute tax slots |  | choice | Every person's tax figures for the round are recomputed and the two per round sums in the entity table are cleared. |  |
 | Faith law |  | choice | The law on religion is enforced on the townspeople. | [Faith law tick](faith-law-tick.md) |
 | Reset building counters |  | choice | The yearly counters of every building start again at zero. |  |
@@ -52,8 +52,8 @@ stateDiagram-v2
 | 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
 | 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
 | 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters.c:61` |
-| 3 | Recompute tax slots | automatic | `flag == 1 \|\| flag == 3` | Faith law | With bit 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters.c:74` |
-| 4 | Recompute tax slots | automatic |  | Reset building counters | Without bit 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters.c:96` |
+| 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters.c:74` |
+| 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters.c:96` |
 | 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `gm_AdvanceRoundCounters.c:96` |
 | 6 | Reset building counters | automatic |  | Done | For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `gm_AdvanceRoundCounters.c:98` |
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 at line 216 and 2 at line 254. Bit 1 enables the faith law step. |
+| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 at line 216 and 2 at line 254. Mask 1 enables the faith law step, so 3 runs it and 2 skips it. |
 | `batch` | internal | int | 0 | 0..80 | g_6f1b98, commands queued since the last flush of the command queue. |
 
 ## Sources

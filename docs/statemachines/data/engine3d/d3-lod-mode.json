@@ -146,6 +146,7 @@
         "mode = 2"
       ],
       "calls": [
+        "d3_SelectSceneContext",
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
@@ -161,6 +162,7 @@
         "mode = 4"
       ],
       "calls": [
+        "d3_SelectSceneContext",
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
@@ -175,6 +177,7 @@
         "mode = 0"
       ],
       "calls": [
+        "d3_SelectSceneContext",
         "d3_ReloadSceneResources"
       ],
       "doc": "Any other option value leaves the local default 0, which is stored like the others.",

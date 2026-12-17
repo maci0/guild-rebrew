@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-duel-office-loss.json`](../../data/cutscenes
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Duel (Duell)](cut-duel.md)
 
-Works out a duel without showing it. The one who is better with the pistol wins, and the loser gives up his office.
+Works out a duel without showing it (cut_MainDuell calls it in skip mode). The duellist with the higher skill 3 wins, and the loser gives up his office.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-duel-office-loss)
 
@@ -12,7 +12,7 @@ Works out a duel without showing it. The one who is better with the pistol wins,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Duel nobody watches](../../svg/cutscenes/cut-duel-office-loss.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Before the duel |  | initial | The date is set. |  |
-| Comparing skills |  | choice | The better shot wins. At equal skill the first duellist loses. |  |
+| Comparing skills |  | choice | The duellist with the higher skill 3 wins. At equal skill the first duellist loses. |  |
 | Consequences |  | choice | The office of the loser is at stake. |  |
 | Office lost |  | final | The office is vacant and all human players read about it. |  |
 | No change |  | final | The duel has no lasting consequence. |  |
@@ -66,7 +66,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `both_exist` | input | bool | 1 |  | Both duellists are on record. |
-| `skill_a` | input | int | 5 | 0..100 | Fighting skill (skill 3) of the first duellist. |
+| `skill_a` | input | int | 5 | 0..100 | Skill 3 (gm_GetEntitySkill index 3) of the first duellist. |
 | `skill_b` | input | int | 4 | 0..100 | Fighting skill of the second duellist. |
 | `loser_office` | input | bool | 1 |  | The loser holds an office. |
 | `is_host` | input | bool | 1 |  | This machine hosts the duel. |

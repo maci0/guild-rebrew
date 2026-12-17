@@ -12,7 +12,7 @@ Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRender
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 3 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Render material state cache](../../svg/engine3d/d3-render-material-state.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 2 | Opaque | set |  | Opaque | Another solid surface: the blend mode is already right, only test, cull and environment map flags are refreshed. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:71` |
 | 3 | Alpha blended | set | `in_add` | Additive | From see-through drawing to a glow surface: change the blend factors to additive and turn fog off. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:43` |
 | 4 | Alpha blended | set | `in_alpha >= 255` | Opaque | A fully opaque surface follows a transparent one: blending is switched off again and lighting is restored. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:60` |
-| 5 | Alpha blended | set |  | Alpha blended | Another transparent surface: blending stays on, no device call for the blend mode. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:51` |
+| 5 | Alpha blended | set |  | Alpha blended | Another transparent surface: blending stays on, but the source and destination blend factors 5 and 6 (and fog on, when the pass uses fog) are written to the device again on every such call; only the additive state is cached. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:51` |
 | 6 | Additive | set | `!in_add && in_alpha < 255` | Alpha blended | A glow surface is followed by an ordinary transparent one: back to normal alpha blending with fog. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:51` |
 | 7 | Additive | set | `!in_add` | Opaque | A glow surface is followed by a solid one: blending off. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:60` |
 | 8 | Additive | set |  | Additive | Another glow surface: the additive state is kept. | `alpha_test = in_test`<br>`cull_disabled = in_cull`<br>`env_map = in_envmap` |  | `d3_SetRenderMaterialState.c:43` |

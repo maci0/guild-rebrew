@@ -69,7 +69,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "First int of the slot (Slot.used) is nonzero. d3_DisposeSceneContext only tears down a parked slot when it is set."
+      "doc": "The saved object list head of the slot (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. d3_DisposeSceneContext only tears down a parked slot when it is set."
     },
     {
       "name": "switched",
@@ -215,7 +215,7 @@
         "d3_FreeSkyDome",
         "m_FreeTracked"
       ],
-      "doc": "The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0.",
+      "doc": "The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken.",
       "src": "d3_DisposeSceneContext.c:53"
     },
     {
@@ -226,7 +226,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "Slot.used is 0, nothing is torn down.",
+      "doc": "The slot saved an empty object list (+0x80 is 0), nothing is torn down.",
       "src": "d3_DisposeSceneContext.c:53"
     },
     {

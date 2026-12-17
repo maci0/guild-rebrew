@@ -12,7 +12,7 @@ Shared behavior of 19 Privileg (privilege) handlers that grant a passive right a
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Information only privilege handler](../../svg/game-rules/privilege-info-handler.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 4 | Requirement test | automatic | `qual == 2` | Returned | The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only gm_HandleResidence3Privilege, gm_HandleSkill3Rank4Privilege, gm_HandleRank8Privilege and gm_HandleRankBelow3Privilege do this. | `ret = 4`<br>returns `4` |  | `gm_HandleRank8Privilege.c:15` |
 | 5 | Requirement test | automatic | `qual == 0` | Returned | The person lacks the rank or office, so the privilege is not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege.c:17` |
 | 6 | Requirement test | automatic |  | Label or description | The person has the title rank, office or flag that grants this privilege. |  |  | `gm_HandleRank8Privilege.c:20` |
-| 7 | Label or description | automatic | `mode == 3 && is_player` | Returned | The player clicked the privilege: a message box explains what the title or office grants. | `shown = 2`<br>`ret = 2`<br>returns `2` | `io_FormatTextBuffer` `d2_ShowPrivilegMessage` | `gm_HandleRank8Privilege.c:3` |
+| 7 | Label or description | automatic | `mode == 3 && is_player` | Returned | The player clicked the privilege: a message box explains what the title or office grants. The office income handler first computes the income list with amt_ProcessPrivilegeIncome. | `shown = 2`<br>`ret = 2`<br>returns `2` | `amt_ProcessPrivilegeIncome` `io_FormatTextBuffer` `d2_ShowPrivilegMessage` | `gm_HandleRank8Privilege.c:3` |
 | 8 | Label or description | automatic | `mode == 1 && is_player` | Returned | The privilege list is being built: the name of the privilege is written into the request for display. | `shown = 1`<br>`ret = 2`<br>returns `2` | `io_FormatTextBuffer` | `gm_HandleRank8Privilege.c:26` |
 | 9 | Label or description | automatic |  | Returned | For AI persons the privilege is reported as held without any text. | `ret = 2`<br>returns `2` |  | `gm_HandleRank8Privilege.c:28` |
 

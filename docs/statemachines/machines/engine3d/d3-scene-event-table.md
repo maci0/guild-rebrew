@@ -10,9 +10,9 @@ A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slo
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 2 | 6 | `scene +0x3c8 / object +0x1d4 (table pointer)` |
+| lifecycle | 4 (Micro) | 2 | 7 | `scene +0x3c8 / object +0x1d4 (table pointer)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene and object script event table](../../svg/engine3d/d3-scene-event-table.svg)
 
@@ -22,9 +22,10 @@ stateDiagram-v2
     state "Table allocated" as s1
     [*] --> s0
     s0 --> s1: set [idx != 0 && id != 0]
+    s1 --> s1: set [idx != 0 && id != 0 && !slot_set]
     s1 --> s1: set [idx != 0 && id != 0]
-    s1 --> s1: set [idx != 0 && id == 0 && used ＞ 1]
-    s1 --> s0: set [idx != 0 && id == 0 && used == 1]
+    s1 --> s1: set [idx != 0 && id == 0 && slot_set && used ＞ 1]
+    s1 --> s0: set [idx != 0 && id == 0 && slot_set && used == 1]
     s0 --> s0: set [idx == 0 || id == 0]
     s1 --> s0: free
 ```
@@ -41,11 +42,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No table (pointer 0) | set | `idx != 0 && id != 0` | Table allocated | The first set allocates the table and stores the handler and the name, truncated to 0x7f characters. | `used = used + 1` | `m_alloc` | `d3e_RegisterSceneEvent.c:27` |
-| 1 | Table allocated | set | `idx != 0 && id != 0` | Table allocated | The slot is overwritten with the new handler and name; used rises only when the slot was empty. |  |  | `d3e_RegisterSceneEvent.c:31` |
-| 2 | Table allocated | set | `idx != 0 && id == 0 && used > 1` | Table allocated | Clearing a slot while other slots stay set only zeroes the handler; the name is kept. | `used = used - 1` |  | `d3e_RegisterSceneEvent.c:37` |
-| 3 | Table allocated | set | `idx != 0 && id == 0 && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_FreeTracked` | `d3e_RegisterSceneEvent.c:44` |
-| 4 | No table (pointer 0) | set | `idx == 0 \|\| id == 0` | No table (pointer 0) | Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner). |  |  | `d3e_RegisterSceneEvent.c:24` |
-| 5 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearScene.c:37` |
+| 1 | Table allocated | set | `idx != 0 && id != 0 && !slot_set` | Table allocated | An empty slot of the existing table gets a handler and name. | `used = used + 1` |  | `d3e_RegisterSceneEvent.c:31` |
+| 2 | Table allocated | set | `idx != 0 && id != 0` | Table allocated | A set slot is overwritten with the new handler and name. |  |  | `d3e_RegisterSceneEvent.c:31` |
+| 3 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used > 1` | Table allocated | Clearing a slot while other slots stay set only zeroes the handler; the name is kept. | `used = used - 1` |  | `d3e_RegisterSceneEvent.c:37` |
+| 4 | Table allocated | set | `idx != 0 && id == 0 && slot_set && used == 1` | No table (pointer 0) | Clearing the last set slot frees the table. | `used = 0` | `m_FreeTracked` | `d3e_RegisterSceneEvent.c:44` |
+| 5 | No table (pointer 0) | set | `idx == 0 \|\| id == 0` | No table (pointer 0) | Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner). |  |  | `d3e_RegisterSceneEvent.c:24` |
+| 6 | Table allocated | free |  | No table (pointer 0) | Scene teardown frees the table whatever slots are set. | `used = 0` | `m_FreeTracked` | `d3_ClearScene.c:37` |
 
 ## Events
 
@@ -60,6 +62,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `idx` | input | int | 0 | 0..6 | Event slot index, resolved from the event name by d3_FindSceneEventId. Index 0 is ignored by the setters. |
 | `id` | input | int | 0 |  | Handler for the slot, returned by d3e_EventHandlerResolver (evt_GetLoadAndRunGfxScriptFunc) for the script name; 0 clears the slot. |
+| `slot_set` | input | bool | 0 |  | The addressed slot already holds a nonzero handler. |
 | `used` | internal | int | 0 | 0..6 | Number of slots with a nonzero handler. |
 
 ## Sources

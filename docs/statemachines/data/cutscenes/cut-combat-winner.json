@@ -95,7 +95,7 @@
     {
       "id": "giving-up",
       "label": "Surrender sent",
-      "doc": "The losing side is ordered to give up."
+      "doc": "The losing side is ordered to give up (slot order 5). Until cut_CombatCancelledEntity is set, the host counts again every frame and sends the order again."
     },
     {
       "id": "decided",
@@ -163,6 +163,13 @@
       "event": "confirmed",
       "src": "cut_ResolveCombatWinner.c:58",
       "doc": "The surrender is carried out and the battle ends."
+    },
+    {
+      "from": "open",
+      "to": "decided",
+      "event": "confirmed",
+      "src": "cut_ResolveCombatWinner.c:58",
+      "doc": "A surrender that arrives from elsewhere (cut_CancelActorActions, run by cutscene action 7) ends the battle too: once cut_CombatCancelledEntity is set, that entity is returned before any counting."
     }
   ],
   "notes": [

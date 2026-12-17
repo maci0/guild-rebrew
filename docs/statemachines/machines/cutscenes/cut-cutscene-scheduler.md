@@ -10,9 +10,9 @@ Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinricht
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 6 | 12 |  |
+| lifecycle | 2 (Feature) | 6 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cutscene queue scheduler](../../svg/cutscenes/cut-cutscene-scheduler.svg)
 
@@ -35,6 +35,8 @@ stateDiagram-v2
     s3 --> s4: [has_check == 0]
     s3 --> s4: [locked_here && (flags & 0x80) != 0]
     s3 --> s4: [is_owner && (flags & 2) != 0]
+    s3 --> s2: [locked_elsewhere && invited]
+    s3 --> s0: [locked_elsewhere]
     s3 --> s5
     s4 --> s5: played
     s5 --> [*]
@@ -65,8 +67,10 @@ stateDiagram-v2
 | 7 | Deciding at the due time | automatic | `has_check == 0` | Playing | Event types without a check are always played when their time comes. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:87` |
 | 8 | Deciding at the due time | automatic | `locked_here && (flags & 0x80) != 0` | Playing | The local player is bound to this event and has to watch it. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:97` |
 | 9 | Deciding at the due time | automatic | `is_owner && (flags & 2) != 0` | Playing | Nobody here takes part, but the host must work out the result. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:104` |
-| 10 | Deciding at the due time | automatic |  | Removed | The event does not concern this machine, so it is dropped without being shown. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:110` |
-| 11 | Playing | played |  | Removed | The event is over and its calendar entry is released. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:116` |
+| 10 | Deciding at the due time | automatic | `locked_elsewhere && invited` | Announced | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes.c:98` |
+| 11 | Deciding at the due time | automatic | `locked_elsewhere` | Planned | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes.c:98` |
+| 12 | Deciding at the due time | automatic |  | Removed | The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:110` |
+| 13 | Playing | played |  | Removed | The event is over and its calendar entry is released. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:116` |
 
 ## Events
 
@@ -86,6 +90,7 @@ stateDiagram-v2
 | `check_ok` | input | bool | 1 |  | Result of the check function registered for the event type, for example cut_NotifyProzess for a trial. 0 means the event has lost its point. |
 | `has_check` | input | bool | 1 |  | The event type has a check function. Hinrichtung, Prozess and most others have one, the bankruptcy scene and the office session do not. |
 | `locked_here` | input | bool | 1 |  | The local player takes part, the entry has flag 128, and the player record already names this cutscene. |
+| `locked_elsewhere` | input | bool | 0 |  | The local player takes part and the entry has flag 128, but the player record names a different cutscene (or none). |
 | `late_hour` | input | bool | 0 |  | The postponed time falls at or after 22:00, so the event would take place at night. |
 | `invited` | internal | bool | 0 |  | Entry field +0x28. Set to 1 by cm_ExCutsceneReady on every machine when the host's cutscene ready command (cm_RequestCutsceneReady, sent by cut_CutsceneReady) is accepted; the same handler binds the participants to the event. |
 | `delay` | output | int | 0 | 0..100000 | Minutes by which the event was postponed in total. |

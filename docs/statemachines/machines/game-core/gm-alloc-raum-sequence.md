@@ -12,7 +12,7 @@ Creates one room object (Raum) in a building and fills it: the components that f
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_AllocRaum room setup](../../svg/game-core/gm-alloc-raum-sequence.svg)
 

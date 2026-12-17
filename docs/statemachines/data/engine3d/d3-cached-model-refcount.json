@@ -69,7 +69,7 @@
     {
       "id": "release",
       "label": "model->release (+0x1ec)",
-      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown."
+      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by gv_SpawnIfPending (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
     },
     {
       "id": "attach",
@@ -114,7 +114,7 @@
       "calls": [
         "d3_LoadCachedModel"
       ],
-      "doc": "The AGF file is missing or fails to load and 0 is returned.",
+      "doc": "The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:31-45).",
       "src": "d3_AcquireModel.c:27"
     },
     {

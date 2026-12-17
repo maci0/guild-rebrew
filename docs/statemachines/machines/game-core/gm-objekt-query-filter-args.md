@@ -12,7 +12,7 @@ gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. E
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 10 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_ff_Objekt filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
 
@@ -116,4 +116,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:1936).
+- Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:1936). The client twin gm_QueryEntities (gm_QueryEntities.c, RELOC in GOLD, GOLDTL, GOLDDETL) parses the same tags and returns 0 without the log.
+- Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:1879).

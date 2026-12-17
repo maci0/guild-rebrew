@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-selection-box-character-flag.json`](../../data
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the centre of its bounding box projects into the rectangle in front of the camera.
+While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the reference point of its bounds (meant as the box centre, in fact the first corner, see notes) projects into the rectangle in front of the camera.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-selection-box-character-flag)
 
@@ -12,7 +12,7 @@ While the player drags a selection rectangle in the 3D view, each of up to 32 ch
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 2 | `character[0x188]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selection box character flag](../../svg/engine3d/d3-selection-box-character-flag.svg)
 
@@ -52,9 +52,9 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `box_active` | input | bool | 0 |  | d3_SelectionBoxActive: a drag rectangle is open. |
 | `alive` | input | bool | 1 |  | The slot holds a character and its byte +8 is nonzero. |
-| `controllable` | input | bool | 1 |  | gm_GetEntityControlMask for the local player has bit 0x800. |
+| `controllable` | input | bool | 1 |  | gm_GetEntityControlMask for the local player has mask 0x800. |
 | `in_scene` | input | bool | 1 |  | The character has a 3D object with model data in d3_ActiveScene and a bounding box. |
-| `inside` | input | bool | 0 |  | The projected box centre has depth 0 to 1 and lies within the rectangle. |
+| `inside` | input | bool | 0 |  | The projected reference point (the first bound corner) has depth 0 to 1 and lies within the rectangle. |
 
 ## Sources
 

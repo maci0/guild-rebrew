@@ -201,7 +201,7 @@
       "to": "yield",
       "event": "token",
       "guard": "tok == 1 && delim == 10",
-      "doc": "A semicolon ends the statement. If the innermost while loop has a single statement body without braces, the loop entry is popped and the position jumps back to the while keyword.",
+      "doc": "A semicolon ends the statement. If at least two block entries are open and the innermost one has a body without braces (while or if), that entry is popped; for a while entry the position jumps back to the while keyword. With a single open entry nothing is popped.",
       "src": "evt_ExecuteStatements.c:132"
     },
     {
@@ -234,7 +234,7 @@
         "evt_LogScriptError",
         "evt_RequestScriptExit"
       ],
-      "doc": "A keyword id outside 1 to 8 is logged as not supported and ends the script. Keyword 0 is the word do, which has no handler.",
+      "doc": "A keyword id outside 1 to 8 is logged as not supported and ends the script. evt_ReadToken only produces ids 1 to 8, so script text does not reach this branch.",
       "src": "evt_ExecuteStatements.c:103"
     },
     {

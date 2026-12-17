@@ -12,7 +12,7 @@ Tracks one of the 64 scene context slots in d3_Universes. A slot is created on f
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 14 | `d3_CurrentContextIndex, d3_Universes[i]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene context (universe) slot lifecycle](../../svg/engine3d/d3-scene-context.svg)
 
@@ -57,8 +57,8 @@ stateDiagram-v2
 | 4 | Initialized, parked | select |  | Current context | Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_SelectSceneContext.c:167` |
 | 5 | Current context | select |  | Current context | Selecting the current index does no work apart from the switched flag. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_SelectSceneContext.c:260` |
 | 6 | Current context | select-other |  | Initialized, parked | The outgoing context saves list heads, floor, sky, universe state flags, ambient and light vectors, lighting preset (0x2a0 bytes), fog palette (0x48 bytes) and the MegaCam position and rotation. Empty lists are stored as 0. |  |  | `d3_SelectSceneContext.c:81` |
-| 7 | Initialized, parked | dispose | `index_valid && used` | Free slot | The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. | `ret = 1` | `d3_SelectSceneContext` `d3_DisposeObject` `d3_FreeMeshObject` `d3_ReleaseRenderDeviceContext` `d3_FreeSkyDome` `m_FreeTracked` | `d3_DisposeSceneContext.c:53` |
-| 8 | Initialized, parked | dispose | `index_valid` | Initialized, parked | Slot.used is 0, nothing is torn down. | `ret = 1` |  | `d3_DisposeSceneContext.c:53` |
+| 7 | Initialized, parked | dispose | `index_valid && used` | Free slot | The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken. | `ret = 1` | `d3_SelectSceneContext` `d3_DisposeObject` `d3_FreeMeshObject` `d3_ReleaseRenderDeviceContext` `d3_FreeSkyDome` `m_FreeTracked` | `d3_DisposeSceneContext.c:53` |
+| 8 | Initialized, parked | dispose | `index_valid` | Initialized, parked | The slot saved an empty object list (+0x80 is 0), nothing is torn down. | `ret = 1` |  | `d3_DisposeSceneContext.c:53` |
 | 9 | Free slot | dispose | `index_valid` | Free slot | Disposing a slot that was never used does nothing and still reports success. | `ret = 1` |  | `d3_DisposeSceneContext.c:53` |
 | 10 | Current context | dispose | `index_valid` | Current context | Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags are reset, the four scene cameras are recreated and the slot bytes +0, +0x3d4 and +0x3d5 are zeroed. The slot stays current. | `ret = 1` | `d3_ClearSceneState` | `d3_DisposeSceneContext.c:82` |
 | 11 | Free slot | dispose |  | Free slot | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_DisposeSceneContext.c:51` |
@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `index_valid` | input | bool | 1 |  | contextIndex is below 0x40 (select) or within 0..0x3f (dispose). |
 | `quiet` | input | bool | 0 |  | Second argument of d3_SelectSceneContext. Nonzero skips the supermap, fog and switched flag work. |
-| `used` | input | bool | 1 |  | First int of the slot (Slot.used) is nonzero. d3_DisposeSceneContext only tears down a parked slot when it is set. |
+| `used` | input | bool | 1 |  | The saved object list head of the slot (+0x80, read through d3_SceneContextSlots, which starts 0x80 bytes into d3_Universes) is nonzero. d3_DisposeSceneContext only tears down a parked slot when it is set. |
 | `switched` | output | bool | 0 |  | d3_SceneContextSwitched. Set by every select call with quiet == 0. |
 | `ret` | output | int | 0 |  | Return value of the last call. |
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 - [d3_SelectSceneContext call phases](d3-select-scene-context-steps.md): Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event is the next phase inside the same call.
 - [Scene cutscene start sequence](cut-start-scene-cutscene.md): cut_StartSceneCutscene loads a cutscene scene into a free context, sets floor detail from the terrain detail option, raises the cutscene depth counter and starts the black fade. Each step event is the next phase of the one call.
-- [Universe state flags (released scene buffers)](d3-universe-state-flags.md): d3_UniverseStateFlags records which runtime buffers of the current context are released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given.
+- [Universe state flags (released scene buffers)](d3-universe-state-flags.md): d3_UniverseStateFlags records which runtime buffers of the current context are marked released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given. Only GOLD acts on bit 1; GOLDTL and GOLDDETL store it without touching objects.
 - [World scene and terrain load sequence](d3-load-scene-and-terrain.md): d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on context 1 so context 0 can be disposed, loads the stream, builds the path grid supermap and binds building objects. Each step event is the next statement group of the one call.
 
 ## Notes

@@ -10,9 +10,9 @@ GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * ren
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 4 | 13 | `g_fb907c (slots in use) against g_fb9080 (capacity)` |
+| lifecycle | 3 (Component) | 4 | 14 | `g_fb907c (slots in use) against g_fb9080 (capacity)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD render surface cache](../../svg/engine3d/d3-gold-surface-cache.svg)
 
@@ -25,6 +25,7 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: init [capacity ＞ 0]
     s0 --> s0: init
+    s0 --> s0: store
     s1 --> s3: store
     s2 --> s2: store [older_slot]
     s2 --> s2: store
@@ -53,17 +54,18 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No cache | init | `capacity > 0` | Free slots left | The slot array is allocated with 20 bytes per slot and all slots empty. | `used = 0` |  | `d3_InitSurfaceCache.c:26` |
 | 1 | No cache | init |  | No cache | A capacity of 0 leaves the slot pointer at 0, so nothing is cached. | `used = 0` |  | `d3_InitSurfaceCache.c:29` |
-| 2 | Free slots left | store |  | Count changed | The released surface goes into the first slot with width 0, stamped with the current tick. | `used++` | `d3_StoreSurfaceCacheSlot` | `0x0045f780` |
-| 3 | All slots used | store | `older_slot` | All slots used | The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one. |  | `d3_StoreSurfaceCacheSlot` | `0x0045f780` |
-| 4 | All slots used | store |  | All slots used | Every slot was filled in the current tick, so the released texture's two interfaces are released instead of cached. |  |  | `0x0045f780` |
-| 5 | Free slots left | acquire | `used > 0 && match` | Count changed | A matching cached surface is handed to the texture, its slot width is cleared and the palette set. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f8c0` |
-| 6 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f8c0` |
-| 7 | Free slots left | acquire |  | Free slots left | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `d3_InitSurfaceCache.c:254` |
-| 8 | All slots used | acquire |  | All slots used | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `d3_InitSurfaceCache.c:254` |
-| 9 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `d3_InitSurfaceCache.c:125` |
-| 10 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `d3_InitSurfaceCache.c:125` |
-| 11 | Free slots left | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:48` |
-| 12 | All slots used | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:48` |
+| 2 | No cache | store |  | No cache | Without a slot array the capacity is 0, which equals the used count, so the full-pool path finds no slot and the released texture's two interfaces are released at once. |  |  | `0x0045f7df` |
+| 3 | Free slots left | store |  | Count changed | The released surface goes into the first slot with width 0, stamped with the current tick. | `used++` | `d3_StoreSurfaceCacheSlot` | `0x0045f82c` |
+| 4 | All slots used | store | `older_slot` | All slots used | The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one. |  | `d3_StoreSurfaceCacheSlot` | `0x0045f7c7` |
+| 5 | All slots used | store |  | All slots used | Every slot was filled in the current tick, so the released texture's two interfaces are released instead of cached. |  |  | `0x0045f7df` |
+| 6 | Free slots left | acquire | `used > 0 && match` | Count changed | A matching cached surface is handed to the texture, its slot width is cleared and the palette set. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
+| 7 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
+| 8 | Free slots left | acquire |  | Free slots left | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
+| 9 | All slots used | acquire |  | All slots used | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
+| 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `d3_InitSurfaceCache.c:125` |
+| 11 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `d3_InitSurfaceCache.c:125` |
+| 12 | Free slots left | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:48` |
+| 13 | All slots used | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_InitSurfaceCache.c:48` |
 
 ## Events
 

@@ -73,7 +73,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The script's running flag as far as this stack controls it."
+      "doc": "The script's running flag (mask evt_SCRIPT_RUNNING of +0x124) as far as this stack controls it. The start routine sets it, evt_EnterFunction does not; evt_PopCallFrame clears it when main returns."
     }
   ],
   "events": [
@@ -118,7 +118,7 @@
         "evt_LogScriptError"
       ],
       "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
-      "src": "evt_EnterFunction.c:4"
+      "src": "evt_EnterFunction.c:64"
     },
     {
       "from": "active",
@@ -129,7 +129,7 @@
         "evt_LogScriptError"
       ],
       "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
-      "src": "evt_EnterFunction.c:4"
+      "src": "evt_EnterFunction.c:64"
     },
     {
       "from": "empty",
@@ -137,8 +137,7 @@
       "event": "enter",
       "guard": "alloc_ok",
       "actions": [
-        "depth = 1",
-        "running = 1"
+        "depth = 1"
       ],
       "calls": [
         "evt_AllocateLocalVariable"
@@ -170,7 +169,7 @@
         "evt_LogScriptError"
       ],
       "doc": "All 16 frames are taken. The call is logged as Callstack overflow and not made.",
-      "src": "evt_EnterFunction.c:3"
+      "src": "evt_EnterFunction.c:74"
     },
     {
       "from": "empty",
@@ -181,7 +180,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction.c:2"
+      "src": "evt_EnterFunction.c:114"
     },
     {
       "from": "active",
@@ -192,7 +191,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction.c:120"
+      "src": "evt_EnterFunction.c:114"
     },
     {
       "from": "active",
@@ -230,12 +229,21 @@
       "returns": "0",
       "doc": "main returns. The last frame is released and the running flag cleared; the caller then asks the script to exit, which runs the exit function if there is one.",
       "src": "evt_PopCallFrame.c:67"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "leave",
+      "returns": "0",
+      "doc": "No frame is in use, so nothing is popped; the caller treats the 0 as the end of the script and requests its exit.",
+      "src": "evt_PopCallFrame.c:48"
     }
   ],
   "notes": [
     "evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.",
     "evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.",
     "GOLD compiles the same routine as evt_BindScriptCallArguments (0x004293b0); it differs only in calling evt_EvaluateScriptExpression, the GOLD name of the expression evaluator.",
+    "On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction.c:104-106) and the parameters allocated before stay in place; only the exit request ends the script.",
     "evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer."
   ]
 }

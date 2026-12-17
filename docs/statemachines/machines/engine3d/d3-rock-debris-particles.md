@@ -12,7 +12,7 @@ One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 7 | `particle+0x51 bit 0x01` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Rock debris particles](../../svg/engine3d/d3-rock-debris-particles.svg)
 

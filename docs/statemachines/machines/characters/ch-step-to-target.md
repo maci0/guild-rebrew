@@ -72,4 +72,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:164, clears it. gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type.
+- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:164, clears it. gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused.

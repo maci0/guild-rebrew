@@ -26,44 +26,50 @@
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="420" height="484" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · engine3d · 2 states · 4 transitions</text>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · engine3d · 2 states · 5 transitions</text>
 <text class="fa-title" x="24" y="53">Floor geometry dirty bit</text>
 <line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
-<g class="fa-body" transform="translate(34.5,74)">
+<g class="fa-body" transform="translate(7.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M246.0,298.0 C246.0,298.0 242.5,320.0 211.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M246.0,298.0 C246.0,298.0 242.5,320.0 211.0,342.0"/>
+<path class="fa-line" d="M301.0,298.0 C301.0,298.0 297.5,320.0 266.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M301.0,298.0 C301.0,298.0 297.5,320.0 266.0,342.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M153.0,54.0 C263.0,76.0 263.0,87.0 263.0,95.3 C263.0,103.7 263.0,109.3 263.0,115.0 C263.0,120.7 263.0,126.3 263.0,134.7 C263.0,143.0 263.0,154.0 181.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M153.0,54.0 C263.0,76.0 263.0,87.0 263.0,95.3 C263.0,103.7 263.0,109.3 263.0,115.0 C263.0,120.7 263.0,126.3 263.0,134.7 C263.0,143.0 263.0,154.0 181.0,176.0"/>
-<rect class="fa-lbg" x="199.0" y="98.0" width="128" height="34" rx="4"/>
-<text class="fa-ev" x="263.0" y="112.0" text-anchor="middle">invalidate-chunks</text>
-<text class="fa-ac" x="263.0" y="126.0" text-anchor="middle">/ lod_reset = 1</text>
+<path class="fa-line" d="M208.0,54.0 C318.0,76.0 318.0,87.0 318.0,95.3 C318.0,103.7 318.0,109.3 318.0,115.0 C318.0,120.7 318.0,126.3 318.0,134.7 C318.0,143.0 318.0,154.0 236.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M208.0,54.0 C318.0,76.0 318.0,87.0 318.0,95.3 C318.0,103.7 318.0,109.3 318.0,115.0 C318.0,120.7 318.0,126.3 318.0,134.7 C318.0,143.0 318.0,154.0 236.0,176.0"/>
+<rect class="fa-lbg" x="254.0" y="98.0" width="128" height="34" rx="4"/>
+<text class="fa-ev" x="318.0" y="112.0" text-anchor="middle">invalidate-chunks</text>
+<text class="fa-ac" x="318.0" y="126.0" text-anchor="middle">/ lod_reset = 1</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M125.0,54.0 C125.0,76.0 125.0,95.5 125.0,115.0 C125.0,134.5 125.0,154.0 125.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M125.0,54.0 C125.0,76.0 125.0,95.5 125.0,115.0 C125.0,134.5 125.0,154.0 125.0,176.0"/>
-<rect class="fa-lbg" x="64.0" y="98.0" width="121" height="34" rx="4"/>
-<text class="fa-ev" x="124.5" y="112.0" text-anchor="middle">geometry-changed</text>
-<text class="fa-ac" x="124.5" y="126.0" text-anchor="middle">/ lod_reset = 0</text>
+<path class="fa-line" d="M180.0,54.0 C180.0,76.0 180.0,95.5 180.0,115.0 C180.0,134.5 180.0,154.0 180.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M180.0,54.0 C180.0,76.0 180.0,95.5 180.0,115.0 C180.0,134.5 180.0,154.0 180.0,176.0"/>
+<rect class="fa-lbg" x="119.0" y="98.0" width="121" height="34" rx="4"/>
+<text class="fa-ev" x="179.5" y="112.0" text-anchor="middle">geometry-changed</text>
+<text class="fa-ac" x="179.5" y="126.0" text-anchor="middle">/ lod_reset = 0</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M153.0,220.0 C153.0,242.0 153.0,261.5 153.0,281.0 C153.0,300.5 153.0,320.0 153.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M153.0,220.0 C153.0,242.0 153.0,261.5 153.0,281.0 C153.0,300.5 153.0,320.0 153.0,342.0"/>
-<rect class="fa-lbg" x="97.0" y="264.0" width="111" height="34" rx="4"/>
-<text class="fa-ev" x="152.5" y="278.0" text-anchor="middle">render</text>
-<text class="fa-ac" x="152.5" y="292.0" text-anchor="middle">/ lod_reset = 0</text>
+<path class="fa-line" d="M125.0,190.7 C115.0,190.7 112.0,194.3 112.0,198.0 C112.0,201.7 115.0,205.3 125.0,205.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M125.0,190.7 C115.0,190.7 112.0,194.3 112.0,198.0 C112.0,201.7 115.0,205.3 125.0,205.3"/>
+<rect class="fa-lbg" x="24.0" y="181.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="195.0" text-anchor="middle">render</text>
+<text class="fa-gd" x="66.5" y="209.0" text-anchor="middle">[!can_draw]</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M95.0,356.7 C85.0,356.7 82.0,360.3 82.0,364.0 C82.0,367.7 85.0,371.3 95.0,371.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M95.0,356.7 C85.0,356.7 82.0,360.3 82.0,364.0 C82.0,367.7 85.0,371.3 95.0,371.3"/>
-<rect class="fa-lbg" x="24.0" y="354.0" width="55" height="20" rx="4"/>
-<text class="fa-ev" x="51.5" y="368.0" text-anchor="middle">render</text>
+<path class="fa-line" d="M208.0,220.0 C208.0,242.0 208.0,261.5 208.0,281.0 C208.0,300.5 208.0,320.0 208.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M208.0,220.0 C208.0,242.0 208.0,261.5 208.0,281.0 C208.0,300.5 208.0,320.0 208.0,342.0"/>
+<rect class="fa-lbg" x="152.0" y="264.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="207.5" y="278.0" text-anchor="middle">render</text>
+<text class="fa-ac" x="207.5" y="292.0" text-anchor="middle">/ lod_reset = 0</text>
 </g>
-<circle class="fa-dot" cx="246" cy="290" r="6"/>
-<g class="fa-any"><rect x="97" y="24" width="84" height="30" rx="15"/><text x="139" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M150.0,356.7 C140.0,356.7 137.0,360.3 137.0,364.0 C137.0,367.7 140.0,371.3 150.0,371.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M150.0,356.7 C140.0,356.7 137.0,360.3 137.0,364.0 C137.0,367.7 140.0,371.3 150.0,371.3"/>
+<rect class="fa-lbg" x="79.0" y="354.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="106.5" y="368.0" text-anchor="middle">render</text>
+</g>
+<circle class="fa-dot" cx="301" cy="290" r="6"/>
+<g class="fa-any"><rect x="152" y="24" width="84" height="30" rx="15"/><text x="194" y="43" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="clean">
-<rect x="95" y="342" width="174" height="44" rx="22"/>
-<text x="182" y="369" text-anchor="middle">Geometry current</text>
+<rect x="150" y="342" width="174" height="44" rx="22"/>
+<text x="237" y="369" text-anchor="middle">Geometry current</text>
 </g>
 <g class="fa-state" data-id="dirty">
-<rect x="70" y="176" width="166" height="44" rx="22"/>
-<text x="153" y="203" text-anchor="middle">Rebuild pending</text>
+<rect x="125" y="176" width="166" height="44" rx="22"/>
+<text x="208" y="203" text-anchor="middle">Rebuild pending</text>
 </g>
 </g></svg>

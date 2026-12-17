@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-combat-thrown-weapon.json`](../../data/cutsc
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md) / [One attack of a fighter](cut-combat-attack.md)
 
-Last step of a throw. A bomb or a pot appears in the world and the host takes one piece from the stock of the thrower.
+Last step of a throw. A bomb or a pot grenade appears in the world and the host takes one piece from the stock of the thrower.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-thrown-weapon)
 
@@ -12,7 +12,7 @@ Last step of a throw. A bomb or a pot appears in the world and the host takes on
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Thrown weapon leaves the hand](../../svg/cutscenes/cut-combat-thrown-weapon.svg)
 
@@ -20,7 +20,7 @@ Not yet reviewed by a second reader.
 stateDiagram-v2
     state "Swinging" as s0
     state "Bomb lit" as s1
-    state "Pot flies" as s2
+    state "Pot grenade flies" as s2
     [*] --> s0
     s0 --> s2: release [pot && is_host]
     s0 --> s2: release [pot]
@@ -36,16 +36,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Swinging |  | initial | The throwing animation runs. |  |
 | Bomb lit |  | final | The bomb lies in the world and its fuse burns. |  |
-| Pot flies |  | final | The pot flies to the chosen place. |  |
+| Pot grenade flies |  | final | The pot grenade flies to the chosen place. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Swinging | release | `pot && is_host` | Pot flies | The pot leaves the hand and the host counts one less. | `stock = stock - 1` | `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:32` |
-| 1 | Swinging | release | `pot` | Pot flies | The pot leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:32` |
-| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `cm_RequestChangeAttribute` | `cut_FinishBombThrow.c:31` |
-| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` | `cut_FinishBombThrow.c:31` |
+| 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:32` |
+| 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:32` |
+| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayVoice` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow.c:31` |
+| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayVoice` | `cut_FinishBombThrow.c:31` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `pot` | input | bool | 0 |  | The weapon is a pot (0x176), otherwise a bomb (0x174). |
+| `pot` | input | bool | 0 |  | The weapon is the pot grenade (0x176), otherwise the timed bomb (0x174). |
 | `is_host` | input | bool | 1 |  | This machine hosts the fight and keeps the stock. |
 | `stock` | output | int | 3 | 0..100 | Pieces left in the active item of the thrower. |
 
@@ -71,3 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - What a bomb does afterwards is described in cut-active-bombs.
+- The host takes a piece only when the thrower has an active item (gm_FindEntityActiveItem), and for a bomb only when the equipped weapon class (+0x58) is 1 or 2. The bomb throw also plays a sound from cut_BombSampleBank on every machine.

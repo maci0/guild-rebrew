@@ -12,7 +12,7 @@ Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Toby test cutscene](../../svg/cutscenes/cut-toby-cutscene.svg)
 
@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Load scene | advance |  | Turn round 1 | Scene is ready, the first round starts. |  | `cut_StartSceneCutscene` `cut_RunTurnRound` | `cut_RunTobyCutscene.c:9` |
-| 1 | Turn round 1 | advance |  | Turn round 2 | First round finished. | `rounds_done = 1` | `cut_RunTurnRound` | `cut_RunTobyCutscene.c:10` |
-| 2 | Turn round 2 | advance |  | Wait 5 ticks | Second round finished. | `rounds_done = 2` | `cut_WaitTicks` | `cut_RunTobyCutscene.c:11` |
-| 3 | Wait 5 ticks | advance |  | Cleaned up | Pause is over, the scene is released. |  | `cut_CleanupCutscene` | `cut_RunTobyCutscene.c:13` |
+| 0 | Load scene | advance |  | Turn round 1 | Scene is ready, the first round starts. |  | `cut_StartSceneCutscene` `cut_RunTurnRound` | `cut_RunTobyCutscene.c:10` |
+| 1 | Turn round 1 | advance |  | Turn round 2 | First round finished. | `rounds_done = 1` | `cut_RunTurnRound` | `cut_RunTobyCutscene.c:11` |
+| 2 | Turn round 2 | advance |  | Wait 5 ticks | Second round finished. | `rounds_done = 2` | `cut_WaitTicks` | `cut_RunTobyCutscene.c:12` |
+| 3 | Wait 5 ticks | advance |  | Cleaned up | Pause is over, the scene is released. |  | `cut_CleanupCutscene` | `cut_RunTobyCutscene.c:14` |
 
 ## Events
 

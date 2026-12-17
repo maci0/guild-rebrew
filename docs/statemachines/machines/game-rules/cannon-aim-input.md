@@ -4,7 +4,7 @@ Generated from [`data/game-rules/cannon-aim-input.json`](../../data/game-rules/c
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Fights and movement](map-game-rules-combat.md)
 
-Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.
+Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it. When called, it updates active bombs; while Right Shift is held it sets the aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cannon-aim-input)
 
@@ -12,7 +12,7 @@ Polled once per frame. While Right Shift is held the cursor becomes an aiming cu
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 10 | `io_RightShiftKeyDown` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cannon aim input](../../svg/game-rules/cannon-aim-input.svg)
 
@@ -52,12 +52,12 @@ stateDiagram-v2
 | 0 | Normal cursor | frame | `shift` | Left click? | The player presses Right Shift and the aiming cursor appears. |  | `cut_UpdateActiveBombs` | `gm_HandleCannonAimInput.c:24` |
 | 1 | Normal cursor | frame |  | Normal cursor | Nothing to aim. Running bombs are still updated. |  | `cut_UpdateActiveBombs` | `gm_HandleCannonAimInput.c:23` |
 | 2 | Aiming | frame | `shift` | Left click? | The player keeps aiming; this frame's mouse buttons are checked. |  | `cut_UpdateActiveBombs` | `gm_HandleCannonAimInput.c:24` |
-| 3 | Aiming | frame |  | Normal cursor | The player let go of Right Shift, so the mouse works normally again. |  | `cut_UpdateActiveBombs` | `gm_HandleCannonAimInput.c:24` |
+| 3 | Aiming | frame |  | Normal cursor | The player let go of Right Shift. The function stops setting cursor 0x21 and ignores the mouse buttons; it does not reset the cursor itself. |  | `cut_UpdateActiveBombs` | `gm_HandleCannonAimInput.c:24` |
 | 4 | Left click? | automatic | `left_pressed && character_hovered` | Right click? | The shot is heard and the character under the mouse reacts to being hit. The selected person is cleared. | `shots++`<br>`hits++` | `sb_PlayVoice` `cut_PlayHitReaction` | `gm_HandleCannonAimInput.c:26` |
 | 5 | Left click? | automatic | `left_pressed` | Right click? | The shot is heard but nobody is under the mouse. The selected person is cleared. | `shots++` | `sb_PlayVoice` | `gm_HandleCannonAimInput.c:26` |
 | 6 | Left click? | automatic |  | Right click? | The left button was not pressed, so no shot is fired. |  |  | `gm_HandleCannonAimInput.c:26` |
 | 7 | Right click? | automatic | `right_released && ground_hit` | Aiming | A bomb appears on the ground where the player pointed, and the click is consumed. | `bombs++` | `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_SpawnBombObject` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput.c:33` |
-| 8 | Right click? | automatic | `right_released` | Aiming | The player pointed at nothing the bomb could land on. The click is consumed without effect. |  | `d3sm_RaycastScreenPoint` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput.c:33` |
+| 8 | Right click? | automatic | `right_released` | Aiming | The ray met no ground, or the hit point has no grid position. The click is consumed without effect. |  | `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `io_ClearInputButtonFlags` | `gm_HandleCannonAimInput.c:33` |
 | 9 | Right click? | automatic |  | Aiming | The right button was not released, so no bomb is placed. |  |  | `gm_HandleCannonAimInput.c:33` |
 
 ## Events
@@ -88,3 +88,4 @@ stateDiagram-v2
 ## Notes
 
 - The state is the key itself: the function keeps nothing between frames except the cursor id and the cleared selection.
+- Dead code: rebrew binary xrefs finds no caller of 0x00536740 and the 32-bit value 0x00536740 occurs nowhere in Europa1400Gold_TL.exe, so no table points to it either. functions.tsv lists the function only for GOLDTL. The machine describes what the function would do if called.

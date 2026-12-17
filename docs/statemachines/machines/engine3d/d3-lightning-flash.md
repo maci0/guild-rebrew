@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-lightning-flash.json`](../../data/engine3d/d3-
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md) / [Daylight phase and scene lighting](d3-daylight-phase.md)
 
-During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting.
+During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-lightning-flash)
 
@@ -12,7 +12,7 @@ During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAn
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lightning flash and thunder](../../svg/engine3d/d3-lightning-flash.svg)
 

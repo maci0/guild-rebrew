@@ -12,7 +12,7 @@ Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseCont
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 19 | 49 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle text placeholder](../../svg/events/history-context-dispatch.svg)
 
@@ -110,7 +110,7 @@ stateDiagram-v2
 | STADTKASSE | `9` | choice | A sum of money: a percentage of the town treasury. |  |
 | RND_KIRCHENBERUF | `10` | choice | A random person with a church profession (classes 0xd to 0x12). | [Random office holder or cleric](history-random-person.md) |
 | RND_REICH | `11` | choice | One of the five richest people, chosen at random. | [One of the five richest](history-top-five-pick.md) |
-| RND_NPC_EINWOHNER | `12` | choice | An inhabitant who is not yet in any group, optionally of a given sex. |  |
+| RND_NPC_EINWOHNER | `12` | choice | An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsSlotActiveBuilding, with no random draw (hst_HandleRndNpcEinwohner.c). |  |
 | RND_HANDELSHERR | `13` | choice | One of the five richest merchants and craftsmen, chosen at random. | [One of the five richest](history-top-five-pick.md) |
 | RND_SPIELER | `14` | choice | A random player character who is not yet in any group. |  |
 | Placeholder filled |  | final | The name or amount has been written into the chronicle text. |  |

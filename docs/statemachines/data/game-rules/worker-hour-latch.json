@@ -31,7 +31,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, bit 0 of +0x1b4 set (the assistant is idling) and a job at that home exists (see character-script-flag)."
+      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14 (a churchyard helper, as seen in running games), bit 0 of +0x1b4 set (the helper is idling) and a job at that home exists (see character-script-flag)."
     },
     {
       "name": "lucky",
@@ -52,7 +52,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Times he_SetEntityScriptFlag(found, 0) was called, putting an idling assistant back to work (see character-script-flag)."
+      "doc": "Times he_SetEntityScriptFlag(found, 0) was called, putting an idling churchyard helper back to work (see character-script-flag)."
     }
   ],
   "events": [
@@ -90,7 +90,7 @@
       "calls": [
         "he_SetEntityScriptFlag"
       ],
-      "doc": "At a shift hour a servant of the same household is picked and, one time in four, its script flag is set to 0. What the servant then does is decided by its script and was not read here.",
+      "doc": "At a shift hour a churchyard helper of the same home is picked and, one time in four, its script flag is set to 0. What the helper then does is decided by its script and was not read here.",
       "src": "gm_UpdateWorkerArrival.c:51"
     },
     {
@@ -101,7 +101,7 @@
       "actions": [
         "latched = 1"
       ],
-      "doc": "A shift hour without a servant or without luck still sets the latch.",
+      "doc": "A shift hour without an idle helper or without luck still sets the latch.",
       "src": "gm_UpdateWorkerArrival.c:41"
     },
     {
@@ -131,6 +131,6 @@
     }
   ],
   "notes": [
-    "The function name is inferred. Role 0x1c with kind 0x14 is read as a household servant because kind 0x14 records are aged like people but take no AI turns; this is an inference."
+    "The function name is inferred. Kind 0x14 records are the churchyard helpers (seen in running games); they are aged like people but take no AI turns."
   ]
 }

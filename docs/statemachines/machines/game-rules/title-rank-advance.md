@@ -12,7 +12,7 @@ gm_AdvanceTitle checks one person's wealth against the threshold of the next Tit
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `ENTITY_RECORD title byte (+0x0d)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Title rank advance](../../svg/game-rules/title-rank-advance.svg)
 
@@ -71,7 +71,6 @@ stateDiagram-v2
 | `rich_enough` | input | bool | 1 |  | gm_CalcPersonWealth exceeds gm_TitleWealthThresholds[min(title + 1, 10)]. |
 | `office_found` | input | bool | 1 |  | A building of category 0x0f exists and contains an object of kind 0x110, the place where the title can be acquired. |
 | `is_player` | input | bool | 1 |  | Kind byte is 6 or 7, a human player. |
-| `is_dynasty` | input | bool | 1 |  | Kind byte is 5, 6 or 7, a player or rival dynasty. |
 | `invited` | output | bool | 0 |  | Bit 0x4000 of flags +0x1c8 was requested. |
 
 ## Sources
@@ -83,8 +82,8 @@ stateDiagram-v2
 
 ## Notes
 
-- After a promotion of a dynasty member (kinds 5, 6, 7) every other human player also gets an action 0x69 naming the promoted person (lines 140 to 192). For kind 5 its time is delayed by a random amount.
+- After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (lines 140 to 192); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (line 184). The model does not track these notices.
 - Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht.c:24). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht.c:68-73). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog.c:160-175).
-- gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; game_float_constants.c:58) holds 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000 for titles 1 to 10. A person needs more wealth than the entry of the next title.
+- gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; game_float_constants.c:58) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
 - The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllBuildingLevels.c.

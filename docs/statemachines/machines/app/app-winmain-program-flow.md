@@ -139,7 +139,7 @@ stateDiagram-v2
 | `show_intro` | input | bool | 0 |  | main_ShowIntroFlag (0x77492c), from game.INI [General] show_intro. |
 | `device_ok` | input | bool | 1 |  | main_CreateGameWindowAndDevice() result. |
 | `engine_ok` | input | bool | 1 |  | main_OpenEngine() result. |
-| `auto_start` | input | bool | 0 |  | Global 0x7747ec. When set the menu is skipped and a fixed test dynasty is filled in. |
+| `auto_start` | input | bool | 0 |  | Global 0x7747ec, a quick start switch. When set the menu is skipped and a fixed test dynasty is filled in. WinMain reads it twice (0x0054518d, 0x0054532a) and nothing writes it, so it is 0 in the shipped game. |
 | `ip_arg` | input | bool | 0 |  | Command line contained IP="..." (local variable server). |
 | `gfx_apply` | input | bool | 0 |  | main_PendingGfxApply (0x77495c), set by the graphics options during the menu. |
 | `menu_mode` | input | int | 1 |  | Mode flags the menu leaves in gm_ClientModeFlags. 0 means no game was started. |
@@ -166,5 +166,5 @@ stateDiagram-v2
 - WinMain is SIZE_MISMATCH in GoldTL and GoldDETL and a stub in Gold, so every transition was read from the GoldTL bytes at 0x544c50.
 - The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.
 - GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.c.
-- The meaning of global 0x7747ec has no name in the code. Its effect, skipping the menu with a fixed dynasty and mode 9, is verified.
+- Global 0x7747ec is a quick start switch: skipping the menu with a fixed dynasty and mode 9 is verified, and a byte scan of GoldTL finds only its two reads in WinMain and no write.
 - main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. No reader of the 0x29a movie state word was found in the reconstructed sources.

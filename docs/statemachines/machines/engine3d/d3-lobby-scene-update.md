@@ -12,7 +12,7 @@ Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 10 | `d3_LobbySceneDirty` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lobby scene table updates](../../svg/engine3d/d3-lobby-scene-update.svg)
 
@@ -85,5 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The reader that clears d3_LobbySceneDirty is not covered by this machine; d3_LobbySceneDirty, d3_LobbySceneState and g_9baa08 are written only in these two files among the C sources searched.
+- The reader that clears d3_LobbySceneDirty is not covered by this machine; d3_LobbySceneDirty and g_9baa08 are written only in these two files among the C sources searched.
 - The entry field meanings (21 ints, a short and a byte) are not named in the source.
+- GOLDTL d3_ResetSceneState (0x004ce150, RELOC, d3_ResetSceneState.c:39) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets d3_LobbySceneState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves d3_LobbySceneDirty and g_9baa08 unchanged, so it does not change the state of this machine.

@@ -74,7 +74,7 @@
     {
       "id": "cannon-aim-input",
       "label": "Cannon aim input",
-      "doc": "Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
+      "doc": "Per-call aim handler (GOLDTL 0x00536740) with no caller: no call and no stored pointer to it exists in the GOLDTL program, so the game never runs it.",
       "machine": "cannon-aim-input"
     },
     {

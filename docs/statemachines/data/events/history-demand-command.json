@@ -42,9 +42,7 @@
       "role": "input",
       "type": "int",
       "init": 20,
-      "min": -100,
-      "max": 100,
-      "doc": "Change in percent, negative for MINUS."
+      "doc": "Change in percent, negative for MINUS. Read with atoi and not limited, so MINUS above 100 gives a negative price."
     },
     {
       "name": "traded",
@@ -65,8 +63,6 @@
       "role": "output",
       "type": "int",
       "init": 100,
-      "min": 0,
-      "max": 200,
       "doc": "New price of the last changed object in percent of its base price."
     },
     {

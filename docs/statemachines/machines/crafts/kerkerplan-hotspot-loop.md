@@ -10,9 +10,9 @@ d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Ke
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 3 | 5 |  |
+| sequence | 4 (Micro) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kerkerplan (dungeon plan) hotspot loop](../../svg/crafts/kerkerplan-hotspot-loop.svg)
 
@@ -25,8 +25,9 @@ stateDiagram-v2
     s0 --> s1: enter
     s1 --> s1: frame [loop_alive]
     s1 --> s0: frame
-    s1 --> s2: click
-    s2 --> s1: frame
+    s1 --> s2: click [loop_alive]
+    s2 --> s1: frame [loop_alive]
+    s2 --> s0: frame
 ```
 
 ## States
@@ -44,16 +45,17 @@ stateDiagram-v2
 | 0 | Not in the loop | enter |  | Hotspot offered | The visit starts. Old status texts are cleared. |  | `d2_ClearStatusTextSlots` | `lc_location.c:28` |
 | 1 | Hotspot offered | frame | `loop_alive` | Hotspot offered | Another frame passes with the hotspot on screen. |  | `main_RunFrameLoop` `RegisterStatusText` | `lc_location.c:30` |
 | 2 | Hotspot offered | frame |  | Not in the loop | The frame loop ended, so the player left the building view. |  |  | `lc_location.c:29` |
-| 3 | Hotspot offered | click |  | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `lc_location.c:32` |
-| 4 | Kerkerplan dialog | frame |  | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `lc_location.c:29` |
+| 3 | Hotspot offered | click | `loop_alive` | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `lc_location.c:32` |
+| 4 | Kerkerplan dialog | frame | `loop_alive` | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `lc_location.c:29` |
+| 5 | Kerkerplan dialog | frame |  | Not in the loop | The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again. |  |  | `lc_location.c:29` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunKerkerplanHotspot(a) | gm_RunGebaeudeVisit enters the loop for the visited building. |
+| `enter` | d2_RunKerkerplanHotspot(a) | gm_RunGebaeudeVisit enters the loop for a visited building of type 0xb7. |
 | `frame` | frame without a click on the hotspot | One pass of the frame loop in which the player did not click the dungeon plan. |
-| `click` | sv_ClickedObjekt == hotspot id | The player clicks the Kerkerplan hotspot. |
+| `click` | sv_ClickedObjekt == hotspot id | The player clicks the Kerkerplan hotspot. The click is tested in the same frame, right after the hotspot is registered, and only when sv_ClickedObjekt is nonzero. |
 
 ## Variables
 

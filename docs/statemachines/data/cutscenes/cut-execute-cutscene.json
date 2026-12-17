@@ -51,7 +51,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Single player: a human player is among the participants. Network: the local player is among them."
+      "doc": "Single player: a participant with person state 6 (state 7 does not count here) is on the list. Network (gm_ClientModeFlags mask 4): the local player is a participant (cut_IsParticipant)."
     },
     {
       "name": "must_run",
@@ -174,7 +174,7 @@
         "cut_ResetEventSlots"
       ],
       "src": "0x004e5e01",
-      "doc": "No local player is involved, but the result matters. The scene is only computed."
+      "doc": "No local player is involved, but the result matters. The scene is only computed: its text window is loaded but hidden. cut_ResetEventSlots runs here only when no other cutscene is running (0x772f40 is 0, 0x004e5e0b)."
     },
     {
       "from": "decide",

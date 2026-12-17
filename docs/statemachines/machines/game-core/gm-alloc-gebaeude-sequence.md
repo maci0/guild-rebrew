@@ -12,7 +12,7 @@ Steps gm_AllocGebaeude runs on a free building record: common defaults, on the c
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![gm_AllocGebaeude setup sequence](../../svg/game-core/gm-alloc-gebaeude-sequence.svg)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Find free record |  | initial | A new building is requested, for example when a map is set up or a player builds. The game first needs a free building record. |  |
 | Common defaults |  | normal | id = next id (gm_NextObjectId on the servers, gm_NextEntityId on the clients), counter incremented. +0x25 and +0x27 = owner. +0x39 = 0x7d00, +0x3d = 100, +0x41 = 2, +0x45 = 100, +0x49 = 1.0f, +0x5c = 100, +0x95 = -1, +0xa5 = -1, +0x99 \|= 1. +0x65..+0x94 zeroed. The client header names these ai_budget_allowance, wage_percent, work_intensity_level, goods_price_percent, trade_price_multiplier, condition_percent and smoke_script_id. |  |
-| Pick building name |  | normal | Client only. Copies the default name of the prototype's name row. Then collects the row's twelve alias names that no existing building uses and are shorter than 0x20, and picks one by gm_RandomMod(n). Longer names only format 'Building name too long: %s'. |  |
+| Pick building name |  | normal | Client only. Copies the default name of the prototype's name row when the row's first alias is not empty, otherwise leaves the name empty (0x00504545). Then collects the row's twelve alias names that no existing building uses and are shorter than 0x20, and picks one by gm_RandomMod(n). Longer names only format 'Building name too long: %s'. |  |
 | Walk component list |  | normal | The building gets its rooms and furnishings as listed in its prototype. | [Component walk room flag](gm-alloc-gebaeude-room-mode.md) |
 | Set interior object id |  | normal | The game decides which room of the building counts as its inside. Field +0x29 first gets the type id of the first kind 2 object that is not 0xfd, then the result of gm_SetupEntityQuery when that is non-null. Buildings for which gm_CheckEntityType is true also get +0x30 = 0x1388. |  |
 | Per type init |  | normal | The building gets the data only its kind needs, for example the graves of a graveyard or the plant map of planting plots. | [gm_AllocGebaeude per type init](gm-alloc-gebaeude-type-init.md) |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 5 | Walk component list | step |  | Set interior object id | All rooms and loose objects exist. Next the game records which object represents the building's interior. |  | `gm_AllocRaum` `gm_AllocObjekt` | `spiel.c:3164` |
 | 6 | Set interior object id | step |  | Per type init | The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here. | `f30 = indoor_type ? 0x1388 : 0` | `gm_ff_Objekt` `gm_NextEntityQueryMatch` `gm_SetupEntityQuery` `gm_CheckEntityType` | `spiel.c:3199` |
 | 7 | Per type init | step |  | Worker limits and starting goods | The kind specific fields are set. |  |  | `spiel.c:3216` |
-| 8 | Worker limits and starting goods | step |  | Record returned | Worker and storage limits are copied from the prototype and the building receives its starting goods. | `ret = 1` | `gm_SetBuildingWorkerLimits` `gm_GetBuildingTypeCategory` `gm_AllocBuildingDefaults` | `spiel.c:3303` |
+| 8 | Worker limits and starting goods | step |  | Record returned | Worker and storage limits are copied from the prototype and the building receives its starting goods. | `ret = 1` | `gm_SetBuildingWorkerLimits` `gm_GetBuildingTypeCategory` `gm_AllocBuildingDefaults` `gm_InitBuildingStartingGoods` | `spiel.c:3303` |
 
 ## Events
 

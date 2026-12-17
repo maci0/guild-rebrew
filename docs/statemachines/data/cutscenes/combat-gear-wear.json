@@ -19,13 +19,15 @@
       "function": "cut_ExecuteCombatAttack",
       "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c",
       "module": "GOLDTL",
-      "basis": "source"
+      "basis": "native",
+      "va": "0x004d89c0"
     },
     {
       "function": "gm_UpdateTaskProgress",
       "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
       "module": "GOLDTL",
-      "basis": "source"
+      "basis": "native",
+      "va": "0x004d8d00"
     }
   ],
   "variables": [
@@ -64,7 +66,7 @@
     {
       "id": "combat-end",
       "label": "gm_CheckCombatGearWear(fighter)",
-      "doc": "Run for every participant when a combat cutscene ends (cut_RunCombatCutscene.c:239 and :244, d2_ShowCombatEndCutscene.c:127 and :135)."
+      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:237-246)."
     }
   ],
   "initial": "idle",
@@ -91,7 +93,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Every attack order marks the fighter as having fought.",
-      "src": "cut_ExecuteCombatAttack.c:164"
+      "src": "0x004d8c56"
     },
     {
       "from": "fought",
@@ -100,8 +102,8 @@
       "calls": [
         "cm_RequestChangeBits"
       ],
-      "doc": "The combat task step sets the same bit again for melee and ranged attacks.",
-      "src": "gm_UpdateTaskProgress.c:424"
+      "doc": "The combat task step sets the same bit again for its attacks (three call sites, 0x004d93bc, 0x004d95d5, 0x004d9696).",
+      "src": "0x004d93bc"
     },
     {
       "from": "idle",

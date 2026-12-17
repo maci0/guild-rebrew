@@ -12,7 +12,7 @@ A fighter hit by weapon 0x16e keeps losing health for a few intervals. The hosti
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `unit +8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lingering damage of a fighter](../../svg/cutscenes/cut-combat-poison-countdown.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `poisoned` | Hit by weapon 0x16e | An enemy wounds the fighter with this weapon. |
-| `interval` | 350 ticks passed | The host starts the next interval. |
+| `interval` | 350 ticks passed | A frame of the hosting machine on which gm_GameTicks is an exact multiple of 350 (0x15e). A frame that skips that tick value skips the interval. |
 
 ## Variables
 
@@ -73,3 +73,4 @@ stateDiagram-v2
 ## Notes
 
 - Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check.
+- Each damaging interval passes (min + cut_RandMod(max - min)) * unit field +0x1c * 0.01 to cm_RequestReduceLifespan, with min and max the bytes +5 and +6 of weapon 0x16e's record; the host test compares cut_ActivePlayerEntity's id with the cutscene owner (0x004d0070-0x004d011c). All 32 context characters are processed in one pass.

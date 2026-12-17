@@ -157,6 +157,6 @@
   "notes": [
     "The function is compiled without optimisation (#pragma optimize off), which is why the arithmetic is kept as written: j ends as 0x3e7 + 10 * 100 + 0xf9e + 0x10 = 0x177d.",
     "The default of the value input (0x7d0) fails the check; 0x7d1 passes.",
-    "Only GoldTL has this function (0x544a90). Where main_VerifyMath64Protection is called from was not searched."
+    "Only GoldTL has this function (0x544a90). Its only caller is main_VerifyMath64Protection (call at 0x00544c30), and that function has no call, jump or data reference in GoldTL (byte scan), so the protection check is probably never run."
   ]
 }

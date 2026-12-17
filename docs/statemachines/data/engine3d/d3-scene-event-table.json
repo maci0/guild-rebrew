@@ -62,6 +62,13 @@
       "doc": "Handler for the slot, returned by d3e_EventHandlerResolver (evt_GetLoadAndRunGfxScriptFunc) for the script name; 0 clears the slot."
     },
     {
+      "name": "slot_set",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The addressed slot already holds a nonzero handler."
+    },
+    {
       "name": "used",
       "role": "internal",
       "type": "int",
@@ -115,15 +122,26 @@
       "from": "allocated",
       "to": "allocated",
       "event": "set",
-      "guard": "idx != 0 && id != 0",
-      "doc": "The slot is overwritten with the new handler and name; used rises only when the slot was empty.",
+      "guard": "idx != 0 && id != 0 && !slot_set",
+      "actions": [
+        "used = used + 1"
+      ],
+      "doc": "An empty slot of the existing table gets a handler and name.",
       "src": "d3e_RegisterSceneEvent.c:31"
     },
     {
       "from": "allocated",
       "to": "allocated",
       "event": "set",
-      "guard": "idx != 0 && id == 0 && used > 1",
+      "guard": "idx != 0 && id != 0",
+      "doc": "A set slot is overwritten with the new handler and name.",
+      "src": "d3e_RegisterSceneEvent.c:31"
+    },
+    {
+      "from": "allocated",
+      "to": "allocated",
+      "event": "set",
+      "guard": "idx != 0 && id == 0 && slot_set && used > 1",
       "actions": [
         "used = used - 1"
       ],
@@ -134,7 +152,7 @@
       "from": "allocated",
       "to": "none",
       "event": "set",
-      "guard": "idx != 0 && id == 0 && used == 1",
+      "guard": "idx != 0 && id == 0 && slot_set && used == 1",
       "actions": [
         "used = 0"
       ],

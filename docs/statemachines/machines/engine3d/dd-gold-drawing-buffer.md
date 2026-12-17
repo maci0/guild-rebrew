@@ -12,7 +12,7 @@ The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 | `0x01463590 (pixel pointer)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Drawing buffer lock (GOLD)](../../svg/engine3d/dd-gold-drawing-buffer.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 3 | Buffer not locked | lock |  | Buffer not locked | An unknown display mode cannot be locked. | `ret = 0` |  | `d3_LockSurface.c:84` |
 | 4 | Locking the DirectDraw surface | surface-result | `lock_ok` | Buffer locked | The surface memory is mapped and its pointer stored. | `ret = 1` |  | `d3_LockSurface.c:82` |
 | 5 | Locking the DirectDraw surface | surface-result |  | Buffer not locked | The lock failed, so the caller must skip drawing this frame. The stored pointer is 0. | `ret = 0` |  | `d3_LockSurface.c:82` |
-| 6 | Buffer locked | unlock |  | Buffer not locked | In modes 1 and 3 the surface is unlocked (vtable slot 32). The buffer modes have nothing to release. |  |  | `d3_LockSurface.c:131` |
+| 6 | Buffer locked | unlock |  | Buffer not locked | In modes 1 and 3 the surface is unlocked (vtable slot 32); in modes 0 to 4 the pixel pointer is then set to 0. For a mode above 4 nothing happens and the pointer stays. |  |  | `d3_LockSurface.c:131` |
 | 7 | Buffer not locked | unlock |  | Buffer not locked | With a null pixel pointer the unlock call does nothing. |  |  | `d3_LockSurface.c:126` |
 
 ## Events
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- dd_UnlockDrawingBuffer does not clear the pixel pointer in the C text, so 'unlocked' after a successful lock is a calling convention and not a stored value.
+- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (d3_LockSurface.c:135, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.
 - A second lock call while locked is not guarded by these functions.
 - All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them.

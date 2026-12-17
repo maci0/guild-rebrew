@@ -5,7 +5,7 @@
   "parent": "game-core-overview",
   "subsystem": "game-core",
   "kind": "sequence",
-  "summary": "Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when the product is an ingredient of an available one. Missing product objects are then created in the market stalls and the stall counters are refreshed.",
+  "summary": "Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when it is one of the four ingredients of a product found that way (one level only, ingredients of ingredients are not marked). Missing product objects are then created in the market stalls and the stall counters are refreshed.",
   "sources": [
     {
       "function": "gm_ObjectsAvailble",
@@ -178,6 +178,7 @@
   ],
   "notes": [
     "Only GOLD and the servers have a row for this function in functions.tsv.",
+    "In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1297).",
     "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3885)."
   ]
 }

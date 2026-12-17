@@ -45,8 +45,8 @@
 </g>
 <g class="fa-edge" data-i="2">
 <path class="fa-line" d="M790.0,476.0 C705.0,542.0 662.5,542.0 623.3,542.0 C584.2,542.0 548.3,542.0 512.5,542.0 C476.7,542.0 440.8,542.0 415.7,542.0 C390.5,542.0 376.0,542.0 347.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M790.0,476.0 C705.0,542.0 662.5,542.0 623.3,542.0 C584.2,542.0 548.3,542.0 512.5,542.0 C476.7,542.0 440.8,542.0 415.7,542.0 C390.5,542.0 376.0,542.0 347.0,597.0"/>
-<rect class="fa-lbg" x="438.5" y="531.0" width="148" height="20" rx="4"/>
-<text class="fa-ev" x="512.5" y="545.0" text-anchor="middle">to-d3-mine-explosion</text>
+<rect class="fa-lbg" x="405.0" y="531.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="512.5" y="545.0" text-anchor="middle">to-d3-particle-effect-lifecyc…</text>
 </g>
 <g class="fa-edge" data-i="3">
 <path class="fa-line" d="M347.0,617.0 C376.0,577.0 390.5,577.0 415.7,577.0 C440.8,577.0 476.7,577.0 512.5,577.0 C548.3,577.0 584.2,577.0 623.3,577.0 C662.5,577.0 705.0,577.0 790.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,617.0 C376.0,577.0 390.5,577.0 415.7,577.0 C440.8,577.0 476.7,577.0 512.5,577.0 C548.3,577.0 584.2,577.0 623.3,577.0 C662.5,577.0 705.0,577.0 790.0,478.0"/>
@@ -56,7 +56,7 @@
 <g class="fa-edge" data-i="4">
 <path class="fa-line" d="M790.0,456.0 C705.0,137.0 662.5,137.0 620.9,137.0 C579.3,137.0 538.7,137.0 487.8,137.0 C437.0,137.0 376.0,137.0 347.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M790.0,456.0 C705.0,137.0 662.5,137.0 620.9,137.0 C579.3,137.0 538.7,137.0 487.8,137.0 C437.0,137.0 376.0,137.0 347.0,137.0"/>
 <rect class="fa-lbg" x="405.0" y="126.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="512.5" y="140.0" text-anchor="middle">to-d3-particle-effect-lifecyc…</text>
+<text class="fa-ev" x="512.5" y="140.0" text-anchor="middle">to-d3-particle-emitter-lifecy…</text>
 </g>
 <g class="fa-edge" data-i="5">
 <path class="fa-line" d="M347.0,157.0 C376.0,172.0 390.5,172.0 415.7,172.0 C440.8,172.0 476.7,172.0 512.5,172.0 C548.3,172.0 584.2,172.0 623.3,172.0 C662.5,172.0 705.0,172.0 790.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,157.0 C376.0,172.0 390.5,172.0 415.7,172.0 C440.8,172.0 476.7,172.0 512.5,172.0 C548.3,172.0 584.2,172.0 623.3,172.0 C662.5,172.0 705.0,172.0 790.0,458.0"/>
@@ -66,7 +66,7 @@
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M790.0,490.0 C705.0,814.0 662.5,814.0 623.3,814.0 C584.2,814.0 548.3,814.0 512.5,814.0 C476.7,814.0 440.8,814.0 415.7,814.0 C390.5,814.0 376.0,814.0 347.0,873.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M790.0,490.0 C705.0,814.0 662.5,814.0 623.3,814.0 C584.2,814.0 548.3,814.0 512.5,814.0 C476.7,814.0 440.8,814.0 415.7,814.0 C390.5,814.0 376.0,814.0 347.0,873.0"/>
 <rect class="fa-lbg" x="405.0" y="803.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="512.5" y="817.0" text-anchor="middle">to-d3-particle-emitter-lifecy…</text>
+<text class="fa-ev" x="512.5" y="817.0" text-anchor="middle">to-d3-render-vertex-buffer-cu…</text>
 </g>
 <g class="fa-edge" data-i="7">
 <path class="fa-line" d="M347.0,893.0 C376.0,849.0 390.5,849.0 415.7,849.0 C440.8,849.0 476.7,849.0 512.5,849.0 C548.3,849.0 584.2,849.0 623.3,849.0 C662.5,849.0 705.0,849.0 790.0,492.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,893.0 C376.0,849.0 390.5,849.0 415.7,849.0 C440.8,849.0 476.7,849.0 512.5,849.0 C548.3,849.0 584.2,849.0 623.3,849.0 C662.5,849.0 705.0,849.0 790.0,492.0"/>
@@ -75,8 +75,8 @@
 </g>
 <g class="fa-edge" data-i="8">
 <path class="fa-line" d="M790.0,472.0 C705.0,472.0 630.0,472.0 567.5,472.0 C505.0,472.0 455.0,472.0 422.8,472.0 C390.5,472.0 376.0,472.0 347.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M790.0,472.0 C705.0,472.0 630.0,472.0 567.5,472.0 C505.0,472.0 455.0,472.0 422.8,472.0 C390.5,472.0 376.0,472.0 347.0,505.0"/>
-<rect class="fa-lbg" x="405.0" y="461.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="512.5" y="475.0" text-anchor="middle">to-d3-render-vertex-buffer-cu…</text>
+<rect class="fa-lbg" x="438.5" y="461.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="512.5" y="475.0" text-anchor="middle">to-d3-mine-explosion</text>
 </g>
 <g class="fa-edge" data-i="9">
 <path class="fa-line" d="M347.0,525.0 C376.0,507.0 390.5,507.0 415.7,507.0 C440.8,507.0 476.7,507.0 512.5,507.0 C548.3,507.0 584.2,507.0 623.3,507.0 C662.5,507.0 705.0,507.0 790.0,474.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,525.0 C376.0,507.0 390.5,507.0 415.7,507.0 C440.8,507.0 476.7,507.0 512.5,507.0 C548.3,507.0 584.2,507.0 623.3,507.0 C662.5,507.0 705.0,507.0 790.0,474.0"/>
@@ -143,24 +143,24 @@
 <text x="225" y="787" text-anchor="middle">Cannon tower volley slots</text>
 <text class="fa-child" x="225" y="805" text-anchor="middle">▸ sub-machine</text>
 </g>
-<g class="fa-state fa-sub" data-id="d3-mine-explosion" data-child="d3-mine-explosion">
-<rect x="79" y="576" width="268" height="62" rx="31"/>
-<text x="213" y="603" text-anchor="middle">Mine slot fuse and explosion</text>
-<text class="fa-child" x="213" y="621" text-anchor="middle">▸ sub-machine</text>
-</g>
 <g class="fa-state fa-sub" data-id="d3-particle-effect-lifecycle" data-child="d3-particle-effect-lifecycle">
-<rect x="48" y="116" width="299" height="62" rx="31"/>
-<text x="197.5" y="143" text-anchor="middle">Particle effect object lifecycle</text>
-<text class="fa-child" x="197.5" y="161" text-anchor="middle">▸ sub-machine</text>
+<rect x="48" y="576" width="299" height="62" rx="31"/>
+<text x="197.5" y="603" text-anchor="middle">Particle effect object lifecycle</text>
+<text class="fa-child" x="197.5" y="621" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3-particle-emitter-lifecycle" data-child="d3-particle-emitter-lifecycle">
-<rect x="95" y="852" width="252" height="62" rx="31"/>
-<text x="221" y="879" text-anchor="middle">Particle emitter lifecycle</text>
-<text class="fa-child" x="221" y="897" text-anchor="middle">▸ sub-machine</text>
+<rect x="95" y="116" width="252" height="62" rx="31"/>
+<text x="221" y="143" text-anchor="middle">Particle emitter lifecycle</text>
+<text class="fa-child" x="221" y="161" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3-render-vertex-buffer-cursor" data-child="d3-render-vertex-buffer-cursor">
+<rect x="24" y="852" width="323" height="62" rx="31"/>
+<text x="185.5" y="879" text-anchor="middle">Particle vertex buffer write cursor</text>
+<text class="fa-child" x="185.5" y="897" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-mine-explosion" data-child="d3-mine-explosion">
 <rect x="24" y="484" width="323" height="62" rx="31"/>
-<text x="185.5" y="511" text-anchor="middle">Particle vertex buffer write cursor</text>
+<text x="185.5" y="511" text-anchor="middle">Pot grenade slot fuse and explosion</text>
 <text class="fa-child" x="185.5" y="529" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3-rock-debris-particles" data-child="d3-rock-debris-particles">

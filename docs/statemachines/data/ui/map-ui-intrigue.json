@@ -63,14 +63,6 @@
       "basis": "source"
     },
     {
-      "function": "d2_RunGegenspionageDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
-      "module": "GOLDTL",
-      "va": "0x005d7640",
-      "status": "RELOC",
-      "basis": "source"
-    },
-    {
       "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
       "function": "d2_StartEntfuehrungDialog",
       "module": "GOLDTL",
@@ -82,6 +74,14 @@
       "file": "src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c",
       "module": "GOLDTL",
       "va": "0x005c0d90",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunGegenspionageDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d7640",
       "status": "RELOC",
       "basis": "source"
     },
@@ -140,11 +140,6 @@
       "doc": "The player opens an order against or for another person: Erpressung (blackmail) dialog."
     },
     {
-      "id": "to-ui-d2-gegenspionage-dialog",
-      "label": "Gegenspionage order",
-      "doc": "The player opens an order against or for another person: Gegenspionage (counter espionage) order."
-    },
-    {
       "id": "to-ui-d2-entfuehrung-start",
       "label": "Kidnapping action start",
       "doc": "The player opens an order against or for another person: Kidnapping action start."
@@ -153,6 +148,11 @@
       "id": "to-ui-d2-action-0x35-dialog",
       "label": "Pamphlet order dialog, action 0x35",
       "doc": "The player opens an order against or for another person: Pamphlet (smear campaign) order dialog, action 0x35."
+    },
+    {
+      "id": "to-ui-d2-gegenspionage-dialog",
+      "label": "Sessel vertauschen privilege",
+      "doc": "The player opens an order against or for another person: Sessel vertauschen (change seats) privilege."
     },
     {
       "id": "to-ui-d2-verhoer-dialog",
@@ -220,12 +220,6 @@
       "machine": "ui-d2-erpressung-dialog"
     },
     {
-      "id": "ui-d2-gegenspionage-dialog",
-      "label": "Gegenspionage order",
-      "doc": "Office privilege that sets the two subordinate office holders on a spy hunt. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.",
-      "machine": "ui-d2-gegenspionage-dialog"
-    },
-    {
       "id": "ui-d2-entfuehrung-start",
       "label": "Kidnapping action start",
       "doc": "Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog.",
@@ -236,6 +230,12 @@
       "label": "Pamphlet order dialog, action 0x35",
       "doc": "The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d.",
       "machine": "ui-d2-action-0x35-dialog"
+    },
+    {
+      "id": "ui-d2-gegenspionage-dialog",
+      "label": "Sessel vertauschen privilege",
+      "doc": "Office privilege \"change seats\" (form privillegien\\sessel_vertauschen): the holders of the two office ranks below the actor swap their seats (see amt-office-swap). The sources call the function d2_RunGegenspionageDialog (counter espionage), which is misleading.",
+      "machine": "ui-d2-gegenspionage-dialog"
     },
     {
       "id": "ui-d2-verhoer-dialog",
@@ -337,18 +337,6 @@
     },
     {
       "from": "idle",
-      "to": "ui-d2-gegenspionage-dialog",
-      "event": "to-ui-d2-gegenspionage-dialog",
-      "doc": "The player opens an order against or for another person."
-    },
-    {
-      "from": "ui-d2-gegenspionage-dialog",
-      "to": "idle",
-      "event": "done",
-      "doc": "Gegenspionage order has finished its step and control returns to the caller."
-    },
-    {
-      "from": "idle",
       "to": "ui-d2-entfuehrung-start",
       "event": "to-ui-d2-entfuehrung-start",
       "doc": "The player opens an order against or for another person."
@@ -370,6 +358,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Pamphlet order dialog, action 0x35 has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-gegenspionage-dialog",
+      "event": "to-ui-d2-gegenspionage-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-gegenspionage-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sessel vertauschen privilege has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

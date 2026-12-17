@@ -92,6 +92,13 @@
       "type": "bool",
       "init": 0,
       "doc": "The gb_ scene object belongs to a building prototype of type 0x1f."
+    },
+    {
+      "name": "tor_unmapped",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The gb_ object has no building prototype (byte +0x4b is not 2) and its name contains _TOR_ (gate); the callback leaves such gate parts unchanged."
     }
   ],
   "events": [
@@ -256,11 +263,33 @@
       "from": "solid",
       "to": "transient",
       "event": "mark-building",
-      "guard": "!is_wall_proto",
+      "guard": "!is_wall_proto && !tor_unmapped",
       "actions": [
         "layer = 1"
       ],
-      "doc": "Other building parts, and unmapped gb_ parts whose name has no _TOR_, go on layer 1.",
+      "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set).",
+      "src": "d3_MarkGebaeudeGateFlagsCb.c:22"
+    },
+    {
+      "from": "transient",
+      "to": "transient",
+      "event": "mark-building",
+      "guard": "!tor_unmapped",
+      "actions": [
+        "layer = is_wall_proto ? 3 : 1"
+      ],
+      "doc": "The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest.",
+      "src": "d3_MarkGebaeudeGateFlagsCb.c:22"
+    },
+    {
+      "from": "blocked",
+      "to": "blocked",
+      "event": "mark-building",
+      "guard": "!tor_unmapped",
+      "actions": [
+        "layer = is_wall_proto ? 3 : 1"
+      ],
+      "doc": "The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap.",
       "src": "d3_MarkGebaeudeGateFlagsCb.c:22"
     },
     {
@@ -299,6 +328,7 @@
     "GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
     "Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.",
     "Other C writers of the same byte: ch_SetAttachedObject, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
-    "d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:159) grows the scene bounds only from objects with layer 0 or the blocked bit."
+    "d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:159) grows the scene bounds only from objects with layer 0 or the blocked bit.",
+    "d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well."
   ]
 }

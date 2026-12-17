@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 360" width="611" height="360" role="img" aria-labelledby="t d" data-machine="d3-bounce-particle-system" data-body="0 74 611 286">
-<title id="t">Bouncing particle system</title><desc id="d">d3_UpdateParticleSystem drives particles that fly out, bounce off a sphere around the coordinate origin and fade. It is the callback of the building smoke (&quot;Rauch&quot;) and score points (&quot;punkte_nm_2&quot;) effects. The system word at +0x20 carries two bits: bit 0 asks for all dead particles to be respawned, bit 1 reports that the last update found no live particle.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 569 346" width="569" height="346" role="img" aria-labelledby="t d" data-machine="d3-bounce-particle-system" data-body="0 74 569 272">
+<title id="t">Bouncing particle system</title><desc id="d">d3_UpdateParticleSystem drives particles that fly out, bounce off a sphere around the coordinate origin and fade. It is the callback of the building smoke (&quot;Rauch&quot;) and score points (&quot;punkte_nm_2&quot;) effects. Every call reseeds up to +0x24 dead particles (2 for both effects), so the emission is continuous. The system word at +0x20 carries two masks: mask 1 asks for every particle, live or dead, to be reseeded at once, mask 2 reports that the call updated no live particle.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,48 +25,48 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="611" height="360" rx="10"/>
+<rect class="fa-bg" width="569" height="346" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · engine3d · 2 states · 4 transitions</text>
 <text class="fa-title" x="24" y="53">Bouncing particle system</text>
-<line class="fa-rule" x1="24" y1="66" x2="289.5" y2="66"/><line class="fa-rule" x1="321.5" y1="66" x2="587" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="305.5" cy="66.0" r="7"/><circle cx="305.5" cy="66.0" r="2.4"/><line x1="312.5" y1="66.0" x2="315.5" y2="66.0"/><line x1="310.4" y1="70.9" x2="312.6" y2="73.1"/><line x1="305.5" y1="73.0" x2="305.5" y2="76.0"/><line x1="300.6" y1="70.9" x2="298.4" y2="73.1"/><line x1="298.5" y1="66.0" x2="295.5" y2="66.0"/><line x1="300.6" y1="61.1" x2="298.4" y2="58.9"/><line x1="305.5" y1="59.0" x2="305.5" y2="56.0"/><line x1="310.4" y1="61.1" x2="312.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="268.5" y2="66"/><line class="fa-rule" x1="300.5" y1="66" x2="545" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="284.5" cy="66.0" r="7"/><circle cx="284.5" cy="66.0" r="2.4"/><line x1="291.5" y1="66.0" x2="294.5" y2="66.0"/><line x1="289.4" y1="70.9" x2="291.6" y2="73.1"/><line x1="284.5" y1="73.0" x2="284.5" y2="76.0"/><line x1="279.6" y1="70.9" x2="277.4" y2="73.1"/><line x1="277.5" y1="66.0" x2="274.5" y2="66.0"/><line x1="279.6" y1="61.1" x2="277.4" y2="58.9"/><line x1="284.5" y1="59.0" x2="284.5" y2="56.0"/><line x1="289.4" y1="61.1" x2="291.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M166.0,160.0 C166.0,160.0 171.3,189.0 219.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M166.0,160.0 C166.0,160.0 171.3,189.0 219.0,218.0"/>
+<path class="fa-line" d="M278.0,160.0 C278.0,160.0 273.7,182.0 235.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,160.0 C278.0,160.0 273.7,182.0 235.0,204.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M253.0,54.0 C253.0,83.0 253.0,109.5 253.0,136.0 C253.0,162.5 253.0,189.0 253.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M253.0,54.0 C253.0,83.0 253.0,109.5 253.0,136.0 C253.0,162.5 253.0,189.0 253.0,218.0"/>
-<rect class="fa-lbg" x="204.0" y="119.0" width="98" height="34" rx="4"/>
-<text class="fa-ev" x="253.0" y="133.0" text-anchor="middle">burst</text>
-<text class="fa-ac" x="253.0" y="147.0" text-anchor="middle">/ respawn = 1</text>
+<path class="fa-line" d="M191.0,54.0 C191.0,83.0 191.0,107.8 191.0,132.5 C191.0,157.3 191.0,182.0 191.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M191.0,54.0 C191.0,83.0 191.0,107.8 191.0,132.5 C191.0,157.3 191.0,182.0 191.0,204.0"/>
+<rect class="fa-lbg" x="142.0" y="119.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="191.0" y="133.0" text-anchor="middle">burst</text>
+<text class="fa-ac" x="191.0" y="147.0" text-anchor="middle">/ respawn = 1</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M269.0,54.0 C372.0,83.0 372.0,97.5 372.0,108.8 C372.0,120.0 372.0,128.0 372.0,136.0 C372.0,144.0 372.0,152.0 372.0,163.3 C372.0,174.5 372.0,189.0 288.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M269.0,54.0 C372.0,83.0 372.0,97.5 372.0,108.8 C372.0,120.0 372.0,128.0 372.0,136.0 C372.0,144.0 372.0,152.0 372.0,163.3 C372.0,174.5 372.0,189.0 288.0,218.0"/>
-<rect class="fa-lbg" x="316.0" y="112.0" width="111" height="48" rx="4"/>
-<text class="fa-ev" x="371.5" y="126.0" text-anchor="middle">update</text>
-<text class="fa-gd" x="371.5" y="140.0" text-anchor="middle">[respawn]</text>
-<text class="fa-ac" x="371.5" y="154.0" text-anchor="middle">/ respawn = 0 …</text>
+<path class="fa-line" d="M224.0,54.0 C490.0,83.0 490.0,97.5 490.0,108.8 C490.0,120.0 490.0,128.0 490.0,136.0 C490.0,144.0 490.0,152.0 490.0,161.5 C490.0,171.0 490.0,182.0 434.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M224.0,54.0 C490.0,83.0 490.0,97.5 490.0,108.8 C490.0,120.0 490.0,128.0 490.0,136.0 C490.0,144.0 490.0,152.0 490.0,161.5 C490.0,171.0 490.0,182.0 434.0,204.0"/>
+<rect class="fa-lbg" x="434.0" y="112.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="489.5" y="126.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="489.5" y="140.0" text-anchor="middle">[respawn]</text>
+<text class="fa-ac" x="489.5" y="154.0" text-anchor="middle">/ respawn = 0 …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M236.0,54.0 C76.0,83.0 76.0,97.5 76.0,108.8 C76.0,120.0 76.0,128.0 76.0,136.0 C76.0,144.0 76.0,152.0 76.0,163.3 C76.0,174.5 76.0,189.0 184.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,54.0 C76.0,83.0 76.0,97.5 76.0,108.8 C76.0,120.0 76.0,128.0 76.0,136.0 C76.0,144.0 76.0,152.0 76.0,163.3 C76.0,174.5 76.0,189.0 184.0,218.0"/>
+<path class="fa-line" d="M174.0,54.0 C76.0,83.0 76.0,97.5 76.0,108.8 C76.0,120.0 76.0,128.0 76.0,136.0 C76.0,144.0 76.0,152.0 76.0,161.5 C76.0,171.0 76.0,182.0 148.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M174.0,54.0 C76.0,83.0 76.0,97.5 76.0,108.8 C76.0,120.0 76.0,128.0 76.0,136.0 C76.0,144.0 76.0,152.0 76.0,161.5 C76.0,171.0 76.0,182.0 148.0,204.0"/>
 <rect class="fa-lbg" x="24.0" y="112.0" width="104" height="48" rx="4"/>
 <text class="fa-ev" x="76.0" y="126.0" text-anchor="middle">update</text>
 <text class="fa-gd" x="76.0" y="140.0" text-anchor="middle">[any_live]</text>
 <text class="fa-ac" x="76.0" y="154.0" text-anchor="middle">/ idle_bit = 0</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M286.0,54.0 C493.0,83.0 493.0,97.5 493.0,111.2 C493.0,124.8 493.0,137.7 493.0,153.7 C493.0,169.7 493.0,189.0 493.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,54.0 C493.0,83.0 493.0,97.5 493.0,111.2 C493.0,124.8 493.0,137.7 493.0,153.7 C493.0,169.7 493.0,189.0 493.0,218.0"/>
-<rect class="fa-lbg" x="441.0" y="119.0" width="104" height="34" rx="4"/>
-<text class="fa-ev" x="493.0" y="133.0" text-anchor="middle">update</text>
-<text class="fa-ac" x="493.0" y="147.0" text-anchor="middle">/ idle_bit = 1</text>
+<path class="fa-line" d="M207.0,54.0 C368.0,83.0 368.0,97.5 368.0,108.8 C368.0,120.0 368.0,128.0 368.0,136.0 C368.0,144.0 368.0,152.0 368.0,161.5 C368.0,171.0 368.0,182.0 371.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M207.0,54.0 C368.0,83.0 368.0,97.5 368.0,108.8 C368.0,120.0 368.0,128.0 368.0,136.0 C368.0,144.0 368.0,152.0 368.0,161.5 C368.0,171.0 368.0,182.0 371.0,204.0"/>
+<rect class="fa-lbg" x="316.0" y="119.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="368.0" y="133.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="368.0" y="147.0" text-anchor="middle">/ idle_bit = 1</text>
 </g>
-<circle class="fa-dot" cx="166" cy="152" r="6"/>
-<g class="fa-any"><rect x="219" y="24" width="84" height="30" rx="15"/><text x="261" y="43" text-anchor="middle">any state</text></g>
+<circle class="fa-dot" cx="278" cy="152" r="6"/>
+<g class="fa-any"><rect x="157" y="24" width="84" height="30" rx="15"/><text x="199" y="43" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="active">
-<rect x="149" y="218" width="174" height="44" rx="22"/>
-<text x="236" y="245" text-anchor="middle">Particles flying</text>
+<rect x="104" y="204" width="174" height="44" rx="22"/>
+<text x="191" y="231" text-anchor="middle">Particles flying</text>
 </g>
 <g class="fa-state" data-id="idle">
-<rect x="398" y="218" width="189" height="44" rx="22"/>
-<text x="492.5" y="245" text-anchor="middle">All particles dead</text>
+<rect x="308" y="204" width="189" height="44" rx="22"/>
+<text x="402.5" y="231" text-anchor="middle">All particles dead</text>
 </g>
 </g></svg>

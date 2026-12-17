@@ -204,7 +204,7 @@
     }
   ],
   "notes": [
-    "Which guild each grade 0x1e..0x21 belongs to is not named in this file; the Gildenkasse dialog pairs them with building categories 0x17..0x1a.",
+    "Guild offices 0x1e, 0x1f, 0x20 and 0x21 belong to building classes 0x17, 0x18, 0x19 and 0x1a in that order (gm_GetBuildingTypeCategory groups these four classes as category 5, spiel.c:3383); the Gildenkasse dialog uses the same pairing.",
     "The English names dismissal, discord and feud come from the callee names. Dismissal and discord fit the effect; the feud dialog raises the relation to the office holders instead (see amt-zunft-office-action)."
   ]
 }

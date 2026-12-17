@@ -12,7 +12,7 @@ cut_StartSceneCutscene loads a cutscene scene into a free context, sets floor de
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene cutscene start sequence](../../svg/engine3d/cut-start-scene-cutscene.svg)
 
@@ -47,9 +47,9 @@ stateDiagram-v2
 | 0 | Not starting | start | `skip_mode` | Not starting | The player is skipping cutscenes, so no scene is loaded and nothing is shown. |  |  | `cut_StartSceneCutscene.c:42` |
 | 1 | Not starting | start |  | Scene loaded in a free context | The free context s is selected, 'scenes/*<name>' is loaded, then context 0 is selected quietly and s again. |  | `d3_FindFreeSceneContext` `d3_SelectSceneContext` `d3_LoadScene` | `cut_StartSceneCutscene.c:48` |
 | 2 | Scene loaded in a free context | step | `has_floor` | Floor detail applied | Low terrain detail (option 0) gives the cutscene terrain the coarse mesh, any other setting the fine mesh. | `render_flags = terrain_detail == 0 ? ((render_flags & 0xeb) \| 8) : ((render_flags & 0xe7) \| 4)`<br>`detail_level = terrain_detail == 0 ? 1 : 0` | `d3_SetFloorDetailLevel` | `cut_StartSceneCutscene.c:56` |
-| 3 | Scene loaded in a free context | step |  | Cutscene scene armed | A cutscene scene without terrain skips the detail step and is armed directly. | `ctx_id = -2`<br>`depth++` | `d2_ClearSurface` `d3_ApplySceneLightingPreset` | `cut_StartSceneCutscene.c:72` |
+| 3 | Scene loaded in a free context | step |  | Cutscene scene armed | A cutscene scene without terrain skips the detail step and is armed directly; as on the other path, the screen surface is cleared only when cutscene flag 0x20 at +0x26 is set and the winter lighting preset is applied only when gm_GetSeason returns 3. | `ctx_id = -2`<br>`depth++` | `d2_ClearSurface` `d3_ApplySceneLightingPreset` | `cut_StartSceneCutscene.c:72` |
 | 4 | Floor detail applied | step |  | Cutscene scene armed | The screen surface is cleared when cutscene flag 0x20 at +0x26 is set and the winter lighting preset is applied when gm_GetSeason returns 3. | `ctx_id = -2`<br>`depth++` | `d2_ClearSurface` `d3_ApplySceneLightingPreset` | `cut_StartSceneCutscene.c:72` |
-| 5 | Cutscene scene armed | step |  | Not starting | The scene UI callback at +0x210 of the +0x3c8 block is called with code 4, cut_SceneScriptId takes evt_LastGfxScriptId, textures are precached, the black overlay sprite is released and a fade from 'BLACK' over 0x5a ticks with flags 0xa starts. |  | `d3_PrecacheAllSceneTextures` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `cut_StartSceneCutscene.c:74` |
+| 5 | Cutscene scene armed | step |  | Not starting | The scene UI callback at +0x210 of the +0x3c8 block is called with code 4 when the scene and callback exist, cut_SceneScriptId takes evt_LastGfxScriptId, textures are precached, the black overlay sprite is released if one is held, and a fade from 'BLACK' over 0x5a ticks with flags 0xa starts. |  | `d3_PrecacheAllSceneTextures` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` | `cut_StartSceneCutscene.c:74` |
 
 ## Events
 

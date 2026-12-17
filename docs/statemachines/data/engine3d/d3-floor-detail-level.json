@@ -198,7 +198,7 @@
       "from": "pick",
       "to": "apply",
       "guard": "main_ctx",
-      "doc": "Any other option value leaves the mode as it was.",
+      "doc": "Any other option value leaves the mode and d3_FloorDetailStep as they were. The local step stays 0, so a forced call rebuilds the floor with d3_SetFloorDetailLevel(floor, 0, 1), the full mesh level, whatever the stored mode says.",
       "src": "d3_UpdateSceneDetailLevel.c:102"
     },
     {

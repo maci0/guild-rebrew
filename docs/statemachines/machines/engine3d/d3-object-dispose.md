@@ -12,7 +12,7 @@ d3_DisposeObject releases one scene object: it switches to the object's universe
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene object dispose sequence](../../svg/engine3d/d3-object-dispose.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Object alive |  | initial | The object exists in a scene and can be drawn, animated and picked. |  |
 | Owning universe selected |  | normal | The scene that owns the object is the current one, so list and resource helpers act on the right scene. |  |
-| Own dispose callback run |  | normal | The first pointer of the +0x1ec block is called if set, the +0x1d4 block is freed and a scene kind of 1 is replaced by the stored art value. |  |
+| Own dispose callback run |  | normal | The first pointer of the +0x1ec block is called if set, the +0x1d4 block is freed and a scene kind of 1 is replaced by the stored art value unless that value is d3_OBJECT_HIDDEN. |  |
 | Effects and animation dropped |  | normal | Particle or mesh effects attached to the object and its movement animation no longer exist. |  |
 | Removed from lists and aux slots |  | normal | No scene list, shadow slot or other object refers to the object any more. |  |
 | Children and siblings disposed |  | normal | The object's children and following siblings were disposed the same way. |  |
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 1 | Object alive | dispose |  | Owning universe selected | A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly. | `switched = foreign_universe` | `d3_SelectSceneContext` | `d3_DisposeObject.c:135` |
 | 2 | Owning universe selected | step |  | Own dispose callback run | The object's owner (for example a building binding) is told the object is going away, and its extension block is freed. |  | `m_FreeTracked` | `d3_DisposeObject.c:140` |
 | 3 | Own dispose callback run | step |  | Effects and animation dropped | Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set. |  | `d3_FreeMeshObject` `d3_FreeObjectAnimation` | `d3_DisposeObject.c:150` |
-| 4 | Effects and animation dropped | step |  | Removed from lists and aux slots | List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching 0xc0. zusatz_flag bit 1 cleans the object's own aux slots. The +0x1e8 block is freed. |  | `d3_RemoveObjectFromList` `d3_VisitSceneObjects` `d3_CleanupObjectAuxSlots` `m_FreeTracked` | `d3_DisposeObject.c:159` |
+| 4 | Effects and animation dropped | step |  | Removed from lists and aux slots | List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed. |  | `d3_RemoveObjectFromList` `d3_VisitSceneObjects` `d3_CleanupObjectAuxSlots` `m_FreeTracked` | `d3_DisposeObject.c:159` |
 | 5 | Removed from lists and aux slots | step |  | Children and siblings disposed | Recursive calls for the child (has_child) and for the next sibling (has_free_sibling). |  | `d3_DisposeObject` | `d3_DisposeObject.c:172` |
 | 6 | Children and siblings disposed | step |  | Memory freed | The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe. | `switched = 0` | `d3snd_StopSourceVoiceSafe` `d3_CleanupObjectDrawData` `m_FreeTracked` `d3_SelectSceneContext` | `d3_DisposeObject.c:178` |
 
@@ -75,9 +75,9 @@ stateDiagram-v2
 | `foreign_universe` | input | bool | 0 |  | The object's universe pointer (+0x20c, GOLD +0x208) differs from d3_ActiveScene. |
 | `switched` | internal | bool | 0 |  | A context switch was done and must be undone. |
 | `has_track` | input | bool | 0 |  | Track animation pointer at +0x1d0 is nonzero. |
-| `in_list` | input | bool | 1 |  | Bit 2 of the flag byte at +0x214 (GOLD +0x210). |
+| `in_list` | input | bool | 1 |  | Mask 0x2 of the flag byte at +0x214 (GOLD +0x210): the object is linked into a scene list. |
 | `has_child` | input | bool | 0 |  | kinder pointer at +0x200 (GOLD +0x1fc) is nonzero. |
-| `has_free_sibling` | input | bool | 0 |  | naechstes pointer is nonzero and the sibling's flag bit 1 is clear. |
+| `has_free_sibling` | input | bool | 0 |  | naechstes pointer is nonzero and mask 0x1 of the sibling's flag byte (+0x214, GOLD +0x210) is clear. |
 
 ## Sources
 

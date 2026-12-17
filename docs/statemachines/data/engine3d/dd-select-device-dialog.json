@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "io_OpenRegistryKey(dd_vesa, 2) succeeded."
+      "doc": "The key handle from io_OpenRegistryKey(dd_vesa, 2) is not 0. io_OpenRegistryKey returns -1 on failure, never 0, so this test always passes: on failure the writes go to handle -1 and fail."
     },
     {
       "name": "saved",
@@ -118,23 +118,20 @@
         "SendMessageA",
         "BringWindowToTop"
       ],
-      "doc": "The devices of the existing Direct3D object are listed. The last device without flag bit 4 is preselected.",
+      "doc": "The devices of the existing Direct3D object are listed. The last device with mask 4 of its flag byte clear is preselected.",
       "src": "dd_SelectDeviceDialogProc.c:181"
     },
     {
       "from": "created",
       "to": "choosing",
       "event": "init",
-      "actions": [
-        "last = 0"
-      ],
       "calls": [
         "GetDlgItem",
         "SetWindowTextA",
         "SendMessageA",
         "BringWindowToTop"
       ],
-      "doc": "All enumerated drivers are listed as description (name), the first is selected, and a driver change is sent to fill the device list.",
+      "doc": "All enumerated drivers are listed as description (name), the first is selected, and a driver change for index 0 is sent to the dialog itself to fill the device list (the driver-changed transition). dd_LastDriver starts at -1 in the image and nothing resets it, so on a later opening whose previous choice was driver 0 that message returns at once and the device list stays empty until the player picks another driver.",
       "src": "dd_SelectDeviceDialogProc.c:217"
     },
     {
@@ -221,7 +218,7 @@
         "ShowCursor",
         "EndDialog"
       ],
-      "doc": "The registry key could not be opened, so the dialog closes without saving.",
+      "doc": "Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice.",
       "src": "dd_SelectDeviceDialogProc.c:269"
     }
   ],

@@ -12,7 +12,7 @@ Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 6 | `*(int*) (slot + 0x1c8) & 0x2000` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Citizen reserved for hiring flag](../../svg/game-core/gm-spieler-reserved-flag.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suitable` | input | bool | 1 |  | Role 0 or 1, no workplace, matching occupation group, matching worker role or none, adult, gender fits the job, and sympathy towards the building's owner above -30. |
+| `suitable` | input | bool | 1 |  | Role 0 or 1, no workplace (+0x16c), matching occupation group, class fits the job (or the job takes any), and sympathy towards the building's owner above -30 (or no owner). With a worker kind the citizen must also have that kind or none and be adult (age at least +0x20); with kind 0 those two tests are skipped, and kind 0 with group 0 searches nothing and reserves no one. |
 | `reserved` | output | bool | 0 |  | Bit 0x2000 of +0x1c8. |
 
 ## Sources
@@ -73,6 +73,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The client employ command cm_ClientExEmployWorker (GOLDTL 0x004cbde0, RELOC) was read in full. It clears the bit at cm_ClientExEmployWorker.c:133 on the citizen it employs. When the requested citizen no longer exists or already has a home (+0x170 set), it creates a new citizen through sim_CreateCitizen instead (lines 47-55) and clears the bit on that one, so the originally reserved citizen keeps bit 0x2000.
+- The client employ command cm_ClientExEmployWorker (GOLDTL 0x004cbde0, RELOC) was read in full. It clears the bit at cm_ClientExEmployWorker.c:133 on the citizen it employs. When the requested citizen no longer exists or already has a workplace (+0x16c set), it creates a new citizen through sim_CreateCitizen instead (lines 47-55) and clears the bit on that one, so the originally reserved citizen keeps bit 0x2000.
 - No path that releases a reservation when the hire does not happen was found in spiel.c or sim.c.
 - sim_ClaimResident (sim.c:498) is the server shaped twin without a row in functions.tsv.

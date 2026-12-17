@@ -138,7 +138,7 @@
       "event": "frame",
       "guard": "!on_slider",
       "doc": "No enabled slider is under the mouse, so nothing happens.",
-      "src": "d2_HandleSliderInput.c:121"
+      "src": "d2_HandleSliderInput.c:122"
     },
     {
       "from": "*",
@@ -150,7 +150,7 @@
         "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
       ],
       "doc": "The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped.",
-      "src": "d2_HandleSliderInput.c:154"
+      "src": "d2_HandleSliderInput.c:157"
     },
     {
       "from": "*",
@@ -162,7 +162,7 @@
         "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
       ],
       "doc": "A click on the first arrow lowers the value by one.",
-      "src": "d2_HandleSliderInput.c:195"
+      "src": "d2_HandleSliderInput.c:198"
     },
     {
       "from": "*",
@@ -174,14 +174,14 @@
         "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
       ],
       "doc": "A click on the second arrow raises the value by one.",
-      "src": "d2_HandleSliderInput.c:207"
+      "src": "d2_HandleSliderInput.c:210"
     },
     {
       "from": "*",
       "to": "idle",
       "event": "frame",
       "doc": "The mouse is on the slider but neither drags nor clicks an arrow.",
-      "src": "d2_HandleSliderInput.c:189"
+      "src": "d2_HandleSliderInput.c:192"
     }
   ],
   "notes": [

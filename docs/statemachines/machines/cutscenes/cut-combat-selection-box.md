@@ -12,7 +12,7 @@ Lets the player pull a frame around his fighters, gives an order with a left cli
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selecting fighters with the mouse](../../svg/cutscenes/cut-combat-selection-box.svg)
 
@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nobody selected | press | `free` | Pulling a frame | The player starts a frame. | `selected = 0` | `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:35` |
+| 0 | Nobody selected | press | `free` | Pulling a frame | The player starts a frame. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:35` |
 | 1 | Fighters selected | press | `free` | Pulling a frame | A new frame replaces the old selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:34` |
 | 2 | Pulling a frame | release | `caught > 0` | Fighters selected | The fighters inside the frame are selected. | `selected = caught` | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:29` |
 | 3 | Pulling a frame | release |  | Nobody selected | The frame was empty. |  | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:29` |
-| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, say so, and are no longer selected. | `selected = 0` | `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` | `cut_UpdateCombatSelectionBox.c:57` |
+| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, say so, and are no longer selected. | `selected = 0` | `gm_GetEntityControlMask` `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` `d3_SetObjectGreyTint` | `cut_UpdateCombatSelectionBox.c:57` |
 | 5 | Fighters selected | click |  | Fighters selected | The target makes no sense, so the selection stays. |  |  | `cut_UpdateCombatSelectionBox.c:58` |
 | 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox.c:112` |
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `free` | input | bool | 1 |  | The mouse pointer is over the battle map and not over a button. |
 | `caught` | input | int | 2 | 0..32 | Own living fighters inside the frame when it is released. |
-| `accepted` | input | bool | 1 |  | The clicked target allows an order. |
+| `accepted` | input | bool | 1 |  | The clicked target allows an order. The code asks cut_DispatchTacticalOrder once per selected own living fighter: each fighter that accepts confirms by voice and is deselected, one that refuses stays selected. The model treats the answer as the same for all. |
 | `selected` | output | int | 0 | 0..32 | Selected fighters. |
 
 ## Sources

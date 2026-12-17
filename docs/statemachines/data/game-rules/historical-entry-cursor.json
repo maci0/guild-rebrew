@@ -83,12 +83,17 @@
     {
       "id": "reset",
       "label": "gm_LoadHistoricalTable() or gm_ResetHistoricalCursors()",
-      "doc": "The historical lists are loaded at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list."
+      "doc": "The historical lists are loaded successfully at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list."
     },
     {
       "id": "load-save",
       "label": "ls_LoadHighOfficeTargets(stream)",
       "doc": "A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1."
+    },
+    {
+      "id": "load-failed",
+      "label": "historical table load fails",
+      "doc": "ai_LoadHistoricalDfn returns nonzero at start-up."
     },
     {
       "id": "free",
@@ -162,6 +167,13 @@
       "event": "load-save",
       "doc": "The savegame holds -1 as pending id or could not be read, so no further historical person appears.",
       "src": "ls_LoadHighOfficeTargets.c:10"
+    },
+    {
+      "from": "*",
+      "to": "exhausted",
+      "event": "load-failed",
+      "doc": "The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there.",
+      "src": "gm_historical_table.c:27"
     },
     {
       "from": "*",

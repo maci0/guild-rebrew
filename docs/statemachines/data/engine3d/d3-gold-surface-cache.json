@@ -163,6 +163,13 @@
       "src": "d3_InitSurfaceCache.c:29"
     },
     {
+      "from": "off",
+      "to": "off",
+      "event": "store",
+      "doc": "Without a slot array the capacity is 0, which equals the used count, so the full-pool path finds no slot and the released texture's two interfaces are released at once.",
+      "src": "0x0045f7df"
+    },
+    {
       "from": "open",
       "to": "after-change",
       "event": "store",
@@ -173,7 +180,7 @@
         "d3_StoreSurfaceCacheSlot"
       ],
       "doc": "The released surface goes into the first slot with width 0, stamped with the current tick.",
-      "src": "0x0045f780"
+      "src": "0x0045f82c"
     },
     {
       "from": "full",
@@ -184,14 +191,14 @@
         "d3_StoreSurfaceCacheSlot"
       ],
       "doc": "The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one.",
-      "src": "0x0045f780"
+      "src": "0x0045f7c7"
     },
     {
       "from": "full",
       "to": "full",
       "event": "store",
       "doc": "Every slot was filled in the current tick, so the released texture's two interfaces are released instead of cached.",
-      "src": "0x0045f780"
+      "src": "0x0045f7df"
     },
     {
       "from": "open",
@@ -205,7 +212,7 @@
         "d3d_SetTexturePaletteAndColorKey"
       ],
       "doc": "A matching cached surface is handed to the texture, its slot width is cleared and the palette set.",
-      "src": "0x0045f8c0"
+      "src": "0x0045f931"
     },
     {
       "from": "full",
@@ -219,7 +226,7 @@
         "d3d_SetTexturePaletteAndColorKey"
       ],
       "doc": "A matching cached surface is reused, which frees one slot.",
-      "src": "0x0045f8c0"
+      "src": "0x0045f931"
     },
     {
       "from": "open",
@@ -229,7 +236,7 @@
         "d3_AllocTextureSurface"
       ],
       "doc": "No cached surface fits, so a new square texture is created.",
-      "src": "d3_InitSurfaceCache.c:254"
+      "src": "0x0045f924"
     },
     {
       "from": "full",
@@ -239,7 +246,7 @@
         "d3_AllocTextureSurface"
       ],
       "doc": "No cached surface fits, so a new square texture is created.",
-      "src": "d3_InitSurfaceCache.c:254"
+      "src": "0x0045f924"
     },
     {
       "from": "after-change",

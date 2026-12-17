@@ -113,7 +113,7 @@
         "io_SetMouseCursorPos"
       ],
       "returns": "0",
-      "doc": "The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor reappears at its position.",
+      "doc": "The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor is released. io_SetMouseCursorPos receives the cursor x for both coordinates (line 99), so the cursor is placed at (x, x), not at its old position.",
       "src": "d3_UpdateCameraController.c:78"
     },
     {
@@ -132,10 +132,11 @@
       "guard": "right_drag",
       "calls": [
         "d3_UpdateCameraFromMouse",
-        "d3_AdjustCameraHeight"
+        "d3_AdjustCameraHeight",
+        "gm_GetEntityTableEntry"
       ],
       "returns": "pan_active",
-      "doc": "The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera.",
+      "doc": "The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera. The pan flag of the last frame stays and still decides whether the pose is saved on the player's entity.",
       "src": "d3_UpdateCameraController.c:49"
     },
     {
@@ -157,7 +158,7 @@
     }
   ],
   "notes": [
-    "d3_UpdateCameraFromMouse is skipped while bit 0x8000 of main_LoopFlags is set (line 48), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (line 51).",
+    "d3_UpdateCameraFromMouse is skipped while main_LoopFlags has mask 0x8000 set (line 48), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (line 51).",
     "The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (line 54).",
     "CursorOsBypass is the shared cursor capture flag. Inside this part it is cleared by d3-camera-mouse-drag (0x0052c0f6) and d3-free-camera-input (0x0044923f, 0x00449311) and set again when those drags end and by the suspended branch here.",
     "GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (lines 80 to 92). GOLDDETL twin at 0x005156d0.",

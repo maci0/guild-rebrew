@@ -12,7 +12,7 @@ Two people settle a quarrel with pistols. Each may cheat by turning early. Then 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 13 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Duel (Duell)](../../svg/cutscenes/cut-duel.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
     s1 --> s3
     s3 --> s4: step
     s4 --> s5: chosen
-    s5 --> s8: step
+    s5 --> s6: step
     s8 --> s9: [knockout]
     s8 --> s9: [round ≥ 3]
     s8 --> s6
@@ -80,7 +80,7 @@ stateDiagram-v2
 | 3 | Both there? | automatic |  | Meeting at dawn | The scene opens. |  | `cut_StartSceneCutscene` `ch_SpawnEntityCharacter` | `0x004e07fa` |
 | 4 | Meeting at dawn | step |  | Turn around early? | Back to back, each thinks about honour. |  | `cut_RunTurnRound` | `0x004e0afb` |
 | 5 | Turn around early? | chosen |  | Walking the paces | Both start walking. | `round = 0` | `ch_QueueWalkToDummy` `ch_CreateQueuedAction` | `0x004e0b12` |
-| 6 | Walking the paces | step |  | Still standing? | The paces are done. |  |  | `0x004e0cfa` |
+| 6 | Walking the paces | step |  | Choose an action | The paces are done. The finished flag is cleared here, so the first round is always asked for, even after a cheater's early shot. |  | `cut_RunTurnRound` | `0x004e0d04` |
 | 7 | Still standing? | automatic | `knockout` | Result | One man is down. | `loser = first_healthier ? 2 : 1` | `gm_GetEntityHealthRatio` | `0x004e0e62` |
 | 8 | Still standing? | automatic | `round >= 3` | Result | Three rounds are over and both still stand. The duel ends without a loser. |  |  | `0x004e0ecc` |
 | 9 | Still standing? | automatic |  | Choose an action | Both still stand and the next round begins. |  | `cut_RunTurnRound` | `0x004e0d20` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 | 12 | Result | step |  | Consequences | The duel doctor treats the wounds of a fighter who did not cheat and refuses to treat a cheater. |  | `gm_ApplyEntityHealthDelta` | `0x004e10f1` |
 | 13 | Consequences | automatic | `loser != 0 && loser_office && is_host` | Leaving the field | The loser has to give up his office and all players read about it. | `office_lost = 1` | `amt_SendOfficeCommand` `he_PostEntityMessage` | `0x004e1192` |
 | 14 | Consequences | automatic |  | Leaving the field | There is nothing more to lose. |  |  | `0x004e123b` |
-| 15 | Leaving the field | step |  | Over | The quarrel is settled. The relation between both improves by 15 points each way. |  | `cm_RequestCopyEntityData` `cut_FadeToBlack` `cut_CleanupCutscene` | `0x004e127f` |
+| 15 | Leaving the field | step |  | Over | The quarrel is settled. On the hosting machine only (0x004e1269), the relation between both improves by 15 points each way. |  | `cm_RequestCopyEntityData` `cut_FadeToBlack` `cut_CleanupCutscene` | `0x004e127f` |
 
 ## Events
 
@@ -125,7 +125,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Action of one duellist](cut-duel-move.md): Plays the action one duellist chose for the round. A taunt that works spoils the aim of the opponent, a dodge that works softens the next hit.
-- [Duel nobody watches](cut-duel-office-loss.md): Works out a duel without showing it. The one who is better with the pistol wins, and the loser gives up his office.
+- [Duel nobody watches](cut-duel-office-loss.md): Works out a duel without showing it (cut_MainDuell calls it in skip mode). The duellist with the higher skill 3 wins, and the loser gives up his office.
 - [Duel shuffled index pool](gm-cyclic-shuffled-index.md): A table of shuffled indices with a draw cursor. The duel cutscene fills the pool with 10 shuffled values; each draw reads the entry at the cursor modulo the pool size, reduces it modulo the caller's range and advances the cursor, so the duel's random choices (moves, shots) cycle through the shuffled order.
 
 ## Findings

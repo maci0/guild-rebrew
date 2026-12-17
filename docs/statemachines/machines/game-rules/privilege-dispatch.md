@@ -12,7 +12,7 @@ Routes a Privileg (privilege of rank, office or title) request to one of 58 hand
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 63 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Privileg handler dispatch](../../svg/game-rules/privilege-dispatch.svg)
 
@@ -178,7 +178,7 @@ stateDiagram-v2
 | `index` | input | int | 0 | 0..63 | Privilege index, first argument. |
 | `entity_null` | input | bool | 0 |  | Second argument (entity record) is null. |
 | `entity_kind` | input | int | 6 | 0..22 | Entity kind byte at +2. 6 is the local player. |
-| `handler_ret` | input | int | 2 | 1 = not available, 2 = available, 9 = already used, 10 = available by proxy | Result code of the handler: 1 not available, 2 available, 9 blocked because the person is being blackmailed, 10 available through a blackmailed person, plus action bits. |
+| `handler_ret` | input | int | 2 | 1 = not available, 2 = available, 9 = blocked, the person is being blackmailed, 10 = available by proxy | Result code of the handler: 1 not available, 2 available, 9 blocked because the person is being blackmailed, 10 available through a blackmailed person, plus action bits. |
 | `ret` | output | int | 0 |  | Value returned by gm_CheckPrivilege. |
 
 ## Sources
@@ -191,9 +191,9 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Information only privilege handler](privilege-info-handler.md): Shared behavior of 19 Privileg (privilege) handlers that grant a passive right and no action. They answer mode 1 with a menu label and mode 3 with a description box, and return whether the person holds the privilege.
-- [Office privilege handler with per round use flag](privilege-action-handler.md): Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), Gegenspionage (counter espionage), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.
+- [Office privilege handler with per round use flag](privilege-action-handler.md): Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), change seats (named Gegenspionage, counter espionage, in the sources), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.
 - [Privileg request protocol](privilege-request.md): Shared flow of a Privileg handler. The request mode selects a query or an execution, on the entity's own office or through the office of a person it is blackmailing. The handler returns 1 (not available), 2 (available), 9 (blocked, because the entity itself is being blackmailed) or 10 (available by proxy, the blackmailed person).
-- [Verhoer (interrogation) action](verhoer-action.md): gm_HandleVerhoer lets an office holder summon another office holder for a Verhoer (interrogation). It costs 8 action points (entity value +0x194), sends an office command for the target office and marks the privilege as used for this round.
+- [Verhoer (interrogation) action](verhoer-action.md): gm_HandleVerhoer lets an office holder order a Verhoer (interrogation) of another office holder. It costs 8 action points (entity value +0x194), sends an office command that removes the target from his office seat, and marks the privilege as used for this round (mask 0x40000 of +0x1cc).
 
 ## Notes
 

@@ -242,7 +242,7 @@
       "id": "aborted",
       "label": "Trial abandoned",
       "kind": "final",
-      "doc": "Somebody needed is missing, so nothing happens."
+      "doc": "Somebody needed is missing, so the trial has no result; the court scene was already loaded when the parties were checked."
     }
   ],
   "transitions": [
@@ -251,26 +251,36 @@
       "to": "check",
       "event": "start",
       "calls": [
-        "gs_CollectStraftatenByState"
+        "gm_GetLawEntry",
+        "d2_SetFormVisibilityIfAllowed",
+        "cut_StartSceneCutscene",
+        "gs_CollectStraftatenByState",
+        "gm_LookupEntityRecordById"
       ],
       "src": "0x004dd0c2",
-      "doc": "The court collects the open charges and calls the parties."
+      "doc": "The court scene Gericht.ed3 is loaded and the text form hidden, then the open charges are collected and the parties looked up."
     },
     {
       "from": "check",
       "to": "aborted",
       "guard": "parties_ok == 0",
       "src": "0x004dd0e3",
-      "doc": "A party is dead or gone. The trial is dropped without a result."
+      "doc": "A party is dead or gone. The function returns at once: no fee, no verdict, and the court scene loaded at the start is not cleaned up here."
     },
     {
       "from": "check",
       "to": "opening",
       "calls": [
-        "cut_StartSceneCutscene"
+        "msx_StartAmbientTrack",
+        "cut_RandMod",
+        "msx_StartMusicIfAllowed",
+        "sb_LoadLocalizedSampleBankIfAllowed",
+        "gm_CalcTrialCourtFee",
+        "evt_StartGfxScript",
+        "cut_WaitForScript"
       ],
       "src": "0x004dd16c",
-      "doc": "Everybody is present and the judge opens the session."
+      "doc": "Everybody is present: the court ambience and one of two music tracks start, the court fee is computed and the judge opens the session."
     },
     {
       "from": "opening",
@@ -439,7 +449,15 @@
       "guard": "tortured",
       "calls": [
         "gm_ApplyEntityHealthDelta",
-        "cut_FadeToBlack"
+        "gm_HasActiveSpecialObject",
+        "cm_RequestCopyEntityData",
+        "cut_FadeToBlack",
+        "evt_StartGfxScript",
+        "cut_WaitForScript",
+        "msx_StopAmbientTrack",
+        "msx_RestoreMusicIfAllowed",
+        "d3snd_StopTrackedVoices",
+        "cut_UnloadSampleBank"
       ],
       "src": "0x004df00b",
       "doc": "The tortured defendant loses the health that torture cost him, and the court closes."
@@ -448,7 +466,15 @@
       "from": "closing",
       "to": "done",
       "calls": [
-        "cut_FadeToBlack"
+        "gm_HasActiveSpecialObject",
+        "cm_RequestCopyEntityData",
+        "cut_FadeToBlack",
+        "evt_StartGfxScript",
+        "cut_WaitForScript",
+        "msx_StopAmbientTrack",
+        "msx_RestoreMusicIfAllowed",
+        "d3snd_StopTrackedVoices",
+        "cut_UnloadSampleBank"
       ],
       "src": "0x004df09b",
       "doc": "The court closes."

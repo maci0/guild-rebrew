@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1512 382" width="1512" height="382" role="img" aria-labelledby="t d" data-machine="gebaeude-visit-room-dispatch" data-body="0 74 1512 308">
-<title id="t">Room menu dispatcher</title><desc id="d">Inside a building the type id of the current room object selects one of 42 room menus, or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.</desc>
+<title id="t">Room menu dispatcher</title><desc id="d">Inside a building the type id of the current room object selects one of 44 room menus (45 room types; 0xe5 and 0xe6 share the church menu), or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

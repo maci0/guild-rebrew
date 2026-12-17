@@ -5,7 +5,7 @@
   "parent": "gebaeude-visit",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Inside a building the type id of the current room object selects one of 42 room menus, or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.",
+  "summary": "Inside a building the type id of the current room object selects one of 44 room menus (45 room types; 0xe5 and 0xe6 share the church menu), or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.",
   "stateVar": "*(u16*) room_object",
   "sources": [
     {

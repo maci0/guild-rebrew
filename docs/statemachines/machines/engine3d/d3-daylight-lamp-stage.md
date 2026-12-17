@@ -12,7 +12,7 @@ d3_DaylightLampStage counts two one-time actions per weather cycle. The first ph
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Daily lamp fade stage](../../svg/engine3d/d3-daylight-lamp-stage.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `phase-change` | Phase index changed | d3_UpdateDaylightPhase found a phase index different from the last one. |
+| `phase-change` | Phase index changed | d3_UpdateDaylightPhase found a phase index different from d3_LastDaylightPhaseIndex. The test runs only on full updates (no lightning freeze, no small change, no camera flight), and the last index is updated only in a daylit context, so an unlit context leaves the change pending. |
 | `reset` | gm_UpdateWeatherAndSky() | The weather cycle is set up again. |
 
 ## Variables

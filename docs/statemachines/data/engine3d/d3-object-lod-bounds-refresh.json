@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object already handled in the current tick only gets bit 0x40 added to its visibility byte.",
+  "summary": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object stamped with the current tick by d3_UpdateFrustumCellVisibility (its scene cell lies wholly outside the view) only gets mask 0x40, outside the view, added to its visibility byte.",
   "stateVar": "object+0x214 bits 0x04, 0x08",
   "sources": [
     {
@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Draw data field +0xb0 equals d3_CurrentTick."
+      "doc": "Draw data field +0xb0 equals d3_CurrentTick: d3_UpdateFrustumCellVisibility stamped the object this frame because its scene cell lies wholly outside the camera view."
     },
     {
       "name": "always",
@@ -51,7 +51,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x40 was ORed into the visibility byte at draw data +0x163d."
+      "doc": "Mask 0x40 (outside the view) was ORed into the visibility byte at draw data +0x163d."
     }
   ],
   "events": [
@@ -97,7 +97,7 @@
         "recomputed = 0",
         "vis40 = 0"
       ],
-      "doc": "The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Nothing is written.",
+      "doc": "The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Only d3_FrameUpdatedObjectCount is raised.",
       "src": "0x00438478"
     },
     {
@@ -110,7 +110,7 @@
         "vis40 = 1"
       ],
       "src": "0x004384e5",
-      "doc": "The object was already prepared in this game tick (for example for another camera), so it is only marked and not recomputed."
+      "doc": "The object's scene cell was found wholly outside the view this frame, so the object is marked as outside (mask 0x40) without its own frustum test. The transform dirty mask still moves from 0x04 to 0x08."
     },
     {
       "from": "dirty",
@@ -138,7 +138,7 @@
         "vis40 = 1"
       ],
       "src": "0x004384e5",
-      "doc": "An unmoved object that was already prepared in this tick is only marked again."
+      "doc": "An unmoved object whose scene cell lies wholly outside the view this frame is marked as outside without its own test."
     },
     {
       "from": "clean",
@@ -150,6 +150,7 @@
         "vis40 = 0"
       ],
       "calls": [
+        "d3_SelectObjectLod",
         "d3_UpdateObjectCameraTransform",
         "d3_TestObjectFrustum"
       ],
@@ -170,6 +171,6 @@
   ],
   "notes": [
     "Read from GoldTL 0x00438450 (C status SIZE_MISMATCH). The branch structure matches the C text.",
-    "Each visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount and increments d3_FrameUpdatedObjectCount."
+    "Every visit increments d3_FrameUpdatedObjectCount (0x00438466); a visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount."
   ]
 }

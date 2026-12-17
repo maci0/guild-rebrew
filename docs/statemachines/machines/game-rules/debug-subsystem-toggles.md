@@ -12,7 +12,7 @@ Developer hotkeys of debug mode 0 (GoldTL). Eight keys each flip one global enab
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 14 | `he_ActionsTickEnabled, gm_PopulationTickEnabled, ai_TickEnabled, 0x006a343c, ch_UpdateCharactersEnabled, 0x006a2c10, main_RenderSceneLayerFlag, main_RenderHudLayerFlag` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Debug subsystem toggles](../../svg/game-rules/debug-subsystem-toggles.svg)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | 9 | Key dispatch | automatic | `scancode == 37 && selected` | Waiting for key | Key K sends cutscene message 0xa2 for the selected object. What that cutscene shows was not read. |  | `d2_BroadcastCutscene0xa2` | `gm_DispatchDebugSubsystemKeys.c:44` |
 | 10 | Key dispatch | automatic | `scancode == 19` | Waiting for key | Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected. |  | `d2_RunTradeRouteEditor` `gm_QueryEntities` | `gm_DispatchDebugSubsystemKeys.c:58` |
 | 11 | Key dispatch | automatic | `scancode == 20` | Waiting for key | Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance. |  | `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugSubsystemKeys.c:97` |
-| 12 | Key dispatch | automatic | `scancode == 21 && net_host` | Waiting for key | Key Y sends system message 0x11 with an empty record. Its effect on the host was not read. |  | `cm_RequestSysMessage` | `gm_DispatchDebugSubsystemKeys.c:105` |
+| 12 | Key dispatch | automatic | `scancode == 21 && net_host` | Waiting for key | In a network game key Y sends system message 0x11 with a 31 dword record whose first dword is -1 and the rest 0. Its effect on the host was not read. |  | `cm_RequestSysMessage` | `gm_DispatchDebugSubsystemKeys.c:105` |
 | 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys.c:133` |
 
 ## Events
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `scancode` | input | int | 35 | 0..255 | io_LastKeyScancode. |
 | `selected` | input | bool | 0 |  | d2_SelectedItem is set: something is selected in the town view. |
-| `net_host` | input | bool | 0 |  | Bit 4 of gm_ClientModeFlags. |
+| `net_host` | input | bool | 0 |  | Mask 4 of gm_ClientModeFlags: a network game. |
 | `he_on` | internal | bool | 1 |  | 1 while the action (Handlung) update runs. |
 | `sim_on` | internal | bool | 1 |  | 1 while the population simulation runs. |
 | `ai_on` | internal | bool | 1 |  | 1 while the AI of computer persons runs. |
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 ## Notes
 
-- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:53, 113).
+- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:53, 113); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
 - Key letters are the US layout names of the scancodes.

@@ -12,7 +12,7 @@ Two frame counters kept by d3_UpdateScene. Each counts updates and, once more th
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene frame rate counters](../../svg/engine3d/d3-scene-frame-rate-counters.svg)
 

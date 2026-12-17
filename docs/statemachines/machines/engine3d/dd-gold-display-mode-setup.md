@@ -12,7 +12,7 @@ GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 22 | `int at 0x014635ac (display mode)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Display mode setup (GOLD)](../../svg/engine3d/dd-gold-display-mode-setup.svg)
 
@@ -79,8 +79,8 @@ stateDiagram-v2
 | 8 | Check the machine | automatic | `mode == 1` | DirectDraw window | The player uses a window with hardware drawing. |  | `dd_BuildGlyphIndexTable` | `0x0041d44a` |
 | 9 | Check the machine | automatic | `mode == 0` | GDI window | The player uses the plain Windows path. |  | `dd_BuildGlyphIndexTable` | `0x0041d44a` |
 | 10 | Check the machine | automatic |  | Pixel layout | An unknown mode creates no surface and goes on to the pixel layout. |  | `dd_BuildGlyphIndexTable` | `0x0041d444` |
-| 11 | GDI window | automatic | `!step_ok` | No screen | Windows could not create the DIB section. The function returns without releasing the window device context. | returns `0` |  | `0x0041dc50` |
-| 12 | GDI window | automatic |  | Screen ready | The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit. | `mem_picture = 1`<br>`ret = 1`<br>returns `1` | `CreateDIBSection` `ReleaseDC` `d3_ClearSoftwareViewport` `dd_SetSoftwareClipRect` | `0x0041dc5b` |
+| 11 | GDI window | automatic | `!step_ok` | No screen | Windows could not create the DIB section. The function returns without releasing the window device context. | returns `0` | `GetDC` `CreateDIBSection` | `0x0041dc50` |
+| 12 | GDI window | automatic |  | Screen ready | The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit. | `mem_picture = 1`<br>`ret = 1`<br>returns `1` | `GetDC` `CreateDIBSection` `ReleaseDC` `d3_ClearSoftwareViewport` `dd_SetSoftwareClipRect` | `0x0041dc5b` |
 | 13 | DirectDraw window | automatic | `!step_ok` | No screen | Window mode, the visible surface, the clipper or the hidden surface failed. Everything created so far is released. | returns `0` | `dd_ReleaseDisplayResources` | `0x0041d9ad` |
 | 14 | DirectDraw window | automatic |  | Pixel layout | The window has a visible surface with a clipper, so drawing stays inside it, and a hidden surface for the frame. |  | `dd_EnumVideoModesCallback` `dd_SetSurfaceStringTag` `dd_RestoreAllSurfacesIfActive` | `0x0041d939` |
 | 15 | Exclusive fullscreen | automatic | `!step_ok` | No screen | Windows refused exclusive use or the monitor refused the resolution. | returns `0` | `dd_ReleaseDisplayResources` | `0x0041d4c8` |

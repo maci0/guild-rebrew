@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs while the global he_Event0x85Enabled is nonzero. It waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.",
+  "summary": "A town tour for a demo. Runs while the global he_Event0x85Enabled (0x007747f0) is nonzero; nothing in the shipped game writes that flag, so the action ends at once. When enabled it waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_Event0x85Enabled != 0. Tested at the top of every call."
+      "doc": "he_Event0x85Enabled (0x007747f0) != 0. Tested at the top of every call. GoldTL has only three reads of it (0x004e2ac1, 0x005403a5, 0x005703b0) and no write, so it is always 0 in the shipped game."
     },
     {
       "name": "in_world",
@@ -130,7 +130,7 @@
         "slot_type = 5"
       ],
       "src": "he_RunEvent0x85.c:38",
-      "doc": "The world view is up: the dynasty slot is switched to type 5 and the tour of buildings begins."
+      "doc": "The world view is up: the dynasty slot is switched to kind 5 (computer dynasty) and the tour of buildings begins."
     },
     {
       "from": "s1",
@@ -171,12 +171,12 @@
         "he_FreeAction"
       ],
       "src": "he_RunEvent0x85.c:68",
-      "doc": "The tour ends: the dynasty slot is switched to type 6 and the record is released."
+      "doc": "The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released."
     }
   ],
   "notes": [
     "GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.",
-    "The purpose (a self-running tour, for example a demo mode) is inferred from the calls; the code gives no name. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:316 and cut_birth_death_events.c:149.",
+    "The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:316 and cut_birth_death_events.c:149.",
     "Externally written -1 or -2 also free the record (he_RunEvent0x85.c:69); no writer was found in this slice.",
     "he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85.c:10)."
   ]

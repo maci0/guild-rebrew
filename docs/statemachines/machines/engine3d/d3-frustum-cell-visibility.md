@@ -12,7 +12,7 @@ Walks the scene quad tree once per frame. The frustum test byte of each cell sel
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene cell tree frustum walk](../../svg/engine3d/d3-frustum-cell-visibility.svg)
 
@@ -57,8 +57,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_cell` | input | bool | 1 |  | Cell pointer is not null. |
-| `bit6` | input | bool | 0 |  | Bit 6 of the d3_TestBoxAgainstFrustum result. |
-| `low_bits` | input | int | 0 | 0..63 | Low six bits of the result. |
+| `bit6` | input | bool | 0 |  | Mask 0x40 of the d3_TestBoxAgainstFrustum result byte. |
+| `low_bits` | input | int | 0 | 0..63 | The result byte masked with 0x3f. |
 | `stamped` | output | int | 0 |  | Cells whose objects were stamped. |
 
 ## Sources

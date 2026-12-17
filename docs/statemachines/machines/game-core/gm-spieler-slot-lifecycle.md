@@ -12,7 +12,7 @@ Life of one of the 0x300 character slots of 0x21c bytes. Spieler here means ever
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 14 | `slot id word (+0) and role byte (+2)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Spieler (character) slot lifecycle](../../svg/game-core/gm-spieler-slot-lifecycle.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 5 | Alive | kill | `mode != 0` | Free | The person is deleted outright. Every other slot forgets it as parent, spouse or child. | `alive = 0`<br>`count--` | `gm_FreeObjectListRecursive` | `spiel.c:3971` |
 | 6 | Dead, data kept | kill | `mode != 0` | Free | A dead person's record is finally erased. | `count--` |  | `spiel.c:3971` |
 | 7 | Dead, data kept | kill |  | Dead, data kept | Killing a dead person again with mode 0 only drops belongings once more. |  |  | `spiel.c:3970` |
-| 8 | Free | kill |  | Free | Killing an empty slot just rewrites it as empty. The population counter is not touched because the id is already 0xffff. |  |  | `spiel.c:3972` |
+| 8 | Free | kill |  | Free | Killing an empty slot leaves it free by its id 0xffff. Its role byte is not 0xf, so the death step runs and sets it to 0xf; with mode 1 or 2 the slot is then wiped again, with mode 0 it keeps role 0xf. The population counter is not touched because the id is already 0xffff. |  |  | `spiel.c:3972` |
 | 9 | Alive | swap-identity |  | Handing over identity | This slot belongs to the heir. The dying head's record is moved in here with role 9. |  |  | `spiel.c:5353` |
 | 10 | Handing over identity | automatic |  | Dead, data kept | The old head, now in the heir's former slot, is killed with its data kept. | `alive = 0` | `gm_KillSpieler` | `spiel.c:5416` |
 | 11 | Alive | kill-all |  | Free | Opening a world removes everybody and resets the dynasty counters. | `alive = 0`<br>`count = 0` |  | `spiel.c:4155` |
@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - Role byte values seen in this file: 5, 6 and 7 are dynasty members that own a dynasty record (6 is the role the client treats as the local player for production settings, 7 is paired with it in ownership tests), 9 is the temporary role during the identity swap, 0xf is dead, 0x10, 0x15 and 0x16 are creation requests that are rewritten during allocation. Names for the remaining values are not visible here.
-- gm_KillSpieler mode 1 and mode 0 only differ from mode 2 by a formatted log line that is never printed in the shipped code.
+- gm_KillSpieler mode 1 differs from mode 2 only by a formatted log line that is never printed in the shipped code. Mode 0 keeps the record.
 - The clients allocate through gm_AllocClientSpieler (SIZE_MISMATCH). Its GOLDTL bytes show the same slot search, reuse of role 0xf slots and counter handling (0x0050a7f5..0x0050a89c).

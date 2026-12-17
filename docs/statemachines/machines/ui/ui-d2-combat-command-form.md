@@ -70,5 +70,5 @@ stateDiagram-v2
 
 ## Notes
 
-- No caller of d2_ShowCombatCommandForm is in the source; it is probably reached through a function pointer. The unit's 3D object is read through unit+0x184 and then +0x34.
+- d2_ShowCombatCommandForm (0x004cffe0) has no call, jump or data reference in GoldTL; only the closing function d2_DestroyHudForm (0x004d0050) is used, by a tail jump from cut_ClearStatusOverlaySlots (0x004d1960). The form is therefore probably never shown (the maintainer's inference; a computed pointer is not ruled out). The unit's 3D object is read through unit+0x184 and then +0x34.
 - GOLD d2_DestroyHudForm frees the slot held at 0x60cb40 with d2_FreeWindowSlot; no GOLD body of d2_ShowCombatCommandForm is in the source.

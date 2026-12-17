@@ -12,7 +12,7 @@ d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the ha
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 6 | `d3_BinaryChunkDepth` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Binary model chunk dispatcher](../../svg/engine3d/d3-binary-chunk-dispatch.svg)
 

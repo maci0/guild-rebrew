@@ -140,7 +140,7 @@
       "from": "route",
       "to": "idle",
       "guard": "op == 2",
-      "doc": "The entry sets new wind and drop size targets that are reached after the given time. Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c.",
+      "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c.",
       "src": "d3_SetRainEffectOptions.c:67"
     },
     {
@@ -200,6 +200,7 @@
   ],
   "notes": [
     "GOLD.d3_SetRainEffectOptions.c is the same body with an int* first parameter.",
-    "Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead."
+    "Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead.",
+    "Opcode 2 has one caller, d3_UpdateWeatherAndSkyBlend.c:108, which passes the two wind components (-c[hour] * lim * 0.5 and -d[hour] * lim * 0.5) and 1000. So the fields the C file names size_start and size_end (+0x24, +0x28) receive wind values, not a drop size; how the rain update reads them was not checked. Opcodes 0 and 1 are also sent by gm_UpdateWeatherAndSky.c:184 (count transition to 0)."
   ]
 }

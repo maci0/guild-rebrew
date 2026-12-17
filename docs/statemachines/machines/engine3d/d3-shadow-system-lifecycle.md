@@ -12,7 +12,7 @@ Gold only: d3_InitShadowSystem allocates the shadow working buffers and the text
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 2 | `0xfb9218 buffer pointer (Gold)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Shadow system start and stop (Gold)](../../svg/engine3d/d3-shadow-system-lifecycle.svg)
 
@@ -43,14 +43,14 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | d3_InitShadowSystem() | Engine start with the shadow parameters from the settings. |
+| `init` | d3_InitShadowSystem() | Engine start. The only call (Gold 0x0043bfc0, inside the function inventoried as d2_RunCharacterDebugDialog, right after d3_InitFloorTileRenderer) passes minSize from 0x00fe7420 and constants for the rest: maxSize 0x80, cache count 0x40, cache age 0x20, gridSize 0x40, gridParam 0x20; flag comes from register ebx. |
 | `shutdown` | d3_ShutdownShadowSystem() | Engine shutdown (called from d3_Shutdown). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `grid` | input | int | 8 | 0.. | gridSize argument: cells per side of the shadow grid. |
+| `grid` | input | int | 64 | 0.. | gridSize argument: cells per side of the shadow grid. The only caller passes 0x40. |
 | `cells` | output | int | 0 |  | gridSize * gridSize, stored at 0x633dc4. 0 when the system is down. |
 | `has_mesh` | internal | bool | 0 |  | The software shadow mesh object at 0x633df8 exists. |
 

@@ -4,15 +4,15 @@ Generated from [`data/game-rules/card-deck-slot.json`](../../data/game-rules/car
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Tavern games](map-game-rules-games.md) / [Tavern card game session](card-game-session.md)
 
-Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange and round reset.
+Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange, round settlement and table reset.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/card-deck-slot)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 6 | `gm_CardGameSlots[i].count` |
+| fsm | 3 (Component) | 3 | 8 | `gm_CardGameSlots[i].count` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Card deck slot owner](../../svg/game-rules/card-deck-slot.svg)
 
@@ -28,6 +28,8 @@ stateDiagram-v2
     s1 --> s0: reset
     s2 --> s0: reset
     s0 --> s0: reset
+    s1 --> s0: settle
+    s2 --> s0: settle
 ```
 
 ## States
@@ -45,9 +47,11 @@ stateDiagram-v2
 | 0 | 3 In deck | draw | `deck_left > 0` | 0..2 In a hand | The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken. | `holder = seat`<br>`deck_left--`<br>`face_up = 0` |  | `gm_DrawCard.c:37` |
 | 1 | 0..2 In a hand | deal-open |  | 0..2 In a hand | The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see. | `face_up = 1` |  | `gm_DealInitialCards.c:25` |
 | 2 | 0..2 In a hand | replace | `slot_idx < 2` | 4 Discarded | The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat. | `holder = -1` | `gm_DrawCard` | `gm_ReplaceCardSlot.c:25` |
-| 3 | 0..2 In a hand | reset |  | 3 In deck | The round ends or restarts and the card goes back into the deck. | `holder = -1`<br>`deck_left = 24`<br>`face_up = 0` |  | `gm_card_game_settlement.c:65` |
-| 4 | 4 Discarded | reset |  | 3 In deck | The round ends or restarts and the discarded card goes back into the deck. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:52` |
+| 3 | 0..2 In a hand | reset |  | 3 In deck | The table is reset and the card goes back into the deck. | `holder = -1`<br>`deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:52` |
+| 4 | 4 Discarded | reset |  | 3 In deck | The table is reset and the discarded card goes back into the deck. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:52` |
 | 5 | 3 In deck | reset |  | 3 In deck | A reset leaves an undrawn card in the deck and refills the counter. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:45` |
+| 6 | 0..2 In a hand | settle |  | 3 In deck | After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound. | `holder = -1`<br>`face_up = 0` |  | `gm_card_game_settlement.c:65` |
+| 7 | 4 Discarded | settle |  | 3 In deck | After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value. | `face_up = 0` |  | `gm_card_game_settlement.c:65` |
 
 ## Events
 
@@ -56,7 +60,8 @@ stateDiagram-v2
 | `draw` | gm_DrawCard(seat) | This card is the one picked for a seat. |
 | `deal-open` | Third, fourth or fifth card dealt | The deal functions mark the card as face up. |
 | `replace` | gm_ReplaceCardSlot(seat, slotIdx) | A seat throws this card away and draws a new one. |
-| `reset` | Round reset or settlement | gm_ResetCardGameRound or gm_SettleCardGameRound collects all cards. |
+| `reset` | gm_ResetCardGameRound(game) | gm_InitCardGame resets the table: every card goes back to the deck and the deck counter is refilled to 24. |
+| `settle` | gm_SettleCardGameRound() | The round sequencer pays out the pot at step 10 and marks every card as in the deck again, without touching the deck counter. |
 
 ## Variables
 

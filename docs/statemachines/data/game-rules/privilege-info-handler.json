@@ -316,11 +316,12 @@
         "ret = 2"
       ],
       "calls": [
+        "amt_ProcessPrivilegeIncome",
         "io_FormatTextBuffer",
         "d2_ShowPrivilegMessage"
       ],
       "returns": "2",
-      "doc": "The player clicked the privilege: a message box explains what the title or office grants.",
+      "doc": "The player clicked the privilege: a message box explains what the title or office grants. The office income handler first computes the income list with amt_ProcessPrivilegeIncome.",
       "src": "gm_HandleRank8Privilege.c:3"
     },
     {

@@ -212,12 +212,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting.",
-      "src": "evt_StartShopIntroScript.c:19"
+      "src": "evt_StartShopIntroScript.c:105"
     }
   ],
   "notes": [
     "The path format string is %slocations\\%s\\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.",
     "The script's field +0xc94 is set to the owner's scene record; evt_RequestScriptExit later resets that record's script id (+0x28) to -1.",
+    "The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (lines 111-113); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.",
     "In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code."
   ]
 }

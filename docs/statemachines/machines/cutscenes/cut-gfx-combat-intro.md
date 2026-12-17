@@ -12,7 +12,7 @@ Plays the camera flight that opens a fight. It first replaces the music with one
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat intro flight and battle music](../../svg/cutscenes/cut-gfx-combat-intro.svg)
 
@@ -53,13 +53,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Hide overlay | advance |  | Pick music | The overlay is switched off. | `overlay_hidden = 1` |  | `cut_RunGfxCutscene.c:25` |
 | 1 | Pick music | automatic | `!music_enabled` | Weather and light | Music is switched off in the options, so no track is forced. |  |  | `cut_RunGfxCutscene.c:26` |
-| 2 | Pick music | automatic | `roll < 20` | Weather and light | Roll below 20: Krieg. | `track = 1` | `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:28` |
-| 3 | Pick music | automatic | `roll < 40` | Weather and light | Roll 20 to 39: Ruestet Euch. | `track = 2` | `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:31` |
-| 4 | Pick music | automatic | `roll < 60` | Weather and light | Roll 40 to 59: Flucht. | `track = 3` | `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:34` |
-| 5 | Pick music | automatic | `roll < 80` | Weather and light | Roll 60 to 79: Der Seuchenzug. | `track = 4` | `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:37` |
-| 6 | Pick music | automatic |  | Weather and light | Roll 80 to 99: Am kuehlen Grabe. | `track = 5` | `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:40` |
+| 2 | Pick music | automatic | `roll < 20` | Weather and light | Roll below 20: Krieg. | `track = 1` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:28` |
+| 3 | Pick music | automatic | `roll < 40` | Weather and light | Roll 20 to 39: Ruestet Euch. | `track = 2` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:31` |
+| 4 | Pick music | automatic | `roll < 60` | Weather and light | Roll 40 to 59: Flucht. | `track = 3` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:34` |
+| 5 | Pick music | automatic | `roll < 80` | Weather and light | Roll 60 to 79: Der Seuchenzug. | `track = 4` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:37` |
+| 6 | Pick music | automatic |  | Weather and light | Roll 80 to 99: Am kuehlen Grabe. | `track = 5` | `gm_RandomMod` `msx_OverrideMusicTrack` | `cut_RunGfxCutscene.c:40` |
 | 7 | Weather and light | advance | `script_found` | Intro flight | The intro script was loaded and starts. |  | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_LoadGfxScript` `evt_RunScript` | `cut_RunGfxCutscene.c:47` |
-| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` |  | `cut_RunGfxCutscene.c:48` |
+| 8 | Weather and light | advance |  | Overlay back | The script is missing, so the flight is skipped. | `overlay_hidden = 0` | `d3_UpdateWeatherAndSkyBlend` `d3_UpdateDaylightPhase` `evt_LoadGfxScript` | `cut_RunGfxCutscene.c:48` |
 | 9 | Intro flight | advance |  | Overlay back | The flight ended or was cancelled. | `overlay_hidden = 0` | `evt_WaitAndCancelScript` | `cut_RunGfxCutscene.c:50` |
 
 ## Events

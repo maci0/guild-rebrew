@@ -12,7 +12,7 @@ GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Texture mip chain build (GOLD)](../../svg/engine3d/d3-gold-mip-chain-build.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not building | build | `!has_next` | Not building | The surface has no smaller level attached: the chain is complete and the call returns. |  |  | `0x004371d0` |
+| 0 | Not building | build | `!has_next` | Not building | The surface pointer is null (0x004371e3) or GetAttachedSurface finds no smaller level (0x00437200): the chain is complete and the call returns. |  |  | `0x004371d0` |
 | 1 | Not building | build |  | Base level readable | The outermost call locks the base level; nested calls reuse the description of the level their caller holds locked. | `own_lock = !caller_locked` |  | `0x00437258` |
 | 2 | Base level readable | step |  | Next level locked | The attached smaller level is locked. |  |  | `0x004372d4` |
 | 3 | Next level locked | step |  | Level scaled down | The base picture is scaled into the smaller level. |  | `d3_ScaleSurface` | `0x00437304` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_next` | input | bool | 1 |  | GetAttachedSurface (vtable +0x30, caps 0x401000) returned a smaller level. |
+| `has_next` | input | bool | 1 |  | The surface pointer is not null and GetAttachedSurface (vtable +0x30, caps 0x401000) returned a smaller level. |
 | `caller_locked` | input | bool | 0 |  | The caller passed a surface description, so the base level is already locked. |
 | `own_lock` | internal | bool | 0 |  | This call locked the base level itself. |
 

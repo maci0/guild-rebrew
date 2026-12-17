@@ -24,7 +24,7 @@ stateDiagram-v2
     state "Office holder∶ partner groups" as s3
     state "Level 3 or 6∶ adjacent offices" as s4
     state "Level 4 or 7∶ adjacent offices" as s5
-    state "Rival applicants" as s6
+    state "Voters" as s6
     state "Scan all entities" as s7
     state "Difficulty bonus" as s8
     state "Ring seeded" as s9
@@ -61,9 +61,9 @@ stateDiagram-v2
 | No office: low officials |  | normal | A character without office collects the holders of office groups 1, 2 and 3 whose role level is below 3. These are the officials an ordinary citizen can influence. Flag 0x40. |  |
 | Office holder: own group |  | normal | Colleagues in the character's own office group. Flag 0x10. |  |
 | Office holder: partner groups |  | normal | Holders in the related groups derived from the own group: for groups 1..3 the other two of groups 1..3, for group 4 group 5 and for group 5 group 4, otherwise group 0. Flag 1. |  |
-| Level 3 or 6: adjacent offices |  | normal | For role level 3 or 6 the holders of up to two further groups whose level differs by at most 1: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40. |  |
-| Level 4 or 7: adjacent offices |  | normal | For role level 4 or 7 the holders of up to three further groups whose level differs by at most 1. Flag 0x80. |  |
-| Rival applicants |  | normal | If the character applies for an office, the other applicants for it get flag 2 (added to an existing entry or as a new entry). |  |
+| Level 3 or 6: adjacent offices |  | normal | For role level 3 or 6 the holders of the next office level up: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40. |  |
+| Level 4 or 7: adjacent offices |  | normal | For role level 4 or 7 the holders of the next office level down, in up to three further groups. Flag 0x80. |  |
+| Voters |  | normal | If the character applies for an office, the office holders who vote on it (amt_CollectOfficeCandidates: up to 6 holders of the voting office kind from the role template, each passing amt_IsNextOfficeStep) get flag 2, added to an existing entry or as a new entry. |  |
 | Scan all entities |  | normal | All 768 slots are scanned. Player and dynasty characters (kinds 5, 6, 7) get flag 1 when the subject is a dynasty character. Every person whose office byte +0x166 equals the subject's application byte +0x168 gets flag 4: the holder of the wanted office, or, when the subject applies for nothing (0), every person without an office. |  |
 | Difficulty bonus |  | normal | Entries that are human players (kind 6 or 7) get (4 - difficulty) * 5 added to their score, so on low difficulty the AI is friendlier towards players. |  |
 | Ring seeded |  | normal | The target pickers can now go through the people the character has a political reason to deal with. ai_CandidateRingPtr holds the start entry and the step for walking the table. | [Candidate ring start and step](ai-candidate-ring.md) |
@@ -76,21 +76,21 @@ stateDiagram-v2
 | 1 | Table cleared | step | `office == 0` | No office: low officials | The character holds no office. | `phase_flags = 0x40`<br>`count = min(32, found)` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` `gm_CalcEntityFavor` | `0x004a355f` |
 | 2 | Table cleared | step |  | Office holder: own group | The character holds an office; its group and level decide whom it deals with. | `phase_flags = 0x10` | `amt_GetRoleLevel` `amt_GetRoleTemplate` `amt_CollectOfficeSlotsByGroup` | `0x004a3764` |
 | 3 | Office holder: own group | step |  | Office holder: partner groups | After the colleagues come the related groups. | `phase_flags = 1` | `amt_CollectOfficeSlotsByGroup` | `0x004a38c9` |
-| 4 | Office holder: partner groups | step | `cls == 3 \|\| cls == 6` | Level 3 or 6: adjacent offices | Level 3 and 6 offices also watch the offices next to them. | `phase_flags = 0x40` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a39f5` |
-| 5 | Office holder: partner groups | step | `cls == 4 \|\| cls == 7` | Level 4 or 7: adjacent offices | Level 4 and 7 offices watch up to three neighbouring groups. | `phase_flags = 0x80` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a3b9b` |
-| 6 | Office holder: partner groups | step | `applying != 0` | Rival applicants | Other levels add no neighbouring offices. | `phase_flags = 2` |  | `0x004a3e01` |
+| 4 | Office holder: partner groups | step | `cls == 3 \|\| cls == 6` | Level 3 or 6: adjacent offices | Level 3 and 6 offices also watch the next office level up. | `phase_flags = 0x40` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a39f5` |
+| 5 | Office holder: partner groups | step | `cls == 4 \|\| cls == 7` | Level 4 or 7: adjacent offices | Level 4 and 7 offices watch the next level down in up to three groups. | `phase_flags = 0x80` | `amt_CollectOfficeSlotsByGroup` `amt_GetRoleLevel` | `0x004a3b9b` |
+| 6 | Office holder: partner groups | step | `applying != 0` | Voters | Other levels add no neighbouring offices. | `phase_flags = 2` |  | `0x004a3e01` |
 | 7 | Office holder: partner groups | step | `kind == 5` | Scan all entities | No application is pending but a dynasty character still scans everyone. Because +0x168 is 0, the office test then gives flag 4 to every person without an office. | `phase_flags = 1` |  | `0x004a3ed9` |
 | 8 | Office holder: partner groups | step |  | Difficulty bonus | The character neither applies for an office nor belongs to a dynasty, so its colleagues and the related groups are all the people it deals with. The scores are adjusted next. | `count = min(32, found)` |  | `0x004a3fdb` |
-| 9 | Level 3 or 6: adjacent offices | step | `applying != 0` | Rival applicants | The character also applies for an office. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
+| 9 | Level 3 or 6: adjacent offices | step | `applying != 0` | Voters | The character also applies for an office. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
 | 10 | Level 3 or 6: adjacent offices | step | `kind == 5` | Scan all entities | A dynasty character without application scans everyone, and every person without an office gets flag 4. | `phase_flags = 1` |  | `0x004a3ed9` |
 | 11 | Level 3 or 6: adjacent offices | step |  | Difficulty bonus | The character neither applies for an office nor belongs to a dynasty. The holders of offices next to its own complete the list, and the scores are adjusted next. | `count = min(32, found)` |  | `0x004a3fdb` |
-| 12 | Level 4 or 7: adjacent offices | step | `applying != 0` | Rival applicants | The character also applies for an office. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
+| 12 | Level 4 or 7: adjacent offices | step | `applying != 0` | Voters | The character also applies for an office. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
 | 13 | Level 4 or 7: adjacent offices | step | `kind == 5` | Scan all entities | A dynasty character without application scans everyone, and every person without an office gets flag 4. | `phase_flags = 1` |  | `0x004a3ed9` |
 | 14 | Level 4 or 7: adjacent offices | step |  | Difficulty bonus | The character neither applies for an office nor belongs to a dynasty. The holders of up to three neighbouring groups complete the list, and the scores are adjusted next. | `count = min(32, found)` |  | `0x004a3fdb` |
-| 15 | No office: low officials | step | `applying != 0` | Rival applicants | A citizen who applies for an office adds the rival applicants. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
+| 15 | No office: low officials | step | `applying != 0` | Voters | A citizen who applies for an office adds the voters for that office. | `phase_flags = 2` | `amt_CollectOfficeCandidates` | `0x004a3e01` |
 | 16 | No office: low officials | step | `kind == 5` | Scan all entities | A dynasty character without application still scans everyone, and every person without an office gets flag 4. | `phase_flags = 1` |  | `0x004a3ed9` |
 | 17 | No office: low officials | step |  | Difficulty bonus | An ordinary citizen without application and dynasty can only try to influence the low officials found so far. The scores are adjusted next. |  |  | `0x004a3fdb` |
-| 18 | Rival applicants | step |  | Scan all entities | With an application pending the full scan always runs, to find the current office holder. | `phase_flags = 4` |  | `0x004a3ecf` |
+| 18 | Voters | step |  | Scan all entities | With an application pending the full scan always runs, to find the current office holder. | `phase_flags = 4` |  | `0x004a3ecf` |
 | 19 | Scan all entities | step |  | Difficulty bonus | Rivals from other dynasties, players and the current holder of the wanted office are listed too, so nobody is left to collect. The scores are adjusted next. | `count = min(32, found)` |  | `0x004a3fdb` |
 | 20 | Difficulty bonus | step |  | Ring seeded | The count is published and the ring is seeded. |  | `gm_RandomMod` | `0x004a3ff3` |
 
@@ -112,7 +112,7 @@ stateDiagram-v2
 | `kind` | input | int | 5 | 0..10 | Entity kind byte (+2). 5 is a computer dynasty character. |
 | `found` | input | int | 4 | 0..40 | Total number of persons the collectors find. |
 | `count` | output | int | 0 | 0..32 | gm_EntityCandidateCount after the pass (capped at 32). |
-| `phase_flags` | output | int | 0 | 1 = 0x01 same branch, other group, 2 = 0x02 rival applicant, 4 = 0x04 holder of the wanted office; with no application, every person without an office, 16 = 0x10 colleague in own group, 64 = 0x40 lower or neighbouring office, 128 = 0x80 neighbouring level, flag 0x80 | Flag value the current phase assigns to new entries. |
+| `phase_flags` | output | int | 0 | 1 = 0x01 holder in a neighbouring office group, or any dynasty member (kinds 5 to 7) when the searcher is kind 5, 2 = 0x02 voter for the office the searcher applies for, 4 = 0x04 person whose held office equals the one applied for; with no application, every person without an office, 16 = 0x10 holder in the searcher's own office group, 64 = 0x40 next office level up; for a searcher without office, the low officials, 128 = 0x80 next office level down | Flag value the current phase assigns to new entries. |
 
 ## Sources
 
@@ -134,6 +134,6 @@ Native code differs from the recovered C source here.
 
 - Status SIZE_MISMATCH in all editions (GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60). The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.
 - The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates.c:112-142 except the level test listed in findings.
-- In the applicant block the score of a new rival entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the rival's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the rival pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.
-- The meaning of the flag bits is inferred from which block assigns them. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.
+- In the voter block the score of a new voter entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the voter's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the voter pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.
+- Flag meanings (maintainer's reading of the native code, consistent with the blocks above): 0x10 holder in the own office group; 0x01 holder in the neighbouring groups, or any dynasty member (kinds 5 to 7) when the searcher is kind 5; 0x40 next level up, also used for a searcher without office; 0x80 next level down; 0x02 voter for the office applied for; 0x04 person whose held office equals the one applied for. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.
 - In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table.

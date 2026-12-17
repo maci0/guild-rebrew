@@ -12,7 +12,7 @@ In list mode with tag 6 the iterator walks a tree depth first. It keeps a stack 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `gm_ObjectQueryTraversalDepth` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object query traversal stack](../../svg/game-core/gm-objekt-query-traversal.svg)
 

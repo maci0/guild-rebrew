@@ -12,7 +12,7 @@ Becircen (charm) raises a target's favor toward the actor for 1 to 5 points. NPC
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Becircen action](../../svg/game-rules/becircen-action.svg)
 
@@ -53,9 +53,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | NPC or player | An office holder starts Becircen (charm). |  |  | `gm_HandleBecircen.c:25` |
-| 1 | NPC or player | automatic | `!is_player && (ap < amount \|\| amount < 1 \|\| amount > 5)` | Returned | The AI asked for fewer than 1, more than 5, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleBecircen.c:35` |
-| 2 | NPC or player | automatic | `!is_player && !target_found` | Returned | The person the AI wanted to charm no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleBecircen.c:39` |
-| 3 | NPC or player | automatic | `!is_player` | Returned | The AI person charms the target: the points are spent and the target's favor toward the person rises by the computed amount. Code 0x10 tells the AI caller the action was carried out. | `ap -= amount`<br>`ret = 0x10` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` | `gm_HandleBecircen.c:43` |
+| 1 | NPC or player | automatic | `!is_player && (ap < amount \|\| amount < 1 \|\| amount > 5)` | Returned | The AI asked for fewer than 1, more than 5, or more action points than the person has. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10. | `ret = 0x60` |  | `gm_HandleBecircen.c:35` |
+| 2 | NPC or player | automatic | `!is_player && !target_found` | Returned | The person the AI wanted to charm no longer exists. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10. | `ret = 0x60` |  | `gm_HandleBecircen.c:39` |
+| 3 | NPC or player | automatic | `!is_player` | Returned | The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10. | `ap -= amount`<br>`ret = 0x10` | `gm_CalcBecircenFavor` `cm_RequestModifyHealth` `cm_RequestCopyEntityData` | `gm_HandleBecircen.c:43` |
 | 4 | NPC or player | automatic |  | Target picker open | The human player is shown the list of persons to pick a target. |  | `d2_OpenTargetPicker` | `gm_HandleBecircen.c:62` |
 | 5 | Target picker open | picked |  | Becircen dialog | The player chose a target and the picker calls d2_ShowBecircenDialog for it. gm_HandleBecircen returns 1 when the picker returns nonzero. | `ret = 1` | `d2_ShowBecircenDialog` | `gm_HandleBecircen.c:63` |
 | 6 | Becircen dialog | automatic | `same_gender` | Returned | The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowBecircenDialog.c:116` |
@@ -85,7 +85,7 @@ stateDiagram-v2
 | `target_found` | input | bool | 1 |  | gm_LookupEntityRecordById(request +0x214) is not null: the person to charm exists. |
 | `same_gender` | input | bool | 0 |  | The picked person has the same gender byte (+9) as the local player. Becircen only works on the other gender. |
 | `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, points) is nonzero: the player has enough action points and nothing blocks the action. |
-| `ret` | output | int | 0 |  | Return value. |
+| `ret` | output | int | 0 |  | Return value of gm_HandleBecircen: 0x60 rejected AI request, 0x10 AI action done, 1 or 0 for the player path. gm_HandleBecircenPrivilege discards it. |
 
 ## Sources
 

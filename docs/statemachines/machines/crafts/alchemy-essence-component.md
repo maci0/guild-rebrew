@@ -12,7 +12,7 @@ ahm_ApplyColorComponent stores one of the four essence values of a laboratory. T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemy essence setter](../../svg/crafts/alchemy-essence-component.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No essence command is being applied. |  |
 | switch (component) |  | choice | The component index selects which of the four essence bytes is replaced. |  |
-| Essence stored |  | normal | One essence byte of the laboratory was replaced. Essence 0 shortens research, essence 1 scales the recipe bonus and essence 2 limits the number of recipes and speeds research; the role of essence 3 was not found in the files read. |  |
+| Essence stored |  | normal | One essence byte of the laboratory was replaced. Essence 0 shortens research, essence 1 scales the recipe bonus and essence 2 limits the number of recipes and speeds research, and essence 3 caps what the Domizil skill dialog adds per purchase. All four add to the workshop output score. |  |
 | Unknown component |  | normal | The index is not 0 to 3. Nothing is written and the command is reported as failed. |  |
 
 ## Transitions
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 1 | switch (component) | automatic | `component == 0` | Essence stored | Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half. | `written = 8`<br>`ret = 1` |  | `alchemistry_logic.c:615` |
 | 2 | switch (component) | automatic | `component == 1` | Essence stored | Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress. | `written = 9`<br>`ret = 1` |  | `alchemistry_logic.c:619` |
 | 3 | switch (component) | automatic | `component == 2` | Essence stored | Essence 2 is set. It decides how many of the six recipe slots may be used. | `written = 10`<br>`ret = 1` |  | `alchemistry_logic.c:623` |
-| 4 | switch (component) | automatic | `component == 3` | Essence stored | Essence 3 is set. Its use was not found in the files read. | `written = 11`<br>`ret = 1` |  | `alchemistry_logic.c:627` |
+| 4 | switch (component) | automatic | `component == 3` | Essence stored | Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square. | `written = 11`<br>`ret = 1` |  | `alchemistry_logic.c:627` |
 | 5 | switch (component) | automatic |  | Unknown component | An index outside 0 to 3 is ignored. | `ret = 0` |  | `alchemistry_logic.c:630` |
 
 ## Events
@@ -76,6 +76,6 @@ stateDiagram-v2
 
 ## Notes
 
-- ahm_RequestApplyColorComponent clamps the fraction to 0.0..1.0 before sending.
-- Readers divide the byte by 252 (ahm_GetRecipeQuality, 1/252 = 0.003968254).
+- ahm_RequestApplyColorComponent returns -1 without sending when ahm_CheckFlag fails for the object; otherwise it clamps the fraction to 0.0..1.0 and sends the command.
+- Readers divide the byte by 252 (ahm_GetEssenceValue at 0x004ec8a0, 1/252 = 0.003968254).
 - The code calls these values colour components; the load and score code calls them essences.

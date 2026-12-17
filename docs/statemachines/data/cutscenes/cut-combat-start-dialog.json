@@ -241,7 +241,12 @@
       "from": "open",
       "to": "route",
       "src": "cut_RunCombatStartDialog.c:167",
-      "doc": "A computer aggressor never backs out."
+      "doc": "A computer aggressor never backs out.",
+      "calls": [
+        "d2_LoadForm",
+        "gm_StartFilteredEntitySearch",
+        "cut_GetBuildingCombatType"
+      ]
     },
     {
       "from": "confirm",
@@ -269,8 +274,14 @@
       "to": "ransom",
       "guard": "(flags & 1) && victim_human",
       "calls": [
+        "gm_QueryEntities",
+        "gm_SearchTable67",
+        "gm_GetScaledEntitySkill",
         "d2_DrawPartyStoreItems",
-        "gm_GetSeasonPrice"
+        "gm_FindRecordById",
+        "gm_CalcEntityInventoryStats",
+        "gm_GetSeasonPrice",
+        "d2_SetSlotVisibility"
       ],
       "src": "cut_RunCombatStartDialog.c:167",
       "doc": "A raided human cart owner may try to escape."
@@ -280,7 +291,10 @@
       "to": "ai-victim",
       "guard": "flags & 1",
       "src": "cut_RunCombatStartDialog.c:310",
-      "doc": "A raided computer cart owner decides by dice."
+      "doc": "A raided computer cart owner decides by dice.",
+      "calls": [
+        "gm_RandomMod"
+      ]
     },
     {
       "from": "route",
@@ -334,13 +348,13 @@
     },
     {
       "from": "ransom",
-      "to": "bought-off",
+      "to": "battle",
       "event": "right-click",
       "actions": [
         "answer = 0"
       ],
       "src": "cut_RunCombatStartDialog.c:262",
-      "doc": "The page is closed by right click. The return value is 0 but cut_CombatResolved stays clear."
+      "doc": "The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought."
     },
     {
       "from": "ai-victim",
@@ -391,8 +405,11 @@
         "answer = 0"
       ],
       "calls": [
-        "cut_PlunderBuildingCarts",
-        "d2_ShowMessageBox"
+        "gm_RandomMod",
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
+        "d2_ShowMessageBox",
+        "cut_PlunderBuildingCarts"
       ],
       "src": "cut_RunCombatStartDialog.c:283",
       "doc": "The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 \"The escape is successful!\"."
@@ -405,6 +422,8 @@
         "plundered = victim_human ? 0 : -1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatStartDialog.c:298",
@@ -414,7 +433,7 @@
   "notes": [
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
     "The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
-    "After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round. The state name bought_off is kept only for the return value.",
+    "After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round; the model sends this path to the battle state.",
     "The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.",
     "Texts 0x112e to 0x1143 were read from the game's text data (Text_K_Kampf, keys _K_B1_EVENT_* for the aggressor and _K_B2A_* for the victim). The victim's choices are worded as leaving goods behind to escape, not as a ransom; 0x1131 and 0x113e name the escort training from 0x1128..0x112c (very poorly .. excellently).",
     "GOLD uses button action 0 for accept, GOLDTL and GOLDDETL use 2."

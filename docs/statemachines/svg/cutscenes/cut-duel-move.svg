@@ -82,8 +82,8 @@
 <g class="fa-edge" data-i="9">
 <path class="fa-line" d="M1185.0,184.0 C1207.0,155.0 1218.0,155.0 1242.8,155.0 C1267.7,155.0 1306.3,155.0 1345.0,155.0 C1383.7,155.0 1422.3,155.0 1450.7,155.0 C1479.0,155.0 1497.0,155.0 1533.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1185.0,184.0 C1207.0,155.0 1218.0,155.0 1242.8,155.0 C1267.7,155.0 1306.3,155.0 1345.0,155.0 C1383.7,155.0 1422.3,155.0 1450.7,155.0 C1479.0,155.0 1497.0,155.0 1533.0,198.0"/>
 <rect class="fa-lbg" x="1229.0" y="137.0" width="232" height="34" rx="4"/>
-<text class="fa-gd" x="1345.0" y="151.0" text-anchor="middle">[success &amp;&amp; downs]</text>
-<text class="fa-ac" x="1345.0" y="165.0" text-anchor="middle">/ damage = opp_dodges ? 5 + rol… …</text>
+<text class="fa-gd" x="1345.0" y="151.0" text-anchor="middle">[downs]</text>
+<text class="fa-ac" x="1345.0" y="165.0" text-anchor="middle">/ damage = success ? (opp_dodge… …</text>
 </g>
 <g class="fa-edge" data-i="10">
 <path class="fa-line" d="M1185.0,195.0 C1207.0,204.0 1218.0,204.0 1245.8,204.0 C1273.7,204.0 1318.3,204.0 1374.2,204.0 C1430.0,204.0 1497.0,204.0 1533.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1185.0,195.0 C1207.0,204.0 1218.0,204.0 1245.8,204.0 C1273.7,204.0 1318.3,204.0 1374.2,204.0 C1430.0,204.0 1497.0,204.0 1533.0,204.0"/>

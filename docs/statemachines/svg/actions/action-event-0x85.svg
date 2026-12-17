@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 756" width="511" height="756" role="img" aria-labelledby="t d" data-machine="action-event-0x85" data-body="0 74 511 682">
-<title id="t">Event 0x85: automatic building tour</title><desc id="d">Runs while the global he_Event0x85Enabled is nonzero. It waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.</desc>
+<title id="t">Event 0x85: automatic building tour</title><desc id="d">A town tour for a demo. Runs while the global he_Event0x85Enabled (0x007747f0) is nonzero; nothing in the shipped game writes that flag, so the action ends at once. When enabled it waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

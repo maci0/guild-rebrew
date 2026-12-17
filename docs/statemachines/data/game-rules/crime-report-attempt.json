@@ -139,7 +139,8 @@
       "event": "deed",
       "calls": [
         "gm_GetLawEntry",
-        "gm_LookupEntityRecordById"
+        "gm_LookupEntityRecordById",
+        "gm_ResolveEntityById"
       ],
       "doc": "A deed is reported to the law.",
       "src": "gm_TryRecordCrime.c:28"
@@ -192,14 +193,21 @@
       "to": "dropped",
       "guard": "unnoticed",
       "doc": "The culprit was not noticed.",
-      "src": "gm_TryRecordCrime.c:84"
+      "src": "gm_TryRecordCrime.c:84",
+      "calls": [
+        "gm_RandomFloat01"
+      ]
     },
     {
       "from": "notice",
       "to": "dropped",
       "guard": "has_22a && coin",
       "doc": "The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten.",
-      "src": "gm_TryRecordCrime.c:88"
+      "src": "gm_TryRecordCrime.c:88",
+      "calls": [
+        "gm_HasActiveSpecialObject",
+        "gm_RandomFloat01"
+      ]
     },
     {
       "from": "notice",

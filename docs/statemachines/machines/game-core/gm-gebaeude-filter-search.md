@@ -12,7 +12,7 @@ One global iterator over the 0x100 building records. gm_StartFilteredEntitySearc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 14 | `gm_FilterCursor, gm_FilterAtStart, gm_FilterSearchCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building filter search iterator](../../svg/game-core/gm-gebaeude-filter-search.svg)
 

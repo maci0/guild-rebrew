@@ -12,7 +12,7 @@ Picks a building for a character to visit. A character with a home building gets
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `gm_HeadIconAllocCursor` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fallback public building cursor](../../svg/game-core/sim-service-building-cursor.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request` | gm_FindFallbackPublicBuilding(entity, &id, &sub) | A character needs a place to go, for example to spend free time. |
+| `request` | gm_FindFallbackPublicBuilding(entity, &id, &sub) | A character needs a place to go. Callers are he_HandleEntlassen (after a dismissal), he_RunWorkerQuitAction, he_UpdateGebAbreissen (building torn down) and he_GetEntityHomeTarget. |
 | `probe` | test one record | The scan looks at one building record. |
 
 ## Variables

@@ -12,7 +12,7 @@ The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEG
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chronicle gain or loss of a person](../../svg/events/history-signed-person-command.svg)
 

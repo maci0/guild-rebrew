@@ -316,6 +316,7 @@
         "i++"
       ],
       "calls": [
+        "d2_SetForm",
         "io_AppendText"
       ],
       "src": "0x004e5332",
@@ -329,6 +330,7 @@
         "i++"
       ],
       "calls": [
+        "d2_SetForm",
         "io_AppendText"
       ],
       "src": "0x004e5332",
@@ -340,7 +342,13 @@
       "event": "decided",
       "guard": "local_takes_part",
       "calls": [
-        "cm_RequestSendCutInfo"
+        "gm_LookupEntityRecordById",
+        "cm_StageRawPacketPayload",
+        "cm_RequestSendCutInfo",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "d2_AppendPendingPlayerNames",
+        "main_RunFrameLoop"
       ],
       "src": "0x004e54e8",
       "doc": "The host has sent the answers of the computer characters. Other machines skip this part."
@@ -358,7 +366,9 @@
       "event": "decided",
       "calls": [
         "cm_StageRawPacketPayload",
-        "cm_RequestSendCutInfo"
+        "cm_RequestSendCutInfo",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
       ],
       "src": "0x004e55bd",
       "doc": "The own answer goes out to all machines."
@@ -398,7 +408,13 @@
       "to": "wait-all",
       "event": "decided",
       "calls": [
-        "cm_RequestSendCutInfo"
+        "gm_LookupEntityRecordById",
+        "d2_AppendPendingPlayerNames",
+        "cm_StageRawPacketPayload",
+        "cm_RequestSendCutInfo",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "main_RunFrameLoop"
       ],
       "src": "0x004e578d",
       "doc": "The own answer goes out to all machines."
@@ -423,10 +439,25 @@
       ],
       "src": "0x004e55ee",
       "doc": "The last answer has arrived and the story goes on."
+    },
+    {
+      "from": "wait-all",
+      "to": "wait-all",
+      "event": "frame",
+      "calls": [
+        "cut_AreAllPlayersDone",
+        "d2_AppendPendingPlayerNames",
+        "d2_ShowStatusBanner",
+        "main_RunFrameLoop"
+      ],
+      "src": "0x004e55f4",
+      "doc": "Answers are still missing: the player sees the waiting banner and the names of those who have not decided yet."
     }
   ],
   "notes": [
     "After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.",
-    "The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story."
+    "The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story.",
+    "A network game whose event type table byte (he_EventCallbacks +0xc) is neither 0 nor 1, or a game with neither mode flag 8 nor 4 in gm_ClientModeFlags, asks nobody and goes straight to the counter increment (0x004e5362, 0x004e562a). cut_InitCutsceneRegistry registers only 0 and 1 (1 for types 3 and 10), so the first case does not occur; the model has no transition for either.",
+    "Types without an AI handler (combat type 3 among them) skip the AI call; the computer participant's slot is still marked done and, in network games, sent."
   ]
 }

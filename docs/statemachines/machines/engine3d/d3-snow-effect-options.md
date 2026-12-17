@@ -12,7 +12,7 @@ d3_SetSnowEffectOptions reads optionCount entries from its variable arguments. E
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Snow effect option list](../../svg/engine3d/d3-snow-effect-options.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | option |  | Opcode | The next change to the snow is read from the option list. |  |  | `d3_SetSnowEffectOptions.c:83` |
 | 1 | Opcode | automatic | `op == 0 \|\| op == 1` | Capacity check | The entry changes the number of flakes. |  |  | `d3_SetSnowEffectOptions.c:85` |
-| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind and flake size targets that are reached after the given time. Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c. |  |  | `d3_SetSnowEffectOptions.c:122` |
+| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c. |  |  | `d3_SetSnowEffectOptions.c:122` |
 | 3 | Opcode | automatic | `op == 3` | Between entries | The entry raises a limit value. It never lowers it. What the limit bounds is unknown. | `limit = max(limit, value * 2500)` |  | `d3_SetSnowEffectOptions.c:130` |
 | 4 | Opcode | automatic |  | Between entries | Unknown opcodes are ignored. Any other opcode consumes no operand. |  |  | `d3_SetSnowEffectOptions.c:135` |
 | 5 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More flakes are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetSnowEffectOptions.c:90` |
@@ -94,3 +94,4 @@ stateDiagram-v2
 - GOLD.d3_SetSnowEffectOptions.c is the same body with an int* first parameter.
 - GOLDDETL is NEAR_MATCHING for this function. GoldTL and Gold are RELOC and were used.
 - The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.
+- Callers: d3_UpdateWeatherAndSkyBlend.c:73 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:173-174 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.

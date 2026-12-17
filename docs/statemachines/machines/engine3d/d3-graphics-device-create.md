@@ -12,7 +12,7 @@ d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 12 | 24 | `d3_Direct3DDevice8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Direct3D device creation with fallbacks](../../svg/engine3d/d3-graphics-device-create.svg)
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | 3 | Read saved display settings | step |  | Display setup dialog | No valid saved settings: the setup dialog is shown. |  | `d3_ShowDisplaySetupDialog` | `0x0041a9c7` |
 | 4 | Display setup dialog | step | `dialog_ok` | Read saved display settings | The dialog wrote new settings; they are read back and the dialog is shown again if they still do not resolve. |  | `d3_LoadSavedDisplayConfig` | `0x0041a9db` |
 | 5 | Display setup dialog | step |  | Choose the display mode | The dialog could not be shown or was refused. Adapter 0 with its first mode is used when no adapter was found. |  |  | `0x0041a9d1` |
-| 6 | Choose the display mode | step | `windowed_cb && !cb_index_ok` | No device | The windowed mode callback found no mode matching the desktop, so creation is given up with result 0. | `ret = 0` |  | `0x0041aa5f` |
+| 6 | Choose the display mode | step | `windowed_cb && !cb_index_ok` | No device | The windowed mode callback returned a negative index or one past the adapter's mode list, so creation is given up with result 0. | `ret = 0` |  | `0x0041aa5f` |
 | 7 | Choose the display mode | step | `caps_ok` | Attempt 0x50 | The card reports hardware lighting with at least 8 lights, so the fastest device type is tried first. Present parameters are filled: back buffers = triple + 1, swap effect 1, depth format from the mode. | `behavior = 0x50` |  | `0x0041abbe` |
 | 8 | Choose the display mode | step |  | Attempt 0x20 | The card lacks the hardware lighting caps, so only software vertex processing is tried. | `behavior = 0x20` |  | `0x0041ac86` |
 | 9 | Attempt 0x50 | attempt | `dev_ok` | Device created | The pure hardware device exists. | `ret = 1` | `d3_RestoreDeviceResources` | `0x0041abc8` |
@@ -121,8 +121,8 @@ stateDiagram-v2
 | `saved_ok` | input | bool | 0 |  | d3_LoadSavedDisplayConfig found the saved adapter GUID and mode in the registry. |
 | `dialog_ok` | input | bool | 1 |  | d3_ShowDisplaySetupDialog returned nonzero. |
 | `windowed_cb` | input | bool | 0 |  | A mode index callback was passed (windowed start). |
-| `cb_index_ok` | input | bool | 1 |  | The callback's index is within the adapter's mode list. |
-| `caps_ok` | input | bool | 1 |  | Adapter record field +0x4cc is at least 8 and bits 8 and 0x10 of +0x4c8 are set. |
+| `cb_index_ok` | input | bool | 1 |  | The callback returned an index that is not negative and below the adapter's mode count (+0x500). |
+| `caps_ok` | input | bool | 1 |  | Adapter record field +0x4cc is at least 8 and field +0x4c8 has both mask 0x8 and mask 0x10 set (0x0041ab75-0x0041ab91). |
 | `triple` | input | bool | 0 |  | triple_buffer argument. |
 | `dev_ok` | input | bool | 1 |  | The current CreateDevice attempt produced a device. |
 | `behavior` | output | int | 0 | 32 = 0x20 software vertex processing, 64 = 0x40 hardware vertex processing, 80 = 0x50 hardware vertex processing, pure device | Behavior flags of the last attempt. |

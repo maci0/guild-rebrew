@@ -12,7 +12,7 @@ d3_RenderSceneCameras draws either one full viewport or the four editor viewport
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Viewport and debug camera dispatch](../../svg/engine3d/d3-render-scene-cameras.svg)
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `quad_view` | input | bool | 0 |  | d3_QuadViewEnabled (0x006b85a0). |
 | `has_node` | input | bool | 0 |  | d3_DebugSelectedNode is not null. |
 | `node_kind` | input | int | 0 | 0 = plain node, 1 = kind 1, 2 = kind 2, 3 = camera, 4 = model, 5 = kind 5, 6 = kind 6, 7 = kind 7, 8 = kind 8 | Node kind at +0x218 of the selected node. |
-| `kind8_bit` | input | bool | 0 |  | Bit 4 of the byte at +0x215 of the node. |
+| `kind8_bit` | input | bool | 0 |  | Mask 4 of the byte at +0x215 of the node (0x004445bc). |
 | `text` | output | int | 0 | 0 = none, 1 = Pos and Ang, 2 = Pos, Radius, Intensity, FallOff, 3 = Pos and Radius, 4 = Pos, Ang, Intensity, 5 = Pos and Intensity | Status line format. |
 
 ## Sources

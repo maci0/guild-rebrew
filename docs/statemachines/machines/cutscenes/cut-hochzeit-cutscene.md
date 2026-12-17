@@ -12,7 +12,7 @@ cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wedding cutscene (KIRCHE_HOCHZEIT)](../../svg/cutscenes/cut-hochzeit-cutscene.svg)
 

@@ -12,7 +12,7 @@ The texture bank is an array of texture slots. Scene loading and graphics option
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Texture bank reload and shutdown](../../svg/engine3d/d3-texture-bank-reload.svg)
 
@@ -24,11 +24,11 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: reload [slots ＞ 0]
     s0 --> s0: reload
+    s2 --> s1: reload [slots ＞ 0]
     s2 --> s2: reload
     s1 --> s1: next [done + 1 ＜ slots]
     s1 --> s0: next
     s0 --> s2: shutdown
-    s2 --> s0: reload [slots ＞ 0]
 ```
 
 ## States
@@ -45,11 +45,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Bank in use | reload | `slots > 0` | Reloading surfaces | There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadSceneTextureSurfaces.c:39` |
 | 1 | Bank in use | reload |  | Bank in use | No texture qualifies for a reload: the call ends at once. | `reset_state = 0` |  | `d3_ReloadSceneTextureSurfaces.c:50` |
-| 2 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `d3_ReloadSceneTextureSurfaces.c:50` |
-| 3 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:43` |
-| 4 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:50` |
-| 5 | Bank in use | shutdown |  | Bank cleared | Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down. | `reset_state = 0` | `d3_ReleaseTexture` | `0x0045c1c8` |
-| 6 | Bank cleared | reload | `slots > 0` | Bank in use | Slots registered again by a scene load. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadSceneTextureSurfaces.c:39` |
+| 2 | Bank cleared | reload | `slots > 0` | Reloading surfaces | Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadSceneTextureSurfaces.c:39` |
+| 3 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `d3_ReloadSceneTextureSurfaces.c:50` |
+| 4 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:43` |
+| 5 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:50` |
+| 6 | Bank in use | shutdown |  | Bank cleared | Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down. | `reset_state = 0` | `d3_ReleaseTexture` | `0x0045c1c8` |
 
 ## Events
 
@@ -86,5 +86,5 @@ stateDiagram-v2
 
 - d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.
 - GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.
-- d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the nine global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
-- The last transition out of empty is listed second for that event on purpose: the simulator takes the first enabled transition, so with slots = 0 the bank stays empty.
+- d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
+- The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty.

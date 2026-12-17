@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 406" width="1160" height="406" role="img" aria-labelledby="t d" data-machine="cannon-shot-solution" data-body="0 74 1160 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1271 406" width="1271" height="406" role="img" aria-labelledby="t d" data-machine="cannon-shot-solution" data-body="0 74 1271 332">
 <title id="t">Cannon shot solution cache</title><desc id="d">gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,10 +25,10 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="1160" height="406" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 13 transitions</text>
+<rect class="fa-bg" width="1271" height="406" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 14 transitions</text>
 <text class="fa-title" x="24" y="53">Cannon shot solution cache</text>
-<line class="fa-rule" x1="24" y1="66" x2="564" y2="66"/><line class="fa-rule" x1="596" y1="66" x2="1136" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="580.0" cy="66.0" r="7"/><circle cx="580.0" cy="66.0" r="2.4"/><line x1="587.0" y1="66.0" x2="590.0" y2="66.0"/><line x1="584.9" y1="70.9" x2="587.1" y2="73.1"/><line x1="580.0" y1="73.0" x2="580.0" y2="76.0"/><line x1="575.1" y1="70.9" x2="572.9" y2="73.1"/><line x1="573.0" y1="66.0" x2="570.0" y2="66.0"/><line x1="575.1" y1="61.1" x2="572.9" y2="58.9"/><line x1="580.0" y1="59.0" x2="580.0" y2="56.0"/><line x1="584.9" y1="61.1" x2="587.1" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="619.5" y2="66"/><line class="fa-rule" x1="651.5" y1="66" x2="1247" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="635.5" cy="66.0" r="7"/><circle cx="635.5" cy="66.0" r="2.4"/><line x1="642.5" y1="66.0" x2="645.5" y2="66.0"/><line x1="640.4" y1="70.9" x2="642.6" y2="73.1"/><line x1="635.5" y1="73.0" x2="635.5" y2="76.0"/><line x1="630.6" y1="70.9" x2="628.4" y2="73.1"/><line x1="628.5" y1="66.0" x2="625.5" y2="66.0"/><line x1="630.6" y1="61.1" x2="628.4" y2="58.9"/><line x1="635.5" y1="59.0" x2="635.5" y2="56.0"/><line x1="640.4" y1="61.1" x2="642.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
 <path class="fa-line" d="M147.0,174.0 C147.0,174.0 164.6,217.0 323.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M147.0,174.0 C147.0,174.0 164.6,217.0 323.0,262.0"/>
@@ -76,38 +76,45 @@
 <text class="fa-gd" x="66.5" y="168.0" text-anchor="middle">[!funds_ok]</text>
 </g>
 <g class="fa-edge" data-i="7">
-<path class="fa-line" d="M493.0,54.0 C1053.0,97.0 1053.0,118.5 1053.0,135.7 C1053.0,152.8 1053.0,165.7 1053.0,181.7 C1053.0,197.8 1053.0,217.0 1053.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,54.0 C1053.0,97.0 1053.0,118.5 1053.0,135.7 C1053.0,152.8 1053.0,165.7 1053.0,181.7 C1053.0,197.8 1053.0,217.0 1053.0,262.0"/>
-<rect class="fa-lbg" x="1022.0" y="147.0" width="61" height="20" rx="4"/>
-<text class="fa-ev" x="1052.5" y="161.0" text-anchor="middle">compute</text>
+<path class="fa-line" d="M493.0,54.0 C856.0,97.0 856.0,118.5 856.0,132.1 C856.0,145.7 856.0,151.3 856.0,157.0 C856.0,162.7 856.0,168.3 856.0,181.9 C856.0,195.5 856.0,217.0 1164.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,54.0 C856.0,97.0 856.0,118.5 856.0,132.1 C856.0,145.7 856.0,151.3 856.0,157.0 C856.0,162.7 856.0,168.3 856.0,181.9 C856.0,195.5 856.0,217.0 1164.0,262.0"/>
+<rect class="fa-lbg" x="825.0" y="147.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="855.5" y="161.0" text-anchor="middle">compute</text>
 </g>
 <g class="fa-edge" data-i="8">
-<path class="fa-line" d="M970.0,281.6 C960.0,281.6 957.0,282.8 957.0,284.0 C957.0,285.2 960.0,286.4 970.0,286.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M970.0,281.6 C960.0,281.6 957.0,282.8 957.0,284.0 C957.0,285.2 960.0,286.4 970.0,286.4"/>
+<path class="fa-line" d="M1081.0,282.0 C1071.0,282.0 1068.0,283.0 1068.0,284.0 C1068.0,285.0 1071.0,286.0 1081.0,286.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,282.0 C1071.0,282.0 1068.0,283.0 1068.0,284.0 C1068.0,285.0 1071.0,286.0 1081.0,286.0"/>
+<rect class="fa-lbg" x="974.0" y="260.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="1019.5" y="274.0" text-anchor="middle">fire</text>
+<text class="fa-gd" x="1019.5" y="288.0" text-anchor="middle">[!ids_match]</text>
+<text class="fa-ac" x="1019.5" y="302.0" text-anchor="middle">/ balls = 0</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1081.0,278.0 C960.0,278.0 957.0,281.0 957.0,284.0 C957.0,287.0 960.0,290.0 1081.0,290.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,278.0 C960.0,278.0 957.0,281.0 957.0,284.0 C957.0,287.0 960.0,290.0 1081.0,290.0"/>
 <rect class="fa-lbg" x="837.0" y="260.0" width="117" height="48" rx="4"/>
 <text class="fa-ev" x="895.5" y="274.0" text-anchor="middle">fire</text>
 <text class="fa-gd" x="895.5" y="288.0" text-anchor="middle">[ammo_kind == 1]</text>
 <text class="fa-ac" x="895.5" y="302.0" text-anchor="middle">/ balls = 1</text>
 </g>
-<g class="fa-edge" data-i="9">
-<path class="fa-line" d="M970.0,276.7 C823.0,276.7 820.0,280.3 820.0,284.0 C820.0,287.7 823.0,291.3 970.0,291.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M970.0,276.7 C823.0,276.7 820.0,280.3 820.0,284.0 C820.0,287.7 823.0,291.3 970.0,291.3"/>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1081.0,274.0 C823.0,274.0 820.0,279.0 820.0,284.0 C820.0,289.0 823.0,294.0 1081.0,294.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,274.0 C823.0,274.0 820.0,279.0 820.0,284.0 C820.0,289.0 823.0,294.0 1081.0,294.0"/>
 <rect class="fa-lbg" x="700.0" y="260.0" width="117" height="48" rx="4"/>
 <text class="fa-ev" x="758.5" y="274.0" text-anchor="middle">fire</text>
 <text class="fa-gd" x="758.5" y="288.0" text-anchor="middle">[ammo_kind == 2]</text>
 <text class="fa-ac" x="758.5" y="302.0" text-anchor="middle">/ balls = 2</text>
 </g>
-<g class="fa-edge" data-i="10">
-<path class="fa-line" d="M970.0,271.8 C686.0,271.8 683.0,277.9 683.0,284.0 C683.0,290.1 686.0,296.2 970.0,296.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M970.0,271.8 C686.0,271.8 683.0,277.9 683.0,284.0 C683.0,290.1 686.0,296.2 970.0,296.2"/>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1081.0,270.0 C686.0,270.0 683.0,277.0 683.0,284.0 C683.0,291.0 686.0,298.0 1081.0,298.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,270.0 C686.0,270.0 683.0,277.0 683.0,284.0 C683.0,291.0 686.0,298.0 1081.0,298.0"/>
 <rect class="fa-lbg" x="563.0" y="260.0" width="117" height="48" rx="4"/>
 <text class="fa-ev" x="621.5" y="274.0" text-anchor="middle">fire</text>
 <text class="fa-gd" x="621.5" y="288.0" text-anchor="middle">[ammo_kind == 3]</text>
 <text class="fa-ac" x="621.5" y="302.0" text-anchor="middle">/ balls = 3</text>
 </g>
-<g class="fa-edge" data-i="11">
-<path class="fa-line" d="M970.0,266.9 C549.0,266.9 546.0,275.4 546.0,284.0 C546.0,292.6 549.0,301.1 970.0,301.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M970.0,266.9 C549.0,266.9 546.0,275.4 546.0,284.0 C546.0,292.6 549.0,301.1 970.0,301.1"/>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M1081.0,266.0 C549.0,266.0 546.0,275.0 546.0,284.0 C546.0,293.0 549.0,302.0 1081.0,302.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,266.0 C549.0,266.0 546.0,275.0 546.0,284.0 C546.0,293.0 549.0,302.0 1081.0,302.0"/>
 <rect class="fa-lbg" x="458.0" y="267.0" width="85" height="34" rx="4"/>
 <text class="fa-ev" x="500.5" y="281.0" text-anchor="middle">fire</text>
 <text class="fa-ac" x="500.5" y="295.0" text-anchor="middle">/ balls = 0</text>
 </g>
-<g class="fa-edge" data-i="12">
+<g class="fa-edge" data-i="13">
 <path class="fa-line" d="M293.0,276.7 C283.0,276.7 280.0,280.3 280.0,284.0 C280.0,287.7 283.0,291.3 293.0,291.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M293.0,276.7 C283.0,276.7 280.0,280.3 280.0,284.0 C280.0,287.7 283.0,291.3 293.0,291.3"/>
 <rect class="fa-lbg" x="192.0" y="267.0" width="85" height="34" rx="4"/>
 <text class="fa-ev" x="234.5" y="281.0" text-anchor="middle">fire</text>
@@ -120,7 +127,7 @@
 <text x="360.5" y="289" text-anchor="middle">No solution</text>
 </g>
 <g class="fa-state" data-id="ready">
-<rect x="970" y="262" width="166" height="44" rx="22"/>
-<text x="1053" y="289" text-anchor="middle">Solution stored</text>
+<rect x="1081" y="262" width="166" height="44" rx="22"/>
+<text x="1164" y="289" text-anchor="middle">Solution stored</text>
 </g>
 </g></svg>

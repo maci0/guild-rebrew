@@ -49,7 +49,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of the byte at +0x212: the object is excluded from relighting."
+      "doc": "Mask 2 of the byte at +0x212: the object is excluded from relighting."
     },
     {
       "name": "light_count",
@@ -79,7 +79,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the byte at +0x210 was set by a finished update."
+      "doc": "Mask 4 of the byte at +0x210 was set by a finished update."
     }
   ],
   "events": [
@@ -104,7 +104,7 @@
     {
       "id": "prepare",
       "label": "LOD and view",
-      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when bit 2 of +0x210 is set, mesh callback +0x1ec when bit 5 is set. Ambient colour written to every vertex."
+      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when mask 4 of +0x210 is set, mesh callback +0x1ec when mask 0x20 is set. Ambient colour written to every vertex."
     },
     {
       "id": "collect",
@@ -195,8 +195,25 @@
         "d3_ApplyMaterialVertexColors",
         "d3_UpdateChildObjectLightCallback"
       ],
-      "doc": "Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
-      "src": "0x0045352c"
+      "doc": "Hardware rendering: the RGB sums are scaled down so the largest channel is at most 255. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
+      "src": "0x0045352c",
+      "guard": "hardware"
+    },
+    {
+      "from": "colours",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "lit = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_ApplyMaterialVertexColors",
+        "d3_UpdateChildObjectLightCallback"
+      ],
+      "doc": "Software rendering: the luminance 0.3 R + 0.59 G + 0.11 B, clamped to 255, is stored instead. Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
+      "src": "0x0045348d",
+      "guard": "!hardware"
     }
   ],
   "notes": [

@@ -125,6 +125,7 @@
         "track = 1"
       ],
       "calls": [
+        "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
       "src": "cut_RunGfxCutscene.c:28",
@@ -138,6 +139,7 @@
         "track = 2"
       ],
       "calls": [
+        "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
       "src": "cut_RunGfxCutscene.c:31",
@@ -151,6 +153,7 @@
         "track = 3"
       ],
       "calls": [
+        "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
       "src": "cut_RunGfxCutscene.c:34",
@@ -164,6 +167,7 @@
         "track = 4"
       ],
       "calls": [
+        "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
       "src": "cut_RunGfxCutscene.c:37",
@@ -176,6 +180,7 @@
         "track = 5"
       ],
       "calls": [
+        "gm_RandomMod",
         "msx_OverrideMusicTrack"
       ],
       "src": "cut_RunGfxCutscene.c:40",
@@ -203,7 +208,12 @@
         "overlay_hidden = 0"
       ],
       "src": "cut_RunGfxCutscene.c:48",
-      "doc": "The script is missing, so the flight is skipped."
+      "doc": "The script is missing, so the flight is skipped.",
+      "calls": [
+        "d3_UpdateWeatherAndSkyBlend",
+        "d3_UpdateDaylightPhase",
+        "evt_LoadGfxScript"
+      ]
     },
     {
       "from": "flight",

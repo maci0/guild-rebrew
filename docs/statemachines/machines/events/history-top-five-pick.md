@@ -12,7 +12,7 @@ Two handlers look for a wealthy person. They go through all 768 people, keep a s
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![One of the five richest](../../svg/events/history-top-five-pick.svg)
 
@@ -86,4 +86,4 @@ stateDiagram-v2
 ## Notes
 
 - The draw always uses five places. With fewer than five candidates an empty place (index 0xffff) can be drawn, which addresses a record far outside the people table. The code has no check for it.
-- hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players. hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.
+- hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players; a missing or out of range digit selects 1 (hst_HandleRndReich.c:93-95). hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39.

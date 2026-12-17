@@ -181,7 +181,10 @@
         "dirty = 0",
         "ret = 1"
       ],
-      "doc": "No layers: only the rebuild and the tick bookkeeping run.",
+      "calls": [
+        "d3_RebuildSkyDomeMesh"
+      ],
+      "doc": "No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run.",
       "src": "d3_UpdateAndRenderSky.c:80"
     },
     {

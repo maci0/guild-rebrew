@@ -4,7 +4,7 @@ Generated from [`data/game-core/gm-market-availability-refresh.json`](../../data
 
 [Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md)
 
-Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when the product is an ingredient of an available one. Missing product objects are then created in the market stalls and the stall counters are refreshed.
+Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when it is one of the four ingredients of a product found that way (one level only, ingredients of ingredients are not marked). Missing product objects are then created in the market stalls and the stall counters are refreshed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-market-availability-refresh)
 
@@ -12,7 +12,7 @@ Recomputes which of the 85 market slots of the active town are available. A slot
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Market availability refresh (gm_ObjectsAvailble)](../../svg/game-core/gm-market-availability-refresh.svg)
 
@@ -89,4 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - Only GOLD and the servers have a row for this function in functions.tsv.
+- In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1297).
 - The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3885).

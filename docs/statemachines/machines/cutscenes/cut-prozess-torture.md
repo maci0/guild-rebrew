@@ -12,7 +12,7 @@ The accuser picks an instrument, the torturer may secretly go easy on the defend
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Torture during a trial (Folter)](../../svg/cutscenes/cut-prozess-torture.svg)
 

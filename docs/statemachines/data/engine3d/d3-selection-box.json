@@ -38,7 +38,7 @@
       "module": "GOLD",
       "va": "0x0052ef10",
       "status": "NEAR_MATCHING",
-      "basis": "source"
+      "basis": "native"
     },
     {
       "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
@@ -111,15 +111,15 @@
       "calls": [
         "gm_GetEntityUiFlags"
       ],
-      "doc": "The free corner follows the clamped cursor. Each of the 32 scene characters gets its box highlight byte (+0x188) set when it is selectable (UI flag 0x800), in the active scene and its projected bounding box centre lies inside the rectangle.",
-      "src": "d3_ResetSelectionBox.c:32"
+      "doc": "The free corner follows the clamped cursor. Each of the 32 scene characters that is active has its box highlight byte (+0x188) cleared, then set again when it is selectable (UI flag mask 0x800), in the active scene, has a mesh and its projected bounding box centre lies inside the rectangle.",
+      "src": "0x0052efed"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "update",
       "doc": "Without a drag the update does nothing.",
-      "src": "d3_ResetSelectionBox.c:32"
+      "src": "0x0052ef1a"
     },
     {
       "from": "*",
@@ -131,7 +131,7 @@
   ],
   "notes": [
     "d3_ClearSelectionBox has GOLDTL and GOLDDETL addresses; GOLD has the identical d3_ResetSelectionBox (d3_ResetSelectionBox.c:8).",
-    "The update and draw functions cited are the GOLD ones in d3_ResetSelectionBox.c. d3_UpdateSelectionBoxHighlights and d3_UpdateControllableBoxHighlights are NEAR_MATCHING; their bodies were read in C only and the per-character test is not natively verified.",
+    "The update and draw functions cited are the GOLD ones in d3_ResetSelectionBox.c. d3_UpdateSelectionBoxHighlights (NEAR_MATCHING) was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights (NEAR_MATCHING) was not checked natively.",
     "The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox.c and sv_UpdateObjectSelection.c read the flag)."
   ]
 }

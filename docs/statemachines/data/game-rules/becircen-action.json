@@ -74,7 +74,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value."
+      "doc": "Return value of gm_HandleBecircen: 0x60 rejected AI request, 0x10 AI action done, 1 or 0 for the player path. gm_HandleBecircenPrivilege discards it."
     }
   ],
   "events": [
@@ -154,7 +154,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen.c:35"
     },
     {
@@ -164,7 +164,7 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "The person the AI wanted to charm no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "doc": "The person the AI wanted to charm no longer exists. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen.c:39"
     },
     {
@@ -180,7 +180,7 @@
         "cm_RequestModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "doc": "The AI person charms the target: the points are spent and the target's favor toward the person rises by the computed amount. Code 0x10 tells the AI caller the action was carried out.",
+      "doc": "The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
       "src": "gm_HandleBecircen.c:43"
     },
     {

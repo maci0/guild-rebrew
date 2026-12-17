@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 6 of the d3_TestBoxAgainstFrustum result."
+      "doc": "Mask 0x40 of the d3_TestBoxAgainstFrustum result byte."
     },
     {
       "name": "low_bits",
@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 63,
-      "doc": "Low six bits of the result."
+      "doc": "The result byte masked with 0x3f."
     },
     {
       "name": "stamped",

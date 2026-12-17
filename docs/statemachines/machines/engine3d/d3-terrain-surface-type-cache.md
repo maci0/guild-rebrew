@@ -12,7 +12,7 @@ The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrai
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d3_CachedTerrainMap` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Terrain surface type cache](../../svg/engine3d/d3-terrain-surface-type-cache.svg)
 

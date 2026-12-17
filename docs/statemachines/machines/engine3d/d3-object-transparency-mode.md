@@ -12,7 +12,7 @@ Whether a scene object draws with its original textures or with per-object color
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `a[0x215] & 0x20 (GOLD: a[0x211] & 0x80)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object transparency mode](../../svg/engine3d/d3-object-transparency-mode.svg)
 
@@ -40,9 +40,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | change | `!valid` | same state | Missing objects or an unloaded mesh are ignored. |  |  | `d3_ChangeObjectTransparency.c:95` |
-| 1 | any state | change | `alpha >= 0xff && !colorKey` | Opaque | Full alpha without a color key restores opacity: the flag is cleared, the style reset to 0xff, and every texture slot (both halves of the table at b+0x31c) gets its original texture back while the clone is released (lines 100-108). GOLD also deduplicates textures across mesh parts and recolors vertices with d3_ApplyMaterialVertexColors (lines 33-57). |  | `d3_DetachAndReleaseTexture` | `d3_ChangeObjectTransparency.c:99` |
-| 2 | Opaque | change |  | Transparent | The first translucent request sets the flag and replaces every texture with a color keyed clone, then stores the style (lines 113-120). |  | `d3_CloneTextureWithColorKey` | `d3_ChangeObjectTransparency.c:112` |
-| 3 | Transparent | change |  | Transparent | Further translucent requests, such as each step of a fade, only store the new style; the clones are kept. |  |  | `d3_ChangeObjectTransparency.c:120` |
+| 1 | any state | change | `alpha >= 0xff && !colorKey` | Opaque | Full alpha without a color key restores opacity: the flag is cleared, the style reset to 0xff, and every texture slot (both halves of the table at b+0x31c) gets its original texture back while the clone is released (lines 100-108). GOLD also deduplicates textures across mesh parts and recolors vertices with d3_ApplyMaterialVertexColors (lines 33-57). |  | `d3_DetachAndReleaseTexture` `d3_ReleaseTexture` `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:99` |
+| 2 | Opaque | change |  | Transparent | The first translucent request sets the flag and replaces every texture with a color keyed clone, then stores the style (lines 113-120). |  | `d3_CloneTextureWithColorKey` `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:112` |
+| 3 | Transparent | change |  | Transparent | Further translucent requests, such as each step of a fade, only store the new style; the clones are kept. |  | `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:120` |
 
 ## Events
 
@@ -71,3 +71,4 @@ stateDiagram-v2
 - The mode test uses the stored style (alpha 0xff and no color key), not the flag bit.
 - A restore request on an object already opaque still runs d3_DetachAndReleaseTexture on each texture; for a texture without a source texture that call returns the texture unchanged.
 - GOLD stores the style at b+0x190 and calls d3_ApplyMaterialVertexColors with 0 on restore and 1 after storing a translucent style (lines 57, 83); TL has no such call.
+- d3_ApplyMaterialVertexColors in calls is GOLD only; d3_ReleaseTexture is called inside d3_DetachAndReleaseTexture for each clone.

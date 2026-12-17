@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 614 714" width="614" height="714" role="img" aria-labelledby="t d" data-machine="action-0x90-building-aura" data-body="0 74 614 640">
-<title id="t">Action 0x90 building aura pulses</title><desc id="d">Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.</desc>
+<title id="t">Action 0x90 fog of horror pulses</title><desc id="d">Runs kind 0x90, the cemetery's &quot;fog of horror&quot;, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). The request carries the target building (+0x58), the radius (+0x5c) and the intensity (+0x60). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="614" height="714" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · actions · 5 states · 10 transitions</text>
-<text class="fa-title" x="24" y="53">Action 0x90 building aura pulses</text>
+<text class="fa-title" x="24" y="53">Action 0x90 fog of horror pulses</text>
 <line class="fa-rule" x1="24" y1="66" x2="291" y2="66"/><line class="fa-rule" x1="323" y1="66" x2="590" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="307.0" cy="66.0" r="7"/><circle cx="307.0" cy="66.0" r="2.4"/><line x1="314.0" y1="66.0" x2="317.0" y2="66.0"/><line x1="311.9" y1="70.9" x2="314.1" y2="73.1"/><line x1="307.0" y1="73.0" x2="307.0" y2="76.0"/><line x1="302.1" y1="70.9" x2="299.9" y2="73.1"/><line x1="300.0" y1="66.0" x2="297.0" y2="66.0"/><line x1="302.1" y1="61.1" x2="299.9" y2="58.9"/><line x1="307.0" y1="59.0" x2="307.0" y2="56.0"/><line x1="311.9" y1="61.1" x2="314.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

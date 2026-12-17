@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Wait for start | `0` | initial | The order exists but the object has not been requested yet. The action waits one minute after creation. |  |
 | 1 Wait for create command | `1` | normal | Command id in +0xc8. |  |
-| 2 Building | `2` | normal | Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4. |  |
+| 2 Building | `2` | normal | Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4 (set at 0x00573b44). Nothing counts the counter up, so the action stays in this state and polls once per minute without end; this looks like a bug of the original. |  |
 | -2 Owner invalid | `-2` | normal | The character who ordered the object no longer exists, so the order is void. Set by he_CancelInvalidBuildingAction; the next dispatch removes the record. |  |
 | Freed |  | final | The building order is over, either with the finished object or without one. he_FreeAction cleared the record. |  |
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeAction` | `he_RunAction0x0c.c:40` |
 | 3 | 1 Wait for create command | tick | `cmd_status == 1` | 2 Building | The object now exists. The action remembers its id and starts checking its build progress once per minute. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunAction0x0c.c:43` |
 | 4 | 1 Wait for create command | tick |  | 1 Wait for create command | The create request is still travelling to the server and back. |  |  | `he_RunAction0x0c.c:37` |
-| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object is shown in the scene and the order ends. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeAction` | `he_RunAction0x0c.c:57` |
+| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeAction` | `he_RunAction0x0c.c:57` |
 | 6 | 2 Building | tick |  | 2 Building | The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass. |  | `gm_AddTime` | `he_RunAction0x0c.c:56` |
 | 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x0c.c:67` |
@@ -86,6 +86,6 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAction0x0c never increments +0xc4. No writer was found by grep in the game sources, so what makes progress_done true is unverified; it may arrive through the 0xa0 byte payload of cm_ExSetHE.
+- he_RunAction0x0c never increments +0xc4: state 2 sets it to 0 at 0x00573b44 and neither the game sources nor the native code (searched by the maintainer) contain a writer that counts it up, so progress_done never becomes true and state 2 never ends. It looks like a bug of the original.
 - State -1 is freed like -2 (line 65) but no writer of -1 for this kind was found; it is left out of the state list.
 - In state 2 the loop at lines 54-62 leaves at once after he_FreeAction (the break exits the do-while), so the freed record is not read again.

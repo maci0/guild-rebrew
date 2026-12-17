@@ -12,7 +12,7 @@ d3_SetHighlightMode visits every scene node with mask 6 and switches r named nod
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Node kind 5 and 6 switch](../../svg/engine3d/d3-object-highlight-mode.svg)
 
@@ -32,8 +32,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Kind 5 | `5` | initial | The r named node is in its kind 5 variant, the one used while the option is off or in editor mode. |  |
-| Kind 6 | `6` | normal | The r named node is in its kind 6 variant, the one used while the graphics option is on. What it looks like compared with kind 5 is unknown. gm_GameTicks is stored at +0x40 when the node enters this kind. |  |
+| Kind 5 | `5` | initial | The r named node is in its kind 5 variant, a steady light, used while the d3_GfxDetails option is off. |  |
+| Kind 6 | `6` | normal | The r named node is in its kind 6 variant, a flickering light: d3_UpdateSceneLightFlickers animates only kind 6 lights (d3_light_flicker.c:85). Used while d3_GfxDetails is on. gm_GameTicks is stored at +0x40 as the flicker start. |  |
 
 ## Transitions
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The function name comes from the reconstruction. The callers pass a graphics option (d3_ApplyGraphicsOptions, d2_RunIntroCutsceneGate), so the two kinds are probably two render variants of the same r object; the code here does not show which.
-- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode.
+- The function name comes from the reconstruction. d3_ApplyGraphicsOptions.c:115-119 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d2_RunIntroCutsceneGate also calls it.
+- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectLightNodes (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectLightNodes.c:18).

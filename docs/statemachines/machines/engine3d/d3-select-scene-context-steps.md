@@ -12,7 +12,7 @@ Phases of one d3_SelectSceneContext call that really switches context. The call 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![d3_SelectSceneContext call phases](../../svg/engine3d/d3-select-scene-context-steps.svg)
 
@@ -99,8 +99,9 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Interior supermap presence](d3-interior-supermap.md): The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch, depending on whether the new context has a floor.
+- [Interior supermap presence](d3-interior-supermap.md): The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch and after every scene load, depending on whether the scene has a floor. Engine shutdown frees it.
 
 ## Notes
 
 - Line numbers refer to the GOLDTL and GOLDDETL body. GOLD d3_SelectSceneContext (0x004478e0, STUB in C) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Build, d3sm_Create, d3_VisitSceneNodes, d3sm_Destroy) and d3_SetFogParameters (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel.c, first test).

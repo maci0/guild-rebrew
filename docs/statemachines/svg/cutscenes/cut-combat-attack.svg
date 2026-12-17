@@ -50,7 +50,7 @@
 <text class="fa-gd" x="869.5" y="161.0" text-anchor="middle">[weapon == 3 &amp;&amp; hit]</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M513.0,68.0 C112.0,104.0 112.0,122.0 112.0,133.8 C112.0,145.7 112.0,151.3 112.0,157.0 C112.0,162.7 112.0,168.3 112.0,176.7 C112.0,185.0 112.0,196.0 177.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M513.0,68.0 C112.0,104.0 112.0,122.0 112.0,133.8 C112.0,145.7 112.0,151.3 112.0,157.0 C112.0,162.7 112.0,168.3 112.0,176.7 C112.0,185.0 112.0,196.0 177.0,218.0"/>
+<path class="fa-line" d="M513.0,68.0 C112.0,104.0 112.0,122.0 112.0,133.8 C112.0,145.7 112.0,151.3 112.0,157.0 C112.0,162.7 112.0,168.3 112.0,176.7 C112.0,185.0 112.0,196.0 146.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M513.0,68.0 C112.0,104.0 112.0,122.0 112.0,133.8 C112.0,145.7 112.0,151.3 112.0,157.0 C112.0,162.7 112.0,168.3 112.0,176.7 C112.0,185.0 112.0,196.0 146.0,218.0"/>
 <rect class="fa-lbg" x="24.0" y="140.0" width="175" height="34" rx="4"/>
 <text class="fa-gd" x="111.5" y="154.0" text-anchor="middle">[weapon == 4 &amp;&amp; in_range]</text>
 <text class="fa-ac" x="111.5" y="168.0" text-anchor="middle">/ order_kept = 0</text>
@@ -81,7 +81,7 @@
 <text class="fa-ac" x="845.5" y="435.0" text-anchor="middle">/ order_kept = 0</text>
 </g>
 <g class="fa-edge" data-i="9">
-<path class="fa-line" d="M177.0,280.0 C273.0,302.0 273.0,313.0 273.0,321.3 C273.0,329.7 273.0,335.3 273.0,341.0 C273.0,346.7 273.0,352.3 273.0,360.7 C273.0,369.0 273.0,380.0 286.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M177.0,280.0 C273.0,302.0 273.0,313.0 273.0,321.3 C273.0,329.7 273.0,335.3 273.0,341.0 C273.0,346.7 273.0,352.3 273.0,360.7 C273.0,369.0 273.0,380.0 286.0,402.0"/>
+<path class="fa-line" d="M146.0,280.0 C273.0,302.0 273.0,313.0 273.0,321.3 C273.0,329.7 273.0,335.3 273.0,341.0 C273.0,346.7 273.0,352.3 273.0,360.7 C273.0,369.0 273.0,380.0 286.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M146.0,280.0 C273.0,302.0 273.0,313.0 273.0,321.3 C273.0,329.7 273.0,335.3 273.0,341.0 C273.0,346.7 273.0,352.3 273.0,360.7 C273.0,369.0 273.0,380.0 286.0,402.0"/>
 <rect class="fa-lbg" x="245.0" y="331.0" width="55" height="20" rx="4"/>
 <text class="fa-ev" x="272.5" y="345.0" text-anchor="middle">impact</text>
 </g>
@@ -109,9 +109,9 @@
 <text class="fa-child" x="870" y="263" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="pot" data-child="cut-combat-thrown-weapon">
-<rect x="98" y="218" width="158" height="62" rx="31"/>
-<text x="177" y="245" text-anchor="middle">Throwing a pot</text>
-<text class="fa-child" x="177" y="263" text-anchor="middle">▸ sub-machine</text>
+<rect x="35" y="218" width="221" height="62" rx="31"/>
+<text x="145.5" y="245" text-anchor="middle">Throwing a pot grenade</text>
+<text class="fa-child" x="145.5" y="263" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state" data-id="recover">
 <rect x="231" y="402" width="166" height="44" rx="22"/>

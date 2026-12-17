@@ -12,7 +12,7 @@ Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 4 | 4 | `g_633432 (fog), g_5f9448 (depth)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Frame start render switches (Gold)](../../svg/engine3d/d3d-begin-scene-flags.svg)
 
@@ -34,9 +34,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No fog, no depth |  | initial | A flat pass such as 2D overlays: nothing fades with distance and draw order decides what is on top. |  |
+| No fog, no depth |  | initial | A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off. |  |
 | Depth only |  | normal | A 3D pass without fog. |  |
-| Fog only |  | normal | Fog without depth testing. The code allows it. Whether any caller uses it is unknown. |  |
+| Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3_RenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_RenderSky.c:81). |  |
 | Fog and depth |  | normal | The normal outdoor 3D pass: far objects fade into the fog colour and the depth buffer sorts the scene. |  |
 
 ## Transitions

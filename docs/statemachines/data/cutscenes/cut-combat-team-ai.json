@@ -5,7 +5,7 @@
   "parent": "cut-combat-cutscene",
   "subsystem": "cutscenes",
   "kind": "fsm",
-  "summary": "Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit.",
+  "summary": "Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit. No code refers to it, so it is probably unused.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c",
@@ -39,7 +39,7 @@
       "init": 3,
       "min": 0,
       "max": 16,
-      "doc": "Living fighters of the own side."
+      "doc": "Fighters of the own side whose status byte +8 is neither 0 (dead) nor 4 (just struck by weapon 0x16e)."
     },
     {
       "name": "foes",
@@ -48,7 +48,7 @@
       "init": 3,
       "min": 0,
       "max": 16,
-      "doc": "Living fighters of the other side."
+      "doc": "Fighters of the other side whose status byte +8 is neither 0 (dead) nor 4 (just struck by weapon 0x16e)."
     },
     {
       "name": "roll_team",
@@ -179,10 +179,12 @@
         "order = 5"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_LookupEntityRecordIn32SlotTable",
         "gm_FindOrCreateEntitySlot"
       ],
       "src": "0x004d80c9",
-      "doc": "At most half as many men as the enemy: the leader usually gives up."
+      "doc": "At most half as many men as the enemy: usually the first fighter on the own list gets the give-up order 5. The slot is changed only on this machine; no update is sent."
     },
     {
       "from": "strength",
@@ -199,6 +201,8 @@
         "order = 2"
       ],
       "calls": [
+        "gm_GetEntityHealthRatio",
+        "gm_RandomMod",
         "cut_FindCombatTarget",
         "cm_SendUpdateCutsceneEntitySlot"
       ],
@@ -211,7 +215,12 @@
       "event": "next",
       "guard": "health >= 20 || roll_man <= 30",
       "src": "0x004d8142",
-      "doc": "There is nobody to attack, so the fighter keeps his old order."
+      "doc": "There is nobody to attack, so the fighter keeps his old order.",
+      "calls": [
+        "gm_GetEntityHealthRatio",
+        "gm_RandomMod",
+        "cut_FindCombatTarget"
+      ]
     },
     {
       "from": "men",
@@ -222,7 +231,11 @@
         "order = 3"
       ],
       "calls": [
+        "gm_GetEntityHealthRatio",
+        "gm_RandomMod",
         "d3_FindNearestEscapeNode",
+        "d3_TransformPoint",
+        "d3sm_3D2SuperMap",
         "cm_SendUpdateCutsceneEntitySlot"
       ],
       "src": "0x004d8169",
@@ -233,7 +246,10 @@
       "to": "men",
       "event": "next",
       "calls": [
+        "gm_GetEntityHealthRatio",
+        "gm_RandomMod",
         "d3_FindNearestEscapeNode",
+        "d3_TransformPoint",
         "d3sm_3D2SuperMap"
       ],
       "src": "0x004d81a9",
@@ -249,7 +265,7 @@
   ],
   "notes": [
     "The escape order is skipped when d3sm_3D2SuperMap succeeds (0x004d81a7, and 0x004d4579 in cut_UpdateCombatTeamOrders). Success is the normal case, so wounded fighters practically never flee through this code. Native code and C agree here.",
-    "No caller of cut_UpdateCombatTeamAI or cut_UpdateCombatTeamOrders exists in the recovered C; native callers were not searched. The battle screen uses cut-combat-team-mode-assignment instead, so this AI may be unused.",
+    "No caller of cut_UpdateCombatTeamAI (0x004d7fa0) or cut_UpdateCombatTeamOrders (0x004d4430) exists: neither the recovered C nor a byte scan of GoldTL finds a call, jump or pointer to them, so this AI is probably unused. The battle screen uses cut-combat-team-mode-assignment instead.",
     "cut_UpdateCombatTeamOrders (0x004d4430) applies the same attack or flee rule directly to the order slots. After the first round it keeps running escape and conquest orders and attacks on living targets (0x004d4458 to 0x004d4482)."
   ]
 }

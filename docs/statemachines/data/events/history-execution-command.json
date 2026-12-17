@@ -155,7 +155,7 @@
         "cm_EnqueueStagedPacket"
       ],
       "returns": "1",
-      "doc": "No computer character holds an office, so the last player in the list takes the official's place.",
+      "doc": "No computer character holds an office, so the last entry of the list takes the official's place: the last player found, or the Protestant judge when no player was added, who then appears only once.",
       "src": "hst_person_token_handlers.c:1082"
     }
   ],

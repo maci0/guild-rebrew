@@ -128,6 +128,18 @@
     },
     {
       "from": "empty",
+      "to": "reloading",
+      "event": "reload",
+      "guard": "slots > 0",
+      "actions": [
+        "done = 0",
+        "total = has_callback ? slots : 0"
+      ],
+      "doc": "Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one.",
+      "src": "d3_ReloadSceneTextureSurfaces.c:39"
+    },
+    {
+      "from": "empty",
       "to": "empty",
       "event": "reload",
       "actions": [
@@ -176,24 +188,12 @@
       ],
       "src": "0x0045c1c8",
       "doc": "Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down."
-    },
-    {
-      "from": "empty",
-      "to": "loaded",
-      "event": "reload",
-      "guard": "slots > 0",
-      "actions": [
-        "done = 0",
-        "total = has_callback ? slots : 0"
-      ],
-      "doc": "Slots registered again by a scene load.",
-      "src": "d3_ReloadSceneTextureSurfaces.c:39"
     }
   ],
   "notes": [
     "d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.",
     "GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.",
-    "d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the nine global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
-    "The last transition out of empty is listed second for that event on purpose: the simulator takes the first enabled transition, so with slots = 0 the bank stays empty."
+    "d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
+    "The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty."
   ]
 }

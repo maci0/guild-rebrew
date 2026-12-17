@@ -12,7 +12,7 @@ Runs one fight between two parties (cart raid, building attack or ambush), regis
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 13 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat cutscene (Kampf) main sequence](../../svg/cutscenes/cut-combat-cutscene.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Validate participants |  | initial, choice | Dead fighters are removed from both team lists and the carts and target building are checked. |  |
 | Rejected |  | final | The fight cannot take place any more; nothing is shown or changed. |  |
-| Auto resolve |  | normal | Without a visible cutscene every living fighter loses 0 to 180 health and the side with the higher strength total plus dice wins. Both sides' gear wears. |  |
+| Auto resolve |  | normal | Without a visible cutscene every living fighter loses 0 to 180 health and the side with the higher strength total plus dice wins. Gear wear is checked for party two's fighters (list +0x80); the second loop tests party one's slots but looks up party two's fighter at the same index, so party one's gear never wears here and party two's can be checked twice. |  |
 | Auto resolved |  | final | Spoils are applied: a winning aggressor takes over and sells the building's assets (building attack) or plunders the carts in full (cart raid). An ambush (flag 4) has no spoils. |  |
 | Load arena |  | normal | The battle scenario, sounds, fighters and carts are loaded. | [Battle arena setup](cut-battle-arena-setup.md) |
 | Intro flight |  | normal | Battle music starts and the camera flies over the arena. | [Combat intro flight and battle music](cut-gfx-combat-intro.md) |
@@ -74,20 +74,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` |  | `cut_RunCombatCutscene.c:145` |
+| 0 | Validate participants | automatic | `!participants_ok` | Rejected | A cart is gone or empty, the building is gone or the aggressor has no fighter left. | `outcome = 1` | `gm_LookupEntityRecordById` `gm_FindRecordById` `gm_CalcEntityInventoryStats` `gm_StartFilteredEntitySearch` | `cut_RunCombatCutscene.c:145` |
 | 1 | Validate participants | automatic | `skip_mode` | Auto resolve | The cutscene is not shown, so the fight is rolled. |  |  | `cut_RunCombatCutscene.c:148` |
 | 2 | Validate participants | automatic |  | Load arena | The fight is shown. The arena timer is set to 200 and the fight is marked active. |  | `cut_SetupBattleArena` `cut_RefreshCombatContextCharacters` | `cut_RunCombatCutscene.c:149` |
-| 3 | Auto resolve | advance |  | Auto resolved | Rolls the winner and hands out the spoils if party one won. | `outcome = 2` | `gm_CalcCombatStrength` `gm_ApplyEntityHealthDelta` `gm_CheckCombatGearWear` `gm_TransferAndSellAssets` `cut_PlunderBuildingCarts` | `cut_RunCombatCutscene.c:229` |
+| 3 | Auto resolve | advance |  | Auto resolved | Rolls the winner and hands out the spoils if party one won. | `outcome = 2` | `gm_LookupEntityRecordById` `gm_CalcCombatStrength` `gm_RandomMod` `gm_ApplyEntityHealthDelta` `gm_CheckCombatGearWear` `gm_StartFilteredEntitySearch` `gm_TransferAndSellAssets` `cut_PlunderBuildingCarts` | `cut_RunCombatCutscene.c:229` |
 | 4 | Load arena | advance |  | Intro flight | Both teams are placed on their start markers and the intro begins. |  | `cut_PlaceCombatTeamAtDummies` `cut_RunGfxCutscene` | `cut_RunCombatCutscene.c:153` |
 | 5 | Intro flight | advance |  | Start dialog | Lighting is set (preset 2 when the night flag is set, else current daylight), the result flags are cleared and the start dialog opens. |  | `d3_BlendSceneLightingPreset` `d3_UpdateDaylightPhase` `cut_RunCombatStartDialog` | `cut_RunCombatCutscene.c:156` |
-| 6 | Start dialog | advance |  | Turn round 1 (handshake) | The random seed saved at entry is restored so all machines roll alike. |  | `cut_SetRandSeed` `cut_RunTurnRound` | `cut_RunCombatCutscene.c:166` |
+| 6 | Start dialog | advance |  | Turn round 1 (handshake) | The random seed saved at entry is restored so all machines roll alike. |  | `cut_SetRandSeed` `cut_RefreshCombatContextCharacters` `cut_RunTurnRound` | `cut_RunCombatCutscene.c:166` |
 | 7 | Turn round 1 (handshake) | advance | `!cancelled && !resolved` | Turn round 2 (battle) | Nobody gave up and the dialog did not end the fight, so the battle round runs. |  | `cut_RunTurnRound` | `cut_RunCombatCutscene.c:170` |
 | 8 | Turn round 1 (handshake) | advance |  | Pick ending | The fight was already ended; the battle round is skipped. |  |  | `cut_RunCombatCutscene.c:170` |
 | 9 | Turn round 2 (battle) | advance |  | Pick ending | The battle is over. |  |  | `cut_RunCombatCutscene.c:173` |
 | 10 | Pick ending | automatic | `!resolved` | End cutscene and outro | A battle was fought to the end. |  | `d2_DestroyElement` `d2_ShowCombatEndCutscene` `cut_RunCombatFlightOutro` | `cut_RunCombatCutscene.c:173` |
-| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The raided carts dropped goods and escaped. Text 0x1144 "The transport has escaped!" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 "The transport is yours!", which says the drivers failed to escape and a fight follows. |  | `d2_ShowMessageBox` | `cut_RunCombatCutscene.c:185` |
+| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The raided carts dropped goods and escaped. Text 0x1144 "The transport has escaped!" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 "The transport is yours!", which says the drivers failed to escape and a fight follows. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `io_FormatTextBuffer` `d2_ShowMessageBox` | `cut_RunCombatCutscene.c:185` |
 | 12 | Pick ending | automatic |  | Clean up | Ended in the dialog with nothing to report. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene.c:204` |
-| 13 | End cutscene and outro | advance |  | Clean up | The ambient battle track is stopped, the outro script cutscenes\kampf\Kampf_outro_flug.esc is played and the scene is torn down. | `outcome = 3` | `msx_StopAmbientTrack` `evt_RunScript` `cut_CleanupCombatScene` | `cut_RunCombatFlightOutro.c:18` |
+| 13 | End cutscene and outro | advance |  | Clean up | The ambient battle track is stopped, the outro script cutscenes\kampf\Kampf_outro_flug.esc is played and the scene is torn down. | `outcome = 3` | `msx_StopAmbientTrack` `evt_LoadGfxScript` `evt_RunScript` `evt_WaitAndCancelScript` `cut_CleanupCombatScene` | `cut_RunCombatFlightOutro.c:18` |
 | 14 | Plunder message | advance |  | Clean up | The message box is closed. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene.c:204` |
 
 ## Events
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `participants_ok` | input | bool | 1 |  | 1 when the target building still exists, party one still has at least one living fighter in its list (+0xc0) and, for a cart raid, every listed cart still exists and carries goods. |
+| `participants_ok` | input | bool | 1 |  | 1 when the target building still exists, party one's list (+0xc0) still holds at least one fighter whose record exists and, for a cart raid, every listed cart still exists and carries goods. |
 | `skip_mode` | input | bool | 0 |  | cut_SkipMode. Set when cutscenes are not shown (the fight does not involve the local view); the fight is then decided by a dice roll without loading the arena. |
 | `flags` | input | int | 1 | 1 = cart raid (Ueberfall on a cart train), 2 = attack on a building, 4 = ambush at the mountain pass, 8 = cart raid happens inside the town | Fight type byte at cutscene +0x7c. Bits are tested one at a time. |
 | `night_flag` | input | bool | 0 |  | Word next to cut_CombatAttackerEntity (edition specific offset). When set the arena uses lighting preset 2 instead of the current daylight. Exact meaning (night fight) is inferred. |
@@ -125,8 +125,8 @@ stateDiagram-v2
 - [Combat gear wear](combat-gear-wear.md): A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, gm_CheckCombatGearWear rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared.
 - [Combat intro flight and battle music](cut-gfx-combat-intro.md): Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.
 - [Combat start dialog and escape offer](cut-combat-start-dialog.md): The form cutscenes\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then leave 10, 50 or 90 percent of the goods behind to escape instead of fighting; a dice roll decides whether the escape works. A computer victim decides by dice.
-- [Give up, attack or flee (turn-based party AI)](cut-combat-team-ai.md): Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit.
-- [Waiting for battle effects](cut-combat-busy-loops.md): Two small waiting loops for a battle. One runs until all movements, bombs and mines have finished. The other runs for a fixed time and can be ended with a right click.
+- [Give up, attack or flee (turn-based party AI)](cut-combat-team-ai.md): Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit. No code refers to it, so it is probably unused.
+- [Waiting for battle effects](cut-combat-busy-loops.md): Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.
 
 ## Notes
 

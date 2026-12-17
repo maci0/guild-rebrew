@@ -12,7 +12,7 @@ Asks one council member for his vote during an Aemtersitzung (office session). H
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 13 | `m[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Vote of one council member](../../svg/cutscenes/cut-office-session-turn.svg)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | In session | ask |  | Entitled to vote? | The vote is called. | `vote = -1` |  | `cut_HandleOfficeSessionStep.c:25` |
-| 1 | Entitled to vote? | automatic | `guest \|\| holds_office == 0 \|\| blocked` | Vote stored | Guests, people without office and blocked people have no vote. |  |  | `cut_HandleOfficeSessionStep.c:29` |
+| 1 | Entitled to vote? | automatic | `guest \|\| holds_office == 0 \|\| blocked` | Vote stored | Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1. |  |  | `cut_HandleOfficeSessionStep.c:29` |
 | 2 | Entitled to vote? | automatic | `request == 1 && parties_exist == 0` | Vote stored | One of the two people concerned is gone. |  |  | `cut_HandleOfficeSessionStep.c:35` |
 | 3 | Entitled to vote? | automatic | `request == 1 && human` | Removal dialog | The player decides about the office holder. |  | `d2_RunCouncilVoteDialog` | `cut_HandleOfficeSessionStep.c:38` |
 | 4 | Entitled to vote? | automatic | `request == 1` | Computer votes on a removal | The computer character decides about the office holder. |  | `ai_CompareOfficeCandidates` | `cut_HandleOfficeSessionEvent.c:47` |
@@ -87,8 +87,8 @@ stateDiagram-v2
 | `request` | input | int | 1 | 1 = remove an office holder (Absetzung), 2 = fill a vacant office (Wahl) | What the council votes on. |
 | `human` | input | bool | 1 |  | The member is a human player. |
 | `guest` | input | bool | 0 |  | The person only attends and has no vote (slot field +0x9c). |
-| `holds_office` | input | bool | 1 |  | The person holds an office. |
-| `blocked` | input | bool | 0 |  | The person is blocked, for example in prison. |
+| `holds_office` | input | bool | 1 |  | The person's record is found (gm_LookupEntityRecordById of slot field +0x10) and he holds an office (byte +0x166 not 0). |
+| `blocked` | input | bool | 0 |  | Byte +0x1b1 of the person is above 0. It is the block counter that cm_ExBlockCharacter adds to (cm_SendBlockCharacter, used for prison sentences); a blocked person does not vote. |
 | `parties_exist` | input | bool | 1 |  | The office holder in question and the one who made the motion both exist. |
 | `may_vote` | input | bool | 1 |  | The own office entitles the person to vote on the vacant one. |
 | `choice` | input | int | 0 | 0..100000 | Vote: 0 yes, 1 no, 2 abstention for a removal; the chosen candidate for an election. |

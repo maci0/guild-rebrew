@@ -5,7 +5,7 @@
   "parent": "privilege-request",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Bit 0x8000 of flags +0x1c8 marks it as used and blocks a second use.",
+  "summary": "An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Mask 0x8000 of flags +0x1c8 marks it as used and blocks a second use.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c",
@@ -37,7 +37,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
+      "doc": "d2_CheckActionBlocker(entity, 2) is nonzero: the player has at least 2 action points (entity +0x194). Otherwise it shows text 0x74 in a message box."
     },
     {
       "name": "result",
@@ -58,7 +58,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x8000 of entity flags +0x1c8: this privilege was already used."
+      "doc": "Mask 0x8000 of entity flags +0x1c8: this privilege was already used."
     },
     {
       "name": "target_found",
@@ -66,6 +66,13 @@
       "type": "bool",
       "init": 1,
       "doc": "NPC: request +0x214 resolves to an entity, the person who loses points."
+    },
+    {
+      "name": "victim_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The victim's kind byte +2 is 6 or 7 (a player character). Only then is message 0x1dda posted to the victim."
     }
   ],
   "events": [
@@ -175,7 +182,10 @@
         "ret = 0x60"
       ],
       "doc": "The chosen victim no longer exists. Code 0x60 sets both failure bits, so the AI caller treats the request as not carried out.",
-      "src": "gm_HandleDrainTargetAP.c:62"
+      "src": "gm_HandleDrainTargetAP.c:62",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "branch",
@@ -187,11 +197,13 @@
         "ret = 0x10"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "The AI person spends 2 points, the victim loses 3 and is told by a message, and the privilege is marked used. Code 0x10 tells the AI caller the action was carried out.",
+      "doc": "The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out.",
       "src": "gm_HandleDrainTargetAP.c:65"
     },
     {
@@ -202,6 +214,7 @@
         "ret = 0x81"
       ],
       "calls": [
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so.",
@@ -211,6 +224,7 @@
       "from": "branch",
       "to": "picker",
       "calls": [
+        "io_FormatTextBuffer",
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is shown the list of persons to choose a victim.",
@@ -231,7 +245,9 @@
       "to": "dialog",
       "event": "picked",
       "calls": [
-        "d2_LoadForm"
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
       ],
       "doc": "A victim is chosen. The player sees a confirmation form.",
       "src": "gm_HandleDrainTargetAP.c:89"
@@ -247,14 +263,29 @@
         "result = 0x81"
       ],
       "calls": [
+        "d2_CheckActionBlocker",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue",
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox",
         "he_PostEntityMessage"
       ],
-      "doc": "The player confirms: 2 points are spent, the victim loses 3 and gets a message, and the privilege is marked used. The game waits for the flag change command before it shows the result box.",
+      "doc": "The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim.",
       "src": "gm_HandleDrainTargetAP.c:99"
+    },
+    {
+      "from": "dialog",
+      "to": "dialog",
+      "event": "ok",
+      "guard": "!blocker_ok",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open.",
+      "src": "gm_HandleDrainTargetAP.c:100"
     },
     {
       "from": "dialog",

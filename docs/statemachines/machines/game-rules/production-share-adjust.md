@@ -12,7 +12,7 @@ gm_AdjustProductionShare sets the percentage of a workshop's capacity given to o
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `HP_PROD_NODE.share_adjust_cursor` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Production share adjust](../../svg/game-rules/production-share-adjust.svg)
 
@@ -86,4 +86,5 @@ stateDiagram-v2
 
 - The loop at lines 49 to 59 has no exit other than delta reaching 0. If no slot can take a point it does not terminate; the checks at line 36 make that unlikely but do not exclude it.
 - Callers are d2_RunProdSettingsDialog.c lines 140 and 217.
+- The product being set is not tested for its own lock flag. A locked product can be changed; its old share was already subtracted from avail, so its request is limited to 100 minus its own old share and the other locked products (lines 30 to 40).
 - The file lists only GoldTL and GoldDETL addresses; functions.tsv also has Gold 0x005a8860.

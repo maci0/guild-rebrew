@@ -12,7 +12,7 @@ Playback of the keyframe path attached to a scene object at object+0x1d0 (record
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `state+0x2d, state+0x34` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object path animation playback](../../svg/engine3d/d3-path-anim-playback.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Moving forward | segment-end | `cur + 1 >= count - 1 && pingpong` | Moving backward | A back-and-forth path reached its last point and the object turns around. Sets bit 0x02 of state+0x2d. Clock = duration of the old record - play bit - 1. | `cur = next`<br>`next = cur > 0 ? cur - 1 : 1` | `d3_StepAnimFrame` | `0x00433534` |
 | 1 | Moving forward | segment-end | `cur < count - 1 && (cur + 1 < count - 1 \|\| !hold)` | Moving forward | The object passed a path point and heads for the next one. d3_ComputeSplineTangents runs first when bit 0x10 of state+0x34 is set, bits 0x11 of state+0x2d are clear and bit 0x04 is set. It then clears bit 0x10 of state+0x34. | `cur++`<br>`next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1` | `d3_ComputeSplineTangents` `d3_StepAnimFrame` | `0x00433568` |
-| 2 | Moving forward | segment-end | `hold` | Finish | A one-shot path reached its last point and ends. The record count is decremented, the cursor moves to the new count and the clock to that record's duration minus 1. | `count--`<br>`cur = count`<br>`next = min(cur + 1, count - 1)` | `d3_StepAnimFrame` | `0x004335c1` |
+| 2 | Moving forward | segment-end | `hold` | Finish | A one-shot path reached its last point and ends. The cursor moves to the last record (count - 1, the record count itself is not changed) and the clock to that record's duration minus 1. | `cur = count - 1`<br>`next = min(cur + 1, count - 1)` | `d3_StepAnimFrame` | `0x004335c1` |
 | 3 | Moving forward | segment-end |  | Moving forward | A looping path reached its last point and the object jumps back to the first. Wrap to record 0. The old record duration is subtracted from the clock. | `cur = 0`<br>`loops = loops > 0 ? loops - 1 : 0`<br>`hold = loops == 1 ? 1 : hold`<br>`next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1` | `d3_StepAnimFrame` | `0x004335e3` |
 | 4 | Moving backward | clock-underflow | `next > 0 && cur - 1 == 0 && hold` | Finish | A one-shot path played backward arrives at its first point and ends there. | `cur = 0`<br>`next = cur > 0 ? cur - 1 : 1` | `d3_StepAnimFrame` | `0x004334a6` |
 | 5 | Moving backward | clock-underflow | `next > 0` | Moving backward | Travelling backward, the object passed a path point and heads for the one before it. Adds record[next].duration to the clock and clears bit 0x10 of state+0x34. | `cur--`<br>`next = cur > 0 ? cur - 1 : 1` | `d3_StepAnimFrame` | `0x004334b3` |

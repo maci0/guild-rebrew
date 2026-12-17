@@ -97,6 +97,13 @@
       "doc": "GOLD: the lit object has a mesh with enough corners and is not excluded by bit 0x40 of its byte +0x96d."
     },
     {
+      "name": "list_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "GOLDTL: d3_LightSortCount is not below d3_MaxLightListCount, the light list of the last object is full or not set up."
+    },
+    {
       "name": "start",
       "role": "internal",
       "type": "int",
@@ -151,6 +158,14 @@
     }
   ],
   "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "frame",
+      "guard": "list_full",
+      "doc": "GOLDTL: d3_UpdateSceneLightFlickers tests the light list count before each light and updates none. Every light keeps its brightness of the last frame. GOLD has no such test.",
+      "src": "d3_light_flicker.c:84"
+    },
     {
       "from": "steady",
       "to": "fading",
