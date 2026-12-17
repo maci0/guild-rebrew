@@ -686153,34 +686153,34 @@ file = "src/Develop/Units/d3/d3_debug_object_input.c"
 symbol = "_d3_HandleDebugObjectInput"
 name = "d3_HandleDebugObjectInput"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:39:52+00:00"
-status = "STUB"
-blocker = "MSVC 6 frame/float-codegen class: faithful body from pdg hint compiles to 1089B vs 1131B, 99/1131 bytes; candidate frame 0x38 vs target 0x54 (target keeps many locals in memory, candidate in registers), FILD/FMUL formulation and two-flag state machine differ."
-blocker_delta = 42
-similarity = 68.86326194398681
+updated_by = "blocker"
+updated_at = "2026-12-17T08:15:44+00:00"
+status = "SIZE_MISMATCH"
+blocker = "MSVC 6 x87 register allocation: 1124/1131 bytes. Native keeps f14 (initial 0.0), (float)w and both clamped scales on the x87 stack (fld 3.0; fcomp st(1); fstp st(0); fld 3.0) and homes (float)ht in r's slot; the candidate spills scale_x to memory and holds the node in esi instead of ebp. Reordering the transform blocks to native order (mega, call, other views, shared tail) reaches 1133 bytes but drops similarity to 68.2; width/height float locals turn the divisions into reciprocal multiplies. The native dead load of d3_QuadViewEnabled before the shift test has no source form yet"
+blocker_delta = 7
+similarity = 74.710743
 
 ["GOLDTL.0x00449630".verification]
-source_hash = "d8e0fe9772ee8e48f3f0b9b6085e39d5611a3897fe8cc02fc64e9273f60026fe"
+source_hash = "d0933bc38be47d5b99d70fe8f3792190e94221b39f69cedf506b9bba5df1a453"
 reference_hash = "3b36b60cee29d5b25a576222a1e0ce91122ebed7e72a76d1d2d6c90d5970df76"
 reference_size = "1131"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
+compiler_hash = "19ebdccf2639e352bab319dd1952a061230bba9807f20fe704541b8829a3ae57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x449630"
 context_hash = ""
 defines = "(none)"
-input_hash = "10652a8cb44b2d16e53ec32fa2423d2262f856641abc6b35d00437dfa7045a89"
-aligned_pairs = 209
+input_hash = "1f8ff639f292db91f021714e0a24cc7c062a5883ae9a02273bd56facd3aba620"
+aligned_pairs = 226
 target_instructions = 301
-candidate_instructions = 306
-hunks = 69
-similarity = 68.86326194398681
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:52:15+00:00"
+candidate_instructions = 304
+hunks = 55
+similarity = 74.710743
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:15:41+00:00"
 
 [["GOLDTL.0x00449630".status_history]]
 old_status = "STUB"
@@ -686192,6 +686192,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-01T13:55:09.796248+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00449630".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:15:41.145141+00:00"
 updated_by = "test"
 ["GOLDTL.0x005d6c50"]
 size = 590
