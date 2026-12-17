@@ -633364,31 +633364,37 @@ kind = "FUNCTION"
 size = 6455
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "io_FormatTextBuffer"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:26:14+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T08:30:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
-status = "STUB"
+status = "SIZE_MISMATCH"
 blocker = "Prologue, saved registers and frame match (chkstk 0x332c, loop index in ebx). Native shares 9 strlen+rep movs copy tails where this build emits 13: the S/s grammar_state 0 copy jumps into the slot98 case tail at 0x51c256, which reloads i from [esp+0x10]; this build inlines it and three others. The S/s 'e > -1' test is laid out with the sprintf(str_s_s) arm first in native. Object 6487 bytes against 6455, 171 hunks."
 blocker_delta = 32
+similarity = 86.178037
 
 ["GOLDTL.0x0051af00".verification]
-source_hash = "d34710a457cf9cb599f9a5a78eedca778d56c84aa22b9faeba82d2b725634006"
+source_hash = "c5d9713946c054d7c9871ecc3f7b81b5bb0cf5c2e0cd7fa7620bf1d3585b2bc5"
 reference_hash = "c6bd6d6ba884065835a337f9a38dbc2f121ae36caf3a92475315fbba33d9a8b4"
 reference_size = "6455"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ee2a7ba71128a7a5f141c89ff77ffafa305188730195a02693d575d0c24e4133"
+headers_hash = "2b7e6702fa11e27b7f593aaa4e74122656f5921a65626f9c2129c46271d224bb"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x51af00"
 context_hash = ""
-defines = "[]"
-input_hash = "50dcfa1251ff5780123004e112bd415a5cb2f22afb36150fe2d94233b1df023c"
-status = "STUB"
+defines = "(none)"
+input_hash = "51e1ab1595453f3a773656904f05f1a9911bfcc138927dfe024bc8b1314e17d8"
+aligned_pairs = 1699
+target_instructions = 1957
+candidate_instructions = 1986
+hunks = 171
+similarity = 86.178037
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-03T07:31:23+00:00"
+measured_at = "2026-12-17T08:30:21+00:00"
 
 [["GOLDTL.0x0051af00".status_history]]
 old_status = "STUB"
@@ -633400,6 +633406,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-03T04:32:04.920086+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0051af00".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:30:21.686369+00:00"
 updated_by = "test"
 ["GOLD.0x00517700"]
 size = 6455
