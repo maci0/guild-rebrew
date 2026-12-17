@@ -39,8 +39,8 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	int flag;
 	float scale;
 
-	i = *a0;
-	rec = g_entity_type_table + i * 0x24d;
+	rec = g_entity_type_table + *a0 * 0x24d;
+	i = 0;
 	cnt = *(unsigned char*) (rec + 0x22);
 	if (cnt > 0) {
 		n = *a1;
