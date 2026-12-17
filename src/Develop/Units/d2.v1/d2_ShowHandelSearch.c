@@ -187,12 +187,12 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 							pkt[0x36] = 1;
 							((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
 								*&((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
-							((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime;
-							((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTimeSliceDword;
 							((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (1 + targetBuilding);
-							*(unsigned short*) (pkt + 0x5a) = ids[j];
-							((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTimeTailWord;
+							((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime;
 							(*((HE_MESSAGE_HEADER*) pkt)).game_time_hour.s32 = gm_GameTimeHour;
+							((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTimeSliceDword;
+							((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTimeTailWord;
+							*(unsigned short*) (pkt + 0x5a) = ids[j];
 							*(int*) (pkt + 0x5c) = *(volatile int*) (a1 + 2);
 							j = 0;
 							p = (int) gm_EntityIdField;

@@ -285,7 +285,7 @@ int d2_RunProductionTradeDialog(char* building)
 						}
 					}
 					if (found) {
-						if (acc < (int*) (d2_ProductionPanels + 0x580)) {
+						if ((int) acc < (int) (d2_ProductionPanels + 0x580)) {
 							panel_count++;
 							*acc = *(unsigned short*) m;
 							acc += 0x16;
