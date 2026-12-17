@@ -12,7 +12,7 @@ Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sensenmann (grim reaper) flight step](../../svg/actions/he-step-sensenmann-move.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | any state | step | `!ready` | Not ready | The reaper model or the target building is not loaded in the 3D scene, so the figure cannot be moved. The caller treats 0 as nothing to do. | `ret = 0` |  | `0x005589b9` |
 | 1 | any state | step | `busy` | Waiting on object | The reaper object is busy (field +0x1d0, meaning unknown, probably a running animation). The flight pauses and the pause is not counted as travel time. | `ret = 1` |  | `0x00558726` |
 | 2 | any state | step | `dist < 45` | Arrived | The figure has reached the target building. The caller then picks the next target or ends the event. | `ret = 2` |  | `0x0055880a` |
-| 3 | any state | step |  | Flying | Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The new position is kept at least 80 units above the terrain; the old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8. | `ret = 1` | `d3sm_3D2SuperMap` `gm_GetGameSpeedSetting` `d3_NormalizeVector` `d3_SetNodePosition` | `0x005589a7` |
+| 3 | any state | step |  | Flying | Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The step aims at a point 80 units above the terrain at the target. When the new point would be lower than the terrain under it plus 80 (0x005588f6 to 0x0055890a), the figure instead climbs by step * 0.978 and its horizontal move is cut to a tenth (constants [0x665ea8] and [0x662a3c] in native code), so it rises over obstacles rather than being held at 80 units. The old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8. | `ret = 1` | `d3sm_3D2SuperMap` `gm_GetGameSpeedSetting` `d3_NormalizeVector` `d3_SetNodePosition` | `0x005589a7` |
 
 ## Events
 

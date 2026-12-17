@@ -10,9 +10,9 @@ Run handler of action kind 0x9e. Each call increments action_state, moves the va
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
+| sequence | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zigeuner event 0x9e: two-step transfer of action points](../../svg/actions/he-update-event09e.svg)
 
@@ -26,6 +26,7 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s3: step [!source_ok]
     s0 --> s1: step
+    s1 --> s3: step [!source_ok]
     s1 --> s3: step
     s2 --> s3: step
     any_state --> s2: cancel
@@ -36,7 +37,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 First transfer pending | `0` | initial | A Zigeuner (gypsy camp) effect links two characters. The first transfer of life from the source to the receiver is due. |  |
+| 0 First transfer pending | `0` | initial | A Zigeuner (gypsy camp) effect links two characters. The first transfer of action points from the source to the receiver is due. |  |
 | 1 Second transfer pending | `1` | normal | The first transfer is done. One more follows a day-length delay later. |  |
 | -1 / -2 End requested | `-1, -2` | normal | End or cancel was requested. The next handler call cleans up and frees the record. |  |
 | Freed |  | final | The effect on the two characters is over. he_FreeAction released the record. |  |
@@ -45,11 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `he_FreeAction` | `he_UpdateEvent09e.c:38` |
-| 1 | 0 First transfer pending | step |  | 1 Second transfer pending | Next call after 24 hours. |  | `gm_ModifyHealth` `gm_AddTime` | `he_UpdateEvent09e.c:52` |
-| 2 | 1 Second transfer pending | step |  | Freed | The source loses life to the receiver a second time and the effect ends. action_state becomes 2. The transfer runs once more if the source still exists. |  | `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e.c:56` |
-| 3 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e.c:32` |
-| 4 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent09e.c:31` |
+| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e.c:38` |
+| 1 | 0 First transfer pending | step |  | 1 Second transfer pending | The victim loses all its current action points and the caster, if still there, gains half of them (at least 2); nothing moves when the victim has none. The due time is pushed 24 hours further. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `gm_AddTime` | `he_UpdateEvent09e.c:52` |
+| 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e.c:38` |
+| 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e.c:56` |
+| 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e.c:32` |
+| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent09e.c:31` |
 
 ## Events
 

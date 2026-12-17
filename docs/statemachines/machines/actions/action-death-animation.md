@@ -12,7 +12,7 @@ Plays the death of a player character (he_AllocDiePlayer / he_RunDeathAnimation)
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 16 | `((HE_ACTION_RECORD*) u)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player character death animation, action 0x71](../../svg/actions/action-death-animation.svg)
 

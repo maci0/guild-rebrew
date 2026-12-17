@@ -130,7 +130,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A newly connected player wants to join the lobby.",
-      "src": "lobbycommands.c:124"
+      "src": "lobbycommands.c:122"
     },
     {
       "from": "validate",
@@ -140,7 +140,7 @@
         "reply = 2"
       ],
       "doc": "The game is already running. Nobody can join a running game through the lobby.",
-      "src": "lobbycommands.c:126"
+      "src": "lobbycommands.c:124"
     },
     {
       "from": "validate",
@@ -150,7 +150,7 @@
         "reply = 2"
       ],
       "doc": "This connection has joined before. A second join is refused.",
-      "src": "lobbycommands.c:131"
+      "src": "lobbycommands.c:129"
     },
     {
       "from": "validate",
@@ -163,20 +163,20 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby has no free seat. The server logs 'Game is full' and drops the connection.",
-      "src": "lobbycommands.c:147"
+      "src": "lobbycommands.c:145"
     },
     {
       "from": "validate",
       "to": "slot",
       "doc": "The newcomer may join. Its slot index is checked next.",
-      "src": "lobbycommands.c:157"
+      "src": "lobbycommands.c:155"
     },
     {
       "from": "slot",
       "to": "reassigned",
       "guard": "slot_taken",
-      "doc": "Somebody already has this colour slot. The server searches slots 0 to 7 for a free one (lobbycommands.c:157-235).",
-      "src": "lobbycommands.c:165"
+      "doc": "Somebody already has this colour slot. The server searches slots 0 to 7 for a free one (lobbycommands.c:155-233).",
+      "src": "lobbycommands.c:163"
     },
     {
       "from": "slot",
@@ -188,7 +188,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free. The record is stored as sent.",
-      "src": "lobbycommands.c:239"
+      "src": "lobbycommands.c:237"
     },
     {
       "from": "reassigned",
@@ -201,34 +201,34 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record is stored with the new slot index and announced.",
-      "src": "lobbycommands.c:239"
+      "src": "lobbycommands.c:237"
     },
     {
       "from": "joined",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:255"
+      "src": "lobbycommands.c:253"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:128"
+      "src": "lobbycommands.c:126"
     },
     {
       "from": "full",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:154"
+      "src": "lobbycommands.c:152"
     }
   ],
   "notes": [
     "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
-    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:160 in SERVERDE, :201 in SERVER), so a new player always starts as not ready.",
-    "The free slot search is written out as eight separate loops over all connections (lobbycommands.c:157-235). The case that no slot is free cannot occur while joined_count < 8.",
+    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:158 in SERVERDE, :201 in SERVER), so a new player always starts as not ready.",
+    "The free slot search is written out as eight separate loops over all connections (lobbycommands.c:155-233). The case that no slot is free cannot occur while joined_count < 8.",
     "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
   ]
 }

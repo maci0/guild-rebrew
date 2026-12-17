@@ -12,7 +12,7 @@ Moves one transporter (cart or carrier) from an origin Gebaeude (building) to a 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 21 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Transport action (kind 0x0f)](../../svg/actions/he-run-transport.svg)
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 | 1 | any state | abort |  | -2 Interrupted | The transport is interrupted from outside while it is under way. |  |  | `he_RunTransport.c:301` |
 | 2 | 1 Travel | enter-s2 |  | 2 Arrival message | Not reachable in the game: no code sets a transport record to state 2. Kept so the case 2 body can be simulated. |  |  | `he_RunTransport.c:234` |
 | 3 | any state | step | `(!authority \|\| cmd_done) && !transport_found` | Freed | The cart or carrier no longer exists, so the transport order is dropped silently. Transporter record missing: free without the -1 cleanup. | `result = 2` | `gm_FindRecordById` `he_FreeAction` | `0x0055eade` |
-| 4 | any state | step | `(!authority \|\| cmd_done) && !refs_ok` | Freed | The origin, the destination or one of the two special transit buildings is gone, so the transport is ended and cleaned up. A referenced Gebaeude is missing: action_state is set to -1 and the -1 case runs in the same call. | `result = 1` | `gm_QueryEntities` `gm_ChangeObjektZustand` `d2_CloseWindow` `he_FreeAction` | `0x0055eac4` |
+| 4 | any state | step | `(!authority \|\| cmd_done) && !refs_ok` | Freed | The origin, the destination or one of the two special transit buildings is gone, so the transport is ended and cleaned up. A referenced Gebaeude is missing: action_state is set to -1 and the -1 case runs in the same call. | `result = 1` | `gm_QueryEntities` `gm_RandomMod` `gm_ChangeObjektZustand` `d2_CloseWindow` `he_FreeAction` | `0x0055eac4` |
 | 5 | 0 Start | step | `authority && cmd_done` | 1 Travel | The transport order becomes active one moment after it was created. +0xe8 = -1, due 1 second later, cm_SendSetHE(action_state + 1). | `ticks = 0` | `gm_AddTime` `cm_SendSetHE` | `0x0055eafa` |
 | 6 | 1 Travel | step | `authority && cmd_done && due && move_status == 2` | -1 Cleanup | The command that booked the transporter out of a building was rejected, so the transport is abandoned. The move command at +0xec failed: cm_SendSetHE(-1). |  | `cm_GetCommandStatus` `cm_SendSetHE` | `0x0055eb92` |
 | 7 | 1 Travel | step | `authority && cmd_done && due && move_status == 1` | Travel tick result | One travel tick: the stepper for this kind of transport moves the journey forward and the tick counter goes up. +0xec = -1, call the stepper for type +0xc8, +0xd4++, +0x60 = now, due = now + 5 minutes. | `ticks++` | `he_StepTransportCart` `he_StepTransportCarrier` `he_TransportStadtStadt` `he_StepTransportEntry` `gm_AddTime` | `0x0055eb98` |

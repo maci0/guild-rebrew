@@ -12,7 +12,7 @@ Cursor +0xd8 into the four waypoint ids at +0xb4 of a Streife action. State 3 of
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `((HE_ACTION_RECORD*) rec)->f_d8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Streife waypoint cursor](../../svg/actions/he-update-robbery-action-waypoints.svg)
 

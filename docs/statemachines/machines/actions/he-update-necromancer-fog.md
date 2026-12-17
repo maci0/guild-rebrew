@@ -12,7 +12,7 @@ Action kind 0x91. Keeps the fog gfx script of a Nekromantenturm (necromancer tow
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) rec)->f_b0` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Necromancer fog effect keeper](../../svg/actions/he-update-necromancer-fog.svg)
 
@@ -48,12 +48,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start |  | No fog script | A necromancer tower gets its fog keeper, but no fog is visible yet. action_state = 0. Nothing else is set up. |  |  | `he_StartNecromancerFog.c:5` |
-| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
-| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `evt_LoadGfxScript` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
+| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
+| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
 | 3 | No fog script | step |  | No fog script | The fog script could not be loaded this time. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:60` |
-| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `evt_RequestScriptExit` `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
+| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `d3_SelectSceneContext` `evt_RequestScriptExit` `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
 | 5 | Fog script running | step | `script_alive` | Fog script running | The fog is still drifting over the tower. Nothing to do. |  |  | `he_UpdateNecromancerFog.c:45` |
-| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `evt_LoadGfxScript` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
+| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
 | 7 | Fog script running | step |  | No fog script | The fog script vanished and could not be reloaded. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:60` |
 
 ## Events

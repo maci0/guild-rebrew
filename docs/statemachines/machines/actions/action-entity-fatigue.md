@@ -12,7 +12,7 @@ Checks regularly whether a player character has been in its rank long enough to 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](../../svg/actions/action-entity-fatigue.svg)
 

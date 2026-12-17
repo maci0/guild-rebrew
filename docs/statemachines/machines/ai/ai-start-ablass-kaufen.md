@@ -12,7 +12,7 @@ Pick callback of computer player method 0x26: buy an indulgence (Ablass) at a ch
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x26 Ablass Kaufen (pick)](../../svg/ai/ai-start-ablass-kaufen.svg)
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `severity` | input | int | 20 |  | gm_SumStraftatSeverity(entity id). |
 | `crimes` | input | int | 2 |  | gm_CountStraftatenForEntity(entity id). |
 | `rnd8` | input | int | 0 | 0..7 | gm_RandomMod(8). |
-| `churches` | input | int | 1 | 0.. | Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a (at most 8 are kept). |
+| `churches` | input | int | 1 | 0.. | Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a. They are stored in an 8 entry stack array with no bound check (ai_StartAblassKaufen.c:47), so a ninth eligible church writes past it. |
 | `x194` | input | int | 0 |  | Action points of the actor (field +0x194). Below 4 selects the money path. |
 | `amount` | input | int | 3200 |  | Money path: clamp(severity * (200 - favor) * 0.01 * wealth * 0.005 * 0.01, 3200, 320000), halved when special object 0x2c6 is active. |
 | `funds` | input | int | 20000 |  | gm_GetSeasonTreasury(entity, active town). |

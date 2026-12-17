@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-unkendunk.json`](../../data/actions/he-run-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside another building back to that building's entrance. The action repeats every 30 minutes until the end time at +0xb0 has passed.
+While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside a building (slot +0x170 set, which may be the home itself) to the spot sim_StartEntityQueryByType returns for that building. Their current action and event are cleared even when that query returns nothing and no walk starts. The action repeats every 30 minutes until the end time at +0xb0 has passed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-unkendunk)
 
@@ -12,7 +12,7 @@ While active, every tick sends about half of the characters that live in the Geb
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Unkendunk event action (kind 119)](../../svg/actions/he-run-unkendunk.svg)
 

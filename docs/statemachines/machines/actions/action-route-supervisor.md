@@ -12,7 +12,7 @@ Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in s
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) h)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade cart route supervisor (action 0xa6)](../../svg/actions/action-route-supervisor.svg)
 

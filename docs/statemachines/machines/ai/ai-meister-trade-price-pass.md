@@ -12,7 +12,7 @@ Three loops over ai_ProductionGoodsPlans that decide how much of each produced g
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister trade pricing pass](../../svg/ai/ai-meister-trade-price-pass.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | Margin sale loop |  | normal | For each goods plan with (flags & 6) == 0, skipping a plan with bit 8 set and stock (+0x3c) <= 3. If the owner's entity table byte at 0x7f4ca2 is 6, hp_GetProdSellPriceFactor is compared with gm_GetSeasonPrice / eval_ObjektPreis2Credits(id, 100). Otherwise the ratio eval_ObjektPreis2Credits / gm_GetSeasonPrice must be below 1.0 and pass a gm_RandomFloat01 test. On success sell quantity = stock. |  |
 | Need a Notverkauf? |  | choice | The master's budget and the owner's wealth show whether money is short enough for an emergency sale. |  |
 | Notverkauf (emergency sale) loop |  | normal | Starts from acc = min(budget, owner_total). For each goods plan with (flags & 6) == 0 while acc < 0x7d00: price = gm_GetSeasonPrice as integer, n = max(0x7d00 / price, 1), sell quantity = min(n, stock), acc += price * n. |  |
-| Overfull lane dump |  | normal | For each goods plan with (flags & 6) == 0 whose stock is above gm_GetStorageSlotCapacity * 3 / 4: sell quantity = max(stock / 4, 5). |  |
+| Overfull lane dump |  | normal | For each goods plan with (flags & 6) == 0 whose stock is above gm_GetStorageSlotCapacity * 3 / 4: sell quantity = min(max(stock / 4, 5), stock). |  |
 
 ## Transitions
 

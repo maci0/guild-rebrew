@@ -85,7 +85,7 @@
         "occ++",
         "ret = 0"
       ],
-      "src": "command.c:6463",
+      "src": "command.c:6461",
       "doc": "A character moves in and takes the last free place."
     },
     {
@@ -97,7 +97,7 @@
         "occ++",
         "ret = 0"
       ],
-      "src": "command.c:6463",
+      "src": "command.c:6461",
       "doc": "A character moves in and places remain."
     },
     {
@@ -108,7 +108,7 @@
         "ret = 0"
       ],
       "doc": "The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted.",
-      "src": "command.c:6472"
+      "src": "command.c:6470"
     },
     {
       "from": "full",
@@ -119,7 +119,7 @@
         "ret = 1"
       ],
       "doc": "A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'.",
-      "src": "command.c:6461"
+      "src": "command.c:6459"
     },
     {
       "from": "full",
@@ -129,7 +129,7 @@
       "actions": [
         "occ--"
       ],
-      "src": "command.c:6469",
+      "src": "command.c:6467",
       "doc": "A resident moves to another home, which frees a place."
     },
     {
@@ -140,13 +140,13 @@
       "actions": [
         "occ--"
       ],
-      "src": "command.c:6469",
+      "src": "command.c:6467",
       "doc": "A resident moves to another home."
     }
   ],
   "notes": [
-    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6466-6469).",
-    "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6441 and command.c:6466).",
+    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6464-6467).",
+    "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6439 and command.c:6464).",
     "Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice."
   ]
 }

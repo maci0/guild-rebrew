@@ -12,7 +12,7 @@ A repeat counter at +0xac that the driving peer decrements once per dispatch, mo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Countdown action, kind 0x80](../../svg/actions/action-countdown.svg)
 
@@ -48,13 +48,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create | `replica` | 0 Counting | This peer only holds a copy of the countdown and gets the counter from the driving peer. Nothing is done. |  |  | `he_StartCountdownAction.c:9` |
-| 1 | Record allocated | create |  | 0 Counting | The countdown starts and all peers are told. What it counts for is unknown. due time = time at +0x44, pending_command_id = cm_SendSetHE(0). | `broadcasts++` | `cm_SendSetHE` | `he_StartCountdownAction.c:11` |
+| 1 | Record allocated | create |  | 0 Counting | The fallow period of the guild seats starts and all peers are told. due time = time at +0x44, pending_command_id = cm_SendSetHE(0). | `broadcasts++` | `cm_SendSetHE` | `he_StartCountdownAction.c:11` |
 | 2 | 0 Counting | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x80 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 3 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunCountdownAction.c:14` |
 | 4 | 0 Counting | tick | `remaining <= 0` | Record freed | All repeats are used up, so the action ends. |  | `he_FreeAction` | `he_RunCountdownAction.c:14` |
 | 5 | 0 Counting | tick | `replica` | 0 Counting | Replica waits for the driver. |  |  | `he_RunCountdownAction.c:17` |
 | 6 | 0 Counting | tick |  | 0 Counting | One day is counted off and the next follows in 24 hours. due = now + 24 hours, pending_command_id = cm_SendSetHE(0). | `remaining--`<br>`broadcasts++` | `gm_AddTime` `cm_SendSetHE` | `he_RunCountdownAction.c:21` |
-| 7 | 0 Counting | sync | `replica && remaining > 0` | 0 Counting | The broadcast payload carries the driver's decremented counter. | `remaining--` |  | `command.c:5568` |
+| 7 | 0 Counting | sync | `replica && remaining > 0` | 0 Counting | The broadcast payload carries the driver's decremented counter. | `remaining--` |  | `command.c:5567` |
 
 ## Events
 

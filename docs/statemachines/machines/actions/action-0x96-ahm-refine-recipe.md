@@ -12,7 +12,7 @@ Runs kind 0x96, registered as erforschen (research) by he_RegisterAhmHandlers. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x96 alchemist recipe refinement](../../svg/actions/action-0x96-ahm-refine-recipe.svg)
 
@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_AddTime` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmRefineRecipe.c:31` |
-| 1 | Being created | create |  | Freed | The alchemist is missing or there is nothing to gain, so the research order is dropped at once. |  | `he_FreeAction` | `he_StartAhmRefineRecipe.c:43` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmRefineRecipe.c:31` |
+| 1 | Being created | create |  | Freed | The alchemist is missing, the recipe key +0xb0 has no prototype, or the research step is not positive, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `he_FreeAction` | `he_StartAhmRefineRecipe.c:43` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared. The order is abandoned. |  |  | `he_RunAhmRefineRecipe.c:35` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost. |  |  | `he_RunAhmRefineRecipe.c:35` |
 | 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmRefineRecipe.c:76` |
@@ -94,4 +94,4 @@ stateDiagram-v2
 ## Notes
 
 - These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.
-- Unlike 0x95 and 0x97 this handler tests only -2 at line 37, so a record in state -1 is not freed: inside opening hours it falls through lines 45 and 60 and returns without rescheduling.
+- Unlike 0x95 and 0x97 this handler tests only -2 at line 37, so a record in state -1 is not freed: inside opening hours with the lab object free it falls through lines 45 and 60 and returns without rescheduling; otherwise it is rescheduled by 15 minutes (lab busy) or 1 hour (closed).

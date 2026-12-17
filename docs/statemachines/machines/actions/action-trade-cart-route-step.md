@@ -12,7 +12,7 @@ Decides what one routed trade cart does on each supervisor sweep. The cart's rou
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 15 | `rec->transport_route_index (+0x2d), rec->transport_step_progress (+0x32)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade cart route step](../../svg/actions/action-trade-cart-route-step.svg)
 

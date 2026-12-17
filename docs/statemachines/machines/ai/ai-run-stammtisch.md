@@ -12,7 +12,7 @@ Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circl
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Stammtisch (regulars' table)](../../svg/ai/ai-run-stammtisch.svg)
 

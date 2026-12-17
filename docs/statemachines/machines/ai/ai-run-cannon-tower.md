@@ -12,7 +12,7 @@ Executes method 0x42: the character fires its cannon tower at a building.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Kanonenturm (fire cannon tower)](../../svg/ai/ai-run-cannon-tower.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `ai_FireCannonVolley` | `ai_RunCannonTower.c:24` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_ResolveEntityById` `ai_FireCannonVolley` | `ai_RunCannonTower.c:24` |
 | 1 | any state | run |  | Rejected | Tower or target missing, or the tower could not fire. | `ret = 0`<br>returns `0` |  | `ai_RunCannonTower.c:13` |
 
 ## Events

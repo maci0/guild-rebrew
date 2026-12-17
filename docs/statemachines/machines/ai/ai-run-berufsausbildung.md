@@ -12,7 +12,7 @@ Executes method 0x3a: the character sends a family member into vocational traini
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Berufsausbildung (vocational training)](../../svg/ai/ai-run-berufsausbildung.svg)
 

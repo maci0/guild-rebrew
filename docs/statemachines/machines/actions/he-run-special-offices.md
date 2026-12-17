@@ -12,7 +12,7 @@ Runs action kind 0xa2, a permanent record that walks the special office routine 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Special offices daily cycle (Amt = office)](../../svg/actions/he-run-special-offices.svg)
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - The handler has no cancel case and never frees the record.
-- sim_SetSyncParams(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created after 10:00 gets the due time 10:00:00 of the next day and action_state 0; an earlier one keeps the request time.
+- sim_SetSyncParams(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created while the hour is above 10 (11:00 or later) gets the due time 10:00:00 of the next day and action_state 0; one created before 11:00 keeps the request time.

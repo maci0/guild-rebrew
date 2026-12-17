@@ -10,9 +10,9 @@ Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 8 | 28 | `((HE_ACTION_RECORD*) action)->action_state` |
+| fsm | 3 (Component) | 8 | 31 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](../../svg/actions/action-0x6f-geliebte.svg)
 
@@ -53,6 +53,9 @@ stateDiagram-v2
     s2 --> s2: tick
     s2 --> s3: dismiss
     s2 --> s4: use-lover
+    s4 --> s3: dismiss
+    s1 --> s3: dismiss
+    s1 --> s4: use-lover
     any_state --> s5: clear-entity [creator]
     any_state --> any_state: clear-entity
     any_state --> s6: cancel
@@ -101,9 +104,12 @@ stateDiagram-v2
 | 22 | 0 Ongoing | tick |  | 0 Ongoing | Text 0xb4 or 0xb5 by the lover's gender, he_RegisterApEvent books a loss of f_b8 action points, next due in 24 hours. | `days++`<br>`upkeep_days++` | `io_FormatTextBuffer` `he_RegisterApEvent` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x6f.c:102` |
 | 23 | 0 Ongoing | dismiss |  | 1 Dismissed | The player confirmed in the lover dialog that the affair is over. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog.c:114` |
 | 24 | 0 Ongoing | use-lover |  | 3 Lover used today | The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog.c:139` |
-| 25 | any state | clear-entity | `creator` | -1 Finished or cancelled | The owner or the lover dies or his estate passes to an heir, so the affair ends at once: due_time = now and cm_SendSetHE(-1). The lover bit 0x800000 is not cleared and no favor penalty is applied on this path, because state -1 only frees the record. |  | `he_AbortActionIfFlag2` `cm_SendSetHE` | `he_ClearEntityActions.c:37` |
-| 26 | any state | clear-entity |  | same state | Same clearing on a peer that did not create the affair: only due_time is set to now; the end arrives from the creating peer through cm_ExSetHE. |  | `he_AbortActionIfFlag2` | `he_AbortActionIfFlag2.c:11` |
-| 27 | any state | cancel |  | -2 Owner invalid | The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction.c:74` |
+| 25 | 3 Lover used today | dismiss |  | 1 Dismissed | The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog.c:114` |
+| 26 | 2 Starting | dismiss |  | 1 Dismissed | The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command. |  | `cm_SendSetHE` | `d2_RunGeliebteDetailDialog.c:114` |
+| 27 | 2 Starting | use-lover |  | 3 Lover used today | The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog.c:139` |
+| 28 | any state | clear-entity | `creator` | -1 Finished or cancelled | The owner or the lover dies or his estate passes to an heir, so the affair ends at once: due_time = now and cm_SendSetHE(-1). The lover bit 0x800000 is not cleared and no favor penalty is applied on this path, because state -1 only frees the record. |  | `he_AbortActionIfFlag2` `cm_SendSetHE` | `he_ClearEntityActions.c:37` |
+| 29 | any state | clear-entity |  | same state | Same clearing on a peer that did not create the affair: only due_time is set to now; the end arrives from the creating peer through cm_ExSetHE. |  | `he_AbortActionIfFlag2` | `he_AbortActionIfFlag2.c:11` |
+| 30 | any state | cancel |  | -2 Owner invalid | The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 
 ## Events
 

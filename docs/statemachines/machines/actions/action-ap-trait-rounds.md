@@ -12,7 +12,7 @@ Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 5 | `action[0xba]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Studium (university study): day counter (+0xba)](../../svg/actions/action-ap-trait-rounds.svg)
 

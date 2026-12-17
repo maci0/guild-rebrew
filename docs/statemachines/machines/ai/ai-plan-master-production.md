@@ -12,7 +12,7 @@ ai_PlanMasterProduction is the pass for a Meister in a building of category 0x1d
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 25 | `meister->f_1bc, meister->f_1b4 & 0x100` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard Meister production pass](../../svg/ai/ai-plan-master-production.svg)
 
@@ -71,8 +71,8 @@ stateDiagram-v2
 | Try remembered product |  | choice | The plan table is searched for the good stored in f_1bc. |  |
 | Human owner |  | choice | A building whose owner slot has kind 6 lets the owner's production wish go first. |  |
 | Check the owner's wish |  | choice | The wished good must be in the table, fit the store levels and capacity, and be wanted by the town market. |  |
-| Random scan, ingredients in stock |  | choice | The plan rows are visited in a shuffled order, looking for a good that can be produced right now. |  |
-| Random scan, ingredients missing |  | choice | The same shuffled order is tried again, now accepting goods whose ingredients still have to be bought. |  |
+| Random scan, ingredients in stock |  | choice | A shuffled order of all 32 table indices (0 to 0x1f) is made, and its first ai_ProductionGoodsCount entries are visited, looking for a good that can be produced right now. With fewer than 32 rows this visits only a random subset of the current rows and also rows beyond the count, which still hold data of an earlier table build. |  |
+| Random scan, ingredients missing |  | choice | The same shuffled index list is tried again (same subset, possibly stale rows), now accepting goods whose ingredients still have to be bought. |  |
 | Product decided |  | normal | f_1bc holds the product for this pass, or 0 when nothing can be made. |  |
 | Marks checked against stock |  | normal | Flag 8 survives only on rows whose ingredients are all in the store. Special goods that run short carry flag 0x10. |  |
 | Workers and tasks |  | choice | The number of marked rows and of free workers decide whether anything is dispatched. |  |
@@ -125,7 +125,7 @@ stateDiagram-v2
 | `remembered_ok` | input | bool | 1 |  | The remembered good is still in the plan table, its capacity covers one batch and ai_CanProduceGood confirms all ingredients are in stock. |
 | `human_owner` | input | bool | 0 |  | The owner's entity slot has kind 6 and hp_PickWeightedProdItem returns a good. The log texts call this the human player's wish. |
 | `human_pick` | input | int | 0 | 0 = not in table or blocked, 1 = producible, all ingredients in stock, 2 = producible once ingredients arrive | Outcome of checking the owner's wished good. |
-| `scan_result` | input | int | 1 | 0 = nothing producible, 1 = a good with all ingredients in stock, 2 = only goods with missing ingredients | Outcome of the two random order scans over the plan table. |
+| `scan_result` | input | int | 1 | 0 = nothing producible, 1 = a good with all ingredients in stock, 2 = only goods with missing ingredients | Outcome of the two random order scans over the first ai_ProductionGoodsCount entries of a shuffle of all 32 table indices. |
 | `candidate_good` | input | int | 300 | 1..1023 | Goods id of the good that the wish or the scan settles on. |
 | `ingredients_in_store` | input | bool | 1 |  | Every ingredient request of the chosen good holds at least the recipe amount. |
 | `special_short` | input | bool | 0 |  | A request for a special good (class flag 0x400) carries flag 0x10 from ai_PlanGoodIngredients and has a plan row. |
@@ -158,6 +158,7 @@ stateDiagram-v2
 - ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.
 - Checks shared by the wish and both scans: craft store bytes +0x1c and +0x1d must reach plan fields min_1 (+0x1c) and min_2 (+0x20) (native compares at 0x00483711, 0x004838fc and 0x004839fd), plan capacity must cover one batch (object prototype +0x36), gm_FindCityItemHolder must return a holder and gm_eval_SlotVoll for that holder must reach batch plus the plan's stock. min_1 and min_2 are only ever written 0 (ai_CollectBuildingGoodsPlan.c:78, 79 and the appended rows, GOLDTL 0x00484a2f, 0x00484a35, 0x00484d3f, 0x00484d45); no other C file or SIZE_MISMATCH native of the Meister planning writes them, so the level check always passes. Store bytes +0x1c and +0x1d are the store's slot limits (gm_eval_SlotVoll, spiel.c:7462).
 - ai_PlanGoodIngredients can set flag 8 on further rows (locally made ingredients), so more than one kind 4 action can be dispatched in a pass. The simulation tracks one chosen row and one special row.
+- The scans shuffle the indices 0 to 0x1f with 32 swaps against gm_RandomMod(0x20) (0x00483858 to 0x0048388b) but stop after ai_ProductionGoodsCount entries (0x0048398e, 0x00483a8b). Each current row is therefore examined only with probability count / 32, and indices at or above the count select rows that ai_CollectBuildingGoodsPlan did not rebuild for this building (it resets only the count, ai_CollectBuildingGoodsPlan.c:70), so a stale row can be chosen and get flag 8 and f_1bc. A stale row at or above the count is outside the prune, count and dispatch loops (they run to ai_ProductionGoodsCount), so its flag 8 starts no action. The C body (ai_PlanMasterProduction.c:212 to 264) does the same.
 - The owner wish search covers all 0x20 table rows (up to 0x100dbc0), not only ai_ProductionGoodsCount rows (0x0048362a).
 - When the Meister's building is the one shown in the debug view (ai_MeisterDebugState.owner), up to 4 plan rows and their requests are copied to debug buffers (0x00483c22, 0x00483e3c). This has no effect on planning and is left out of the states.
 - With f_1bc equal to 0 the native code still searches the table for goods id 0 and finds nothing. The guard f_1bc != 0 stands for that.

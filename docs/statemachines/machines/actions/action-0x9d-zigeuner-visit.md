@@ -12,7 +12,7 @@ Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travell
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x9d Zigeuner service](../../svg/actions/action-0x9d-zigeuner-visit.svg)
 
@@ -100,4 +100,4 @@ stateDiagram-v2
 
 ## Notes
 
-- he_DispatchZigeunerEvent and he_ChargeOrCurseZigeuner are handled by the parent agent's files; their internals are not part of this machine.
+- he_DispatchZigeunerEvent(owner, target, +0xac) is detailed in action-zigeuner-event-dispatch. he_ChargeOrCurseZigeuner(owner, +0xac) takes 2 to 7 points (by level) from the owner's +0x194 with gm_ModifyHealth and posts text 0x41db; when the owner has fewer points it calls he_DispatchZigeunerEvent(owner, owner, level), so the curse falls on the customer.

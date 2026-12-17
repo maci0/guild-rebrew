@@ -228,7 +228,7 @@ stateDiagram-v2
 | `d2_AllocHudRectSlot` | C source | RELOC | GOLDTL `0x00475290` | [`d2_hud_rect_slots.c`](../../../../src/Develop/Units/d2.v1/d2_hud_rect_slots.c) |
 | `d2_UpdateHudVisibility` | C source | RELOC | GOLDTL `0x005270c0` | [`d2_UpdateHudVisibility.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c) |
 | `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`d2_OpenBuildingInfoPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c) |
-| `d2_UpdateActiveItemSlots` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c5e70` | [`d2_UpdateActiveItemSlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c) |
+| `d2_UpdateActiveItemSlots` | native disassembly | RELOC | GOLDTL `0x005c5e70` | [`d2_UpdateActiveItemSlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c) |
 | `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`d2_UpdateProgressOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c) |
 | `d2_UpdateMarktplatzInteractions` | C source | RELOC | GOLD `0x0059a950` | [`d2_UpdateMarktplatzInteractions.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c) |
 | `d2_HandleMarketSquareObjects` | C source | RELOC | GOLDTL `0x005a3b30` | [`d2_HandleMarketSquareObjects.c`](../../../../src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c) |
@@ -240,7 +240,7 @@ stateDiagram-v2
 | `d2_UpdateSelectionPanels` | native disassembly | NEAR_MATCHING | GOLDTL `0x0052f7b0` | [`d2_UpdateSelectionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c) |
 | `d2_ShowStatusBanner` | C source | RELOC | GOLDTL `0x00533a40` | [`d2_ShowStatusBanner.c`](../../../../src/Develop/Units/d2.v1/d2_ShowStatusBanner.c) |
 | `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
-| `d2_UpdateHoverTooltip` | native disassembly | NEAR_MATCHING | GOLDTL `0x00531d20` | [`d2_UpdateHoverTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c) |
+| `d2_UpdateHoverTooltip` | native disassembly | RELOC | GOLDTL `0x00531d20` | [`d2_UpdateHoverTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c) |
 | `d2_RunWorldHudLoop` | C source | RELOC | GOLDTL `0x0059a340` | [`d2_RunWorldHudLoop.c`](../../../../src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c) |
 
 ## Sub-machines

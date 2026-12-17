@@ -12,7 +12,7 @@ A character has taken the Meisterpruefung (master craftsman exam) and moves up o
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](../../svg/actions/action-delayed-entity-demotion.svg)
 

@@ -12,7 +12,7 @@ Executes method 0x32. In the dark corner of the tavern the character either send
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Dunkle Ecke (shady corner dealings)](../../svg/ai/ai-run-dunkle-ecke.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Informant hired |  | normal | Evidence hunt 0x74 sent with actor, its own tavern and the dark corner object; the actor lost 1 action point. |  |
 | Evidence bought |  | normal | The visit flag was set and ai_RequestBuyGood bought the crime evidence: cm_RequestLinkEvidence gives it to the actor, who pays the tavern owner. |  |
-| Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
+| Rejected |  | normal | The order does not fit this routine or its target no longer exists. No action was sent and the turn is wasted; on a failed evidence purchase the visit flag was already set. |  |
 | Visit noted |  | normal | Only the visit flag was set. |  |
 
 ## Transitions
@@ -81,4 +81,4 @@ stateDiagram-v2
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
 - ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke.c:77).
-- Bit 0x2000000 of flags_1cc limits the visit to once per round: ai_StartDunkleEcke reads it and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).
+- Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by ai_StartDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).

@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-upgrade-dummy.json`](../../data/actions/he-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Waits for the due time, then sells the placeholder item of a Gebaeude upgrade through cm_SendSellObjekt, waits for that command and applies the result: a section of the building is activated or an entity data copy is sent, and the owner gets a message. Kind 0x02 is HE_UPGRADE_DUMMY (upgrade placeholder) in he_ActionNames.
+Waits for the due time, then delivers one item of the upgrade type (+0xac) to the object +0xb0 of a Gebaeude through cm_SendSellObjekt with no seller (-1) and price 0, waits for that command and applies the result: a section of the building is activated or an entity data copy is sent, and the owner gets a message. Kind 0x02 is HE_UPGRADE_DUMMY (upgrade placeholder) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-upgrade-dummy)
 
@@ -12,7 +12,7 @@ Waits for the due time, then sells the placeholder item of a Gebaeude upgrade th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Upgrade dummy action (kind 2): finish a building item upgrade](../../svg/actions/he-run-upgrade-dummy.svg)
 
@@ -35,9 +35,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Start | `0` | initial | A building extension has been ordered and its placeholder item sits in the building. |  |
+| 0 Start | `0` | initial | A building extension has been ordered. The first call only moves on to the wait state. |  |
 | 1 Wait for due time | `1` | normal | The extension is under construction until its completion time. |  |
-| 2 Wait for sell command | `2` | normal | Construction time is over and the game is swapping the placeholder for the finished item. |  |
+| 2 Wait for sell command | `2` | normal | Construction time is over and the delivery of the upgrade item is waiting for its command result. |  |
 | Freed |  | final | The action record is released and the action no longer exists. |  |
 
 ## Transitions
@@ -46,9 +46,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Start | step |  | 1 Wait for due time | The order is taken up; from now on the action only watches the completion time. |  |  | `he_RunUpgradeDummy.c:75` |
 | 1 | 1 Wait for due time | step | `due && !building_found` | Freed | The building disappeared during construction, so the order is dropped. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:80` |
-| 2 | 1 Wait for due time | step | `due` | 2 Wait for sell command | Construction time is over: the placeholder item is removed from the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4. |  | `gm_QueryEntities` `cm_SendSellObjekt` | `he_RunUpgradeDummy.c:85` |
+| 2 | 1 Wait for due time | step | `due` | 2 Wait for sell command | Construction time is over: one item of the upgrade type is delivered to object +0xb0 of the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4. |  | `gm_QueryEntities` `cm_SendSellObjekt` | `he_RunUpgradeDummy.c:85` |
 | 3 | 2 Wait for sell command | step | `cmd_done && (!building_found \|\| !cmd_result)` | Freed | The building or the placeholder is gone, so nothing is completed. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:102` |
-| 4 | 2 Wait for sell command | step | `cmd_done` | Freed | The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 1 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case. | `section = item == 0x1f9 ? 1 : item == 0x1fd ? 2 : item == 0x201 ? 3 : 0`<br>`done = 1` | `gv_RequestActivateSection` `cm_SendCopyEntityData` `he_MessageBoxQuickjump` `cm_RequestSysMessage` `he_FreeAction` | `he_RunUpgradeDummy.c:106` |
+| 4 | 2 Wait for sell command | step | `cmd_done` | Freed | The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 0x01 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case. | `section = item == 0x1f9 ? 1 : item == 0x1fd ? 2 : item == 0x201 ? 3 : 0`<br>`done = 1` | `gv_RequestActivateSection` `cm_SendCopyEntityData` `he_MessageBoxQuickjump` `cm_RequestSysMessage` `he_FreeAction` | `he_RunUpgradeDummy.c:106` |
 
 ## Events
 

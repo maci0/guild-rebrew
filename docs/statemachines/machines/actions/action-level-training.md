@@ -12,7 +12,7 @@ A character learns a profession in three daily sessions. Kind 0x5e, HE_BERUFSAUS
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](../../svg/actions/action-level-training.svg)
 
@@ -60,8 +60,8 @@ stateDiagram-v2
 | 4 | 0 Training sessions | tick | `!payer_found` | -1 / -2 Ended | The person who pays no longer exists, so the training is called off: due time = now, cm_SendSetHE(-1). |  | `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_RunLevelTraining.c:81` |
 | 5 | 0 Training sessions | tick | `sessions >= 2` | 1 Apply level | The character finishes the third and last day of training, so the new level comes next. cm_SendSetHE((unsigned char) t[0xb8] >= 3) sends state 1. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b. | `sessions++`<br>`message_id = 0x1a9b` | `io_FormatTextBuffer` `cm_SendSetHE` `he_RegisterApEvent` | `he_RunLevelTraining.c:87` |
 | 6 | 0 Training sessions | tick | `sessions < 2` | 0 Training sessions | The character finishes the first or second day of training and returns tomorrow. cm_SendSetHE(0), due hour += 0x18. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b. | `sessions++`<br>`message_id = 0x1a9b` | `io_FormatTextBuffer` `cm_SendSetHE` `he_RegisterApEvent` | `he_RunLevelTraining.c:87` |
-| 7 | 1 Apply level | tick | `payer_found` | -1 / -2 Ended | The trainee's two job attributes and the new rank are sent, the payer gets message 0x1a9c (icon 0x5f4), cm_SendSetHE(-1). | `level_set = 1`<br>`message_id = 0x1a9c` | `gm_GetJobTrainingAttributes` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunLevelTraining.c:74` |
-| 8 | 1 Apply level | tick | `!payer_found` | -1 / -2 Ended | The new rank and the two attributes are still set, but the payer at +0xac can no longer be found, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action. | `level_set = 1` | `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `cm_SendSetHE` | `he_RunLevelTraining.c:67` |
+| 7 | 1 Apply level | tick | `payer_found` | -1 / -2 Ended | The trainee's two job attributes and the new rank are sent, the payer gets message 0x1a9c (icon 0x5f4), cm_SendSetHE(-1). | `level_set = 1`<br>`message_id = 0x1a9c` | `gm_GetJobTrainingAttributes` `gm_RandomMod` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunLevelTraining.c:74` |
+| 8 | 1 Apply level | tick | `!payer_found` | -1 / -2 Ended | The new rank and the two attributes are still set, but the payer at +0xac can no longer be found, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action. | `level_set = 1` | `gm_GetJobTrainingAttributes` `gm_RandomMod` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestSetEntityLevel` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_RunLevelTraining.c:67` |
 | 9 | -1 / -2 Ended | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunLevelTraining.c:42` |
 | 10 | 0 Training sessions | cancel |  | -1 / -2 Ended | The training is called off before all three days are done, so no level is gained. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead. |  |  | `he_RunLevelTraining.c:41` |
 | 11 | 1 Apply level | cancel |  | -1 / -2 Ended | The training is called off after the last day but before the new level is applied. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead. |  |  | `he_RunLevelTraining.c:41` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suspended` | input | bool | 0 |  | Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything. |
+| `suspended` | input | bool | 0 |  | Bit 2 (value 4) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
 | `duplicate` | input | bool | 0 |  | he_AllocLevelTraining found another kind 0x5e action for the same house. |
 | `payer_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the person who pays for the training and gets the messages. The trainee is the entity slot in the house field. |

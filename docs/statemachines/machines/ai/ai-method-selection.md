@@ -12,7 +12,7 @@ ai_SelectEntityMethod walks all 73 method records. Each eligible method rates it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 9 | `entity->saved_method` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Method selection for one entity](../../svg/ai/ai-method-selection.svg)
 

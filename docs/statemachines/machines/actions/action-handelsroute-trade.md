@@ -10,9 +10,9 @@ Runs action kind 0xb, a Handelsroute (trade route) for one cart. action_state st
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 10 | 27 | `((HE_ACTION_RECORD*) action)->action_state` |
+| fsm | 3 (Component) | 10 | 28 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Handelsroute (trade route) stop handler, kind 0x0b](../../svg/actions/action-handelsroute-trade.svg)
 
@@ -47,9 +47,10 @@ stateDiagram-v2
     s4 --> s9: [!has_cargo_sink]
     s5 --> s8: [sell_here]
     s5 --> s8: [!sell_here]
-    s6 --> s8: [buy_here && bought]
-    s6 --> s7: [buy_here && !bought && retries ＞ 0]
-    s6 --> s8: [buy_here && !bought && retries == 0]
+    s6 --> s8: [buy_here && item_in_stock && bought]
+    s6 --> s7: [buy_here && item_in_stock && !bought && retries…]
+    s6 --> s8: [buy_here && item_in_stock && !bought && retries…]
+    s6 --> s8: [buy_here && !item_in_stock]
     s6 --> s8: [!buy_here]
     s7 --> s1: [before_20h]
     s7 --> s1: [!before_20h]
@@ -96,15 +97,16 @@ stateDiagram-v2
 | 15 | Unload cart | automatic | `!has_cargo_sink` | Freed | The cart is empty and all orders are done, so the route is finished. +0xe8 is still -1. |  | `he_FreeAction` | `0x005732c4` |
 | 16 | Sell phase | automatic | `sell_here` | Pick next stop | For each sell order of this stop: sell what fits into the stop storage (the city item holder when the stop prototype category is 0xa) at 0.9 of the season price, credit the trader budget, sell the remainder to target -1 at 0.8 (command id to +0xe8). The order entry is cleared even when the item or the storage is missing. | `sell_left--`<br>`sales++` | `gm_QueryEntities` `gm_FindCityItemHolder` `gm_GetMsgField` `gm_eval_SlotVoll` `gm_GetSeasonPrice` `cm_SendSellObjekt` | `0x00573415` |
 | 17 | Sell phase | automatic | `!sell_here` | Pick next stop | No sell order for this stop. |  |  | `0x005734ac` |
-| 18 | Buy phase | automatic | `buy_here && bought` | Pick next stop | Price = season price * 1.1 at a category 0xa stop, else * the stop trade_price_multiplier. Quantity = min(order limit, stock above a quarter of the slot capacity, budget / price). cm_SendSellObjekt moves it into the cart (command id to +0xe8), the budget is reduced, the order entry is cleared. | `buy_left--`<br>`purchases++` | `gm_FindCityItemHolder` `gm_QueryEntities` `gm_GetSeasonPrice` `gm_GetStorageSlotCapacity` `gm_GetMsgField` `cm_SendSellObjekt` | `0x005736ec` |
-| 19 | Buy phase | automatic | `buy_here && !bought && retries > 0` | Buy retry | Nothing bought and +0xf0 is nonzero: the order stays open. |  |  | `0x00573797` |
-| 20 | Buy phase | automatic | `buy_here && !bought && retries == 0` | Pick next stop | Nothing bought and no retries: the order entry is cleared. | `buy_left--` |  | `0x00573799` |
-| 21 | Buy phase | automatic | `!buy_here` | Pick next stop | No buy order names this stop; go on to choosing the next stop. |  |  | `0x005737a9` |
-| 22 | Buy retry | automatic | `before_20h` | 0 Route running | The trader could not buy here and waits half an hour for a better chance. +0x52 += 0x1e minutes, +0xf0--. | `retries--` | `gm_AddTime` | `0x005737f2` |
-| 23 | Buy retry | automatic | `!before_20h` | 0 Route running | It is too late in the day to keep waiting for the goods, so the next attempt gives up the order. Hour 0x14 (20:00) or later: +0x52 += 5 minutes, +0xf0 = 0. | `retries = 0` | `gm_AddTime` | `0x0057381a` |
-| 24 | Pick next stop | automatic | `virtual_route` | 0 Route running | Virtual route: the next call comes 90 minutes later, no transport. |  | `gm_AddTime` | `0x005738e4` |
-| 25 | Pick next stop | automatic | `!virtual_route && next_is_same_stop` | 0 Route running | The next order is at this stop: retry in 5 minutes. |  | `gm_AddTime` | `0x00573998` |
-| 26 | Pick next stop | automatic | `!virtual_route && !next_is_same_stop` | 0 Route running | Request a kind 0xf action (code 2) that moves the cart from this stop to +0xb0; command id to +0xec; retry in 10 minutes. | `transports++` | `cm_SendCopyEntityData` `gm_AddTime` | `0x005739b0` |
+| 18 | Buy phase | automatic | `buy_here && item_in_stock && bought` | Pick next stop | Price = season price * 1.1 at a category 0xa stop, else * the stop trade_price_multiplier. Quantity = min(order limit, stock above a quarter of the slot capacity, budget / price). cm_SendSellObjekt moves it into the cart (command id to +0xe8), the budget is reduced, the order entry is cleared. | `buy_left--`<br>`purchases++` | `gm_FindCityItemHolder` `gm_QueryEntities` `gm_GetSeasonPrice` `gm_GetStorageSlotCapacity` `gm_GetMsgField` `cm_SendSellObjekt` | `0x005736ec` |
+| 19 | Buy phase | automatic | `buy_here && item_in_stock && !bought && retries > 0` | Buy retry | Nothing bought and +0xf0 is nonzero: the order stays open. |  |  | `0x00573797` |
+| 20 | Buy phase | automatic | `buy_here && item_in_stock && !bought && retries == 0` | Pick next stop | Nothing bought and no retries: the order entry is cleared. | `buy_left--` |  | `0x00573799` |
+| 21 | Buy phase | automatic | `buy_here && !item_in_stock` | Pick next stop | The stop storage has none of the ordered item: the order stays open (also when +0xf0 is 0) without using a retry or setting the retry flag. While it is the first open order, route choice picks this stop again and the cart retries every 5 minutes until stock appears. |  |  | `0x005735ed` |
+| 22 | Buy phase | automatic | `!buy_here` | Pick next stop | No buy order names this stop; go on to choosing the next stop. |  |  | `0x005737a9` |
+| 23 | Buy retry | automatic | `before_20h` | 0 Route running | The trader could not buy here and waits half an hour for a better chance. +0x52 += 0x1e minutes, +0xf0--. | `retries--` | `gm_AddTime` | `0x005737f2` |
+| 24 | Buy retry | automatic | `!before_20h` | 0 Route running | It is too late in the day to keep waiting for the goods, so the next attempt gives up the order. Hour 0x14 (20:00) or later: +0x52 += 5 minutes, +0xf0 = 0. | `retries = 0` | `gm_AddTime` | `0x0057381a` |
+| 25 | Pick next stop | automatic | `virtual_route` | 0 Route running | Virtual route: the next call comes 90 minutes later, no transport. |  | `gm_AddTime` | `0x005738e4` |
+| 26 | Pick next stop | automatic | `!virtual_route && next_is_same_stop` | 0 Route running | The next order is at this stop: retry in 5 minutes. |  | `gm_AddTime` | `0x00573998` |
+| 27 | Pick next stop | automatic | `!virtual_route && !next_is_same_stop` | 0 Route running | Request a kind 0xf action (code 2) that moves the cart from this stop to +0xb0; command id to +0xec; retry in 10 minutes. | `transports++` | `cm_SendCopyEntityData` `gm_AddTime` | `0x005739b0` |
 
 ## Events
 
@@ -129,6 +131,7 @@ stateDiagram-v2
 | `sell_here` | input | bool | 1 |  | An open sell order names this stop. |
 | `buy_here` | input | bool | 1 |  | An open buy order names this stop. |
 | `bought` | input | bool | 1 |  | The buy quantity min(order limit, free stock, budget / price) was above 0. |
+| `item_in_stock` | input | bool | 1 |  | Buy only: the stop storage holds an object of the ordered item (gm_QueryEntities on the storage children). |
 | `before_20h` | input | bool | 1 |  | The hour word of gm_GameTime is below 0x14. |
 | `next_is_same_stop` | input | bool | 0 |  | The stop chosen for the next order equals the current stop. |
 | `sell_left` | internal | int | 1 | 0..3 | Open sell orders (nonzero item ids at +0xd0). Set by the creator; 1 is a simulator default. |
@@ -157,3 +160,4 @@ stateDiagram-v2
 - AI planners only read kind 0xb records of their home building, none writes one: ai_MeisterTrade.c:484, ai_MeisterTradeAllgemein.c:398, ai_CalcMeisterLager and ai_MeisterCollectTrans skip a cart whose +0xac already has a route; ai_CollectGoodsResources.c:104, ai_CollectBuildingGoodsPlan and ai_CollectThiefGoodsResources.c:369-406 add the cart stock not named at +0xd0 and the buy amounts at +0xd6/+0xdc to their plans.
 - The kind 0xf action that moves the cart is he_RunTransport, outside this file set.
 - GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes) and status SIZE_MISMATCH. Both were disassembled: all 851 instructions equal GOLDTL apart from addresses and the CRT helper calls (_ftol, sprintf), and their constants 0.9, 0.8 and 1.1 have the same values.
+- When the stop has no storage object (0x2a, 0x116 or the city item holder), the buy order is kept or cleared by the quantity of the previous order of the same call (0 for the first), the same local the native code tests at 0x0057377b.

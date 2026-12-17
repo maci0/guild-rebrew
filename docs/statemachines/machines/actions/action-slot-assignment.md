@@ -12,7 +12,7 @@ Tracks which action record a character (entity slot) is currently working on. he
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 | `gm_EntitySlotTable[index].assigned_action` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character to action assignment (he_AssignActionSlot)](../../svg/actions/action-slot-assignment.svg)
 
@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No action | assign | `new_kind == 0` | No action | The record handed in has kind 0 (already freed). The character is added to its actor list but the slot is not changed and nothing is synced. |  | `he_AddActionActor` | `0x005294e7` |
-| 1 | No action | assign |  | Working on an action | An idle character starts an action. If the character is running an idle scene script (script name contains one of the two strings at s_6a2e70 and s_6a2e68), that script is asked to exit first. Worker kinds get their building's worker count refreshed. | `synced_kind = new_kind`<br>`old_result = 0` | `evt_FindScriptById` `evt_RequestScriptExit` `he_AddActionActor` `gm_CountBuildingWorkers` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `0x0052949f` |
+| 0 | No action | assign | `new_kind == 0` | No action | The record handed in has kind 0 (already freed). A running pause script is still asked to exit and the character is added to the record's actor list, but the slot is not changed and nothing is synced. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AddActionActor` | `0x005294e7` |
+| 1 | No action | assign |  | Working on an action | An idle character starts an action. If the character is running an idle scene script (its script matches the string "pause" at 0x006a2e70 or "Pause" at 0x006a2e68), that script is asked to exit first. Worker kinds get their building's worker count refreshed. | `synced_kind = new_kind`<br>`old_result = 0` | `evt_FindScriptById` `evt_RequestScriptExit` `he_AddActionActor` `gm_CountBuildingWorkers` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `0x0052949f` |
 | 2 | Working on an action | assign |  | Old action reacts | The character switches to another action. It is first removed from the old one. | `keep = 1`<br>`old_result = 0` | `he_RemoveActionActor` | `0x00529348` |
 | 3 | Working on an action | clear |  | Old action reacts | The character stops working. It is removed from the old action's actor list. | `keep = 0`<br>`old_result = 0` | `he_RemoveActionActor` | `0x00529348` |
 | 4 | Old action reacts | automatic | `old_class == 1` | Attach and sync | Production style jobs (mining, production, searching) only lose a worker: the building's worker count is recomputed and the job goes on. |  | `gm_CountBuildingWorkers` | `0x00529372` |

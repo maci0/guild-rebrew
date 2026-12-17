@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Look up the player | A client wants to know the lobby entry of a player. |  |  | `lobbycommands.c:439` |
-| 1 | Look up the player | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:441` |
-| 2 | Look up the player | automatic | `found` | Record sent | The player exists. Its record is copied into the answer, which goes back to the sender only. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:460` |
-| 3 | Look up the player | automatic |  | Refused | No player has this id, for example because it just left. | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:466` |
-| 4 | Record sent | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:461` |
-| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:467` |
+| 0 | Idle | request |  | Look up the player | A client wants to know the lobby entry of a player. |  |  | `lobbycommands.c:437` |
+| 1 | Look up the player | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:439` |
+| 2 | Look up the player | automatic | `found` | Record sent | The player exists. Its record is copied into the answer, which goes back to the sender only. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:458` |
+| 3 | Look up the player | automatic |  | Refused | No player has this id, for example because it just left. | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:464` |
+| 4 | Record sent | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:459` |
+| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:465` |
 
 ## Events
 

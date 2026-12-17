@@ -326,7 +326,7 @@
     "The tables hold whole hours: open 8, 7, 8, 9 and close 20, 21, 20, 19 for season 0 to 3 (floats at 0x696540 and 0x696550)."
   ],
   "findings": [
-    "he_RunDailyRoutine.c:101 stores the workplace pointer (+0x16c) in the walk counter, so the C loop would stop at the first worker away from work and reschedule; native (0x00567631 to 0x005677db) never writes that pointer to the counter and increments it only after a walk (0x00567788).",
-    "he_RunDailyRoutine.c:277 runs the final sweep when hour >= close + 2; native at 0x00567dc2 (fcompp, test ah,5, jp) runs it only when close + 2 < hour."
+    "he_RunDailyRoutine.c:98 stores the workplace pointer (+0x16c) in the walk counter, so the C loop would stop at the first worker away from work and reschedule; native (0x00567631 to 0x005677db) never writes that pointer to the counter and increments it only after a walk (0x00567788).",
+    "he_RunDailyRoutine.c:273 runs the final sweep when hour >= close + 2; native at 0x00567dc2 (fcompp, test ah,5, jp) runs it only when close + 2 < hour."
   ]
 }

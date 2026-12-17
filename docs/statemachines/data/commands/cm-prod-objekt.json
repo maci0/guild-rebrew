@@ -162,7 +162,7 @@
       "actions": [
         "kind = 0"
       ],
-      "src": "command.c:4400",
+      "src": "command.c:4399",
       "doc": "A workshop finishes a production cycle and asks for the goods."
     },
     {
@@ -173,7 +173,7 @@
         "ret = 1"
       ],
       "doc": "The storage does not exist. Log: \"cm_ExProdObjekt() Invalid 'lager_id'\".",
-      "src": "command.c:4410"
+      "src": "command.c:4409"
     },
     {
       "from": "resolve",
@@ -182,7 +182,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:4419",
+      "src": "command.c:4418",
       "doc": "The target is not a production storage."
     },
     {
@@ -192,7 +192,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:4429",
+      "src": "command.c:4428",
       "doc": "The storage belongs to nobody, so nothing is produced there."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "qty = min(want, min(by_materials, by_space))"
       ],
-      "src": "command.c:4436",
+      "src": "command.c:4435",
       "doc": "The storage and owner are valid."
     },
     {
@@ -213,12 +213,12 @@
         "ret = 1"
       ],
       "doc": "Raw materials or space allow not even one unit. Log: 'Nicht genuegend Rohstoffe' (not enough raw materials).",
-      "src": "command.c:4472"
+      "src": "command.c:4471"
     },
     {
       "from": "limit",
       "to": "consume",
-      "src": "command.c:4476",
+      "src": "command.c:4475",
       "doc": "At least one unit can be made."
     },
     {
@@ -230,7 +230,7 @@
         "ret = 1"
       ],
       "doc": "A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished).",
-      "src": "command.c:4489"
+      "src": "command.c:4488"
     },
     {
       "from": "consume",
@@ -238,7 +238,7 @@
       "calls": [
         "gm_RemoveObjectByType"
       ],
-      "src": "command.c:4501",
+      "src": "command.c:4500",
       "doc": "The raw materials are used up and the finished goods can be stored."
     },
     {
@@ -249,7 +249,7 @@
         "kind = 6",
         "ret = 1"
       ],
-      "src": "command.c:4516",
+      "src": "command.c:4515",
       "doc": "The product could not be created although the materials are already used up."
     },
     {
@@ -264,26 +264,26 @@
         "eval_ObjektPreis2Credits",
         "gm_EntityAccumulate"
       ],
-      "src": "command.c:4539",
+      "src": "command.c:4538",
       "doc": "The product is added and valued for the statistics."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "command.c:4543",
+      "src": "command.c:4542",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:4410",
+      "src": "command.c:4409",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:4431-4458).",
+    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:4430-4457).",
     "An allocation failure happens after the materials were consumed.",
     "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
   ]

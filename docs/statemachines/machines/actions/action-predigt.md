@@ -12,7 +12,7 @@ Action kind 43, one per church building (+0x10). Each morning at 7 it checks whe
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 23 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gottesdienst (church service) with Predigt (sermon)](../../svg/actions/action-predigt.svg)
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suspended` | input | bool | 0 |  | Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything. |
+| `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById(+0x10) finds the church. |
 | `has_owner` | input | bool | 1 |  | The building's slot_index (+0x27) is not 0xffff. |

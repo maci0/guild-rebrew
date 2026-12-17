@@ -12,7 +12,7 @@ Action kind 0x4c. Polls the mission job of the action's house in gm_MissionJobs.
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 16 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission check action (0x4c)](../../svg/actions/action-mission-check.svg)
 

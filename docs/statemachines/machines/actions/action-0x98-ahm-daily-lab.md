@@ -12,7 +12,7 @@ Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profess
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x98 alchemist daily lab roll](../../svg/actions/action-0x98-ahm-daily-lab.svg)
 

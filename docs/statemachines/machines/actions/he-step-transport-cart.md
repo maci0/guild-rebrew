@@ -10,9 +10,9 @@ Travel stepper for carts. The departed flag at +0xd0 splits it into a departure 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 3 | 2 | `action[0xd0]` |
+| fsm | 4 (Micro) | 3 | 3 | `action[0xd0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Transport stepper, cart (type 2)](../../svg/actions/he-step-transport-cart.svg)
 
@@ -24,6 +24,7 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: step [transport_found]
     s1 --> s2: step [transport_found && idle && (at_target || ticks_…]
+    s1 --> s1: step [!(transport_found && idle && (at_target || tick…]
     s2 --> [*]
 ```
 
@@ -39,8 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not departed | step | `transport_found` | 1 Under way | The cart leaves the origin: it starts driving and is booked out of the origin building. Starts the walk to the destination (tag "Trans"), moves the object from the origin into the transit Gebaeude (command id kept at +0xec). |  | `he_ApplyTransportSpeedModifiers` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_RequestMoveObjekt` | `he_StepTransportCart.c:84` |
-| 1 | 1 Under way | step | `transport_found && idle && (at_target \|\| ticks_over_6)` | Arrived, state 3 requested | The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3). | `moved_in = !dest_warehouse` | `gm_IsWarehouse` `cm_RequestMoveObjekt` `cm_SendCreateAction0x38` `cm_RequestChangeBits` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_SendSetHE` | `he_StepTransportCart.c:103` |
+| 0 | 0 Not departed | step | `transport_found` | 1 Under way | The cart leaves the origin: it starts driving and is booked out of the origin building. Starts the walk to the destination (tag "Trans"), moves the object from the origin into the transit Gebaeude (command id kept at +0xec). |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_RequestMoveObjekt` | `he_StepTransportCart.c:84` |
+| 1 | 1 Under way | step | `transport_found && idle && (at_target \|\| ticks_over_6)` | Arrived, state 3 requested | The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, not while the trade panel is open for a warehouse destination and the selected building word is 0x92 to 0x97 or 0x2db, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3). | `moved_in = !dest_warehouse` | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` `CompareVector3WithinTolerance` `gm_IsWarehouse` `cm_RequestMoveObjekt` `cm_SendCreateAction0x38` `cm_RequestChangeBits` `io_FormatTextBuffer` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `cm_SendSetHE` | `he_StepTransportCart.c:103` |
+| 2 | 1 Under way | step | `!(transport_found && idle && (at_target \|\| ticks_over_6))` | 1 Under way | The cart is still driving, busy with a character action, or the transporter is gone, so nothing is booked yet. |  | `gm_StartFilteredEntitySearch` `gm_FindRecordById` `he_ApplyTransportSpeedModifiers` | `he_StepTransportCart.c:103` |
 
 ## Events
 

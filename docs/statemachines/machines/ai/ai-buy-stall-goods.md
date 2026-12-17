@@ -12,7 +12,7 @@ ai_BuyStallGoods lets the AI Meister spend on the home building at game hours 7,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI Meister building upkeep purchases](../../svg/ai/ai-buy-stall-goods.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Repair needed and affordable? |  | choice | The master compares the building's condition with a random threshold of 75 to 94 and the cost with three quarters of its budget. |  |
 | Pay for repair |  | normal | Message kind 0x1c with +0x58 building id and +0x5c = 100 minus building byte +0x5c, between cm_SendLogAction and cm_SendTraceEnd with the tag in str_renovieren. cm_RequestMoveCredits(-1, owner id, town, cost) moves the money and the owner's table entry field +0x44 grows by the cost. Entry: `msg_repair = 1`, `budget -= repair_cost`. |  |
 | Search missing component |  | choice | Two passes over the prototype's component list (BUILDING_PROTOTYPE.components, low 15 bits are an object id). A component whose object prototype type is 2 or 6 becomes cand. Any other component counts as found when gm_QueryEntities(home +0x5d, 2, 6, 0, id) returns 0, in pass one only while cand differs from its start value 0xfd, in pass two (cand restarted at 0) only while cand equals 0xfd. |  |
-| Holder present and affordable? |  | choice | A missing component was found. It is bought only when somebody holds one and the budget is above three times its price. |  |
+| Holder present and affordable? |  | choice | A missing component was found. It is bought only when the building holds the placeholder item it replaces (cand) and the budget is above three times its price. |  |
 | Buy component |  | normal | Message kind 2 with +0x58 object id, +0x5c the holder's field +2 and +0x64 = 1, between cm_SendLogAction and cm_SendTraceEnd with the tag in str_upgrade_meister_ai. cm_RequestMoveCredits(-1, owner id, town, price) moves the money and the owner's table entry field +0x40 grows by the price. Entry: `msg_component = 1`, `budget -= component_price`. |  |
 | Set done bit |  | normal | The master has finished its building purchases for this round. Entry: `done = 1`. | [Upkeep purchase done bit (f_1c8 bit 8)](ai-buy-stall-goods-done-flag.md) |
 
@@ -74,8 +74,8 @@ stateDiagram-v2
 | 9 | Pay for repair | automatic |  | Search missing component | The repair (Gebaeude reparieren) is ordered and paid. |  | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `ai_BuyStallGoods.c:116` |
 | 10 | Search missing component | automatic | `!missing_component` | Idle | The building has all its components. The done bit is not set, so the next purchase hour checks again. |  |  | `ai_BuyStallGoods.c:177` |
 | 11 | Search missing component | automatic |  | Holder present and affordable? | A component the building type should have is missing. |  | `gm_QueryEntities` | `ai_BuyStallGoods.c:181` |
-| 12 | Holder present and affordable? | automatic | `holder_found && budget > component_price * 3` | Buy component | The component is for sale and affordable. |  | `eval_ObjektPreis2Credits` | `ai_BuyStallGoods.c:184` |
-| 13 | Holder present and affordable? | automatic |  | Set done bit | The component is not available or too expensive; the master does not try again this round. |  |  | `ai_BuyStallGoods.c:217` |
+| 12 | Holder present and affordable? | automatic | `holder_found && budget > component_price * 3` | Buy component | The building holds the placeholder and the extension is affordable. |  | `eval_ObjektPreis2Credits` | `ai_BuyStallGoods.c:184` |
+| 13 | Holder present and affordable? | automatic |  | Set done bit | The building holds no placeholder for the extension, or the extension costs a third of the budget or more; the master does not try again this round. The price is looked up whenever the placeholder exists. |  | `eval_ObjektPreis2Credits` | `ai_BuyStallGoods.c:217` |
 | 14 | Buy component | automatic |  | Set done bit | The component is ordered and paid. |  | `gm_GetEntityTableEntry` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_BuyStallGoods.c:214` |
 | 15 | Set done bit | automatic |  | Idle | The master has dealt with the repair and the missing component of its building and goes back to other work. The done bit keeps it from spending again this round. |  |  | `ai_BuyStallGoods.c:217` |
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 | `budget_in` | input | int | 2000 | 0..100000 | ai_spending_budget (+0x1b8) at the call. |
 | `repair_cost` | input | int | 128 | 128..100000 | max(128, gm_CalculateGebaeudeValue(home, 100) * 0.005 * 0.005). |
 | `missing_component` | input | bool | 1 |  | The search found a building extension id (component of a kind other than 2 or 6) the building does not hold. |
-| `holder_found` | input | bool | 1 |  | gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object. |
+| `holder_found` | input | bool | 1 |  | gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object: the building still holds the placeholder item cand that the extension replaces. |
 | `component_price` | input | int | 300 | 0..100000 | eval_ObjektPreis2Credits(found, 100) as integer. |
 | `hour_latch` | internal | bool | 0 |  | Bit 0x400 of +0x1b4. |
 | `done` | internal | bool | 0 |  | Bit 8 of +0x1c8. |
@@ -114,7 +114,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Upkeep purchase done bit (f_1c8 bit 8)](ai-buy-stall-goods-done-flag.md): Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGoods and set when a pass reaches the component purchase step. While it is set every call returns at once.
-- [Upkeep purchase hour latch (f_1b4 bit 0x400)](ai-buy-stall-goods-hour-latch.md): Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by any call in another hour.
+- [Upkeep purchase hour latch (f_1b4 bit 0x400)](ai-buy-stall-goods-hour-latch.md): Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.
 
 ## Notes
 

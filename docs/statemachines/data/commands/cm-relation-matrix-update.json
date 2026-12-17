@@ -186,7 +186,7 @@
       "calls": [
         "cm_ResolveSpecialEntityId"
       ],
-      "doc": "The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:5320-5387. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId.",
+      "doc": "The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:5319-5387. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId.",
       "src": "0x004c8e0a"
     },
     {

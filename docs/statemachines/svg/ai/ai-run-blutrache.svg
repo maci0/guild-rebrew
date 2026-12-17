@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 307" width="662" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-blutrache" data-body="0 74 662 233">
-<title id="t">Run: Blutrache (blood feud)</title><desc id="d">Executes method 0x44: the character calls a blood feud against a family. It pays with action points, gets bit 8 of flags_1cc, and every listed member of the target family loses favor towards the target person according to a skill duel. The affected group is shown a message.</desc>
+<title id="t">Run: Blutrache (blood feud)</title><desc id="d">Executes method 0x44: the character calls a blood feud. It pays with action points and gets bit 8 of flags_1cc, then a relation change of minus (50 + 50 * skill duel score) is sent between the target person and each counted participant, and the group message is shown. Because of the inverted counting only the first participant (order 1 field +0xc) is affected when all lookups succeed; every failed later lookup adds a null entry to the list.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

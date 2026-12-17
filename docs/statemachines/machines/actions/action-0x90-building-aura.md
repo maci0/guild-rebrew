@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x90-building-aura.json`](../../data/action
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. After the fourth pulse the record lingers 22 hours and ends, which blocks a second 0x90 on the same building for that time.
+Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x90-building-aura)
 
@@ -12,7 +12,7 @@ Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x90 building aura pulses](../../svg/actions/action-0x90-building-aura.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Being created |  | initial | The request for this action was accepted and its create handler is about to run once. |  |
 | 0 Pulsing | `0` | normal | One he_ApplyBuildingAura call per dispatch, next due in 30 minutes. |  |
-| -1 Finished or cancelled | `-1` | normal | The aura has no effect any more. After the fourth pulse the record stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
+| -1 Finished or cancelled | `-1` | normal | The aura has no effect any more. Set 30 minutes after the fourth pulse, the record then stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record. |  |
 | -2 Owner invalid | `-2` | normal | The character who cast the aura no longer exists, so the pulses stop. Set by he_CancelInvalidBuildingAction. |  |
 | Freed |  | final | The building is free of the aura and can be hit by a new one. he_FreeAction cleared the record. |  |
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 3 | 0 Pulsing | tick | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x90.c:22` |
 | 4 | 0 Pulsing | tick | `!building_found` | -1 Finished or cancelled | The target building was torn down. The aura ends early. |  | `cm_SendSetHE` | `he_RunAction0x90.c:29` |
 | 5 | 0 Pulsing | tick | `pulses < 4` | 0 Pulsing | One pulse of the aura hits the building. The next one follows in half an hour. | `pulses++` | `he_ApplyBuildingAura` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90.c:44` |
-| 6 | 0 Pulsing | tick |  | -1 Finished or cancelled | Fourth pulse done: state -1 with due_time = now + 22 hours. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90.c:49` |
+| 6 | 0 Pulsing | tick |  | -1 Finished or cancelled | The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90.c:49` |
 | 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 8 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90.c:20` |
 | 9 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90.c:20` |
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90. Only one such action may exist per target building; the survivor spawns a kind 0x91 action, pays action points and is armed. Create step of the parent machine action-0x90-building-aura.
+- [Action 0x90: create decision](he-start-action0x90.md): Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
 
 ## Notes
 

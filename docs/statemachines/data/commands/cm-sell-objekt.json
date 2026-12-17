@@ -240,14 +240,14 @@
       "actions": [
         "reason = 0"
       ],
-      "src": "command.c:3633",
+      "src": "command.c:3632",
       "doc": "A trade or hand-over command arrives."
     },
     {
       "from": "src",
       "to": "dst",
       "guard": "!has_src",
-      "src": "command.c:3725",
+      "src": "command.c:3724",
       "doc": "There is no giver: the wares come from nowhere, as when goods are granted."
     },
     {
@@ -258,7 +258,7 @@
         "reason = 1",
         "ret = 1"
       ],
-      "src": "command.c:3649",
+      "src": "command.c:3648",
       "doc": "The seller does not exist, so there is no trade."
     },
     {
@@ -269,7 +269,7 @@
         "reason = 2",
         "ret = 1"
       ],
-      "src": "command.c:3676",
+      "src": "command.c:3675",
       "doc": "The ware to sell belongs to nobody."
     },
     {
@@ -280,7 +280,7 @@
         "reason = 3",
         "ret = 1"
       ],
-      "src": "command.c:3693",
+      "src": "command.c:3692",
       "doc": "The giver does not have this ware."
     },
     {
@@ -291,20 +291,20 @@
         "reason = 4",
         "ret = 1"
       ],
-      "doc": "The giver has fewer than asked for. Also command.c:3707 for storage sources, which count through gm_GetMsgField.",
-      "src": "command.c:3719"
+      "doc": "The giver has fewer than asked for. Also command.c:3706 for storage sources, which count through gm_GetMsgField.",
+      "src": "command.c:3718"
     },
     {
       "from": "src",
       "to": "dst",
-      "src": "command.c:3725",
+      "src": "command.c:3724",
       "doc": "The seller exists and has enough of the ware. Now the buyer is checked."
     },
     {
       "from": "dst",
       "to": "limits",
       "guard": "!has_dst",
-      "src": "command.c:3797",
+      "src": "command.c:3796",
       "doc": "There is no receiver: the wares are simply removed, as when goods are consumed."
     },
     {
@@ -315,7 +315,7 @@
         "reason = 5",
         "ret = 1"
       ],
-      "src": "command.c:3741",
+      "src": "command.c:3740",
       "doc": "The receiver does not exist."
     },
     {
@@ -326,7 +326,7 @@
         "reason = 6",
         "ret = 1"
       ],
-      "src": "command.c:3767",
+      "src": "command.c:3766",
       "doc": "The receiver's Lager (storage) is full."
     },
     {
@@ -337,13 +337,13 @@
         "reason = 7",
         "ret = 1"
       ],
-      "src": "command.c:3793",
+      "src": "command.c:3792",
       "doc": "The receiver cannot afford the price."
     },
     {
       "from": "dst",
       "to": "limits",
-      "src": "command.c:3797",
+      "src": "command.c:3796",
       "doc": "The receiver's side is fine."
     },
     {
@@ -354,7 +354,7 @@
         "reason = 8",
         "ret = 1"
       ],
-      "src": "command.c:3812",
+      "src": "command.c:3811",
       "doc": "The storage would sell more than its Verkaufslimit (sale limit) allows."
     },
     {
@@ -365,20 +365,20 @@
         "reason = 9",
         "ret = 1"
       ],
-      "src": "command.c:3829",
+      "src": "command.c:3828",
       "doc": "The receiving character cannot carry that much."
     },
     {
       "from": "limits",
       "to": "take",
-      "src": "command.c:3847",
+      "src": "command.c:3846",
       "doc": "All checks passed. From here on the world changes."
     },
     {
       "from": "take",
       "to": "give",
       "guard": "!has_src",
-      "src": "command.c:3896",
+      "src": "command.c:3895",
       "doc": "Nothing to take, there is no giver."
     },
     {
@@ -389,7 +389,7 @@
         "reason = 10",
         "ret = 1"
       ],
-      "src": "command.c:3863",
+      "src": "command.c:3862",
       "doc": "The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops."
     },
     {
@@ -400,7 +400,7 @@
         "gm_RemoveObjectByType",
         "gm_AddObjekt"
       ],
-      "src": "command.c:3870",
+      "src": "command.c:3869",
       "doc": "The giver's stock is reduced and the proceeds are credited."
     },
     {
@@ -410,7 +410,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:3973",
+      "src": "command.c:3972",
       "doc": "Nothing to give, there is no receiver."
     },
     {
@@ -423,7 +423,7 @@
       "calls": [
         "gm_SubObjekt"
       ],
-      "src": "command.c:3897",
+      "src": "command.c:3896",
       "doc": "The receiver already has a stack of this ware, which grows."
     },
     {
@@ -434,7 +434,7 @@
         "reason = 12",
         "ret = 1"
       ],
-      "src": "command.c:3922",
+      "src": "command.c:3921",
       "doc": "A room-bound item cannot go to a receiver that is not a building."
     },
     {
@@ -445,7 +445,7 @@
         "reason = 11",
         "ret = 1"
       ],
-      "src": "command.c:3912",
+      "src": "command.c:3911",
       "doc": "The room for the item could not be created."
     },
     {
@@ -456,7 +456,7 @@
         "reason = 13",
         "ret = 1"
       ],
-      "src": "command.c:3935",
+      "src": "command.c:3934",
       "doc": "The new stack could not be created."
     },
     {
@@ -470,28 +470,28 @@
         "gm_AllocObjekt",
         "gm_SubObjekt"
       ],
-      "src": "command.c:3951",
+      "src": "command.c:3950",
       "doc": "The receiver gets a new stack and pays."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "command.c:3981",
+      "src": "command.c:3980",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:3649",
+      "src": "command.c:3648",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "The transitions follow the server body, which is EXACT in SERVER. The client twin (command.c:3982-4320) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL. Its GOLDTL body (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:4297-4312). Register level details of the client twin were not compared.",
+    "The transitions follow the server body, which is EXACT in SERVER. The client twin (command.c:3981-4319) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL. Its GOLDTL body (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:4296-4311). Register level details of the client twin were not compared.",
     "Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.",
-    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:3797-3813) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:4262-4269). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
+    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:3796-3812) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:4261-4268). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
     "The group check cm_ChkSellObjekt (command.c:2477) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.",
     "Sales into or out of the market types 0x1db and 0x1dc update separate statistics; those lines were not modelled."
   ]

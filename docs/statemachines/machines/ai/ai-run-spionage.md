@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-spionage.json`](../../data/ai/ai-run-spionage.js
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x25: the character has a person spied on. Action message 0x18 carries the actor, its current building, the target person and a duration or strength value.
+Executes method 0x25: the character has a person spied on. Action message 0x18 carries the actor, its current building (-1 when it is in none), the target person and a duration or strength value.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-spionage)
 
@@ -12,7 +12,7 @@ Executes method 0x25: the character has a person spied on. Action message 0x18 c
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Spionage (spy on a person)](../../svg/ai/ai-run-spionage.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7` | Spy sent | The character has the person watched by a spy. Action 0x18 (HE_SPIONAGE) is sent. | `ret = 0x25`<br>`msg = 0x18`<br>returns `0x25` | `cm_SendCopyEntityData` | `ai_RunSpionage.c:18` |
+| 0 | any state | run | `o1_kind == 7` | Spy sent | The character has the person watched by a spy. Action 0x18 (HE_SPIONAGE) is sent. | `ret = 0x25`<br>`msg = 0x18`<br>returns `0x25` | `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSpionage.c:18` |
 | 1 | any state | run |  | Rejected | No spy is sent, because the order does not name a person. | `ret = 0`<br>returns `0` |  | `ai_RunSpionage.c:15` |
 
 ## Events

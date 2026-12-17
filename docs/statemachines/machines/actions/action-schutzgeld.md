@@ -12,7 +12,7 @@ Runs action kind 98. A collector walks to a target building and demands 6.5 perc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 26 | `((HE_ACTION_RECORD*) self)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schutzgeld (protection money) action](../../svg/actions/action-schutzgeld.svg)
 
@@ -85,8 +85,8 @@ stateDiagram-v2
 | 11 | 2 Walk to building and demand | tick | `moving` | 2 Walk to building and demand | Collector still walking (character instance +0x128 nonzero): retry in 4 minutes. |  | `gm_AddTime` `cm_SendSetHE` | `0x00553610` |
 | 12 | 2 Walk to building and demand | tick | `target_is_player` | 3 Wait for answer | The collector names his price and a human owner has 3 hours to answer. Demand = 6.5 percent of gm_CalculateGebaeudeValue(building, 100). The owner gets an event record of kind 0x63 (the Schutzgeld dialog, code 9) that carries this action's serial. | `answer = 2` | `gm_CalculateGebaeudeValue` `cm_SendCopyEntityData` `gm_AddTime` `cm_SendSetHE` | `0x005537f1` |
 | 13 | 2 Walk to building and demand | tick | `already_protected` | 3 Wait for answer | Computer owner, building bit 0x100 already set. Next run after 2 + rand(16) minutes. | `answer = 2` | `gm_CalculateGebaeudeValue` `gm_RandomMod` `gm_AddTime` `cm_SendSetHE` | `0x005536d3` |
-| 14 | 2 Walk to building and demand | tick | `npc_gives_in` | 3 Wait for answer | Computer owner pays: slot class byte (+0x12e) is 11, or slot float (+0x112) * 0.001 beats gm_RandomFloat01. | `answer = 1` | `gm_RandomFloat01` `gm_AddTime` `cm_SendSetHE` | `0x00553731` |
-| 15 | 2 Walk to building and demand | tick |  | 3 Wait for answer | Otherwise f_b8 = gm_RandomMod(2). | `answer = coin` | `gm_RandomMod` `gm_AddTime` `cm_SendSetHE` | `0x00553729` |
+| 14 | 2 Walk to building and demand | tick | `npc_gives_in` | 3 Wait for answer | Computer owner pays: slot class byte (+0x12e) is 11, or slot float (+0x112) * 0.001 beats gm_RandomFloat01. | `answer = 1` | `gm_CalculateGebaeudeValue` `gm_RandomMod` `gm_RandomFloat01` `gm_AddTime` `cm_SendSetHE` | `0x00553731` |
+| 15 | 2 Walk to building and demand | tick |  | 3 Wait for answer | Otherwise f_b8 = gm_RandomMod(2). | `answer = coin` | `gm_CalculateGebaeudeValue` `gm_RandomMod` `gm_RandomFloat01` `gm_AddTime` `cm_SendSetHE` | `0x00553729` |
 | 16 | 3 Wait for answer | tick | `answer == 1` | 4 Protection period or leave | The owner pays and the building is protected for 0x30 hours. Building bit 0x100 is set and the demand goes from the building owner to the collector's house. It is added to the round value of the home building (+0xbc) if set. The collector's house gets text 0x1a8d, voice _NACHRICHTEN_HS_84. When the human owner agreed in the dialog, this is the second transfer of the same demand. | `paid = 1`<br>`protected_bit = 1`<br>`message = 0x1a8d` | `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `0x00553904` |
 | 17 | 3 Wait for answer | tick | `answer == 0` | 4 Protection period or leave | Refused: text 0x1a8e with voice _NACHRICHTEN_HS_85, next run in 5 minutes. | `message = 0x1a8e` | `gm_AddTime` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `0x005539b0` |
 | 18 | 3 Wait for answer | tick |  | 4 Protection period or leave | Any other value (2: no answer or already protected): text 0x1a8f, next run in 5 minutes. | `message = 0x1a8f` | `gm_AddTime` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `0x00553a45` |

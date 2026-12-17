@@ -12,7 +12,7 @@ Chooses one of 19 privilege actions for the computer player and routes it to a p
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 8 | 34 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Privilege action selection](../../svg/ai/ai-select-privilege-action.svg)
 

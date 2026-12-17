@@ -12,7 +12,7 @@ Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 2
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 17 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Umland (countryside) patrol action (kind 101)](../../svg/actions/he-run-umland-patrol.svg)
 
@@ -76,13 +76,13 @@ stateDiagram-v2
 | 6 | 1 Wait for arrival | step | `!hold && walking` | 1 Wait for arrival | Some men are still on the way; wait a little longer. Due = now + 4 minutes, cm_SendSetHE(1). |  | `gm_AddTime` `cm_SendSetHE` | `0x0055430a` |
 | 7 | 1 Wait for arrival | step | `!hold` | 2 Patrol | Everyone has arrived and the duty period starts now. +0x44 = now (patrol start), due = now + 10 minutes, cm_SendSetHE(2). |  | `gm_AddTime` `cm_SendSetHE` | `0x005542f1` |
 | 8 | 2 Patrol | step | `!hold && patrol_over` | 5 Return | The duty period is over without incident and the patrol turns for home. Due = now + 2 minutes, cm_SendSetHE(5). |  | `gm_AddTime` `gm_CompareGameTime` `cm_SendSetHE` | `0x00554388` |
-| 9 | 2 Patrol | step | `!hold && rival_found && coin` | 3 Await fight packet | Raiders of another house (an ambush action, kind 0x48) lie in wait at the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 hours. Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3). | `fights++` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `0x0055459e` |
+| 9 | 2 Patrol | step | `!hold && rival_found && coin` | 3 Await fight packet | Raiders of another house (an ambush action, kind 0x48) lie in wait at the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 minutes (native gm_AddTime(time, 0, 0x1e, 0) at 0x00554558; see findings). Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3). | `fights++` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `0x0055459e` |
 | 10 | 2 Patrol | step | `!hold` | 2 Patrol | Nothing happens; the men mill around the point and the patrol checks again later. Due = now + 10 minutes. In scene context 0 the members get new idle behavior around the point. cm_SendSetHE(2). |  | `gm_AddTime` `d3_FindSceneObject` `d3_TransformPoint` `he_CharacterBehavior` `cm_SendSetHE` | `0x0055461b` |
 | 11 | 3 Await fight packet | step | `!hold && !packet_done` | 3 Await fight packet | The fight scene is not ready yet; keep waiting. Due = now + 1 minute, cm_SendSetHE(3). |  | `gm_AddTime` `cm_GetCommandStatus` `cm_SendSetHE` | `0x00554640` |
-| 12 | 3 Await fight packet | step | `!hold && packet_result` | 4 Fight cutscene | The fight scene was created and is now running. +0xd4 = cutscene id from the result, cm_SendSetHE(4). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x00554664` |
-| 13 | 3 Await fight packet | step | `!hold` | 5 Return | The fight scene could not be created, so the patrol goes home. No result: cm_SendSetHE(5). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x0055465b` |
+| 12 | 3 Await fight packet | step | `!hold && packet_result` | 4 Fight cutscene | The fight scene was created and is now running. +0xd4 = cutscene id from the result, cm_SendSetHE(4). |  | `gm_AddTime` `cm_GetCommandStatus` `cm_GetCommandResult` `cm_SendSetHE` | `0x00554664` |
+| 13 | 3 Await fight packet | step | `!hold` | 5 Return | The fight scene could not be created, so the patrol goes home. No result: cm_SendSetHE(5). |  | `gm_AddTime` `cm_GetCommandStatus` `cm_GetCommandResult` `cm_SendSetHE` | `0x0055465b` |
 | 14 | 4 Fight cutscene | step | `!hold && cutscene_running` | 4 Fight cutscene | The fight is still going on; check again later. Due = now + 5 minutes, cm_SendSetHE(4). |  | `gm_AddTime` `cut_FindCutsceneById` `cm_SendSetHE` | `0x0055468f` |
-| 15 | 4 Fight cutscene | step | `!hold` | 5 Return | The fight is finished and the patrol goes home. |  | `cm_SendSetHE` | `0x0055465b` |
+| 15 | 4 Fight cutscene | step | `!hold` | 5 Return | The fight is finished and the patrol goes home. |  | `gm_AddTime` `cut_FindCutsceneById` `cm_SendSetHE` | `0x0055465b` |
 | 16 | 5 Return | step | `!hold` | -1 End | The men are released for other work and walk back to where they came from; the patrol then ends. Each member's action slot is cleared and it walks to the target stored at +0xcc / +0xd0. Due = now + 2 minutes, cm_SendSetHE(-1). |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `0x0055472e` |
 
 ## Events
@@ -112,6 +112,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunUmlandPatrol` | native disassembly | NEAR_MATCHING | GOLDTL `0x00554170` | [`he_RunUmlandPatrol.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c) |
+
+## Findings
+
+Native code differs from the recovered C source here.
+
+- he_RunUmlandPatrol.c:166 calls gm_AddTime(packet time, 0x1e, 0, 0), 30 hours, but GOLDTL native at 0x0055453e..0x0055457f pushes (0, 0x1e, 0), so the fight cutscene packet start time is now + 30 minutes.
 
 ## Notes
 

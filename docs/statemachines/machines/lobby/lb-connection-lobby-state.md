@@ -66,14 +66,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free slot | accept |  | Connected, not introduced | A player's game connects. The server gives it a slot and an id. The first player to connect becomes the host (server.c:1072). |  |  | `server.c:1067` |
 | 1 | Connected, not introduced | hello |  | In lobby, not yet joined | The client introduces itself with a type 3 packet. The server answers with the connection id and whether this client is host (1) or guest (2), then switches the slot to lobby mode (server.c:1325-1341). |  | `srv_PutConnSCommand` | `server.c:1349` |
-| 2 | In lobby, not yet joined | join | `!lobby_full` | Joined, not ready | The player's record is stored and announced to everybody in the lobby. The player is now visible. |  | `lb_ExPlayerHasJoined` | `lobbycommands.c:242` |
-| 3 | In lobby, not yet joined | join | `lobby_full` | Free slot | The lobby already holds the configured number of players. The newcomer is told 'Game is full' and disconnected. |  | `cm_ClosePlayerConnection` | `lobbycommands.c:153` |
-| 4 | Joined, not ready | ready | `want_ready` | Joined and ready | The player ticks 'ready'. Everybody in the lobby sees the mark. |  |  | `lobbycommands.c:80` |
-| 5 | Joined, not ready | ready | `!want_ready` | Joined, not ready | The player confirms 'not ready'. Nothing changes but the lobby is told again. |  |  | `lobbycommands.c:83` |
-| 6 | Joined and ready | ready | `!want_ready` | Joined, not ready | The player takes its 'ready' back, for example to change a setting. |  |  | `lobbycommands.c:83` |
-| 7 | Joined and ready | ready | `want_ready` | Joined and ready | The player repeats 'ready'. The lobby is told again. |  |  | `lobbycommands.c:80` |
-| 8 | Joined, not ready | leave |  | Leave requested | The player leaves. The others are told, and whether the leaver was the host. |  |  | `lobbycommands.c:277` |
-| 9 | Joined and ready | leave |  | Leave requested | A ready player leaves. The others are told. |  |  | `lobbycommands.c:277` |
+| 2 | In lobby, not yet joined | join | `!lobby_full` | Joined, not ready | The player's record is stored and announced to everybody in the lobby. The player is now visible. |  | `lb_ExPlayerHasJoined` | `lobbycommands.c:240` |
+| 3 | In lobby, not yet joined | join | `lobby_full` | Free slot | The lobby already holds the configured number of players. The newcomer is told 'Game is full' and disconnected. |  | `cm_ClosePlayerConnection` | `lobbycommands.c:151` |
+| 4 | Joined, not ready | ready | `want_ready` | Joined and ready | The player ticks 'ready'. Everybody in the lobby sees the mark. |  |  | `lobbycommands.c:79` |
+| 5 | Joined, not ready | ready | `!want_ready` | Joined, not ready | The player confirms 'not ready'. Nothing changes but the lobby is told again. |  |  | `lobbycommands.c:82` |
+| 6 | Joined and ready | ready | `!want_ready` | Joined, not ready | The player takes its 'ready' back, for example to change a setting. |  |  | `lobbycommands.c:82` |
+| 7 | Joined and ready | ready | `want_ready` | Joined and ready | The player repeats 'ready'. The lobby is told again. |  |  | `lobbycommands.c:79` |
+| 8 | Joined, not ready | leave |  | Leave requested | The player leaves. The others are told, and whether the leaver was the host. |  |  | `lobbycommands.c:275` |
+| 9 | Joined and ready | leave |  | Leave requested | A ready player leaves. The others are told. |  |  | `lobbycommands.c:275` |
 | 10 | Leave requested | loop | `!is_host` | Free slot | The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again. |  | `cm_ClosePlayerConnection` | `server.c:379` |
 | 11 | Leave requested | loop | `is_host` | Session ended by host | The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down. | `session_over = 1` |  | `server.c:374` |
 | 12 | Joined and ready | loop | `all_ready` | In game | All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game. |  |  | `server.c:390` |

@@ -12,7 +12,7 @@ Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGood
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `actor->f_1c8 & 8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Upkeep purchase done bit (f_1c8 bit 8)](../../svg/ai/ai-buy-stall-goods-done-flag.svg)
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The same bit is set by ai_CalcMeisterBank.c:178, ai_MeisterCollectTrans.c:188, 221 and 277, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:48. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank.c:178, ai_MeisterCollectTrans.c:188, 221 and 277, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:48, ai_MeisterCollectTrans.c:160, 192 and 249, ai_RequestAusbauUpgrade.c:27 and gm_TryAutoUpgradeBuildingSlots.c:61. ai_ManageMeisterWorkers.c:155 and ai_TryHireWorker.c:55 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.

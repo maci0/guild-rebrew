@@ -12,7 +12,7 @@ Run handler of action kind 0xa3. Four calls, three to five hours apart, each tak
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zigeuner event 0xa3: recurring loss of action points](../../svg/actions/he-update-event0a3.svg)
 
@@ -58,13 +58,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Tick 1 pending | step | `!owner_ok` | Freed | The afflicted character no longer exists, so the effect ends. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
-| 1 | 0 Tick 1 pending | step |  | 1 Tick 2 pending | Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008. | `ticks++` | `gm_AddTime` `gm_ModifyHealth` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
+| 1 | 0 Tick 1 pending | step |  | 1 Tick 2 pending | Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. | `ticks++` | `gm_LookupEntityRecordById` `gm_AddTime` `gm_RandomMod` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
 | 2 | 1 Tick 2 pending | step | `!owner_ok` | Freed | The afflicted character no longer exists, so the effect ends. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
-| 3 | 1 Tick 2 pending | step |  | 2 Tick 3 pending | Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008. | `ticks++` | `gm_AddTime` `gm_ModifyHealth` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
+| 3 | 1 Tick 2 pending | step |  | 2 Tick 3 pending | Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. | `ticks++` | `gm_LookupEntityRecordById` `gm_AddTime` `gm_RandomMod` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
 | 4 | 2 Tick 3 pending | step | `!owner_ok` | Freed | The afflicted character no longer exists, so the effect ends. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
-| 5 | 2 Tick 3 pending | step |  | 3 Tick 4 pending | Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008. | `ticks++` | `gm_AddTime` `gm_ModifyHealth` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
+| 5 | 2 Tick 3 pending | step |  | 3 Tick 4 pending | Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. | `ticks++` | `gm_LookupEntityRecordById` `gm_AddTime` `gm_RandomMod` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
 | 6 | 3 Tick 4 pending | step | `!owner_ok` | Freed | The afflicted character no longer exists, so the effect ends. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
-| 7 | 3 Tick 4 pending | step |  | 4 Done | Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008. The due time is then reset to now. | `ticks++` | `gm_AddTime` `gm_ModifyHealth` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
+| 7 | 3 Tick 4 pending | step |  | 4 Done | Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. When the owner had action points the due time is then reset to now; with none it stays 3 to 5 hours ahead, so the record is freed that much later. | `ticks++` | `gm_LookupEntityRecordById` `gm_AddTime` `gm_RandomMod` `gm_ModifyHealth` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_UpdateEvent0a3.c:28` |
 | 8 | 4 Done | step |  | Freed | The effect has run its course and is removed. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
 | 9 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed. |  | `he_FreeAction` | `he_UpdateEvent0a3.c:25` |
 | 10 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent0a3.c:23` |

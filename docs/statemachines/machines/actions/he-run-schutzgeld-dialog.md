@@ -12,7 +12,7 @@ Runs action kind 99, the message box that asks a human building owner to pay or 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schutzgeld (protection money) answer dialog](../../svg/actions/he-run-schutzgeld-dialog.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Open popup | `0` | initial | A collector demands protection money from a human owner; the message box has not been shown yet. Created by he_StartSchutzgeldDialog with a due time two minutes ahead. |  |
+| 0 Open popup | `0` | initial | A collector demands protection money from a human owner; the message box has not been shown yet. The start handler he_StartSchutzgeldDialog only sets the due time two minutes ahead. |  |
 | 1 Wait for answer | `1` | normal | The owner sees the demand and can pay or refuse. Popup Berufe\Messagebox_SCHUTZGELD is open. The deadline is three hours after opening. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Handled at the top of the next call: close the popup if one is open, free the record. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 5 | 1 Wait for answer | step | `!demand_ok` | Freed | The collector's demand or the building vanished while the player was reading: the message box is closed without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:49` |
 | 6 | 1 Wait for answer | step | `deadline_passed` | Freed | No answer within three hours. Nothing is written to the demand. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:68` |
 | 7 | 1 Wait for answer | step | `!prompt_active \|\| button == -1` | 1 Wait for answer | The owner has not answered the demand yet, or another popup has the input. |  |  | `he_RunSchutzgeldDialog.c:73` |
-| 8 | 1 Wait for answer | step | `button == 2` | Freed | The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand names a second building (f_bc) its round activity value grows by the amount. | `answer = 1`<br>`demand_state_sent = 3` | `cm_SendSetHE` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:84` |
+| 8 | 1 Wait for answer | step | `button == 2` | Freed | The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand has a home building (f_bc, where the collector returns) its round activity value grows by the amount. | `answer = 1`<br>`demand_state_sent = 3` | `cm_SendSetHE` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:84` |
 | 9 | 1 Wait for answer | step | `button == 1` | Freed | The owner refuses to pay and no money moves. The demand gets f_b8 = 0 and state 3. | `answer = 0`<br>`demand_state_sent = 3` | `cm_SendSetHE` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:101` |
 | 10 | 1 Wait for answer | step |  | Freed | Any other button value closes the popup without an answer. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunSchutzgeldDialog.c:107` |
 

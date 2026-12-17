@@ -12,7 +12,7 @@ Runs the Lager erweitern (extend warehouse) action. After one setup call it adds
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lager erweitern (warehouse extension) action](../../svg/actions/action-lager-erweitern.svg)
 
@@ -52,8 +52,8 @@ stateDiagram-v2
 | 1 | 1 Extending | tick | `!due` | 1 Extending | Next update time not reached. |  |  | `he_RunLagerErweitern.c:51` |
 | 2 | 1 Extending | tick | `due && !lager_found` | Freed | Reports "he_RunLagerErweitern():Wrong LagerID..." and frees the action. |  | `gm_ResolveEntityById` `ReportClientMessage` `he_FreeAction` | `he_RunLagerErweitern.c:112` |
 | 3 | 1 Extending | tick | `due && lager_found && steps_left > 1` | 1 Extending | The warehouse grows by one capacity unit and the extension continues. The next unit follows 15 minutes after the current game time: gm_AddTime(t, 0, 0xf, 0). | `steps_left--`<br>`units_added++` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerErweitern.c:106` |
-| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunLagerErweitern.c:66` |
-| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunLagerErweitern.c:117` |
+| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunLagerErweitern.c:66` |
+| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunLagerErweitern.c:117` |
 | 6 | -1 / -2 Cancelled | tick |  | Freed | A cancelled extension is dropped without a message and its record is released. |  | `he_FreeAction` | `he_RunLagerErweitern.c:46` |
 | 7 | 0 Start | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:44` |
 | 8 | 1 Extending | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:44` |
@@ -74,7 +74,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. Only read when the counter reaches 0. |
 | `owner_flag` | input | bool | 0 |  | The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606 (see character-script-flag). |
 | `steps_left` | internal | int | 3 | 0.. | f_b0 (+0xb0): remaining capacity units. The start value is set by the code that creates the action; 3 is a simulator default. |
-| `message_id` | output | int | 0 | 0 = none, 1542 = 0x606, 1547 = 0x60b | Text id passed to he_MessageBoxQuickjump when the extension completes. |
+| `message_id` | output | int | 0 | 0 = none, 1542 = 0x606, 1547 = 0x60b | Message type passed to he_MessageBoxQuickjump when the extension completes (the text is always 0x1bbb). |
 | `units_added` | output | int | 0 |  | Number of +1 attribute changes sent for the warehouse object (field +0xe). |
 
 ## Sources

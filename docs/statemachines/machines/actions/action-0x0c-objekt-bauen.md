@@ -12,7 +12,7 @@ Runs kind 0x0c, named HE_OBJEKT_BAUEN (build object) in he_ActionNames. It reque
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x0c (HE_OBJEKT_BAUEN) object creation](../../svg/actions/action-0x0c-objekt-bauen.svg)
 
@@ -88,4 +88,4 @@ stateDiagram-v2
 
 - he_RunAction0x0c never increments +0xc4. No writer was found by grep in the game sources, so what makes progress_done true is unverified; it may arrive through the 0xa0 byte payload of cm_ExSetHE.
 - State -1 is freed like -2 (line 65) but no writer of -1 for this kind was found; it is left out of the state list.
-- In state 2 the loop at lines 54-62 calls he_FreeAction and then still evaluates gm_CompareGameTime on the cleared record before leaving.
+- In state 2 the loop at lines 54-62 leaves at once after he_FreeAction (the break exits the do-while), so the freed record is not read again.

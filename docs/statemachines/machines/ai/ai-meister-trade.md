@@ -12,7 +12,7 @@ Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 21 | 36 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI Meister trade pass](../../svg/ai/ai-meister-trade.svg)
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | Send cart to repair (kind 0x10) |  | normal | The cart is sent for repair (HE_REPARATUR) and does not trade this time. The message carries the cart id at +0x58 and the missing condition 100 - cart byte +0x12 at +0x5c, is due 10 time units later (gm_AddTime) and has +0x64 = 5. The loop then advances without the query resync. Entry: `msg_type = 0x10`. |  |
 | Unload cart |  | normal | Every cart goods position is moved into the store or sold. | [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md) |
 | Route other store goods |  | normal | Store goods that appear in neither ai_ProductionGoodsPlans nor ai_ResourceRequests are loaded onto the cart as sale lines while fewer than 3 exist. A lane emptied this way is cleared with cm_RequestClearLagerslot. The pass runs over both collected lane sets. |  |
-| Load staged sell quantities |  | normal | Goods plans with a sell quantity (+0x44), then resource requests with a sell quantity (+0x18), are loaded onto free or matching cart lanes while fewer than 3 sale lines exist. A resource good without a city holder (gm_FindCityItemHolder == 0) is sold directly and its quantity zeroed. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
+| Load staged sell quantities |  | normal | Goods plans with a sell quantity (+0x44), then resource requests with a sell quantity (+0x18), are loaded onto free or matching cart lanes. The limit of 3 sale lines is checked between plans, not between lanes of one plan (0x48adda). A resource good without a city holder (gm_FindCityItemHolder == 0) is sold directly and its quantity zeroed. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
 | List purchases |  | normal | Each resource request with requested (+0x14) != 0 and a supplier becomes a purchase line: goods id, supplier entity id, quantity min(cart capacity, requested). requested is zeroed. Stops at 3 lines. |  |
 | Anything to send? |  | choice | The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line. | [Trade message gate and per tick counter](ai-meister-trade-dispatch-counter.md) |
 | Send kind 0x0b trade message |  | normal | Message with type 0x0b, +0x58 cart id, +0x5c first sale target or else first purchase supplier, +0x60 Meister entity id. Entry: `msg_type = 0x0b`, `dispatched++`. |  |
@@ -129,7 +129,7 @@ stateDiagram-v2
 | 17 | Send cart to repair (kind 0x10) | automatic |  | Cart loop | The repair is ordered; the next cart follows. |  | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048a118` |
 | 18 | Unload cart | automatic |  | Route other store goods | The cart is empty; it can be filled with goods to sell. |  |  | `0x0048a83f` |
 | 19 | Route other store goods | automatic |  | Load staged sell quantities | Goods the workshop neither makes nor needs are on the cart; next come the planned sales. |  | `cm_SendSellObjekt` `cm_RequestClearLagerslot` | `0x0048ac99` |
-| 20 | Load staged sell quantities | automatic |  | List purchases | The cart holds up to three goods to sell; next come the purchases. |  | `cm_SendSellObjekt` `gm_FindCityItemHolder` | `0x0048b006` |
+| 20 | Load staged sell quantities | automatic |  | List purchases | The planned sales are on the cart; next come the purchases. |  | `cm_SendSellObjekt` `gm_FindCityItemHolder` | `0x0048b006` |
 | 21 | List purchases | automatic |  | Anything to send? | Up to three purchases are listed for the trip. |  |  | `0x0048b06d` |
 | 22 | Anything to send? | automatic | `sale_lines + purchase_lines == 0` | Cart loop | Nothing was loaded and nothing is to be bought; the cart stays at home. |  |  | `0x0048b073` |
 | 23 | Anything to send? | automatic | `abort_flag` | Cart loop | The global abort flag is set, so the prepared trip is not sent. |  |  | `0x0048b1a5` |

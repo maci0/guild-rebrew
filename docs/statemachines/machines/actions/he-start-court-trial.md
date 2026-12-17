@@ -12,7 +12,7 @@ Create handler of the court trial (Prozess) action. It gives the trial a date on
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Court trial: create decision (kind 0x2c)](../../svg/actions/he-start-court-trial.svg)
 
@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtTrial.c:34` |
-| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial.c:44` |
-| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_AddTime` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:54` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:59` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  | `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartCourtTrial.c:34` |
+| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial.c:44` |
+| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:54` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:59` |
 
 ## Events
 

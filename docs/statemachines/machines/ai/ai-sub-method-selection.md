@@ -12,7 +12,7 @@ A start routine that lacks something (an item, a building, money) describes the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Prerequisite method selection (ai_SelectBestMethod)](../../svg/ai/ai-sub-method-selection.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not searching |  | initial | No prerequisite search is running. |  |
 | Asking the other methods |  | normal | Each usable method is pushed on the active stack, rated with the caller's order records, asked for a plan and popped again. | [Active method stack](ai-active-method-stack.md) |
-| Answer returned |  | normal | The order records of the winning helper were copied into the caller's records and its plan id returned. |  |
+| Answer returned |  | normal | The search is over. After a scan the order records of the winning helper were copied into the caller's records and its plan id returned; when nobody could help, the caller's records are still overwritten with the empty second-channel records (type 0, other fields never set) and 0 is returned. A refused call leaves the records untouched. |  |
 
 ## Transitions
 

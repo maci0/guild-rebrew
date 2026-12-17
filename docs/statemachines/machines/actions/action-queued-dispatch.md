@@ -4,7 +4,7 @@ Generated from [`data/actions/action-queued-dispatch.json`](../../data/actions/a
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.
+Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-queued-dispatch)
 
@@ -12,7 +12,7 @@ Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Active action list dispatch (he_RunQueuedActions)](../../svg/actions/action-queued-dispatch.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop.c:295). |
+| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop.c:295), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
 | `next` | next list entry | One loop iteration. |
 
 ## Variables

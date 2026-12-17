@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Undecided | frame |  | Counting | The host counts fighters and conquest points. |  |  | `cut_ResolveCombatWinner.c:63` |
-| 1 | Counting | automatic | `flags_total != 0 && flags_held == flags_total` | Surrender sent | The aggressor has taken every conquest point. The building falls, whoever is still standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:103` |
-| 2 | Counting | automatic | `raid_fighters <= 0` | Surrender sent | No man of the aggressor is left standing. | `loser = 1` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:83` |
-| 3 | Counting | automatic | `own_fighters <= 0` | Surrender sent | No defender is left standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:86` |
-| 4 | Counting | automatic |  | Undecided | Both sides can go on fighting. |  |  | `cut_ResolveCombatWinner.c:108` |
-| 5 | Surrender sent | confirmed |  | Decided | The surrender is carried out and the battle ends. |  |  | `cut_ResolveCombatWinner.c:59` |
+| 0 | Undecided | frame |  | Counting | The host counts fighters and conquest points. |  |  | `cut_ResolveCombatWinner.c:62` |
+| 1 | Counting | automatic | `flags_total != 0 && flags_held == flags_total` | Surrender sent | The aggressor has taken every conquest point. The building falls, whoever is still standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:102` |
+| 2 | Counting | automatic | `raid_fighters <= 0` | Surrender sent | No man of the aggressor is left standing. | `loser = 1` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:82` |
+| 3 | Counting | automatic | `own_fighters <= 0` | Surrender sent | No defender is left standing. | `loser = 2` | `cm_SendUpdateCutsceneEntitySlot` | `cut_ResolveCombatWinner.c:85` |
+| 4 | Counting | automatic |  | Undecided | Both sides can go on fighting. |  |  | `cut_ResolveCombatWinner.c:107` |
+| 5 | Surrender sent | confirmed |  | Decided | The surrender is carried out and the battle ends. |  |  | `cut_ResolveCombatWinner.c:58` |
 
 ## Events
 

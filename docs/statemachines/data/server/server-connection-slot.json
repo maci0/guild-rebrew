@@ -291,7 +291,7 @@
       "actions": [
         "flags &= ~0x2000"
       ],
-      "src": "lobbycommands.c:242",
+      "src": "lobbycommands.c:240",
       "doc": "The client reports that it entered the lobby and sent its player record."
     },
     {
@@ -302,7 +302,7 @@
       "actions": [
         "flags |= 0x800"
       ],
-      "src": "lobbycommands.c:81",
+      "src": "lobbycommands.c:80",
       "doc": "The player ticks ready in the lobby."
     },
     {
@@ -313,7 +313,7 @@
       "actions": [
         "flags &= ~0x800"
       ],
-      "src": "lobbycommands.c:84",
+      "src": "lobbycommands.c:83",
       "doc": "The player takes back the ready mark."
     },
     {
@@ -324,7 +324,7 @@
       "actions": [
         "flags |= 0x3000"
       ],
-      "src": "lobbycommands.c:277",
+      "src": "lobbycommands.c:275",
       "doc": "The player leaves the lobby and all others are told."
     },
     {
@@ -451,7 +451,7 @@
       "actions": [
         "flags |= 0x20"
       ],
-      "src": "command.c:5588",
+      "src": "command.c:5587",
       "doc": "The client reports that it finished its round start work and is ready for the clock."
     },
     {
@@ -462,7 +462,7 @@
         "flags |= 0x40"
       ],
       "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1695).",
-      "src": "command.c:5592"
+      "src": "command.c:5591"
     },
     {
       "from": "playing",
@@ -506,7 +506,7 @@
   ],
   "notes": [
     "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
-    "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:60, lobbycommands.c:124, lobbycommands.c:271). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
+    "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:59, lobbycommands.c:122, lobbycommands.c:269). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
     "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (server.c:1401).",
     "After a drop in any phase the calling loop receives -1 and the server thread ends (see server-main-thread-phases)."
   ]

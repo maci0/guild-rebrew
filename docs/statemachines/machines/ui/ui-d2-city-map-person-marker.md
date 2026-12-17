@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No marker | frame | `in_town && (!hidden \|\| in_vehicle) && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character of a relevant house is in town, so its emblem appears on the map. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap.c:213` |
-| 1 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap.c:266` |
-| 2 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap.c:258` |
-| 3 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap.c:169` |
-| 4 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap.c:171` |
+| 0 | No marker | frame | `in_town && (!hidden \|\| in_vehicle) && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character of a relevant house is in town, so its emblem appears on the map. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap.c:212` |
+| 1 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap.c:265` |
+| 2 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap.c:257` |
+| 3 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap.c:168` |
+| 4 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap.c:170` |
 
 ## Events
 

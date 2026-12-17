@@ -12,7 +12,7 @@ Runs action kind 74. he_AllocRndGeselle requests a new worker for the building a
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random journeyman (Geselle) hire action](../../svg/actions/action-hire-journeyman.svg)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 ## Notes
 
-- After the he_FreeAction at he_RunHireJourneymanAction.c:31 the function continues into the second test. If the target is missing while action_state is 0 and the command has completed, he_FreeAction runs a second time at line 65 and io_FormatTextBuffer receives a null target. The machine shows one free.
+- After the he_FreeAction at he_RunHireJourneymanAction.c:31 the function continues into the second test on the record he_FreeAction has zeroed: action_state now reads 0 and +0xbc reads 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_FormatTextBuffer gets a null target, and he_FreeAction runs a second time on the zeroed record (line 65), which decrements he_ActiveActionCount again. The machine shows one free.
 - action_state -1 is not tested: with -1 the function only reschedules itself.
 - he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle.c:22).
 - he_RunHireJourneymanAction.c carries only the GOLDDETL annotation; functions.tsv lists GOLD 0x005481e0, GOLDDETL 0x005365f0, GOLDTL 0x00550150, all RELOC.

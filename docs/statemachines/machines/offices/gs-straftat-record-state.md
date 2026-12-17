@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character currently watching the victim receives evidence. |  | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5946` |
-| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:5941` |
+| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character currently watching the victim receives evidence. |  | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5944` |
+| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:5939` |
 | 2 | 1 Active | hold |  | Held by a court action | A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial. |  |  | `cm_UpdateStraftatState.c:33` |
 | 3 | Held by a court action | unhold |  | 1 Active | The trial released the crime without a verdict on it, so it is on file again. |  |  | `cm_UpdateStraftatState.c:45` |
 | 4 | 1 Active | remove | `count > 1 && !force` | 1 Active | Ageing: the crime loses one step of life and stays on file because some life is left. | `count--`<br>`ret = 2`<br>returns `2` |  | `gs_RemoveStraftat.c:37` |

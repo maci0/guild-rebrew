@@ -10,9 +10,9 @@ A workshop master (Meister) hands out one planned job to its idle workers. The a
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 3 (Component) | 7 | 9 | `actionCtx[7], actionCtx[8]` |
+| dispatcher | 3 (Component) | 7 | 10 | `actionCtx[7], actionCtx[8]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister action dispatch (ai_DispatchMeisterAction)](../../svg/ai/ai-meister-action-dispatch.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     [*] --> s0
     any_state --> s3: dispatch [kind == 0x28 && free_workers ＞ 0 && quota ＞ 0 &…]
     any_state --> s1: dispatch [kind == 0x28]
+    any_state --> s3: dispatch [(kind == 0x14 || kind == 0x15 || kind == 0x8c) …]
     any_state --> s3: dispatch [(kind == 0x14 || kind == 0x15 || kind == 0x8c) …]
     any_state --> s2: dispatch [kind == 0x14]
     any_state --> s2: dispatch [kind == 0x15]
@@ -57,13 +58,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | dispatch | `kind == 0x28 && free_workers > 0 && quota > 0 && !free_slot` | Nothing sent | Harvest job but the workshop has no free plant record: the dispatch ends early and the call counter is not increased. | `sent = 0` |  | `0x00488030` |
 | 1 | any state | dispatch | `kind == 0x28` | Harvest jobs sent (0x28) | Each idle worker gets its own message of kind 0x28 until the quota is reached. Running 0x28 actions for the same goods reduce the quota. | `sent = min(free_workers, quota)`<br>`assigned += sent`<br>`calls++` | `he_StartHandlungSearch` `plt_FindRecordById` `cm_SendCopyEntityData` | `0x00488165` |
-| 2 | any state | dispatch | `(kind == 0x14 \|\| kind == 0x15 \|\| kind == 0x8c) && (free_workers == 0 \|\| quota == 0 \|\| !goods)` | Nothing sent | A group job with nobody free or without goods is not sent. | `sent = 0`<br>`calls++` |  | `0x004882c6` |
-| 3 | any state | dispatch | `kind == 0x14` | Group job sent | Herb gathering (Kraeuter, 0x14): the workers are sent out together, the message names the goods and the workshop's main room. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `0x0048819b` |
-| 4 | any state | dispatch | `kind == 0x15` | Group job sent | Catching vermin (Getier, 0x15): like 0x14 but the message also names the workshop's object 0xdd, or the main room when it has none. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `0x004882f0` |
-| 5 | any state | dispatch | `kind == 0x8c` | Group job sent | Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `cm_SendCopyEntityData` | `0x004884a7` |
-| 6 | any state | dispatch | `!running` | New action started | No action for these goods is running, so a new one is requested. Kind 4 names the workshop and a source, kind 8 the workshop and a store, kind 3 both stores. | `sent = 1`<br>`calls++` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` | `0x004886a8` |
-| 7 | any state | dispatch |  | Workers attached | The action is running; idle workers are assigned to it up to the quota. | `sent = 0`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `he_AssignActionSlot` | `0x0048886b` |
-| 8 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions.c:31` |
+| 2 | any state | dispatch | `(kind == 0x14 \|\| kind == 0x15 \|\| kind == 0x8c) && (free_workers == 0 \|\| quota == 0)` | Nothing sent | A group job with nobody free is not sent. | `sent = 0`<br>`calls++` |  | `0x004882de` |
+| 3 | any state | dispatch | `(kind == 0x14 \|\| kind == 0x15 \|\| kind == 0x8c) && !goods` | Nothing sent | A group job without goods is not sent, but the workers collected for it were already counted in ctx[8], so they count as assigned although no message went out. | `sent = 0`<br>`assigned += min(free_workers, quota)`<br>`calls++` |  | `0x004882e6` |
+| 4 | any state | dispatch | `kind == 0x14` | Group job sent | Herb gathering (Kraeuter, 0x14): the workers are sent out together, the message names the goods and the workshop's main room. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `0x0048819b` |
+| 5 | any state | dispatch | `kind == 0x15` | Group job sent | Catching vermin (Getier, 0x15): like 0x14 but the message also names the workshop's object 0xdd, or the main room when it has none. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `cm_SendCopyEntityData` | `0x004882f0` |
+| 6 | any state | dispatch | `kind == 0x8c` | Group job sent | Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `cm_SendCopyEntityData` | `0x004884a7` |
+| 7 | any state | dispatch | `!running` | New action started | No action for these goods is running, so a new one is requested. Kind 4 names the workshop and a source, kind 8 the workshop and a store, kind 3 both stores. | `sent = 1`<br>`calls++` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` | `0x004886a8` |
+| 8 | any state | dispatch |  | Workers attached | The action is running; idle workers are assigned to it up to the quota. | `sent = 0`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `he_AssignActionSlot` | `0x0048886b` |
+| 9 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions.c:31` |
 
 ## Events
 
@@ -96,7 +98,7 @@ stateDiagram-v2
 ## Notes
 
 - ai_DispatchMeisterAction is SIZE_MISMATCH in all editions (GOLD 0x004889e0, GOLDTL 0x00487f90, GOLDDETL 0x00476e60). Confirmed in the GOLDTL disassembly: the kind tests (0x28, 0x14, 0x15, 0x8c, then 4, 8, 3), the callee order in each branch, the writes to ctx[7] (+0x1c) and ctx[8] (+0x20), and the he_AssignActionSlot loop at the end.
-- Read from the C body only: the quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0), the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) and the message field offsets.
+- Read from the C body only: the message field offsets. The quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0) and the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) were checked natively in the 0x14 and attach paths (0x00488272-0x004882c3, 0x004887ae-0x00488885). The attach path for kinds 3, 4 and 8 omits the location test (+0x184), so workers away from the building are attached too.
 - In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions.c:38). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.
 - The job names come from the handlers of the action kinds, documented in the actions slice.
 - Callers by source search: ai_PlanMasterProduction, ai_RunResourceMaster, ai_RunWorkshopMaster, ai_StartMeisterProduction, ai_UpdateMeisterBuilding.

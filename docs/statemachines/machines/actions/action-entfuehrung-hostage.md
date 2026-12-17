@@ -12,7 +12,7 @@ Lives as long as a kidnap victim (+0xac) is held in the hideout building (+0xb0)
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Entfuehrung hostage (held kidnap victim) action, kind 0x3d](../../svg/actions/action-entfuehrung-hostage.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Holding | tick | `!lookups_ok` | -1 / -2 Cancelled | The victim or the hideout no longer exists, so nobody is held any more. Writes -1 to +0x70. |  | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` | `0x005699f5` |
-| 1 | 0 Holding | tick | `lookups_ok && held_level == 0 && flag2` | Freed | If building +0x65 is -1 it is first set to the victim id (0x5697e2). Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when he_GetEntityHomeTarget succeeds, writes -1 to building +0x65 and frees the record. | `released = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `0x00569805` |
+| 1 | 0 Holding | tick | `lookups_ok && held_level == 0 && flag2` | Freed | The counter reached 0 and the victim is set free. Posts text 0x19da with kind 0x5fb to the victim, starts movement home with tag at 0x6a69c8 when the victim has a character object (+0x184) and he_GetEntityHomeTarget succeeds, sends -1 for building +0x65 and frees the record. | `released = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_GetEntityHomeTarget` `ch_StartMovement` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_FreeAction` | `0x00569805` |
 | 2 | 0 Holding | tick | `lookups_ok && held_level == 0 && !flag2` | Freed | Jumps straight to he_FreeAction at 0x569a1f. |  | `he_FreeAction` | `0x005697ff` |
 | 3 | 0 Holding | tick | `lookups_ok && held_level > 0 && !flag2` | 0 Holding | The victim stays locked up, but this peer does not handle the hostage. Without flags & 2 the handler returns without action. |  | `gm_FindBuildingOwner` | `0x005698c6` |
 | 4 | 0 Holding | tick | `lookups_ok && held_level > 0 && flag2 && !owner_flag` | 0 Holding | The victim stays locked up, guarding costs the hideout owner 2 action points and the victim gets a message, but no ransom is demanded. he_RegisterApEvent(hideout owner index, [0x14b5280], -2, 0), where -2 is the change of action points, text 0x19c2 with kind 0x5f0 to the victim, then return. |  | `he_RegisterApEvent` `io_FormatTextBuffer` `he_PostEntityMessage` | `0x0056991e` |
@@ -85,3 +85,4 @@ stateDiagram-v2
 - The handler does not change +0x52 in state 0. he_InitAction0x3d copies gm_GameTime to +0x52 and +0xb4 (he_InitAction0x3d.c:9), so how often the holding branch repeats depends on the scheduler and on who changes victim byte +0x1b1; both are outside this function.
 - The writers of victim byte +0x1b1 (hostage counter) are not in this file. Kind 0x3e is handled by gm_HandleLoesegeld.
 - If held_level were above 4 the share is 0.1 (unsigned compare jb at 0x569939). If it matched none of the cases the share local would be uninitialised; that cannot happen for a nonzero byte.
+- Before the counter is tested, every state 0 call with both lookups ok writes the victim id into the local building field +0x65 when it holds -1 (0x005697e2, he_RunEntfuehrungHostage.c:60). This local write happens on the holding paths and on peers without flags & 2 as well.

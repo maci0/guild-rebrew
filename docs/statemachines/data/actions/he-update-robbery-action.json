@@ -199,9 +199,11 @@
       "calls": [
         "gm_GenerateShuffledIndices",
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
       ],
-      "doc": "Records the start time at +0x44, picks up to four random buildings within 950 units of the target as waypoints (+0xb4), clears +0xd8, +0xdc and +0xd4 and sends cm_SendSetHE(0).",
+      "doc": "Records the start time at +0x44, collects the first eight buildings found within 950 units of the target (not the target, not the start building +0xb0, not type 0x47) and stores up to four of them in shuffled order as waypoints (+0xb4), clears +0xd8, +0xdc and +0xd4 and sends cm_SendSetHE(0).",
       "src": "he_InitStreife.c:80"
     },
     {
@@ -219,7 +221,8 @@
       "guard": "!members_alive",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "No member id at +0xc4 resolves: cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:76"
@@ -231,7 +234,8 @@
       "guard": "interrupt && moving",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has caught an offender, so it breaks off before walking to its target, and its members are still moving. +0xd4 is not -1 (he_DetectNearbyPatrolAction stores the offender's action serial there), so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction.c:211"
@@ -246,7 +250,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has finished with the offender it caught and picks its next stop instead of setting out anew. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction.c:221"
@@ -276,7 +281,8 @@
       "guard": "!members_alive",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "No member id at +0xc4 resolves: cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:76"
@@ -288,7 +294,8 @@
       "guard": "interrupt && moving",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has caught an offender at the end of its shift, so the walk home waits while members are still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction.c:211"
@@ -303,7 +310,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has finished with the offender it caught. It goes back to choosing a next stop, where the shift time is tested again. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction.c:221"
@@ -333,7 +341,8 @@
       "guard": "!members_alive",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "No member id at +0xc4 resolves: cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:76"
@@ -345,7 +354,8 @@
       "guard": "interrupt && moving",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has caught an offender on its way to a stop, and its members are still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction.c:211"
@@ -360,7 +370,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has finished with the offender it caught on the way and picks its next stop. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction.c:221"
@@ -390,7 +401,8 @@
       "guard": "!members_alive",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "No member id at +0xc4 resolves: cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:76"
@@ -402,7 +414,8 @@
       "guard": "interrupt && moving",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has caught an offender before choosing its next stop, and its members are still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction.c:211"
@@ -417,7 +430,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol has finished with the offender it caught and can now choose its next stop. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction.c:221"
@@ -447,7 +461,8 @@
       "guard": "!members_alive",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "No member id at +0xc4 resolves: cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:76"
@@ -459,7 +474,8 @@
       "guard": "interrupt && moving",
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "The patrol is still busy with the offender it caught, because a member is still moving. +0xd4 is not -1, so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes.",
       "src": "he_UpdateRobberyAction.c:211"
@@ -474,7 +490,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById"
       ],
       "doc": "Nobody in the patrol is moving any more, so it lets the offender go and resumes its round. +0xd4 = -1 and cm_SendSetHE(3).",
       "src": "he_UpdateRobberyAction.c:221"
@@ -495,7 +512,9 @@
       "event": "step",
       "guard": "!bld_found",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:161",
       "doc": "The building to guard no longer exists, so the patrol ends."
@@ -508,7 +527,10 @@
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
       ],
       "doc": "All members walk to the target building (+0xac), movement name Streife. cm_SendSetHE(2) after 2 minutes.",
       "src": "he_UpdateRobberyAction.c:182"
@@ -519,14 +541,19 @@
       "event": "step",
       "guard": "moving",
       "doc": "A member's character instance field +0x128 is nonzero.",
-      "src": "he_UpdateRobberyAction.c:192"
+      "src": "he_UpdateRobberyAction.c:192",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "s2",
       "to": "s3",
       "event": "step",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:200",
       "doc": "Everybody has arrived. The patrol decides on its next stop."
@@ -537,7 +564,9 @@
       "event": "step",
       "guard": "elapsed_over",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_GetElapsedMinutes",
+        "gm_AddTime"
       ],
       "doc": "More than 480 minutes (8 hours) since the start time at +0x44.",
       "src": "he_UpdateRobberyAction.c:229"
@@ -551,7 +580,10 @@
         "wp++"
       ],
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_GetElapsedMinutes",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:237",
       "doc": "The next building of the round was removed. The patrol gives up the round and goes home."
@@ -567,7 +599,14 @@
       "calls": [
         "ch_StartMovement",
         "cm_RequestPlayAnimation",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_GetElapsedMinutes",
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "gm_RandomMod",
+        "gm_AddTime"
       ],
       "doc": "Members walk to waypoint +0xb4[wp] and queue a random gestik/* animation.",
       "src": "he_UpdateRobberyAction.c:264"
@@ -581,7 +620,9 @@
         "laps++"
       ],
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_GetElapsedMinutes",
+        "gm_AddTime"
       ],
       "doc": "Waypoints used up: next lap starts at the target again.",
       "src": "he_UpdateRobberyAction.c:278"
@@ -592,7 +633,9 @@
       "event": "step",
       "guard": "!bld_found",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:161",
       "doc": "The home building no longer exists. The patrol ends without the walk home and without a payment."
@@ -609,9 +652,17 @@
         "he_AssignActionSlot",
         "he_MessageBoxQuickjump",
         "cm_RequestMoveCredits",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "gm_LookupEntityRecordById",
+        "gm_RandomMod",
+        "cm_SendCancelCharacterActions",
+        "gm_ConvertUnitsToAmount",
+        "io_FormatTextBuffer",
+        "gm_AddTime"
       ],
-      "doc": "The shift ends and the house is paid. Members walk back to the start building (+0xb0, object 0x146). The house receives a random amount scaled by each member's level: cm_RequestMoveCredits(house, -1, town, amount), receiver first (message 0x1a6a). cm_SendSetHE(-1).",
+      "doc": "The shift ends and the house is paid. Members walk back to the start building (+0xb0, object 0x146). If at least one member has a character instance, the house receives a random amount scaled by each such member's level: cm_RequestMoveCredits(house, -1, town, amount), receiver first (message 0x1a6a). cm_SendSetHE(-1).",
       "src": "he_UpdateRobberyAction.c:152"
     },
     {
@@ -631,7 +682,9 @@
       "event": "step",
       "guard": "!members_alive",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:76",
       "doc": "No patrol member is left alive, so there is nobody to send home. The record is ended."
@@ -642,7 +695,9 @@
       "event": "step",
       "guard": "interrupt && moving",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:211",
       "doc": "The patrol has caught an offender and members are still walking: the abort is lost and the patrol waits (see notes)."
@@ -656,7 +711,9 @@
         "interrupt = 0"
       ],
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:221",
       "doc": "The patrol has just finished with an offender: the abort is lost and the patrol resumes its round (see notes)."
@@ -667,7 +724,9 @@
       "event": "step",
       "guard": "!bld_found",
       "calls": [
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime"
       ],
       "src": "he_UpdateRobberyAction.c:161",
       "doc": "The home building is gone, so the aborted patrol just ends."
@@ -678,9 +737,15 @@
       "event": "step",
       "calls": [
         "ch_StartMovement",
-        "he_FreeAction"
+        "he_FreeAction",
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "gm_LookupEntityRecordById",
+        "gm_RandomMod",
+        "cm_SendCancelCharacterActions",
+        "he_AssignActionSlot"
       ],
-      "doc": "Runs the walk home of state 1 without the payment, then frees.",
+      "doc": "Runs the walk home of state 1 without the payment, then frees. Each member is bound to the record with he_AssignActionSlot just before the record is freed.",
       "src": "he_UpdateRobberyAction.c:126"
     },
     {

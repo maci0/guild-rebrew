@@ -12,7 +12,7 @@ Runs action kind 0x19. A hired saboteur character is created, walks to the targe
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 12 | 47 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sabotage action](../../svg/actions/action-sabotage.svg)
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | schedule |  | 0 Wait for saboteur character | A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, else type 0xf. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, "SABOTAGE") requests the character; the command id goes to +0xc8. | `cmd_done = 0` | `gm_AddTime` `gm_StartFilteredEntitySearch` `cm_SendAllocCharacter` | `he_ScheduleSabotage.c:25` |
+| 0 | Created | schedule |  | 0 Wait for saboteur character | A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, or one of type 0xf when no type 0x16 building exists. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, "SABOTAGE") requests the character; the command id goes to +0xc8. | `cmd_done = 0` | `gm_AddTime` `gm_StartFilteredEntitySearch` `cm_SendAllocCharacter` | `he_ScheduleSabotage.c:25` |
 | 1 | 0 Wait for saboteur character | tick | `!cmd_done` | 0 Wait for saboteur character | The saboteur has not been created yet, so the action waits. The command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. |  | `cm_GetCommandStatus` | `0x005613a9` |
 | 2 | 1 Send to target | tick | `!cmd_done` | 1 Send to target | The saboteur is not sent off while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 0 clears +0xc8, so this wait is not expected here. |  | `cm_GetCommandStatus` | `0x005613a9` |
 | 3 | 2 Walking to target | tick | `!cmd_done` | 2 Walking to target | The saboteur's order to walk to the target has not been carried out yet, so the action waits. The movement command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. |  | `cm_GetCommandStatus` | `0x005613a9` |
@@ -192,10 +192,15 @@ stateDiagram-v2
 
 - [Sabotage explosion pass counter (+0xc2)](action-sabotage-effect-counter.md): Byte at +0xc2 of the Sabotage action record. State 4 clears it, state 5 plays the explosion once and increments it, and the next state 5 call sees it at 1 and moves on to state 6. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- he_RunSabotage.c:305 skips only the success texts and the crime record when the owner holds special object 0x2c0 after a won duel and still sends text 0x1737 to the other players and advances with +10 minutes; native GOLDTL 0x005618d1 jumps to the failure block (0x00561a7a) instead, so the saboteur's house loses 1 action point, texts 0x1013 and 0x1011 are posted and the state advances without a new due time.
+
 ## Notes
 
 - he_RunSabotage is NEAR_MATCHING in GOLDTL and GOLDDETL (0x00547550), so every transition was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).
-- Difference from the C body: in state 4 the native code jumps to the failure block when gm_HasActiveSpecialObject(owner, 0x2c0) is nonzero (0x005618d1), also after a won duel. The C body falls through to the success tail in that case. The machine follows the native code.
 - In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d). Kind 0x4f is the house fire (he_RegisterActionHandlers.c:245: he_StartHausbrand, he_RunHausbrand; see action-hausbrand): the request (he_RunSabotage.c:484-497) names the target building in +0x58 and fuel rand(16) + 20 - 3 * prototype byte +0x247 in +0x5c. he_RunHausbrand stops the fire only for building state_flags bit 0 and never tests special object 0x2c0, so a protected building still burns.
 - State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor). It is unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).
 - Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.

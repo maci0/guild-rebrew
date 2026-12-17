@@ -12,7 +12,7 @@ Executes method 0x3e: the character rents a grave for a dead relative or moves t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: handle a family grave](../../svg/ai/ai-run-handle-grave.svg)
 
@@ -37,8 +37,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
-| Grave rented |  | normal | A rent request for 10 years was sent. |  |
-| Remains moved |  | normal | A move request to the slot named in the second order was sent. |  |
+| Grave rented |  | normal | A rent request for 10 years was sent for the slot type in field a of the first order, at the price in field b. |  |
+| Remains moved |  | normal | A move request was sent: the remains leave the slot named in the second order (slot type field a, slot index field +0x10) for the slot type in field a of the first order, at the cost in field b of the first order. |  |
 
 ## Transitions
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `!target_ok` | Rejected | The dead relative gets no new grave, because the graveyard named in the order no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunHandleGrave.c:14` |
 | 1 | any state | run | `op == 4` | Grave rented | The family rents a grave for its dead relative. Operation 4 calls gv_RequestRentGrave with a lease of 10 years. | `ret = 0x3e`<br>returns `0x3e` | `gv_RequestRentGrave` | `ai_RunHandleGrave.c:17` |
-| 2 | any state | run | `op == 5` | Remains moved | The family moves its dead to a better grave. | `ret = 0x3e`<br>returns `0x3e` | `gv_SendMoveSlotEntry` | `ai_RunHandleGrave.c:21` |
+| 2 | any state | run | `op == 5` | Remains moved | The family moves its dead from the slot named in the second order to another slot type of the same graveyard. | `ret = 0x3e`<br>returns `0x3e` | `gv_SendMoveSlotEntry` | `ai_RunHandleGrave.c:21` |
 | 3 | any state | run |  | Rejected | Nothing happens to the dead, because the order names neither renting (4) nor moving (5). | `ret = 0`<br>returns `0` |  | `ai_RunHandleGrave.c:32` |
 
 ## Events

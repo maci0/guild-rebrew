@@ -266,7 +266,7 @@
     }
   ],
   "notes": [
-    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4927, server cm_ExChangeAttribute at command.c:4745 and server cm_ExSetAttribute at command.c:4840.",
+    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4926, server cm_ExChangeAttribute at command.c:4744 and server cm_ExSetAttribute at command.c:4839.",
     "The id is first passed through cm_ResolveSpecialEntityId (client) or gm_GetFieldByType (server), so -2, -3 and -4 refer to the record created earlier in the same batch."
   ]
 }

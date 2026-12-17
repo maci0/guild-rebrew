@@ -12,7 +12,7 @@ Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at l
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x2c (HE_PROZESS) court trial filing](../../svg/actions/action-0x2c-prozess.svg)
 

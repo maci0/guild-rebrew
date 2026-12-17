@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-beat-up.json`](../../data/ai/ai-run-beat-up.json
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a is sent with the victim, a randomly chosen henchman candidate and the price.
+Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a (HE_PRUEGEL) is sent with the victim at +0x60, a building picked by gm_SelectRandomEntityCandidate at +0x58 (the victim's home or current building, or a random building of a fixed type list) and the order's value +0x10 at +0x84.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-beat-up)
 
@@ -12,7 +12,7 @@ Executes method 0x18: the character has a victim beaten up. An action message of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Verpruegeln (beat up)](../../svg/ai/ai-run-beat-up.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_SelectRandomEntityCandidate` `cm_SendCopyEntityData` | `ai_RunBeatUp.c:32` |
+| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_LookupEntityRecordById` `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBeatUp.c:32` |
 | 1 | any state | run |  | Rejected | No victim named, or the victim is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBeatUp.c:25` |
 
 ## Events

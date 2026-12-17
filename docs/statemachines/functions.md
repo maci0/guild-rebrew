@@ -51,7 +51,7 @@ Game functions cited as the source of a machine.
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | RELOC |
-| `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | NEAR_MATCHING |
+| `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | RELOC |
 | `ai_CalcMeisterWache` | [Computer players overview](machines/ai/ai-overview.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterWache` | [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterWache` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | SIZE_MISMATCH |
@@ -766,8 +766,8 @@ Game functions cited as the source of a machine.
 | `cut_UpdateActiveBombs` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `cut_UpdateActiveBombs` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | RELOC |
 | `cut_UpdateClock` | [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md) | source | RELOC |
-| `cut_UpdateCombatEffects` | [Hidden fighter](machines/cutscenes/cut-combat-cloak-visibility.md) | native | NEAR_MATCHING |
-| `cut_UpdateCombatEffects` | [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md) | native | NEAR_MATCHING |
+| `cut_UpdateCombatEffects` | [Hidden fighter](machines/cutscenes/cut-combat-cloak-visibility.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md) | native | RELOC |
 | `cut_UpdateCombatHoverTarget` | [Mouse pointer on the battle map](machines/cutscenes/cut-combat-hover-cursor.md) | source | RELOC |
 | `cut_UpdateCombatSelectionBox` | [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md) | source | RELOC |
 | `cut_UpdateCombatTeamAI` | [Give up, attack or flee (turn-based party AI)](machines/cutscenes/cut-combat-team-ai.md) | native | SIZE_MISMATCH |
@@ -1023,8 +1023,8 @@ Game functions cited as the source of a machine.
 | `d2_RunBeweiseSichtenAltDialog` | [Beweise sichten (review evidence) dialog](machines/ui/ui-d2-beweise-sichten-dialog.md) | source | RELOC |
 | `d2_RunBeweiseSichtenDialog` | [Beweise sichten (review evidence) dialog](machines/ui/ui-d2-beweise-sichten-dialog.md) | source | RELOC |
 | `d2_RunBeweiseSichtenDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
-| `d2_RunBlutracheDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | native | NEAR_MATCHING |
-| `d2_RunBlutracheDialog` | [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunBlutracheDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | native | RELOC |
+| `d2_RunBlutracheDialog` | [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) | native | RELOC |
 | `d2_RunBonusAmountDialog` | [Bonus amount dialog](machines/ui/ui-d2-bonus-amount-dialog.md) | source | RELOC |
 | `d2_RunBorrowerKrediteDialog` | [Borrower loan list dialog](machines/ui/ui-d2-borrower-kredite-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunBrauenMenu` | [Brauerei contact menu](machines/ui/ui-d2-brauen-menu.md) | source | RELOC |
@@ -1098,7 +1098,7 @@ Game functions cited as the source of a machine.
 | `d2_RunFriedhofSeanceMenu` | [Friedhof seance menu](machines/ui/ui-d2-friedhof-seance-menu.md) | source | RELOC |
 | `d2_RunFriedhofSeanceMenu` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunFriedhofUpgradeWorkerDialog` | [Friedhof improve helper dialog](machines/ui/ui-d2-friedhof-upgrade-worker-dialog.md) | source | RELOC |
-| `d2_RunGebaeudeOptionenDialog` | [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunGebaeudeOptionenDialog` | [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) | native | RELOC |
 | `d2_RunGegenspionageDialog` | [Gegenspionage (counter espionage) order](machines/ui/ui-d2-gegenspionage-dialog.md) | source | RELOC |
 | `d2_RunGegenspionageDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
 | `d2_RunGeldleiheWechselDialog` | [Geldleihe Wechsel dialog](machines/ui/ui-d2-geldleihe-wechsel-dialog.md) | source | RELOC |
@@ -1339,7 +1339,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowSoundOptions` | [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) | source | RELOC |
 | `d2_ShowStatusBanner` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | RELOC |
 | `d2_ShowStatusBanner` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | native | NEAR_MATCHING |
+| `d2_ShowSupermap` | [Supermap debug view](machines/ui/ui-d2-supermap-dialog.md) | native | RELOC |
 | `d2_ShowTabbedSelectionDialog` | [Tabbed building or person list dialog](machines/ui/ui-d2-tabbed-selection-dialog.md) | source | RELOC |
 | `d2_ShowTechTreeEffects` | [Building upgrade effects dialog](machines/ui/ui-d2-tech-tree-effects-dialog.md) | native | SIZE_MISMATCH |
 | `d2_ShowTitleAward` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | RELOC |
@@ -1386,8 +1386,8 @@ Game functions cited as the source of a machine.
 | `d2_UpdateActionPopupFocus` | [All systems of the game](machines/app/game-systems.md) | source | RELOC |
 | `d2_UpdateActionPopupFocus` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_UpdateActionPopupFocus` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
-| `d2_UpdateActiveItemSlots` | [Inventory panel item slot](machines/ui/ui-d2-inventory-item-slot.md) | native | SIZE_MISMATCH |
-| `d2_UpdateActiveItemSlots` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
+| `d2_UpdateActiveItemSlots` | [Inventory panel item slot](machines/ui/ui-d2-inventory-item-slot.md) | native | RELOC |
+| `d2_UpdateActiveItemSlots` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
 | `d2_UpdateActiveSlotImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | RELOC |
 | `d2_UpdateAllRoutePointImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | RELOC |
 | `d2_UpdateAnimations` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | RELOC |
@@ -1419,8 +1419,8 @@ Game functions cited as the source of a machine.
 | `d2_UpdateFloatingStatTexts` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | RELOC |
 | `d2_UpdateHoverSlotDialogs` | [Action popup focus](machines/ui/ui-d2-action-popup-focus.md) | source | RELOC |
-| `d2_UpdateHoverTooltip` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | NEAR_MATCHING |
-| `d2_UpdateHoverTooltip` | [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) | native | NEAR_MATCHING |
+| `d2_UpdateHoverTooltip` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
+| `d2_UpdateHoverTooltip` | [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) | native | RELOC |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_UpdateKanoneCamera` | [Kanone camera mouse drag latch](machines/ui/ui-d2-kanone-camera-drag.md) | native | SIZE_MISMATCH |
@@ -1946,7 +1946,7 @@ Game functions cited as the source of a machine.
 | `evt_CloseAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | RELOC |
 | `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | RELOC |
-| `evt_EvaluateScriptExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | SIZE_MISMATCH |
+| `evt_EvaluateScriptExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | RELOC |
 | `evt_ExecuteCommand` | [Script engine command call](machines/events/script-command-call.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | RELOC |
@@ -2925,10 +2925,10 @@ Game functions cited as the source of a machine.
 | `io_ResetInputToCursor` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_SetMouseCursorPos` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_SwapMouseButtons` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | RELOC |
-| `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | native | SIZE_MISMATCH |
-| `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | native | SIZE_MISMATCH |
-| `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | native | SIZE_MISMATCH |
-| `io_UpdateMouseClickState` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | native | SIZE_MISMATCH |
+| `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | native | RELOC |
+| `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | native | RELOC |
+| `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | native | RELOC |
+| `io_UpdateMouseClickState` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | native | RELOC |
 | `IsRandomSecondChoice` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | RELOC |
 | `lb_AppendChatLog` | [Lobby chat routing](machines/lobby/lb-route-command.md) | source | RELOC |
 | `lb_AppendChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | RELOC |
@@ -3302,7 +3302,7 @@ Game functions cited as the source of a machine.
 | `sv_HandleObjects` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | native | SIZE_MISMATCH |
 | `sv_HandleObjects` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | SIZE_MISMATCH |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | SIZE_MISMATCH |
-| `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | native | SIZE_MISMATCH |
+| `sv_UpdateSceneHover` | [Scene hover target and cursor (sv_UpdateSceneHover)](machines/app/app-sv-scene-hover.md) | native | RELOC |
 | `sv_WaitForNetworkSync` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | RELOC |
 | `tb_CloseFunction` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | RELOC |
 | `tb_IsCallbackPaused` | [Time base callback slot](machines/runtime/runtime-tb-callback-slots.md) | source | RELOC |

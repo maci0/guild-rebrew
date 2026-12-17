@@ -12,7 +12,7 @@ Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one rou
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `meister->f_1b4 & 0x20` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Field planting latch](../../svg/ai/ai-run-resource-master-plant-latch.svg)
 

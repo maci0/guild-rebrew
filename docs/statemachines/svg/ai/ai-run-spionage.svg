@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 307" width="435" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-spionage" data-body="0 74 435 233">
-<title id="t">Run: Spionage (spy on a person)</title><desc id="d">Executes method 0x25: the character has a person spied on. Action message 0x18 carries the actor, its current building, the target person and a duration or strength value.</desc>
+<title id="t">Run: Spionage (spy on a person)</title><desc id="d">Executes method 0x25: the character has a person spied on. Action message 0x18 carries the actor, its current building (-1 when it is in none), the target person and a duration or strength value.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

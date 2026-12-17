@@ -12,7 +12,7 @@ Runs while the global he_Event0x85Enabled is nonzero. It waits for the world HUD
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Event 0x85: automatic building tour](../../svg/actions/action-event-0x85.svg)
 

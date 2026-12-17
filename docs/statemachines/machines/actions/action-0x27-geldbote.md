@@ -12,7 +12,7 @@ Runs kind 0x27, named HE_GELDBOTE (money messenger). The create handler schedule
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x27 (HE_GELDBOTE) money messenger](../../svg/actions/action-0x27-geldbote.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Being created |  | initial | Inside he_CreateEventFromRequest, action_state = 0. |  |
-| 0 In transit | `0` | normal | The messenger is on the road with the money and arrives one day after leaving. due_time = creation + 24 hours. |  |
+| 0 In transit | `0` | normal | The messenger is on the road with the money and arrives one day after leaving. due_time = creation + 24 hours with the minute field +0x58 set to 0, so it is due at the start of that hour. |  |
 | -2 Owner invalid | `-2` | normal | The character who should get the money no longer exists, so nothing is delivered. Set by he_CancelInvalidBuildingAction. |  |
 | Freed |  | final | The messenger has delivered the money, or the delivery was dropped. he_FreeAction cleared the record. |  |
 

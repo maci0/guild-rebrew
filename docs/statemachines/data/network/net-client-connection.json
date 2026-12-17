@@ -72,12 +72,12 @@
     {
       "id": "connect-none",
       "label": "nt_ConnectTcp(0, 0)",
-      "doc": "The game starts without a server (main_RunGameLoop.c:282)."
+      "doc": "The game starts without a server (main_RunGameLoop.c:278)."
     },
     {
       "id": "connect-host",
       "label": "nt_ConnectTcp(host, port)",
-      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:278)."
+      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:274)."
     },
     {
       "id": "peer-closed",

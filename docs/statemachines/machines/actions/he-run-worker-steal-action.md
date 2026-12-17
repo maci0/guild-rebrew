@@ -12,7 +12,7 @@ One-shot action. A worker whose relation to the employer is -26 or worse removes
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Worker steals from the workplace action (kind 0x34)](../../svg/actions/he-run-worker-steal-action.svg)
 

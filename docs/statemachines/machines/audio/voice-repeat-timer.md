@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Sample playing | sample-done-tick | `blocked` | Repeat off | The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead. |  |  | `sb_UpdateVoices.c:94` |
-| 1 | Sample playing | sample-done-tick |  | Interval running | The sound finished and is set to repeat. The waiting time starts now. | `start_tick = now` |  | `sb_UpdateVoices.c:91` |
-| 2 | Interval running | sample-done-tick | `blocked` | Repeat off | The voice was stopped while it waited for its repeat. The repeat is cancelled. |  |  | `sb_UpdateVoices.c:94` |
-| 3 | Interval running | sample-done-tick | `start_tick + interval < now` | Sample playing | The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1. | `loop_count = loop_count != 0 ? loop_count - 1 : 0`<br>`start_tick = 0`<br>`restarts++` | `sb_StartVoice` | `sb_UpdateVoices.c:85` |
-| 4 | Interval running | sample-done-tick |  | Interval running | The waiting time between two plays is not over yet. |  |  | `sb_UpdateVoices.c:82` |
+| 0 | Sample playing | sample-done-tick | `blocked` | Repeat off | The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead. |  |  | `sb_UpdateVoices.c:593` |
+| 1 | Sample playing | sample-done-tick |  | Interval running | The sound finished and is set to repeat. The waiting time starts now. | `start_tick = now` |  | `sb_UpdateVoices.c:590` |
+| 2 | Interval running | sample-done-tick | `blocked` | Repeat off | The voice was stopped while it waited for its repeat. The repeat is cancelled. |  |  | `sb_UpdateVoices.c:593` |
+| 3 | Interval running | sample-done-tick | `start_tick + interval < now` | Sample playing | The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1. | `loop_count = loop_count != 0 ? loop_count - 1 : 0`<br>`start_tick = 0`<br>`restarts++` | `sb_StartVoice` | `sb_UpdateVoices.c:584` |
+| 4 | Interval running | sample-done-tick |  | Interval running | The waiting time between two plays is not over yet. |  |  | `sb_UpdateVoices.c:581` |
 | 5 | Repeat off | started |  | Sample playing | A new start of the voice arms the repeat logic again. | `start_tick = 0` |  | `sb_StartVoice.c:92` |
 
 ## Events

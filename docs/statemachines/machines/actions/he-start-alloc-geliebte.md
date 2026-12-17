@@ -12,7 +12,7 @@ Create handler of the Geliebte (lover) action. It rejects a missing or already t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geliebte: create decision (kind 0x6f)](../../svg/actions/he-start-alloc-geliebte.svg)
 
@@ -39,16 +39,16 @@ stateDiagram-v2
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
 | 0 Untouched (hold flag) | `0` | final | The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game. |  |
 | -1 Cancel requested | `-1` | final | The chosen character cannot become a Geliebte (lover); the action cancels itself a minute later. Due time now + 1 minute. |  |
-| 2 Requested | `2` | final | The target is now marked as someone's lover and likes the owner more; the action continues in state 2 of its per-step handler. Target gets bit 0x800000, relation value 0x32 is applied from owner to target, f_b4 = 0, f_b8 = 2, f_bc = -1. |  |
+| 2 Requested | `2` | final | The target is now marked as someone's lover and likes the owner more; the action continues in state 2 of its per-step handler. Target gets bit 0x800000, relation value 0x32 is applied from owner to target, f_b4 = 0, f_b8 = 2, f_bc = -1, due time now + 1 minute. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAllocGeliebte.c:22` |
-| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The chosen character no longer exists. | `requested_state = -1` | `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte.c:29` |
-| 2 | Record filled, action_state 0 | create | `target_taken` | -1 Cancel requested | The chosen character is already somebody's lover. | `requested_state = -1` | `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte.c:33` |
-| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_StartAllocGeliebte.c:37` |
+| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  | `gm_LookupEntityRecordById` | `he_StartAllocGeliebte.c:22` |
+| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The chosen character no longer exists. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte.c:29` |
+| 2 | Record filled, action_state 0 | create | `target_taken` | -1 Cancel requested | The chosen character is already somebody's lover. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartAllocGeliebte.c:33` |
+| 3 | Record filled, action_state 0 | create |  | 2 Requested | The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32. | `requested_state = 2` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendLogAction` `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendTraceEnd` `cm_SendSetHE` | `he_StartAllocGeliebte.c:37` |
 
 ## Events
 

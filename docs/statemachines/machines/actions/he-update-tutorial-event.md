@@ -12,7 +12,7 @@ Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 10 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial event action](../../svg/actions/he-update-tutorial-event.svg)
 

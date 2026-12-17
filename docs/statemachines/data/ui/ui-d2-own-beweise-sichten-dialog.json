@@ -114,7 +114,7 @@
         "empty_text = 0",
         "details_for = -1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:64",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:63",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -131,7 +131,7 @@
       "from": "build",
       "to": "open",
       "guard": "count != 0",
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:87",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:86",
       "calls": [
         "d2_DrawPersonCard",
         "d2_CreateRightAlignedText",
@@ -145,7 +145,7 @@
       "actions": [
         "empty_text = 1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:106",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:105",
       "calls": [
         "io_AppendText",
         "d2_SetOverlayAnimation"
@@ -159,7 +159,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:111",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:110",
       "doc": "The player closes the list with the right mouse button."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "details_for = card"
       ],
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:123",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:122",
       "calls": [
         "d2_ShowBeweiseDetails"
       ],
@@ -180,7 +180,7 @@
       "from": "open",
       "to": "open",
       "event": "press",
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:116",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:115",
       "doc": "The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card."
     },
     {
@@ -188,7 +188,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:129",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:128",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -199,7 +199,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunOwnBeweiseSichtenDialog.c:129",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:128",
       "doc": "Nothing closed the list this frame; it stays on screen."
     }
   ],

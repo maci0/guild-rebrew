@@ -91,7 +91,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Every attack order marks the fighter as having fought.",
-      "src": "cut_ExecuteCombatAttack.c:167"
+      "src": "cut_ExecuteCombatAttack.c:164"
     },
     {
       "from": "fought",

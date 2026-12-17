@@ -150,7 +150,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap.c:273",
+      "src": "d3_UpdateNodeShadowMap.c:272",
       "doc": "The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground."
     },
     {
@@ -165,7 +165,7 @@
         "d3_RenderProjectedShadow",
         "d3_SubmitShadowPatch"
       ],
-      "src": "d3_UpdateNodeShadowMap.c:263",
+      "src": "d3_UpdateNodeShadowMap.c:262",
       "doc": "The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh."
     },
     {
@@ -173,7 +173,7 @@
       "to": "bound",
       "event": "update",
       "doc": "Nothing changed or texture not ready: keep the existing shadow.",
-      "src": "d3_UpdateNodeShadowMap.c:269"
+      "src": "d3_UpdateNodeShadowMap.c:268"
     }
   ],
   "notes": [

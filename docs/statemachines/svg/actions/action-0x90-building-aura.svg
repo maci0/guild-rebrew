@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 614 714" width="614" height="714" role="img" aria-labelledby="t d" data-machine="action-0x90-building-aura" data-body="0 74 614 640">
-<title id="t">Action 0x90 building aura pulses</title><desc id="d">Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. After the fourth pulse the record lingers 22 hours and ends, which blocks a second 0x90 on the same building for that time.</desc>
+<title id="t">Action 0x90 building aura pulses</title><desc id="d">Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

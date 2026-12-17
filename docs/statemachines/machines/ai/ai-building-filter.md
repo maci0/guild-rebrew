@@ -12,7 +12,7 @@ ai_MatchesBuildingFilter decides whether a building suits an AI search. The filt
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building filter for AI searches](../../svg/ai/ai-building-filter.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 0 | any state | test | `!has_filter` | Building matches | No filter at all means every building is acceptable. | `ret = 1`<br>returns `1` |  | `0x005cfb0b` |
 | 1 | any state | test | `!has_building` | Building rejected | A filter without a building or requester matches nothing. | `ret = 0`<br>returns `0` |  | `0x005cfb1e` |
 | 2 | any state | test | `mask_empty && mode == 0` | Building matches | An empty filter (no category mask, no ownership mode) accepts every building. | `ret = 1`<br>returns `1` |  | `0x005cfb30` |
-| 3 | any state | test | `usable_only && !usable` | Building rejected | The filter asks for usable buildings only (top bit of the high mask) and this one is disabled (flag bit 1 at +0x5a) or has no scene object. | `ret = 0`<br>returns `0` |  | `0x005cfb92` |
+| 3 | any state | test | `usable_only && !usable` | Building rejected | The filter asks for usable buildings only (top bit of the high mask) and this one is disabled (bit value 1 at +0x5a) or has no scene object. | `ret = 0`<br>returns `0` |  | `0x005cfb92` |
 | 4 | any state | test | `!category_hit` | Building rejected | The building's category is not in the wanted set. | `ret = 0`<br>returns `0` |  | `0x005cfbbd` |
 | 5 | any state | test | `owner_excluded` | Building rejected | The owner is one of the four excluded owners listed in the filter. | `ret = 0`<br>returns `0` |  | `0x005cfc89` |
 | 6 | any state | test | `mode == 0` | Building matches | No ownership rule is set, so the category match decides. | `ret = 1`<br>returns `1` |  | `0x005cfbd5` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `category_hit` | input | bool | 1 |  | The bit of the building type's category is set in the mask. |
 | `mode` | input | int | 0 | 0 = 0 any, 1 = 1 ownerless, 2 = 2 owned, 3 = 3 mine or ownerless, 4 = 4 mine, 5 = 5 not mine, 6 = 6 foreign, 7 = 7 private rival | Ownership rule, filter word 4. |
 | `owner_rule_ok` | input | bool | 1 |  | The building's owner slot (+0x27, 0xffff for none) satisfies the selected rule. |
-| `owner_excluded` | input | bool | 0 |  | Filter flag bit 1 at +0x14 is set and the owner is one of the four ids at +0x1c. |
+| `owner_excluded` | input | bool | 0 |  | Filter flag value 1 at +0x14 is set and the owner is one of the four ids at +0x1c. |
 | `ret` | output | bool | 0 |  | 1 when the building matches. |
 
 ## Sources
@@ -102,6 +102,6 @@ stateDiagram-v2
 
 - ai_MatchesBuildingFilter is SIZE_MISMATCH in all editions (GOLD 0x005c38f0, GOLDTL 0x005cfb00, GOLDDETL 0x005b1520). The whole GOLDTL body (512 bytes, jump table at 0x005cfce0) was read and agrees with the C reconstruction.
 - Natively the three results (category, ownership, exclusion) are computed in that order and combined at the end; the model tests them in an order that gives the same result.
-- Rule 7 compares against the owner of gm_CityEntity (the town).
-- Both search helpers compare the favor against the same filter float for the lower and upper bound (ai_CollectMatchingBuildings.c:60, ai_FindEntityInFavorRange.c:48), so with a favor window active only an exact match passes. Both are RELOC matched.
-- ai_CollectMatchingBuildings returns up to maxCount building ids; ai_FindEntityInFavorRange stops at the first. Seen callers: he_StartDeathPact and the secret room run routines.
+- Rule 7 compares the owner against the first word of *gm_CityEntity, the town entity's own id (0x005cfc70-0x005cfc76).
+- Both search helpers compare the favor against the same float, filter word 17, for the lower and upper bound (ai_CollectMatchingBuildings.c:60, ai_FindEntityInFavorRange.c:48; GOLDTL 0x004a6102 and 0x004a6110 both read [esp+0x5c] with the filter at esp+0x18). Neither helper writes that word, so it holds stale stack data; the minimum and maximum arguments only decide whether the test runs. With a favor window active only a favor equal to that stale value passes. Both helpers are RELOC matched.
+- ai_CollectMatchingBuildings returns up to maxCount building ids; ai_FindEntityInFavorRange stops at the first. About 27 routines call them, among them he_StartDeathPact, he_RunAssassinAction, he_InitSpionage, the secret room run routines and many ai_Start* action planners.

@@ -12,7 +12,7 @@ One character (+0xac) instills fear in another (+0xb0). Kind 0x4b, HE_FURCHT_EIN
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) u)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](../../svg/actions/action-0x4b.svg)
 
@@ -55,8 +55,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not created | create | `replica` | 0 Waiting | This peer only mirrors the action. It announces nothing and waits for the driving peer. |  |  | `he_StartAction0x4b.c:21` |
-| 1 | Not created | create | `flag2 && !(a_found && b_found)` | -1 Cancelled | One of the two characters does not exist, so the action is called off before anything is announced. |  | `cm_SendSetHE` | `he_StartAction0x4b.c:29` |
-| 2 | Not created | create | `flag2` | 0 Waiting | The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0). | `announced = 1` | `gm_AddTime` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartAction0x4b.c:34` |
+| 1 | Not created | create | `flag2 && !(a_found && b_found)` | -1 Cancelled | One of the two characters does not exist, so the action is called off before anything is announced. |  | `gm_AddTime` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_StartAction0x4b.c:29` |
+| 2 | Not created | create | `flag2` | 0 Waiting | The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0). | `announced = b_player` | `gm_AddTime` `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartAction0x4b.c:34` |
 | 3 | Not created | create |  | 0 Waiting | The action is scheduled 24 hours ahead without an announcement from this peer. |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x4b.c:39` |
 | 4 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists or has died, so the framework calls the action off before the handler runs. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 5 | 0 Waiting | tick | `!cmd_done` | 0 Waiting | Waits for the pending command. |  |  | `he_HandleAction0x4b.c:13` |
@@ -84,6 +84,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `a_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the character who instills the fear. |
 | `b_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the affected character. |
+| `b_player` | input | bool | 1 |  | The affected character's entity_state is 6 or 7, the condition for posting message 0x1d64. |
 | `announced` | output | bool | 0 |  | Message 0x1d64 was posted to the +0xb0 entity (only when its entity_state is 6 or 7). |
 
 ## Sources

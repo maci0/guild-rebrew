@@ -12,7 +12,7 @@ Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 5 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hauch des Verfalls: create decision (kind 0x89)](../../svg/actions/he-start-hauch-des-verfalls.svg)
 
@@ -49,9 +49,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartHauchDesVerfalls.c:26` |
-| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls.c:31` |
-| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `he_FreeAction` | `he_StartHauchDesVerfalls.c:49` |
-| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls.c:53` |
+| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls.c:31` |
+| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls.c:49` |
+| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls.c:53` |
 
 ## Events
 

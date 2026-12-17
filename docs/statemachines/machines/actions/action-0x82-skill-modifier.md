@@ -12,7 +12,7 @@ Runs action kind 0x82. The create handler schedules the record +0xb8 hours ahead
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `((HE_ACTION_RECORD*) u)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x82 (timed skill modifier expiry)](../../svg/actions/action-0x82-skill-modifier.svg)
 

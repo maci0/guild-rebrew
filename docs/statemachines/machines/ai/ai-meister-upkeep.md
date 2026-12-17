@@ -12,7 +12,7 @@ The fixed order of housekeeping a workshop master (Meister) of the guard house, 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 9 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Upkeep pass of a service master (Wache, Diebe, Raeuber)](../../svg/ai/ai-meister-upkeep.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | Trade pass |  | normal | Carts are loaded with surplus and sent to buy what is missing. | [AI Meister trade pass](ai-meister-trade.md) |
 | Promote and hire |  | normal | At 07:00, 12:00 and 18:00 the master reviews its staff. | [Meister promotes and hires workers](ai-meister-worker-hiring.md) |
 | Capacity upgrade |  | normal | The master tries to get more storage space for his building. gm_TryAutoUpgradeBuildingSlots runs first, then the master's own paid upgrade request for the store. | [Meister requests a capacity upgrade (Ausbau)](ai-ausbau-upgrade-request.md) |
-| Buy stall goods |  | normal | Upkeep goods for the building are bought once per hour slot. | [AI Meister building upkeep purchases](ai-buy-stall-goods.md) |
+| Buy stall goods |  | normal | At 07:00, 12:00 or 18:00 the master may pay for a repair of the building and buy one missing building extension; a finished purchase step blocks further ones until the next round. | [AI Meister building upkeep purchases](ai-buy-stall-goods.md) |
 | Train workers |  | normal | Poorly trained idle workers are chosen once per round and up to two at a time are sent to train. | [Meister sends workers to training](ai-worker-training.md) |
 | Trade specific duty |  | normal | What the workshop exists for. For the guard house (Wache) this is the patrol and attack choice; the thief and robber masters have their own duty code not covered by this machine. | [Duty choice of the guard master (Wache)](ai-wache-duty.md) |
 
@@ -99,5 +99,5 @@ stateDiagram-v2
 ## Notes
 
 - ai_CalcMeisterWache is SIZE_MISMATCH in GOLDTL (0x00480330). The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.
-- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, SIZE_MISMATCH) and ai_CalcMeisterRaeuber (0x004823c0, NEAR_MATCHING) show the same chain in their C bodies (ai_CalcMeisterDiebe.c:139 to 169, ai_CalcMeisterRaeuber.c:93 to 104). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe.c:166).
+- ai_CalcMeisterDiebe (GOLDTL 0x004813b0, SIZE_MISMATCH) and ai_CalcMeisterRaeuber (0x004823c0, NEAR_MATCHING) show the same chain in their C bodies (ai_CalcMeisterDiebe.c:139 to 169, ai_CalcMeisterRaeuber.c:95 to 104). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe.c:166).
 - Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade.

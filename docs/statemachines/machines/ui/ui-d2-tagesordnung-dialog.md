@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Count office slots | call | `slots <= 0` | Returned: no slots | No office seats exist for this level. |  |  | `d2_RunTagesordnungDialog.c:38` |
-| 1 | Count office slots | call | `level < 8` | Form special\tagesordnung open | Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id. | `page = 1` | `d2_LoadForm` `io_AppendText` | `d2_RunTagesordnungDialog.c:76` |
-| 2 | Count office slots | call |  | Form special\tagesordnung open | Special office id 0x24 selects flag 0x8000, 0x25 selects 0x10000, any other nonzero id 0x4000 in entity field +0x1cc. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_AppendText` | `d2_RunTagesordnungDialog.c:104` |
-| 3 | Form special\tagesordnung open | rmb |  | Form destroyed | The player right clicks to put the agenda away. |  | `d2_DestroyForm` | `d2_RunTagesordnungDialog.c:151` |
+| 0 | Count office slots | call | `slots <= 0` | Returned: no slots | No office seats exist for this level. |  |  | `d2_RunTagesordnungDialog.c:37` |
+| 1 | Count office slots | call | `level < 8` | Form special\tagesordnung open | Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id. | `page = 1` | `d2_LoadForm` `io_AppendText` | `d2_RunTagesordnungDialog.c:75` |
+| 2 | Count office slots | call |  | Form special\tagesordnung open | Special office id 0x24 selects flag 0x8000, 0x25 selects 0x10000, any other nonzero id 0x4000 in entity field +0x1cc. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_AppendText` | `d2_RunTagesordnungDialog.c:103` |
+| 3 | Form special\tagesordnung open | rmb |  | Form destroyed | The player right clicks to put the agenda away. |  | `d2_DestroyForm` | `d2_RunTagesordnungDialog.c:150` |
 
 ## Events
 

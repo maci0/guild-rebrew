@@ -12,7 +12,7 @@ Byte at +0xc2 of the Sabotage action record. State 4 clears it, state 5 plays th
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `*(unsigned char*) (action + 0xc2)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sabotage explosion pass counter (+0xc2)](../../svg/actions/action-sabotage-effect-counter.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not played | duel |  | 0 Not played | The outcome of the sabotage is about to be decided, so no explosion counts as shown. The counter is cleared at the start of the duel step. |  |  | `0x0056183a` |
 | 1 | 1 Played | duel |  | 0 Not played | A new duel step resets the counter, so the explosion can play once after it. |  |  | `0x0056183a` |
-| 2 | 0 Not played | tick5 | `target_found` | 1 Played | Explosion effects and damage record, then increment. |  |  | `0x00562096` |
+| 2 | 0 Not played | tick5 | `target_found` | 1 Played | The target building still exists, so the explosion is shown once. The sound plays only while the scene context index at 0x6b8010 is 0; the 0x4f entity record and the smoke, debris and explosion emitters need the building's scene object, and the emitters also need that index to be 0. The counter is incremented in every case and the next run is 0 or 1 minute later. |  |  | `0x00562096` |
 | 3 | 0 Not played | tick5 |  | 0 Not played | The target building is gone, so there is nothing to blow up and no explosion is shown. action_state = -1, the counter is unchanged. |  |  | `0x00561d51` |
 | 4 | 1 Played | tick5 |  | 1 Played | Compare with 1 at function entry of case 5; leaves for state 6. |  |  | `0x00561c33` |
 

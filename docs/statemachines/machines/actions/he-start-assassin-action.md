@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-assassin-action.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
 
-Create handler of the assassin action. A house may run one assassin at a time; the survivor requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
+Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-assassin-action)
 
@@ -12,7 +12,7 @@ Create handler of the assassin action. A house may run one assassin at a time; t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Assassin: create decision (kind 0x99)](../../svg/actions/he-start-assassin-action.svg)
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAssassinAction.c:24` |
-| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction.c:28` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction.c:43` |
+| 1 | Record filled, action_state 0 | create | `house_has_assassin` | Cancel sent and freed | Each house may have only one assassin contract at a time; the extra one is refused with a message. | `requested_state = -1`<br>`freed = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction.c:28` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested: assassin ordered | The contract is accepted and the game asks for the assassin character to be created. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction.c:43` |
 
 ## Events
 

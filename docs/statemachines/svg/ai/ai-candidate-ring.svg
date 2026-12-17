@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 456" width="526" height="456" role="img" aria-labelledby="t d" data-machine="ai-candidate-ring" data-body="0 74 526 382">
-<title id="t">Candidate ring start and step</title><desc id="d">After the candidate table is built, ai_CandidateRingPtr gets a start entry and a step so that later pickers visit the candidates in a pseudo random but complete order. With more than 3 candidates the start is random and the step is a small prime that must not divide the count.</desc>
+<title id="t">Candidate ring start and step</title><desc id="d">After the candidate table is built, ai_CandidateRingPtr gets a start entry and a step so that later pickers visit the candidates in a pseudo random order. With more than 3 candidates the start is random and the step is 1 or a small prime below the count; a step that divides the count is moved up or down by one, which does not guarantee that every entry is visited (count 6 with step 3 becomes 2 or 4).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -12,7 +12,7 @@ After each travel tick he_RunTransport increments the counter at +0xd4. On tick 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 9 | `action[0xf1]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Transport tick counter, loss roll and wear roll](../../svg/actions/he-run-transport-wear-check.svg)
 
@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Not rolled | `0` | initial | The journey is young and the cart has not been tested for wear yet. |  |
-| 1 Roll passed | `1` | normal | The cart passed its wear test and takes no road damage on this journey. |  |
-| 2 Damaged | `2` | normal | The cart was worn by the road (worse in snow or rain) and lost condition. |  |
+| 0 Not rolled | `0` | initial | The journey is young and the transporter has not been tested for wear yet. |  |
+| 1 Roll passed | `1` | normal | The transporter passed its wear test and takes no road damage on this journey. |  |
+| 2 Damaged | `2` | normal | The transporter was worn by the road (worse in snow or rain) and lost condition. |  |
 | Transporter lost |  | final | The transporter was destroyed on the road and the transport ends. cm_SendKillTransporter and cm_SendSetHE(-1). |  |
 
 ## Transitions
@@ -50,8 +50,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | tick | `ticks + 1 == 5 && lost_roll` | Transporter lost | On the fifth travel tick a weak transporter can be lost entirely; the owner is told. Message 0x1c46 with code 0x5ec to the owning house. | `ticks++` | `gm_RandomMod` `he_PostEntityMessage` `cm_SendKillTransporter` `cm_SendSetHE` | `0x0055ec5a` |
-| 1 | 0 Not rolled | tick | `ticks + 1 >= 5 && wear_roll` | 2 Damaged | The cart fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 1 of transporter +0x20 is clear. | `ticks++`<br>`damage = -10` | `gm_RandomMod` `he_PostEntityMessage` `gm_ChangeObjektZustand` | `0x0055ee68` |
-| 2 | 0 Not rolled | tick | `ticks + 1 >= 5` | 1 Roll passed | The cart passes its one wear test for this journey. | `ticks++` |  | `0x0055ee7a` |
+| 1 | 0 Not rolled | tick | `ticks + 1 >= 5 && wear_roll` | 2 Damaged | The transporter fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 0x01 of transporter +0x20 is clear. | `ticks++`<br>`damage = -10` | `gm_RandomMod` `he_PostEntityMessage` `gm_ChangeObjektZustand` | `0x0055ee68` |
+| 2 | 0 Not rolled | tick | `ticks + 1 >= 5` | 1 Roll passed | The transporter passes its one wear test for this journey. | `ticks++` |  | `0x0055ee7a` |
 | 3 | 0 Not rolled | tick |  | 0 Not rolled | Too early in the journey for any roll; only the tick counter advances. | `ticks++` |  | `0x0055ed14` |
 | 4 | 1 Roll passed | tick |  | 1 Roll passed | The wear test is already passed; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |
 | 5 | 2 Damaged | tick |  | 2 Damaged | The damage is already applied; only the tick counter advances. | `ticks++` |  | `0x0055ed06` |

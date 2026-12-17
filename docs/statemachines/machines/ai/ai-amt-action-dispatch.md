@@ -12,7 +12,7 @@ Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI office action dispatch (ai_ExecuteAmtAction)](../../svg/ai/ai-amt-action-dispatch.svg)
 

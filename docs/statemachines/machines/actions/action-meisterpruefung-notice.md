@@ -12,7 +12,7 @@ Action kind 0x25. When the time at +0x52 is reached it opens a popup (text 0x159
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterpruefung training notice (action 0x25)](../../svg/actions/action-meisterpruefung-notice.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 8 | 1 Wait for answer | tick |  | 1 Wait for answer | A button value this action does not know is ignored and the popup stays open. |  |  | `he_RunMeisterpruefungNotice.c:89` |
 | 9 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungNotice.c:92` |
 | 10 | 0 Open popup | cancel |  | -1 / -2 Cancelled | The house has just received a master diploma, so the unread notice about training is withdrawn. he_InitMeisterpruefungPassed finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1. |  | `he_InitMeisterpruefungPassed` | `he_InitMeisterpruefungPassed.c:18` |
-| 11 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  | `he_InitMeisterpruefungPassed` | `he_InitMeisterpruefungPassed.c:18` |
+| 11 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | The house receives its diploma while the notice is on screen, so the notice is withdrawn. he_InitMeisterpruefungPassed finds the first matching kind 0x25 record of the house and sets action_state = -1; the next call closes the popup. |  | `he_InitMeisterpruefungPassed` | `he_InitMeisterpruefungPassed.c:18` |
 
 ## Events
 
@@ -94,6 +94,7 @@ stateDiagram-v2
 ## Notes
 
 - In GOLD the accept value is 0 instead of 2 (compile time constant in the source).
-- State 1 reads the slot pointer at +0x74 without a null check.
+- State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice.c:80-83).
+- When the character at +0xac is not found in state 0 the popup is still opened and action_state still becomes 1, but no sound plays and no text is added (he_RunMeisterpruefungNotice.c:49-73).
 - Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.
 - GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes).

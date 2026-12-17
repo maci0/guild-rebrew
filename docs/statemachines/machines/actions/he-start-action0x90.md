@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-action0x90.json`](../../data/actions/he-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Action 0x90 building aura pulses](action-0x90-building-aura.md)
 
-Create handler of action kind 0x90. Only one such action may exist per target building; the survivor spawns a kind 0x91 action, pays action points and is armed. Create step of the parent machine action-0x90-building-aura.
+Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-action0x90)
 
@@ -12,7 +12,7 @@ Create handler of action kind 0x90. Only one such action may exist per target bu
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x90: create decision](../../svg/actions/he-start-action0x90.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x90.c:41` |
 | 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90.c:45` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0. | `requested_state = 0` | `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90.c:51` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90.c:51` |
 
 ## Events
 

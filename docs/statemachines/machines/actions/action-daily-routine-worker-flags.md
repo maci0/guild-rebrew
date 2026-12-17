@@ -12,7 +12,7 @@ Two bits in the flag word +0x1c8 of each character record that keep the daily ro
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 4 | 11 | `*(unsigned int*) (entity + 0x1c8) & 0x1800` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](../../svg/actions/action-daily-routine-worker-flags.svg)
 
@@ -75,8 +75,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `away_from_work` | input | bool | 1 |  | he_GetEntityReturnTarget succeeded and its target differs from the current place of the character. |
-| `away_from_home` | input | bool | 1 |  | he_GetEntityHomeTarget succeeded and its target differs from the current place of the character. |
+| `away_from_work` | input | bool | 1 |  | he_GetEntityReturnTarget succeeded and its target differs from the current place of the character. The morning pass sets 0x1000 only on workers it actually moves: an early direct placement (0x005677ce), a walk (0x00567785) or the opening sweep (0x005678f6). A worker skipped by the walk conditions stays unflagged. |
+| `away_from_home` | input | bool | 1 |  | he_GetEntityHomeTarget succeeded and its target differs from the current place of the character. The evening passes set 0x800 even when no movement starts (no tavern found, or the 0x40 limit of the player-workplace pass). |
 
 ## Sources
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_RequestChangeBits(id, 0x1c8, 4, a, b) sets mask a and clears mask b. cm_RequestChangeBits.c:11-15 (RELOC) puts a at +0x1c and b at +0x20 of a cmdt_CHANGE_BITS (0x19) packet, and the client executor at dispatch table entry 0x19, GOLDTL 0x004c8cb0 (cm_ExModifyEntityFieldBits, RELOC), first ANDs the field with ~b and then ORs in a (0x004c8d12 to 0x004c8d22 for size 4). The server's cm_ExChangeBits (command.c:5133) does the same. Clearing comes first, so a bit in both masks ends set.
+- cm_RequestChangeBits(id, 0x1c8, 4, a, b) sets mask a and clears mask b. cm_RequestChangeBits.c:11-15 (RELOC) puts a at +0x1c and b at +0x20 of a cmdt_CHANGE_BITS (0x19) packet, and the client executor at dispatch table entry 0x19, GOLDTL 0x004c8cb0 (cm_ExModifyEntityFieldBits, RELOC), first ANDs the field with ~b and then ORs in a (0x004c8d12 to 0x004c8d22 for size 4). The server's cm_ExChangeBits (command.c:5132) does the same. Clearing comes first, so a bit in both masks ends set.
 - The local copy of the flag word keeps 0x1000 after the evening pass until the change-bits command is applied.
 - Other bits of +0x1c8 belong to other features and are not modelled.
 - gm_BeginPlayerTurn (NEAR_MATCHING) and gm_SimulatePoliticians (SIZE_MISMATCH) were checked in the GoldTL disassembly only at the instructions cited. The conditions under which gm_SimulatePoliticians sets or clears the bit are not modelled; the second call (set) has no counterpart at gm_SimulatePoliticians.c:108, which shows only the clear.

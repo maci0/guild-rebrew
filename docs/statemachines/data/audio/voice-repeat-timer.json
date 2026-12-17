@@ -105,7 +105,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices.c:94",
+      "src": "sb_UpdateVoices.c:593",
       "doc": "The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead."
     },
     {
@@ -115,7 +115,7 @@
       "actions": [
         "start_tick = now"
       ],
-      "src": "sb_UpdateVoices.c:91",
+      "src": "sb_UpdateVoices.c:590",
       "doc": "The sound finished and is set to repeat. The waiting time starts now."
     },
     {
@@ -123,7 +123,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices.c:94",
+      "src": "sb_UpdateVoices.c:593",
       "doc": "The voice was stopped while it waited for its repeat. The repeat is cancelled."
     },
     {
@@ -140,13 +140,13 @@
         "sb_StartVoice"
       ],
       "doc": "The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1.",
-      "src": "sb_UpdateVoices.c:85"
+      "src": "sb_UpdateVoices.c:584"
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "sample-done-tick",
-      "src": "sb_UpdateVoices.c:82",
+      "src": "sb_UpdateVoices.c:581",
       "doc": "The waiting time between two plays is not over yet."
     },
     {

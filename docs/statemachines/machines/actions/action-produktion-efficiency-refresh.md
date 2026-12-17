@@ -12,7 +12,7 @@ A byte counter at +0xd0 of the Produktion record adds up worked minutes. When it
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `e[0xd0] (unsigned byte)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion hourly efficiency refresh counter](../../svg/actions/action-produktion-efficiency-refresh.svg)
 
@@ -21,8 +21,8 @@ stateDiagram-v2
     state "Counting worked minutes" as s0
     state "Refresh due" as s1
     [*] --> s0
-    s0 --> s1: tick [minutes + elapsed ≥ 60]
-    s0 --> s0: tick [minutes + elapsed ＜ 60]
+    s0 --> s1: tick [((minutes + elapsed) & 0xff) ≥ 60]
+    s0 --> s0: tick [((minutes + elapsed) & 0xff) ＜ 60]
     s1 --> s1: tick [elapsed ≥ 60]
     s1 --> s0: tick [elapsed ＜ 60]
 ```
@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Counting worked minutes | tick | `minutes + elapsed >= 60` | Refresh due | An hour of work has accumulated, so the workers' efficiency is recalculated on the next pass. The elapsed work minutes are added if positive. | `minutes = (minutes + elapsed) & 0xff` | `gm_CalcElapsedWorkMinutes` | `0x0057201e` |
-| 1 | Counting worked minutes | tick | `minutes + elapsed < 60` | Counting worked minutes | Less than an hour of work has accumulated, so the efficiency values stay as they are. | `minutes += elapsed` | `gm_CalcElapsedWorkMinutes` | `0x0057201e` |
-| 2 | Refresh due | tick | `elapsed >= 60` | Refresh due | Recompute, reset to 0, then add this pass's minutes. | `minutes = elapsed & 0xff`<br>`refreshes++` | `gm_GetEntityHealthRatio` `gm_GetEntitySkill` `ahm_CalcRecipeProductivityBonus` `gm_CountBuildingWorkers` `gm_CalcAvgEntityFavor` | `0x00571ff0` |
+| 0 | Counting worked minutes | tick | `((minutes + elapsed) & 0xff) >= 60` | Refresh due | An hour of work has accumulated, so the workers' efficiency is recalculated on the next pass. The elapsed work minutes are added if positive. | `minutes = (minutes + elapsed) & 0xff` | `gm_CalcElapsedWorkMinutes` | `0x0057201e` |
+| 1 | Counting worked minutes | tick | `((minutes + elapsed) & 0xff) < 60` | Counting worked minutes | Less than an hour of work has accumulated, so the efficiency values stay as they are. | `minutes = (minutes + elapsed) & 0xff` | `gm_CalcElapsedWorkMinutes` | `0x0057201e` |
+| 2 | Refresh due | tick | `elapsed >= 60` | Refresh due | Recompute, reset to 0, then add this pass's minutes. | `minutes = elapsed & 0xff`<br>`refreshes++` | `cm_RequestCopyEntityData` `gm_LookupEntityRecordById` `gm_GetEntityHealthRatio` `gm_GetEntitySkill` `ahm_CalcRecipeProductivityBonus` `gm_HasActiveSpecialObject` `he_HasZigeunerAction0x9f` `gm_CountBuildingWorkers` `gm_CalcAvgEntityFavor` `gm_CalcElapsedWorkMinutes` | `0x00571ff0` |
 | 3 | Refresh due | tick | `elapsed < 60` | Counting worked minutes | For each of the 8 worker ids at +0x8c: health ratio, times (skill 1 + 0.5) for worker types 27 and 28 (0.01 if their +0x1b4 bit 0 is set), times the recipe bonus if +0x1cc bit 2 is set, times 1.25 if the house holds object 0x2ba. The average goes to +0xd4, times 0.9 if he_HasZigeunerAction0x9f. Favor bonus +0xcc = (average favor - 0.5) * 0.25. When the building's work intensity level is not 2, cm_RequestCopyEntityData(owner, worker, 2 - level, 0) is sent per worker. | `minutes = elapsed`<br>`refreshes++` | `cm_RequestCopyEntityData` `gm_LookupEntityRecordById` `gm_GetEntityHealthRatio` `gm_GetEntitySkill` `ahm_CalcRecipeProductivityBonus` `gm_HasActiveSpecialObject` `he_HasZigeunerAction0x9f` `gm_CountBuildingWorkers` `gm_CalcAvgEntityFavor` | `0x00571ff0` |
 
 ## Events

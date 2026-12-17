@@ -12,7 +12,7 @@ Action kind 103 (0x67). One day after creation it announces a building for Pacht
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pacht (lease auction) announcement action](../../svg/actions/action-pacht.svg)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suspended` | input | bool | 0 |  | Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything. |
+| `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, f_ac) found the building. |
 | `bidders` | input | int | 2 | 0..8 | Houses collected in state 1: player houses (kind 6 or 7, level > 0, not busy) whose gm_AccumulateTyped2 value reaches f_b0, then the richest AI houses (kind 3, 4 or 5), 8 at most. |
 | `announced` | output | bool | 0 |  | Message 0x11be (icon 0x601) was posted to every player house with level > 0. |

@@ -12,7 +12,7 @@ ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI proposal for the tax rate laws 9 and 10](../../svg/ai/ai-law-rate-proposal.svg)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `value` | input | int | 10 | 0..100 | Current value of the law. |
 | `class_special` | input | bool | 0 |  | gm_MapEntityStatRange of the character's class byte is 1, 2, 3 or 5. |
 | `treasury_low` | input | bool | 0 |  | The town treasury holds less than three times the office salary sum (law 9: three times a quarter of it). |
-| `rnd` | input | int | 1 | 0..2 | Random number 0..2 (law 9) or 0..1 (law 10). |
+| `rnd` | input | int | 1 | 0..2 | Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:69, 72, 77). |
 | `target` | internal | int | 0 |  | Value the AI considers right. |
 | `proposal` | output | int | 0 |  | Proposed new value. |
 | `ret` | output | bool | 0 |  | 1 when a change is proposed. |

@@ -491,7 +491,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:71",
+      "src": "sb_UpdateVoices.c:570",
       "doc": "The fade in time is over. The sound now plays at its full set loudness."
     },
     {
@@ -501,7 +501,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:47",
+      "src": "sb_UpdateVoices.c:546",
       "doc": "The fade in continues: the loudness is raised in proportion to the time since the start."
     },
     {
@@ -515,7 +515,7 @@
       "calls": [
         "msx_EndSample"
       ],
-      "src": "sb_UpdateVoices.c:64",
+      "src": "sb_UpdateVoices.c:563",
       "doc": "The fade out time is over. The sound is ended and the voice can be reused."
     },
     {
@@ -525,7 +525,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:57",
+      "src": "sb_UpdateVoices.c:556",
       "doc": "The fade out continues: the loudness is lowered in proportion to the time since the stop request."
     },
     {
@@ -533,7 +533,7 @@
       "to": "repeat-wait",
       "event": "sample-done",
       "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
-      "src": "sb_UpdateVoices.c:78",
+      "src": "sb_UpdateVoices.c:577",
       "doc": "The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals."
     },
     {
@@ -544,7 +544,7 @@
         "has_callback = 0"
       ],
       "doc": "On the next update the callback, if set, is called once and cleared.",
-      "src": "sb_UpdateVoices.c:95"
+      "src": "sb_UpdateVoices.c:594"
     },
     {
       "from": "fade-in",
@@ -553,7 +553,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:95",
+      "src": "sb_UpdateVoices.c:594",
       "doc": "The sample finished while fading in. The end callback is called and the voice returns to the pool."
     },
     {
@@ -563,7 +563,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:95",
+      "src": "sb_UpdateVoices.c:594",
       "doc": "The sample finished before its fade out was over. The end callback is called and the voice returns to the pool."
     },
     {
@@ -577,14 +577,14 @@
       "calls": [
         "sb_StartVoice"
       ],
-      "src": "sb_UpdateVoices.c:87",
+      "src": "sb_UpdateVoices.c:586",
       "doc": "The repeat interval has passed. The sample plays again and one repeat is used up."
     },
     {
       "from": "repeat-wait",
       "to": "repeat-wait",
       "event": "tick",
-      "src": "sb_UpdateVoices.c:91",
+      "src": "sb_UpdateVoices.c:590",
       "doc": "The repeat interval is still running. The voice stays silent."
     },
     {

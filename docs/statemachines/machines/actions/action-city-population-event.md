@@ -4,7 +4,7 @@ Generated from [`data/actions/action-city-population-event.json`](../../data/act
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a homeless non-player character, or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.
+Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a non-player character without a workplace (+0x16c), or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-city-population-event)
 
@@ -12,7 +12,7 @@ Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (s
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 22 | `((HE_ACTION_RECORD*) p)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](../../svg/actions/action-city-population-event.svg)
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 | 0 | Record allocated | create | `!replica` | 0 Start of cycle | The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0). | `changes = 0` | `cm_SendSetHE` | `he_InitAction0x6d.c:16` |
 | 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d.c:12` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `command.c:5567` |
+| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `command.c:5566` |
 | 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 6 | 0 Start of cycle | tick | `!replica` | 1 Evaluate city statistics | A new cycle starts with nobody added or killed, and the town is judged in a moment. Clears +0xac and +0xb4, multiplies +0xb0 by 0. Due in 5 seconds. | `changes = 0` | `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |
@@ -89,9 +89,9 @@ stateDiagram-v2
 | 12 | 2 Immigration rolls | tick | `!replica && hour < 20 && !roll_hit` | 2 Immigration rolls | Threshold -= step. Due in 1 hour. |  | `gm_RandomFloat01` `gm_AddTime` `cm_SendSetHE` | `0x00556438` |
 | 13 | 3 Wait for new character | tick | `!replica && alloc_status == 0` | 3 Wait for new character | Command still pending. Due in 1 second. |  | `cm_GetCommandStatus` `gm_AddTime` `cm_SendSetHE` | `0x0055649a` |
 | 14 | 3 Wait for new character | tick | `!replica && (alloc_status == 2 \|\| !alloc_result)` | 6 Death rolls | The new inhabitant never arrived, and the town goes on with the hourly death rolls instead. The command failed (0x005564c2) or returned no record (0x0055651b): +0xb8 = -1, due in 1 hour. |  | `cm_GetCommandStatus` `cm_GetCommandResult` `gm_AddTime` `cm_SendSetHE` | `0x005564dc` |
-| 15 | 3 Wait for new character | tick | `!replica && alloc_status == 1 && alloc_result` | 1 Evaluate city statistics | Searches up to 0x100 buildings from a random index for a category 1 building with a free resident slot and assigns it as Wohnsitz. Gives the character (gm_RandomMod(50) + 51) * 32 money, paid by nobody (cm_RequestTransferCurrencyNoKill with -1 as payer), resets entity fields +2 and +0xc. Due in 1 hour. cm_SendSetHE(1) is pushed at 0x00556699. | `changes++`<br>`immigrants++` | `gm_GetBuildingSlotLimits` `cm_RequestSetWohnsitz` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `gm_AddTime` `cm_SendSetHE` | `0x00556347` |
+| 15 | 3 Wait for new character | tick | `!replica && alloc_status == 1 && alloc_result` | 1 Evaluate city statistics | Searches up to 0x100 buildings from a random index for a category 1 building with a free resident slot and assigns it as Wohnsitz. Gives the character (gm_RandomMod(50) + 51) * 32 money, paid by nobody (cm_RequestTransferCurrencyNoKill with -1 as payer), sets entity field +2 to 0 and +0xc to gm_RandomMod(2), 0 or 1 at random (0x00556500 to 0x00556648). Due in 1 hour. cm_SendSetHE(1) is pushed at 0x00556699. | `changes++`<br>`immigrants++` | `gm_GetBuildingSlotLimits` `cm_RequestSetWohnsitz` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `gm_AddTime` `cm_SendSetHE` | `0x00556347` |
 | 16 | 6 Death rolls | tick | `!replica && hour >= 20` | 7 Rehousing pass | Same exit as state 2 (0x005566d3 jumps into its code). | `due_minutes = hour * 60 + 1` | `cm_SendSetHE` | `0x00556347` |
-| 17 | 6 Death rolls | tick | `!replica && hour < 20 && roll_hit` | 1 Evaluate city statistics | The town has too many people, and one homeless non-player character dies. Scans up to 0x300 entity slots from a random index and applies -2000 health to the first eligible one. +0xb8 = -1. Due in 30 minutes, then the town is judged again. | `changes += victim_found`<br>`deaths += victim_found` | `gm_RandomFloat01` `gm_ApplyEntityHealthDelta` `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |
+| 17 | 6 Death rolls | tick | `!replica && hour < 20 && roll_hit` | 1 Evaluate city statistics | Too many inhabitants sleep in the streets, and one character of kind 0 without a workplace (+0x16c = 0, checked at 0x00556732) dies; whether he has a Wohnsitz is not tested. Scans up to 0x300 entity slots from a random index and applies -2000 health to the first eligible one. +0xb8 = -1. Due in 30 minutes, then the town is judged again. | `changes += victim_found`<br>`deaths += victim_found` | `gm_RandomFloat01` `gm_ApplyEntityHealthDelta` `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |
 | 18 | 6 Death rolls | tick | `!replica && hour < 20 && !roll_hit` | 6 Death rolls | Threshold -= step. Due in 1 hour. |  | `gm_RandomFloat01` `gm_AddTime` `cm_SendSetHE` | `0x005567f1` |
 | 19 | 7 Rehousing pass | tick | `!replica && due_minutes + 10 < 1440 && (due_minutes + 10) / 60 >= 22` | 0 Start of cycle | Due hour reached 22: due = tomorrow 06:00 (day +1, hour 6, minute 0), new cycle. | `due_minutes = 6 * 60`<br>`rehousing_passes++` | `cm_RequestSetWohnsitz` `gm_AddTime` `cm_SendSetHE` | `0x005569af` |
 | 20 | 7 Rehousing pass | tick | `!replica && (due_minutes + 10 >= 1440 \|\| (due_minutes + 10) / 60 < 15)` | 0 Start of cycle | Due hour below 15: due = now with the minute incremented, new cycle. | `due_minutes = hour * 60 + 1`<br>`rehousing_passes++` | `cm_RequestSetWohnsitz` `gm_AddTime` `cm_SendSetHE` | `0x005569ea` |

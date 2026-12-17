@@ -12,7 +12,7 @@ Counts the dispatches of the pregnant state of action kind 0x5d in the float at 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 4 | `*(float*) (action + 0xac)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pregnancy counter (+0xac in state 1)](../../svg/actions/action-child-birth-gestation.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | 0.0 | step |  | 1.0 | Time passes and the pregnancy advances by one step. |  |  | `0x00551559` |
 | 1 | 1.0 | step |  | 2.0 | Time passes and the pregnancy advances by one step. |  |  | `0x00551559` |
 | 2 | 2.0 | step |  | 3.0 | Time passes and the pregnancy advances by one step. |  |  | `0x00551559` |
-| 3 | 3.0 | step |  | Child requested, value reset to 0 | Comparison at 0x00551452 against the constant at 0x00662930. |  | `cm_RequestAllocSpieler` | `0x005514e6` |
+| 3 | 3.0 | step |  | Child requested, value reset to 0 | The value is not below 3.0 (comparison at 0x00551452 against the double at 0x00662930): the child is requested, a birth packet is staged when the owner has entity state 6, and the parent machine returns to state 0 with the next try 1 to 8 days later. |  | `cm_EnqueueStagedPacket` `cm_RequestAllocSpieler` `gm_RandomMod` | `0x005514e6` |
 
 ## Events
 

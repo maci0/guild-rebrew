@@ -4,7 +4,7 @@ Generated from [`data/actions/action-abbau.json`](../../data/actions/action-abba
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. With no workers it idles, and it frees itself when the building or the deposit is gone.
+Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. When the last worker leaves it moves to state 2 and frees itself on the next dispatch unless a worker came back; it also frees itself when the building or the deposit is gone.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-abbau)
 
@@ -12,7 +12,7 @@ Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While worker
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Abbau (mining) action](../../svg/actions/action-abbau.svg)
 
@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Created | `0` | initial | The mining job was just ordered and its workers are assigned, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and attached the record to its workers with he_AssignActionSlot. |  |
+| 0 Created | `0` | initial | The mining job was just ordered, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and made the job due one time step after its start time. Its he_AssignActionSlot loop only reaches entities that already point at this record, for which the call changes nothing. |  |
 | 1 Mining | `1` | normal | Workers present. Every 60 worked minutes the favor bonus is recomputed and worker fatigue is copied. |  |
-| 2 No workers | `2` | normal | Both worker counts are zero. |  |
+| 2 No workers | `2` | normal | Both worker counts are zero. The next dispatch, normally the next game tick since the due time is not moved, frees the job unless a worker was assigned meanwhile. |  |
 | -2 Owner invalid | `-2` | normal | The owner of the mining job no longer exists. The next dispatch releases the workers. Set by he_CancelInvalidBuildingAction. |  |
 | Freed |  | final | Mining has stopped and the workers are free. he_FreeAction cleared the record. |  |
 
@@ -94,6 +94,6 @@ stateDiagram-v2
 ## Notes
 
 - The file header comment in he_RunAbbau.c describes a ball flight machine and does not match this body. The model follows the code.
-- State -1 is handled like -2 (he_RunAbbau.c:197) but has no reachable writer for this kind: he_RunAbbau.c:181 cannot run, and he_AssignActionSlot writes -1 only for kinds 20, 21 and 140. It is left out of the state list.
+- State -1 is handled like -2 (he_RunAbbau.c:197) but has no reachable writer for this kind: he_RunAbbau.c:181 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
 - Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.
 - GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file.

@@ -12,7 +12,7 @@ Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the ho
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Buergermeister upgrades Kerker or Rathaus](../../svg/ai/ai-run-buergermeister-upgrade.svg)
 
@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-kerker | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the dungeon. | `ret = 0`<br>`msg = 0`<br>returns `0` |  | `ai_RunBuergermeisterKerker.c:26` |
-| 1 | any state | run-kerker |  | Kerker upgrade ordered | The mayor orders the dungeon upgrade (log tag upgr_kerker). | `ret = 0x3c`<br>`msg = 0x1e`<br>returns `0x3c` | `cm_RequestMoveCredits` `cm_SendCopyEntityData` | `ai_RunBuergermeisterKerker.c:35` |
-| 2 | any state | run-rathaus | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the town hall. | `ret = 0`<br>`msg = 0`<br>returns `0` |  | `ai_RunBuergermeisterRathaus.c:33` |
-| 3 | any state | run-rathaus |  | Rathaus upgrade ordered | The mayor orders the town hall upgrade (log tag upgr_rathaus). | `ret = 0x31`<br>`msg = 0x1e`<br>returns `0x31` | `cm_RequestMoveCredits` `cm_SendCopyEntityData` | `ai_RunBuergermeisterRathaus.c:42` |
+| 0 | any state | run-kerker | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the dungeon. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `ai_RunBuergermeisterKerker.c:26` |
+| 1 | any state | run-kerker |  | Kerker upgrade ordered | The mayor orders the dungeon upgrade (log tag upgr_kerker). | `ret = 0x3c`<br>`msg = 0x1e`<br>returns `0x3c` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBuergermeisterKerker.c:35` |
+| 2 | any state | run-rathaus | `!treasury \|\| office != 0x0f \|\| (o2_kind != 4 && level_arg != 0)` | Rejected | Only the mayor may spend the treasury on the town hall. | `ret = 0`<br>`msg = 0`<br>returns `0` | `gm_FindPublicTreasury` | `ai_RunBuergermeisterRathaus.c:33` |
+| 3 | any state | run-rathaus |  | Rathaus upgrade ordered | The mayor orders the town hall upgrade (log tag upgr_rathaus). | `ret = 0x31`<br>`msg = 0x1e`<br>returns `0x31` | `gm_FindPublicTreasury` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBuergermeisterRathaus.c:42` |
 
 ## Events
 

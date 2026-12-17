@@ -88,7 +88,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:6504",
+      "src": "command.c:6502",
       "doc": "The building to upgrade does not exist."
     },
     {
@@ -107,7 +107,7 @@
         "gv_UpgradeField",
         "gm_ObjectsAvailble"
       ],
-      "src": "command.c:6514",
+      "src": "command.c:6512",
       "doc": "The owner extends the building to its final level. Half of the damage is repaired on the way."
     },
     {
@@ -125,7 +125,7 @@
         "gv_UpgradeField",
         "gm_ObjectsAvailble"
       ],
-      "src": "command.c:6514",
+      "src": "command.c:6512",
       "doc": "The owner extends the building by one level. Half of the damage is repaired on the way."
     },
     {
@@ -136,12 +136,12 @@
         "ret = 1"
       ],
       "doc": "No further upgrade exists for this building. Reports 'cm_ExSetGebUpgrade(): already highest level'.",
-      "src": "command.c:6511"
+      "src": "command.c:6509"
     }
   ],
   "notes": [
-    "gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6520).",
-    "On success the result record gets status 2 (command.c:6527), the value other handlers use for failure. The server passes no result record, so this only matters for a caller with one.",
+    "gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6518).",
+    "On success the result record gets status 2 (command.c:6525), the value other handlers use for failure. The server passes no result record, so this only matters for a caller with one.",
     "The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.",
     "Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice."
   ]

@@ -12,7 +12,7 @@ Action kind 0xa. Shows the popup Misc\EventMessagebox with a placeholder text ("
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Neue Vorkommen suchen (new deposit found) message](../../svg/actions/action-neue-vorkommen-suchen.svg)
 

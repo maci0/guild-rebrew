@@ -12,7 +12,7 @@ Run handler of action kind 0xa0. State 0 announces the performance at the Zirkus
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zigeuner event 0xa0: circus theatre performance](../../svg/actions/he-update-event0a0.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Announce and start show | step | `!cmd_done` | 0 Announce and start show | The previous state change has not been confirmed by the server yet, so the show does not start. |  |  | `he_UpdateEvent0a0.c:42` |
-| 1 | 0 Announce and start show | step |  | 1 Award bonus | The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found. |  | `he_MessageBoxQuickjump` `evt_LoadGfxScript` `evt_CallScriptFunction` `gm_AddTime` | `he_UpdateEvent0a0.c:82` |
+| 1 | 0 Announce and start show | step |  | 1 Award bonus | The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found. |  | `gm_SearchTable67` `gm_QueryEntities` `gm_AddTime` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `init_EnsureObjektSceneContext` `d3_SelectSceneContext` `evt_LoadGfxScript` `evt_CallScriptFunction` | `he_UpdateEvent0a0.c:82` |
 | 2 | 1 Award bonus | step | `!cmd_done \|\| hold` | 1 Award bonus | The state change is still unconfirmed or the record is on hold: the bonus waits. |  |  | `he_UpdateEvent0a0.c:42` |
 | 3 | 1 Award bonus | step |  | -1 / -2 End requested | The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1). |  | `he_AwardEvent0a0Bonus` `cm_SendSetHE` | `he_UpdateEvent0a0.c:87` |
 | 4 | -1 / -2 End requested | step | `!cmd_done` | -1 / -2 End requested | The end request has not been confirmed yet. |  |  | `he_UpdateEvent0a0.c:42` |

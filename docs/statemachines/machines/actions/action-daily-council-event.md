@@ -12,7 +12,7 @@ Runs every day at 17:00. While an Amt (public office) still wants applicants it 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 11 | `e->state (+0x70)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Daily office candidate event (action 0x86)](../../svg/actions/action-daily-council-event.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 0 | Record allocated | create | `replica` | 0 Find office wanting applicants | On a peer that does not drive the event nothing is set up. The record waits for state updates from the driving peer. |  |  | `he_AllocDailyCouncilEvent.c:12` |
 | 1 | Record allocated | create |  | 0 Find office wanting applicants | The town will look for applicants for its vacant offices every day at 17:00. Due today at 17:00, or tomorrow when the current hour is 17 or later. +0xac = 0, +0xb0 = 0x1b, +0xb4 = +0xb8 = -1. | `search_arg = 27`<br>`slot1 = 0`<br>`slot2 = 0` | `gm_AddTime` `cm_SendSetHE` | `he_AllocDailyCouncilEvent.c:25` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 3 | any state | set-he-cancel |  | -1 Cancelled | Another part of the game ends the event through a state update. No sender was found in the reviewed code. |  |  | `command.c:5567` |
+| 3 | any state | set-he-cancel |  | -1 Cancelled | Another part of the game ends the event through a state update. No sender was found in the reviewed code. |  |  | `command.c:5566` |
 | 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent.c:48` |
 | 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent.c:48` |
 | 6 | 0 Find office wanting applicants | tick | `!replica && cmd_done && search_arg == 0` | 0 Find office wanting applicants | Same reschedule as the next transition. Not reachable through the writers in these two functions. | `search_arg = 27`<br>`days_slept++` | `gm_AddTime` `cm_SendSetHE` | `he_RunDailyCouncilEvent.c:68` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `search_arg` | internal | int | 27 |  | +0xb0: argument of amt_FindOfficeWantingApplicants. Every writer in these two functions stores 0x1b. |
 | `office_found` | input | bool | 1 |  | amt_FindOfficeWantingApplicants(+0xb0) returned a nonzero office (stored at +0xac). |
-| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. |
+| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2812); the slot then counts as resolved, which the model ignores (slot1 = 1 always). |
 | `status1` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the first spawn command (+0xb4). |
 | `status2` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the second spawn command (+0xb8). |
 | `slot1` | internal | bool | 0 |  | +0xb4 != -1: first spawn command outstanding. |

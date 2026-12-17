@@ -12,7 +12,7 @@ Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim)
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 29 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hauch des Verfalls (breath of decay) action](../../svg/actions/action-hauch-des-verfalls.svg)
 
@@ -90,16 +90,16 @@ stateDiagram-v2
 | 11 | 1 Depart | tick | `target_found` | 2 Walking to target | Walk to the target building (tag "HAUCH DES VERFALLS", flag 1); action_state++. |  | `ch_StartMovement` | `0x00578c75` |
 | 12 | 2 Walking to target | tick | `moving` | 2 Walking to target | Still walking: +0x52 = now + 4 minutes. |  | `gm_AddTime` | `0x00578b10` |
 | 13 | 2 Walking to target | tick | `!moving && victim_found && curse_roll` | 3 Return | The agent has reached the target and the curse lands on the victim, who is told. +0x52 = now + 1 hour; +0xbc = 1; gm_IncreaseEntityStat(victim, gm_RandomMod(3) + 2 * prototype byte 0x247 of the agent's home building + its condition / 50, 3); he_NotifyFriedhof12(victim); action_state++. | `success = 1` | `gm_AddTime` `gm_CalcSkillDuelScore` `gm_RandomFloat01` `gm_RandomMod` `gm_IncreaseEntityStat` `he_NotifyFriedhof12` | `0x00578c08` |
-| 14 | 2 Walking to target | tick | `!moving && victim_found && !curse_roll` | 3 Return | The victim withstands the curse and is told about the attempt. he_NotifyFriedhof13(victim), +0xbc = 0, action_state++. | `success = 0` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_NotifyFriedhof13` | `0x00578c28` |
-| 15 | 2 Walking to target | tick | `!moving && !victim_found` | 3 Return | No victim record: action_state++ with +0xbc unchanged. |  |  | `0x00578c28` |
+| 14 | 2 Walking to target | tick | `!moving && victim_found && !curse_roll` | 3 Return | The victim withstands the curse and is told about the attempt. +0x52 = now + 1 hour; he_NotifyFriedhof13(victim), +0xbc = 0, action_state++. | `success = 0` | `gm_AddTime` `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_NotifyFriedhof13` | `0x00578c28` |
+| 15 | 2 Walking to target | tick | `!moving && !victim_found` | 3 Return | The agent has arrived but the victim record is gone, so no curse is attempted. +0x52 = now + 1 hour; the duel score is still computed but unused; action_state++ with +0xbc unchanged. |  | `gm_AddTime` `gm_CalcSkillDuelScore` | `0x00578c28` |
 | 16 | 3 Return | tick | `!has_home` | -1 / -2 Ending | The agent has no home building to return to, so the action ends without a report. action_state = -1. |  |  | `0x00578c40` |
 | 17 | 3 Return | tick | `has_home` | 4 Walking home | Walk to the home building (flag 0); action_state++. |  | `ch_StartMovement` | `0x00578c75` |
 | 18 | 4 Walking home | tick | `!has_home` | -1 / -2 Ending | The agent lost its home building while walking back, so the action ends without a report. |  |  | `0x00578c9c` |
 | 19 | 4 Walking home | tick | `has_home && moving` | 4 Walking home | Still walking: +0x52 = now + 4 minutes. |  | `gm_AddTime` | `0x00578ce1` |
-| 20 | 4 Walking home | tick | `has_home && !moving && !victim_found` | -1 / -2 Ending | The victim no longer exists when the agent gets home, so the action ends without a report. |  |  | `0x00578dbc` |
-| 21 | 4 Walking home | tick | `has_home && !moving && victim_found && success && escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked, without the extra detail about the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 0); action_state = -1. | `report = 1` | `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578da5` |
-| 22 | 4 Walking home | tick | `has_home && !moving && victim_found && success && !escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked; the report also names the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1. | `report = 2` | `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578d8b` |
-| 23 | 4 Walking home | tick | `has_home && !moving && victim_found && !success` | -1 / -2 Ending | The agent is home and the house learns that the curse failed. he_ShowFriedhofMessage(house slot, agent, victim); action_state = -1. | `report = 3` | `he_ShowFriedhofMessage` | `0x00578dbc` |
+| 20 | 4 Walking home | tick | `has_home && !moving && !victim_found` | -1 / -2 Ending | The victim no longer exists when the agent gets home, so the action ends without a report. |  | `gm_StartFilteredEntitySearch` | `0x00578dbc` |
+| 21 | 4 Walking home | tick | `has_home && !moving && victim_found && success && escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked, without the extra detail about the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 0); action_state = -1. | `report = 1` | `gm_StartFilteredEntitySearch` `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578da5` |
+| 22 | 4 Walking home | tick | `has_home && !moving && victim_found && success && !escape_roll` | -1 / -2 Ending | The agent is home and the house learns that the curse worked; the report also names the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1. | `report = 2` | `gm_StartFilteredEntitySearch` `gm_GetEntitySkill` `gm_RandomFloat01` `he_NotifyHauchDesVerfalls` | `0x00578d8b` |
+| 23 | 4 Walking home | tick | `has_home && !moving && victim_found && !success` | -1 / -2 Ending | The agent is home and the house learns that the curse failed. he_ShowFriedhofMessage(house slot, agent, victim); action_state = -1. | `report = 3` | `gm_StartFilteredEntitySearch` `he_ShowFriedhofMessage` | `0x00578dbc` |
 | 24 | 0 Bind agent | cancel |  | -1 / -2 Ending | The curse is called off before the agent takes it on. Other code writes -1 or -2. |  |  | `0x00578a2f` |
 | 25 | 1 Depart | cancel |  | -1 / -2 Ending | The curse is called off before the agent leaves. Other code writes -1 or -2. |  |  | `0x00578a2f` |
 | 26 | 2 Walking to target | cancel |  | -1 / -2 Ending | The curse is called off while the agent walks to the target, so the victim is spared. Other code writes -1 or -2. |  |  | `0x00578a2f` |

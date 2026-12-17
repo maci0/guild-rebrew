@@ -12,7 +12,7 @@ ai_RequestAusbauUpgrade lets a workshop master buy a capacity upgrade (log tag A
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `meister->f_1c8 & 8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister requests a capacity upgrade (Ausbau)](../../svg/ai/ai-ausbau-upgrade-request.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `gm_RunRoundUpdate.c:110` |
 | 1 | Spent this round | visit | `spent` | Spent this round | The master already spent; no further upgrade. | `sent = 0` |  | `ai_RequestAusbauUpgrade.c:27` |
 | 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_StartHandlungSearch` | `ai_RequestAusbauUpgrade.c:24` |
-| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `cm_SendCopyEntityData` `cm_RequestMoveCredits` | `ai_RequestAusbauUpgrade.c:42` |
+| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_StartHandlungSearch` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade.c:42` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `store` | input | bool | 1 |  | The store object passed by the caller exists. |
 | `spent` | internal | bool | 0 |  | f_1c8 bit 8 of the master. |
 | `roll` | input | int | 50 | 0..99 | gm_RandomMod(100). |
-| `chance` | input | int | 10 | 0..100 | Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x32 from the warehouse master. |
+| `chance` | input | int | 10 | 0..100 | Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_UpdateMeisterBuilding, ai_StartMeisterProduction, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_RunResourceMaster), 0x32 from the warehouse master. |
 | `upgrade_running` | input | bool | 0 |  | An action of kind 0x13 for the building already exists. |
 | `level` | input | int | 0 | 0..3 | Field +0x0e of the store, its upgrade level. |
 | `budget` | input | int | 40960 | 0..131072 | ai_spending_budget of the master. |

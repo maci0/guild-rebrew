@@ -86,7 +86,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:3047",
+      "src": "command.c:3046",
       "doc": "A reservation without a cutscene id is refused."
     },
     {
@@ -97,7 +97,7 @@
         "owner = cut_id",
         "ret = 0"
       ],
-      "src": "command.c:7418",
+      "src": "command.c:7416",
       "doc": "A cutscene casts the character."
     },
     {
@@ -108,7 +108,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:3047",
+      "src": "command.c:3046",
       "doc": "A reservation without a cutscene id is refused."
     },
     {
@@ -120,7 +120,7 @@
         "ret = 1"
       ],
       "doc": "Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2.",
-      "src": "command.c:3059"
+      "src": "command.c:3058"
     },
     {
       "from": "reserved",
@@ -131,12 +131,12 @@
         "ret = 0"
       ],
       "doc": "Same cutscene, or a record of another kind, which is overwritten without a test.",
-      "src": "command.c:7418"
+      "src": "command.c:7416"
     }
   ],
   "notes": [
     "The release back to -1 is not in the command files. It was not located for this slice.",
-    "The handler calls the check itself (command.c:7406), so the test also runs outside a group.",
+    "The handler calls the check itself (command.c:7404), so the test also runs outside a group.",
     "Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice."
   ]
 }

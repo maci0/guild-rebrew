@@ -12,7 +12,7 @@ Create handler of the death pact action. It collects up to five buildings of the
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Death pact: create decision (kind 0x8a)](../../svg/actions/he-start-death-pact.svg)
 

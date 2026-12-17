@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-weather-storm.json`](../../data/actions/he-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Forces storm weather for the next three hours, then two hours later damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.
+Forces storm weather for the next three hours (hourly slots hour + 1 to hour + 3), then at hour + 2, while that storm still lasts, damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-weather-storm)
 
@@ -12,7 +12,7 @@ Forces storm weather for the next three hours, then two hours later damages the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wirbelsturm (whirlwind) event, kind 0x50](../../svg/actions/he-run-weather-storm.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | New record |  | initial | A storm event has been created and has not picked its victims yet. |  |
 | 0 Raise storm | `0` | normal | The storm is about to break over the town. |  |
-| 1 Apply damage | `1` | normal | The storm is raging; when it passes, the buildings in its path take damage. |  |
+| 1 Apply damage | `1` | normal | The storm is raging; at the full hour two hours after it broke, the buildings in its path take damage. |  |
 | -1 / -2 End | `-1` | normal | The action was cancelled or told to end; the next handler call only cleans up. |  |
 | Freed |  | final | The action record is released and the action no longer exists. |  |
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | any state | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWeatherStorm.c:43` |
 | 2 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWeatherStorm.c:45` |
 | 3 | 0 Raise storm | step |  | 1 Apply damage | The storm breaks: the weather turns to a strong storm for the next three hours. Hourly weather slots hour+1..hour+3 get strength 1000 and variant 3. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly. |  |  | `he_RunWeatherStorm.c:20` |
-| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | The storm has passed and each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_FreeAction` | `he_RunWeatherStorm.c:29` |
+| 4 | 1 Apply damage | step | `authority && damage_armed` | Freed | In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_FreeAction` | `he_RunWeatherStorm.c:29` |
 | 5 | 1 Apply damage | step |  | Freed | The storm ends without damage, because this machine is not the one that applies it or the damage was already applied. |  | `he_FreeAction` | `he_RunWeatherStorm.c:41` |
 
 ## Events

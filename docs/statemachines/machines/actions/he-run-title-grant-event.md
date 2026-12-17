@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-title-grant-event.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with fanfare and speech, applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
+Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-title-grant-event)
 
@@ -12,7 +12,7 @@ Runs action kind 105 on the client of the receiving house only. Announces a new 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 15 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Title grant announcement (Titel = title)](../../svg/actions/he-run-title-grant-event.svg)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Show announcement | `0` | initial | A title or citizenship was granted and the receiving player's client still has to show the announcement. | [Title applied flag](he-run-title-grant-event-applied.md) |
-| 1 Wait for confirmation | `1` | normal | The announcement popup is on screen and the fanfare and speech play. The player has to confirm. |  |
+| 1 Wait for confirmation | `1` | normal | The announcement popup is on screen and the speech plays, with a fanfare before it only for the player's own character. The player has to confirm. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. Closes an open popup and frees. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
 

@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7840 states, 16477 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
+1430 machines, 7841 states, 16494 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -91,8 +91,8 @@ flowchart LR
 
 | Slice | Machines | States | Transitions | Overview |
 | --- | ---: | ---: | ---: | --- |
-| [actions](machines/actions/README.md) | 196 | 963 | 2193 | [Actions (Handlungen) overview](machines/actions/actions-overview.md) |
-| [ai](machines/ai/README.md) | 152 | 986 | 1906 | [Computer players overview](machines/ai/ai-overview.md) |
+| [actions](machines/actions/README.md) | 196 | 963 | 2206 | [Actions (Handlungen) overview](machines/actions/actions-overview.md) |
+| [ai](machines/ai/README.md) | 152 | 987 | 1910 | [Computer players overview](machines/ai/ai-overview.md) |
 | [app](machines/app/README.md) | 37 | 311 | 596 | [Client program overview](machines/app/app-overview.md) |
 | [audio](machines/audio/README.md) | 20 | 96 | 263 | [Sound and music overview](machines/audio/audio-overview.md) |
 | [characters](machines/characters/README.md) | 41 | 184 | 464 | [Characters overview](machines/characters/characters-overview.md) |

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 669 354" width="669" height="354" role="img" aria-labelledby="t d" data-machine="action-produktion-efficiency-refresh" data-body="0 74 669 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 354" width="682" height="354" role="img" aria-labelledby="t d" data-machine="action-produktion-efficiency-refresh" data-body="0 74 682 280">
 <title id="t">Produktion hourly efficiency refresh counter</title><desc id="d">A byte counter at +0xd0 of the Produktion record adds up worked minutes. When it has reached 60 at the start of a state 1 pass, the action recomputes the average worker efficiency (+0xd4) and the favor bonus (+0xcc), recounts the workers and resets the counter. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,27 +25,27 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="669" height="354" rx="10"/>
+<rect class="fa-bg" width="682" height="354" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · actions · 2 states · 4 transitions</text>
 <text class="fa-title" x="24" y="53">Produktion hourly efficiency refresh counter</text>
-<line class="fa-rule" x1="24" y1="66" x2="318.5" y2="66"/><line class="fa-rule" x1="350.5" y1="66" x2="645" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="334.5" cy="66.0" r="7"/><circle cx="334.5" cy="66.0" r="2.4"/><line x1="341.5" y1="66.0" x2="344.5" y2="66.0"/><line x1="339.4" y1="70.9" x2="341.6" y2="73.1"/><line x1="334.5" y1="73.0" x2="334.5" y2="76.0"/><line x1="329.6" y1="70.9" x2="327.4" y2="73.1"/><line x1="327.5" y1="66.0" x2="324.5" y2="66.0"/><line x1="329.6" y1="61.1" x2="327.4" y2="58.9"/><line x1="334.5" y1="59.0" x2="334.5" y2="56.0"/><line x1="339.4" y1="61.1" x2="341.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="325" y2="66"/><line class="fa-rule" x1="357" y1="66" x2="658" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="341.0" cy="66.0" r="7"/><circle cx="341.0" cy="66.0" r="2.4"/><line x1="348.0" y1="66.0" x2="351.0" y2="66.0"/><line x1="345.9" y1="70.9" x2="348.1" y2="73.1"/><line x1="341.0" y1="73.0" x2="341.0" y2="76.0"/><line x1="336.1" y1="70.9" x2="333.9" y2="73.1"/><line x1="334.0" y1="66.0" x2="331.0" y2="66.0"/><line x1="336.1" y1="61.1" x2="333.9" y2="58.9"/><line x1="341.0" y1="59.0" x2="341.0" y2="56.0"/><line x1="345.9" y1="61.1" x2="348.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M637.0,164.0 C637.0,164.0 627.3,186.0 540.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M637.0,164.0 C637.0,164.0 627.3,186.0 540.0,210.0"/>
+<path class="fa-line" d="M650.0,164.0 C650.0,164.0 639.7,186.0 547.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M650.0,164.0 C650.0,164.0 639.7,186.0 547.0,210.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M483.0,210.0 C483.0,186.0 483.0,168.5 483.0,153.9 C483.0,139.3 483.0,127.7 483.0,116.3 C483.0,105.0 483.0,94.0 324.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M483.0,210.0 C483.0,186.0 483.0,168.5 483.0,153.9 C483.0,139.3 483.0,127.7 483.0,116.3 C483.0,105.0 483.0,94.0 324.0,70.0"/>
-<rect class="fa-lbg" x="367.0" y="116.0" width="232" height="48" rx="4"/>
-<text class="fa-ev" x="483.0" y="130.0" text-anchor="middle">tick</text>
-<text class="fa-gd" x="483.0" y="144.0" text-anchor="middle">[minutes + elapsed &gt;= 60]</text>
-<text class="fa-ac" x="483.0" y="158.0" text-anchor="middle">/ minutes = (minutes + elapsed) &amp;…</text>
+<path class="fa-line" d="M490.0,210.0 C490.0,186.0 490.0,168.5 490.0,153.9 C490.0,139.3 490.0,127.7 490.0,116.3 C490.0,105.0 490.0,94.0 324.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M490.0,210.0 C490.0,186.0 490.0,168.5 490.0,153.9 C490.0,139.3 490.0,127.7 490.0,116.3 C490.0,105.0 490.0,94.0 324.0,70.0"/>
+<rect class="fa-lbg" x="367.0" y="116.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="489.5" y="130.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="489.5" y="144.0" text-anchor="middle">[((minutes + elapsed) &amp; 0xff) &gt;= 60]</text>
+<text class="fa-ac" x="489.5" y="158.0" text-anchor="middle">/ minutes = (minutes + elapsed) &amp;…</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M368.0,224.7 C358.0,224.7 355.0,228.3 355.0,232.0 C355.0,235.7 358.0,239.3 368.0,239.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M368.0,224.7 C358.0,224.7 355.0,228.3 355.0,232.0 C355.0,235.7 358.0,239.3 368.0,239.3"/>
-<rect class="fa-lbg" x="184.0" y="208.0" width="168" height="48" rx="4"/>
-<text class="fa-ev" x="268.0" y="222.0" text-anchor="middle">tick</text>
-<text class="fa-gd" x="268.0" y="236.0" text-anchor="middle">[minutes + elapsed &lt; 60]</text>
-<text class="fa-ac" x="268.0" y="250.0" text-anchor="middle">/ minutes += elapsed</text>
+<path class="fa-line" d="M375.0,224.7 C365.0,224.7 362.0,228.3 362.0,232.0 C362.0,235.7 365.0,239.3 375.0,239.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,224.7 C365.0,224.7 362.0,228.3 362.0,232.0 C362.0,235.7 365.0,239.3 375.0,239.3"/>
+<rect class="fa-lbg" x="120.0" y="208.0" width="239" height="48" rx="4"/>
+<text class="fa-ev" x="239.5" y="222.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="239.5" y="236.0" text-anchor="middle">[((minutes + elapsed) &amp; 0xff) &lt; 60]</text>
+<text class="fa-ac" x="239.5" y="250.0" text-anchor="middle">/ minutes = (minutes + elapsed) &amp;…</text>
 </g>
 <g class="fa-edge" data-i="2">
 <path class="fa-line" d="M234.0,40.7 C224.0,40.7 221.0,44.3 221.0,48.0 C221.0,51.7 224.0,55.3 234.0,55.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M234.0,40.7 C224.0,40.7 221.0,44.3 221.0,48.0 C221.0,51.7 224.0,55.3 234.0,55.3"/>
@@ -55,16 +55,16 @@
 <text class="fa-ac" x="121.0" y="66.0" text-anchor="middle">/ minutes = elapsed &amp; 0xff …</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M279.0,70.0 C279.0,94.0 279.0,111.5 279.0,126.1 C279.0,140.7 279.0,152.3 279.0,163.7 C279.0,175.0 279.0,186.0 425.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M279.0,70.0 C279.0,94.0 279.0,111.5 279.0,126.1 C279.0,140.7 279.0,152.3 279.0,163.7 C279.0,175.0 279.0,186.0 425.0,210.0"/>
+<path class="fa-line" d="M279.0,70.0 C279.0,94.0 279.0,111.5 279.0,126.1 C279.0,140.7 279.0,152.3 279.0,163.7 C279.0,175.0 279.0,186.0 432.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M279.0,70.0 C279.0,94.0 279.0,111.5 279.0,126.1 C279.0,140.7 279.0,152.3 279.0,163.7 C279.0,175.0 279.0,186.0 432.0,210.0"/>
 <rect class="fa-lbg" x="204.0" y="116.0" width="149" height="48" rx="4"/>
 <text class="fa-ev" x="278.5" y="130.0" text-anchor="middle">tick</text>
 <text class="fa-gd" x="278.5" y="144.0" text-anchor="middle">[elapsed &lt; 60]</text>
 <text class="fa-ac" x="278.5" y="158.0" text-anchor="middle">/ minutes = elapsed …</text>
 </g>
-<circle class="fa-dot" cx="637" cy="156" r="6"/>
+<circle class="fa-dot" cx="650" cy="156" r="6"/>
 <g class="fa-state fa-initial" data-id="counting">
-<rect x="368" y="210" width="229" height="44" rx="22"/>
-<text x="482.5" y="237" text-anchor="middle">Counting worked minutes</text>
+<rect x="375" y="210" width="229" height="44" rx="22"/>
+<text x="489.5" y="237" text-anchor="middle">Counting worked minutes</text>
 </g>
 <g class="fa-state" data-id="refresh-due">
 <rect x="234" y="26" width="135" height="44" rx="22"/>

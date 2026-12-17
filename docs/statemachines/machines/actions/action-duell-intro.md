@@ -12,7 +12,7 @@ Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 12 | `((HE_ACTION_RECORD*) o)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](../../svg/actions/action-duell-intro.svg)
 

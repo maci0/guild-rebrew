@@ -12,7 +12,7 @@ One-shot action. If the target entity (+0xac) has a home building and its relati
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof (graveyard) theft action](../../svg/actions/action-friedhof-steal.svg)
 

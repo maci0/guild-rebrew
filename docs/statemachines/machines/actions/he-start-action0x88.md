@@ -4,7 +4,7 @@ Generated from [`data/actions/he-start-action0x88.json`](../../data/actions/he-s
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Heimsuchung (haunting) action](action-heimsuchung.md)
 
-Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; the survivor pays action points and is armed. Create step of the parent machine action-heimsuchung.
+Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-start-action0x88)
 
@@ -12,7 +12,7 @@ Create handler of the Heimsuchung (haunting) action. A house may haunt a given t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Heimsuchung: create decision (kind 0x88)](../../svg/actions/he-start-action0x88.svg)
 
@@ -47,8 +47,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x88.c:22` |
 | 1 | Record filled, action_state 0 | create | `duplicate` | -1 Cancel requested | The house is already haunting this target, so the second cast is refused and the house is told (text 0x4096). Text 0x4096 goes to the acting house. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `io_FormatTextBuffer` `he_PostEntityMessage` | `he_StartAction0x88.c:26` |
-| 2 | Record filled, action_state 0 | create | `f_b4_missing` | -1 Cancel requested | The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled. | `requested_state = -1` | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x88.c:43` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested | The haunting begins: the caster pays f_b8 action points and the first step is due in a minute. | `requested_state = 0` | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88.c:47` |
+| 2 | Record filled, action_state 0 | create | `f_b4_missing` | -1 Cancel requested | The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x88.c:43` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested | The haunting begins: the caster pays f_b8 action points and the first step is due in a minute. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88.c:47` |
 
 ## Events
 

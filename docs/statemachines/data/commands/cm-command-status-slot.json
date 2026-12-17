@@ -190,7 +190,7 @@
         "has_result = result_kind != 0 && result_kind != 8"
       ],
       "doc": "The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType.",
-      "src": "command.c:3106"
+      "src": "command.c:3105"
     },
     {
       "from": "s2",

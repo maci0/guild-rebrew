@@ -12,7 +12,7 @@ Shared routing of the he_Handle*Request functions. Each gets an entity and a req
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action request handlers: query and execute modes](../../svg/actions/action-request-mode-dispatch.svg)
 

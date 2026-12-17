@@ -4,7 +4,7 @@ Generated from [`data/actions/action-rohstoffsuchen.json`](../../data/actions/ac
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes times a tech factor per working actor to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.
+Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes / 60 times a tech factor per working actor (one unit per worker hour at factor 1) to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-rohstoffsuchen)
 
@@ -12,7 +12,7 @@ Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 14 | `((HE_ACTION_RECORD*) event)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Rohstoffsuchen (raw material search) action](../../svg/actions/action-rohstoffsuchen.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_StartRohstoffsuchen.c:38` |
-| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Assigns each actor to the store's action slot, clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen.c:45` |
+| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen.c:45` |
 | 2 | 0 Searching | tick | `closed` | 0 Searching | Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns. |  | `gm_GetSeason` `gm_AddTime` | `0x0057993b` |
 | 3 | 0 Searching | tick | `!record_valid` | Freed | House or owner is unset: frees the record without payout and without releasing the actor slots. |  | `he_FreeAction` | `0x00579812` |
 | 4 | 0 Searching | tick | `workers == 0` | -1 Finishing | None of the searching workers exists any more, so the search ends without a yield. The function writes -1. |  |  | `0x00579876` |
@@ -109,6 +109,6 @@ stateDiagram-v2
 
 - he_RunRohstoffsuchen is SIZE_MISMATCH in GOLDTL and GOLDDETL (0x0055f600), so the run transitions were read from the GOLDTL disassembly. Its control flow agrees with the C body.
 - The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).
-- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:175-185). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
+- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:169-179). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
 - The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.
 - The run handler has no ADDRESS annotation for GOLD and functions.tsv lists none.

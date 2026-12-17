@@ -12,7 +12,7 @@ Create handler of the courtship (Werbung) action. It checks the pair, clears exi
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Courtship: create decision (kind 0x41)](../../svg/actions/he-start-courtship.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Record filled, action_state 0 |  | initial | The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1. |  |
-| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side. flags & 2 clear: action_state 0 only. |  |
+| 0 Seeded, no decision | `0` | final | This copy of the record is not the one that decides (flags & 2 clear), so the handler sets no timing and the record waits for the deciding side. flags & 2 clear: action_state 0 only. |  |
 | -1 Cancel requested | `-1` | final | The Werbung (courtship) cannot start; the action cancels itself two minutes later. Due time now + 2 minutes. |  |
 | 0 Requested: courtship running | `0` | final | The courtship is running: the number of courting steps and the random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1. |  |
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtship.c:25` |
-| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:30` |
-| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49. | `requested_state = -1` | `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:52` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `cm_RequestChangeAttribute` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship.c:59` |
+| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:30` |
+| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:52` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship.c:59` |
 
 ## Events
 

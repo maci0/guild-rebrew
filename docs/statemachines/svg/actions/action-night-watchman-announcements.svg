@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597 908" width="597" height="908" role="img" aria-labelledby="t d" data-machine="action-night-watchman-announcements" data-body="0 74 597 834">
-<title id="t">Night watchman announcements (action 0x73)</title><desc id="d">Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call between 22:30 and 22:49. Outside the awaited hour each tick only moves the due time one step past the current time.</desc>
+<title id="t">Night watchman announcements (action 0x73)</title><desc id="d">Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call at hour 22 or later with minutes 30 to 49. Outside the awaited window a tick sets the due time to now and calls gm_AddTime(&amp;gm_GameTime, 0, 0, 1).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

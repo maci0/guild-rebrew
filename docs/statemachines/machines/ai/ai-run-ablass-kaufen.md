@@ -12,7 +12,7 @@ Executes method 0x26 at a church. With a money order the character buys an indul
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Ablass kaufen (buy indulgence, confess)](../../svg/ai/ai-run-ablass-kaufen.svg)
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `o1_kind != 4 \|\| !church_ok` | Rejected | The character stays burdened with its crimes, because there is no church to go to. The first order does not name a church, or the church has no owner. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen.c:39` |
-| 1 | any state | run | `o2_kind == 0x12` | Indulgence bought | The character pays for absolution. The method's effect on its drives is scaled by the bought weight. | `ret = 0x26`<br>returns `0x26` | `cm_RequestTransferCurrencyNoKill` `gs_ClearTargetStraftaten` `he_NotifyAblassPurchase` | `ai_RunAblassKaufen.c:51` |
-| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gs_ClearTargetStraftaten` `gm_ModifyHealth` `he_NotifyConfession` | `ai_RunAblassKaufen.c:77` |
+| 1 | any state | run | `o2_kind == 0x12` | Indulgence bought | The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestTransferCurrencyNoKill` `gs_ClearTargetStraftaten` `he_NotifyAblassPurchase` | `ai_RunAblassKaufen.c:51` |
+| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gs_ClearTargetStraftaten` `gm_ModifyHealth` `he_NotifyConfession` | `ai_RunAblassKaufen.c:77` |
 | 3 | any state | run |  | Rejected | Unknown second order, or confession without a priest. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen.c:84` |
 
 ## Events
@@ -63,7 +63,6 @@ stateDiagram-v2
 | `church_ok` | input | bool | 1 |  | The church exists and has an owner slot. |
 | `o2_kind` | input | int | 18 | 0..32 | Kind of the second order: 0x12 pay money, 0x0f confess. |
 | `priest` | input | bool | 1 |  | An object of type 0xf2 is present in the church (query result). |
-| `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
 | `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
 
 ## Sources
@@ -75,5 +74,5 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen.c:55): cm_ExChangeAttribute (command.c:4745) adds every 4 byte packet value to the field (command.c:4811). +0x1ac is ENTITY_RECORD.wealth (entity_record.h:163), the value gm_GetWealthRank (spiel.c:7763) ranks characters by; gm_InitCityOfficialsAndCitizens.c:53 and amt_InitOfficeHolders.c:187 seed it the same way.
+- Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen.c:55): cm_ExChangeAttribute (command.c:4744) adds every 4 byte packet value to the field (command.c:4810). +0x1ac is ENTITY_RECORD.wealth (entity_record.h:163), the value gm_GetWealthRank (spiel.c:7763) ranks characters by; gm_InitCityOfficialsAndCitizens.c:53 and amt_InitOfficeHolders.c:187 seed it the same way.
 - No GOLD address in the source header; functions.tsv lists GOLDTL and GOLDDETL only.

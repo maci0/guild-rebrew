@@ -210,7 +210,7 @@
         "lb_ExPlayerHasJoined"
       ],
       "doc": "The player's record is stored and announced to everybody in the lobby. The player is now visible.",
-      "src": "lobbycommands.c:242"
+      "src": "lobbycommands.c:240"
     },
     {
       "from": "in-lobby",
@@ -221,7 +221,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby already holds the configured number of players. The newcomer is told 'Game is full' and disconnected.",
-      "src": "lobbycommands.c:153"
+      "src": "lobbycommands.c:151"
     },
     {
       "from": "joined",
@@ -229,7 +229,7 @@
       "event": "ready",
       "guard": "want_ready",
       "doc": "The player ticks 'ready'. Everybody in the lobby sees the mark.",
-      "src": "lobbycommands.c:80"
+      "src": "lobbycommands.c:79"
     },
     {
       "from": "joined",
@@ -237,7 +237,7 @@
       "event": "ready",
       "guard": "!want_ready",
       "doc": "The player confirms 'not ready'. Nothing changes but the lobby is told again.",
-      "src": "lobbycommands.c:83"
+      "src": "lobbycommands.c:82"
     },
     {
       "from": "ready",
@@ -245,7 +245,7 @@
       "event": "ready",
       "guard": "!want_ready",
       "doc": "The player takes its 'ready' back, for example to change a setting.",
-      "src": "lobbycommands.c:83"
+      "src": "lobbycommands.c:82"
     },
     {
       "from": "ready",
@@ -253,21 +253,21 @@
       "event": "ready",
       "guard": "want_ready",
       "doc": "The player repeats 'ready'. The lobby is told again.",
-      "src": "lobbycommands.c:80"
+      "src": "lobbycommands.c:79"
     },
     {
       "from": "joined",
       "to": "leaving",
       "event": "leave",
       "doc": "The player leaves. The others are told, and whether the leaver was the host.",
-      "src": "lobbycommands.c:277"
+      "src": "lobbycommands.c:275"
     },
     {
       "from": "ready",
       "to": "leaving",
       "event": "leave",
       "doc": "A ready player leaves. The others are told.",
-      "src": "lobbycommands.c:277"
+      "src": "lobbycommands.c:275"
     },
     {
       "from": "leaving",

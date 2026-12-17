@@ -12,7 +12,7 @@ ai_PlayCardGameTurn plays the swap step for both seats of the tavern card game (
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI card swap in the tavern card game](../../svg/ai/ai-card-game-turn.svg)
 
@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | turn | `strategy == 0` | Card replaced | Strategy 0 replaces a random position (0, 1 or 2). | `move = rnd3` | `gm_RandomMod` `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:74` |
-| 1 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !first_fits` | Card replaced | Strategy 1 or 2: the first hand card does not help, it goes. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:78` |
-| 2 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !second_fits` | Card replaced | Strategy 1 or 2: the first card helps, the second does not. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:85` |
-| 3 | any state | turn | `strategy == 3 && pairs == 1 && first_fits` | Card replaced | Strategy 3 with one pair throws away a card of the pair: the first if it belongs to it. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:115` |
-| 4 | any state | turn | `strategy == 3 && pairs == 1 && !second_fits` | Card replaced | Strategy 3 with one pair: neither hand card is in the pair, the second is replaced. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:118` |
-| 5 | any state | turn |  | Hand kept | The player is content with both hand cards or its strategy knows no better swap, so no card is replaced and move is -1. | `move = -1` |  | `ai_PlayCardGameTurn.c:124` |
+| 0 | any state | turn | `strategy == 0` | Card replaced | Strategy 0 replaces a random position (0, 1 or 2). | `move = rnd3` | `gm_RandomMod` `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:71` |
+| 1 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !first_fits` | Card replaced | Strategy 1 or 2: the first hand card does not help, it goes. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:75` |
+| 2 | any state | turn | `((strategy == 1 && (pairs == 1 \|\| pairs == 2)) \|\| strategy == 2) && !second_fits` | Card replaced | Strategy 1 or 2: the first card helps, the second does not. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:82` |
+| 3 | any state | turn | `strategy == 3 && pairs == 1 && first_fits` | Card replaced | Strategy 3 with one pair throws away a card of the pair: the first if it belongs to it. | `move = 0` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:112` |
+| 4 | any state | turn | `strategy == 3 && pairs == 1 && !second_fits` | Card replaced | Strategy 3 with one pair: neither hand card is in the pair, the second is replaced. | `move = 1` | `gm_ReplaceCardSlot` | `ai_PlayCardGameTurn.c:115` |
+| 5 | any state | turn |  | Hand kept | The player is content with both hand cards or its strategy knows no better swap, so no card is replaced and move is -1. | `move = -1` |  | `ai_PlayCardGameTurn.c:121` |
 
 ## Events
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The variable 'move' is not reset between the two seats (ai_PlayCardGameTurn.c:35), so when the second seat decides to keep its hand, the first seat's move is applied to it again. The function is RELOC matched in all editions (GOLD 0x004a77e0, GOLDDETL 0x00495c50). The model handles one seat and does not carry the stale value.
-- The suit counting loop overwrites the first four rank counts (ai_PlayCardGameTurn.c:69); the counts are not used afterwards.
+- The variable 'move' is not reset between the two seats (ai_PlayCardGameTurn.c:32), so when the second seat decides to keep its hand, the first seat's move is applied to it again. The function is RELOC matched in all editions (GOLD 0x004a77e0, GOLDDETL 0x00495c50). The model handles one seat and does not carry the stale value.
+- The suit counting loop overwrites the first four rank counts (ai_PlayCardGameTurn.c:66); the counts are not used afterwards.
 - The strategy field (seat +0x2c, recs[k].f24 at game +0x30 + k * 0x34) is set to 0 by gm_ResetCardGameRound (RELOC, GOLDTL 0x004a6ea0; gm_ResetCardGameRound.c:60 and 63) at the start of every round, after gm_InitCardGame has cleared the whole game record. No other card game function (GOLDTL 0x004a6bb0..0x004a7b3c) and no store in d2_RunCardGameDialog (GOLDTL 0x005e6e00, native checked for +0x2c, +0x30, +0x64 and +0x98 stores) writes it. So every NPC plays strategy 0 (a random choice of first card, second card or the gm_ReplaceCardSlot index 2); strategies 1 to 3 are unreachable in the shipped game, and whether they were meant for difficulty or character cannot be told from the code.
 - The surrounding round is documented in game-rules/card-game-round (state 6, AI turn).

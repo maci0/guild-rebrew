@@ -12,7 +12,7 @@ Runs action kind 0x18. A hired spy is spawned, walks from building to building i
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 23 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Spionage (spy) job](../../svg/actions/he-run-spionage.svg)
 
@@ -59,8 +59,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Wait for spy spawn | `0` | initial | The spy was ordered and paid for on paper; the game is still creating the spy character. f_d8 holds the id of the spawn command. |  |
 | 1 Pick next building | `1` | normal | The spy needs a new building to visit. The scan walks the building list with a fixed stride so the spy wanders through town. |  |
-| 2 Walk to building | `2` | normal | The spy is on the way to a building in town. Checked every five minutes. |  |
-| 3 Walk to watched house | `3` | normal | The observation time is over and the spy heads for the watched house to finish the job. Checked every five minutes. |  |
+| 2 Walk to building | `2` | normal | The spy is on the way to a building in town. While he walks, each check moves the due time 10 minutes on (5 at the start of the step and 5 more on the retry). |  |
+| 3 Walk to watched house | `3` | normal | The observation time is over and the spy heads for the watched house to finish the job. While he walks, each check moves the due time 10 minutes on. |  |
 | 4 Spawn failed | `4` | normal | The spy could not be created; the job only waits for its end. Entered with the due time set to the job end time. |  |
 | -1/-2 Cancel requested | `-1, -2` | normal | A cancel or abort request is stored in action_state and is handled on the next call. If this client owns the spy, its actions are cancelled and it is removed with cm_RequestKillSpieler. Then the record is freed. |  |
 | Freed |  | final | The action is over: he_FreeAction released the record and its slot can be reused. |  |
@@ -81,15 +81,15 @@ stateDiagram-v2
 | 9 | 0 Wait for spy spawn | step |  | 4 Spawn failed | No spy could be created, so the job only waits for its end and no fee is charged. f_d8 = -1, due time = job end time. |  | `cm_SendSetHE` | `he_RunSpionage.c:101` |
 | 10 | 1 Pick next building | step | `!target_found` | -1/-2 Cancel requested | There is no building in town the spy could visit, so the job ends. cm_SendSetHE(-1) one minute ahead. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:134` |
 | 11 | 1 Pick next building | step | `!spy_ok` | -1/-2 Cancel requested | The spy character no longer exists, so the job is ended a minute later. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:148` |
-| 12 | 1 Pick next building | step |  | 2 Walk to building | The spy walks to the building; its id is kept in f_b4. The scan cursor f_bc advances by the stride f_c0 modulo 256. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:144` |
+| 12 | 1 Pick next building | step |  | 2 Walk to building | The spy walks to the building; its id is kept in f_b4. The scan cursor f_bc advances by the stride f_c0 modulo 256. |  | `io_FormatTextBuffer` `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:144` |
 | 13 | 2 Walk to building | step | `!target_ok` | -1/-2 Cancel requested | The building the spy was walking to no longer exists; the job is ended. |  | `cm_SendSetHE` | `he_RunSpionage.c:155` |
-| 14 | 2 Walk to building | step | `!spy_ok` | -1/-2 Cancel requested | The spy disappeared on the way; the job is ended a minute later. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:161` |
-| 15 | 2 Walk to building | step | `!arrived` | 2 Walk to building | Not there yet: check again in five minutes. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:167` |
+| 14 | 2 Walk to building | step | `!spy_ok` | -1/-2 Cancel requested | The spy disappeared on the way; the job is ended with the due time 6 minutes after the previous one (5 added at the start of the step, 1 here). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:161` |
+| 15 | 2 Walk to building | step | `!arrived` | 2 Walk to building | Not there yet: check again 10 minutes after the previous due time, because the 5 minutes added at the start of the step are added again. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:167` |
 | 16 | 2 Walk to building | step | `!watched_ok` | -1/-2 Cancel requested | The watched house was destroyed or lost its owner; there is nobody to report on, so the job ends. |  | `cm_SendSetHE` | `he_RunSpionage.c:181` |
-| 17 | 2 Walk to building | step | `time_up` | 3 Walk to watched house | Job time over: walk to the watched house. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` | `he_RunSpionage.c:175` |
-| 18 | 2 Walk to building | step |  | 1 Pick next building | Time left: pick the next building. |  | `cm_SendSetHE` | `he_RunSpionage.c:178` |
+| 17 | 2 Walk to building | step | `time_up` | 3 Walk to watched house | Job time over: walk to the watched house. The due time is 5 minutes after the previous one. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendCancelCharacterActions` `ch_StartMovement` `cm_SendSetHE` | `he_RunSpionage.c:175` |
+| 18 | 2 Walk to building | step |  | 1 Pick next building | Time left: pick the next building, due 5 minutes after the previous due time. |  | `gm_ResolveEntityById` `gm_AddTime` `gm_IsEntityAtBuilding` `gm_CompareGameTime` `cm_SendSetHE` | `he_RunSpionage.c:178` |
 | 19 | 3 Walk to watched house | step | `!watched_ok` | -1/-2 Cancel requested | The watched house is gone before the spy got there; the job ends without a report. |  | `cm_SendSetHE` | `he_RunSpionage.c:207` |
-| 20 | 3 Walk to watched house | step | `spy_ok && !arrived` | 3 Walk to watched house | The spy is still walking to the watched house; look again in five minutes. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:191` |
+| 20 | 3 Walk to watched house | step | `spy_ok && !arrived` | 3 Walk to watched house | The spy is still walking to the watched house; look again 10 minutes after the previous due time (5 at the start of the step, 5 more here). |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:191` |
 | 21 | 3 Walk to watched house | step |  | -1/-2 Cancel requested | Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve. | `report = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunSpionage.c:207` |
 | 22 | 4 Spawn failed | step |  | -1/-2 Cancel requested | No spy could be created. The record idles until the job's end time and then ends without a fee or report. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunSpionage.c:211` |
 

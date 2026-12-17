@@ -12,7 +12,7 @@ A house pays for a feast and its workers like it better for it. Runs action kind
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gelage (feast for the workers), kind 0x38](../../svg/actions/he-run-worker-bonus.svg)
 

@@ -10,9 +10,9 @@ A building gets a new fitting or room upgrade five hours after the player orders
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 5 | 8 | `((HE_ACTION_RECORD*) rec)->action_state` |
+| sequence | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building room upgrade (Gebaeude = building), kind 0x1f](../../svg/actions/he-run-sell-gebaeude-objekt.svg)
 
@@ -32,6 +32,7 @@ stateDiagram-v2
     s1 --> s2: step [building_ok]
     s1 --> s2: step
     s2 --> s4: step [building_ok && object_present]
+    s2 --> s4: step [building_ok]
     s2 --> s4: step
     s4 --> [*]
 ```
@@ -56,8 +57,9 @@ stateDiagram-v2
 | 3 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled: the building's busy mark is removed so it can be used again. No object is added. | `busy_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:106` |
 | 4 | 0 Upgrade pending | step | `building_ok` | 1 Report | The building receives one object of type +0xb0. cm_SendSellObjekt runs with destination = building, source = -1 (nobody), count 1, the active town and price 0. Bit 0x80 is cleared. | `delivery_sent = 1`<br>`busy_bit = 0` | `cm_SendSellObjekt` `cm_RequestChangeBits` | `he_RunSellGebaeudeObjekt.c:64` |
 | 5 | 0 Upgrade pending | step |  | 1 Report | Building gone: only the state advances. |  |  | `he_RunSellGebaeudeObjekt.c:64` |
-| 6 | 1 Report | step | `building_ok && object_present` | Freed | The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 1 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later. |  | `io_FormatTextBuffer` `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `gm_CheckEntityType` `cm_RequestSysMessage` `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:102` |
-| 7 | 1 Report | step |  | Freed | The building or the new object cannot be found: the action ends without a message to the owner. |  | `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:102` |
+| 6 | 1 Report | step | `building_ok && object_present` | Freed | The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 0x01 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later. |  | `gm_QueryEntities` `io_FormatTextBuffer` `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:102` |
+| 7 | 1 Report | step | `building_ok` | Freed | The new object is not in the building: the owner gets no message, but a building that passes gm_CheckEntityType still requests system message 4, due 1 second later. |  | `gm_QueryEntities` `gm_CheckEntityType` `gm_AddTime` `cm_RequestSysMessage` `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:91` |
+| 8 | 1 Report | step |  | Freed | The building cannot be found: the action ends without a message to the owner. |  | `he_FreeAction` | `he_RunSellGebaeudeObjekt.c:102` |
 
 ## Events
 

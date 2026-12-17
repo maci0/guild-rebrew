@@ -12,7 +12,7 @@ Action kind 0x20. The start handler marks the building, state 0 sends everyone w
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GebAbreissen (demolish building) action](../../svg/actions/he-update-geb-abreissen.svg)
 
@@ -48,10 +48,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start |  | 0 Evict occupants | The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0. |  | `cm_RequestChangeBits` | `he_StartGebAbreissen.c:16` |
+| 0 | Created | start |  | 0 Evict occupants | The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0. |  | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` | `he_StartGebAbreissen.c:16` |
 | 1 | 0 Evict occupants | step | `!bld_found` | 0 Evict occupants | The building cannot be found right now, so the eviction waits. |  |  | `he_UpdateGebAbreissen.c:53` |
-| 2 | 0 Evict occupants | step |  | 1 Demolish | For each of the 768 entity slots whose +0x16c points at the building: cancels its running event and starts a movement named GebAbreissen. Next call after 5 minutes. |  | `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `gm_AddTime` | `he_UpdateGebAbreissen.c:72` |
-| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeAction` | `he_UpdateGebAbreissen.c:94` |
+| 2 | 0 Evict occupants | step |  | 1 Demolish | For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes. |  | `gm_StartFilteredEntitySearch` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `gm_AddTime` | `he_UpdateGebAbreissen.c:72` |
+| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeAction` | `he_UpdateGebAbreissen.c:94` |
 | 4 | -1 / -2 End requested | step |  | Freed | The demolition was called off; the record is removed and the building stays. |  | `he_FreeAction` | `he_UpdateGebAbreissen.c:98` |
 | 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateGebAbreissen.c:96` |
 

@@ -44,9 +44,9 @@ stateDiagram-v2
 | 0 | 0 Normal | stop-all | `duration == 0` | 0 Normal | Every playing voice is ended at once. | `stopped = playing` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 1 | 1 All voices fading out | stop-all | `duration == 0` | 1 All voices fading out | The fading flag is not cleared here. | `stopped = playing` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 2 | any state | stop-all |  | 1 All voices fading out | The game wants silence, so all sounds begin to fade together. fade_start_tick of every playing voice is set to now. | `fade_dur = duration`<br>`stopped = 0` |  | `sb_StopAllVoices.c:31` |
-| 3 | 1 All voices fading out | tick | `playing == 0` | 0 Normal | No sound is playing any more. Normal per voice handling resumes. | `stopped = 0` |  | `sb_UpdateVoices.c:127` |
-| 4 | 1 All voices fading out | tick | `elapsed < fade_dur` | 1 All voices fading out | The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time. | `stopped = 0` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:117` |
-| 5 | 1 All voices fading out | tick |  | 1 All voices fading out | The flag stays 1 for this update because a voice was still playing when the loop saw it. | `stopped = playing` | `sb_StopVoice` | `sb_UpdateVoices.c:121` |
+| 3 | 1 All voices fading out | tick | `playing == 0` | 0 Normal | No sound is playing any more. Normal per voice handling resumes. | `stopped = 0` |  | `sb_UpdateVoices.c:626` |
+| 4 | 1 All voices fading out | tick | `elapsed < fade_dur` | 1 All voices fading out | The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time. | `stopped = 0` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:616` |
+| 5 | 1 All voices fading out | tick |  | 1 All voices fading out | The flag stays 1 for this update because a voice was still playing when the loop saw it. | `stopped = playing` | `sb_StopVoice` | `sb_UpdateVoices.c:620` |
 
 ## Events
 

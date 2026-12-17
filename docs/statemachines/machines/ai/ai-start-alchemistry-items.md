@@ -12,7 +12,7 @@ Pick callback of computer player method 0x48: obtain or use one of 15 alchemy ob
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x48 Alchemistry Items (pick)](../../svg/ai/ai-start-alchemistry-items.svg)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartAlchemistryItems.c:92` |
 | 6 | Inventory usable? | automatic |  | Owns an alchemy object? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAlchemistryItems.c:93` |
 | 7 | Owns an alchemy object? | automatic | `cnt_total < 6 && cnt_free == 0` | Allowed to acquire now? | The actor owns none and has a free slot, so it considers acquiring one. |  |  | `ai_StartAlchemistryItems.c:94` |
-| 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | Excluded by the earlier check; kept as in the code. | returns `0` |  | `ai_StartAlchemistryItems.c:121` |
+| 8 | Owns an alchemy object? | automatic | `cnt_total >= 6 && cnt_free == 0` | Rejected (returns 0) | The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6; this one also catches more than 6. Whether an inventory can hold more than 6 such items was not checked. | returns `0` |  | `ai_StartAlchemistryItems.c:121` |
 | 9 | Owns an alchemy object? | automatic |  | Target by slot index | The actor owns at least one usable alchemy object and picks one at random to use. |  | `gm_RandomMod` | `ai_StartAlchemistryItems.c:123` |
 | 10 | Allowed to acquire now? | automatic | `game_time < 0x14` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems.c:96` |
 | 11 | Allowed to acquire now? | automatic | `xd <= 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems.c:99` |

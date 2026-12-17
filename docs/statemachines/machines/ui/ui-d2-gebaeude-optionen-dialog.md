@@ -176,7 +176,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunGebaeudeOptionenDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c3f10` | [`d2_RunGebaeudeOptionenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c) |
+| `d2_RunGebaeudeOptionenDialog` | native disassembly | RELOC | GOLDTL `0x005c3f10` | [`d2_RunGebaeudeOptionenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c) |
 
 ## Notes
 

@@ -4,7 +4,7 @@ Generated from [`data/actions/action-razzia.json`](../../data/actions/action-raz
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb0 march to the target building at +0xac, a roll decides whether they get in, a fight cutscene or an uncontested seizure follows, and the actors walk home. Only the instance with flag bit 2 at +0x78 drives the action; most state changes are sent as SetHE commands (cm_SendSetHE), whose execution (cm_ExSetHE) writes action_state on every client. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames.
+Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb0 march to the target building at +0xac, a roll decides whether they get in, a fight cutscene or an uncontested seizure follows, and the actors walk home. Only the instance with flag mask 2 (bit 1) at +0x78 drives the action; most state changes are sent as SetHE commands (cm_SendSetHE), whose execution (cm_ExSetHE) writes action_state on every client. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-razzia)
 
@@ -12,7 +12,7 @@ Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 35 | `((HE_ACTION_RECORD*) e)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Razzia (raid on a building) action](../../svg/actions/action-razzia.svg)
 
@@ -131,14 +131,14 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `driver` | input | bool | 1 |  | Bit 2 of the flags byte at +0x78: this instance drives the action. |
+| `driver` | input | bool | 1 |  | Mask 2 (bit 1) of the flags byte at +0x78: this instance drives the action. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus says the command has not run yet. Checked before the switch on every call. |
 | `target_ok` | input | bool | 1 |  | State 0: the target building +0xac exists and its slot_index is not 0xffff. |
 | `home_found` | input | bool | 1 |  | State 1: the home building +0xb0 exists. |
 | `actor_moving` | input | bool | 0 |  | State 2: at least one listed actor (+0x8c, 8 ids) still has a nonzero +0x128 in its character instance. |
 | `roll_passes` | input | bool | 1 |  | State 3: f * 100 + gm_RandomMod(0x4b) > limit * 125, where f comes from the home building's object 0xca that names the target (default 1.0, 5.0 when gm_AllEntitiesControllable is set) and limit = 1.0 + 0.01 * gm_GetBuildingTechEffect(target, 5, 1). |
 | `has_attackers` | input | bool | 1 |  | State 3: at least one actor id in +0x8c is not -1. |
-| `has_defenders` | input | bool | 1 |  | State 3: at least one entity record is flagged active and located in the target building (at most 6 are taken). |
+| `has_defenders` | input | bool | 1 |  | State 3: at least one entity record has a nonzero byte +0x08 (health) and its building pointer +0x16c is the target building (at most 6 are taken). |
 | `fight_cmd_done` | input | bool | 0 |  | State 4: cm_GetCommandStatus(+0xb4) is nonzero, the staged fight packet was executed. |
 | `cutscene_alive` | input | bool | 0 |  | State 5: cut_FindCutsceneById(+0xb8) still finds the fight cutscene. |
 | `result` | output | int | 0 | 0 = none, 1 = fight staged, 2 = assets seized without a fight, 3 = raid repelled | Outcome of the raid. |
@@ -159,7 +159,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:5550, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.
+- cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:5549, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.
 - Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).
 - On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.
 - States 4 and 5 are not guarded by the driver flag.

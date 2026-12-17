@@ -49,9 +49,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Lobby shows current marks | click |  | Request sent | The player toggles ready. The client sends command 0x5f, request 1. |  | `cm_EnqueueClientPacket` | `lb_RequestToggleReady.c:34` |
-| 1 | Request sent | server-recv | `valid` | Server stored and broadcast | The server accepts and tells everybody. |  |  | `lobbycommands.c:78` |
-| 2 | Request sent | server-recv | `!valid` | Server refused | The server rejects the request (wrong state, foreign id or bad value) and tells only the sender. |  |  | `lobbycommands.c:63` |
-| 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `command.c:3149` |
+| 1 | Request sent | server-recv | `valid` | Server stored and broadcast | The server accepts and tells everybody. |  |  | `lobbycommands.c:77` |
+| 2 | Request sent | server-recv | `!valid` | Server refused | The server rejects the request (wrong state, foreign id or bad value) and tells only the sender. |  |  | `lobbycommands.c:62` |
+| 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `command.c:3148` |
 | 4 | Server stored and broadcast | client-recv |  | Lobby shows current marks | Each client writes the new mark into the player's row and redraws the lobby. | `shown_ready = !shown_ready` |  | `d3_ApplyLobbySceneUpdate.c:50` |
 | 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `server.c:390` |
 | 6 | Lobby shows current marks | loop | `!all_ready` | Lobby shows current marks | Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself. |  |  | `server.c:326` |

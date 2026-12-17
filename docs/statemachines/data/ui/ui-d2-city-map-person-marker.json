@@ -80,7 +80,7 @@
         "d2_CreateElement"
       ],
       "doc": "A visible character of a relevant house is in town, so its emblem appears on the map.",
-      "src": "d2_UpdateCityScrollMap.c:213"
+      "src": "d2_UpdateCityScrollMap.c:212"
     },
     {
       "from": "shown",
@@ -91,7 +91,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The person went into a building or is hidden, so the emblem is removed.",
-      "src": "d2_UpdateCityScrollMap.c:266"
+      "src": "d2_UpdateCityScrollMap.c:265"
     },
     {
       "from": "shown",
@@ -103,21 +103,21 @@
         "d2_PositionControl"
       ],
       "doc": "The emblem follows the person and the scrolled map.",
-      "src": "d2_UpdateCityScrollMap.c:258"
+      "src": "d2_UpdateCityScrollMap.c:257"
     },
     {
       "from": "shown",
       "to": "shown",
       "event": "frame",
       "doc": "The figure's owner left the town scene in a way that keeps the emblem at its last place.",
-      "src": "d2_UpdateCityScrollMap.c:169"
+      "src": "d2_UpdateCityScrollMap.c:168"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "The character is not in town, is hidden or belongs to nobody who is shown.",
-      "src": "d2_UpdateCityScrollMap.c:171"
+      "src": "d2_UpdateCityScrollMap.c:170"
     }
   ],
   "notes": [

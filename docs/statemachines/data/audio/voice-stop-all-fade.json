@@ -139,7 +139,7 @@
       "actions": [
         "stopped = 0"
       ],
-      "src": "sb_UpdateVoices.c:127",
+      "src": "sb_UpdateVoices.c:626",
       "doc": "No sound is playing any more. Normal per voice handling resumes."
     },
     {
@@ -153,7 +153,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:117",
+      "src": "sb_UpdateVoices.c:616",
       "doc": "The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time."
     },
     {
@@ -167,7 +167,7 @@
         "sb_StopVoice"
       ],
       "doc": "The flag stays 1 for this update because a voice was still playing when the loop saw it.",
-      "src": "sb_UpdateVoices.c:121"
+      "src": "sb_UpdateVoices.c:620"
     }
   ],
   "notes": [

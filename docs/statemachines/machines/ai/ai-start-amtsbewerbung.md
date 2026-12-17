@@ -12,7 +12,7 @@ Pick callback of computer player method 0xa: apply for an office (Amtsbewerbung)
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0xa Amtsbewerbung (pick)](../../svg/ai/ai-start-amtsbewerbung.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
+| busy == 0? |  | choice | Entry test: a nonzero request code (third argument) is refused. The first argument (parent method id) is not tested by this callback. |  |
 | Title level below 2? |  | choice | Offices require a minimum title (byte +0xd of at least 2). Below that the actor first works on its title. |  |
 | Delegate: raise title |  | choice | Request {type 0xd, a 2, b 1, f 0.44} with a zeroed second record and request code 1. |  |
 | Hour >= 13? |  | choice | Applications are only considered from hour 13 on. |  |

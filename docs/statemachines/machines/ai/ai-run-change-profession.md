@@ -12,7 +12,7 @@ Executes method 0x34: the character builds a business of a new trade and switche
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: change profession](../../svg/ai/ai-run-change-profession.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `built` | Profession changed | The character starts over in a new trade. | `ret = 0x34`<br>returns `0x34` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` `cm_RequestSetEntityLevel` `gm_ModifyHealth` | `ai_RunChangeProfession.c:11` |
-| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` |  | `ai_RunChangeProfession.c:17` |
+| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunChangeProfession.c:17` |
 
 ## Events
 

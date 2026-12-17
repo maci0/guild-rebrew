@@ -101,7 +101,7 @@
       "calls": [
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:38",
+      "src": "cut_UpdateCombatSelectionBox.c:35",
       "doc": "The player starts a frame."
     },
     {
@@ -116,7 +116,7 @@
         "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:37",
+      "src": "cut_UpdateCombatSelectionBox.c:34",
       "doc": "A new frame replaces the old selection."
     },
     {
@@ -130,7 +130,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:32",
+      "src": "cut_UpdateCombatSelectionBox.c:29",
       "doc": "The fighters inside the frame are selected."
     },
     {
@@ -140,7 +140,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:32",
+      "src": "cut_UpdateCombatSelectionBox.c:29",
       "doc": "The frame was empty."
     },
     {
@@ -155,14 +155,14 @@
         "cut_DispatchTacticalOrder",
         "d3snd_PlaySoundEffect"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:60",
+      "src": "cut_UpdateCombatSelectionBox.c:57",
       "doc": "All selected fighters take the order, say so, and are no longer selected."
     },
     {
       "from": "chosen",
       "to": "chosen",
       "event": "click",
-      "src": "cut_UpdateCombatSelectionBox.c:61",
+      "src": "cut_UpdateCombatSelectionBox.c:58",
       "doc": "The target makes no sense, so the selection stays."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "cut_ClearStatusOverlaySlots"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:115",
+      "src": "cut_UpdateCombatSelectionBox.c:112",
       "doc": "The player drops the selection."
     }
   ],

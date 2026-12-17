@@ -12,7 +12,7 @@ Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a ch
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 3 | `he_ApEvents[i].countdown (+0)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Event slot countdown for action points and money (he_ApEvents)](../../svg/actions/he-tick-ap-events.svg)
 

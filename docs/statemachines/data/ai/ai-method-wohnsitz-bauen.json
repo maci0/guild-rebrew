@@ -750,7 +750,7 @@
     }
   ],
   "notes": [
-    "ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..109, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.",
+    "ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:103..108, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.",
     "ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.",
     "When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.",
     "The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.",

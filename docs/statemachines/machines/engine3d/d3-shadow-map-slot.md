@@ -43,9 +43,9 @@ stateDiagram-v2
 | 0 | No slot for this light | update | `eligible && free_slot && blob` | Slot bound | A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow. |  | `d3_LoadOrReuseTexture` `d3_LoadTextureSurfaceTl` | `d3_UpdateNodeShadowMap.c:165` |
 | 1 | No slot for this light | update | `eligible && free_slot` | Slot bound | Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize. |  | `d3_AcquireCachedShadowTexture` | `d3_UpdateNodeShadowMap.c:194` |
 | 2 | No slot for this light | update |  | No slot for this light | Not eligible or all four slots taken: return 0. |  |  | `d3_UpdateNodeShadowMap.c:146` |
-| 3 | Slot bound | update | `eligible && tex_ready && moved` | Slot bound | The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground. | `submits++` | `d3_RenderProjectedShadow` `d3_SubmitShadowPatch` | `d3_UpdateNodeShadowMap.c:273` |
-| 4 | Slot bound | update | `eligible && tex_ready && has_floor && placed && !blob && cell_lod_changed` | Slot bound | The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh. | `submits++` | `d3_RenderProjectedShadow` `d3_SubmitShadowPatch` | `d3_UpdateNodeShadowMap.c:263` |
-| 5 | Slot bound | update |  | Slot bound | Nothing changed or texture not ready: keep the existing shadow. |  |  | `d3_UpdateNodeShadowMap.c:269` |
+| 3 | Slot bound | update | `eligible && tex_ready && moved` | Slot bound | The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground. | `submits++` | `d3_RenderProjectedShadow` `d3_SubmitShadowPatch` | `d3_UpdateNodeShadowMap.c:272` |
+| 4 | Slot bound | update | `eligible && tex_ready && has_floor && placed && !blob && cell_lod_changed` | Slot bound | The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh. | `submits++` | `d3_RenderProjectedShadow` `d3_SubmitShadowPatch` | `d3_UpdateNodeShadowMap.c:262` |
+| 5 | Slot bound | update |  | Slot bound | Nothing changed or texture not ready: keep the existing shadow. |  |  | `d3_UpdateNodeShadowMap.c:268` |
 
 ## Events
 

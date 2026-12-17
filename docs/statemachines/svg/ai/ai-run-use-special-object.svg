@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 1914" width="1179" height="1914" role="img" aria-labelledby="t d" data-machine="ai-run-use-special-object" data-body="0 74 1179 1840">
-<title id="t">Run: use a special object (six methods)</title><desc id="d">Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when the use backfires.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1249 1914" width="1249" height="1914" role="img" aria-labelledby="t d" data-machine="ai-run-use-special-object" data-body="0 74 1249 1840">
+<title id="t">Run: use a special object (six methods)</title><desc id="d">Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when request field +0xc reads -1, a value no recovered code writes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,10 +25,10 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="1179" height="1914" rx="10"/>
+<rect class="fa-bg" width="1249" height="1914" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 4 states · 30 transitions</text>
 <text class="fa-title" x="24" y="53">Run: use a special object (six methods)</text>
-<line class="fa-rule" x1="24" y1="66" x2="573.5" y2="66"/><line class="fa-rule" x1="605.5" y1="66" x2="1155" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="589.5" cy="66.0" r="7"/><circle cx="589.5" cy="66.0" r="2.4"/><line x1="596.5" y1="66.0" x2="599.5" y2="66.0"/><line x1="594.4" y1="70.9" x2="596.6" y2="73.1"/><line x1="589.5" y1="73.0" x2="589.5" y2="76.0"/><line x1="584.6" y1="70.9" x2="582.4" y2="73.1"/><line x1="582.5" y1="66.0" x2="579.5" y2="66.0"/><line x1="584.6" y1="61.1" x2="582.4" y2="58.9"/><line x1="589.5" y1="59.0" x2="589.5" y2="56.0"/><line x1="594.4" y1="61.1" x2="596.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="608.5" y2="66"/><line class="fa-rule" x1="640.5" y1="66" x2="1225" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="624.5" cy="66.0" r="7"/><circle cx="624.5" cy="66.0" r="2.4"/><line x1="631.5" y1="66.0" x2="634.5" y2="66.0"/><line x1="629.4" y1="70.9" x2="631.6" y2="73.1"/><line x1="624.5" y1="73.0" x2="624.5" y2="76.0"/><line x1="619.6" y1="70.9" x2="617.4" y2="73.1"/><line x1="617.5" y1="66.0" x2="614.5" y2="66.0"/><line x1="619.6" y1="61.1" x2="617.4" y2="58.9"/><line x1="624.5" y1="59.0" x2="624.5" y2="56.0"/><line x1="629.4" y1="61.1" x2="631.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
 <path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
@@ -248,8 +248,8 @@
 <text x="1048.5" y="1421" text-anchor="middle">Object used</text>
 </g>
 <g class="fa-state" data-id="backfired">
-<rect x="981" y="156" width="174" height="44" rx="22"/>
-<text x="1068" y="183" text-anchor="middle">Object backfired</text>
+<rect x="981" y="156" width="244" height="44" rx="22"/>
+<text x="1103" y="183" text-anchor="middle">Effect negated (field -1)</text>
 </g>
 <g class="fa-state" data-id="rejected">
 <rect x="981" y="687" width="111" height="44" rx="22"/>

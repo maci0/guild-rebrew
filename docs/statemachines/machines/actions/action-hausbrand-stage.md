@@ -12,7 +12,7 @@ Byte +0xb4 of a Hausbrand action counts the fire stages lit so far. Each call of
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) action)->f_b4.u8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hausbrand fire stage counter](../../svg/actions/action-hausbrand-stage.svg)
 

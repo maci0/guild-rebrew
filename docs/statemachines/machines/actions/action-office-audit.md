@@ -12,7 +12,7 @@ Action kind 125. Announces an audit of the city's offices to all player houses, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 16 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office audit event (action 125)](../../svg/actions/action-office-audit.svg)
 
@@ -68,12 +68,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 12 Announce | tick |  | 0 Audit office group 1 | Text 0x10bc (audit_kind 0) or 0x10be goes to every house of kind 6 or 7. Next tick one hour later. | `announced = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:60` |
-| 1 | 0 Audit office group 1 | tick |  | 1 Audit office group 2 | Audits up to 6 holders of office kind +0xb0[0]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
-| 2 | 1 Audit office group 2 | tick |  | 2 Audit office group 3 | Audits up to 6 holders of office kind +0xb0[1]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
-| 3 | 2 Audit office group 3 | tick |  | 3 Audit office group 4 | Audits up to 6 holders of office kind +0xb0[2]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
-| 4 | 3 Audit office group 4 | tick |  | 4 Audit office group 5 | Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
-| 5 | 4 Audit office group 5 | tick |  | 5 Audit office group 6 | Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
-| 6 | 5 Audit office group 6 | tick |  | 6 Done | Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 1 | 0 Audit office group 1 | tick |  | 1 Audit office group 2 | Audits up to 6 holders of office kind +0xb0[0]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 2 | 1 Audit office group 2 | tick |  | 2 Audit office group 3 | Audits up to 6 holders of office kind +0xb0[1]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 3 | 2 Audit office group 3 | tick |  | 3 Audit office group 4 | Audits up to 6 holders of office kind +0xb0[2]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 4 | 3 Audit office group 4 | tick |  | 4 Audit office group 5 | Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 5 | 4 Audit office group 5 | tick |  | 5 Audit office group 6 | Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
+| 6 | 5 Audit office group 6 | tick |  | 6 Done | Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later. | `groups_done++` | `amt_FindOfficeSlotsByKind` `gm_LookupEntityRecordById` `amt_GetRoleTemplate` `gm_RandomMod` `amt_SendOfficeCommand` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` | `he_RunOfficeAudit.c:112` |
 | 7 | 6 Done | tick |  | Freed | All six office kinds have been audited. The event is over and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit.c:116` |
 | 8 | -1 / -2 or other value | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunOfficeAudit.c:116` |
 | 9 | 12 Announce | cancel |  | -1 / -2 or other value | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunOfficeAudit.c:65` |
@@ -108,6 +108,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Per holder (not modeled as states): skipped when the holder's entity_state is 3; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.
+- Per holder (not modeled as states): skipped when the holder record or its role template is missing; the audit kind 1 removal roll runs before the entity_state check, so it also applies to a holder in entity_state 3; the rest is skipped when the holder's entity_state is 3; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.
 - Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
 - GOLD 0x00551fc0 and GOLDDETL 0x005403f0 have the same size (715 bytes).

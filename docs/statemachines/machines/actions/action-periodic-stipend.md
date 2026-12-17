@@ -12,7 +12,7 @@ A convicted house pays a fine in daily instalments. Kind 0x5b (91), HE_GELDSTRAF
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](../../svg/actions/action-periodic-stipend.svg)
 
@@ -22,8 +22,8 @@ stateDiagram-v2
     state "-1 / -2 Cancelled" as s1
     state "Freed" as s2
     [*] --> s0
-    s0 --> s2: tick [repeats_left ≤ 1]
-    s0 --> s0: tick [repeats_left ＞ 1]
+    s0 --> s2: tick [repeats_left == 1]
+    s0 --> s0: tick [repeats_left != 1]
     s1 --> s2: tick
     s0 --> s1: cancel
     s2 --> [*]
@@ -41,8 +41,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Repeating | tick | `repeats_left <= 1` | Freed | The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunPeriodicStipend.c:9` |
-| 1 | 0 Repeating | tick | `repeats_left > 1` | 0 Repeating | The house pays f_ac credits and the next instalment follows: due time = now + 24 hours. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `gm_AddTime` | `he_RunPeriodicStipend.c:29` |
+| 0 | 0 Repeating | tick | `repeats_left == 1` | Freed | The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `he_FreeAction` | `he_RunPeriodicStipend.c:9` |
+| 1 | 0 Repeating | tick | `repeats_left != 1` | 0 Repeating | The house pays f_ac credits and the next instalment follows: due time = now + 24 hours. | `repeats_left--`<br>`payments++` | `cm_RequestMoveCredits` `gm_AddTime` | `he_RunPeriodicStipend.c:29` |
 | 2 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunPeriodicStipend.c:25` |
 | 3 | 0 Repeating | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPeriodicStipend.c:32` |
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `repeats_left` | internal | int | 3 | 0.. | f_b0: remaining repetitions. Set by the creator of the action; 3 is a simulator default. |
+| `repeats_left` | internal | int | 3 |  | f_b0: remaining repetitions. Set by the creator of the action; 3 is a simulator default. |
 | `payments` | output | int | 0 |  | Instalments taken from the house so far. |
 
 ## Sources

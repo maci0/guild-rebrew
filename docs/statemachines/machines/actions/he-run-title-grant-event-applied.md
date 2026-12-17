@@ -12,7 +12,7 @@ f_b4 of the title grant action guards the write of the new title byte to the pla
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 3 | `((HE_ACTION_RECORD*) obj)->f_b4.s32` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Title applied flag](../../svg/actions/he-run-title-grant-event-applied.svg)
 

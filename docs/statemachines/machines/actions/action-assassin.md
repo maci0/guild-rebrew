@@ -12,7 +12,7 @@ Runs a hired assassin, kind 0x99. An assassin character is spawned at the home b
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 11 | 48 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Assassin action (kind 0x99)](../../svg/actions/action-assassin.svg)
 
@@ -106,7 +106,7 @@ stateDiagram-v2
 | 1 | Record allocated | create | `duplicate` | Record freed | The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeAction. |  | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartAssassinAction.c:39` |
 | 2 | Record allocated | create |  | 0 Wait for spawn | Start time and due time = now, due + 1 minute. +0xcc = cm_SendAllocCharacter(0xd, +0xb0, -1, 0x2d, 0, 0, ASSASSIN). pending_command_id = cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendAllocCharacter` `cm_SendSetHE` | `he_StartAssassinAction.c:48` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x99 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 4 | any state | abort |  | -1 Finished or cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5568` |
+| 4 | any state | abort |  | -1 Finished or cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5567` |
 | 5 | -1 Finished or cancelled | tick |  | Record freed | With flags & 2: removes the assassin character if it exists and posts the stored end message (g_14b5304) to the owner. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_PostEntityMessage` `he_FreeAction` | `he_RunAssassinAction.c:305` |
 | 6 | -2 Owner invalid | tick |  | Record freed | Same cleanup without the message. | `assassin_removed = host` | `gm_LookupEntityRecordById` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunAssassinAction.c:305` |
 | 7 | 0 Wait for spawn | tick | `replica` | 0 Wait for spawn | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction.c:70` |
@@ -123,7 +123,7 @@ stateDiagram-v2
 | 18 | 6 Spy hunt: search | tick | `!cmd_done` | 6 Spy hunt: search | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunAssassinAction.c:74` |
 | 19 | 7 Spy hunt: check spy | tick | `replica` | 7 Spy hunt: check spy | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunAssassinAction.c:70` |
 | 20 | 7 Spy hunt: check spy | tick | `!cmd_done` | 7 Spy hunt: check spy | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunAssassinAction.c:74` |
-| 21 | 0 Wait for spawn | tick | `spawn_ok && mode == 3` | 6 Spy hunt: search | The assassin has arrived and is hired to kill spies, so he goes straight on the hunt instead of to a target building. +0xb8 = id of the spawned assassin. Mode 3: due time = now, cm_SendSetHE(6). |  | `cm_GetCommandResult` `cm_SendSetHE` | `he_RunAssassinAction.c:86` |
+| 21 | 0 Wait for spawn | tick | `spawn_ok && mode == 3` | 6 Spy hunt: search | The assassin character was spawned and is hired to kill spies, so he goes straight on the hunt instead of to a target building. +0xb8 = id of the spawned assassin. Mode 3: due time = now, cm_SendSetHE(6). |  | `cm_GetCommandResult` `cm_SendSetHE` | `he_RunAssassinAction.c:86` |
 | 22 | 0 Wait for spawn | tick | `spawn_ok && !building_found` | -1 Finished or cancelled | The target building no longer exists, so the contract is cancelled. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:92` |
 | 23 | 0 Wait for spawn | tick | `spawn_ok` | 1 Walk to target | Walks the assassin to the target building (+0xac). +0xcc = movement command id. cm_SendSetHE(1) without storing the command id. |  | `gm_StartFilteredEntitySearch` `ch_StartMovement` `cm_SendSetHE` | `he_RunAssassinAction.c:97` |
 | 24 | 0 Wait for spawn | tick |  | -1 Finished or cancelled | Spawn command not finished with status 1 or no result. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:101` |
@@ -135,7 +135,7 @@ stateDiagram-v2
 | 30 | 3 Do the job | tick | `refs_ok && mode == 1` | 4 Send home | The assassin attacks the victim. Both sides learn how it went. Mode 1: gm_ApplyAssassinDamage(owner, victim, +0xc0). Success: texts 0x4004 to the owner and 0x4006 to the victim. Failure: 0x4005 and 0x400a. | `outcome = hit_success ? 1 : 2` | `gm_ApplyAssassinDamage` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
 | 31 | 3 Do the job | tick | `refs_ok && mode == 2` | 4 Send home | The assassin gathers evidence against the victim and only his employer is told the result. Mode 2: gm_RecordAssassinEvidence. Text 0x4019 on success, 0x401a on failure, to the owner. | `outcome = hit_success ? 3 : 4` | `gm_RecordAssassinEvidence` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
 | 32 | 3 Do the job | tick | `refs_ok && mode == 3` | 4 Send home | An assassin hired to hunt spies has nothing to do here and is sent home. Mode 3: +0xc4 = -1, +0xc8 = 0, cm_SendSetHE(6), then the common cm_SendSetHE(4) after the inner switch. Both packets are sent; the later one sets 4. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
-| 33 | 3 Do the job | tick | `refs_ok && mode == 4` | 4 Send home | The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked. Mode 4: he_TryTriggerAction0x9b(building id, victim). | `outcome = 5` | `he_TryTriggerAction0x9b` `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
+| 33 | 3 Do the job | tick | `refs_ok && mode == 4` | 4 Send home | The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked, unless the victim already has a 0x9b record or the home building is gone; then nothing happens. Mode 4: he_TryTriggerAction0x9b(home building id, victim). | `outcome = 5` | `he_TryTriggerAction0x9b` `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
 | 34 | 3 Do the job | tick |  | 4 Send home | Owner, victim (+0xb4) or home building (+0xb0) missing: nothing is done. cm_SendSetHE(4). |  | `cm_SendSetHE` | `he_RunAssassinAction.c:171` |
 | 35 | 4 Send home | tick | `!assassin_found` | -1 Finished or cancelled | The assassin character no longer exists, so the job is abandoned and the action cancels itself. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:177` |
 | 36 | 4 Send home | tick |  | 5 Walk home | Walks the assassin back to the home building (+0xb0). cm_SendSetHE(5). |  | `ch_StartMovement` `cm_SendSetHE` | `he_RunAssassinAction.c:182` |
@@ -148,8 +148,8 @@ stateDiagram-v2
 | 43 | 6 Spy hunt: search | tick |  | 6 Spy hunt: search | No spy found: picks a place with ai_FindEntityInFavorRange, walks there, due time = now + 15 minutes, cm_SendSetHE(6). |  | `ai_FindEntityInFavorRange` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction.c:256` |
 | 44 | 7 Spy hunt: check spy | tick | `!assassin_found` | -1 Finished or cancelled | The assassin character no longer exists, so the job is abandoned and the action cancels itself. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:263` |
 | 45 | 7 Spy hunt: check spy | tick | `elapsed_gt_1440` | 4 Send home | A full day (0x5a0 minutes) has passed since the contract began. The spy hunt ends and the assassin goes home. |  | `cm_SendSetHE` | `he_RunAssassinAction.c:268` |
-| 46 | 7 Spy hunt: check spy | tick | `spy_check == 0` | 7 Spy hunt: check spy | The spy is still too far away to be caught, so the assassin keeps after him. he_RunSpyKillerCheck returned 0: due time = now, cm_SendSetHE(7). |  | `he_StartHandlungSearch` `he_RunSpyKillerCheck` `cm_SendSetHE` | `he_RunAssassinAction.c:276` |
-| 47 | 7 Spy hunt: check spy | tick |  | 6 Spy hunt: search | Any other result: back to the hunt with cm_SendSetHE(6). |  | `he_RunSpyKillerCheck` `cm_SendSetHE` | `he_RunAssassinAction.c:281` |
+| 46 | 7 Spy hunt: check spy | tick | `spy_check == 0` | 7 Spy hunt: check spy | The spy is still too far away to be caught, so the assassin keeps after him and is redirected when the spy's target building changed. he_RunSpyKillerCheck returned 0 (it also added 1 to +0xc4): the 6 minutes added by gm_AddTime are overwritten, due time = now, cm_SendSetHE(7). |  | `he_StartHandlungSearch` `he_RunSpyKillerCheck` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunAssassinAction.c:276` |
+| 47 | 7 Spy hunt: check spy | tick |  | 6 Spy hunt: search | Result 1: the spy was caught; his Spionage action is cancelled with cm_SendSetHE(-1), text 0x4028 goes to the spy's employer and 0x4029 to the assassin's employer. Result -1: no catch. Either way the assassin goes back to the search with cm_SendSetHE(6). |  | `he_StartHandlungSearch` `he_RunSpyKillerCheck` `cm_SendSetHE` `he_PostEntityMessage` | `he_RunAssassinAction.c:281` |
 
 ## Events
 
@@ -177,8 +177,8 @@ stateDiagram-v2
 | `hit_success` | input | bool | 0 |  | Return value of gm_ApplyAssassinDamage or gm_RecordAssassinEvidence. |
 | `elapsed_gt_1440` | input | bool | 0 |  | gm_GetElapsedMinutes(start time +0x44, now) > 0x5a0. |
 | `spy_found` | input | bool | 0 |  | he_FindNearestAction0x18(owner, assassin, +0xc4) returned a record. |
-| `spy_check` | input | int | 0 | 0..2 | Return value of he_RunSpyKillerCheck. |
-| `outcome` | output | int | 0 | 0 = none, 1 = mode 1 success, 2 = mode 1 failure, 3 = mode 2 success, 4 = mode 2 failure, 5 = mode 4 triggered | How the hired assassin's job ended. The mode says which job was ordered: 1 attack the victim, 2 gather evidence against the victim, 4 trigger a follow-up action against the victim. |
+| `spy_check` | input | int | 0 | 0 = spy 1850 units or more away: the assassin follows the spy's current target building, 1 = spy caught: the Spionage action is cancelled, -1 = no check: no kind 0x18 record, +0xc4 not below 0x14, spy character missing, or the spy won the skill test | Return value of he_RunSpyKillerCheck (spy record looked up by the serial in +0xc4). |
+| `outcome` | output | int | 0 | 0 = none, 1 = mode 1 success, 2 = mode 1 failure, 3 = mode 2 success, 4 = mode 2 failure, 5 = mode 4 attempted | How the hired assassin's job ended. The mode says which job was ordered: 1 attack the victim, 2 gather evidence against the victim, 4 trigger a follow-up action against the victim. |
 | `assassin_removed` | output | bool | 0 |  | cm_RequestKillSpieler(+0xb8, 1) was sent for the assassin character. |
 
 ## Sources
@@ -191,12 +191,13 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Assassin spy hunt check](he-run-spy-killer-check.md): Helper of the assassin action state 7 (he_RunAssassinAction.c:272). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
-- [Assassin: create decision (kind 0x99)](he-start-assassin-action.md): Create handler of the assassin action. A house may run one assassin at a time; the survivor requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
+- [Assassin: create decision (kind 0x99)](he-start-assassin-action.md): Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.
 
 ## Notes
 
 - No code path writes state 2.
 - Every state change goes through cm_SendSetHE, so the new state is visible only after the command round-trip. In states 0 (to 1) and the mode branches the command id is not always stored in pending_command_id.
 - Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction.c:164 and 171). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.
+- he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck.c:129-130), but state 6 stores the spy record's serial there (he_RunAssassinAction.c:237). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.
 - On a replica the handler returns before the switch; the state follows the driving peer's packets.
 - GoldDETL uses a different address for the movement label string (ADDR_6A7E3C), no logic difference.

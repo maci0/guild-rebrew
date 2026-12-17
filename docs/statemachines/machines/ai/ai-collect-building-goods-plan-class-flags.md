@@ -12,7 +12,7 @@ Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 3 | `ai_ProductionGoodsPlans[i].flags & 0x666` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Goods plan class flags](../../svg/ai/ai-collect-building-goods-plan-class-flags.svg)
 
@@ -24,7 +24,7 @@ stateDiagram-v2
     [*] --> s0
     any_state --> s1: collect
     s1 --> s1: mark-intermediate [is_ingredient]
-    s1 --> s1: plan-ingredients [is_ingredient]
+    s1 --> s1: plan-ingredients [is_ingredient && good_class == 0]
 ```
 
 ## States
@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | collect |  | Class bits set | The row is created with flags 0, then tagged from the goods id lists and, when the good is also an ingredient here, with 0x40. | `bit2 = 0`<br>`bit20 = building_class == 1 && good_class == 1`<br>`bit200 = building_class == 1 && good_class == 2`<br>`bit400 = building_class == 2 && good_class == 3`<br>`bit4 = bit20 \|\| bit200 \|\| bit400`<br>`bit40 = is_ingredient`<br>`flags = (bit4 << 2) \| (bit20 << 5) \| (bit40 << 6) \| (bit200 << 9) \| (bit400 << 10)` |  | `ai_CollectBuildingGoodsPlan.c:86` |
 | 1 | Class bits set | mark-intermediate | `is_ingredient` | Class bits set | The resource Meister marks goods that feed another local product, so they are made on demand and not picked as the product of the day. | `bit4 = 1`<br>`flags \|= 4` |  | `0x0047f78e` |
-| 2 | Class bits set | plan-ingredients | `is_ingredient` | Class bits set | A chosen product needs this locally made good, so the row is marked as wanted. | `bit2 = 1`<br>`flags \|= 2` |  | `0x00486a3a` |
+| 2 | Class bits set | plan-ingredients | `is_ingredient && good_class == 0` | Class bits set | A chosen product needs this locally made good, so the row is marked as wanted. Goods of the three special id lists take another branch (0x0048698b) that only sets bit 2 on the request, never on the plan row. | `bit2 = 1`<br>`flags \|= 2` |  | `0x00486a3a` |
 
 ## Events
 

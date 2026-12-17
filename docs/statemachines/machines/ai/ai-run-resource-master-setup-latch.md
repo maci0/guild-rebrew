@@ -12,7 +12,7 @@ Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `meister->f_1c8 & 0x10` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Resource Meister setup latch](../../svg/ai/ai-run-resource-master-setup-latch.svg)
 

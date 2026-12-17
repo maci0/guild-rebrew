@@ -12,7 +12,7 @@ Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). Sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 25 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Heimsuchung (haunting) action](../../svg/actions/action-heimsuchung.svg)
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 | 1 | Created | start | `!duplicate && !haunter_found` | -1 / -2 Ending | No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_StartAction0x88.c:44` |
 | 2 | Created | start | `!duplicate && haunter_found` | 0 Depart | First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)). |  | `gm_AddTime` `cm_SendSetHE` `gm_ModifyHealth` | `he_StartAction0x88.c:47` |
 | 3 | any state | tick | `!haunter_found` | Freed | Checked first on every call, in every state. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_RunHeimsuchung.c:30` |
-| 4 | -1 / -2 Ending | tick |  | Freed | Release the haunter from the action and free the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung.c:36` |
+| 4 | -1 / -2 Ending | tick |  | Freed | The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter that is no longer assigned to it (released in state 4 or taken off the action) is assigned to it again just before he_FreeAction zeroes the record. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunHeimsuchung.c:36` |
 | 5 | 0 Depart | tick | `blocked` | 0 Depart | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung.c:40` |
 | 6 | 2 Walking to target | tick | `blocked` | 2 Walking to target | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung.c:40` |
 | 7 | 3 Haunting | tick | `blocked` | 3 Haunting | A state change sent earlier has not been confirmed yet, so this call does nothing. |  |  | `he_RunHeimsuchung.c:40` |
@@ -112,7 +112,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `haunter_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb4) finds the haunting character. |
-| `blocked` | input | bool | 0 |  | Bit 4 of action->flags (+0x78) is set, or pending_command_id is not -1 and its command has not completed. |
+| `blocked` | input | bool | 0 |  | Bit 2 (value 4) of action->flags (+0x78) is set, or pending_command_id is not -1 and its command has not completed. Not checked in the ending state. |
 | `target_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, +0xac) finds the target building. |
 | `moving` | input | bool | 0 |  | Field +0x128 of the haunter's character instance is nonzero (still walking). |
 | `has_home` | input | bool | 1 |  | The haunter has a home building. |
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Heimsuchung: create decision (kind 0x88)](he-start-action0x88.md): Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; the survivor pays action points and is armed. Create step of the parent machine action-heimsuchung.
+- [Heimsuchung: create decision (kind 0x88)](he-start-action0x88.md): Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.
 
 ## Notes
 

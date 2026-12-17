@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 484" width="420" height="484" role="img" aria-labelledby="t d" data-machine="he-run-unkendunk" data-body="0 74 420 410">
-<title id="t">Unkendunk event action (kind 119)</title><desc id="d">While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside another building back to that building's entrance. The action repeats every 30 minutes until the end time at +0xb0 has passed.</desc>
+<title id="t">Unkendunk event action (kind 119)</title><desc id="d">While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside a building (slot +0x170 set, which may be the home itself) to the spot sim_StartEntityQueryByType returns for that building. Their current action and event are cleared even when that query returns nothing and no walk starts. The action repeats every 30 minutes until the end time at +0xb0 has passed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

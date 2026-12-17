@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-blutrache.json`](../../data/ai/ai-run-blutrache.
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x44: the character calls a blood feud against a family. It pays with action points, gets bit 8 of flags_1cc, and every listed member of the target family loses favor towards the target person according to a skill duel. The affected group is shown a message.
+Executes method 0x44: the character calls a blood feud. It pays with action points and gets bit 8 of flags_1cc, then a relation change of minus (50 + 50 * skill duel score) is sent between the target person and each counted participant, and the group message is shown. Because of the inverted counting only the first participant (order 1 field +0xc) is affected when all lookups succeed; every failed later lookup adds a null entry to the list.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-blutrache)
 
@@ -12,7 +12,7 @@ Executes method 0x44: the character calls a blood feud against a family. It pays
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Blutrache (blood feud)](../../svg/ai/ai-run-blutrache.svg)
 
@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!args_ok \|\| !target_ok \|\| !first_ok` | Rejected | The feud has no valid target or participants. | `ret = 0`<br>returns `0` |  | `ai_RunBlutrache.c:22` |
-| 1 | any state | run |  | Blood feud declared | The character declares the feud; each participant's standing drops by 50 plus up to 50 depending on the duel of skill 4. | `ret = 0x44`<br>`hit = members`<br>returns `0x44` | `gm_ModifyHealth` `cm_RequestChangeBits` `gm_CalcSkillDuelScore` `cm_RequestCopyEntityData` `he_ShowZigeunerGroupMessage` | `ai_RunBlutrache.c:48` |
+| 0 | any state | run | `!args_ok \|\| !target_ok \|\| !first_ok` | Rejected | The feud has no valid target or participants. | `ret = 0`<br>returns `0` | `gm_LookupEntityRecordById` | `ai_RunBlutrache.c:22` |
+| 1 | any state | run |  | Blood feud declared | The character declares the feud. The first participant's relation to the target drops by 50 plus up to 50 depending on the duel of skill 4; any extra counted entry is a null pointer whose first word is read at 0x4ab8cb. | `ret = 0x44`<br>`hit = 1 + failed_lookups`<br>returns `0x44` | `gm_LookupEntityRecordById` `gm_ModifyHealth` `cm_RequestChangeBits` `gm_CalcSkillDuelScore` `cm_RequestCopyEntityData` `he_ShowZigeunerGroupMessage` | `ai_RunBlutrache.c:48` |
 
 ## Events
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | `args_ok` | input | bool | 1 |  | Both order records and the actor are present. |
 | `target_ok` | input | bool | 1 |  | The target person exists. |
 | `first_ok` | input | bool | 1 |  | The first participant named in the order exists. |
-| `members` | input | int | 2 | 1..4 | Number of participants gathered (1..4). |
+| `failed_lookups` | input | int | 0 | 0..3 | How many of the three later participant lookups (order 1 field +8, order 2 fields +0xc and +8) found no entity. Each failure adds one entry to the participant count; a successful lookup is written into the next slot and overwritten by the following lookup without being counted. |
 | `hit` | output | int | 0 |  | Number of relation changes sent. |
 | `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
 
@@ -68,5 +68,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The participant counting in the C looks inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:35 to 47). The function is RELOC matched in the TL clients, so this is what the game does.
+- The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:31 to 45), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.
 - No GOLD address in the source header; functions.tsv lists GOLD 0x004ab6b0.

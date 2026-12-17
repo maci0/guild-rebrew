@@ -12,7 +12,7 @@ One of the two candidate command slots (+0xb4, +0xb8) of the daily office candid
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `e->b4 or e->b8 (-1 = empty)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office candidate spawn slot](../../svg/actions/action-daily-council-candidate-slot.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `spawn` | input | bool | 1 |  | Slot is used this round. Always 1 for +0xb4; gm_RandomMod(3) != 0 for +0xb8. |
+| `spawn` | input | bool | 1 |  | Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:2812) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty. |
 | `status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus(slot). |
 | `applied` | output | int | 0 |  | amt_PurchaseOfficeApplication calls made for this slot. |
 

@@ -12,7 +12,7 @@ Two counters of the Dunkle Ecke record: remaining building visits (+0xbc) and ga
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `((HE_ACTION_RECORD*) dlg)->f_bc, ((HE_ACTION_RECORD*) dlg)->f_c0` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Dunkle Ecke evidence and visit counters](../../svg/actions/action-dunkle-ecke-evidence.svg)
 

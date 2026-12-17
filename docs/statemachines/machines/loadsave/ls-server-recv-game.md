@@ -83,29 +83,29 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for upload | call | `!open_ok` | Load failed | Log "ls_RecvGame(): Can't open File". The upload is empty or not a valid stream. | `ret = 0` | `vfs_OpenStream` `m_FreeTracked` | `loadsave.c:2809` |
-| 1 | Waiting for upload | call |  | Header | The uploaded bytes are opened for reading. |  | `vfs_OpenStream` | `loadsave.c:2804` |
-| 2 | Header | step |  | Header check | The header is read. Its result is not tested. |  | `ls_LoadSavegameHeader` | `loadsave.c:2822` |
-| 3 | Header check | automatic | `!server_flag \|\| version > 0x1005a \|\| version < 0x10013` | Load failed | Log "srv_RecvGame(): Can't load Counter". The host sent a normal single player save or a file from another game version. | `ret = 0` | `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2823` |
-| 4 | Header check | automatic |  | Counters and clock | The file is a server save of a supported version. |  |  | `loadsave.c:2836` |
-| 5 | Counters and clock | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Counter". One of the eight checked counter reads failed. | `ret = 0` | `ls_ReadVfsDataChecked` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2845` |
-| 6 | Counters and clock | step |  | Objects | The counters are set. The crime id counter defaults to 1000000 below version 0x1003d. |  | `ls_ReadVfsDataChecked` | `loadsave.c:2859` |
-| 7 | Objects | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Objects". The server world stays incomplete. | `ret = 0` | `ls_LoadExistingEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2871` |
-| 8 | Objects | step |  | Buildings | The block was read and the next one follows. |  | `ls_LoadExistingEntities` | `loadsave.c:2870` |
-| 9 | Buildings | step | `!ok` | Load failed | Log "LoadGame(): Can't load Buildings". The server world stays incomplete. | `ret = 0` | `ls_LoadBuildingEntityState` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2886` |
-| 10 | Buildings | step |  | Dynasties | The block was read and the next one follows. |  | `ls_LoadBuildingEntityState` | `loadsave.c:2885` |
-| 11 | Dynasties | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Dynasties". The server world stays incomplete. | `ret = 0` | `ls_LoadDynamicEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2901` |
-| 12 | Dynasties | step |  | Players | The block was read and the next one follows. |  | `ls_LoadDynamicEntities` | `loadsave.c:2900` |
-| 13 | Players | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Players". The server world stays incomplete. | `ret = 0` | `ls_LoadEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2916` |
-| 14 | Players | step |  | Players become computer controlled | The block was read and the next one follows. |  | `ls_LoadEntities` | `loadsave.c:2915` |
-| 15 | Players become computer controlled | step |  | Towns | All loaded human player slots are handed to the computer. |  |  | `loadsave.c:2930` |
-| 16 | Towns | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Towns". | `ret = 0` | `ls_LoadTownData` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2938` |
-| 17 | Towns | step | `version < 0x10045` | Ids to pointers | Older files have no Aemter block at this position, so the server keeps its initial offices. |  | `ls_LoadTownData` | `loadsave.c:2952` |
-| 18 | Towns | step |  | Aemter | The server knows the towns and reads the Aemter (public offices) next. |  | `ls_LoadTownData` | `loadsave.c:2937` |
-| 19 | Aemter | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Aemter". This path does not free g_recv_game_buffer. | `ret = 0` | `amt_fio_LoadAemter` `CloseVfsStream` | `loadsave.c:2954` |
-| 20 | Aemter | step |  | Ids to pointers | The offices and their holders are read. |  | `amt_fio_LoadAemter` | `loadsave.c:2953` |
-| 21 | Ids to pointers | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't convert IDs to Pointers". The city entity id was not found (log "ls_ID2Ptr(): Stadtspieler Id not found"). | `ret = 0` | `ls_ID2Ptr` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2968` |
-| 22 | Ids to pointers | step |  | World loaded | The world is linked and the stream is closed. | `ret = 1` | `ls_ID2Ptr` `CloseVfsStream` | `loadsave.c:2978` |
+| 0 | Waiting for upload | call | `!open_ok` | Load failed | Log "ls_RecvGame(): Can't open File". The upload is empty or not a valid stream. | `ret = 0` | `vfs_OpenStream` `m_FreeTracked` | `loadsave.c:2808` |
+| 1 | Waiting for upload | call |  | Header | The uploaded bytes are opened for reading. |  | `vfs_OpenStream` | `loadsave.c:2803` |
+| 2 | Header | step |  | Header check | The header is read. Its result is not tested. |  | `ls_LoadSavegameHeader` | `loadsave.c:2821` |
+| 3 | Header check | automatic | `!server_flag \|\| version > 0x1005a \|\| version < 0x10013` | Load failed | Log "srv_RecvGame(): Can't load Counter". The host sent a normal single player save or a file from another game version. | `ret = 0` | `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2822` |
+| 4 | Header check | automatic |  | Counters and clock | The file is a server save of a supported version. |  |  | `loadsave.c:2835` |
+| 5 | Counters and clock | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Counter". One of the eight checked counter reads failed. | `ret = 0` | `ls_ReadVfsDataChecked` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2844` |
+| 6 | Counters and clock | step |  | Objects | The counters are set. The crime id counter defaults to 1000000 below version 0x1003d. |  | `ls_ReadVfsDataChecked` | `loadsave.c:2858` |
+| 7 | Objects | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Objects". The server world stays incomplete. | `ret = 0` | `ls_LoadExistingEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2870` |
+| 8 | Objects | step |  | Buildings | The block was read and the next one follows. |  | `ls_LoadExistingEntities` | `loadsave.c:2869` |
+| 9 | Buildings | step | `!ok` | Load failed | Log "LoadGame(): Can't load Buildings". The server world stays incomplete. | `ret = 0` | `ls_LoadBuildingEntityState` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2885` |
+| 10 | Buildings | step |  | Dynasties | The block was read and the next one follows. |  | `ls_LoadBuildingEntityState` | `loadsave.c:2884` |
+| 11 | Dynasties | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Dynasties". The server world stays incomplete. | `ret = 0` | `ls_LoadDynamicEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2900` |
+| 12 | Dynasties | step |  | Players | The block was read and the next one follows. |  | `ls_LoadDynamicEntities` | `loadsave.c:2899` |
+| 13 | Players | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Players". The server world stays incomplete. | `ret = 0` | `ls_LoadEntities` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2915` |
+| 14 | Players | step |  | Players become computer controlled | The block was read and the next one follows. |  | `ls_LoadEntities` | `loadsave.c:2914` |
+| 15 | Players become computer controlled | step |  | Towns | All loaded human player slots are handed to the computer. |  |  | `loadsave.c:2929` |
+| 16 | Towns | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Towns". | `ret = 0` | `ls_LoadTownData` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2937` |
+| 17 | Towns | step | `version < 0x10045` | Ids to pointers | Older files have no Aemter block at this position, so the server keeps its initial offices. |  | `ls_LoadTownData` | `loadsave.c:2951` |
+| 18 | Towns | step |  | Aemter | The server knows the towns and reads the Aemter (public offices) next. |  | `ls_LoadTownData` | `loadsave.c:2936` |
+| 19 | Aemter | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't load Aemter". This path does not free g_recv_game_buffer. | `ret = 0` | `amt_fio_LoadAemter` `CloseVfsStream` | `loadsave.c:2953` |
+| 20 | Aemter | step |  | Ids to pointers | The offices and their holders are read. |  | `amt_fio_LoadAemter` | `loadsave.c:2952` |
+| 21 | Ids to pointers | step | `!ok` | Load failed | Log "srv_RecvGame(): Can't convert IDs to Pointers". The city entity id was not found (log "ls_ID2Ptr(): Stadtspieler Id not found"). | `ret = 0` | `ls_ID2Ptr` `CloseVfsStream` `m_FreeTracked` | `loadsave.c:2967` |
+| 22 | Ids to pointers | step |  | World loaded | The world is linked and the stream is closed. | `ret = 1` | `ls_ID2Ptr` `CloseVfsStream` | `loadsave.c:2977` |
 
 ## Events
 
@@ -135,6 +135,6 @@ stateDiagram-v2
 ## Notes
 
 - The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (server.c:579).
-- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (loadsave.c:2731).
-- SERVERDE 0x10012f20 has no log calls (loadsave.c:2809). Its status is RELOC.
+- ls_ID2Ptr logs "ls_ID2Ptr(): Houston, wir haben ein Problem..." for an object whose owner id cannot be resolved and continues (loadsave.c:2730).
+- SERVERDE 0x10012f20 has no log calls (loadsave.c:2808). Its status is RELOC.
 - The client counterpart for a joining player is ls_WaitAndLoadNetSave (src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c), which reads the same blocks from cm_LoadBuf and belongs to the runtime slice.

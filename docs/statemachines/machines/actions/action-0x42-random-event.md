@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x42-random-event.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:59. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.
+Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:58. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x42-random-event)
 
@@ -12,7 +12,7 @@ Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for tod
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x42 (HE_RANDOM_EVENT) delayed entity message](../../svg/actions/action-0x42-random-event.svg)
 

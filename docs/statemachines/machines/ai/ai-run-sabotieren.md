@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-sabotieren.json`](../../data/ai/ai-run-sabotiere
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from, the target and a strength value.
+Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from (its current building at +0x170, or -1 when it is in none), the target and a strength value.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-sabotieren)
 
@@ -12,7 +12,7 @@ Executes method 0x17: the character orders a sabotage of a rival's building. Act
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Sabotieren (sabotage a building)](../../svg/ai/ai-run-sabotieren.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendCopyEntityData` | `ai_RunSabotieren.c:29` |
+| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSabotieren.c:29` |
 | 1 | any state | run |  | Rejected | No sabotage takes place, because the order names no building or the building no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunSabotieren.c:22` |
 
 ## Events

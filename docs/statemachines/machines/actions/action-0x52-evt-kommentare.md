@@ -12,7 +12,7 @@ Kind 0x52, HE_EVT_KOMMENTARE (comment event). The record carries no behavior of 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x52 (HE_EVT_KOMMENTARE) 24 hour marker](../../svg/actions/action-0x52-evt-kommentare.svg)
 

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-buy-stall-goods-hour-latch.json`](../../data/ai/ai-b
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI Meister trade pass](ai-meister-trade.md) / [AI Meister building upkeep purchases](ai-buy-stall-goods.md)
 
-Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by any call in another hour.
+Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by a call in another hour while the done bit 8 of +0x1c8 is clear.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-buy-stall-goods-hour-latch)
 
@@ -12,7 +12,7 @@ Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purch
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `actor->f_1b4 & 0x400` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Upkeep purchase hour latch (f_1b4 bit 0x400)](../../svg/ai/ai-buy-stall-goods-hour-latch.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ai_BuyStallGoods(actor) | A workshop master's upkeep pass asks whether stall goods must be bought. |
+| `call` | ai_BuyStallGoods(actor) | A Meister routine (workshop, Diebe, Wache and other masters) calls ai_BuyStallGoods to check building repair and extension purchases. |
 
 ## Variables
 

@@ -12,7 +12,7 @@ Runs action kind 0x6c, Heilen (heal a character in a building). State 0 heals th
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Heilen (healing) action](../../svg/actions/action-heilen.svg)
 

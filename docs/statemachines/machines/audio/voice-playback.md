@@ -94,16 +94,16 @@ stateDiagram-v2
 | 11 | Playing | stop-all |  | Ended | All sounds are silenced: this playing voice is cut off. | `flags \|= 8` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 12 | Fading in | stop-all |  | Ended | All sounds are silenced: this voice is cut off during its fade in. | `flags \|= 8` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 13 | Fading out | stop-all |  | Ended | All sounds are silenced: this voice is cut off during its fade out. | `flags \|= 8` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
-| 14 | Fading in | tick | `fade_over` | Playing | The fade in time is over. The sound now plays at its full set loudness. | `flags &= ~3` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:71` |
-| 15 | Fading in | tick |  | Fading in | The fade in continues: the loudness is raised in proportion to the time since the start. |  | `msx_SetSampleVolume` | `sb_UpdateVoices.c:47` |
-| 16 | Fading out | tick | `fade_over` | Ended | The fade out time is over. The sound is ended and the voice can be reused. | `flags = (flags \| 8) & ~3` | `msx_EndSample` | `sb_UpdateVoices.c:64` |
-| 17 | Fading out | tick |  | Fading out | The fade out continues: the loudness is lowered in proportion to the time since the stop request. |  | `msx_SetSampleVolume` | `sb_UpdateVoices.c:57` |
-| 18 | Playing | sample-done | `repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0` | Waiting to repeat | The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals. |  |  | `sb_UpdateVoices.c:78` |
-| 19 | Playing | sample-done |  | In pool | On the next update the callback, if set, is called once and cleared. | `has_callback = 0` |  | `sb_UpdateVoices.c:95` |
-| 20 | Fading in | sample-done |  | In pool | The sample finished while fading in. The end callback is called and the voice returns to the pool. | `has_callback = 0` |  | `sb_UpdateVoices.c:95` |
-| 21 | Fading out | sample-done |  | In pool | The sample finished before its fade out was over. The end callback is called and the voice returns to the pool. | `has_callback = 0` |  | `sb_UpdateVoices.c:95` |
-| 22 | Waiting to repeat | tick | `interval_over && start_ok` | Playing | The repeat interval has passed. The sample plays again and one repeat is used up. | `loop_count = loop_count != 0 ? loop_count - 1 : 0` | `sb_StartVoice` | `sb_UpdateVoices.c:87` |
-| 23 | Waiting to repeat | tick |  | Waiting to repeat | The repeat interval is still running. The voice stays silent. |  |  | `sb_UpdateVoices.c:91` |
+| 14 | Fading in | tick | `fade_over` | Playing | The fade in time is over. The sound now plays at its full set loudness. | `flags &= ~3` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:570` |
+| 15 | Fading in | tick |  | Fading in | The fade in continues: the loudness is raised in proportion to the time since the start. |  | `msx_SetSampleVolume` | `sb_UpdateVoices.c:546` |
+| 16 | Fading out | tick | `fade_over` | Ended | The fade out time is over. The sound is ended and the voice can be reused. | `flags = (flags \| 8) & ~3` | `msx_EndSample` | `sb_UpdateVoices.c:563` |
+| 17 | Fading out | tick |  | Fading out | The fade out continues: the loudness is lowered in proportion to the time since the stop request. |  | `msx_SetSampleVolume` | `sb_UpdateVoices.c:556` |
+| 18 | Playing | sample-done | `repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0` | Waiting to repeat | The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals. |  |  | `sb_UpdateVoices.c:577` |
+| 19 | Playing | sample-done |  | In pool | On the next update the callback, if set, is called once and cleared. | `has_callback = 0` |  | `sb_UpdateVoices.c:594` |
+| 20 | Fading in | sample-done |  | In pool | The sample finished while fading in. The end callback is called and the voice returns to the pool. | `has_callback = 0` |  | `sb_UpdateVoices.c:594` |
+| 21 | Fading out | sample-done |  | In pool | The sample finished before its fade out was over. The end callback is called and the voice returns to the pool. | `has_callback = 0` |  | `sb_UpdateVoices.c:594` |
+| 22 | Waiting to repeat | tick | `interval_over && start_ok` | Playing | The repeat interval has passed. The sample plays again and one repeat is used up. | `loop_count = loop_count != 0 ? loop_count - 1 : 0` | `sb_StartVoice` | `sb_UpdateVoices.c:586` |
+| 23 | Waiting to repeat | tick |  | Waiting to repeat | The repeat interval is still running. The voice stays silent. |  |  | `sb_UpdateVoices.c:590` |
 | 24 | Playing | reset |  | Halted by reset | The voice is halted in the middle of its sample and its loudness and pan go back to the defaults. | `vol = 127` | `msx_StopSample` | `sb_ResetVoice.c:9` |
 | 25 | Fading in | reset |  | Halted by reset | The voice is halted during its fade in and its loudness and pan go back to the defaults. | `vol = 127` | `msx_StopSample` | `sb_ResetVoice.c:9` |
 | 26 | Fading out | reset |  | Halted by reset | The voice is halted during its fade out and its loudness and pan go back to the defaults. | `vol = 127` | `msx_StopSample` | `sb_ResetVoice.c:9` |

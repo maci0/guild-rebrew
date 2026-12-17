@@ -4,7 +4,7 @@ Generated from [`data/actions/action-death-pact.json`](../../data/actions/action
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The create handler collects up to five target buildings. The actor then walks to each building in turn, picks one person there and demands a payment: a human player gets a prompt action 0x8b, an AI character accepts or declines by a coin flip. After the last building the actor walks home and the record is freed.
+Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The create handler collects up to five target buildings. The actor then walks to each building in turn, then picks one person (a random entity slot that matches filter 0x700408 relative to the owner, not someone at that building) and demands a payment: a human player gets a prompt action 0x8b, an AI character accepts or declines by a coin flip. After the last building the actor walks home and the record is freed.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-death-pact)
 
@@ -12,7 +12,7 @@ Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 35 | `((HE_ACTION_RECORD*) event)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pakt mit dem Tod (death pact) collector walk, action 0x8a](../../svg/actions/action-death-pact.svg)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | Record allocated |  | initial | The round for the pact with death has been ordered, but no buildings have been chosen yet. he_CreateEventFromRequest has filled the record, action_state is 0, the create handler has not run yet. |  |
 | 0 Claim actor | `0` | normal | The graveyard character is about to be bound to this action so that no other job takes it. |  |
 | 1 Walk to next building | `1` | normal | The actor sets out for the next building on its list of targets. |  |
-| 2 Arrive and demand payment | `2` | normal | The actor walks to the building, and on arrival picks one person there and demands the pact payment. |  |
+| 2 Arrive and demand payment | `2` | normal | The actor walks to the building. On arrival one person matching the pact filter is chosen from anywhere in the game (gm_FindFilteredEntity does not look at positions) and the pact payment is demanded. |  |
 | More buildings? |  | choice | One building is done and the actor either visits another or goes home. +0xb0 was incremented. Tests idx < 5 and list[idx] != 0. |  |
 | 3 Start walk home | `3` | normal | All buildings are done. The actor is about to be sent back to its home building. |  |
 | 4 Walking home | `4` | normal | The actor is walking home. The action ends when it arrives. |  |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | 17 | 2 Arrive and demand payment | tick | `!actor_found` | Record freed | The actor no longer exists; the action is dropped. |  | `he_FreeAction` | `0x00578f07` |
 | 18 | 2 Arrive and demand payment | tick | `!actor_alive` | Record freed | The actor died; it is released and the action is dropped. |  | `he_AssignActionSlot` `he_FreeAction` | `0x00578f12` |
 | 19 | 2 Arrive and demand payment | tick | `moving` | 2 Arrive and demand payment | The actor has not arrived yet; the action checks again a little later. Still walking: due time = now + 10 minutes. |  | `gm_AddTime` | `0x00579008` |
-| 20 | 2 Arrive and demand payment | tick | `!victim_found` | -1 Ended | Nobody new could be found near the actor to ask, so the round is ended early. |  | `gm_FindFilteredEntity` | `0x00579054` |
+| 20 | 2 Arrive and demand payment | tick | `!victim_found` | -1 Ended | No further person matching the pact filter was found, so the round is ended early. |  | `gm_FindFilteredEntity` | `0x00579054` |
 | 21 | 2 Arrive and demand payment | tick | `!victim_can_pay` | More buildings? | The person found cannot afford the demand or has already paid a pact, so the actor moves on without asking. Victim stored at +0xc8[idx], no demand made. | `idx++` |  | `0x005790b0` |
 | 22 | 2 Arrive and demand payment | tick | `victim_is_player` | More buildings? | The person found is a human player, who gets a popup asking whether to pay (see action-death-pact-prompt). Creates action 0x8b for the player with owner, actor and amount. | `prompts_sent++`<br>`idx++` | `cm_SendCopyEntityData` | `0x005791de` |
 | 23 | 2 Arrive and demand payment | tick | `ai_accepts` | More buildings? | A computer controlled victim decides by coin flip to pay: the money goes to the actor's owner, who gets a message. | `ai_paid++`<br>`idx++` | `gm_RandomMod` `he_AcceptDeathPactPayment` | `0x00579139` |
@@ -140,8 +140,8 @@ stateDiagram-v2
 | `actor_alive` | input | bool | 1 |  | Byte +8 of the actor record is nonzero. |
 | `target_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, list[idx]) found the current target building. |
 | `moving` | input | bool | 0 |  | Field +0x128 of the actor's character object (+0x184) is nonzero: a movement is still running. |
-| `victim_found` | input | bool | 1 |  | gm_FindFilteredEntity found a person near the actor that is not yet in the list at +0xc8. |
-| `victim_can_pay` | input | bool | 1 |  | gm_AmountToUnits(gm_CalcPersonWealth(victim)) > gm_CalcScaledWealthValue(victim) and bit 1 of the victim's field +0x1cc is clear (no pact paid yet). |
+| `victim_found` | input | bool | 1 |  | gm_FindFilteredEntity(owner slot +8, 0x700408, 4, +0xc8, 0, 100.0) found a person: a random walk over all 0x300 entity slots for one that matches filter 0x700408 relative to the owner (or the current ai_FeudTargetEntity if it matches), skipping the first four ids already in the list at +0xc8. Position plays no part; the favor range 0 to 100 sets no limit. |
+| `victim_can_pay` | input | bool | 1 |  | gm_AmountToUnits(gm_CalcPersonWealth(victim)) > gm_CalcScaledWealthValue(victim) and bit 0x1 of the victim's field +0x1cc is clear (no pact paid yet). |
 | `victim_is_player` | input | bool | 0 |  | The victim's slot kind byte (+2) is 6 or 7 (human player). |
 | `ai_accepts` | input | bool | 1 |  | gm_RandomMod(2) != 0 for an AI victim. |
 | `has_home` | input | bool | 1 |  | Field +0x16c of the actor record (home building) is nonzero. |
@@ -168,6 +168,6 @@ stateDiagram-v2
 - he_RunDeathPact is NEAR_MATCHING and he_StartDeathPact is SIZE_MISMATCH in GoldTL. Both were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.
 - States 1 and 2 loop once per collected building: state 2 decrements action_state back to 1 while +0xb4[idx] is nonzero and idx < 5.
 - State 2 repeats the actor lookup and writes -1 if it fails. The function entry already frees the record in that case, so this path is not modelled.
-- The prompt for a human victim is a separate record of kind 0x8b, see action-death-pact-prompt. Accepting sets bit 1 of the victim's field +0x1cc through cm_RequestChangeBits, which is the bit tested in victim_can_pay.
+- The prompt for a human victim is a separate record of kind 0x8b, see action-death-pact-prompt. Accepting sets bit 0x1 of the victim's field +0x1cc through cm_RequestChangeBits, which is the bit tested in victim_can_pay.
 - GOLDDETL (0x0055eda0) uses the same code with different data addresses. No GOLD row for he_RunDeathPact exists in the function table.
 - Another slice part documents the create handler separately as he-start-death-pact.

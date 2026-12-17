@@ -12,7 +12,7 @@ ai_PlanGoodIngredients walks the four ingredient slots of one goods plan row. Ea
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ingredient supply planning for one good](../../svg/ai/ai-plan-good-ingredients.svg)
 

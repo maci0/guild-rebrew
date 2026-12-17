@@ -12,7 +12,7 @@ Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 13 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x35 (HE_PAMPHLET) smear campaign](../../svg/actions/action-0x35-pamphlet.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Being created | create | `replica` | Being created | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartPamphlet.c:32` |
 | 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the pamphlet should attack no longer exists, so the campaign is cancelled at once. |  | `cm_SendSetHE` | `he_StartPamphlet.c:40` |
-| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Five pamphlet campaigns are already running in the town. The new one is refused and its owner is told. |  | `cm_SendSetHE` `he_NotifyObjektMessage` | `he_StartPamphlet.c:51` |
+| 2 | Being created | create | `too_many` | -1 Finished or cancelled | Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told. |  | `cm_SendSetHE` `he_NotifyObjektMessage` | `he_StartPamphlet.c:51` |
 | 3 | Being created | create | `target_protected` | -1 Finished or cancelled | The owner still pays 1 action point and crime 3 is recorded. | `blocked_msg = 1` | `gm_ModifyHealth` `gm_TryRecordCrime` `cm_SendSetHE` `he_NotifyAction0x35Blocked` | `he_StartPamphlet.c:92` |
 | 4 | Being created | create |  | 0 Spreading | The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started. | `remaining = 768` | `gm_ModifyHealth` `gm_TryRecordCrime` `he_NotifyAction0x35Success` `cm_SendSetHE` | `he_StartPamphlet.c:98` |
 | 5 | 0 Spreading | tick | `replica \|\| !cmd_done` | 0 Spreading | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction53.c:45` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a replica and does not drive the action. |
 | `cmd_done` | input | bool | 1 |  | cm_GetCommandStatus(pending_command_id) != 0, or no command pending. |
 | `target_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xbc) != 0. |
-| `too_many` | input | bool | 0 |  | More than 4 kind 0x35 records exist at creation. |
+| `too_many` | input | bool | 0 |  | More than 4 kind 0x35 records, the new one included, exist at creation. |
 | `target_protected` | input | bool | 0 |  | gm_HasActiveSpecialObject(target, 0x15c) != 0 at creation. |
 | `expired` | input | bool | 0 |  | gm_CompareGameTime(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed. |
 | `remaining` | internal | int | 768 | 0..768 | f_cc (+0xcc): entity slots still to visit, 0x300 at start. |

@@ -12,7 +12,7 @@ Collects the death pact debt from the owner when the record comes due. The creat
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 10 | `*(int*) (action + 0x70)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pakt mit dem Tod (death pact) debt collection, action 0x8e](../../svg/actions/action-death-pact-collection.svg)
 

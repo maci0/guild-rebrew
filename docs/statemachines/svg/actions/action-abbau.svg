@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 604" width="944" height="604" role="img" aria-labelledby="t d" data-machine="action-abbau" data-body="0 74 944 530">
-<title id="t">Abbau (mining) action</title><desc id="d">Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. With no workers it idles, and it frees itself when the building or the deposit is gone.</desc>
+<title id="t">Abbau (mining) action</title><desc id="d">Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. When the last worker leaves it moves to state 2 and frees itself on the next dispatch unless a worker came back; it also frees itself when the building or the deposit is gone.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -298,7 +298,7 @@
         "m_FreeTracked"
       ],
       "doc": "At shutdown every entry with data and a size is freed and subtracted, shape banks through d2_FreeAnimTrackList.",
-      "src": "vfs_ShutdownResources.c:248"
+      "src": "vfs_ShutdownResources.c:247"
     },
     {
       "from": "allocated-unread",
@@ -312,7 +312,7 @@
         "d2_FreeAnimTrackList"
       ],
       "doc": "At shutdown an unfilled shape kind buffer is passed raw to d2_FreeAnimTrackList, which walks it as a surface bank.",
-      "src": "vfs_ShutdownResources.c:251"
+      "src": "vfs_ShutdownResources.c:250"
     },
     {
       "from": "allocated-unread",
@@ -326,7 +326,7 @@
         "m_FreeTracked"
       ],
       "doc": "The unfilled buffer of a plain resource is freed at shutdown like any loaded entry.",
-      "src": "vfs_ShutdownResources.c:255"
+      "src": "vfs_ShutdownResources.c:254"
     }
   ],
   "notes": [
@@ -336,6 +336,6 @@
     "GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.",
     "Entry layout (VfsEntry, checked against GOLDTL vfs_EvictOldestCacheEntry 0x00465850): +0x30 file offset, +0x34 data, +0x38 size, +0x3c kind, +0x40 reference count, +0x44 flags, +0x48 stamp, +0x4c linked entry. Only d2_AddRefcount (0x00469942, 0x00469957) and d2_SubRefcount (0x004699a3) write the count, and only d2_AddRefcount writes the stamp (scan of the 158 GOLDTL functions that load d2_FileObjTable). Pin bit 0 of +0x44 is set, and bit 1 cleared, by d2_LoadResourceFile for every entry it registers (0x0047351f, 0x0047352f); d2_Open loads every pinned entry with a size at startup (0x00470516). Bit 1 of +0x44 is the resolution tier flag that d2_GetResourceData tests.",
     "d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount.",
-    "Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:117-118, 251-252), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:61-62) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank."
+    "Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:117-118, 250-251), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:61-62) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank."
   ]
 }

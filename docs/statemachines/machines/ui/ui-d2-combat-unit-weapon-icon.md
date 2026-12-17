@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No icon | frame | `active && weapon != 0` | Icon element exists | First weapon record seen: add the icon element for weapon + 0xdf. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud.c:266` |
-| 1 | Icon element exists | frame | `active && weapon != 0 && weapon != shown_weapon` | Icon element exists | Weapon changed: destroy the old element and add a new one. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_DestroyElement` `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud.c:258` |
-| 2 | Icon element exists | frame | `active && weapon != 0` | Icon element exists | The icon already shows this weapon. Only the count label is refreshed. | `ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` |  | `d2_UpdateCombatUnitHud.c:262` |
+| 0 | -1 No icon | frame | `active && weapon != 0` | Icon element exists | First weapon record seen: add the icon element for weapon + 0xdf. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud.c:410` |
+| 1 | Icon element exists | frame | `active && weapon != 0 && weapon != shown_weapon` | Icon element exists | Weapon changed: destroy the old element and add a new one. | `shown_weapon = weapon`<br>`ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` | `d2_DestroyElement` `d2_AddElementToWindow` `d2_SetElementScale` | `d2_UpdateCombatUnitHud.c:402` |
+| 2 | Icon element exists | frame | `active && weapon != 0` | Icon element exists | The icon already shows this weapon. Only the count label is refreshed. | `ammo_text = (ammo_class == 1 \|\| ammo_class == 2) && has_item` |  | `d2_UpdateCombatUnitHud.c:406` |
 
 ## Events
 

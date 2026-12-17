@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not reserved | reserve | `cut_id == -1` | Not reserved | A reservation without a cutscene id is refused. | `ret = 1` |  | `command.c:3047` |
-| 1 | Not reserved | reserve |  | Reserved for a cutscene | A cutscene casts the character. | `owner = cut_id`<br>`ret = 0` |  | `command.c:7418` |
-| 2 | Reserved for a cutscene | reserve | `cut_id == -1` | Reserved for a cutscene | A reservation without a cutscene id is refused. | `ret = 1` |  | `command.c:3047` |
-| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `command.c:3059` |
-| 4 | Reserved for a cutscene | reserve |  | Reserved for a cutscene | Same cutscene, or a record of another kind, which is overwritten without a test. | `owner = cut_id`<br>`ret = 0` |  | `command.c:7418` |
+| 0 | Not reserved | reserve | `cut_id == -1` | Not reserved | A reservation without a cutscene id is refused. | `ret = 1` |  | `command.c:3046` |
+| 1 | Not reserved | reserve |  | Reserved for a cutscene | A cutscene casts the character. | `owner = cut_id`<br>`ret = 0` |  | `command.c:7416` |
+| 2 | Reserved for a cutscene | reserve | `cut_id == -1` | Reserved for a cutscene | A reservation without a cutscene id is refused. | `ret = 1` |  | `command.c:3046` |
+| 3 | Reserved for a cutscene | reserve | `player_kind && owner != cut_id` | Reserved for a cutscene | Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2. | `ret = 1` |  | `command.c:3058` |
+| 4 | Reserved for a cutscene | reserve |  | Reserved for a cutscene | Same cutscene, or a record of another kind, which is overwritten without a test. | `owner = cut_id`<br>`ret = 0` |  | `command.c:7416` |
 
 ## Events
 
@@ -70,5 +70,5 @@ stateDiagram-v2
 ## Notes
 
 - The release back to -1 is not in the command files. It was not located for this slice.
-- The handler calls the check itself (command.c:7406), so the test also runs outside a group.
+- The handler calls the check itself (command.c:7404), so the test also runs outside a group.
 - Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice.

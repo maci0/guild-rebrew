@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not fought | attack |  | Fought | Every attack order marks the fighter as having fought. |  | `cm_RequestChangeBits` | `cut_ExecuteCombatAttack.c:167` |
+| 0 | Not fought | attack |  | Fought | Every attack order marks the fighter as having fought. |  | `cm_RequestChangeBits` | `cut_ExecuteCombatAttack.c:164` |
 | 1 | Fought | attack |  | Fought | The combat task step sets the same bit again for melee and ranged attacks. |  | `cm_RequestChangeBits` | `gm_UpdateTaskProgress.c:424` |
 | 2 | Not fought | combat-end |  | Not fought | A fighter who did not attack keeps his gear and his wear counter. | returns `0` |  | `gm_CheckCombatGearWear.c:39` |
 | 3 | Fought | combat-end | `roll < wear` | Fought | The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set. | `wear = 0`<br>returns `1` | `gm_RemoveSpecialTableItems` `cm_RequestChangeAttribute` `gm_GetEquippedCombatGear` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_CheckCombatGearWear.c:43` |

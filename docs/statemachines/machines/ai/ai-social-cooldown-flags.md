@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-social-cooldown-flags.json`](../../data/ai/ai-social
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md) / [Run: social attacks and office powers (thin wrappers)](ai-run-social-methods.md)
 
-Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight.
+Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight; the bribe test applies only to characters inside a building (+0x170).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-social-cooldown-flags)
 
@@ -12,7 +12,7 @@ Three bits of the word at entity +0x1e8 remember that the character recently pri
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 6 | `entity +0x1e8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Social deed cooldown bits (+0x1e8)](../../svg/ai/ai-social-cooldown-flags.svg)
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | 1 | any state | denounce-done |  | Marked by an earlier deed | The character is remembered as a denouncer. | `bits \|= 0x200` | `cm_RequestChangeBits` | `ai_RunAnschwaerzen.c:10` |
 | 2 | any state | bribe-done |  | Marked by an earlier deed | The character is remembered as a briber. | `bits \|= 0x400` | `cm_RequestChangeBits` | `ai_RunBestechung.c:52` |
 | 3 | any state | plan-pamphlet |  | same state | A recent pamphleteer goes on only when the roll is 0 (1 in 4). | `allowed = (bits & 0x100) == 0 \|\| roll4 == 0` | `gm_RandomMod` | `ai_StartPamphlete.c:35` |
-| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_SelectBestMethod.c:290` |
-| 5 | any state | plan-bribe |  | same state | A briber tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung.c:51` |
+| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_SelectBestMethod.c:289` |
+| 5 | any state | plan-bribe |  | same state | A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead. | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung.c:51` |
 
 ## Events
 
@@ -66,6 +66,7 @@ stateDiagram-v2
 | `bits` | internal | int | 0 | 0..1792 | The three bits of +0x1e8. |
 | `roll8` | input | int | 1 | 0..7 | gm_RandomMod(8) drawn by the start routine. |
 | `roll4` | input | int | 1 | 0..3 | gm_RandomMod(4) drawn by ai_StartPamphlete. |
+| `no_home` | input | bool | 0 |  | Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. ai_StartBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit. |
 | `allowed` | output | bool | 1 |  | The start routine did not stop at the cooldown test. |
 
 ## Sources

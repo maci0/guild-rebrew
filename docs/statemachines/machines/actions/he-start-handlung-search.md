@@ -10,9 +10,9 @@ Global iterator that action handlers use to find other action records (Handlunge
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 7 | `he_HandlungSearchCursor, he_HandlungSearchInitFlag` |
+| fsm | 3 (Component) | 3 | 8 | `he_HandlungSearchCursor, he_HandlungSearchInitFlag` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Handlung search: filtered iterator over the action slots](../../svg/actions/he-start-handlung-search.svg)
 
@@ -24,6 +24,7 @@ stateDiagram-v2
     state "any state" as any_state
     [*] --> s0
     any_state --> s2: start [!any_used_slot]
+    any_state --> s2: start [first_used_is_last]
     any_state --> s1: start [match_ahead && filter_given]
     any_state --> s2: start
     s1 --> s1: next [match_ahead && filter_given]
@@ -44,13 +45,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!any_used_slot` | Cursor null | A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once. | `init_flag = 0`<br>`result = 0` | `he_fn_Handlung` | `he_StartHandlungSearch.c:56` |
-| 1 | any state | start | `match_ahead && filter_given` | Cursor on a returned record | A caller starts a search and gets the first running action that fits. Filters are reset to wildcards and then set from the argument pairs: selector 0 kind byte, 1 serial (+4), 2 house (+8), 3 target (+0x10). init_flag = 1 makes the first he_fn_Handlung call test the cursor slot before stepping. | `init_flag = 0`<br>`result = 1` | `he_fn_Handlung` | `0x0054638d` |
-| 2 | any state | start |  | Cursor null | A caller starts a search but no running action fits the filter, so it gets nothing. | `init_flag = 0`<br>`result = 0` | `he_fn_Handlung` | `0x00546385` |
-| 3 | Cursor on a returned record | next | `match_ahead && filter_given` | Cursor on a returned record | The caller asks for the next fitting action and there is one. Cursor steps by one record (0x14c bytes) per slot tested. | `result = 1` |  | `0x0054638d` |
-| 4 | Cursor on a returned record | next |  | Cursor null | The caller asks for the next fitting action and the list ends without one. The slot at he_LastEventSlot was tested without a match; the cursor is cleared. | `result = 0` |  | `0x00546385` |
-| 5 | Cursor null | next |  | Cursor null | Asking again after the end keeps returning nothing. Null cursor: returns 0 without touching the globals. | `result = 0` |  | `0x00546395` |
-| 6 | No search started | next |  | No search started | Asking for the next action without starting a search has no defined meaning. Behavior depends on the stale cursor of the previous search; callers always start first. | `result = 0` |  | `0x005462e1` |
+| 0 | any state | start | `!any_used_slot` | Cursor null | A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once, before it clears init_flag. | `init_flag = 1`<br>`result = 0` | `he_fn_Handlung` | `he_StartHandlungSearch.c:56` |
+| 1 | any state | start | `first_used_is_last` | Cursor null | The only used slot at or after the start is the last used slot, and the search returns nothing without testing it, even when that record fits the filter. he_fn_Handlung compares the cursor with the address of slot he_LastEventSlot before it reads init_flag and returns 0 when they are equal; the cursor and init_flag stay as set. | `init_flag = 1`<br>`result = 0` | `he_fn_Handlung` | `0x005462f1` |
+| 2 | any state | start | `match_ahead && filter_given` | Cursor on a returned record | A caller starts a search and gets the first running action that fits. Filters are reset to wildcards and then set from the argument pairs: selector 0 kind byte, 1 serial (+4), 2 house (+8), 3 target (+0x10). init_flag = 1 makes the first he_fn_Handlung call test the cursor slot before stepping. | `init_flag = 0`<br>`result = 1` | `he_fn_Handlung` | `0x0054638d` |
+| 3 | any state | start |  | Cursor null | A caller starts a search but no running action fits the filter, so it gets nothing. | `init_flag = 0`<br>`result = 0` | `he_fn_Handlung` | `0x00546385` |
+| 4 | Cursor on a returned record | next | `match_ahead && filter_given` | Cursor on a returned record | The caller asks for the next fitting action and there is one. Cursor steps by one record (0x14c bytes) per slot tested. | `result = 1` |  | `0x0054638d` |
+| 5 | Cursor on a returned record | next |  | Cursor null | The caller asks for the next fitting action and the list ends without one. The slot at he_LastEventSlot was tested without a match; the cursor is cleared. | `result = 0` |  | `0x00546385` |
+| 6 | Cursor null | next |  | Cursor null | Asking again after the end keeps returning nothing. Null cursor: returns 0 without touching the globals. | `result = 0` |  | `0x00546395` |
+| 7 | No search started | next |  | No search started | Asking for the next action without starting a search has no defined meaning. Behavior depends on the stale cursor of the previous search; callers always start first. | `result = 0` |  | `0x005462e1` |
 
 ## Events
 
@@ -64,6 +66,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `any_used_slot` | input | bool | 1 |  | At least one of the 0x400 slots has a nonzero kind byte. |
+| `first_used_is_last` | input | bool | 0 |  | The first used slot found by he_StartHandlungSearch is slot he_LastEventSlot, so the cursor starts on the address that he_fn_Handlung treats as the end. |
 | `match_ahead` | input | bool | 1 |  | A record matching the filters lies between the cursor and slot he_LastEventSlot (inclusive of the slot reached by stepping). |
 | `filter_given` | input | bool | 1 |  | At least one filter is not its wildcard value (kind 0xff, serial -1, house 0xffff, target -1). |
 | `result` | output | bool | 0 |  | 1 when the call returned a record, 0 when it returned null. |

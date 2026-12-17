@@ -12,7 +12,7 @@ ai_MeisterTradeAllgemein (general Meister trade) is the variant of the trade pas
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI Meister general trade (request type 0x116)](../../svg/ai/ai-meister-trade-allgemein.svg)
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | Send kind 0x10 message |  | normal | Same message as in ai_MeisterTrade: type 0x10, +0x58 cart id, +0x64 = 5, +0x5c = 100 minus cart byte +0x12. Entry: `msg_type = 0x10`. |  |
 | Unload cart |  | normal | Goods brought back are put into the store, or sold when the workshop has no use or room for them. | [Meister trade: unload one cart position](ai-meister-trade-cart-unload.md) |
 | Route other store goods |  | normal | Store goods found in neither goods table are loaded onto the cart as sale lines while fewer than 3 exist. An emptied lane is cleared with cm_RequestClearLagerslot. |  |
-| Load staged sell quantities |  | normal | Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
+| Load staged sell quantities |  | normal | Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly. The limit of 3 sale lines is checked only before each goods plan or request (0x48c164, 0x48c370), not inside a plan's lane loop, so one plan can add more lines. | [Goods plan sell quantity (+0x44)](ai-meister-trade-sell-quantity.md) |
 | List purchases |  | normal | Resource requests with requested (+0x14) != 0 and a supplier become purchase lines, at most 3. requested is zeroed. |  |
 | Anything to send? |  | choice | The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line. | [Trade message gate and per tick counter](ai-meister-trade-dispatch-counter.md) |
 | Send kind 0x0b trade message |  | normal | The cart leaves on a trade trip (Handelsroute) with up to three goods to sell and three to buy. Entry: `msg_type = 0x0b`, `dispatched++`. |  |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | 13 | Send kind 0x10 message | automatic |  | Cart loop | The repair is ordered; the next cart follows. |  | `gm_AddTime` `cm_SendCopyEntityData` | `0x0048b6fe` |
 | 14 | Unload cart | automatic |  | Route other store goods | The cart is empty; it can be filled with goods to sell. |  |  | `0x0048be0d` |
 | 15 | Route other store goods | automatic |  | Load staged sell quantities | Goods the workshop neither makes nor needs are on the cart; next come the planned sales. |  | `cm_SendSellObjekt` `cm_RequestClearLagerslot` | `0x0048c024` |
-| 16 | Load staged sell quantities | automatic |  | List purchases | The cart holds up to three goods to sell; next come the purchases. |  | `cm_SendSellObjekt` `gm_FindCityItemHolder` | `0x0048c376` |
+| 16 | Load staged sell quantities | automatic |  | List purchases | The planned sales are on the cart; next come the purchases. |  | `cm_SendSellObjekt` `gm_FindCityItemHolder` | `0x0048c376` |
 | 17 | List purchases | automatic |  | Anything to send? | Up to three purchases are listed for the trip. |  |  | `0x0048c3f7` |
 | 18 | Anything to send? | automatic | `sale_lines + purchase_lines == 0` | Cart loop | Nothing was loaded and nothing is to be bought; the cart stays at home. |  |  | `0x0048c3fd` |
 | 19 | Anything to send? | automatic | `abort_flag` | Cart loop | The global abort flag is set, so the prepared trip is not sent. |  |  | `0x0048c52f` |

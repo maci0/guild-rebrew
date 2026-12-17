@@ -12,7 +12,7 @@ Executes method 0x0b, the generic prerequisite 'get me this item'. The second or
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Objekt kaufen (buy an item for someone)](../../svg/ai/ai-run-buy-object.svg)
 
@@ -44,9 +44,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!(o2_kind == 1 \|\| o2_kind == 4 \|\| o2_kind == 7) \|\| !recipient_ok \|\| o1_kind != 2` | Rejected | No recipient or not a goods order. | `ret = 0`<br>returns `0` |  | `ai_RunBuyObject.c:57` |
-| 1 | any state | run | `requester == 0x39 && !home_ok` | Rejected | The guild purchase has nobody to pay for it. | `ret = 0`<br>returns `0` |  | `ai_RunBuyObject.c:66` |
-| 2 | any state | run | `requester == 0x39` | Bought with guild money | The purchase is part of a guild house upgrade. | `ret = 0x39`<br>returns `0x39` | `gm_GetSeasonPrice` `cm_RequestMoveCredits` `cm_SendSellObjekt` | `ai_RunBuyObject.c:63` |
+| 0 | any state | run | `!(o2_kind == 1 \|\| o2_kind == 4 \|\| o2_kind == 7) \|\| !recipient_ok \|\| o1_kind != 2` | Rejected | No recipient or not a goods order. | `ret = 0`<br>returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `ai_RunBuyObject.c:57` |
+| 1 | any state | run | `requester == 0x39 && !home_ok` | Rejected | The guild purchase has nobody to pay for it. | `ret = 0`<br>returns `0` | `gm_GetSeasonPrice` `gm_ResolveEntityById` | `ai_RunBuyObject.c:66` |
+| 2 | any state | run | `requester == 0x39` | Bought with guild money | The purchase is part of a guild house upgrade. | `ret = 0x39`<br>returns `0x39` | `gm_GetSeasonPrice` `gm_ResolveEntityById` `cm_RequestMoveCredits` `cm_SendSellObjekt` | `ai_RunBuyObject.c:63` |
 | 3 | any state | run |  | Bought at season price | The character buys the item it needs. | `ret = 0x0b`<br>returns `0x0b` | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunBuyObject.c:73` |
 
 ## Events
@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- TL clients only (GOLDTL 0x004973a0, GOLDDETL 0x00485e40); functions.tsv also lists GOLD 0x004979c0.
+- Present in all three clients: GOLD 0x004979c0, GOLDTL 0x004973a0, GOLDDETL 0x00485e40 (functions.tsv); the source header lists only the TL addresses.

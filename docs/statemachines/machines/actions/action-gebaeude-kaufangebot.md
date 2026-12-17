@@ -12,7 +12,7 @@ Handles an offer of the amount at +0xb0 by the bidder (+0xb4) for the building a
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](../../svg/actions/action-gebaeude-kaufangebot.svg)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Offer pending | tick | `!lookups_ok` | Freed | The bidder or the building no longer exists, so the offer is dropped without a message. | `result = 3` | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeAction` | `0x005647a0` |
+| 0 | 0 Offer pending | tick | `!lookups_ok` | Freed | The bidder or the building no longer exists, so the offer is dropped without a message. Only he_FreeAction runs (0x0056479f): if the building still exists, the offer flag 0x200 that he_StartGebaeudeKaufangebot set in its field +0x5a is not cleared on this path. | `result = 3` | `gm_LookupEntityRecordById` `gm_SearchTable67` `he_FreeAction` | `0x005647a0` |
 | 1 | 0 Offer pending | tick | `lookups_ok && owner_is_player` | 1 Popup open | d2_CreateActionPopupSlot(action, 0, 0, "misc\EventMessagebox_NULL", 0x5ec), d2_SetForm, io_AppendText(0x17e8, bidder, building, offer), action_state++ (0x5647f3). |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `0x005647b2` |
 | 2 | 0 Offer pending | tick | `lookups_ok && !owner_is_player && !due` | 0 Offer pending | The AI owner has not reached its decision time yet, so the offer stays open. |  | `gm_CompareGameTime` | `0x005644ee` |
 | 3 | 0 Offer pending | tick | `lookups_ok && !owner_is_player && due && offer_high_enough` | Freed | The AI owner sells. Text 0x17e9 to the bidder, cm_RequestChangeBits(building, 0x5a, 2, 2, 0x200), the bidder pays the offer to the owner with cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer), cm_SendSetGebBesitzer(building, bidder, bidder or -1), cm_RequestChangeBits(building, 0x5a, 2, 0, 2), he_FreeAction (0x564730). | `result = 1` | `gm_CalculateGebaeudeValue` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_CalcEntityFavor` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendSetGebBesitzer` `he_FreeAction` | `0x00564680` |

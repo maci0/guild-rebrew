@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 406" width="826" height="406" role="img" aria-labelledby="t d" data-machine="he-start-assassin-action" data-body="0 74 826 332">
-<title id="t">Assassin: create decision (kind 0x99)</title><desc id="d">Create handler of the assassin action. A house may run one assassin at a time; the survivor requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.</desc>
+<title id="t">Assassin: create decision (kind 0x99)</title><desc id="d">Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

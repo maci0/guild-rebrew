@@ -12,7 +12,7 @@ Inside state 1 of the transport action each due tick calls one travel stepper se
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 6 | 10 | `((HE_ACTION_RECORD*) action)->f_c8.s32` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Transport travel tick dispatch by type](../../svg/actions/he-run-transport-travel-step.svg)
 

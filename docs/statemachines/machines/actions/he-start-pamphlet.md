@@ -12,7 +12,7 @@ Create handler of the pamphlet (smear) action. It rejects a missing target, a fi
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pamphlet: create decision (kind 0x35)](../../svg/actions/he-start-pamphlet.svg)
 
@@ -47,10 +47,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartPamphlet.c:32` |
-| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The character to be smeared no longer exists, so the campaign is cancelled. | `requested_state = -1` | `cm_SendSetHE` | `he_StartPamphlet.c:37` |
-| 2 | Record filled, action_state 0 | create | `active_count > 4` | -1 Cancel requested | Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `he_NotifyObjektMessage` | `he_StartPamphlet.c:48` |
-| 3 | Record filled, action_state 0 | create | `target_protected` | -1 Cancel requested | The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified. The actor has already paid and the crime is on record when the protection check fails. | `charged = 1`<br>`requested_state = -1` | `gm_ModifyHealth` `gm_TryRecordCrime` `gm_HasActiveSpecialObject` `cm_SendSetHE` `he_NotifyAction0x35Blocked` | `he_StartPamphlet.c:90` |
-| 4 | Record filled, action_state 0 | create |  | 0 Requested: pamphlet running | The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters. | `charged = 1`<br>`requested_state = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` `gm_RandomMod` `gm_GetEntitySkill` `he_NotifyAction0x35Success` `cm_SendSetHE` | `he_StartPamphlet.c:97` |
+| 1 | Record filled, action_state 0 | create | `!target_found` | -1 Cancel requested | The character to be smeared no longer exists, so the campaign is cancelled. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_StartPamphlet.c:37` |
+| 2 | Record filled, action_state 0 | create | `active_count > 4` | -1 Cancel requested | Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified. | `requested_state = -1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` `he_NotifyObjektMessage` | `he_StartPamphlet.c:48` |
+| 3 | Record filled, action_state 0 | create | `target_protected` | -1 Cancel requested | The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified. | `charged = 1`<br>`requested_state = -1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` `gm_RandomMod` `gm_GetEntitySkill` `gm_HasActiveSpecialObject` `cm_SendSetHE` `he_NotifyAction0x35Blocked` | `he_StartPamphlet.c:90` |
+| 4 | Record filled, action_state 0 | create |  | 0 Requested: pamphlet running | The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters. | `charged = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` `gm_RandomMod` `gm_GetEntitySkill` `gm_HasActiveSpecialObject` `he_NotifyAction0x35Success` `cm_SendSetHE` | `he_StartPamphlet.c:97` |
 
 ## Events
 

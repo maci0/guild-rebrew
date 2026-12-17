@@ -12,7 +12,7 @@ Run routines that do not inspect their orders: they send their request and retur
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run routines without branches](../../svg/ai/ai-run-unconditional-methods.svg)
 
@@ -49,11 +49,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run-bildung |  | Request sent | The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent. | `ret = 4`<br>returns `4` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `ai_RunBildung.c:26` |
 | 1 | any state | run-bildung-beruf |  | Request sent | The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself. | `ret = 5`<br>returns `5` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` | `ai_RunBildungBeruf.c:12` |
-| 2 | any state | run-repair |  | Request sent | The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry. | `ret = 0x0f`<br>returns `0x0f` | `cm_RequestMoveCredits` `cm_SendCopyEntityData` `gm_GetEntityTableEntry` | `ai_RunRepairBuilding.c:22` |
+| 2 | any state | run-repair |  | Request sent | The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry. | `ret = 0x0f`<br>returns `0x0f` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` `gm_GetEntityTableEntry` | `ai_RunRepairBuilding.c:22` |
 | 3 | any state | run-theater |  | Request sent | The character stages or visits a play: it pays action points and action message 0xa0 is sent for the theatre building. | `ret = 0x46`<br>returns `0x46` | `gm_ModifyHealth` `cm_SendCopyEntityData` | `ai_RunTheater.c:21` |
 | 4 | any state | run-vergnuegen |  | Request sent | Placeholder pleasure method: nothing happens in the world, but returning 3 lets the selector relieve the character's pleasure drive. | `ret = 3`<br>returns `3` |  | `ai_RunDummyVergnuegen.c:5` |
-| 5 | any state | run-ehrerbietung | `person_ok` | Request sent | The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid. | `ret = 0x47`<br>returns `0x47` | `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `ai_RunEhrerbietung.c:17` |
-| 6 | any state | run-ehrerbietung |  | Nothing done | The person to honour no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunEhrerbietung.c:14` |
+| 5 | any state | run-ehrerbietung | `person_ok` | Request sent | The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid. | `ret = 0x47`<br>returns `0x47` | `gm_LookupEntityRecordById` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `ai_RunEhrerbietung.c:17` |
+| 6 | any state | run-ehrerbietung |  | Nothing done | The person to honour no longer exists. | `ret = 0`<br>returns `0` | `gm_LookupEntityRecordById` | `ai_RunEhrerbietung.c:14` |
 | 7 | any state | run-upgrade |  | Nothing done | Upgrading a business with credits has no run routine body: it always fails, so the method can be planned but never executed. | `ret = 0`<br>returns `0` |  | `ai_RunBetriebUpgraden.c:4` |
 | 8 | any state | run-upgrade-ap |  | Nothing done | Upgrading a business with action points has no run routine body either. | `ret = 0`<br>returns `0` |  | `ai_RunBetriebUpgradenAP.c:4` |
 

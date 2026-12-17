@@ -684,7 +684,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:46"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:45"
     },
     {
       "from": "op-33",
@@ -695,7 +695,7 @@
       ],
       "returns": "0x400",
       "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:49"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:48"
     },
     {
       "from": "op-33",
@@ -706,7 +706,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood removes (rand(15) + 5) percent of a good and the building is found.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:50"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:49"
     },
     {
       "from": "op-33",

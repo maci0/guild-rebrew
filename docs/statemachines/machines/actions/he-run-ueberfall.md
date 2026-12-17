@@ -12,7 +12,7 @@ Up to 8 raiders walk to an ambush point named at +0xac and wait there. Each wait
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 12 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ueberfall (highway ambush) action (kind 0x48)](../../svg/actions/he-run-ueberfall.svg)
 
@@ -59,8 +59,8 @@ stateDiagram-v2
 | 0 | any state | cancel |  | -1 / -2 Return home | The ambush is called off from outside or ended by one of its own steps. |  |  | `0x0056bee1` |
 | 1 | 0 March out | step | `cmd_done && authority && raiders == 0` | -1 / -2 Return home | None of the assigned raiders exists any more, so the ambush is called off. No raider resolves: cm_SendSetHE(-1), +0xe4 = 0. |  | `cm_SendSetHE` | `0x0056b835` |
 | 2 | 0 March out | step | `cmd_done` | 1 Lie in wait | The raiders are committed to the ambush and walk out to the ambush point. With authority every raider gets the action slot and walks to the point (tag "Ueberfall"); +0xe4 = average of the raiders' level byte. Due = now + 30 minutes. action_state is incremented directly. |  | `he_AssignActionSlot` `ch_StartMovement` `gm_AddTime` | `0x0056b81d` |
-| 3 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && home_found` | 2 Await cutscene packet | The band strikes: a fight cutscene is requested with the raiders and any suitable transports passing nearby as victims. Builds a kind 3 cutscene packet (sub type 0xa2, mode 2) with the raiders, up to 3 victim transporters and the home Gebaeude, start time now + 15 hours. The packet id goes to +0xdc and action_state is set to 2 directly. | `attacks++` | `d3_FindSceneObject` `he_CharacterBehavior` `he_StartHandlungSearch` `he_fn_Handlung` `gm_CalcEntityInventoryStats` `gm_QueryEntities` `gm_EquipDuelist` `cm_EnqueueStagedPacket` | `0x0056bd0f` |
-| 4 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found` | Freed | The band would strike but its home building is gone, so the ambush is dropped on the spot. |  | `he_FreeAction` | `0x0056bb65` |
+| 3 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && home_found` | 2 Await cutscene packet | The band strikes: a fight cutscene is requested with the raiders and any suitable transports passing nearby as victims. Builds a kind 3 cutscene packet (sub type 0xa2, mode 2) with the raiders, up to 3 victim transporters and the home Gebaeude, start time now + 15 minutes (native pushes gm_AddTime(time, 0, 0xf, 0) at 0x0056bcc1; see findings). The packet id goes to +0xdc and action_state is set to 2 directly. | `attacks++` | `d3_FindSceneObject` `he_CharacterBehavior` `he_StartHandlungSearch` `he_fn_Handlung` `gm_CalcEntityInventoryStats` `gm_QueryEntities` `gm_EquipDuelist` `cm_EnqueueStagedPacket` | `0x0056bd0f` |
+| 4 | 1 Lie in wait | step | `cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found` | Freed | The band would strike but its home building is gone, so the ambush is dropped on the spot. The record is freed directly: the raiders are neither sent home nor released from their action slots. |  | `he_FreeAction` | `0x0056bb65` |
 | 5 | 1 Lie in wait | step | `cmd_done && before_deadline` | 1 Lie in wait | No attack this time; the band keeps waiting and checks again a little later. Due = now + gm_AddTime(0, gm_RandomMod(5) + 10, 0). |  | `gm_RandomMod` `gm_AddTime` | `0x0056bd67` |
 | 6 | 1 Lie in wait | step | `cmd_done` | -1 / -2 Return home | The band waited the whole allotted time without a fight and gives up. Deadline passed: cm_SendSetHE(-1). |  | `cm_SendSetHE` | `0x0056bd91` |
 | 7 | 2 Await cutscene packet | step | `cmd_done && packet_done && !packet_result` | 1 Lie in wait | The fight scene could not be created, so the band goes back to waiting. The packet produced no cutscene: cm_SendSetHE(1). |  | `cm_GetCommandResult` `cm_SendSetHE` | `0x0056bdd7` |
@@ -100,9 +100,15 @@ stateDiagram-v2
 | `he_RunUeberfall` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0056b700` | [`he_RunUeberfall.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUeberfall.c) |
 | `he_StartUeberfall` | C source | RELOC | GOLDTL `0x0056b680` | [`he_StartUeberfall.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartUeberfall.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- he_RunUeberfall.c:350 calls gm_AddTime(packet time, 0xf, 0, 0), 15 hours, but GOLDTL native at 0x0056bca8..0x0056bcd3 pushes (0, 0xf, 0), so the cutscene packet start time is now + 15 minutes.
+
 ## Notes
 
 - SIZE_MISMATCH in GOLD 0x005633d0, GOLDTL 0x0056b700 and GOLDDETL 0x00551700. The state dispatch (jump table 0x0056bf74, index action_state + 2), all state writes and all exits were read from GOLDTL native code and agree with the C body.
 - The attack roll does not depend on victims being present. Victim selection only fills the packet: when all raiders are within 25000.0 of the point, transport actions (kind 0x0f) of other houses whose cargo value fits a band chosen by +0xe4 * flt_inv_42 (0: 101..499, 1: 201..749, 2: 301..999, 3: 501..1499, 4: 601..1749, 5: above 700), or that are within 1500.0 of the point, are taken, at most 3 and all from the first victim's house. The value bands were compared with the native constants at 0x0056ba20..0x0056ba94.
-- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall.c:297). No reset of this flag was found in the files read.
+- A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall.c:296). No reset of this flag was found in the files read.
 - Without authority, state 1 skips the attack logic and only runs the deadline test.

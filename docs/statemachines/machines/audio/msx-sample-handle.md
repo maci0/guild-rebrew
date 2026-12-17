@@ -62,7 +62,7 @@ stateDiagram-v2
 | 6 | Stopped, can resume | resume | `ail_up` | Playing (status 4) | The paused sample continues. | `ret = 0` | `AIL_resume_sample` | `msx_ResumeSample.c:13` |
 | 7 | Playing (status 4) | end | `ail_up` | Allocated, not playing | The sample is cut off. The handle stays reserved for the next sound. | `ret = 0` | `AIL_end_sample` | `msx_EndSample.c:15` |
 | 8 | Stopped, can resume | end | `ail_up` | Allocated, not playing | A paused sample is discarded. The handle stays reserved. | `ret = 0` | `AIL_end_sample` | `msx_EndSample.c:15` |
-| 9 | Playing (status 4) | sample-done |  | Allocated, not playing | AIL behaviour, not game code. The game sees it as a status other than 4. |  |  | `sb_UpdateVoices.c:43` |
+| 9 | Playing (status 4) | sample-done |  | Allocated, not playing | AIL behaviour, not game code. The game sees it as a status other than 4. |  |  | `sb_UpdateVoices.c:542` |
 | 10 | Allocated, not playing | release | `ail_up` | Not allocated | The unused handle is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |
 | 11 | Playing (status 4) | release | `ail_up` | Not allocated | The handle is given back while its sample plays. The sound stops. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |
 | 12 | Stopped, can resume | release | `ail_up` | Not allocated | The handle of a paused sample is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |

@@ -51,10 +51,10 @@ stateDiagram-v2
 | 2 | Role known | server-flags | `payload == 4` | Go received | Every player is allocated and the server lets all clients start. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
 | 3 | Role known | server-flags |  | Role known | Another role command only adds bits. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
 | 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
-| 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `command.c:5682` |
-| 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `command.c:5685` |
-| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:84` |
-| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:84` |
+| 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `command.c:5680` |
+| 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `command.c:5683` |
+| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:145` |
+| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:145` |
 | 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame.c:36` |
 
 ## Events

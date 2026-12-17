@@ -86,10 +86,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBlutracheDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005e5a50` | [`d2_RunBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c) |
+| `d2_RunBlutracheDialog` | native disassembly | RELOC | GOLDTL `0x005e5a50` | [`d2_RunBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c) |
 
 ## Notes
 
-- Read from GOLDTL native code (status NEAR_MATCHING). Branches and calls of the whole function were read and match the C control flow. The transfer amount is max(level, 1) * 32000 in native code too: edi is 1 from 0x005e5c3c, 0x005e5d37 picks the larger of level and 1, then three lea x*5 and shl 8 multiply by 125 * 256 = 32000 (d2_RunBlutracheDialog.c:170).
+- Read from GOLDTL native code (status NEAR_MATCHING). Branches and calls of the whole function were read and match the C control flow. The transfer amount is max(level, 1) * 32000 in native code too: edi is 1 from 0x005e5c3c, 0x005e5d37 picks the larger of level and 1, then three lea x*5 and shl 8 multiply by 125 * 256 = 32000 (d2_RunBlutracheDialog.c:140).
 - The sound name is built from the string WAHRSAGERIN_FLUCH with the level.
 - The target picker state links to ui-d2-target-picker, which keeps its own parent.

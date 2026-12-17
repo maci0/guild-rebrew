@@ -4,7 +4,7 @@ Generated from [`data/actions/action-politicians.json`](../../data/actions/actio
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56).
+Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56), read after the tick has set the due time to now + 5 minutes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-politicians)
 
@@ -12,7 +12,7 @@ Action kind 122. A permanent action that runs every 5 minutes over ten politicia
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `action_state (always 0) and the due hour ((HE_ACTION_RECORD*) u)->f_56` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Politicians simulation (action 122)](../../svg/actions/action-politicians.svg)
 
@@ -73,12 +73,12 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suspended` | input | bool | 0 |  | Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything. |
+| `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
-| `hour` | input | int | 11 | 0..23 | f_56 (+0x56), the hour word of the due time when the tick runs. he_InitPoliticians sets it to 0xb. |
+| `hour` | input | int | 11 | 0..23 | f_56 (+0x56), the hour word of the due time after the tick has reset it to now + 5 minutes, so it is the hour 5 minutes after the current time. he_InitPoliticians sets it to 0xb. |
 | `returning` | input | int | 0 | 0..10 | Slots for which he_ReturnPoliticianFromJob returned 2 in the evening pass. |
 | `dispatched` | input | bool | 0 |  | he_TryDispatchNpcAction returned a command id for one of the slots. |
-| `next_tick_minutes` | output | int | 5 | 0 = next day 0:00, 1 = 1 (after a dispatch), 5 = 5 | Minutes from now to the next due time. |
+| `next_tick_minutes` | output | int | 5 | 0 = next day, hour 0, minute left as set by now + 5 minutes, 1 = 1 (after a dispatch), 5 = 5 | Minutes from now to the next due time. |
 
 ## Sources
 

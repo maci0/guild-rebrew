@@ -12,7 +12,7 @@ Create handler of the Razzia (raid) action. A record with flags & 2 requests sta
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Razzia: create decision (kind 0x44)](../../svg/actions/he-start-razzia.svg)
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartRazzia.c:29` |
-| 1 | Record filled, action_state 0 | create | `!building_found` | -1 sent, no return | The target building no longer exists, so the handler asks for the raid to be cancelled. | `cancel_sent = 1` | `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:30` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The target building exists and the raid is started. | `requested_state = 0` | `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:35` |
+| 1 | Record filled, action_state 0 | create | `!building_found` | -1 sent, no return | The target building no longer exists, so the handler asks for the raid to be cancelled. | `cancel_sent = 1` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:30` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The target building exists and the raid is started. | `requested_state = 0` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:35` |
 | 3 | -1 sent, no return | automatic |  | 0 Requested | Because of the missing return a start request follows the cancel request. | `requested_state = 0` | `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:35` |
 
 ## Events

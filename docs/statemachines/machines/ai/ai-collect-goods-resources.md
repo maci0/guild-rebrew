@@ -12,7 +12,7 @@ ai_CollectGoodsResources adds one ai_ResourceRequests row for every weapon and a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 3 | `ai_ResourceCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Weapon and armor request list](../../svg/ai/ai-collect-goods-resources.svg)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | `ai_CollectGoodsResources` | C source | RELOC | GOLDTL `0x00485650` | [`ai_CollectGoodsResources.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c) |
 | `ai_CalcMeisterWache` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00480330` | [`ai_CalcMeisterWache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c) |
 | `ai_CalcMeisterDiebe` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004813b0` | [`ai_CalcMeisterDiebe.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c) |
-| `ai_CalcMeisterRaeuber` | native disassembly | NEAR_MATCHING | GOLDTL `0x004823c0` | [`ai_CalcMeisterRaeuber.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c) |
+| `ai_CalcMeisterRaeuber` | native disassembly | RELOC | GOLDTL `0x004823c0` | [`ai_CalcMeisterRaeuber.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c) |
 
 ## Notes
 

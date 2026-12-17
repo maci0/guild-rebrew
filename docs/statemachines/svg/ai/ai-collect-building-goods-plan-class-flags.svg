@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 446" width="491" height="446" role="img" aria-labelledby="t d" data-machine="ai-collect-building-goods-plan-class-flags" data-body="0 74 491 372">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 602 446" width="602" height="446" role="img" aria-labelledby="t d" data-machine="ai-collect-building-goods-plan-class-flags" data-body="0 74 602 372">
 <title id="t">Goods plan class flags</title><desc id="d">Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. They are reset on every table build and set again by the build, by ai_RunResourceMaster and by ai_PlanGoodIngredients.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,42 +25,42 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="491" height="446" rx="10"/>
+<rect class="fa-bg" width="602" height="446" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · ai · 2 states · 3 transitions</text>
 <text class="fa-title" x="24" y="53">Goods plan class flags</text>
-<line class="fa-rule" x1="24" y1="66" x2="229.5" y2="66"/><line class="fa-rule" x1="261.5" y1="66" x2="467" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="245.5" cy="66.0" r="7"/><circle cx="245.5" cy="66.0" r="2.4"/><line x1="252.5" y1="66.0" x2="255.5" y2="66.0"/><line x1="250.4" y1="70.9" x2="252.6" y2="73.1"/><line x1="245.5" y1="73.0" x2="245.5" y2="76.0"/><line x1="240.6" y1="70.9" x2="238.4" y2="73.1"/><line x1="238.5" y1="66.0" x2="235.5" y2="66.0"/><line x1="240.6" y1="61.1" x2="238.4" y2="58.9"/><line x1="245.5" y1="59.0" x2="245.5" y2="56.0"/><line x1="250.4" y1="61.1" x2="252.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="285" y2="66"/><line class="fa-rule" x1="317" y1="66" x2="578" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="301.0" cy="66.0" r="7"/><circle cx="301.0" cy="66.0" r="2.4"/><line x1="308.0" y1="66.0" x2="311.0" y2="66.0"/><line x1="305.9" y1="70.9" x2="308.1" y2="73.1"/><line x1="301.0" y1="73.0" x2="301.0" y2="76.0"/><line x1="296.1" y1="70.9" x2="293.9" y2="73.1"/><line x1="294.0" y1="66.0" x2="291.0" y2="66.0"/><line x1="296.1" y1="61.1" x2="293.9" y2="58.9"/><line x1="301.0" y1="59.0" x2="301.0" y2="56.0"/><line x1="305.9" y1="61.1" x2="308.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
 <path class="fa-line" d="M88.0,40.0 C88.0,40.0 88.0,62.0 88.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M88.0,40.0 C88.0,40.0 88.0,62.0 88.0,84.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M388.0,178.0 C388.0,200.0 388.0,219.5 388.0,239.0 C388.0,258.5 388.0,278.0 388.0,302.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M388.0,178.0 C388.0,200.0 388.0,219.5 388.0,239.0 C388.0,258.5 388.0,278.0 388.0,302.0"/>
-<rect class="fa-lbg" x="342.0" y="222.0" width="91" height="34" rx="4"/>
-<text class="fa-ev" x="387.5" y="236.0" text-anchor="middle">collect</text>
-<text class="fa-ac" x="387.5" y="250.0" text-anchor="middle">/ bit2 = 0 …</text>
+<path class="fa-line" d="M499.0,178.0 C499.0,200.0 499.0,219.5 499.0,239.0 C499.0,258.5 499.0,278.0 499.0,302.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M499.0,178.0 C499.0,200.0 499.0,219.5 499.0,239.0 C499.0,258.5 499.0,278.0 499.0,302.0"/>
+<rect class="fa-lbg" x="453.0" y="222.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="498.5" y="236.0" text-anchor="middle">collect</text>
+<text class="fa-ac" x="498.5" y="250.0" text-anchor="middle">/ bit2 = 0 …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M309.0,319.6 C299.0,319.6 296.0,321.8 296.0,324.0 C296.0,326.2 299.0,328.4 309.0,328.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M309.0,319.6 C299.0,319.6 296.0,321.8 296.0,324.0 C296.0,326.2 299.0,328.4 309.0,328.4"/>
-<rect class="fa-lbg" x="165.0" y="300.0" width="128" height="48" rx="4"/>
-<text class="fa-ev" x="229.0" y="314.0" text-anchor="middle">mark-intermediate</text>
-<text class="fa-gd" x="229.0" y="328.0" text-anchor="middle">[is_ingredient]</text>
-<text class="fa-ac" x="229.0" y="342.0" text-anchor="middle">/ bit4 = 1 …</text>
+<path class="fa-line" d="M420.0,319.6 C410.0,319.6 407.0,321.8 407.0,324.0 C407.0,326.2 410.0,328.4 420.0,328.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M420.0,319.6 C410.0,319.6 407.0,321.8 407.0,324.0 C407.0,326.2 410.0,328.4 420.0,328.4"/>
+<rect class="fa-lbg" x="276.0" y="300.0" width="128" height="48" rx="4"/>
+<text class="fa-ev" x="340.0" y="314.0" text-anchor="middle">mark-intermediate</text>
+<text class="fa-gd" x="340.0" y="328.0" text-anchor="middle">[is_ingredient]</text>
+<text class="fa-ac" x="340.0" y="342.0" text-anchor="middle">/ bit4 = 1 …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M309.0,310.8 C151.0,310.8 148.0,317.4 148.0,324.0 C148.0,330.6 151.0,337.2 309.0,337.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M309.0,310.8 C151.0,310.8 148.0,317.4 148.0,324.0 C148.0,330.6 151.0,337.2 309.0,337.2"/>
-<rect class="fa-lbg" x="24.0" y="300.0" width="121" height="48" rx="4"/>
-<text class="fa-ev" x="84.5" y="314.0" text-anchor="middle">plan-ingredients</text>
-<text class="fa-gd" x="84.5" y="328.0" text-anchor="middle">[is_ingredient]</text>
-<text class="fa-ac" x="84.5" y="342.0" text-anchor="middle">/ bit2 = 1 …</text>
+<path class="fa-line" d="M420.0,310.8 C262.0,310.8 259.0,317.4 259.0,324.0 C259.0,330.6 262.0,337.2 420.0,337.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M420.0,310.8 C262.0,310.8 259.0,317.4 259.0,324.0 C259.0,330.6 262.0,337.2 420.0,337.2"/>
+<rect class="fa-lbg" x="24.0" y="300.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="140.0" y="314.0" text-anchor="middle">plan-ingredients</text>
+<text class="fa-gd" x="140.0" y="328.0" text-anchor="middle">[is_ingredient &amp;&amp; good_class == 0]</text>
+<text class="fa-ac" x="140.0" y="342.0" text-anchor="middle">/ bit2 = 1 …</text>
 </g>
 <circle class="fa-dot" cx="88" cy="32" r="6"/>
-<g class="fa-any"><rect x="346" y="148" width="84" height="30" rx="15"/><text x="388" y="167" text-anchor="middle">any state</text></g>
+<g class="fa-any"><rect x="457" y="148" width="84" height="30" rx="15"/><text x="499" y="167" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="reset">
 <rect x="24" y="84" width="127" height="44" rx="22"/>
 <text x="87.5" y="111" text-anchor="middle">Flags zero</text>
 </g>
 <g class="fa-state" data-id="classified">
-<rect x="309" y="302" width="158" height="44" rx="22"/>
-<text x="388" y="329" text-anchor="middle">Class bits set</text>
+<rect x="420" y="302" width="158" height="44" rx="22"/>
+<text x="499" y="329" text-anchor="middle">Class bits set</text>
 </g>
 </g></svg>

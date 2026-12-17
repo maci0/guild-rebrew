@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 446" width="1022" height="446" role="img" aria-labelledby="t d" data-machine="ai-social-cooldown-flags" data-body="0 74 1022 372">
-<title id="t">Social deed cooldown bits (+0x1e8)</title><desc id="d">Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight.</desc>
+<title id="t">Social deed cooldown bits (+0x1e8)</title><desc id="d">Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight; the bribe test applies only to characters inside a building (+0x170).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -67,7 +67,7 @@
 <path class="fa-line" d="M776.0,154.3 C262.0,154.3 259.0,159.6 259.0,165.0 C259.0,170.4 262.0,175.7 776.0,175.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M776.0,154.3 C262.0,154.3 259.0,159.6 259.0,165.0 C259.0,170.4 262.0,175.7 776.0,175.7"/>
 <rect class="fa-lbg" x="24.0" y="148.0" width="232" height="34" rx="4"/>
 <text class="fa-ev" x="140.0" y="162.0" text-anchor="middle">plan-bribe</text>
-<text class="fa-ac" x="140.0" y="176.0" text-anchor="middle">/ allowed = (bits &amp; 0x400) == 0 |…</text>
+<text class="fa-ac" x="140.0" y="176.0" text-anchor="middle">/ allowed = no_home || (bits &amp; 0x…</text>
 </g>
 <circle class="fa-dot" cx="111" cy="32" r="6"/>
 <g class="fa-any"><rect x="776" y="150" width="84" height="30" rx="15"/><text x="818" y="169" text-anchor="middle">any state</text></g>

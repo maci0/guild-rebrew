@@ -415,7 +415,7 @@
       "to": "*",
       "event": "load",
       "doc": "The saved word block replaces the current one; the bit keeps its saved value.",
-      "src": "loadsave.c:2212"
+      "src": "loadsave.c:2211"
     }
   ],
   "notes": [

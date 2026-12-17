@@ -12,7 +12,7 @@ ai_RebalanceCityStock is the sale led trade routine of the Lager (warehouse) mas
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lager Meister city stock rebalance](../../svg/ai/ai-rebalance-city-stock.svg)
 
@@ -107,13 +107,19 @@ stateDiagram-v2
 | `msg_type` | output | int | 0 | 0 = none, 11 = 0x0b trade, 16 = 0x10 cart message | Byte +4 of the last message sent. |
 | `msg_skip` | output | bool | 0 |  | Byte +0x9d of the trade message. |
 | `dispatched` | output | int | 0 |  | ai_DispatchedTradeCount (0x772620). |
-| `ran` | output | bool | 0 |  | The entry test passed. The function returns no value. |
+| `ran` | output | bool | 0 |  | The entry test passed. Native returns 1 after the cart loop (0x48d5ee) and 0 when the entry test fails (0x48d5fc); ai_CalcMeisterLager ignores the value. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_RebalanceCityStock` | native disassembly | NEAR_MATCHING | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
+
+## Findings
+
+Native code differs from the recovered C source here.
+
+- ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
 
 ## Notes
 

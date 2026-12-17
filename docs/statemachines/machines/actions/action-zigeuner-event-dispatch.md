@@ -12,7 +12,7 @@ Routes the effect number of a Zigeuner (gypsy) service to one of six effect func
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 7 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zigeuner effect dispatch (he_DispatchZigeunerEvent)](../../svg/actions/action-zigeuner-event-dispatch.svg)
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1268 693" width="1268" height="693" role="img" aria-labelledby="t d" data-machine="action-politicians" data-body="0 74 1268 619">
-<title id="t">Politicians simulation (action 122)</title><desc id="d">Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56).</desc>
+<title id="t">Politicians simulation (action 122)</title><desc id="d">Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56), read after the tick has set the due time to now + 5 minutes.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

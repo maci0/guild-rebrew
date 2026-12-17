@@ -211,7 +211,7 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots.c:45",
+      "src": "d2_ResetBuildingUiSlots.c:48",
       "doc": "A panel opens: the lane forgets its header id so the next pass creates a new element in the new form."
     },
     {
@@ -222,7 +222,7 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots.c:45",
+      "src": "d2_ResetBuildingUiSlots.c:48",
       "doc": "Same as from hidden; the old element is not destroyed here."
     }
   ],

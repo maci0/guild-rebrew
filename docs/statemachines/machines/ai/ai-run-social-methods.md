@@ -12,7 +12,7 @@ Six run routines that only forward to an executor and translate its yes or no in
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: social attacks and office powers (thin wrappers)](../../svg/ai/ai-run-social-methods.svg)
 
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Social deed cooldown bits (+0x1e8)](ai-social-cooldown-flags.md): Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight.
+- [Social deed cooldown bits (+0x1e8)](ai-social-cooldown-flags.md): Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight; the bribe test applies only to characters inside a building (+0x170).
 
 ## Notes
 

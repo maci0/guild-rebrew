@@ -109,7 +109,7 @@
       "from": "open",
       "to": "count",
       "event": "frame",
-      "src": "cut_ResolveCombatWinner.c:63",
+      "src": "cut_ResolveCombatWinner.c:62",
       "doc": "The host counts fighters and conquest points."
     },
     {
@@ -122,7 +122,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:103",
+      "src": "cut_ResolveCombatWinner.c:102",
       "doc": "The aggressor has taken every conquest point. The building falls, whoever is still standing."
     },
     {
@@ -135,7 +135,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:83",
+      "src": "cut_ResolveCombatWinner.c:82",
       "doc": "No man of the aggressor is left standing."
     },
     {
@@ -148,20 +148,20 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:86",
+      "src": "cut_ResolveCombatWinner.c:85",
       "doc": "No defender is left standing."
     },
     {
       "from": "count",
       "to": "open",
-      "src": "cut_ResolveCombatWinner.c:108",
+      "src": "cut_ResolveCombatWinner.c:107",
       "doc": "Both sides can go on fighting."
     },
     {
       "from": "giving-up",
       "to": "decided",
       "event": "confirmed",
-      "src": "cut_ResolveCombatWinner.c:59",
+      "src": "cut_ResolveCombatWinner.c:58",
       "doc": "The surrender is carried out and the battle ends."
     }
   ],

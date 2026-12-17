@@ -12,7 +12,7 @@ Runs action kind 7, which hires staff for the job index at +0xac into the buildi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hire master (kind 7) action](../../svg/actions/action-hire-master-job.svg)
 
@@ -65,8 +65,8 @@ stateDiagram-v2
 | 6 | 2 Wait for worker | tick | `!cmd_done` | 2 Wait for worker | The new character has not been created yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunHireMasterJob.c:120` |
 | 7 | 2 Wait for worker | tick | `cmd_done && !worker_created` | Freed | Message 0x5f8 "Einwohnerlimit erreicht!" to the house. | `error = 2` | `cm_GetCommandResult` `he_PostEntityMessage` `he_FreeAction` | `he_RunHireMasterJob.c:133` |
 | 8 | 2 Wait for worker | tick | `cmd_done && worker_created && !building_found` | Freed | The new employee exists but the building is gone, so nobody is given the job or paid. d2_BuildingUiRefreshNeeded = 1 and +0xbc = new character id were already written. |  | `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunHireMasterJob.c:140` |
-| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire > 1` | 1 Wait and request | The new employee starts work and the building wants at least one more. The job goes into the character (+0x164, with +0x165 = 0), the house pays the wage and the character moves into the building. The next hire is due gm_RandomMod(10) + 10 minutes later. | `to_hire--`<br>`hired++` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `gm_RandomMod` `gm_AddTime` | `he_RunHireMasterJob.c:213` |
-| 10 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire <= 1` | Freed | Same as above for the last hire, then free. | `hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `cm_RequestChrMoveToUniverse` `he_FreeAction` | `he_RunHireMasterJob.c:209` |
+| 9 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire > 1` | 1 Wait and request | The new employee starts work and the building wants at least one more. The job goes into the character (+0x164, with +0x165 = 0), the house pays the wage and the character moves into the building. The next hire is due gm_RandomMod(10) + 10 minutes later. | `wage_notice = house_is_player && to_hire > 0`<br>`to_hire--`<br>`hired++` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `gm_RandomMod` `gm_AddTime` | `he_RunHireMasterJob.c:213` |
+| 10 | 2 Wait for worker | tick | `cmd_done && worker_created && building_found && to_hire <= 1` | Freed | Same as above for the last hire, then free. | `wage_notice = house_is_player && to_hire > 0`<br>`hired += to_hire > 0`<br>`to_hire = max(to_hire - 1, 0)` | `gm_GetHireWage` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `cm_RequestTransferCurrencyNoKill` `gm_QueryEntities` `cm_RequestChrMoveToUniverse` `he_FreeAction` | `he_RunHireMasterJob.c:209` |
 | 11 | -1 / -2 Cancelled | tick |  | Freed | The hire was cancelled from outside; the record is freed. |  | `he_FreeAction` | `he_RunHireMasterJob.c:217` |
 | 12 | 0 Start | cancel |  | -1 / -2 Cancelled | The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob.c:215` |
 | 13 | 1 Wait and request | cancel |  | -1 / -2 Cancelled | The hire is called off while the building waits to request the next employee. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunHireMasterJob.c:215` |
@@ -91,6 +91,7 @@ stateDiagram-v2
 | `house_is_player` | input | bool | 1 |  | The house slot kind is 6 or 7. Gates message 0x5f2 with text 0x1bb1. |
 | `to_hire` | internal | int | 1 | 0.. | +0xb0: hires still wanted. Set by the creator of the action. |
 | `hired` | output | int | 0 |  | Characters hired and paid. |
+| `wage_notice` | output | bool | 0 |  | Message 0x5f2 with text 0x1bb1 (wage, new character, building) was posted to the house for the last hire. Only houses of slot kind 6 or 7 get it; the wage is paid either way. |
 | `error` | output | int | 0 | 0 = none, 1 = cannot pay (text 0x1a41), 2 = Einwohnerlimit erreicht! (resident limit) | Why the action ended early. |
 
 ## Sources

@@ -37,15 +37,15 @@
 <path class="fa-line" d="M300.0,130.0 C304.0,154.0 304.0,165.0 304.0,174.0 C304.0,183.0 304.0,190.0 304.0,197.0 C304.0,204.0 304.0,211.0 304.0,229.8 C304.0,248.7 304.0,279.3 304.0,298.2 C304.0,317.0 304.0,324.0 304.0,331.0 C304.0,338.0 304.0,345.0 304.0,354.0 C304.0,363.0 304.0,374.0 296.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,130.0 C304.0,154.0 304.0,165.0 304.0,174.0 C304.0,183.0 304.0,190.0 304.0,197.0 C304.0,204.0 304.0,211.0 304.0,229.8 C304.0,248.7 304.0,279.3 304.0,298.2 C304.0,317.0 304.0,324.0 304.0,331.0 C304.0,338.0 304.0,345.0 304.0,354.0 C304.0,363.0 304.0,374.0 296.0,396.0"/>
 <rect class="fa-lbg" x="236.0" y="240.0" width="136" height="48" rx="4"/>
 <text class="fa-ev" x="304.0" y="254.0" text-anchor="middle">tick</text>
-<text class="fa-gd" x="304.0" y="268.0" text-anchor="middle">[repeats_left &lt;= 1]</text>
+<text class="fa-gd" x="304.0" y="268.0" text-anchor="middle">[repeats_left == 1]</text>
 <text class="fa-ac" x="304.0" y="282.0" text-anchor="middle">/ repeats_left-- …</text>
 </g>
 <g class="fa-edge" data-i="1">
 <path class="fa-line" d="M210.0,100.7 C200.0,100.7 197.0,104.3 197.0,108.0 C197.0,111.7 200.0,115.3 210.0,115.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M210.0,100.7 C200.0,100.7 197.0,104.3 197.0,108.0 C197.0,111.7 200.0,115.3 210.0,115.3"/>
-<rect class="fa-lbg" x="64.0" y="84.0" width="130" height="48" rx="4"/>
-<text class="fa-ev" x="129.0" y="98.0" text-anchor="middle">tick</text>
-<text class="fa-gd" x="129.0" y="112.0" text-anchor="middle">[repeats_left &gt; 1]</text>
-<text class="fa-ac" x="129.0" y="126.0" text-anchor="middle">/ repeats_left-- …</text>
+<rect class="fa-lbg" x="58.0" y="84.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="126.0" y="98.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="126.0" y="112.0" text-anchor="middle">[repeats_left != 1]</text>
+<text class="fa-ac" x="126.0" y="126.0" text-anchor="middle">/ repeats_left-- …</text>
 </g>
 <g class="fa-edge" data-i="2">
 <path class="fa-line" d="M115.0,286.0 C262.0,310.0 262.0,321.0 262.0,330.0 C262.0,339.0 262.0,346.0 262.0,354.7 C262.0,363.5 262.0,374.0 262.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M115.0,286.0 C262.0,310.0 262.0,321.0 262.0,330.0 C262.0,339.0 262.0,346.0 262.0,354.7 C262.0,363.5 262.0,374.0 262.0,396.0"/>

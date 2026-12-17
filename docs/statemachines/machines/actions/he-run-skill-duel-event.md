@@ -12,7 +12,7 @@ One character speaks ill of another in front of a third, and the third decides w
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 19 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Anschwaerzen (denigration) verdict, kind 47](../../svg/actions/he-run-skill-duel-event.svg)
 
@@ -67,12 +67,12 @@ stateDiagram-v2
 | 3 | 0 Open popup | step | `!parties_ok` | Freed | One of the three characters no longer exists, so the matter is dropped before a popup opens. |  | `he_FreeAction` | `he_RunSkillDuelEvent.c:40` |
 | 4 | 1 Wait for decision | step | `!parties_ok` | Freed | One of the three characters vanished while the popup was open: popup closed, no result. |  | `he_FreeAction` `d2_CloseActionPopup` | `he_RunSkillDuelEvent.c:40` |
 | 5 | 2 Resolve by roll | step | `!parties_ok` | Freed | One of the three characters vanished before the roll: no result. |  | `he_FreeAction` | `he_RunSkillDuelEvent.c:40` |
-| 6 | 0 Open popup | step | `!decider_human && roll_wins` | Freed | A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call. | `result = 1` | `gm_CalcSkillDuelScore` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
-| 7 | 0 Open popup | step | `!decider_human` | Freed | A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other. | `result = 2` | `gm_CalcSkillDuelScore` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
+| 6 | 0 Open popup | step | `!decider_human && roll_wins` | Freed | A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call. | `result = 1` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
+| 7 | 0 Open popup | step | `!decider_human` | Freed | A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other. | `result = 2` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
 | 8 | 0 Open popup | step | `!popup_ok` | Freed | The popup could not be opened, so the event ends without a decision. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunSkillDuelEvent.c:54` |
 | 9 | 0 Open popup | step |  | 1 Wait for decision | The deciding player is asked. Popup with text 0x1763, deadline 24 hours, sound _NACHRICHTEN_HS_20. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` `gm_AddTime` `d3snd_PlaySoundEffect` | `he_RunSkillDuelEvent.c:63` |
-| 10 | 1 Wait for decision | step | `!decider_human && roll_wins` | Freed | The decider stopped being a human player while the popup was open; the dice decide for the denigrator. | `result = 1` | `gm_CalcSkillDuelScore` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
-| 11 | 1 Wait for decision | step | `!decider_human` | Freed | The decider stopped being a human player while the popup was open; the dice decide against the denigrator. | `result = 2` | `gm_CalcSkillDuelScore` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
+| 10 | 1 Wait for decision | step | `!decider_human && roll_wins` | Freed | The decider stopped being a human player while the popup was open; the dice decide for the denigrator. | `result = 1` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
+| 11 | 1 Wait for decision | step | `!decider_human` | Freed | The decider stopped being a human player while the popup was open; the dice decide against the denigrator. | `result = 2` | `gm_CalcSkillDuelScore` `gm_RandomFloat01` `he_PostEntityMessage` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunSkillDuelEvent.c:136` |
 | 12 | 1 Wait for decision | step | `deadline_passed` | 2 Resolve by roll | The player did not answer in time. The popup closes and the next call lets the dice decide. |  | `d2_CloseActionPopup` | `he_RunSkillDuelEvent.c:68` |
 | 13 | 1 Wait for decision | step | `!prompt_active \|\| button == -1` | 1 Wait for decision | The popup is open but the player has not pressed a button yet. |  |  | `he_RunSkillDuelEvent.c:71` |
 | 14 | 1 Wait for decision | step | `button == 2` | Freed | The player believes the denigrator: the denigrator is told (text 0x1764) and the decider's favor toward the denigrated drops by 20. | `result = 1` | `he_PostEntityMessage` `cm_RequestCopyEntityData` `d2_CloseActionPopup` `he_FreeAction` | `he_RunSkillDuelEvent.c:72` |

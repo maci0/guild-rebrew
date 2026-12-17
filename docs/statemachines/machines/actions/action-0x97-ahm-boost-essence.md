@@ -12,7 +12,7 @@ Runs kind 0x97, registered by he_RegisterAhmHandlers. The alchemist at +0xac str
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action 0x97 alchemist essence boost](../../svg/actions/action-0x97-ahm-boost-essence.svg)
 
@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_AddTime` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmBoostEssence.c:29` |
-| 1 | Being created | create |  | Freed | The alchemist is missing or there is nothing to gain, so the research order is dropped at once. |  | `he_FreeAction` | `he_StartAhmBoostEssence.c:40` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_ConsumeEssenceCapacity` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmBoostEssence.c:29` |
+| 1 | Being created | create |  | Freed | The alchemist is missing or there is nothing to gain, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_ConsumeEssenceCapacity` `he_FreeAction` | `he_StartAhmBoostEssence.c:40` |
 | 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared. The order is abandoned. |  |  | `he_RunAhmBoostEssence.c:35` |
 | 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost. |  |  | `he_RunAhmBoostEssence.c:35` |
 | 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmBoostEssence.c:72` |

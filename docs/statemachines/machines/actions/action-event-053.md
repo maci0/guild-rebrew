@@ -4,7 +4,7 @@ Generated from [`data/actions/action-event-053.json`](../../data/actions/action-
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNames. On its single call it formats text 0x10c2 with the town name and a random text 0x10c4..0x10c6, then walks all dynasty slots: each slot with state 5, 6 or 7 and level byte +8 of at least 2 that has an entity in favor range receives gm_CalcPersonWealth * 0.01 * (gm_RandomMod(4) + 2), 2 to 5 percent of its wealth. Player slots (6, 7) get messages. The record is freed in the same call.
+One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNames. On its single call it formats text 0x10c2 with the town name and a random text 0x10c4..0x10c6, then walks all dynasty slots: each slot with state 5, 6 or 7 and health byte +8 of at least 2 that has an entity in favor range receives gm_CalcPersonWealth * 0.01 * (gm_RandomMod(4) + 2), 2 to 5 percent of its wealth. Player slots (6, 7) get messages. The record is freed in the same call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-event-053)
 
@@ -12,7 +12,7 @@ One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNam
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](../../svg/actions/action-event-053.svg)
 

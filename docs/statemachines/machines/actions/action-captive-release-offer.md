@@ -12,7 +12,7 @@ A prisoner A (+0xac) offers the jailer B (+0xb0) the amount at +0xb4 to be let g
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 18 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](../../svg/actions/action-captive-release-offer.svg)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Open popup | Due time = now + 1 hour + (gm_RandomMod(0x1e) - 0x14) minutes. |  | `gm_AddTime` `gm_RandomMod` | `he_StartCaptiveReleaseOffer.c:11` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x39 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5568` |
+| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5567` |
 | 3 | any state | tick | `!both_found` | Record freed | The prisoner or the jailer no longer exists, so the bribe is dropped. |  | `he_FreeAction` | `he_RunCaptiveReleaseOffer.c:33` |
 | 4 | any state | tick | `!b_is_player && due` | 2 Automatic decision | The response time has passed, so the computer controlled jailer decides now. Every state value, including -1 and -2, is replaced by 2. |  |  | `he_RunCaptiveReleaseOffer.c:40` |
 | 5 | 0 Open popup | tick | `!b_is_player` | 0 Open popup | A computer controlled jailer takes his time: nothing happens until the response time has passed. |  |  | `he_RunCaptiveReleaseOffer.c:38` |

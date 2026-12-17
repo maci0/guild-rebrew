@@ -62,7 +62,7 @@ stateDiagram-v2
 | 10 | Bit 0 set | shift-hour | `!is_master && roll > 75` | Bit 0 clear | At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival.c:51` |
 | 11 | Bit 0 set | thrash | `!is_owner_guard` | Bit 0 clear | The player thrashes the idling assistant: the flag is cleared, a copy-entity request with code -5 goes out and the FRIEDHOF schlag gfx script is attached to him. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` `cm_RequestCopyEntityData` `ch_AttachEntityGfxScript` | `he_DispatchEntityInteractReturn.c:17` |
 | 12 | Bit 0 set | thrash | `is_owner_guard` | Bit 0 set | In GOLDTL and GOLD the clear is refused for a character that owns its own building: he_SetEntityScriptFlag returns before it requests the script exit, so the thrash script still plays but the flag stays. |  | `he_SetEntityScriptFlag` | `he_SetEntityScriptFlag.c:14` |
-| 13 | any state | load |  | same state | The saved word block replaces the current one; the bit keeps its saved value. |  |  | `loadsave.c:2212` |
+| 13 | any state | load |  | same state | The saved word block replaces the current one; the bit keeps its saved value. |  |  | `loadsave.c:2211` |
 
 ## Events
 

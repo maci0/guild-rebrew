@@ -100,7 +100,7 @@
         "d2_SetElementScale"
       ],
       "doc": "First weapon record seen: add the icon element for weapon + 0xdf.",
-      "src": "d2_UpdateCombatUnitHud.c:266"
+      "src": "d2_UpdateCombatUnitHud.c:410"
     },
     {
       "from": "shown",
@@ -117,7 +117,7 @@
         "d2_SetElementScale"
       ],
       "doc": "Weapon changed: destroy the old element and add a new one.",
-      "src": "d2_UpdateCombatUnitHud.c:258"
+      "src": "d2_UpdateCombatUnitHud.c:402"
     },
     {
       "from": "shown",
@@ -128,7 +128,7 @@
         "ammo_text = (ammo_class == 1 || ammo_class == 2) && has_item"
       ],
       "doc": "The icon already shows this weapon. Only the count label is refreshed.",
-      "src": "d2_UpdateCombatUnitHud.c:262"
+      "src": "d2_UpdateCombatUnitHud.c:406"
     }
   ],
   "notes": [

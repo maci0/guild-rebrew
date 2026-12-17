@@ -12,7 +12,7 @@ Action kind 89 (0x59), the Pest (plague). At the start time it picks a random bu
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 25 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Plague event (action 89)](../../svg/actions/action-plague-event.svg)
 
@@ -75,28 +75,28 @@ stateDiagram-v2
 | 0 | Created | start | `suspended` | Created | The record is on hold when it is created, so the plague is not set up. What sets the hold flag was not traced. |  |  | `he_AllocPlagueEvent.c:15` |
 | 1 | Created | start | `duplicate` | -1 / -2 Ended | Only one plague at a time: cm_SendSetHE(-1). |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_AllocPlagueEvent.c:21` |
 | 2 | Created | start |  | 5 Outbreak pending | No other plague is active, so this one is set to break out at its start time. State 5, due time = start time (+0x44). |  | `cm_SendSetHE` | `he_AllocPlagueEvent.c:25` |
-| 3 | 5 Outbreak pending | tick | `suspended \|\| cmd_pending` | 5 Outbreak pending | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:72` |
-| 4 | 0 Collect spawned characters | tick | `suspended \|\| cmd_pending` | 0 Collect spawned characters | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:72` |
-| 5 | 1 Pick next building | tick | `suspended \|\| cmd_pending` | 1 Pick next building | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:72` |
-| 6 | 2 Walk to building and infect | tick | `suspended \|\| cmd_pending` | 2 Walk to building and infect | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:72` |
-| 7 | 3 Walk back to origin | tick | `suspended \|\| cmd_pending` | 3 Walk back to origin | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:72` |
-| 8 | 5 Outbreak pending | tick | `origin_found` | 0 Collect spawned characters | The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot), f_b4 (step) and the number of stops (f_ac), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute. |  | `he_RunPlagueSpread` `gm_RandomMod` `cm_SendCopyEntityData` `cm_SendAllocCharacter` `gm_AddTime` `cm_SendSetHE` `he_BroadcastPlagueOutbreak` | `he_RunPlagueSpread.c:124` |
+| 3 | 5 Outbreak pending | tick | `suspended \|\| cmd_pending` | 5 Outbreak pending | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:71` |
+| 4 | 0 Collect spawned characters | tick | `suspended \|\| cmd_pending` | 0 Collect spawned characters | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:71` |
+| 5 | 1 Pick next building | tick | `suspended \|\| cmd_pending` | 1 Pick next building | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:71` |
+| 6 | 2 Walk to building and infect | tick | `suspended \|\| cmd_pending` | 2 Walk to building and infect | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:71` |
+| 7 | 3 Walk back to origin | tick | `suspended \|\| cmd_pending` | 3 Walk back to origin | Gate: suspended or command not finished. |  |  | `he_RunPlagueEvent.c:71` |
+| 8 | 5 Outbreak pending | tick | `origin_found` | 0 Collect spawned characters | The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute. |  | `he_RunPlagueSpread` `gm_RandomMod` `cm_SendCopyEntityData` `cm_SendAllocCharacter` `gm_AddTime` `cm_SendSetHE` `he_BroadcastPlagueOutbreak` | `he_RunPlagueSpread.c:124` |
 | 9 | 5 Outbreak pending | tick | `!origin_found` | -1 / -2 Ended | No category 7 building: cm_SendSetHE(-1). |  | `he_RunPlagueSpread` `cm_SendSetHE` | `he_RunPlagueSpread.c:131` |
-| 10 | 0 Collect spawned characters | tick |  | 1 Pick next building | The four plague characters have been collected and can start their round. cm_SendSetHE(1), due in 1 minute. |  | `cm_GetCommandStatus` `cm_GetCommandResult` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:96` |
-| 11 | 1 Pick next building | tick | `!target_found` | -1 / -2 Ended | No owned building of a suitable kind is left to visit, so the plague ends early. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:123` |
-| 12 | 1 Pick next building | tick | `target_found` | 2 Walk to building and infect | Sends the living characters to the building, stores its id in f_cc. Due in 5 minutes, or 0x14 when no character is left. |  | `io_FormatTextBuffer` `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:138` |
-| 13 | 2 Walk to building and infect | tick | `!target_alive` | -1 / -2 Ended | The building the group was walking to no longer exists, so the plague ends early. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_RunPlagueEvent.c:144` |
-| 14 | 2 Walk to building and infect | tick | `!all_arrived` | 2 Walk to building and infect | Someone is still walking: state written as 2, cm_SendSetHE(2), check again in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:150` |
-| 15 | 2 Walk to building and infect | tick | `stops_left > 1` | 1 Pick next building | Infection step, then cm_SendSetHE(1). | `stops_left--`<br>`visits++` | `gm_RandomFloat01Squared` `gm_ApplyPlagueInfection` `he_NotifyPlagueInfection` `he_ResolveAccidentOutcome` `cm_SendSetHE` | `he_RunPlagueEvent.c:248` |
-| 16 | 2 Walk to building and infect | tick | `stops_left <= 1` | 3 Walk back to origin | Last stop: the group is sent back to the origin (f_d0). cm_SendSetHE(3), or cm_SendSetHE(-1) when the origin no longer resolves. | `stops_left--`<br>`visits++` | `gm_ApplyPlagueInfection` `he_NotifyPlagueInfection` `he_ResolveAccidentOutcome` `gm_ResolveEntityById` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:245` |
-| 17 | 3 Walk back to origin | tick | `!target_alive \|\| all_arrived` | -1 / -2 Ended | Origin gone or everyone is back: cm_SendSetHE(-1). |  | `gm_AddTime` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `cm_SendSetHE` | `he_RunPlagueEvent.c:266` |
-| 18 | 3 Walk back to origin | tick |  | 3 Walk back to origin | Some plague characters are still walking back to where the outbreak began. State written as 3, cm_SendSetHE(3), check again in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:260` |
-| 19 | -1 / -2 Ended | tick |  | Freed | With flag bit 2 the four characters are cancelled and killed first. | `actors_killed = has_actors` | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunPlagueEvent.c:69` |
-| 20 | 5 Outbreak pending | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:59` |
-| 21 | 0 Collect spawned characters | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:59` |
-| 22 | 1 Pick next building | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:59` |
-| 23 | 2 Walk to building and infect | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:59` |
-| 24 | 3 Walk back to origin | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:59` |
+| 10 | 0 Collect spawned characters | tick |  | 1 Pick next building | The four plague characters have been collected and can start their round. cm_SendSetHE(1), due in 1 minute. |  | `cm_GetCommandStatus` `cm_GetCommandResult` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:95` |
+| 11 | 1 Pick next building | tick | `!target_found` | -1 / -2 Ended | No owned building of a suitable kind is left to visit, so the plague ends early. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:122` |
+| 12 | 1 Pick next building | tick | `target_found` | 2 Walk to building and infect | Sends the living characters to the building, stores its id in f_cc. Due in 5 minutes, or 0x14 when no character is left. |  | `io_FormatTextBuffer` `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:137` |
+| 13 | 2 Walk to building and infect | tick | `!target_alive` | -1 / -2 Ended | The building the group was walking to no longer exists, so the plague ends early. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_RunPlagueEvent.c:143` |
+| 14 | 2 Walk to building and infect | tick | `!all_arrived` | 2 Walk to building and infect | Someone is still walking: state written as 2, cm_SendSetHE(2), check again in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:149` |
+| 15 | 2 Walk to building and infect | tick | `stops_left > 1` | 1 Pick next building | Infection step, then cm_SendSetHE(1). | `stops_left--`<br>`visits++` | `gm_RandomFloat01Squared` `gm_ApplyPlagueInfection` `he_NotifyPlagueInfection` `he_ResolveAccidentOutcome` `cm_SendSetHE` | `he_RunPlagueEvent.c:247` |
+| 16 | 2 Walk to building and infect | tick | `stops_left <= 1` | 3 Walk back to origin | Last stop: the group is sent back to the origin (f_d0). cm_SendSetHE(3), or cm_SendSetHE(-1) when the origin no longer resolves. | `stops_left--`<br>`visits++` | `gm_ApplyPlagueInfection` `he_NotifyPlagueInfection` `he_ResolveAccidentOutcome` `gm_ResolveEntityById` `ch_StartMovement` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:244` |
+| 17 | 3 Walk back to origin | tick | `!target_alive \|\| all_arrived` | -1 / -2 Ended | Origin gone or everyone is back: cm_SendSetHE(-1). |  | `gm_AddTime` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `cm_SendSetHE` | `he_RunPlagueEvent.c:265` |
+| 18 | 3 Walk back to origin | tick |  | 3 Walk back to origin | Some plague characters are still walking back to where the outbreak began. State written as 3, cm_SendSetHE(3), check again in 5 minutes. |  | `gm_IsEntityAtBuilding` `gm_AddTime` `cm_SendSetHE` | `he_RunPlagueEvent.c:259` |
+| 19 | -1 / -2 Ended | tick |  | Freed | With flag mask 2 the four characters are cancelled and killed first. | `actors_killed = has_actors` | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `cm_RequestKillSpieler` `he_FreeAction` | `he_RunPlagueEvent.c:68` |
+| 20 | 5 Outbreak pending | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:58` |
+| 21 | 0 Collect spawned characters | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:58` |
+| 22 | 1 Pick next building | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:58` |
+| 23 | 2 Walk to building and infect | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:58` |
+| 24 | 3 Walk back to origin | cancel |  | -1 / -2 Ended | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunPlagueEvent.c:58` |
 
 ## Events
 
@@ -110,15 +110,15 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `suspended` | input | bool | 0 |  | Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything. |
+| `suspended` | input | bool | 0 |  | Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything. |
 | `cmd_pending` | input | bool | 0 |  | pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits. |
 | `duplicate` | input | bool | 0 |  | he_AllocPlagueEvent found another kind 0x59 action. |
 | `origin_found` | input | bool | 1 |  | he_RunPlagueSpread found a building whose prototype category is 7 (up to 256 slots tried from a random start). |
 | `target_found` | input | bool | 1 |  | State 1 found an owned building of an allowed category (mask 0x807c4110, or category 0x20) while stepping through the 256 building slots by f_b4. |
 | `target_alive` | input | bool | 1 |  | The stored building id (f_cc in state 2, f_d0 in states 2 and 3) still resolves. |
 | `all_arrived` | input | bool | 0 |  | Every living plague character is at the building (gm_IsEntityAtBuilding). |
-| `stops_left` | internal | int | 3 | 0.. | f_ac: buildings still to visit. Set in he_RunPlagueSpread from ai_SmallCellSearchSteps[random(16)]; 3 is a simulator default. |
-| `has_actors` | input | bool | 1 |  | Bit 2 of the flags byte: the record owns the four characters, so a cancelled event kills them. |
+| `stops_left` | internal | int | 3 | 0.. | f_ac: buildings still to visit. Neither he_AllocPlagueEvent nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default. |
+| `has_actors` | input | bool | 1 |  | Mask 2 (bit 1) of the flags byte: the record owns the four characters, so a cancelled event kills them. |
 | `visits` | output | int | 0 |  | Buildings where the infection step ran. |
 | `actors_killed` | output | bool | 0 |  | cm_RequestKillSpieler was sent for the plague characters. |
 

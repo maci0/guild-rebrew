@@ -12,7 +12,7 @@ The lease of a grave plot is ending and its holder is asked whether to renew it.
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)](../../svg/actions/action-meisterpruefung.svg)
 

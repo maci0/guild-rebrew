@@ -49,19 +49,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No cricket loop | frame | `!outdoor` | No cricket loop | Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out. |  |  | `gm_UpdateAmbientAudio.c:289` |
-| 1 | Cricket voice | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: the cricket voice stops. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:82` |
-| 2 | Cricket voice and base loop | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: both loops stop. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:87` |
-| 3 | Cricket voice | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences the crickets. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:132` |
-| 4 | Cricket voice and base loop | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences both loops. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:132` |
-| 5 | No cricket loop | frame | `cricket_due && cricket_luck && season == 1` | Cricket voice and base loop | The cricket timer fires in season 1: a variation and the base loop start together. | `primary = 1`<br>`secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:190` |
-| 6 | No cricket loop | frame | `cricket_due && cricket_luck` | Cricket voice | The cricket timer fires: a random variation of Grillen_l starts. | `primary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:176` |
-| 7 | Cricket voice | frame | `cricket_due && season == 1` | Cricket voice and base loop | In season 1 the base loop is added on the next timer. | `secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:190` |
-| 8 | Cricket voice and base loop | frame | `cricket_due && season != 1` | Cricket voice | Outside season 1 the base loop is dropped on the next timer. | `secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:210` |
-| 9 | Cricket voice | frame | `cricket_due && cricket_luck && voices <= 2` | Cricket voice | Another variation replaces the current one, as long as fewer than three have played on this voice. |  | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:168` |
-| 10 | Cricket voice | frame |  | Cricket voice | Between timers only the volume is adjusted to the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio.c:149` |
+| 0 | No cricket loop | frame | `!outdoor` | No cricket loop | Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out. |  |  | `gm_UpdateAmbientAudio.c:288` |
+| 1 | Cricket voice | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: the cricket voice stops. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:81` |
+| 2 | Cricket voice and base loop | frame | `!outdoor \|\| season_changed` | No cricket loop | The player went indoors or the season changed: both loops stop. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:86` |
+| 3 | Cricket voice | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences the crickets. | `primary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:131` |
+| 4 | Cricket voice and base loop | frame | `rain > 100 \|\| (season == 3 && !cricket_due)` | No cricket loop | Heavy rain or winter silences both loops. | `primary = 0`<br>`secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:131` |
+| 5 | No cricket loop | frame | `cricket_due && cricket_luck && season == 1` | Cricket voice and base loop | The cricket timer fires in season 1: a variation and the base loop start together. | `primary = 1`<br>`secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:189` |
+| 6 | No cricket loop | frame | `cricket_due && cricket_luck` | Cricket voice | The cricket timer fires: a random variation of Grillen_l starts. | `primary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:175` |
+| 7 | Cricket voice | frame | `cricket_due && season == 1` | Cricket voice and base loop | In season 1 the base loop is added on the next timer. | `secondary = 1` | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:189` |
+| 8 | Cricket voice and base loop | frame | `cricket_due && season != 1` | Cricket voice | Outside season 1 the base loop is dropped on the next timer. | `secondary = 0` | `sb_StopVoice` | `gm_UpdateAmbientAudio.c:209` |
+| 9 | Cricket voice | frame | `cricket_due && cricket_luck && voices <= 2` | Cricket voice | Another variation replaces the current one, as long as fewer than three have played on this voice. |  | `sb_PlayVoice` | `gm_UpdateAmbientAudio.c:167` |
+| 10 | Cricket voice | frame |  | Cricket voice | Between timers only the volume is adjusted to the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio.c:148` |
 | 11 | Cricket voice and base loop | frame |  | Cricket voice and base loop | Between timers only the volumes are adjusted to the camera height. |  | `sb_SetVoiceVolume` | `gm_UpdateAmbientAudio.c:6` |
-| 12 | No cricket loop | frame |  | No cricket loop | The player hears no crickets, and it is not yet time for them to start. |  |  | `gm_UpdateAmbientAudio.c:76` |
+| 12 | No cricket loop | frame |  | No cricket loop | The player hears no crickets, and it is not yet time for them to start. |  |  | `gm_UpdateAmbientAudio.c:75` |
 
 ## Events
 

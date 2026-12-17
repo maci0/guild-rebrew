@@ -12,7 +12,7 @@ Bit 0x200 of the Meister entity field +0x1b4 limits the trade pricing pass to on
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `o->f_1b4 & 0x200` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister trade pricing latch (f_1b4 bit 0x200)](../../svg/ai/ai-meister-trade-price-latch.svg)
 

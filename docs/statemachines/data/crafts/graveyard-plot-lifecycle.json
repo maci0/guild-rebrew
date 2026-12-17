@@ -170,7 +170,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot gets a holder. The holder's id and a word copied from the holder's record (+0x50) are stored in the plot.",
-      "src": "friedhof_logic.c:1363"
+      "src": "friedhof_logic.c:1362"
     },
     {
       "from": "held",
@@ -178,7 +178,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot passes to another holder.",
-      "src": "friedhof_logic.c:1363"
+      "src": "friedhof_logic.c:1362"
     },
     {
       "from": "held",
@@ -186,7 +186,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay.",
-      "src": "friedhof_logic.c:1363"
+      "src": "friedhof_logic.c:1362"
     },
     {
       "from": "free",
@@ -194,7 +194,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "Releasing a free plot changes nothing.",
-      "src": "friedhof_logic.c:1363"
+      "src": "friedhof_logic.c:1362"
     },
     {
       "from": "held",
@@ -210,7 +210,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The paid-until time moves forward. When the command carries a price the holder pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
-      "src": "friedhof_logic.c:1224"
+      "src": "friedhof_logic.c:1223"
     },
     {
       "from": "free",
@@ -222,7 +222,7 @@
         "paid = cost"
       ],
       "doc": "The handler does not test for a holder; it needs the paying entity named in the command to exist.",
-      "src": "friedhof_logic.c:1224"
+      "src": "friedhof_logic.c:1223"
     },
     {
       "from": "held",
@@ -233,7 +233,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass.",
-      "src": "friedhof_logic.c:1545"
+      "src": "friedhof_logic.c:1544"
     },
     {
       "from": "free",
@@ -244,7 +244,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "An unrented plot also decays or is cared for.",
-      "src": "friedhof_logic.c:1545"
+      "src": "friedhof_logic.c:1544"
     },
     {
       "from": "free",

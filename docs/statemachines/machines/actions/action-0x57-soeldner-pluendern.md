@@ -12,7 +12,7 @@ Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNa
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) e)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mercenary plunder action, kind 0x57](../../svg/actions/action-0x57-soeldner-pluendern.svg)
 
@@ -51,9 +51,9 @@ stateDiagram-v2
 | 1 | Record allocated | create |  | 0 Waiting | The person will be plundered. The requested time at +0x44 becomes the due time at +0x52. |  |  | `he_AllocSellObjekt.c:18` |
 | 2 | any state | cancel |  | -2 Cancelled | The framework cancels the plunder. The run handler tests for -2 before anything else. |  |  | `cm_RequestSellObjekt.c:48` |
 | 3 | -2 Cancelled | tick |  | Record freed | A cancelled plunder is freed without taking any wares. |  | `he_FreeAction` | `cm_RequestSellObjekt.c:118` |
-| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_RandomMod` `gm_QueryEntities` `he_FreeAction` | `cm_RequestSellObjekt.c:52` |
-| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt.c:88` |
-| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt.c:88` |
+| 4 | 0 Waiting | tick | `buildings == 0 \|\| !has_storage` | Record freed | The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `he_FreeAction` | `cm_RequestSellObjekt.c:52` |
+| 5 | 0 Waiting | tick | `player_kind && value_lost != 0` | Record freed | Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost. | `messages++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `cm_RequestSellObjekt.c:88` |
+| 6 | 0 Waiting | tick |  | Record freed | Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_GetMsgField` `cm_SendSellObjekt` `gm_GetSeasonPrice` `he_FreeAction` | `cm_RequestSellObjekt.c:88` |
 
 ## Events
 

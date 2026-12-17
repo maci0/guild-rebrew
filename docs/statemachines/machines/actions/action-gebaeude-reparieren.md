@@ -12,7 +12,7 @@ Runs action kind 0x1c, Gebaeude reparieren (repair a building). While action_sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gebaeude renovieren (renovate a building) action](../../svg/actions/action-gebaeude-reparieren.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | `owner_flag` | input | bool | 0 |  | Building owner exists, its byte +2 is 1 and bit 0 of +0x1b4 is set. Selects message 0x60b instead of 0x5f6 (see character-script-flag). |
 | `work_left` | internal | int | 30 |  | f_b0 (+0xb0): remaining repair points. The start value is set by the code that creates the action; 30 is a simulator default. |
 | `repaired` | output | int | 0 |  | Total points passed to gm_AdjustGebaeudeCondition. |
-| `repair_bit` | output | bool | 1 |  | Bit 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends. |
+| `repair_bit` | output | bool | 1 |  | Mask 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends. |
 | `message_id` | output | int | 0 | 0 = none, 1526 = 0x5f6, 1547 = 0x60b | Message id of the completion box. |
 
 ## Sources

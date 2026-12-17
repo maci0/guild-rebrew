@@ -12,7 +12,7 @@ Executes method 0x3d for the owner of the graveyard. Field d of the first order 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: graveyard owner powers](../../svg/ai/ai-run-graveyard-owner.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | Heimsuchung sent |  | normal | Ghosts are sent to haunt the building. Action message 0x88 (byte +0x36 = 2) aimed at the building. |  |
 | Necromancer fog sent |  | normal | A necromancer's fog is laid on the building. Action message 0x90 aimed at the building. |  |
 | Hauch des Verfalls sent |  | normal | The breath of decay is sent to the building. Action message 0x89 aimed at the building. |  |
-| Death pact sent |  | normal | Action message 0x8a with actor, graveyard and the id from the second order. |  |
+| Death pact sent |  | normal | A death pact is sealed: action message 0x8a (byte +0x36 = 1) with the actor, the building named in field c of the first order (the same target as the other powers) and the id from field a of the second order. |  |
 
 ## Transitions
 

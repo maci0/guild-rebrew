@@ -12,7 +12,7 @@ Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `meister->f_1b4 & 0x100` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Product reset latch at hours 8 and 13](../../svg/ai/ai-plan-master-hour-latch.svg)
 

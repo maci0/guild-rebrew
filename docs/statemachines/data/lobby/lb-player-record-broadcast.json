@@ -108,7 +108,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A player has changed his own lobby entry, for example the colour.",
-      "src": "lobbycommands.c:312"
+      "src": "lobbycommands.c:310"
     },
     {
       "from": "validate",
@@ -118,7 +118,7 @@
         "reply = 2"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:314"
+      "src": "lobbycommands.c:312"
     },
     {
       "from": "validate",
@@ -128,7 +128,7 @@
         "reply = 2"
       ],
       "doc": "A player tried to change somebody else's entry.",
-      "src": "lobbycommands.c:322"
+      "src": "lobbycommands.c:320"
     },
     {
       "from": "validate",
@@ -137,8 +137,8 @@
       "actions": [
         "slot_kept = 1"
       ],
-      "doc": "The wanted slot is in use by another lobby player (search at lobbycommands.c:338-353).",
-      "src": "lobbycommands.c:350"
+      "doc": "The wanted slot is in use by another lobby player (search at lobbycommands.c:336-351).",
+      "src": "lobbycommands.c:348"
     },
     {
       "from": "validate",
@@ -151,7 +151,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free or unchanged.",
-      "src": "lobbycommands.c:356"
+      "src": "lobbycommands.c:354"
     },
     {
       "from": "keep-slot",
@@ -164,25 +164,25 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record with the old slot is stored and announced. The sender sees its colour jump back.",
-      "src": "lobbycommands.c:356"
+      "src": "lobbycommands.c:354"
     },
     {
       "from": "stored",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:375"
+      "src": "lobbycommands.c:373"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:319"
+      "src": "lobbycommands.c:317"
     }
   ],
   "notes": [
-    "The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:355-356), so a record change cannot set or clear ready.",
+    "The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:353-354), so a record change cannot set or clear ready.",
     "The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.",
     "The file also holds a client function with the same name, see lb-client-hatred-reply-check."
   ]

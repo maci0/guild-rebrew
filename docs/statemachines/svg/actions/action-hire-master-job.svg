@@ -93,14 +93,14 @@
 <rect class="fa-lbg" x="391.0" y="200.0" width="245" height="48" rx="4"/>
 <text class="fa-ev" x="513.5" y="214.0" text-anchor="middle">tick</text>
 <text class="fa-gd" x="513.5" y="228.0" text-anchor="middle">[cmd_done &amp;&amp; worker_created &amp;&amp; bui…]</text>
-<text class="fa-ac" x="513.5" y="242.0" text-anchor="middle">/ to_hire-- …</text>
+<text class="fa-ac" x="513.5" y="242.0" text-anchor="middle">/ wage_notice = house_is_player… …</text>
 </g>
 <g class="fa-edge" data-i="10">
 <path class="fa-line" d="M851.0,128.0 C1413.0,164.0 1413.0,182.0 1413.0,197.4 C1413.0,212.8 1413.0,225.7 1413.0,238.5 C1413.0,251.3 1413.0,264.2 1413.0,287.6 C1413.0,311.0 1413.0,345.0 1413.0,370.3 C1413.0,395.5 1413.0,412.0 1413.0,428.5 C1413.0,445.0 1413.0,461.5 1413.0,485.1 C1413.0,508.7 1413.0,539.3 1413.0,558.2 C1413.0,577.0 1413.0,584.0 1413.0,591.0 C1413.0,598.0 1413.0,605.0 1413.0,617.5 C1413.0,630.0 1413.0,648.0 833.0,684.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M851.0,128.0 C1413.0,164.0 1413.0,182.0 1413.0,197.4 C1413.0,212.8 1413.0,225.7 1413.0,238.5 C1413.0,251.3 1413.0,264.2 1413.0,287.6 C1413.0,311.0 1413.0,345.0 1413.0,370.3 C1413.0,395.5 1413.0,412.0 1413.0,428.5 C1413.0,445.0 1413.0,461.5 1413.0,485.1 C1413.0,508.7 1413.0,539.3 1413.0,558.2 C1413.0,577.0 1413.0,584.0 1413.0,591.0 C1413.0,598.0 1413.0,605.0 1413.0,617.5 C1413.0,630.0 1413.0,648.0 833.0,684.0"/>
 <rect class="fa-lbg" x="1290.0" y="408.0" width="245" height="48" rx="4"/>
 <text class="fa-ev" x="1412.5" y="422.0" text-anchor="middle">tick</text>
 <text class="fa-gd" x="1412.5" y="436.0" text-anchor="middle">[cmd_done &amp;&amp; worker_created &amp;&amp; bui…]</text>
-<text class="fa-ac" x="1412.5" y="450.0" text-anchor="middle">/ hired += to_hire &gt; 0 …</text>
+<text class="fa-ac" x="1412.5" y="450.0" text-anchor="middle">/ wage_notice = house_is_player… …</text>
 </g>
 <g class="fa-edge" data-i="11">
 <path class="fa-line" d="M115.0,545.0 C278.0,570.0 278.0,581.0 278.0,588.2 C278.0,595.3 278.0,598.7 278.0,602.0 C278.0,605.3 278.0,608.7 278.0,619.3 C278.0,630.0 278.0,648.0 755.0,684.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M115.0,545.0 C278.0,570.0 278.0,581.0 278.0,588.2 C278.0,595.3 278.0,598.7 278.0,602.0 C278.0,605.3 278.0,608.7 278.0,619.3 C278.0,630.0 278.0,648.0 755.0,684.0"/>

@@ -119,7 +119,7 @@
       "event": "frame",
       "guard": "!outdoor",
       "doc": "Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out.",
-      "src": "gm_UpdateAmbientAudio.c:289"
+      "src": "gm_UpdateAmbientAudio.c:288"
     },
     {
       "from": "crickets",
@@ -133,7 +133,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player went indoors or the season changed: the cricket voice stops.",
-      "src": "gm_UpdateAmbientAudio.c:82"
+      "src": "gm_UpdateAmbientAudio.c:81"
     },
     {
       "from": "crickets-full",
@@ -148,7 +148,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player went indoors or the season changed: both loops stop.",
-      "src": "gm_UpdateAmbientAudio.c:87"
+      "src": "gm_UpdateAmbientAudio.c:86"
     },
     {
       "from": "crickets",
@@ -162,7 +162,7 @@
         "sb_StopVoice"
       ],
       "doc": "Heavy rain or winter silences the crickets.",
-      "src": "gm_UpdateAmbientAudio.c:132"
+      "src": "gm_UpdateAmbientAudio.c:131"
     },
     {
       "from": "crickets-full",
@@ -177,7 +177,7 @@
         "sb_StopVoice"
       ],
       "doc": "Heavy rain or winter silences both loops.",
-      "src": "gm_UpdateAmbientAudio.c:132"
+      "src": "gm_UpdateAmbientAudio.c:131"
     },
     {
       "from": "silent",
@@ -192,7 +192,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The cricket timer fires in season 1: a variation and the base loop start together.",
-      "src": "gm_UpdateAmbientAudio.c:190"
+      "src": "gm_UpdateAmbientAudio.c:189"
     },
     {
       "from": "silent",
@@ -206,7 +206,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The cricket timer fires: a random variation of Grillen_l starts.",
-      "src": "gm_UpdateAmbientAudio.c:176"
+      "src": "gm_UpdateAmbientAudio.c:175"
     },
     {
       "from": "crickets",
@@ -220,7 +220,7 @@
         "sb_PlayVoice"
       ],
       "doc": "In season 1 the base loop is added on the next timer.",
-      "src": "gm_UpdateAmbientAudio.c:190"
+      "src": "gm_UpdateAmbientAudio.c:189"
     },
     {
       "from": "crickets-full",
@@ -234,7 +234,7 @@
         "sb_StopVoice"
       ],
       "doc": "Outside season 1 the base loop is dropped on the next timer.",
-      "src": "gm_UpdateAmbientAudio.c:210"
+      "src": "gm_UpdateAmbientAudio.c:209"
     },
     {
       "from": "crickets",
@@ -245,7 +245,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Another variation replaces the current one, as long as fewer than three have played on this voice.",
-      "src": "gm_UpdateAmbientAudio.c:168"
+      "src": "gm_UpdateAmbientAudio.c:167"
     },
     {
       "from": "crickets",
@@ -255,7 +255,7 @@
         "sb_SetVoiceVolume"
       ],
       "doc": "Between timers only the volume is adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio.c:149"
+      "src": "gm_UpdateAmbientAudio.c:148"
     },
     {
       "from": "crickets-full",
@@ -272,7 +272,7 @@
       "to": "silent",
       "event": "frame",
       "doc": "The player hears no crickets, and it is not yet time for them to start.",
-      "src": "gm_UpdateAmbientAudio.c:76"
+      "src": "gm_UpdateAmbientAudio.c:75"
     }
   ],
   "notes": [

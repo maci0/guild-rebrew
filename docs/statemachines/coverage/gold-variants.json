@@ -1,0 +1,38 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHeimsuchung.c",
+    "verdict": "part-of",
+    "machine": "action-heimsuchung",
+    "reason": "GOLD edition body of he_RunHeimsuchung, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunSkillDuelEvent.c",
+    "verdict": "part-of",
+    "machine": "he-run-skill-duel-event",
+    "reason": "GOLD edition body of he_RunSkillDuelEvent, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/Unassigned/GOLD.d2_AddDirtyRect.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "GOLD edition body of d2_AddDirtyRect, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_RunChooseHistoryLevelDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-choose-history-level-dialog",
+    "reason": "GOLD edition body of d2_RunChooseHistoryLevelDialog, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_RunPauseOptionsMenu.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-pause-options-menu",
+    "reason": "GOLD edition body of d2_RunPauseOptionsMenu, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_UpdateTrainingRows.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-training-row",
+    "reason": "GOLD edition body of d2_UpdateTrainingRows, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  }
+]

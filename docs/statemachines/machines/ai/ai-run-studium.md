@@ -12,7 +12,7 @@ Executes method 0x3b: a person is sent to study. Message kind 0x5f carries the p
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Run: Studium (university study)](../../svg/ai/ai-run-studium.svg)
 
@@ -33,14 +33,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
-| Study started |  | normal | The study action was sent and the study flag set. |  |
+| Study started |  | normal | The study action was sent and the study flag set, both for the entity with id 0. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | The student goes to university and the fee is part of the order. Action 0x5f (HE_UNI) is sent. | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `ai_RunStudium.c:21` |
+| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes). | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `ai_RunStudium.c:21` |
 | 1 | any state | run |  | Rejected | The orders do not describe a student and a subject. | `ret = 0`<br>returns `0` |  | `ai_RunStudium.c:37` |
 
 ## Events
