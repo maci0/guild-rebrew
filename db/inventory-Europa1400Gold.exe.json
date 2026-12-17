@@ -23804,8 +23804,31 @@
   },
   {
     "va": 5321776,
-    "size": 675,
-    "name": "fcn.00513430"
+    "size": 397,
+    "name": "fcn.00513430",
+    "extent_history": [
+      {
+        "old_size": 675,
+        "new_size": 397,
+        "reason": "GOLD d3_SetupInteriorScene ends with the tail jmp at 0x5135b8 (397 B, its row size); 0x5135c0 is the Gold twin of GOLDTL 0x516de0 d3_UpdateSceneDetailLevel, called from ls_LoadSavegame at GOLD 0x51cedc, push ebx through ret at 0x5136d2 (275 B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T02:41:33.122280+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5322176,
+    "size": 275,
+    "name": "fcn.005135c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 275,
+        "reason": "GOLD d3_SetupInteriorScene ends with the tail jmp at 0x5135b8 (397 B, its row size); 0x5135c0 is the Gold twin of GOLDTL 0x516de0 d3_UpdateSceneDetailLevel, called from ls_LoadSavegame at GOLD 0x51cedc, push ebx through ret at 0x5136d2 (275 B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T02:41:33.122280+00:00"
+      }
+    ]
   },
   {
     "va": 5322464,

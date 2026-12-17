@@ -70,7 +70,7 @@ int ls_LoadHighOfficeTargets(void* stream, int version);
 int ls_LoadRoutePoints(int n);
 void d3_RefreshBuildingPennants(void);
 void d3_ResetWorldSceneState(void);
-int fcn_005135c0(int arg1, int arg2);
+void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 int m_FreeTracked(int ptr);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
@@ -258,7 +258,7 @@ int ls_LoadSavegame(char* savegamePath)
 	d3_RefreshBuildingPennants();
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
-	fcn_005135c0((int) g_633738, 1);
+	d3_UpdateSceneDetailLevel(g_633738, 1);
 	strcpy(g_75e640, g_76f9bc);
 	return 1;
 }
