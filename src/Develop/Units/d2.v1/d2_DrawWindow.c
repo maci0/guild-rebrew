@@ -4,6 +4,7 @@
 #define DRAW_WINDOW_AT(i) ((char*) &((GOLD_GUI_WINDOW*) d2_Windows)[i])
 #define DRAW_WINDOW_COUNT(p) (((GOLD_GUI_WINDOW*) (p))->count)
 #define DRAW_WINDOW_ACTIVE 0x280
+#define DRAW_WINDOW_HOLD 0x270
 #define DRAW_WINDOW_CHILDREN 0x18
 #define DRAW_WINDOW_FLAGS(p) (((GOLD_GUI_WINDOW*) (p))->window_flags)
 #define DRAW_CONTROL_STRIDE 0x2ec
@@ -13,6 +14,7 @@
 #define DRAW_WINDOW_AT(i) ((char*) &d2_Windows[i])
 #define DRAW_WINDOW_COUNT(p) (*(int*) ((p) + 0x2c))
 #define DRAW_WINDOW_ACTIVE 0x290
+#define DRAW_WINDOW_HOLD 0x280
 #define DRAW_WINDOW_CHILDREN 0x28
 #define DRAW_WINDOW_FLAGS(p) (*(unsigned int*) ((p) + 0x14))
 #define DRAW_CONTROL_STRIDE 0x2f4
@@ -338,8 +340,8 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 			}
 		}
 	}
-	if (*(int*) (b + 0x280)) {
-		*(int*) (b + 0x280) = *(int*) (b + 0x280) - 1;
+	if (*(int*) (b + DRAW_WINDOW_HOLD)) {
+		*(int*) (b + DRAW_WINDOW_HOLD) = *(int*) (b + DRAW_WINDOW_HOLD) - 1;
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 }
