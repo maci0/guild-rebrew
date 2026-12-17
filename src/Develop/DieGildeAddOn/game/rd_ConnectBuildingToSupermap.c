@@ -54,7 +54,6 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	int n;
 	int d;
 
-	step = 0.0f;
 	rd_SupermapScenePtr = rd_SupermapSceneSource;
 	if (rd_SupermapSceneSource == 0) {
 		return 0;

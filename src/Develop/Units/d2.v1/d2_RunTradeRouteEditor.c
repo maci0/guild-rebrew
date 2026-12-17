@@ -131,7 +131,7 @@ int d2_RunTradeRouteEditor(char* obj)
 			}
 		}
 		d2_UpdateCityScrollMap(town);
-		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1 && 0 < *(int*) (town + 0x27a4)) {
+		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1 && *(int*) (town + 0x27a4) > 0) {
 			i = 0;
 			n = *(int*) (town + 0x27a4);
 			slot = (int*) (town + 0xdc);
@@ -141,7 +141,7 @@ int d2_RunTradeRouteEditor(char* obj)
 					for (j = 0; j < 8; j++) {
 						v = *(int*) (0x10058a4 + j * 8);
 						if (v != 0 && (v = *(int*) (v + 4)) != -1 &&
-							(int) d2_SelectedRoutePointObj == gm_SearchTable67(v)) {
+							gm_SearchTable67(v) == (int) d2_SelectedRoutePointObj) {
 							d2_SelectRadioGroup(d2_RouteRadioGroupId, j);
 							d2_SelectedRoutePointObj = 0;
 						}
@@ -152,7 +152,7 @@ int d2_RunTradeRouteEditor(char* obj)
 				slot += 6;
 			}
 		}
-		if (0 != d2_SelectedRoutePointObj) {
+		if (d2_SelectedRoutePointObj != 0) {
 			d2_SetElementEnabled(form1, 1);
 			d2_SetElementEnabled(form0, 0);
 		}
