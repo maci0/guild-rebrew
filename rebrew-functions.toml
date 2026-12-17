@@ -696457,27 +696457,34 @@ file = "src/Develop/DieGildeAddOn/game/he_RunTransport.c"
 symbol = "_he_RunTransport"
 name = "he_RunTransport"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:08:11+00:00"
+status = "NEAR_MATCHING"
+blocker = "1742/1972, size exact: q and condition_chance_percent take swapped stack slots (q shares 0x10 with town_index natively; declaration order and block scoping do not move it), and case -2 places the success block after the q check instead of after the transit check"
+similarity = 93.354943
+blocker_delta = 230
 
 ["GOLDTL.0x0055ea30".verification]
-source_hash = "48de555db49b4694560ab60116912bf86ba92408d7290a5f587a53773844ee45"
+source_hash = "98b5cddf0be62bb2db060dec470cbb59e31ea4cd22fb740279087aba70e4b25e"
 reference_hash = "87243896f475cad54f936a721698321c82ca7d535c1a32809ede51832ad46333"
 reference_size = "1972"
-headers_hash = "1c6853035bb47eb5c26dde2ab3ba107f04caaaaf523aad31742cad45b966452a"
-compiler_hash = "92446fa5a7edfb0046a864dba70193f19c7917f7c4c64e30feb1c14855cc447b"
+headers_hash = "82647328b8c31c42348ce66547b8b1f4bcb0a2dd486c06e8e2034af8226392f7"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x55ea30"
 context_hash = ""
-defines = "[]"
-input_hash = "b764083ed74b34f2df856127b27b6ca617d648c3c542731fb8d7ea0681b0d2fd"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:20:00+00:00"
+defines = "(none)"
+input_hash = "8f1d98c597b78a8d84c191f820027efe85fdb93dff0dd1176ad2f786ed1b56a4"
+aligned_pairs = 576
+target_instructions = 615
+candidate_instructions = 619
+hunks = 25
+similarity = 93.354943
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T08:09:13+00:00"
 
 [["GOLDTL.0x0055ea30".status_history]]
 old_status = "STUB"
@@ -696496,6 +696503,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c"
 symbol = "_he_RunSchutzgeld"
 name = "he_RunSchutzgeld"
 kind = "FUNCTION"
+
+[["GOLDTL.0x0055ea30".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T08:07:56.708720+00:00"
+updated_by = "test"
 updated_by = "blocker"
 updated_at = "2026-12-08T15:11:23+00:00"
 status = "NEAR_MATCHING"
@@ -1110727,7 +1110740,7 @@ status = "SIZE_MISMATCH"
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 size = 1972
-similarity = 89.951377
+similarity = 92.071197
 
 [["GOLDDETL.0x00544c40".status_history]]
 old_status = "MISSING_SIZE"
@@ -1110736,26 +1110749,26 @@ changed_at = "2026-12-01T06:57:21.188416+00:00"
 updated_by = "test"
 
 ["GOLDDETL.0x00544c40".verification]
-source_hash = "801279b7bb921dd1eb4942a6b87d2c9e4f72bc17180580a2eb345aa9e8f6b6b3"
+source_hash = "98b5cddf0be62bb2db060dec470cbb59e31ea4cd22fb740279087aba70e4b25e"
 reference_hash = "eeb0791c6c1293a97e0069dda2f1887e40c38ccd1bf0c27b353a02e8cde597fa"
 reference_size = "1972"
-headers_hash = "e9dbe587d563fc2f0bea0e669696a76ab86d40c5e0ca6638717e87f2b1d3ab84"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "82647328b8c31c42348ce66547b8b1f4bcb0a2dd486c06e8e2034af8226392f7"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x544c40"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d4ab6c92a7e0408264783d7c550a462bb73d952497696cc9bc02072262957653"
-aligned_pairs = 555
+input_hash = "697bf55a64b6ce553d354a79f6d1a3b7a16b936070ed281a8ceee23bae1a16d9"
+aligned_pairs = 569
 target_instructions = 619
-candidate_instructions = 615
-hunks = 39
-similarity = 89.951377
-writer = "verify"
+candidate_instructions = 617
+hunks = 25
+similarity = 92.071197
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:31+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:09:21+00:00"
 
 ["SERVERDE.0x10011bd0"]
 size = 870
