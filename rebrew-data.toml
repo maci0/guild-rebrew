@@ -136596,3 +136596,27 @@ section = ".data"
 kind = "STRING"
 updated_by = "data"
 updated_at = "2026-12-17T18:48:41+00:00"
+
+["GOLDTL.0x0100eb60"]
+type = "int"
+name = "d2_RleSpriteRowSkip"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T23:57:58+00:00"
+
+["GOLDTL.0x0100eb68"]
+type = "int"
+name = "d2_RleSpriteRows"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T23:57:58+00:00"
+
+["GOLDTL.0x0100f1b0"]
+type = "unsigned int"
+name = "shp_HalfPixelMask32"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T23:57:58+00:00"

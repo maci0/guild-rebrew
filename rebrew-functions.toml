@@ -658802,10 +658802,10 @@ file = "src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c"
 symbol = "_gfx_UnpackPixelRgb"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T23:54:37+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T23:59:02+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "hand-written inline __asm blocks (docs/handwritten-asm.md): pushaw/popaw and 16-bit channel math"
 similarity = 100.0
 
 ["GOLDTL.0x0041bb70".verification]
@@ -673607,33 +673607,33 @@ file = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
 symbol = "_d2_BlitRleSprite"
 name = "d2_BlitRleSprite"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T19:52:34+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 18.666666
+updated_by = "blocker"
+updated_at = "2026-12-17T23:58:55+00:00"
+status = "RELOC"
+blocker = "hand-written inline __asm body (docs/handwritten-asm.md): hand register saves inside the compiler frame, ebp as a register, three unreachable blend loops"
+similarity = 100.0
 
 ["GOLDTL.0x0047a320".verification]
-source_hash = "0646ebd84f105a8f5f360e3ab632068767190909f377edb52972e7bf275a201e"
+source_hash = "a3e64b7c7de982b044146a13044bf159c0447d8420baeeab726085044a21fe44"
 reference_hash = "20f2d98eb4ea733f298e2caa496824f206edfae9ff07744e561c2a67916e7d30"
 reference_size = "586"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
+compiler_hash = "f74fdbd5c69f7ea43a128c498ac5666a4901a9ec9641c1f7537abf9a3a740502"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47a320"
 context_hash = ""
 defines = "(none)"
-input_hash = "46b21bc289c44b71bec9d1cf7b356472c2df7aede0e0481ecf2bbbc6648beb9c"
-aligned_pairs = 28
+input_hash = "c509c685f44868b42b32b686b08f996b909df8020ac7a618126405c0bfabe1d5"
+aligned_pairs = 207
 target_instructions = 207
-candidate_instructions = 93
-hunks = 23
-similarity = 18.666666
-status = "SIZE_MISMATCH"
+candidate_instructions = 207
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T20:19:26+00:00"
+measured_at = "2026-12-17T23:58:21+00:00"
 
 [["GOLDTL.0x0047a320".status_history]]
 old_status = "STUB"
@@ -673651,6 +673651,12 @@ updated_by = "test"
 old_status = "EXACT"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:52:34.322066+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0047a320".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T23:58:21.662115+00:00"
 updated_by = "test"
 ["GOLDTL.0x00468e40"]
 size = 590
