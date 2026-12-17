@@ -415,7 +415,7 @@ int cut_RunProzess(int event)
 			io_AppendText((char*) (0x14d9));
 			cut_WaitTicks(1);
 			io_AppendText((char*) (0x6811b0));
-			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-3.esc", (int) "1");
+			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-3.esc", (int) "");
 			msg.pad[6] = 1;
 		}
 		else {
