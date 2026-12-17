@@ -104,7 +104,7 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 		memcpy(tmp, slotPtr, 0x2c);
 		val = gm_GetEntityHealthRatio(s) * 100.0;
 		status = val;
-		if (status >= 0x14 || gm_RandomMod(0x64) <= 0x1e) {
+		if (status < 0x14 && gm_RandomMod(0x64) > 0x1e) {
 			int scene;
 			int map_x;
 			float height;
