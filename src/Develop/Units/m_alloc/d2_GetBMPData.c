@@ -19,7 +19,7 @@ unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char f
 	int halfHeight;
 	int lastRow;
 
-	bitmapFile = _wfopen(bitmapPath, (const wchar_t*) str_rb);
+	bitmapFile = fopen((const char*) bitmapPath, str_rb);
 	if (bitmapFile) {
 		fseek(bitmapFile, 0xe, 0);
 		fread(&bitmapHeader, 1, 0x28, bitmapFile);
