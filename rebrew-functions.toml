@@ -859735,37 +859735,37 @@ new_status = "RELOC"
 changed_at = "2026-12-03T00:43:33.726731+00:00"
 updated_by = "test"
 ["GOLD.0x005970d0"]
-size = 1296
-updated_by = "verify"
-updated_at = "2026-12-03T13:05:06+00:00"
+size = 897
+updated_by = "test"
+updated_at = "2026-12-17T18:39:21+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunMeisterpruefungDialog.c"
 name = "d2_RunMeisterpruefungDialog"
 symbol = "_d2_RunMeisterpruefungDialog"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 77.488514
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x005970d0".verification]
-source_hash = "984e9734ae10d9a558c31f21ebb4244b6758d7ff75d74bfddde45ed7172421f2"
-reference_hash = "25ec8f380f159bd01781d280dd58207c346eb5eeeefa82290ce3633acdb10378"
-reference_size = "1296"
-headers_hash = "dfa46aef8a345a2c0576c78c32e1c8815e8402a4b4608f25037a938032d9e66c"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+source_hash = "ecc7e8a460360e93747d7eee8bef4dc98bfd1c6d18b1d3af6a6c026f9a74aadf"
+reference_hash = "2a29ee96ed6a9a1dc5e7d916a344b4739c19d6a0ddd1459460227f7f631bc136"
+reference_size = "897"
+headers_hash = "47104577a43df820cebc84e7a9fece525abcdbfb2768d73c2c21163ec42fbee9"
+compiler_hash = "5cb1c4203156244ec4c5e15735c94a4d50d604b1145d1afd71a91ace8a888da0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5970d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e82fc9c4eb282b1ca92591cb858f0853ec67b5dc0cae149a0f025579990c8385"
-aligned_pairs = 253
-target_instructions = 393
+input_hash = "e3324f4795975d3870994a8beabadffbbb598e7227c313e96c5055a23bd0da09"
+aligned_pairs = 260
+target_instructions = 260
 candidate_instructions = 260
-hunks = 7
-similarity = 77.488514
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:32+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T18:39:21+00:00"
 
 [["GOLD.0x005970d0".binding_history]]
 action = "retire"
@@ -859832,6 +859832,12 @@ file = "src/Develop/Units/d2.v1/d2_RunMeisterpruefungDialog.c"
 name = "d2_RunMeisterpruefungDialog"
 symbol = "_d2_RunMeisterpruefungDialog"
 kind = "FUNCTION"
+
+[["GOLD.0x005970d0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T18:39:21.480775+00:00"
+updated_by = "test"
 ["GOLD.0x0057fb50"]
 size = 1304
 updated_by = "test"
@@ -871569,37 +871575,36 @@ changed_at = "2026-12-13T04:22:26.605324+00:00"
 updated_by = "verify"
 ["GOLD.0x0053cf50"]
 size = 1849
-updated_by = "rehome"
-updated_at = "2026-12-01T07:13:30+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T18:44:37+00:00"
 file = "src/Develop/DieGildeAddOn/game/WinMain.c"
 name = "WinMain"
 symbol = "_WinMain@16"
 kind = "FUNCTION"
-status = "STUB"
-blocker = "WinMain is a five-byte return-zero stdcall stub; the 1849-byte native body initializes the game and remains unreconstructed."
-similarity = 0.784313
+status = "SIZE_MISMATCH"
+similarity = 89.62818
 
 ["GOLD.0x0053cf50".verification]
-source_hash = "0e65217db54783226f3f589d6d8dc83566c3c3026ae800aa78d321f89021ae66"
+source_hash = "f3554e0705b5ea37772da4cc2ffabde251bd11be7319a39af1405577be01e1ae"
 reference_hash = "60ae3b0969f17eeed42341b77fb815be7299810600292cf4b16216895fd6b64c"
 reference_size = "1849"
-headers_hash = "5d0d70e5fc746846f9f30013853e52b0bdeacbc8f5cf0200129f3f399a153e6d"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "5b29c7810bf60ba388ad0d3313d2c7458ad2a41edaaf22898fa12bcb763c2f7b"
+compiler_hash = "5cb1c4203156244ec4c5e15735c94a4d50d604b1145d1afd71a91ace8a888da0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x53cf50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "8c3ab56ce41d26296b6941dd584bb73807b358fd40642e9f62a981c79ed8aade"
-aligned_pairs = 2
+input_hash = "6ea13e2c3c341cee2ea13e180010e2ee3eefd2ad0acbaa23fef753d21740ae3a"
+aligned_pairs = 458
 target_instructions = 508
-candidate_instructions = 2
-hunks = 2
-similarity = 0.784313
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:56:31+00:00"
+candidate_instructions = 514
+hunks = 43
+similarity = 89.62818
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T18:44:37+00:00"
 
 [["GOLD.0x0053cf50".binding_history]]
 action = "retire"
@@ -871666,6 +871671,12 @@ file = "src/Develop/DieGildeAddOn/game/GOLD.main.c"
 name = "WinMain"
 symbol = "_WinMain@16"
 kind = "FUNCTION"
+
+[["GOLD.0x0053cf50".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T18:44:37.096879+00:00"
+updated_by = "test"
 ["GOLD.0x005e1210"]
 size = 1857
 updated_by = "rehome"

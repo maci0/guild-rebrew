@@ -30611,7 +30611,7 @@
   },
   {
     "va": 5861584,
-    "size": 912,
+    "size": 897,
     "name": "fcn.005970d0",
     "extent_history": [
       {
@@ -30620,6 +30620,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.353064+00:00"
+      },
+      {
+        "old_size": 912,
+        "new_size": 897,
+        "reason": "Gold d2_RunMeisterpruefungDialog ends with ret at +897; 15 nop fill bytes follow, then GOLD 0x00597460 (sub esp,0xd0), a separately bound function. All 897 compiled bytes match the native head.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:39:14.660473+00:00"
       }
     ]
   },
