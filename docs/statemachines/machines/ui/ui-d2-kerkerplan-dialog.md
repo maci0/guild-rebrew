@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunKerkerplanDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005aceb0` | [`d2_RunKerkerplanDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunKerkerplanDialog.c) |
+| `d2_RunKerkerplanDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005aceb0` | [`d2_RunKerkerplanDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunKerkerplanDialog.c) |
 
 ## Notes
 

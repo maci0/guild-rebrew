@@ -15,7 +15,7 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 - Build and compare the [English server.dll](docs/build.md#build-the-server) or [German v2.06 server.dll](docs/build.md#build-the-german-server) with your own copy of the game.
 - [Build the client comparison scaffolds](stubs/README.md).
 - [Choose a reconstruction task](docs/TODO.md) and read the [project rules](AGENTS.md).
-- Explore the game logic in the [state machine atlas](https://maci0.github.io/guild-rebrew/), with a simulator for every machine, or read its [Markdown edition](docs/statemachines/README.md).
+- Explore the game logic in the [state machine atlas](https://maci0.github.io/guild-rebrew/). [How to use and update it](#state-machine-index).
 - [Find contributor guides, research and release notes](docs/README.md).
 
 ## Reconstruction status
@@ -94,6 +94,38 @@ attribution and native evidence before editing C. GoldTL is the default target.
 Pass `--target <name>` to work on another target listed above.
 [Reconstruction workflow](docs/workflow-traps.md)
 
+## State machine index
+
+The [state machine atlas](https://maci0.github.io/guild-rebrew/) documents the
+game logic as state diagrams you can run. To find a machine:
+
+- **By topic:** open [All systems of the game](https://maci0.github.io/guild-rebrew/#/m/game-systems) and follow the sub-machines, or press `/` to search machines, functions and states.
+- **By C function:** use the [function index](docs/statemachines/functions.md), which links each cited function to its machines.
+- **In the repository:** start at the [Markdown edition](docs/statemachines/README.md). Terms are in the [glossary](docs/statemachines/GLOSSARY.md).
+
+On a machine page, set inputs and fire events under Simulate. Copy link shares
+the current state. Check the notes before relying on a machine: the
+[coverage](docs/statemachines/coverage.md) percentage counts ruled candidates,
+not verified steps. [Open questions](docs/statemachines/open-questions.md) lists
+unverified parts and places where the C source differs from the native code.
+
+When a source change alters game logic, update the machine in
+`docs/statemachines/data/` and, for a new candidate file, its ruling in
+`docs/statemachines/coverage/` ([authoring guide](docs/statemachines/AUTHORING.md)).
+Then, with [Bun](https://bun.sh/) installed:
+
+```sh
+cd tools/fsm-atlas
+bun install --frozen-lockfile
+bun run check    # validate definitions and list unruled candidates
+bun run build    # regenerate Markdown, SVGs, coverage and dist/
+python3 -m http.server -d dist    # preview the site
+```
+
+Commit the changed definitions with the regenerated files. A push to `main`
+publishes the site. The workflow fails, and the live site stays unchanged, while
+a definition is invalid or a candidate has no ruling.
+
 <a id="project-map"></a>
 
 ## Project layout
@@ -106,6 +138,7 @@ Pass `--target <name>` to work on another target listed above.
 | `db/inventory-*.json` | Native function inventories |
 | `layout/` | Link order and layout inputs |
 | `rebrew-*.toml` | Project configuration and managed metadata |
+| [tools/fsm-atlas/](docs/statemachines/README.md) | State machine atlas generator and site |
 | [docs/](docs/README.md) | Guides, measurements and research |
 
 <a id="optional-coverage-dashboard"></a>

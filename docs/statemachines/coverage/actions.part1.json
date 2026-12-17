@@ -948,5 +948,10 @@
     "verdict": "part-of",
     "machine": "action-event-gfx-marker",
     "reason": "Removes orphaned markers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x4dNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function at GOLDTL 0x00575700. he_RegisterCoreActionHandlers registers it as the run handler of action 0x4d; it reads and writes nothing."
   }
 ]

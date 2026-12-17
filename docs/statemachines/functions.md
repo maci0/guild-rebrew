@@ -1014,7 +1014,7 @@ Game functions cited as the source of a machine.
 | `d2_RunKanoneUI` | [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) | source | RELOC |
 | `d2_RunKerkermeisterBribeDialog` | [Kerkermeister bribe dialog](machines/ui/ui-d2-kerkermeister-bribe-dialog.md) | source | RELOC |
 | `d2_RunKerkermeisterMenu` | [Kerkermeister menu loop](machines/ui/ui-d2-kerkermeister-menu.md) | source | RELOC |
-| `d2_RunKerkerplanDialog` | [Kerkerplan dialog](machines/ui/ui-d2-kerkerplan-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunKerkerplanDialog` | [Kerkerplan dialog](machines/ui/ui-d2-kerkerplan-dialog.md) | native | SIZE_MISMATCH |
 | `d2_RunKerkerplanHotspot` | [Crafts overview](machines/crafts/crafts-overview.md) | source | RELOC |
 | `d2_RunKerkerplanHotspot` | [Kerkerplan (dungeon plan) hotspot loop](machines/crafts/kerkerplan-hotspot-loop.md) | source | RELOC |
 | `d2_RunKerkerZelleMenu` | [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) | source | RELOC |

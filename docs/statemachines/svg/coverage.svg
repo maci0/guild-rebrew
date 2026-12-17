@@ -5,21 +5,21 @@
 <text class="t" x="32" y="66">1355 machines, 7564 states, 15726 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
-<rect x="32.0" y="92" width="474.5" height="10" fill="#e3b44b"/>
-<rect x="506.5" y="92" width="206.2" height="10" fill="#9a7a33"/>
-<rect x="712.7" y="92" width="81.5" height="10" fill="#4f7fd6"/>
-<rect x="794.2" y="92" width="43.2" height="10" fill="#3fbf68"/>
-<rect x="837.4" y="92" width="67.9" height="10" fill="#2f3b6e"/>
+<rect x="32.0" y="92" width="474.3" height="10" fill="#e3b44b"/>
+<rect x="506.3" y="92" width="206.1" height="10" fill="#9a7a33"/>
+<rect x="712.4" y="92" width="81.5" height="10" fill="#4f7fd6"/>
+<rect x="793.9" y="92" width="43.2" height="10" fill="#3fbf68"/>
+<rect x="837.0" y="92" width="68.3" height="10" fill="#2f3b6e"/>
 <rect x="905.3" y="92" width="42.7" height="10" fill="#5b6485"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 1077</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 468</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 185</text>
 <rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 98</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 154</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 155</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 97</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
-<text class="n" x="948" y="159" text-anchor="end">302/302</text>
+<text class="n" x="948" y="159" text-anchor="end">303/303</text>
 <rect x="150" y="150" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c</title></rect>
 <rect x="161" y="150" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/he_BroadcastLeaderboard.c</title></rect>
 <rect x="172" y="150" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c</title></rect>
@@ -312,16 +312,17 @@
 <rect x="755" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_NotifyFriedhofEvent08.c</title></rect>
 <rect x="766" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_NotifyFriedhofEvent0x414f.c</title></rect>
 <rect x="777" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_NotifyStorageTransfer.c</title></rect>
-<rect x="788" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunDailyActionMaintenance.c</title></rect>
-<rect x="799" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunDummyEvent.c</title></rect>
-<rect x="810" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunFreeAction.c</title></rect>
-<rect x="821" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunFreieArbeit.c</title></rect>
-<rect x="832" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunGebaeudeBauen.c</title></rect>
-<rect x="843" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunNone.c</title></rect>
-<rect x="854" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartCourtAction.c</title></rect>
-<rect x="865" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartFreeAction.c</title></rect>
-<rect x="876" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartGebaeudeBauen.c</title></rect>
-<rect x="887" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_TriggerAction0x67.c</title></rect>
+<rect x="788" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunAction0x4dNoop.c</title></rect>
+<rect x="799" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunDailyActionMaintenance.c</title></rect>
+<rect x="810" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunDummyEvent.c</title></rect>
+<rect x="821" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunFreeAction.c</title></rect>
+<rect x="832" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunFreieArbeit.c</title></rect>
+<rect x="843" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunGebaeudeBauen.c</title></rect>
+<rect x="854" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_RunNone.c</title></rect>
+<rect x="865" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartCourtAction.c</title></rect>
+<rect x="876" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartFreeAction.c</title></rect>
+<rect x="887" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_StartGebaeudeBauen.c</title></rect>
+<rect x="898" y="183" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/he_TriggerAction0x67.c</title></rect>
 <text class="s" x="32" y="215">ai</text>
 <text class="n" x="948" y="215" text-anchor="end">173/173</text>
 <rect x="150" y="206" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c</title></rect>
@@ -2139,5 +2140,5 @@
 <rect x="678" y="830" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/d2.v1/d2_UpdateViewportCenter.c</title></rect>
 <rect x="689" y="830" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c</title></rect>
 <rect x="700" y="830" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c</title></rect>
-<text class="k" x="32" y="885">2079 of 2079 candidates ruled on · 5180 source files scanned</text>
+<text class="k" x="32" y="885">2080 of 2080 candidates ruled on · 5181 source files scanned</text>
 </svg>

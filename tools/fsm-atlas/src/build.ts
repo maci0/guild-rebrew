@@ -70,6 +70,7 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
     `${machines.length} machines, ${report.ruled}/${report.candidates} candidates ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
   );
   if (cmd === "check") {
+    for (const f of report.files) if (f.verdict === "unruled") console.error(`unruled: ${f.file}`);
     const failed = errors.length > 0 || report.ruled !== report.candidates;
     process.exit(failed ? 1 : 0);
   }

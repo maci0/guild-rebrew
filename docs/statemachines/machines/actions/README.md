@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-193 machines, 952 states, 2171 transitions. 302 of 302 candidates ruled on.
+193 machines, 952 states, 2171 transitions. 303 of 303 candidates ruled on.
 
 ## Hierarchy
 
