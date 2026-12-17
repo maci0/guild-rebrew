@@ -537,7 +537,6 @@ extern int d2_RenderSurfaceWidth;
 extern void* d2_RenderToSurface;
 void d2_ReorderControlStack(int slot);
 void d2_ResetBookmarkSlots(void);
-void d2_ResetDirtyRectOwner(char* p);
 int d2_ResetDisplaySurface(void);
 void d2_ResetElementTriple(char* obj);
 void d2_ResetFormBackground(int form_idx);
