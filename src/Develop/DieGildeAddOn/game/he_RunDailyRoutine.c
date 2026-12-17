@@ -95,8 +95,7 @@ void he_RunDailyRoutine(char* action)
 			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
 				(*(unsigned int*) (p + 0x74) & 0x1000) == 0 && he_GetEntityReturnTarget(p - 0x154, &out1, &out2) != 0) {
 				if (out1 != *(int*) (*(int*) (p + 0x30) + 0x2c)) {
-					home_building_or_move_count = *(int*) (p + 0x18);
-					if (gm_CheckEntityType((char*) home_building_or_move_count) != 0 ||
+					if (gm_CheckEntityType(*(char**) (p + 0x18)) != 0 ||
 						*(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
 						cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
 						cm_RequestChrMoveToUniverse(*(int*) (p - 0x150), out1, out2, "dummy_EINGANG");
