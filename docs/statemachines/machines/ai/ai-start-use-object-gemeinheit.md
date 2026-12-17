@@ -83,7 +83,7 @@ stateDiagram-v2
 | 14 | Which victim does the object need? | automatic |  | Rejected (returns 0) | No suitable victim exists, so the mean turn is dropped for this turn. | returns `0` |  | `0x0049b1f0` |
 | 15 | How is the object used? | automatic | `idx <= 1` | Selected (returns 0x21 or sub-method id) | The character will play the mean trick on its victim with its own object. out1 = {type 1, object entity id, 1, f 0.05}, out2 = {victim record, d 0x21}. | `request_code = 0`<br>`ret = 0x21`<br>returns `0x21` |  | `0x0049b1f0` |
 | 16 | How is the object used? | automatic |  | Delegate to sub-method | The use is offered to the method table so that a helper method can deliver the object. | `request_code = 4` |  | `0x0049b1f0` |
-| 17 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x21 or sub-method id) | A method takes the request and its id is returned in place of 0x21. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x0049b1f0` |
+| 17 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x21 or sub-method id) | A method takes the request and its id is returned. On the use path it replaces the 0x21 stored there; the buy path sets no such value. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x0049b1f0` |
 | 18 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` |  | `0x0049b1f0` |
 
 ## Events

@@ -204,7 +204,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage"
       ],
-      "doc": "Interest = principal * rate * 0.01. If the borrower has less, gm_CollectPaymentOrLiquidate takes it (text 0x18e8, message 0x5ff to a player lender); otherwise cm_RequestTransferCurrencyNoKill moves it.",
+      "doc": "Interest = principal * rate * 0.01. If the borrower has less, gm_CollectPaymentOrLiquidate takes it and, when the lender building's owner is a human player (state 6 or 7), the borrower (+0xb0) receives text 0x18e8 as message 0x5ff; otherwise cm_RequestTransferCurrencyNoKill moves it.",
       "src": "he_RunKredit.c:95"
     },
     {

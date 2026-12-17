@@ -2,20 +2,20 @@
 <style>.t{font:600 24px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#f3ead2}.k{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}.big{font:600 44px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}.s{font:500 12px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:#f3ead2}.n{font:400 11px ui-monospace,Menlo,Consolas,monospace;fill:#98a2c6}</style>
 <rect width="980" height="1403" rx="10" fill="#0a1130"/>
 <text class="k" x="32" y="34">Coverage map · one cell per source file or native function</text>
-<text class="t" x="32" y="66">1430 machines, 7840 states, 16466 transitions</text>
+<text class="t" x="32" y="66">1430 machines, 7840 states, 16476 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
 <rect x="32.0" y="92" width="204.5" height="10" fill="#e3b44b"/>
 <rect x="236.5" y="92" width="425.0" height="10" fill="#9a7a33"/>
 <rect x="661.5" y="92" width="35.0" height="10" fill="#4f7fd6"/>
-<rect x="696.5" y="92" width="28.2" height="10" fill="#3fbf68"/>
-<rect x="724.7" y="92" width="207.3" height="10" fill="#2f3b6e"/>
+<rect x="696.5" y="92" width="28.1" height="10" fill="#3fbf68"/>
+<rect x="724.5" y="92" width="207.5" height="10" fill="#2f3b6e"/>
 <rect x="932.0" y="92" width="16.0" height="10" fill="#5b6485"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 1239</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 2575</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 212</text>
-<rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 171</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1256</text>
+<rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 170</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1257</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 97</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
@@ -5274,47 +5274,47 @@
 <rect x="678" y="1259" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/d2_LoadObj.c</title></rect>
 <rect x="689" y="1259" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c</title></rect>
 <rect x="700" y="1259" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/d2_ReleaseSurfaceGroup.c</title></rect>
-<rect x="711" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Unassigned/d2_RunIntroCutsceneGate.c</title></rect>
-<rect x="722" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/GOLD.d2_CollectPromotionPeers.c</title></rect>
-<rect x="733" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c</title></rect>
-<rect x="744" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_BlitShape.c</title></rect>
-<rect x="755" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c</title></rect>
-<rect x="766" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectAction2cCandidates.c</title></rect>
-<rect x="777" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectAction6fCandidates.c</title></rect>
-<rect x="788" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectDuelOrPruegelCandidates.c</title></rect>
-<rect x="799" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectHighFavorEntities.c</title></rect>
-<rect x="810" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectHostilePersonList.c</title></rect>
-<rect x="821" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectOfficePeers.c</title></rect>
-<rect x="832" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c</title></rect>
-<rect x="843" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c</title></rect>
-<rect x="854" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawCameraScrollArrows.c</title></rect>
-<rect x="865" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawGrayscaleShapeFrame.c</title></rect>
-<rect x="876" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawOrMeasureSpriteFrame.c</title></rect>
-<rect x="887" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawPersonCardGrid.c</title></rect>
-<rect x="898" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawResource.c</title></rect>
-<rect x="909" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c</title></rect>
-<rect x="920" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_FindResourceByName.c</title></rect>
-<rect x="931" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetBankEntry.c</title></rect>
-<rect x="942" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetBardPoemTextId.c</title></rect>
-<rect x="953" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetHudThemeResourceId.c</title></rect>
-<rect x="964" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetResourceBankEntry.c</title></rect>
-<rect x="975" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetResourceKind.c</title></rect>
-<rect x="986" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetShapeListEntry.c</title></rect>
-<rect x="997" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetValueStep.c</title></rect>
-<rect x="150" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_HandleBookPageButton.c</title></rect>
-<rect x="161" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c</title></rect>
-<rect x="172" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c</title></rect>
-<rect x="183" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_OpenMessageBox.c</title></rect>
-<rect x="194" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c</title></rect>
-<rect x="205" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c</title></rect>
-<rect x="216" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_UpdateMouseCursorOffset.c</title></rect>
-<rect x="227" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_BlitSurfaceClipped.c</title></rect>
-<rect x="238" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_ClearSurfaceClippedRect.c</title></rect>
-<rect x="249" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_GetSceneResourceByFixedId.c</title></rect>
-<rect x="260" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_NoOp.c</title></rect>
-<rect x="271" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_PopulateSubformListA.c</title></rect>
-<rect x="282" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_PopulateSubformListB.c</title></rect>
-<rect x="293" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_RunAmtChamberMenuEntry.c</title></rect>
+<rect x="711" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/GOLD.d2_CollectPromotionPeers.c</title></rect>
+<rect x="722" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c</title></rect>
+<rect x="733" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_BlitShape.c</title></rect>
+<rect x="744" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c</title></rect>
+<rect x="755" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectAction2cCandidates.c</title></rect>
+<rect x="766" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectAction6fCandidates.c</title></rect>
+<rect x="777" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectDuelOrPruegelCandidates.c</title></rect>
+<rect x="788" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectHighFavorEntities.c</title></rect>
+<rect x="799" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectHostilePersonList.c</title></rect>
+<rect x="810" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectOfficePeers.c</title></rect>
+<rect x="821" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c</title></rect>
+<rect x="832" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c</title></rect>
+<rect x="843" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawCameraScrollArrows.c</title></rect>
+<rect x="854" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawGrayscaleShapeFrame.c</title></rect>
+<rect x="865" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawOrMeasureSpriteFrame.c</title></rect>
+<rect x="876" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawPersonCardGrid.c</title></rect>
+<rect x="887" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawResource.c</title></rect>
+<rect x="898" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c</title></rect>
+<rect x="909" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_FindResourceByName.c</title></rect>
+<rect x="920" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetBankEntry.c</title></rect>
+<rect x="931" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetBardPoemTextId.c</title></rect>
+<rect x="942" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetHudThemeResourceId.c</title></rect>
+<rect x="953" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetResourceBankEntry.c</title></rect>
+<rect x="964" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetResourceKind.c</title></rect>
+<rect x="975" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetShapeListEntry.c</title></rect>
+<rect x="986" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_GetValueStep.c</title></rect>
+<rect x="997" y="1259" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_HandleBookPageButton.c</title></rect>
+<rect x="150" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c</title></rect>
+<rect x="161" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_IsTutorialStepAllowed.c</title></rect>
+<rect x="172" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_OpenMessageBox.c</title></rect>
+<rect x="183" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c</title></rect>
+<rect x="194" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c</title></rect>
+<rect x="205" y="1270" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/Units/d2.v1/d2_UpdateMouseCursorOffset.c</title></rect>
+<rect x="216" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_BlitSurfaceClipped.c</title></rect>
+<rect x="227" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_ClearSurfaceClippedRect.c</title></rect>
+<rect x="238" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_GetSceneResourceByFixedId.c</title></rect>
+<rect x="249" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_NoOp.c</title></rect>
+<rect x="260" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_PopulateSubformListA.c</title></rect>
+<rect x="271" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_PopulateSubformListB.c</title></rect>
+<rect x="282" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_RunAmtChamberMenuEntry.c</title></rect>
+<rect x="293" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_RunIntroCutsceneGate.c</title></rect>
 <rect x="304" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/d2_SetControlTextByIndex.c</title></rect>
 <rect x="315" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/d2.v1/FitVideoToWindow.c</title></rect>
 <rect x="326" y="1270" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/d2.v1/GOLD.d2_PopulateSaveSlotList.c</title></rect>

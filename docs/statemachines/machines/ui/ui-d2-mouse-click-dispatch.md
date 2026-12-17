@@ -48,13 +48,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between frames | frame |  | What is under the cursor? | A new frame starts. The cursor position is tested against all controls and the child index inside the hit window is looked up. |  | `d2_HitTestGui` `d2_UpdateSelectedControl` `d2_UpdateMouseHoverAndScroll` | `0x00474e80` |
 | 1 | What is under the cursor? | automatic | `!click` | Between frames | No click this frame. Dialog loops see 'no button pressed' and the pressed control is forgotten. | `action = -1` |  | `0x004750fc` |
-| 2 | What is under the cursor? | automatic | `hit_code == -1` | Between frames | The player clicked on empty screen. The action value of the previous frame is left as it is. |  |  | `d2_ProcessMouseInput.c:171` |
-| 3 | What is under the cursor? | automatic | `!(clickable \|\| toggle) \|\| kind == 0x45` | Between frames | The player clicked a control that is not a button, such as a label or a gauge. No action is published. |  |  | `d2_ProcessMouseInput.c:173` |
+| 2 | What is under the cursor? | automatic | `hit_code == -1` | Between frames | The player clicked on empty screen. The action value of the previous frame is left as it is. |  |  | `0x00474f3e` |
+| 3 | What is under the cursor? | automatic | `!(clickable \|\| toggle) \|\| kind == 0x45` | Between frames | The player clicked a control that is not a button, such as a label or a gauge. No action is published. |  |  | `0x00474f63` |
 | 4 | What is under the cursor? | automatic |  | Button activated | The player clicked a button. Its action code becomes visible to the dialog loop for this frame. | `action = hit_code` |  | `0x00474f78` |
-| 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayVoice` | `d2_ProcessMouseInput.c:187` |
-| 6 | Button activated | automatic |  | Radio group check | A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound. |  | `sb_PlayVoice` | `d2_ProcessMouseInput.c:193` |
-| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off. |  |  | `d2_ProcessMouseInput.c:206` |
-| 8 | Radio group check | automatic |  | Between frames | The control is in no radio group. The child index of the pressed control is stored and the frame continues. |  |  | `d2_ProcessMouseInput.c:226` |
+| 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayVoice` | `0x00474fc7` |
+| 6 | Button activated | automatic |  | Radio group check | A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound. |  | `sb_PlayVoice` | `0x00474ff4` |
+| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off. |  |  | `0x0047506e` |
+| 8 | Radio group check | automatic |  | Between frames | The control is in no radio group. The child index of the pressed control is stored and the frame continues. |  |  | `0x004750d4` |
 
 ## Events
 

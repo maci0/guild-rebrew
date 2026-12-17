@@ -3,11 +3,11 @@
 <rect width="994" height="714" rx="10" fill="#0a1130"/>
 <text class="k" x="32" y="36">Europa 1400 · The Guild Gold · recovered game logic</text>
 <text class="t" x="32" y="72">State machine atlas</text>
-<text class="s" x="32" y="94">1430 machines · 7840 states · 16466 transitions · 100.0% of the code ruled on</text>
+<text class="s" x="32" y="94">1430 machines · 7840 states · 16476 transitions · 100.0% of the code ruled on</text>
 <rect x="32" y="118" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="46" y="144">actions</text>
 <text class="n" x="240" y="147" text-anchor="end">196</text>
-<text class="s" x="46" y="166">963 states · 2191 transitions</text>
+<text class="s" x="46" y="166">963 states · 2192 transitions</text>
 <rect x="46.0" y="180" width="134.1" height="8" rx="2" fill="#e3b44b"><title>fsm: 137</title></rect>
 <rect x="181.6" y="180" width="22.3" height="8" rx="2" fill="#f0d48a"><title>sequence: 24</title></rect>
 <rect x="205.4" y="180" width="5.4" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 7</title></rect>
@@ -88,7 +88,7 @@
 <rect x="32" y="338" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="46" y="364">engine3d</text>
 <text class="n" x="240" y="367" text-anchor="end">160</text>
-<text class="s" x="46" y="386">635 states · 1340 transitions</text>
+<text class="s" x="46" y="386">635 states · 1341 transitions</text>
 <rect x="46.0" y="400" width="85.8" height="8" rx="2" fill="#e3b44b"><title>fsm: 72</title></rect>
 <rect x="133.3" y="400" width="15.5" height="8" rx="2" fill="#f0d48a"><title>sequence: 14</title></rect>
 <rect x="150.3" y="400" width="32.5" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 28</title></rect>
@@ -118,7 +118,7 @@
 <rect x="740" y="338" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="754" y="364">game-rules</text>
 <text class="n" x="948" y="367" text-anchor="end">87</text>
-<text class="s" x="754" y="386">550 states · 1396 transitions</text>
+<text class="s" x="754" y="386">550 states · 1398 transitions</text>
 <rect x="754.0" y="400" width="63.2" height="8" rx="2" fill="#e3b44b"><title>fsm: 29</title></rect>
 <rect x="818.7" y="400" width="45.3" height="8" rx="2" fill="#f0d48a"><title>sequence: 21</title></rect>
 <rect x="865.5" y="400" width="49.8" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 23</title></rect>
@@ -177,7 +177,7 @@
 <rect x="268" y="558" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="282" y="584">runtime</text>
 <text class="n" x="476" y="587" text-anchor="end">43</text>
-<text class="s" x="282" y="606">198 states · 558 transitions</text>
+<text class="s" x="282" y="606">198 states · 559 transitions</text>
 <rect x="282.0" y="620" width="39.1" height="8" rx="2" fill="#e3b44b"><title>fsm: 9</title></rect>
 <rect x="322.6" y="620" width="30.1" height="8" rx="2" fill="#f0d48a"><title>sequence: 7</title></rect>
 <rect x="354.2" y="620" width="39.1" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 9</title></rect>
@@ -198,7 +198,7 @@
 <rect x="740" y="558" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="754" y="584">ui</text>
 <text class="n" x="948" y="587" text-anchor="end">442</text>
-<text class="s" x="754" y="606">2240 states · 4461 transitions</text>
+<text class="s" x="754" y="606">2240 states · 4466 transitions</text>
 <rect x="754.0" y="620" width="32.7" height="8" rx="2" fill="#e3b44b"><title>fsm: 78</title></rect>
 <rect x="788.2" y="620" width="76.2" height="8" rx="2" fill="#f0d48a"><title>sequence: 177</title></rect>
 <rect x="865.9" y="620" width="50.7" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 119</title></rect>

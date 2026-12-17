@@ -48,7 +48,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The party being checked is dead, gone or no longer active."
+      "doc": "The party being checked has no record, has health 0 (dead) or is in entity state 15."
     },
     {
       "name": "blocked",
@@ -168,7 +168,7 @@
         "cm_RequestUpdateStraftatState"
       ],
       "src": "cut_NotifyProzess.c:189",
-      "doc": "This party no longer exists."
+      "doc": "This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead."
     },
     {
       "from": "judge-person",

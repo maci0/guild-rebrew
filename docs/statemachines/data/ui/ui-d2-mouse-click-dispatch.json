@@ -142,14 +142,14 @@
       "to": "idle",
       "guard": "hit_code == -1",
       "doc": "The player clicked on empty screen. The action value of the previous frame is left as it is.",
-      "src": "d2_ProcessMouseInput.c:171"
+      "src": "0x00474f3e"
     },
     {
       "from": "hit",
       "to": "idle",
       "guard": "!(clickable || toggle) || kind == 0x45",
       "doc": "The player clicked a control that is not a button, such as a label or a gauge. No action is published.",
-      "src": "d2_ProcessMouseInput.c:173"
+      "src": "0x00474f63"
     },
     {
       "from": "hit",
@@ -171,7 +171,7 @@
         "sb_PlayVoice"
       ],
       "doc": "A check box flips between on and off and the click sound plays.",
-      "src": "d2_ProcessMouseInput.c:187"
+      "src": "0x00474fc7"
     },
     {
       "from": "activate",
@@ -180,20 +180,20 @@
         "sb_PlayVoice"
       ],
       "doc": "A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound.",
-      "src": "d2_ProcessMouseInput.c:193"
+      "src": "0x00474ff4"
     },
     {
       "from": "radio",
       "to": "idle",
       "guard": "in_radio_group",
       "doc": "The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off.",
-      "src": "d2_ProcessMouseInput.c:206"
+      "src": "0x0047506e"
     },
     {
       "from": "radio",
       "to": "idle",
       "doc": "The control is in no radio group. The child index of the pressed control is stored and the frame continues.",
-      "src": "d2_ProcessMouseInput.c:226"
+      "src": "0x004750d4"
     }
   ],
   "notes": [

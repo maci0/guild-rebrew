@@ -5,7 +5,7 @@
   "parent": "cut-auction",
   "subsystem": "cutscenes",
   "kind": "sequence",
-  "summary": "Decides whether a computer character bids in an auction round and how much. He spends at most a third to nearly half of his wealth.",
+  "summary": "Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
@@ -29,6 +29,13 @@
       "type": "bool",
       "init": 0,
       "doc": "He did not bid in the last round and is out for good."
+    },
+    {
+      "name": "record_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById finds the bidder's record (+0x10). Without it he makes no bid."
     },
     {
       "name": "wealth",
@@ -156,9 +163,9 @@
     {
       "from": "may-bid",
       "to": "passes",
-      "guard": "listed == 0 || dropped_out",
+      "guard": "listed == 0 || dropped_out || !record_found",
       "src": "cut_HandleAuctionEvent.c:23",
-      "doc": "He is not a bidder, or has already given up."
+      "doc": "He is not a bidder, has already given up, or his record cannot be found."
     },
     {
       "from": "may-bid",

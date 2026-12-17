@@ -281,11 +281,6 @@
     "reason": "Predicate on building type and owner; returns 0, 1 or 2 and stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
-    "verdict": "part-of",
-    "machine": "entity-kind-lifecycle"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_LeaveEntityStateUnchanged.c",
     "verdict": "stateless",
     "reason": "Empty function body."
@@ -379,7 +374,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
     "verdict": "machine",
-    "machine": "duel-hit-resolution"
+    "machine": "duel-hit-resolution",
+    "reason": "Primary source of duel-hit-resolution. Also a source of cut-combat-poison-countdown."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c",
@@ -607,7 +603,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
     "verdict": "machine",
-    "machine": "weather-day"
+    "machine": "weather-day",
+    "reason": "Primary source of weather-day. Also a source of d3-daylight-phase: it calls the daylight update and resets the lamp stage and the lightning flash."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c",
@@ -632,7 +629,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
     "verdict": "machine",
-    "machine": "entity-turn-event-dispatch"
+    "machine": "entity-turn-event-dispatch",
+    "reason": "Primary source of entity-turn-event-dispatch."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_hire_wages.c",
@@ -647,7 +645,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
     "verdict": "machine",
-    "machine": "d3-sun-rays-fade"
+    "machine": "d3-sun-rays-fade",
+    "reason": "Primary source of d3-sun-rays-fade."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
@@ -664,16 +663,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_BoostRandomBuildingLevel.c",
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-2d-44"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
-    "verdict": "part-of",
-    "machine": "gebaeude-visit"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
-    "verdict": "part-of",
-    "machine": "entity-kind-lifecycle"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_DealInitialCards.c",
@@ -699,15 +688,5 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
     "verdict": "part-of",
     "machine": "card-game-session"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
-    "verdict": "part-of",
-    "machine": "d3-sun-rays-fade"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
-    "verdict": "part-of",
-    "machine": "d3-sun-rays-fade"
   }
 ]

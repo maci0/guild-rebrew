@@ -43,7 +43,7 @@ stateDiagram-v2
 | Edit text copied |  | normal | Rejected when the text is longer than 0xfe. |  |
 | Numeric edit: min, max, value stored |  | normal | A number input field received its range and its current value. |  |
 | Numeric edit rounded to step |  | normal | Range and value are aligned to d2_GetValueStep; more than 0x19 steps clamps the maximum to step * 25; the value is raised to the minimum unless it is -1 and flag 0x40 is set. |  |
-| Kind 0x45: three values (four with bit 0x10) stored |  | normal | A slider or gauge control received minimum, maximum and current value. |  |
+| Kind 0x45: three values (four with bit 0x10) stored |  | normal | A slider or gauge control received minimum, maximum and current value. A control with flag 0x10 in the byte at number offset + 8 also takes a fourth value, stored at number offset + 0x10. |  |
 | State byte written twice |  | normal | A simple on/off style element received its new state. |  |
 | Nothing written |  | normal | The control cannot take a value, so nothing changes. |  |
 

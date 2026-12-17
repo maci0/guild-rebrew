@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog not shown | wm-initdialog |  | Dialog open | The dialog is set up: title and labels from the string table, one list entry per adapter with its name and driver version. In windowed mode the mode list is disabled, and with a single adapter the dialog closes itself at once because there is nothing to choose. | `ret = 1`<br>`close_posted = windowed && adapters <= 1` |  | `0x0041af56` |
+| 0 | Dialog not shown | wm-initdialog |  | Dialog open | The dialog is set up: title and labels from the string table, one list entry per adapter with its name and driver version. In windowed mode the mode list is disabled and, if there is at most one adapter, the dialog closes itself at once because there is nothing to choose. | `ret = 1`<br>`close_posted = windowed && adapters <= 1` |  | `0x0041af56` |
 | 1 | Dialog open | adapter-changed | `sel == last_adapter` | Dialog open | The same adapter was picked again, so the mode list is left alone. | `ret = 1` |  | `0x0041ae2c` |
 | 2 | Dialog open | adapter-changed |  | Dialog open | A different card was picked: the mode list is emptied and refilled with that adapter's modes as 'width x height x bits', first entry selected. | `last_adapter = sel`<br>`ret = 1` | `d3_GetFormatName` `d3_GetFormatBpp` | `0x0041ae32` |
 | 3 | Dialog open | ok |  | Dialog open | The OK button only posts WM_CLOSE; saving happens in the close handler. | `close_posted = 1`<br>`ret = 1` |  | `0x0041af3e` |

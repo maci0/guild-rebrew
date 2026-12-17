@@ -96,7 +96,7 @@
     {
       "id": "number",
       "label": "Kind 0x45: three values (four with bit 0x10) stored",
-      "doc": "A slider or gauge control received minimum, maximum and current value."
+      "doc": "A slider or gauge control received minimum, maximum and current value. A control with flag 0x10 in the byte at number offset + 8 also takes a fourth value, stored at number offset + 0x10."
     },
     {
       "id": "state",

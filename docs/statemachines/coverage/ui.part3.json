@@ -47,7 +47,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-geliebte-detail-dialog"
+  "machine": "ui-d2-geliebte-detail-dialog",
+  "reason": "Primary source of ui-d2-geliebte-detail-dialog. Also a source of action-0x6f-geliebte."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunGeliebteHud.c",

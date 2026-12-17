@@ -175,6 +175,7 @@
         "chosen = 4"
       ],
       "calls": [
+        "amt_CollectOfficeCandidates",
         "ai_SelectOfficeCandidate",
         "d2_LoadForm",
         "d2_CenterForm",
@@ -184,7 +185,7 @@
         "d2_AddWindowSlider",
         "d2_UpdateProgressBar"
       ],
-      "doc": "Headline text 0x12dc for fewer than two open seats, 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
+      "doc": "Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
       "src": "d2_RunOfficeCandidateElection.c:77"
     },
     {

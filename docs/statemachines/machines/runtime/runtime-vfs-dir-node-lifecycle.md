@@ -58,11 +58,11 @@ stateDiagram-v2
 | 5 | Collecting entries | find-file |  | Collecting entries | A directory that is still collecting cannot be searched, so the lookup finds nothing here. | `found = 0` |  | `vfs.c:317` |
 | 6 | Collecting entries | remove-file |  | Collecting entries | Nothing can be found in an unfinished directory, so nothing is removed. | `removed = 0` |  | `vfs.c:1463` |
 | 7 | Collecting entries | finish |  | Sorted and searchable | The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name. | `count = pending`<br>`pending = 0` | `m_alloc` `m_pool_free` `qsort` | `vfs.c:669` |
-| 8 | Sorted and searchable | finish |  | Sorted and searchable | Finishing a directory twice changes nothing. |  |  | `vfs.c:669` |
+| 8 | Sorted and searchable | finish |  | Sorted and searchable | Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable. | `count = 0` |  | `vfs.c:666` |
 | 9 | Sorted and searchable | add-file | `name_known && count > 0` | Sorted and searchable | The name exists in the table. The override rule decides whether the entry now points at the new copy. |  |  | `0x0042ea0b` |
 | 10 | Sorted and searchable | add-file |  | Sorted and searchable | A new name is inserted at its sorted position. The table is rebuilt in a new block one entry larger and the old block freed. | `count++` | `m_alloc` `m_FreeTracked` | `0x0042e862` |
 | 11 | Sorted and searchable | find-file |  | Sorted and searchable | Binary search over the sorted table. With the recurse option the search continues in child directories. | `found = name_known && count > 0` | `bsearch` | `vfs.c:318` |
-| 12 | Sorted and searchable | remove-file | `name_known && count > 0 && entry_is_loose` | Sorted and searchable | A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. | `count--`<br>`removed = 1` | `vfs_GetFilePath` `remove` `m_FreeTracked` | `vfs.c:1466` |
+| 12 | Sorted and searchable | remove-file | `name_known && count > 0 && entry_is_loose` | Sorted and searchable | A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0. | `count--`<br>`removed = disk_ok` | `vfs_GetFilePath` `remove` `m_FreeTracked` | `vfs.c:1466` |
 | 13 | Sorted and searchable | remove-file |  | Sorted and searchable | The file is unknown or lives inside an archive. Archive members cannot be deleted. | `removed = 0` |  | `vfs.c:1478` |
 | 14 | Collecting entries | free-dirs |  | No node | Unmount: pending entries go back to the pool and the node is freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_pool_free` `m_FreeTracked` | `vfs.c:1379` |
 | 15 | Sorted and searchable | free-dirs |  | No node | Unmount: the file table and the node are freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_FreeTracked` | `vfs.c:1383` |
@@ -84,10 +84,11 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `name_known` | input | bool | 0 |  | The name given to the call already exists in this directory. |
 | `entry_is_loose` | input | bool | 1 |  | The found entry is a file on disk (source == 0), not an archive member. |
+| `disk_ok` | input | bool | 1 |  | The C runtime remove() of the file on disk succeeded (returned 0). |
 | `pending` | internal | int | 0 | 0.. | Entries in the pending list (dir->items). |
 | `count` | internal | int | 0 | 0.. | dir->count: entries in the sorted table. |
 | `found` | output | bool | 0 |  | vfs_FindFile returned an entry. |
-| `removed` | output | bool | 0 |  | vfs_RemoveFile dropped the entry and asked the C runtime to delete the file. |
+| `removed` | output | bool | 0 |  | Return value of vfs_RemoveFile: 1 when the entry was dropped and remove() deleted the file on disk. |
 
 ## Sources
 

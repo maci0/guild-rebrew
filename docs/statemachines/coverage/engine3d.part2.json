@@ -18,7 +18,8 @@
   {
     "file": "src/Develop/Units/d3/d3_RenderScene.c",
     "verdict": "machine",
-    "machine": "d3-render-scene-frame"
+    "machine": "d3-render-scene-frame",
+    "reason": "Primary source of d3-render-scene-frame. Also a source of d3-gold-material-clip-plane."
   },
   {
     "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
@@ -270,7 +271,8 @@
   {
     "file": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
     "verdict": "machine",
-    "machine": "d3-cannon-aim-recoil"
+    "machine": "d3-cannon-aim-recoil",
+    "reason": "Primary source of d3-cannon-aim-recoil. Also a source of ui-d2-kanone-fire-input."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c",
@@ -353,7 +355,8 @@
   {
     "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
     "verdict": "machine",
-    "machine": "d3-lightning-flash"
+    "machine": "d3-lightning-flash",
+    "reason": "Primary source of d3-lightning-flash. Also a source of d3-sun-rays-fade."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
@@ -428,8 +431,8 @@
   {
     "file": "src/Develop/Units/d3/d3_UpdateRain.c",
     "verdict": "part-of",
-    "machine": "d3-particle-effect-lifecycle",
-    "reason": "Rain callback of the effect family; recycles drops, no per call state. SIZE_MISMATCH, judged from the C text only."
+    "machine": "d3-rain-effect-options",
+    "reason": "Called only by d3_RenderRainLines (0x00415e7c), which draws the rain of d3-rain-effect-options. Read natively at 0x00415710: moves each drop with wind and camera motion and wraps it into -1 to 1; no state outside the rain record. Not a particle effect callback."
   },
   {
     "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",
@@ -444,22 +447,10 @@
     "reason": "GOLDTL name of the stop event."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
-    "verdict": "part-of",
-    "machine": "d3-camera-edge-preset-view",
-    "reason": "One of the writers of the reset event (both view indices set to 0)."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ToggleSceneObjFlag.c",
     "verdict": "part-of",
     "machine": "d3-daylight-lamp-stage",
     "reason": "Callback that writes the random lamp rate in both stage changes."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
-    "verdict": "part-of",
-    "machine": "d3-daylight-phase",
-    "reason": "Caller of the daylight update; also resets the lamp stage and the lightning flash."
   },
   {
     "file": "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c",

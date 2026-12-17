@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Bid of a computer character](cut-auction-ai-bid.md): Decides whether a computer character bids in an auction round and how much. He spends at most a third to nearly half of his wealth.
+- [Bid of a computer character](cut-auction-ai-bid.md): Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).
 
 ## Notes
 

@@ -81,7 +81,7 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
-    "reason": "Client handler of command 0x23: passes the result of gs_RemoveStraftat through."
+    "reason": "Client handler of command 0x23: passes the result of gs_RemoveStraftat through. Also a source of gs-straftat-record-state."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c",
@@ -105,7 +105,7 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
-    "reason": "Sets every crime record to the free state."
+    "reason": "Sets every crime record to the free state. Also a source of gs-straftat-record-state."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c",
@@ -117,7 +117,7 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c",
     "verdict": "machine",
     "machine": "cm-poll-command-queue",
-    "reason": "Receive loop of the network step."
+    "reason": "Receive loop of the network step. Also a source of net-client-recv, which it gives the receive buffer."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateStraftatState.c",
@@ -167,7 +167,7 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c",
     "verdict": "machine",
     "machine": "cm-straftat-record-state",
-    "reason": "Claims crime records for a trial or releases them."
+    "reason": "Claims crime records for a trial or releases them. Also a source of gs-straftat-record-state."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c",
@@ -185,7 +185,7 @@
     "file": "src/Develop/DieGildeAddOn/command/command.c",
     "verdict": "machine",
     "machine": "cm-command-dispatch",
-    "reason": "Server command table, group check table and all server handlers. Further machines from this file: the four cm-command-dispatch range pages, cm-chain-check-dispatch, cm-command-group-check, cm-ex-sysmessage, cm-game-speed, cm-sell-objekt, cm-prod-objekt, cm-election-join-leave, cm-election-or-trade, cm-cutscene-entity-lock, cm-last-created-id-slots, cm-server-id-assignment, cm-residence-occupancy, cm-building-upgrade-level, cm-health-clamp, cm-sim-special-action-dispatch."
+    "reason": "Server command table, group check table and all server handlers. Further machines from this file: the four cm-command-dispatch range pages, cm-chain-check-dispatch, cm-command-group-check, cm-ex-sysmessage, cm-game-speed, cm-sell-objekt, cm-prod-objekt, cm-election-join-leave, cm-election-or-trade, cm-cutscene-entity-lock, cm-last-created-id-slots, cm-server-id-assignment, cm-residence-occupancy, cm-building-upgrade-level, cm-health-clamp, cm-sim-special-action-dispatch. Also a source of action-record-lifecycle (cm_ExSetHE writes action_state), gm-spieler-reserved-flag (cm_ExEmployWorker clears bit 0x2000 of +0x1c8), gs-straftat-record-state and server-game-loop-tick (cm_ExSysMessage)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_AppendDesireDelta.c",
@@ -239,7 +239,7 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
-    "reason": "Not a candidate of this slice. Used as source for cm-straftat-record-state (cm_PruneCompletedStraftaten)."
+    "reason": "Used as source for cm-straftat-record-state (cm_PruneCompletedStraftaten) and gs-straftat-record-state."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c",
@@ -311,24 +311,12 @@
     "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c",
     "verdict": "part-of",
     "machine": "cm-flush-command-queue",
-    "reason": "Not a candidate of this slice. Used as source for cm-flush-command-queue, cm-game-speed (cm_FlushCommandQueue, cm_SetGameSpeedSetting)."
+    "reason": "Used as source for cm-flush-command-queue and cm-game-speed (cm_FlushCommandQueue, cm_SetGameSpeedSetting). cm_FlushCommandQueue also gives net-client-send its send buffer."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/cm_free_entity.c",
     "verdict": "part-of",
     "machine": "cm-last-created-id-slots",
     "reason": "Not a candidate of this slice. Used as source for cm-last-created-id-slots (cm_ResolveSpecialEntityId)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
-    "verdict": "part-of",
-    "machine": "cm-straftat-record-state",
-    "reason": "Not a candidate of this slice. Used as source for cm-straftat-record-state (gs_RemoveStraftat)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOnServer/server.c",
-    "verdict": "part-of",
-    "machine": "cm-command-dispatch",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-dispatch, cm-command-dispatch-00-1f, cm-command-dispatch-20-3f, cm-command-dispatch-40-5f, cm-command-dispatch-60-69, cm-command-group-check, cm-server-process-command-queue (cm_ProcessCommandQueue)."
   }
 ]

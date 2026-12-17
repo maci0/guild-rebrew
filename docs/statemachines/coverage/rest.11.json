@@ -536,8 +536,8 @@
   {
     "file": "src/Develop/Units/d3/d3_ShutdownFloorTiles.c",
     "verdict": "part-of",
-    "machine": "d3-gold-floor-tile-texture-build",
-    "reason": "Shuts the floor tile cache down and clears the floor tile texture resolution."
+    "machine": "d3-gold-floor-tile-cache",
+    "reason": "Calls d3_ShutdownFloorTileCache, which releases and empties every slot of the floor tile cache at 0x63374c, then clears d3_FloorTileTexResolution. It does not touch the built or cached flags of d3-gold-floor-tile-texture-build."
   },
   {
     "file": "src/Develop/Units/d3/d3_ShutdownNoop.c",

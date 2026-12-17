@@ -207,7 +207,7 @@
     "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
     "verdict": "machine",
     "machine": "app-frame-loop",
-    "reason": "Phases of one frame; sub-machines hang off its states."
+    "reason": "Phases of one frame; sub-machines hang off its states. Also the primary source of ui-dialog-loop, the run loop every modal dialog shares."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",

@@ -34,16 +34,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The tutorial has not asked for an office step yet. |  |
 | Office action type 1 triggered |  | normal | The tutorial forced the election or office event of type 1 to happen. |  |
-| Applied for office |  | normal | The tutorial made the tutorial character apply for the first office open to it. |  |
-| Nothing applied |  | normal | No tutorial character or no open office was found, so no application was made. |  |
+| Applied for office |  | normal | The first computer-controlled dynasty member (state 5) applied for the first office open to it. |  |
+| Nothing applied |  | normal | No character in state 5 or no open office was found, so no application was made. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | action0 |  | Office action type 1 triggered | The tutorial script wants the office event to start now. |  | `amt_TriggerOfficeActionByType` | `d2_RunTutorialOfficeStep.c:19` |
-| 1 | any state | action1 | `haveType5 && candidates > 0` | Applied for office | The tutorial script wants the tutorial character to run for an office, and one is available. | `applied = 1` | `amt_SelectOfficeCandidates` `amt_ApplyForOffice` | `d2_RunTutorialOfficeStep.c:31` |
-| 2 | any state | action1 |  | Nothing applied | The tutorial asked for an application but there is nobody to apply or nothing to apply for. |  |  | `d2_RunTutorialOfficeStep.c:26` |
+| 1 | any state | action1 | `haveType5 && candidates > 0` | Applied for office | The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it. | `applied = 1` | `amt_SelectOfficeCandidates` `amt_ApplyForOffice` | `d2_RunTutorialOfficeStep.c:31` |
+| 2 | any state | action1 |  | Nothing applied | The tutorial asked for an application but no character is in state 5 or nothing is open to it. |  |  | `d2_RunTutorialOfficeStep.c:26` |
 
 ## Events
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `haveType5` | input | bool | 1 |  | An entity slot with type byte 5 exists. |
+| `haveType5` | input | bool | 1 |  | Some character slot has state byte +2 equal to 5, the state of a computer-controlled dynasty member (6 and 7 are human players). |
 | `candidates` | input | int | 1 | 0..3 | amt_SelectOfficeCandidates(slot, 1, out). |
 | `applied` | output | bool | 0 |  | amt_ApplyForOffice was called. |
 

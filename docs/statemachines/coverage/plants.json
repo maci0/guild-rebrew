@@ -22,7 +22,8 @@
   {
     "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
     "verdict": "machine",
-    "machine": "plant-slot-command"
+    "machine": "plant-slot-command",
+    "reason": "Primary source of plant-slot-command."
   },
   {
     "file": "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c",

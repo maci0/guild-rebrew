@@ -50,9 +50,9 @@ stateDiagram-v2
 | 3 | Triangle test | automatic | `steep && !no_widen && on_image` | Mesh accepted | A wall like face would cover almost no pixels. One corner is pushed against the normal and the other two along it by 0.875 pixels, so the face leaves a visible strip. | `drawn++` | `d3_RasterizeHeightTriangle` | `0x0045aca2` |
 | 4 | Triangle test | automatic | `steep && !no_widen` | Mesh accepted | A steep triangle with a corner outside the image is dropped. |  |  | `0x0045adf7` |
 | 5 | Triangle test | automatic | `!front` | Mesh accepted | The triangle faces away from the viewport and is culled. |  |  | `0x0045acf4` |
-| 6 | Triangle test | automatic | `on_image` | Mesh accepted | A normal front facing triangle is drawn with its corners clamped to the image. | `drawn++` | `d3_RasterizeHeightTriangle` | `d3sm_DrawMeshTriangles.c:263` |
+| 6 | Triangle test | automatic | `on_image` | Mesh accepted | A normal front facing triangle is drawn with its corners clamped to the image. | `drawn++` | `d3_RasterizeHeightTriangle` | `0x0045b05f` |
 | 7 | Triangle test | automatic |  | Mesh accepted | A triangle with a corner outside the image is dropped whole. There is no clipping. |  |  | `0x0045adf7` |
-| 8 | Mesh accepted | draw-mesh |  | Not drawing | All triangles are done and the point buffer is freed. In the simulator, fire draw-mesh again to end the mesh. |  | `m_FreeTracked` | `d3sm_DrawMeshTriangles.c:273` |
+| 8 | Mesh accepted | draw-mesh |  | Not drawing | All triangles are done and the point buffer is freed. In the simulator, fire draw-mesh again to end the mesh. |  | `m_FreeTracked` | `0x0045b1b6` |
 
 ## Events
 

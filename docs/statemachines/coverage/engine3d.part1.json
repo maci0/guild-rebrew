@@ -88,7 +88,8 @@
   {
     "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
     "verdict": "machine",
-    "machine": "d3-lobby-scene-update"
+    "machine": "d3-lobby-scene-update",
+    "reason": "Primary source of d3-lobby-scene-update. Also a source of lb-client-lobby-update-dispatch."
   },
   {
     "file": "src/Develop/Units/d3/d3_AttachMatchingAnimation.c",
@@ -390,11 +391,6 @@
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_object.c",
-    "verdict": "part-of",
-    "machine": "d3-object-dispose"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c",
     "verdict": "part-of",
     "machine": "d3-graphics-device-create"
@@ -433,10 +429,5 @@
     "file": "src/Develop/Units/d3/d3_SpawnBombObject.c",
     "verdict": "part-of",
     "machine": "cut-active-bombs"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_RenderScene.c",
-    "verdict": "part-of",
-    "machine": "d3-gold-material-clip-plane"
   }
 ]

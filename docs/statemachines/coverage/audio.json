@@ -192,7 +192,8 @@
   {
     "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
     "verdict": "machine",
-    "machine": "msx-wave-driver"
+    "machine": "msx-wave-driver",
+    "reason": "Primary source of msx-wave-driver."
   },
   {
     "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",

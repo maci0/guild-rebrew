@@ -154,21 +154,21 @@
       "event": "mode",
       "guard": "duplicate",
       "doc": "The same resolution and format with another refresh rate is listed only once.",
-      "src": "d3_EnumerateDisplayAdapters.c:93"
+      "src": "0x0041a542"
     },
     {
       "from": "*",
       "to": "usable",
       "event": "mode",
       "doc": "The graphics card reports another display mode, and the game checks whether it can use it.",
-      "src": "d3_EnumerateDisplayAdapters.c:100"
+      "src": "0x0041a59d"
     },
     {
       "from": "usable",
       "to": "dropped",
       "guard": "!big_enough || !type_ok || (windowed && !desktop_fmt)",
       "doc": "Too small, not usable by the 3D hardware, or in windowed play not the desktop's colour format.",
-      "src": "d3_EnumerateDisplayAdapters.c:103"
+      "src": "0x0041a59f"
     },
     {
       "from": "usable",
@@ -178,13 +178,13 @@
         "depth = 0"
       ],
       "doc": "The adapter is flagged so that depth formats are not tested. The mode is kept without one.",
-      "src": "d3_EnumerateDisplayAdapters.c:108"
+      "src": "0x0041a614"
     },
     {
       "from": "usable",
       "to": "depth",
       "doc": "The depth formats are tried from best to worst.",
-      "src": "d3_EnumerateDisplayAdapters.c:109"
+      "src": "0x0041a63d"
     },
     {
       "from": "depth",

@@ -363,7 +363,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "A method takes the request and its id is returned in place of 0x21.",
+      "doc": "A method takes the request and its id is returned. On the use path it replaces the 0x21 stored there; the buy path sets no such value.",
       "src": "0x0049b1f0"
     },
     {

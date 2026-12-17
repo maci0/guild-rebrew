@@ -77,8 +77,8 @@ states link to children through `machine`.
 
 ## Coverage ledger
 
-`coverage/<slice>.json` (or `<slice>.partN.json`) holds one row per C
-file under `src/Develop/`: `{"file", "verdict", "machine", "reason"}`.
+`coverage/<slice>.json` (or `<slice>.partN.json`) holds exactly one row per
+C file under `src/Develop/`: `{"file", "verdict", "machine", "reason"}`.
 
 | `verdict` | Meaning | Required |
 | --- | --- | --- |

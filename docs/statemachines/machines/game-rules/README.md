@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-87 machines, 550 states, 1396 transitions. 800 of 800 source files ruled on.
+87 machines, 550 states, 1398 transitions. 800 of 800 source files ruled on.
 
 ## Hierarchy
 
@@ -117,7 +117,7 @@ Generated. Do not edit.
 | [Character flag +0x1b4 bit 0: master active, assistant idling](character-script-flag.md) | flags | 4 | 2 | 14 | native | Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag writes). On a building master (kind 1 or 2 with +0x164 set) it is the Meisterbrief option 'allowed to meddle in the business': the master runs the building and the player's own building dialogs answer 'X is taking care of that!'. On an assistant (role 0x1b or 0x1c, the Friedhof Gehilfe) it means the assistant is idling: the scene plays 'faulenzen', work counts for little and the player can thrash him back to work. |
 | [Character kind changes](entity-kind-lifecycle.md) | lifecycle | 2 | 9 | 19 | native | The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty. |
 | [City population drift](city-population.md) | fsm | 3 | 2 | 5 | native | The shown city population moves toward a target. gm_UpdateCityStats (and its Gold add on twin gm_UpdateEconomyStats in the round update) sets the target from the city statistics; gm_StepCityPopulation moves the population along a slope during the day hours. |
-| [Combat hit resolution](duel-hit-resolution.md) | sequence | 3 | 6 | 13 | source | gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down. |
+| [Combat hit resolution](duel-hit-resolution.md) | sequence | 3 | 6 | 15 | source | gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decides whether the blow lands (weapon range and the damage value rolled by the task), plays hit or miss sounds by weapon type, applies the damage timer and lets the target flinch, parry, dodge or go down. |
 | [Crime report attempt](crime-report-attempt.md) | sequence | 3 | 5 | 9 | source | gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left. A recorded crime is sent to all machines. |
 | [Crimes, privileges and laws](map-game-rules-law.md) | dispatcher | 2 | 4 | 6 | source | Crimes, privileges and laws: the 3 machines of this part of the game and what activates them. A deed, a privilege or a law is checked, and the matching machine takes over. |
 | [Daily weather roll](weather-day.md) | fsm | 2 | 4 | 9 | source | Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match. |

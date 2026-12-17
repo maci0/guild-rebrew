@@ -554,7 +554,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_SelectNearbyPosition.c",
     "verdict": "stateless",
-    "reason": "Writes a world point on a random walkable cell within plus or minus 4 cells of the position in the active room map, or the position's own cell when none is found."
+    "reason": "Picks a start cell 4 below to 5 above the position's cell on each axis (clamped to 2..size-2), places the marker on the walkable cell ch_FindWalkableCell finds from there (limit 600) or on the position's own cell, and returns 0 without writing anything when the active scene has no room map."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_SetAttachedObject.c",
@@ -1104,7 +1104,7 @@
     "file": "src/Develop/DieGildeAddOn/game/d2_ShowMedicusDialog.c",
     "verdict": "part-of",
     "machine": "action-request-mode-dispatch",
-    "reason": "Physician visit: a computer character pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests), and with a coin flip is paid back 2 percent of wealth, healed by half and cured of one affliction; a human gets a dialog with the price and the same outcome on OK."
+    "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when d2_CheckActionBlocker(e, 2) and gm_CheckEntityStock(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/d3_GetObjectEntity.c",

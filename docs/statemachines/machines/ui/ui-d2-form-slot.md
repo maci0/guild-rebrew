@@ -10,7 +10,7 @@ Every dialog is built from a .form file into one of the 0x30 records of d2_Forms
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 2 | 6 | `d2_Forms[slot].used` |
+| lifecycle | 4 (Micro) | 2 | 8 | `d2_Forms[slot].used` |
 
 ![Form slot](../../svg/ui/ui-d2-form-slot.svg)
 
@@ -23,6 +23,8 @@ stateDiagram-v2
     s0 --> s1: load-direct [file_ok && slot_free]
     s0 --> s0: load [!file_ok]
     s0 --> s0: load [file_ok && !slot_free]
+    s0 --> s0: load-direct [!file_ok]
+    s0 --> s0: load-direct [file_ok && !slot_free]
     s1 --> s0: destroy
     s0 --> s0: destroy
 ```
@@ -42,8 +44,10 @@ stateDiagram-v2
 | 1 | Free | load-direct | `file_ok && slot_free` | In use | The flag is set, the load opens the name as a path and clears the flag again. | `direct = 1`<br>`used = 1`<br>`windows = file_windows`<br>`direct = 0` |  | `d2_LoadFormDirect.c:8` |
 | 2 | Free | load | `!file_ok` | Free | The file is missing: an error text is formatted into a local buffer and -1 is returned. The direct flag stays as it was. |  |  | `d2_LoadForm.c:397` |
 | 3 | Free | load | `file_ok && !slot_free` | Free | All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer. |  |  | `d2_LoadForm.c:426` |
-| 4 | In use | destroy |  | Free | Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed. | `used = 0`<br>`windows = 0` | `d2_CloseWindow` `d2_ReleaseSurface` | `d2_DestroyForm.c:27` |
-| 5 | Free | destroy |  | Free | The slot is not in use and nothing happens. |  |  | `d2_DestroyForm.c:22` |
+| 4 | Free | load-direct | `!file_ok` | Free | The raw path is missing: -1 is returned and the direct flag stays set, so the next ordinary load also opens its name as a raw path. The only clear of the flag is on success (0x00471098). | `direct = 1` |  | `0x004708f7` |
+| 5 | Free | load-direct | `file_ok && !slot_free` | Free | All slots up to 0x2f have windows: -1 is returned and the direct flag stays set, with the same effect on the next ordinary load. | `direct = 1` |  | `0x004709c4` |
+| 6 | In use | destroy |  | Free | Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed. | `used = 0`<br>`windows = 0` | `d2_CloseWindow` `d2_ReleaseSurface` | `d2_DestroyForm.c:27` |
+| 7 | Free | destroy |  | Free | The slot is not in use and nothing happens. |  |  | `d2_DestroyForm.c:22` |
 
 ## Events
 

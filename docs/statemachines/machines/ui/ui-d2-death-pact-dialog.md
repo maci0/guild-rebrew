@@ -51,8 +51,8 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | d2_RunDeathPactDialog(gebaeude) | The game calls this function. |
-| `click-accept` | First item of text 0x40f7 | The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build). |
-| `click-decline` | Second item | The player clicks this control of the dialog. |
+| `click-accept` | First item of text 0x40f7 | The player clicks the first item of list 2 (text 0x40f7): d2_DialogButtonAction is not -1 and d2_CurrentElementId is that item. |
+| `click-decline` | Second item | The player clicks the second item of list 2, the one after the accept item. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
 ## Variables

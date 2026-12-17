@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "An entity slot with type byte 5 exists."
+      "doc": "Some character slot has state byte +2 equal to 5, the state of a computer-controlled dynasty member (6 and 7 are human players)."
     },
     {
       "name": "candidates",
@@ -67,12 +67,12 @@
     {
       "id": "applied",
       "label": "Applied for office",
-      "doc": "The tutorial made the tutorial character apply for the first office open to it."
+      "doc": "The first computer-controlled dynasty member (state 5) applied for the first office open to it."
     },
     {
       "id": "skipped",
       "label": "Nothing applied",
-      "doc": "No tutorial character or no open office was found, so no application was made."
+      "doc": "No character in state 5 or no open office was found, so no application was made."
     }
   ],
   "transitions": [
@@ -99,14 +99,14 @@
         "amt_ApplyForOffice"
       ],
       "src": "d2_RunTutorialOfficeStep.c:31",
-      "doc": "The tutorial script wants the tutorial character to run for an office, and one is available."
+      "doc": "The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it."
     },
     {
       "from": "*",
       "to": "skipped",
       "event": "action1",
       "src": "d2_RunTutorialOfficeStep.c:26",
-      "doc": "The tutorial asked for an application but there is nobody to apply or nothing to apply for."
+      "doc": "The tutorial asked for an application but no character is in state 5 or nothing is open to it."
     }
   ],
   "notes": [

@@ -93,17 +93,5 @@
     "verdict": "part-of",
     "machine": "net-download-state",
     "reason": "Defines struct DOWNLOAD_STATE and the field macros."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c",
-    "verdict": "part-of",
-    "machine": "net-client-recv",
-    "reason": "Provides the receive buffer (arm event). The command queue itself belongs to the command slice."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c",
-    "verdict": "part-of",
-    "machine": "net-client-send",
-    "reason": "cm_FlushCommandQueue provides the send buffer (arm event). The rest of the file belongs to the command slice."
   }
 ]

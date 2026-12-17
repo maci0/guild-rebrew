@@ -171,7 +171,15 @@
       "from": "cooling",
       "to": "cooling",
       "event": "update",
-      "doc": "The fill is updated to 1 minus elapsed over total duration.",
+      "actions": [
+        "result = clicked_amount != 0"
+      ],
+      "calls": [
+        "d2_SetElementValue",
+        "d2_SetElementEnabled",
+        "d2_SetDisplayCounter"
+      ],
+      "doc": "Count and tooltip are refreshed as for a ready button, the button stays disabled and the fill is updated to 1 minus elapsed over total duration. A picked amount still goes to the display counter of the item's picture.",
       "src": "0x005c5f5a"
     }
   ],

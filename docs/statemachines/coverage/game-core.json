@@ -21,7 +21,7 @@
     "file": "src/Develop/DieGildeAddOn/game/sim.c",
     "verdict": "machine",
     "machine": "gm-game-clock",
-    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls."
+    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
@@ -45,11 +45,5 @@
     "verdict": "part-of",
     "machine": "sim-create-citizen",
     "reason": "GOLD variant of sim_CreateCitizenClient with the same flag handling."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/command.c",
-    "verdict": "part-of",
-    "machine": "gm-spieler-reserved-flag",
-    "reason": "cm_ExEmployWorker clears bit 0x2000 of slot +0x1c8 (command.c:6736). Only that function was read for this slice."
   }
 ]

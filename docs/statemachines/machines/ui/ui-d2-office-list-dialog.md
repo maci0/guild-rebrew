@@ -64,7 +64,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Rebuild rows | A caller needs the player to pick a person tied to an office (Amt), and the picker opens. | `sel = 0`<br>`result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` | `0x005caddf` |
-| 1 | Rebuild rows | automatic | `office_kind < 0 \|\| office_kind > 8` | Rejected | The office kind is outside the known kinds 0 to 8, so there is no list to show. | `result = 0` |  | `0x005cafa5` |
+| 1 | Rebuild rows | automatic | `office_kind < 0 \|\| office_kind > 8` | Rejected | The office kind is outside the known kinds 0 to 8, so there is no list to show. The shared fail exit requests a close, runs one frame and destroys the form. | `result = 0` | `main_RunFrameLoop` `d2_DestroyForm` | `0x005cafa5` |
 | 2 | Rebuild rows | automatic | `count == 0` | Rejected | Nobody was found for this office kind, so there is nothing to pick. | `result = 0` | `main_RunFrameLoop` `d2_DestroyForm` | `0x005caff1` |
 | 3 | Rebuild rows | automatic | `sel` | Detail mode | The grid is drawn with the inspected person's name in the header. |  | `io_AppendText` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |
 | 4 | Rebuild rows | automatic |  | List mode | The grid is drawn with the office title in the header. |  | `io_AppendText` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `0x005cae1f` |

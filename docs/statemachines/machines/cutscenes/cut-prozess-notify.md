@@ -50,7 +50,7 @@ stateDiagram-v2
 | 0 | Trial planned | check |  | Going through the list | The list is opened. |  |  | `cut_NotifyProzess.c:35` |
 | 1 | Going through the list | next | `party < 5 \|\| (party == 5 && count >= 6)` | Checking one party | The next party is looked up. |  | `gm_LookupEntityRecordById` | `cut_NotifyProzess.c:55` |
 | 2 | Going through the list | next |  | Parties summoned | All can come and the summonses go out. |  | `he_SendCmdMessage` | `cut_NotifyProzess.c:156` |
-| 3 | Checking one party | automatic | `missing` | Trial cancelled | This party no longer exists. | `error = party < 4 ? party + 1 : party` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:189` |
+| 3 | Checking one party | automatic | `missing` | Trial cancelled | This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead. | `error = party < 4 ? party + 1 : party` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:189` |
 | 4 | Checking one party | automatic | `blocked && action_3d` | Trial cancelled | This party cannot come because kidnappers hold it (action 0x3d). | `error = 6` | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:65` |
 | 5 | Checking one party | automatic | `blocked` | Trial cancelled | This party is blocked. | `error = 7` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:61` |
 | 6 | Checking one party | automatic |  | Going through the list | This party can come. | `party++` |  | `cut_NotifyProzess.c:76` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `party` | internal | int | 0 | 0 = accuser, 1 = defendant, 2 = judge, 3 = first assessor, 4 = second assessor, 5 = torturer, 6 = all checked | Party being checked. |
 | `count` | input | int | 6 | 0..16 | Number of participants. The torturer is only checked when there are at least six. |
-| `missing` | input | bool | 0 |  | The party being checked is dead, gone or no longer active. |
+| `missing` | input | bool | 0 |  | The party being checked has no record, has health 0 (dead) or is in entity state 15. |
 | `blocked` | input | bool | 0 |  | The party being checked is blocked, for example in prison (record byte +0x1b1). |
 | `action_3d` | input | bool | 0 |  | A running action 0x3d, HE_SPIELER_ENTFUEHRT (player kidnapped), holds the blocked person. It gives a different message. |
 | `error` | output | int | 0 | 0 = none, 1 = accuser missing, 2 = defendant missing, 3 = judge missing, 4 = assessor missing, 5 = torturer missing, 6 = a party is held by kidnappers (action 0x3d), 7 = a party is blocked | Reason for cancelling. |

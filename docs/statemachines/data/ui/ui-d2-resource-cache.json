@@ -261,15 +261,29 @@
       "from": "allocated-unread",
       "to": "unloaded",
       "event": "evict",
-      "guard": "evictable",
+      "guard": "evictable && is_shape",
+      "actions": [
+        "cache_bytes -= size"
+      ],
+      "calls": [
+        "d2_FreeAnimTrackList"
+      ],
+      "doc": "The unfilled buffer qualifies for eviction like a loaded entry. For a shape kind it was never converted by d2_BuildShapeBank, yet d2_FreeAnimTrackList walks the raw bytes as a surface bank. Its size is subtracted although it was never added.",
+      "src": "vfs_ShutdownResources.c:117"
+    },
+    {
+      "from": "allocated-unread",
+      "to": "unloaded",
+      "event": "evict",
+      "guard": "evictable && !is_shape",
       "actions": [
         "cache_bytes -= size"
       ],
       "calls": [
         "m_FreeTracked"
       ],
-      "doc": "The unfilled buffer qualifies for eviction like a loaded entry, and its size is subtracted although it was never added.",
-      "src": "vfs_ShutdownResources.c:125"
+      "doc": "The unfilled buffer of a plain resource qualifies for eviction like a loaded entry and is freed. Its size is subtracted although it was never added.",
+      "src": "vfs_ShutdownResources.c:121"
     },
     {
       "from": "loaded",
@@ -290,15 +304,29 @@
       "from": "allocated-unread",
       "to": "unloaded",
       "event": "shutdown",
-      "guard": "size != 0",
+      "guard": "size != 0 && is_shape",
+      "actions": [
+        "cache_bytes -= size"
+      ],
+      "calls": [
+        "d2_FreeAnimTrackList"
+      ],
+      "doc": "At shutdown an unfilled shape kind buffer is passed raw to d2_FreeAnimTrackList, which walks it as a surface bank.",
+      "src": "vfs_ShutdownResources.c:251"
+    },
+    {
+      "from": "allocated-unread",
+      "to": "unloaded",
+      "event": "shutdown",
+      "guard": "size != 0 && !is_shape",
       "actions": [
         "cache_bytes -= size"
       ],
       "calls": [
         "m_FreeTracked"
       ],
-      "doc": "The unfilled buffer is freed at shutdown like any loaded entry.",
-      "src": "vfs_ShutdownResources.c:248"
+      "doc": "The unfilled buffer of a plain resource is freed at shutdown like any loaded entry.",
+      "src": "vfs_ShutdownResources.c:255"
     }
   ],
   "notes": [
@@ -307,6 +335,7 @@
     "Entry 0 is never evicted: the eviction loop starts at index 1.",
     "GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.",
     "Entry layout (VfsEntry, checked against GOLDTL vfs_EvictOldestCacheEntry 0x00465850): +0x30 file offset, +0x34 data, +0x38 size, +0x3c kind, +0x40 reference count, +0x44 flags, +0x48 stamp, +0x4c linked entry. Only d2_AddRefcount (0x00469942, 0x00469957) and d2_SubRefcount (0x004699a3) write the count, and only d2_AddRefcount writes the stamp (scan of the 158 GOLDTL functions that load d2_FileObjTable). Pin bit 0 of +0x44 is set, and bit 1 cleared, by d2_LoadResourceFile for every entry it registers (0x0047351f, 0x0047352f); d2_Open loads every pinned entry with a size at startup (0x00470516). Bit 1 of +0x44 is the resolution tier flag that d2_GetResourceData tests.",
-    "d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount."
+    "d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount.",
+    "Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:117-118, 251-252), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:61-62) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank."
   ]
 }

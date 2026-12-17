@@ -118,7 +118,7 @@
       "actions": [
         "deadline = tick + turn_ticks"
       ],
-      "src": "cut_RunTurnRound.c:129",
+      "src": "0x004e52e8",
       "doc": "The next decision gets a fresh time limit."
     },
     {
@@ -128,8 +128,11 @@
       "actions": [
         "deadline = tick + turn_ticks"
       ],
-      "src": "cut_RunTurnRound.c:129",
+      "src": "0x004e52e8",
       "doc": "The next decision gets a fresh time limit before the old one ran out."
     }
+  ],
+  "notes": [
+    "cut_RunTurnRound writes the deadline (0x772f34) and clears the expired flag at three places, each right before the command's f0 handler runs for a participant: in the first participant loop for an entity of type 6 (0x004e52e8), for the local player's own slot after the loop (0x004e5567), and in the wait loop when the local player's turn comes after the previous active slot is done (0x004e5732). All three are the turn-start event here."
   ]
 }

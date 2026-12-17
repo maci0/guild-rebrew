@@ -48,7 +48,7 @@ stateDiagram-v2
 | 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `d3_scene_slot_scan.c:44` |
 | 4 | Scanning | visit |  | Scanning | This object has no live slot n, or is of kind 8 or another kind. The walk goes on. |  |  | `d3_scene_slot_scan.c:52` |
 | 5 | Scanning | end |  | No scan | No object had a live slot. The answer is no. |  |  | `d3_scene_slot_scan.c:61` |
-| 6 | Found | end |  | No scan | The scene has a live light in this slot, so the answer is yes. |  |  | `d3_scene_slot_scan.c:61` |
+| 6 | Found | end |  | No scan | An object has a live slot n, so the answer is yes. |  |  | `d3_scene_slot_scan.c:61` |
 
 ## Events
 

@@ -239,7 +239,7 @@
         "cm_RequestChangeAttribute",
         "amt_ApplyForOffice"
       ],
-      "doc": "The candidate is credited a random sum between the level's money bounds, paid by nobody (source -1), a random value in attribute byte 0xd, his type is set to 3, his highest office byte takes the role, and he applies for the office.",
+      "doc": "The candidate is credited a random sum, paid by nobody (source -1), a random value in attribute byte 0xd, his type is set to 3, his highest office byte takes the role, and he applies for the office. The sum is the level's lower money bound plus at most 32767 (27136 for levels 7 to 9), so the upper bound is never reached.",
       "src": "aemter.c:2875"
     }
   ],
@@ -248,6 +248,7 @@
     "The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount) in amt_PurchaseOfficeApplication (GoldTL 0x004e97f0, RELOC). The first argument is the receiver: cm_ExTransferCurrencyNoKill (command.c:3508) subtracts from the field at +0x14 (second argument) and calls gm_AddObjekt for +0x10 (first argument). The candidate therefore receives the sum from nobody; it is a grant, not a fee, despite the function name. The variable fee_lo keeps its name; it is the lower bound of that sum (cost_lo in the source).",
     "he_RunDailyCouncilEvent (actions slice) owns the timing: it runs daily at hour 17, spawns the first candidate always and a second with gm_RandomMod(3) nonzero, then waits for both spawn commands.",
     "In Gold the application call goes to amt_SubmitOfficeApplication.",
-    "The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2681), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it."
+    "The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2681), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.",
+    "The money roll is gm_RandomMod(cost_hi - cost_lo + 1) (aemter.c:2867). gm_RandomMod takes an unsigned short and returns rand() % n (zufall.c:19), so the range 0x9c401 (levels 1 to 5), 0xea601 (level 6) or 0x186a01 (levels 7 to 9) is cut to 16 bits (0xc401, 0xa601, 0x6a01) and the result is at most 32767, or 27136 for levels 7 to 9. The candidate gets cost_lo plus that, far below cost_hi."
   ]
 }

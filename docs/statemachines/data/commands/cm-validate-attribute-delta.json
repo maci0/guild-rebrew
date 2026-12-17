@@ -165,6 +165,10 @@
         "i = 0"
       ],
       "src": "cm_ValidateAttributeDelta.c:22",
+      "calls": [
+        "cm_ResolveSpecialEntityId",
+        "gm_ResolveEntityById"
+      ],
       "doc": "An attribute change inside a group is tested in advance."
     },
     {
@@ -211,6 +215,9 @@
         "ret = 1"
       ],
       "src": "cm_ValidateAttributeDelta.c:50",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
       "doc": "The change would marry the person to somebody who does not exist."
     },
     {
@@ -221,6 +228,9 @@
         "ret = 1"
       ],
       "src": "cm_ValidateAttributeDelta.c:53",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
       "doc": "The change would marry the person to somebody who already has a spouse."
     },
     {

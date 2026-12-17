@@ -40,11 +40,6 @@
     "machine": "runtime-display-setup"
   },
   {
-    "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
-    "verdict": "machine",
-    "machine": "msx-wave-driver"
-  },
-  {
     "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
     "verdict": "machine",
     "machine": "runtime-sbs-compile"
@@ -98,11 +93,6 @@
     "file": "src/Develop/Units/m_alloc/m_alloc.c",
     "verdict": "machine",
     "machine": "runtime-m-alloc-block-lifecycle"
-  },
-  {
-    "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
-    "verdict": "machine",
-    "machine": "runtime-d2-debug-hotkey-dispatch"
   },
   {
     "file": "src/Develop/Units/Error/ErrorContext.c",
@@ -170,11 +160,6 @@
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
-    "verdict": "part-of",
-    "machine": "msx-wave-driver"
-  },
-  {
     "file": "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c",
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
@@ -186,11 +171,6 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c",
-    "verdict": "part-of",
-    "machine": "runtime-tb-callback-slots"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   }

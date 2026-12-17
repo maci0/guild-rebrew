@@ -79,8 +79,11 @@
       "from": "left",
       "to": "right",
       "event": "cmd-r",
-      "doc": "The text asks for right text. The following lines are right aligned.",
-      "src": "0x0046d3bb"
+      "doc": "The text asks for right text. The following lines are right aligned. Before the switch, d2_RenderMarkupLine draws the text collected so far with the old alignment (0x0046d3d9); only $R flushes the pending run, $Z, $B and $L do not.",
+      "src": "0x0046d3bb",
+      "calls": [
+        "d2_RenderMarkupLine"
+      ]
     },
     {
       "from": "left",
@@ -107,8 +110,11 @@
       "from": "right",
       "to": "right",
       "event": "cmd-r",
-      "doc": "The text asks for right text. The following lines are right aligned (no change).",
-      "src": "0x0046d3bb"
+      "doc": "The text asks for right text. The following lines are right aligned (no change). Before the switch, d2_RenderMarkupLine draws the text collected so far with the old alignment (0x0046d3d9); only $R flushes the pending run, $Z, $B and $L do not.",
+      "src": "0x0046d3bb",
+      "calls": [
+        "d2_RenderMarkupLine"
+      ]
     },
     {
       "from": "right",
@@ -135,8 +141,11 @@
       "from": "justify",
       "to": "right",
       "event": "cmd-r",
-      "doc": "The text asks for right text. The following lines are right aligned.",
-      "src": "0x0046d3bb"
+      "doc": "The text asks for right text. The following lines are right aligned. Before the switch, d2_RenderMarkupLine draws the text collected so far with the old alignment (0x0046d3d9); only $R flushes the pending run, $Z, $B and $L do not.",
+      "src": "0x0046d3bb",
+      "calls": [
+        "d2_RenderMarkupLine"
+      ]
     },
     {
       "from": "justify",
@@ -163,8 +172,11 @@
       "from": "center",
       "to": "right",
       "event": "cmd-r",
-      "doc": "The text asks for right text. The following lines are right aligned.",
-      "src": "0x0046d3bb"
+      "doc": "The text asks for right text. The following lines are right aligned. Before the switch, d2_RenderMarkupLine draws the text collected so far with the old alignment (0x0046d3d9); only $R flushes the pending run, $Z, $B and $L do not.",
+      "src": "0x0046d3bb",
+      "calls": [
+        "d2_RenderMarkupLine"
+      ]
     },
     {
       "from": "center",
@@ -182,7 +194,7 @@
     }
   ],
   "notes": [
-    "Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. The shared store is at 0x0046d3eb.",
+    "Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. Each command has its own store; 0x0046d3eb is the $R store, reached after the d2_RenderMarkupLine call at 0x0046d3d9.",
     "The start value left is native: the mode slot [ebp-0x1c] is set to 0 at 0x0046c5c2 in the prologue. The only other stores to it are the four commands ($Z 0x0046d3ab, $R 0x0046d3eb, $B 0x0046d3fd, $L 0x0046d414); all other accesses are reads."
   ]
 }

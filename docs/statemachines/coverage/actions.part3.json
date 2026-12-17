@@ -2,7 +2,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
     "verdict": "machine",
-    "machine": "he-run-schutzgeld-dialog"
+    "machine": "he-run-schutzgeld-dialog",
+    "reason": "Primary source of he-run-schutzgeld-dialog. Also a source of action-schutzgeld."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunSellGebaeudeObjekt.c",
@@ -183,7 +184,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
     "verdict": "machine",
     "machine": "he-start-action0x88",
-    "reason": "Create handler of kind 0x88; its outcome is the first state of he_RunHeimsuchung (RUN:he_RunHeimsuchung)."
+    "reason": "Create handler of kind 0x88; its outcome is the first state of he_RunHeimsuchung (RUN:he_RunHeimsuchung). Also a source of action-heimsuchung."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x8e.c",
@@ -195,7 +196,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
     "verdict": "machine",
     "machine": "he-start-action0x90",
-    "reason": "Create handler of kind 0x90; its outcome is the first state of he_RunAction0x90 (RUN:he_RunAction0x90)."
+    "reason": "Create handler of kind 0x90; its outcome is the first state of he_RunAction0x90 (RUN:he_RunAction0x90). Also a source of action-0x90-building-aura."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x93.c",
@@ -249,13 +250,13 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
     "verdict": "machine",
     "machine": "he-start-alloc-geliebte",
-    "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunAction0x6f (RUN:he_RunAction0x6f)."
+    "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunAction0x6f (RUN:he_RunAction0x6f). Also a source of action-0x6f-geliebte."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
     "verdict": "machine",
     "machine": "he-start-assassin-action",
-    "reason": "Create handler of kind 0x99; its outcome is the first state of he_RunAssassinAction (RUN:he_RunAssassinAction)."
+    "reason": "Create handler of kind 0x99; its outcome is the first state of he_RunAssassinAction (RUN:he_RunAssassinAction). Also a source of action-assassin."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c",
@@ -290,19 +291,19 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c",
     "verdict": "machine",
     "machine": "he-start-court-trial",
-    "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunAction0x2c (RUN:he_RunAction0x2c)."
+    "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunAction0x2c (RUN:he_RunAction0x2c). Also a source of action-0x2c-prozess."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
     "verdict": "machine",
     "machine": "he-start-courtship",
-    "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunCourtship (RUN:he_RunCourtship)."
+    "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunCourtship (RUN:he_RunCourtship). Also a source of action-courtship."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
     "verdict": "machine",
     "machine": "he-start-death-pact",
-    "reason": "Create handler of kind 0x8a; its outcome is the first state of he_RunDeathPact (RUN:he_RunDeathPact)."
+    "reason": "Create handler of kind 0x8a; its outcome is the first state of he_RunDeathPact (RUN:he_RunDeathPact). Also a source of action-death-pact."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartDuellChallenge.c",
@@ -332,7 +333,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
     "verdict": "machine",
     "machine": "he-start-entfuehren",
-    "reason": "Create handler of kind 0x3c; its outcome is the first state of he_RunEntfuehren (RUN:he_RunEntfuehren)."
+    "reason": "Create handler of kind 0x3c; its outcome is the first state of he_RunEntfuehren (RUN:he_RunEntfuehren). Also a source of action-entfuehren."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartErnten.c",
@@ -419,7 +420,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
     "verdict": "machine",
     "machine": "he-start-hauch-des-verfalls",
-    "reason": "Create handler of kind 0x89; its outcome is the first state of he_RunHauchDesVerfalls (RUN:he_RunHauchDesVerfalls)."
+    "reason": "Create handler of kind 0x89; its outcome is the first state of he_RunHauchDesVerfalls (RUN:he_RunHauchDesVerfalls). Also a source of action-hauch-des-verfalls."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c",
@@ -503,7 +504,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
     "verdict": "machine",
     "machine": "he-start-pamphlet",
-    "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunAction53 (RUN:he_RunAction53)."
+    "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunAction53 (RUN:he_RunAction53). Also a source of action-0x35-pamphlet."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicApDrain.c",
@@ -527,7 +528,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartRazzia.c",
     "verdict": "machine",
     "machine": "he-start-razzia",
-    "reason": "Create handler of kind 0x44; its outcome is the first state of he_RunRazzia (RUN:he_RunRazzia)."
+    "reason": "Create handler of kind 0x44; its outcome is the first state of he_RunRazzia (RUN:he_RunRazzia). Also a source of action-razzia."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c",
@@ -610,11 +611,6 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
     "verdict": "part-of",
     "machine": "he-run-upgraden"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartVorkommenGefundenMsg.c",
-    "verdict": "stateless",
-    "reason": "Create handler of kind 0xa (dispatch he_RunNeueVorkommenSuchen) with an empty body."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c",
@@ -742,16 +738,6 @@
     "file": "src/Develop/DieGildeAddOn/game/he_event_messagebox.c",
     "verdict": "machine",
     "machine": "he-run-event-messagebox"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_AllocTransport.c",
-    "verdict": "part-of",
-    "machine": "he-run-transport"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_InitStreife.c",
-    "verdict": "part-of",
-    "machine": "he-update-robbery-action"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_fn_Handlung.c",

@@ -378,7 +378,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c",
     "verdict": "part-of",
     "machine": "wunder-action",
-    "reason": "Applies one of six miracle effects (NEAR_MATCHING): wealth gift, halving of health debt for persons below -20, building repair, office command, attribute boost, or money to the poorest dynasty, then messages all players."
+    "reason": "Applies one of six miracle effects (NEAR_MATCHING; the listing has the same calls and constants): a wealth gift of 2 to 4 percent, a coin flip per person below -20 health that raises health by half its size, lightning that takes 10 to 25 off byte +0x5c of a building (text 0x1dfc), loss of an office seat, a talent set to 0 to 20, or money to the poorest dynasty, then messages all players."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyOfficePercentCredit.c",

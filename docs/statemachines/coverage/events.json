@@ -117,7 +117,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c",
     "verdict": "part-of",
-    "machine": "script-slot-lifecycle"
+    "machine": "script-slot-lifecycle",
+    "reason": "evt_RequestScriptExit starts a script's exit function or frees its slot. Also a source of cut-evt-script-exit, which calls it for every waiting gfx script."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c",

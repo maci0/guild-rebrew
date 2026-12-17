@@ -15,6 +15,14 @@
       "va": "0x0047f6b0",
       "status": "SIZE_MISMATCH",
       "basis": "native"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [

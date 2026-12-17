@@ -68,6 +68,13 @@
       "doc": "The found entry is a file on disk (source == 0), not an archive member."
     },
     {
+      "name": "disk_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The C runtime remove() of the file on disk succeeded (returned 0)."
+    },
+    {
       "name": "pending",
       "role": "internal",
       "type": "int",
@@ -95,7 +102,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "vfs_RemoveFile dropped the entry and asked the C runtime to delete the file."
+      "doc": "Return value of vfs_RemoveFile: 1 when the entry was dropped and remove() deleted the file on disk."
     }
   ],
   "events": [
@@ -245,8 +252,11 @@
       "from": "loaded",
       "to": "loaded",
       "event": "finish",
-      "doc": "Finishing a directory twice changes nothing.",
-      "src": "vfs.c:669"
+      "actions": [
+        "count = 0"
+      ],
+      "doc": "Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable.",
+      "src": "vfs.c:666"
     },
     {
       "from": "loaded",
@@ -290,14 +300,14 @@
       "guard": "name_known && count > 0 && entry_is_loose",
       "actions": [
         "count--",
-        "removed = 1"
+        "removed = disk_ok"
       ],
       "calls": [
         "vfs_GetFilePath",
         "remove",
         "m_FreeTracked"
       ],
-      "doc": "A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk.",
+      "doc": "A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0.",
       "src": "vfs.c:1466"
     },
     {

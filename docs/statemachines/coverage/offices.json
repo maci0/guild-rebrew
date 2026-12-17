@@ -10,34 +10,9 @@
     "machine": "amt-office-application"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c",
-    "verdict": "part-of",
-    "machine": "gs-straftat-record-state"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/command/cm_ExSimCommand.c",
     "verdict": "part-of",
     "machine": "amt-office-swap"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c",
-    "verdict": "part-of",
-    "machine": "gs-straftat-record-state"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c",
-    "verdict": "part-of",
-    "machine": "gs-straftat-record-state"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c",
-    "verdict": "part-of",
-    "machine": "gs-straftat-record-state"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/command.c",
-    "verdict": "part-of",
-    "machine": "gs-straftat-record-state"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/aemter.c",
@@ -47,7 +22,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c",
     "verdict": "stateless",
-    "reason": "Executes one building order (Gebaeude bauen, build a building) from the action table at 0x4a4xxx. Despite the amt_ prefix it holds no office, election or court state."
+    "reason": "AI build order helper called by ai_RunBetriebBauen, ai_RunWohnsitzBauen, ai_RunBaumeister, RunBuergermeister and other AI run functions: resolves the building's group file and sends HE message 13 (build) with cost, site position and yaw through cm_SendCopyEntityData. Despite the amt_ prefix it holds no office state and keeps nothing between calls."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/aemter_c/amt_GetDesireByName.c",
@@ -262,16 +237,12 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
     "verdict": "machine",
-    "machine": "gs-straftat-record-state"
+    "machine": "gs-straftat-record-state",
+    "reason": "Primary source of gs-straftat-record-state. Also a source of cm-straftat-record-state (gs_RemoveStraftat)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c",
     "verdict": "machine",
     "machine": "gs-court-trial-start"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOnServer/server.c",
-    "verdict": "part-of",
-    "machine": "amt-office-table-lifecycle"
   }
 ]

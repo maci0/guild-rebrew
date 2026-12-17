@@ -39,7 +39,7 @@ stateDiagram-v2
 | 0 | 0 Not set | apply |  | 1 Full set sent | The first call sends depth mode, blending, filtering, mip level, dithering, specular and fog states in full, then marks the device as set and caches the block. | `full_set = 1` | `IDirect3DDevice::SetRenderState` `IDirect3DDevice::SetTextureStageState` | `0x00436d9b` |
 | 1 | 1 Full set sent | apply | `differs` | 1 Full set sent | Only the options that changed since the cached block are sent; the depth mode is sent every time. The new block replaces the cache. |  | `IDirect3DDevice::SetRenderState` `IDirect3DDevice::SetTextureStageState` | `0x00436564` |
 | 2 | 1 Full set sent | apply | `!differs` | 1 Full set sent | Nothing changed except the depth mode, which is resent; the cache is rewritten with the same bytes. |  |  | `0x0043689d` |
-| 3 | 1 Full set sent | create-device |  | 0 Not set | A new device starts without state, so the next apply sends the full set again. | `full_set = 0` |  | `d3d_CreateRenderDevice.c:121` |
+| 3 | 1 Full set sent | create-device |  | 0 Not set | A new device starts without state, so the next apply sends the full set again. | `full_set = 0` |  | `0x004364d1` |
 
 ## Events
 

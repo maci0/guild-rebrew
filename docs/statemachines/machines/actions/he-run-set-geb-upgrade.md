@@ -10,7 +10,7 @@ A building grows to its next stage when its building time is over. Runs action k
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
+| sequence | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
 ![Building upgrade (Gebaeude = building), kind 0x1e](../../svg/actions/he-run-set-geb-upgrade.svg)
 
@@ -22,6 +22,7 @@ stateDiagram-v2
     state "any state" as any_state
     [*] --> s0
     any_state --> s1: cancel
+    s1 --> s2: step [building_ok]
     s1 --> s2: step
     s0 --> s2: step [building_ok]
     s0 --> s2: step
@@ -41,9 +42,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). |  |  | `he_RunSetGebUpgrade.c:93` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded. | `upgrade_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunSetGebUpgrade.c:98` |
-| 2 | 0 Upgrade pending | step | `building_ok` | Freed | Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607. | `upgraded = 1`<br>`upgrade_bit = 0` | `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `cm_SendSetGebUpgrade` `cm_RequestChangeBits` `he_FreeAction` | `he_RunSetGebUpgrade.c:88` |
-| 3 | 0 Upgrade pending | step |  | Freed | The building no longer exists, so there is nothing to upgrade and nobody is told. |  | `he_FreeAction` | `he_RunSetGebUpgrade.c:91` |
+| 1 | -1/-2 Cancel requested | step | `building_ok` | Freed | Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded. | `upgrade_bit = 0` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunSetGebUpgrade.c:98` |
+| 2 | -1/-2 Cancel requested | step |  | Freed | Upgrade cancelled and the building no longer exists, so only the action record is freed. |  | `he_FreeAction` | `he_RunSetGebUpgrade.c:96` |
+| 3 | 0 Upgrade pending | step | `building_ok` | Freed | Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607. | `upgraded = 1`<br>`upgrade_bit = 0` | `gm_FindBuildingOwner` `he_MessageBoxQuickjump` `cm_SendSetGebUpgrade` `cm_RequestChangeBits` `he_FreeAction` | `he_RunSetGebUpgrade.c:88` |
+| 4 | 0 Upgrade pending | step |  | Freed | The building no longer exists, so there is nothing to upgrade and nobody is told. |  | `he_FreeAction` | `he_RunSetGebUpgrade.c:91` |
 
 ## Events
 

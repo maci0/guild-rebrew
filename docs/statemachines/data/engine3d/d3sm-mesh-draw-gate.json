@@ -177,7 +177,7 @@
         "d3_RasterizeHeightTriangle"
       ],
       "doc": "A normal front facing triangle is drawn with its corners clamped to the image.",
-      "src": "d3sm_DrawMeshTriangles.c:263"
+      "src": "0x0045b05f"
     },
     {
       "from": "classify",
@@ -193,7 +193,7 @@
         "m_FreeTracked"
       ],
       "doc": "All triangles are done and the point buffer is freed. In the simulator, fire draw-mesh again to end the mesh.",
-      "src": "d3sm_DrawMeshTriangles.c:273"
+      "src": "0x0045b1b6"
     }
   ],
   "notes": [

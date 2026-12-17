@@ -1824,7 +1824,6 @@ Game functions cited as the source of a machine.
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | RELOC |
 | `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | NEAR_MATCHING |
 | `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
-| `d3_UpdateRain` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | NEAR_MATCHING |
 | `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | RELOC |
 | `d3_UpdateScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NEAR_MATCHING |
@@ -2312,6 +2311,7 @@ Game functions cited as the source of a machine.
 | `gm_RunIntimidationAction` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | RELOC |
+| `gm_RunRoundUpdate` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Round change update](machines/game-rules/round-update.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | RELOC |
@@ -2809,6 +2809,7 @@ Game functions cited as the source of a machine.
 | `he_StepTransportCarrier` | [Transport stepper, carrier (type 1)](machines/actions/he-step-transport-carrier.md) | source | RELOC |
 | `he_StepTransportCart` | [Transport stepper, cart (type 2)](machines/actions/he-step-transport-cart.md) | source | RELOC |
 | `he_StepTransportEntry` | [Transport stepper, entry into a Gebaeude (type 4)](machines/actions/he-step-transport-entry.md) | source | RELOC |
+| `he_StepTransportEntry` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | source | RELOC |
 | `he_TickApEvents` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | RELOC |
 | `he_TickApEvents` | [Event slot countdown for action points and money (he_ApEvents)](machines/actions/he-tick-ap-events.md) | source | RELOC |
 | `he_TickEventDeals` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | EXACT |

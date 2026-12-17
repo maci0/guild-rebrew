@@ -200,7 +200,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c",
     "verdict": "machine",
-    "machine": "action-meisterpruefung-notice-prompt"
+    "machine": "action-meisterpruefung-notice-prompt",
+    "reason": "Primary source of action-meisterpruefung-notice-prompt (kind 0x7e). Its write of +0xb0 on the linked kind 0x7f record also feeds action-0x7f-offer."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPassed.c",
@@ -293,7 +294,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
     "verdict": "machine",
     "machine": "action-queued-dispatch",
-    "reason": "Per-frame loop that dispatches each active action record to the handler table by kind."
+    "reason": "Per-frame loop that dispatches each active action record to the handler table by kind. Also a source of action-death-pact-prompt and action-record-lifecycle."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunRaubzug.c",
@@ -332,18 +333,6 @@
     "reason": "State machine over action_state for action kind 98; read from native code (NEAR_MATCHING). Also source of action-schutzgeld-answer."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartElectionCampaign.c",
-    "verdict": "part-of",
-    "machine": "action-election-campaign",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
-    "verdict": "part-of",
-    "machine": "action-entfuehren",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x3d.c",
     "verdict": "part-of",
     "machine": "action-entfuehrung-hostage",
@@ -365,30 +354,12 @@
     "file": "src/Develop/DieGildeAddOn/game/he_OpenProfessionHelpEvents.c",
     "verdict": "part-of",
     "machine": "action-event-0x83-text-queue",
-    "reason": "Start handler: sets the fields this machine reads."
+    "reason": "Create handler of kind 0x83: sets the fields this machine reads."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0x84Rumors.c",
     "verdict": "part-of",
     "machine": "action-event-0x84-rumors",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartEvent0x85.c",
-    "verdict": "part-of",
-    "machine": "action-event-0x85",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c",
-    "verdict": "part-of",
-    "machine": "action-fire-event",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFriedhofStealAction.c",
-    "verdict": "part-of",
-    "machine": "action-friedhof-steal",
     "reason": "Start handler: sets the fields this machine reads."
   },
   {
@@ -404,46 +375,10 @@
     "reason": "Start handler: sets the fields this machine reads."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeKaufangebot.c",
-    "verdict": "part-of",
-    "machine": "action-gebaeude-kaufangebot",
-    "reason": "Start handler: sets the fields this machine reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHireWorkerJob.c",
-    "verdict": "part-of",
-    "machine": "action-hire-worker-job",
-    "reason": "GOLD edition copy of he_RunHireWorkerJob with an identical body."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c",
-    "verdict": "part-of",
-    "machine": "action-gebaeude-reparieren",
-    "reason": "Start handler: sets the repair bit and the first call time."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGetier.c",
-    "verdict": "part-of",
-    "machine": "action-getier",
-    "reason": "Start handler: assigns the workers and the first call time."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGrabpflege.c",
-    "verdict": "part-of",
-    "machine": "action-grabpflege",
-    "reason": "Start handler: assigns the worker, initializes care, time budget and state 0."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_HasActiveGrabpflege.c",
     "verdict": "part-of",
     "machine": "action-grabpflege",
     "reason": "Duplicate check over active kind 0x8d records."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c",
-    "verdict": "part-of",
-    "machine": "action-handelsroute-trade",
-    "reason": "Start handler: duplicate check, first transport request, retry counter."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c",
@@ -452,40 +387,10 @@
     "reason": "Reader that counts kind 0xb records with +0xf1 == 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
-    "verdict": "part-of",
-    "machine": "action-hauch-des-verfalls",
-    "reason": "Start handler: duplicate check, health cost, crime record, state 0."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyHauchDesVerfalls.c",
     "verdict": "part-of",
     "machine": "action-hauch-des-verfalls",
     "reason": "Result message posted from state 4."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c",
-    "verdict": "part-of",
-    "machine": "action-hausbrand",
-    "reason": "Start handler: resets helper ids and stage, scales the fire budget."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHeilen.c",
-    "verdict": "part-of",
-    "machine": "action-heilen",
-    "reason": "Start handler: assigns the patient and sets the heal budget to 200."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
-    "verdict": "part-of",
-    "machine": "action-heimsuchung",
-    "reason": "Start handler of kind 0x88: duplicate check, health cost, state 0 through cm_SendSetHE."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_NotifyHeimsuchung.c",
-    "verdict": "part-of",
-    "machine": "action-heimsuchung",
-    "reason": "Announcement posted on the 2 to 3 transition."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocRndGeselle.c",
@@ -500,44 +405,16 @@
     "reason": "Start handler of kind 7: sets the first call time."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c",
-    "verdict": "part-of",
-    "machine": "action-hire-worker-job",
-    "reason": "Start handler of kind 6: sets the first call time."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c",
-    "verdict": "part-of",
-    "machine": "action-init-betrieb",
-    "reason": "Start handler: requests the worker or new character awaited in state 0."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_InitInvitation.c",
     "verdict": "part-of",
     "machine": "action-invitation",
     "reason": "Start handler: sets the first call time and state 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c",
-    "verdict": "part-of",
-    "machine": "action-kraeuter",
-    "reason": "Start handler: assigns the workers and sets state 1."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocKredit.c",
     "verdict": "part-of",
     "machine": "action-kredit",
     "reason": "Start handler: copies the term, stores the end time, informs the lender."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c",
-    "verdict": "part-of",
-    "machine": "action-level-training"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefung.c",
-    "verdict": "part-of",
-    "machine": "action-meisterpruefung"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefDialog.c",
@@ -550,29 +427,10 @@
     "machine": "action-meisterpruefung-notice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c",
-    "verdict": "part-of",
-    "machine": "action-meisterpruefung-notice"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungNotice.c",
-    "verdict": "part-of",
-    "machine": "action-meisterpruefung-notice-prompt"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungPrompt.c",
-    "verdict": "part-of",
-    "machine": "action-meisterpruefung-prompt"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMissionCheck.c",
-    "verdict": "part-of",
-    "machine": "action-mission-check"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_StartVorkommenGefundenMsg.c",
     "verdict": "part-of",
-    "machine": "action-neue-vorkommen-suchen"
+    "machine": "action-neue-vorkommen-suchen",
+    "reason": "Create handler of kind 0xa registered for he_RunNeueVorkommenSuchen; its body is empty, so it sets none of the machine's fields."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocTimedFlagAction.c",
@@ -583,41 +441,6 @@
     "file": "src/Develop/DieGildeAddOn/game/he_InitOfficeAudit.c",
     "verdict": "part-of",
     "machine": "action-office-audit"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x67.c",
-    "verdict": "part-of",
-    "machine": "action-pacht"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicApDrain.c",
-    "verdict": "part-of",
-    "machine": "action-periodic-ap-drain"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicStipend.c",
-    "verdict": "part-of",
-    "machine": "action-periodic-stipend"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c",
-    "verdict": "part-of",
-    "machine": "action-plague-event"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_InitPoliticians.c",
-    "verdict": "part-of",
-    "machine": "action-politicians"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c",
-    "verdict": "part-of",
-    "machine": "action-predigt"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMarktSupervisor.c",
-    "verdict": "part-of",
-    "machine": "action-markt-supervisor"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocProduktion.c",
@@ -638,36 +461,6 @@
     "reason": "Creation handler of kind 0x75: sets the first due time."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRazzia.c",
-    "verdict": "part-of",
-    "machine": "action-razzia",
-    "reason": "Creation handler of kind 68: sends the first SetHE command."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetHE.c",
-    "verdict": "part-of",
-    "machine": "action-razzia",
-    "reason": "Queues the SetHE packet whose execution writes action_state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
-    "verdict": "part-of",
-    "machine": "action-queued-dispatch",
-    "reason": "Called before every dispatch; writes action_state = -2 for records whose owner is invalid. Source of the cancel event in action-pruegel, action-raubzug, action-razzia and action-produktion."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c",
-    "verdict": "part-of",
-    "machine": "action-resource-suchen",
-    "reason": "Start handler: sets the due time."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c",
-    "verdict": "part-of",
-    "machine": "action-rohstoffsuchen",
-    "reason": "Start handler: binds actors, initialises state 0, budget and yield."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSabotage.c",
     "verdict": "part-of",
     "machine": "action-sabotage",
@@ -677,12 +470,6 @@
     "file": "src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c",
     "verdict": "part-of",
     "machine": "action-schutzgeld",
-    "reason": "Start handler: sets state 1 and f_b8 = -1."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
-    "verdict": "part-of",
-    "machine": "action-schutzgeld",
-    "reason": "Owner dialog (action kind 99) writes f_b8 and the due time of the Schutzgeld record. Its own dialog machine belongs to the slice part that lists this file."
+    "reason": "Create handler of kind 0x62: sets state 1 and f_b8 = -1."
   }
 ]

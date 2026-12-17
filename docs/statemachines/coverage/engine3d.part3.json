@@ -62,7 +62,8 @@
   {
     "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
     "verdict": "machine",
-    "machine": "d3-sun-rays-fade"
+    "machine": "d3-sun-rays-fade",
+    "reason": "Primary source of d3-sun-rays-fade."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateTerrainSeasonTextures.c",
@@ -97,7 +98,8 @@
   {
     "file": "src/Develop/Units/d3/d3_object.c",
     "verdict": "machine",
-    "machine": "d3-object-teardown"
+    "machine": "d3-object-teardown",
+    "reason": "Primary source of d3-object-teardown. Also a source of d3-object-dispose."
   },
   {
     "file": "src/Develop/Units/d3/d3_particle_emitters.c",
@@ -165,16 +167,6 @@
     "machine": "dd-select-device-dialog"
   },
   {
-    "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
-    "verdict": "part-of",
-    "machine": "plant-slot-command"
-  },
-  {
-    "file": "src/Develop/Units/d3/plt_UpdatePlantStages.c",
-    "verdict": "part-of",
-    "machine": "plant-slot-lifecycle"
-  },
-  {
     "file": "src/Develop/Units/d3/wr_object.c",
     "verdict": "part-of",
     "machine": "d3-scene-node-tree-writer"
@@ -223,10 +215,5 @@
     "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
-    "verdict": "part-of",
-    "machine": "d3-sun-rays-fade"
   }
 ]

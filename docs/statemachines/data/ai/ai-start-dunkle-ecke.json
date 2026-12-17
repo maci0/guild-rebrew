@@ -165,7 +165,7 @@
       ],
       "returns": "0",
       "src": "ai_StartDunkleEcke.c:20",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered."
     },
     {
       "from": "c-pre",
@@ -174,7 +174,7 @@
         "gm_GetOppositeStatIndex"
       ],
       "src": "ai_StartDunkleEcke.c:23",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow."
     },
     {
       "from": "c-skill",

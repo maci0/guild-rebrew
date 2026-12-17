@@ -444,33 +444,9 @@
   "reason": "Bit 0x100 is detailed in ai-meister-building-update-hour-latch."
  },
  {
-  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c",
-  "verdict": "part-of",
-  "machine": "ai-method-verfluchen",
-  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
- },
- {
-  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartSabotieren.c",
-  "verdict": "part-of",
-  "machine": "ai-start-sabotieren",
-  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
- },
- {
-  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c",
-  "verdict": "part-of",
-  "machine": "ai-start-use-object-military",
-  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
- },
- {
-  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartWohnsitzUpgraden.c",
-  "verdict": "part-of",
-  "machine": "ai-method-wohnsitz-upgraden",
-  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
- },
- {
   "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
   "verdict": "part-of",
   "machine": "ai-entity-turn",
-  "reason": "Holds ai_IsEntityTurnActive, the first test of the entity turn. Not in the candidate list."
+  "reason": "Holds ai_IsEntityTurnActive, the first test of the entity turn, and gm_IsNpcEntityState (kind byte 2 to 5), which entity-kind-lifecycle also uses."
  }
 ]

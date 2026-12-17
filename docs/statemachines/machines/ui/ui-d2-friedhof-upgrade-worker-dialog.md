@@ -10,7 +10,7 @@ Lets the graveyard owner raise one of three skills of a selected helper. Only po
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 5 | 10 |  |
+| sequence | 3 (Component) | 5 | 11 |  |
 
 ![Friedhof improve helper dialog](../../svg/ui/ui-d2-friedhof-upgrade-worker-dialog.svg)
 
@@ -23,14 +23,15 @@ stateDiagram-v2
     state "Closed" as s4
     [*] --> s0
     s0 --> s1: open
-    s1 --> s2: [owner_blocked || !season_ok || running]
+    s1 --> s2: [owner_blocked]
+    s1 --> s2: [!season_ok || running]
     s1 --> s3
     s3 --> s3: click-skill1 [!helper_selected]
     s3 --> s3: click-skill2 [!helper_selected]
     s3 --> s3: click-skill4 [!helper_selected]
-    s3 --> s4: click-skill1 [cmd_ok]
-    s3 --> s4: click-skill2 [cmd_ok]
-    s3 --> s4: click-skill4 [cmd_ok]
+    s3 --> s4: click-skill1 [cmd_ok && !skill1_maxed]
+    s3 --> s4: click-skill2 [cmd_ok && !skill2_maxed]
+    s3 --> s4: click-skill4 [cmd_ok && !skill4_maxed]
     s3 --> s4: right-click
     s2 --> [*]
     s4 --> [*]
@@ -51,15 +52,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Possible now? | The owner clicks the improve helpers contact. | `skill = 0` | `gm_GetSeason` `d2_CheckOwnerBlocked` `he_StartHandlungSearch` | `d2_RunFriedhofUpgradeWorkerDialog.c:58` |
-| 1 | Possible now? | automatic | `owner_blocked \|\| !season_ok \|\| running` | Not opened | One of the three conditions fails. |  | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunFriedhofUpgradeWorkerDialog.c:59` |
-| 2 | Possible now? | automatic |  | Skill choice shown | Owner, season and running action allow it, so the player can pick a helper and a skill to improve. |  | `d2_LoadForm` `d2_InitPlayerBar` | `d2_RunFriedhofUpgradeWorkerDialog.c:74` |
-| 3 | Skill choice shown | click-skill1 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
-| 4 | Skill choice shown | click-skill2 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
-| 5 | Skill choice shown | click-skill4 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
-| 6 | Skill choice shown | click-skill1 | `cmd_ok` | Closed | The first skill of the helper is raised. | `skill = 1` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
-| 7 | Skill choice shown | click-skill2 | `cmd_ok` | Closed | The second skill of the helper is raised. | `skill = 2` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
-| 8 | Skill choice shown | click-skill4 | `cmd_ok` | Closed | The third skill of the helper is raised. | `skill = 4` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
-| 9 | Skill choice shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofUpgradeWorkerDialog.c:88` |
+| 1 | Possible now? | automatic | `owner_blocked` | Not opened | The building's master runs the business, so the function returns at once: no message box and no end of the camera mode. |  |  | `d2_RunFriedhofUpgradeWorkerDialog.c:59` |
+| 2 | Possible now? | automatic | `!season_ok \|\| running` | Not opened | Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends. |  | `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunFriedhofUpgradeWorkerDialog.c:62` |
+| 3 | Possible now? | automatic |  | Skill choice shown | Owner, season and running action allow it, so the player can pick a helper and a skill to improve. |  | `d2_LoadForm` `d2_InitPlayerBar` | `d2_RunFriedhofUpgradeWorkerDialog.c:74` |
+| 4 | Skill choice shown | click-skill1 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
+| 5 | Skill choice shown | click-skill2 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
+| 6 | Skill choice shown | click-skill4 | `!helper_selected` | Skill choice shown | No helper is selected; a message asks for one. |  | `d2_ShowModalMessageBox` | `d2_RunFriedhofUpgradeWorkerDialog.c:131` |
+| 7 | Skill choice shown | click-skill1 | `cmd_ok && !skill1_maxed` | Closed | The first skill of the helper is raised. | `skill = 1` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
+| 8 | Skill choice shown | click-skill2 | `cmd_ok && !skill2_maxed` | Closed | The second skill of the helper is raised. | `skill = 2` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
+| 9 | Skill choice shown | click-skill4 | `cmd_ok && !skill4_maxed` | Closed | The third skill of the helper is raised. | `skill = 4` | `d2_SendFriedhofUpgradeWorkerCmd` | `d2_RunFriedhofUpgradeWorkerDialog.c:133` |
+| 10 | Skill choice shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofUpgradeWorkerDialog.c:88` |
 
 ## Events
 
@@ -80,6 +82,9 @@ stateDiagram-v2
 | `running` | input | bool | 0 |  | A Handlung of type 0x8f already exists for this building. |
 | `helper_selected` | input | bool | 1 |  | An entity slot has its selected flag set (chosen on the player bar). |
 | `cmd_ok` | input | bool | 1 |  | d2_SendFriedhofUpgradeWorkerCmd returned nonzero. |
+| `skill1_maxed` | input | bool | 0 |  | The selected helper's skill 1 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked. |
+| `skill2_maxed` | input | bool | 0 |  | The selected helper's skill 2 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked. |
+| `skill4_maxed` | input | bool | 0 |  | The selected helper's skill 4 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked. |
 | `skill` | output | int | 0 |  | Skill id sent: 1, 2 or 4. |
 
 ## Sources

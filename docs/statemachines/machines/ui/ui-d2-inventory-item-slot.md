@@ -49,7 +49,7 @@ stateDiagram-v2
 | 4 | Item shown, usable | update | `is_special && in_use` | Item shown, in use | The special item was activated, so its button is disabled. |  | `d2_SetElementEnabled` | `0x005c5f5a` |
 | 5 | Item shown, in use | update | `!in_use` | Item shown, usable | The effect ended. The button is enabled again and its fill cleared. |  | `d2_SetElementEnabled` | `0x005c5f91` |
 | 6 | Item shown, usable | update |  | Item shown, usable | Count and tooltip are refreshed. A picked amount is passed to the display counter of the item's picture. | `result = clicked_amount != 0` | `d2_SetElementValue` `d2_SetDisplayCounter` | `0x005c5fdc` |
-| 7 | Item shown, in use | update |  | Item shown, in use | The fill is updated to 1 minus elapsed over total duration. |  |  | `0x005c5f5a` |
+| 7 | Item shown, in use | update |  | Item shown, in use | Count and tooltip are refreshed as for a ready button, the button stays disabled and the fill is updated to 1 minus elapsed over total duration. A picked amount still goes to the display counter of the item's picture. | `result = clicked_amount != 0` | `d2_SetElementValue` `d2_SetElementEnabled` `d2_SetDisplayCounter` | `0x005c5f5a` |
 
 ## Events
 

@@ -370,7 +370,8 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
     "verdict": "machine",
-    "machine": "ui-d2-mouse-click-dispatch"
+    "machine": "ui-d2-mouse-click-dispatch",
+    "reason": "Primary source of ui-d2-mouse-click-dispatch and of ui-dialog-button-action (the d2_DialogButtonAction value it writes each frame); also a source of ui-dialog-loop."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",

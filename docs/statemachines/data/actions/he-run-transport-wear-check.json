@@ -13,6 +13,13 @@
       "module": "GOLDTL",
       "va": "0x0055ea30",
       "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c",
+      "function": "he_StepTransportEntry",
+      "module": "GOLDTL",
+      "va": "0x0055e4a0",
+      "basis": "source"
     }
   ],
   "variables": [

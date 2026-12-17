@@ -195,7 +195,7 @@
         "cm_RequestModifyHealth",
         "he_PostEntityMessage"
       ],
-      "doc": "The AI person reconciles the two: each gains favor toward the other and both get a message. Code 0x10 tells the AI caller the action was carried out.",
+      "doc": "The AI person reconciles the two: each gains favor toward the other, and each of them who belongs to a player (kind 6 or 7) gets message 0x1de8. Code 0x10 tells the AI caller the action was carried out.",
       "src": "gm_HandleFriedenStiften.c:69"
     },
     {
@@ -262,7 +262,7 @@
         "d2_ShowModalMessageBox",
         "he_PostEntityMessage"
       ],
-      "doc": "The player confirms: 3 points are spent, the two persons gain favor toward each other, both are told by a message and a box reports the result.",
+      "doc": "The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8.",
       "src": "gm_HandleFriedenStiften.c:107"
     },
     {

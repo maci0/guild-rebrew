@@ -22,11 +22,11 @@ stateDiagram-v2
     state "Check fill" as s3
     state "Check blocks" as s4
     [*] --> s0
-    s0 --> s0: alloc [size ≤ 0 || max_items ≤ 0]
+    s0 --> s0: alloc [size == 0 || max_items ≤ 0]
     s0 --> s3: alloc
-    s1 --> s1: alloc [size ≤ 0 || max_items ≤ 0]
+    s1 --> s1: alloc [size == 0 || max_items ≤ 0]
     s1 --> s3: alloc
-    s2 --> s2: alloc [size ≤ 0 || max_items ≤ 0]
+    s2 --> s2: alloc [size == 0 || max_items ≤ 0]
     s2 --> s3: alloc
     s3 --> s2: [used ≥ blocks * max_items]
     s3 --> s1
@@ -61,11 +61,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No block | alloc | `size <= 0 \|\| max_items <= 0` | No block | A pool request with no item size or no items per block is refused and the caller gets no item. | `ret = 0` |  | `m_alloc.c:1154` |
+| 0 | No block | alloc | `size == 0 \|\| max_items <= 0` | No block | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1154` |
 | 1 | No block | alloc |  | Check fill | First block, tag "m:pool_get_free(tp_m_pool)". Size is slot size * max_items + 0x10 header bytes. | `blocks = 1`<br>`used = 1`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1163` |
-| 2 | Free slot available | alloc | `size <= 0 \|\| max_items <= 0` | Free slot available | A pool request with no item size or no items per block is refused and the caller gets no item. | `ret = 0` |  | `m_alloc.c:1154` |
+| 2 | Free slot available | alloc | `size == 0 \|\| max_items <= 0` | Free slot available | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1154` |
 | 3 | Free slot available | alloc |  | Check fill | The slot header receives the owning block pointer, the item is zero filled and the block's count is raised. | `used++`<br>`ret = 1` |  | `m_alloc.c:1209` |
-| 4 | All blocks full | alloc | `size <= 0 \|\| max_items <= 0` | All blocks full | A pool request with no item size or no items per block is refused and the caller gets no item. | `ret = 0` |  | `m_alloc.c:1154` |
+| 4 | All blocks full | alloc | `size == 0 \|\| max_items <= 0` | All blocks full | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1154` |
 | 5 | All blocks full | alloc |  | Check fill | New block, tag "m:pool_alloc(tp_m_pool)", linked in front of the list. | `blocks++`<br>`used++`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1175` |
 | 6 | Check fill | automatic | `used >= blocks * max_items` | All blocks full | The item took the last unused slot. |  |  | `m_alloc.c:1171` |
 | 7 | Check fill | automatic |  | Free slot available | Unused slots remain for later requests. |  |  | `m_alloc.c:1171` |

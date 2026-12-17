@@ -193,7 +193,11 @@
         "result = 0"
       ],
       "src": "0x005cafa5",
-      "doc": "The office kind is outside the known kinds 0 to 8, so there is no list to show."
+      "calls": [
+        "main_RunFrameLoop",
+        "d2_DestroyForm"
+      ],
+      "doc": "The office kind is outside the known kinds 0 to 8, so there is no list to show. The shared fail exit requests a close, runs one frame and destroys the form."
     },
     {
       "from": "rebuild",

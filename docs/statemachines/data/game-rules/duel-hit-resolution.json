@@ -72,6 +72,20 @@
       "doc": "The target has no current action, or only an idle one (action byte +9 is \";\")."
     },
     {
+      "name": "combat_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatActive equals the id at cut_ActivePlayerEntity +4: the fight is part of the active battle."
+    },
+    {
+      "name": "ranged",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The attacker's gear class at +0x58 is 1 or 2, gear that uses up the attacker's active item on each blow."
+    },
+    {
       "name": "hit",
       "role": "output",
       "type": "bool",
@@ -92,6 +106,13 @@
         "5": "defeated"
       },
       "doc": "What the target does."
+    },
+    {
+      "name": "item_used",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "This blow cleared the attacker's active item (gm_FindEntityActiveItem, field +0x20 set to -1)."
     }
   ],
   "events": [
@@ -143,6 +164,28 @@
       "from": "idle",
       "to": "range",
       "event": "hit-frame",
+      "guard": "combat_active && ranged",
+      "actions": [
+        "item_used = 1"
+      ],
+      "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_CalcEntityFlatDistance",
+        "gm_FindEntityActiveItem",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The gear of both fighters is looked up and the distance is measured. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
+      "src": "gm_ResolveDuelHit.c:56"
+    },
+    {
+      "from": "idle",
+      "to": "range",
+      "event": "hit-frame",
+      "actions": [
+        "item_used = 0"
+      ],
       "calls": [
         "gm_GetEquippedCombatGear",
         "gm_CalcEntityFlatDistance"
@@ -154,6 +197,28 @@
       "from": "done",
       "to": "range",
       "event": "hit-frame",
+      "guard": "combat_active && ranged",
+      "actions": [
+        "item_used = 1"
+      ],
+      "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_CalcEntityFlatDistance",
+        "gm_FindEntityActiveItem",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "A fighter strikes or shoots again, and the new blow is judged from the start. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
+      "src": "gm_ResolveDuelHit.c:56"
+    },
+    {
+      "from": "done",
+      "to": "range",
+      "event": "hit-frame",
+      "actions": [
+        "item_used = 0"
+      ],
       "calls": [
         "gm_GetEquippedCombatGear",
         "gm_CalcEntityFlatDistance"
@@ -169,10 +234,9 @@
         "hit = 1"
       ],
       "calls": [
-        "gm_FindEntityActiveItem",
         "d3_ScheduleActionTimer"
       ],
-      "doc": "In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2). A ranged attacker in the active battle also uses up its item.",
+      "doc": "In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2).",
       "src": "gm_ResolveDuelHit.c:70"
     },
     {
@@ -236,9 +300,11 @@
       ],
       "calls": [
         "d3_SpawnBlutEffect",
+        "ch_CancelActionQueue",
+        "ch_NewAnimationAction",
         "d2_ShowStatusBanner"
       ],
-      "doc": "Weapon 0x16e knocks the target out: its alive byte becomes 4 and a status banner (text 0x1188) names the victim.",
+      "doc": "Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim.",
       "src": "gm_ResolveDuelHit.c:145"
     },
     {
@@ -250,6 +316,7 @@
       ],
       "calls": [
         "d3_SpawnBlutEffect",
+        "ch_CancelActionQueue",
         "ch_NewAnimationAction"
       ],
       "doc": "Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen).",

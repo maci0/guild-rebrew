@@ -58,6 +58,13 @@
       "doc": "Action points at player +0x194."
     },
     {
+      "name": "dragging",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_d2_SelectedControl is nonzero: the player holds a control, so a right click does not close the sheet."
+    },
+    {
       "name": "cost",
       "role": "output",
       "type": "int",
@@ -221,6 +228,7 @@
         "cm_RequestModifyHealth",
         "cm_SendCopyEntityData",
         "d2_DispatchTutorialInput",
+        "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
       "doc": "Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c.",
@@ -274,44 +282,48 @@
       "from": "running",
       "to": "closed",
       "event": "rmb",
+      "guard": "!dragging",
       "calls": [
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "doc": "A right click closes the sheet unless a control is being dragged.",
       "src": "d2_RunTalenteDialog.c:213"
     },
     {
       "from": "maxed",
       "to": "closed",
       "event": "rmb",
+      "guard": "!dragging",
       "calls": [
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "doc": "A right click closes the sheet unless a control is being dragged.",
       "src": "d2_RunTalenteDialog.c:213"
     },
     {
       "from": "offer",
       "to": "closed",
       "event": "rmb",
+      "guard": "!dragging",
       "calls": [
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "doc": "A right click closes the sheet unless a control is being dragged.",
       "src": "d2_RunTalenteDialog.c:213"
     },
     {
       "from": "poor",
       "to": "closed",
       "event": "rmb",
+      "guard": "!dragging",
       "calls": [
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "doc": "A right click closes the sheet unless a control is being dragged.",
       "src": "d2_RunTalenteDialog.c:213"
     }
   ],

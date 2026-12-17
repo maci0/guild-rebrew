@@ -1,25 +1,5 @@
 [
  {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunKreditFreigabeDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-kredit-freigabe-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunKreditGeberDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-kredit-geber-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunMissionDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-mission-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunStammtischDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-stammtisch-dialog"
- },
- {
   "file": "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",
   "verdict": "machine",
   "machine": "ui-d2-kerker-zelle-menu"
@@ -102,12 +82,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
   "verdict": "machine",
-  "machine": "ui-d2-message-box"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-message-box-active-lock"
+  "machine": "ui-d2-message-box",
+  "reason": "Primary source of ui-d2-message-box. Also a source of ui-d2-message-box-active-lock."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunMessageFilterDialog.c",
@@ -132,17 +108,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
   "verdict": "machine",
-  "machine": "ui-d2-net-lobby-setup"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-net-lobby-setup-chat-input"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-net-lobby-setup-chat-target"
+  "machine": "ui-d2-net-lobby-setup",
+  "reason": "Primary source of ui-d2-net-lobby-setup. Also a source of ui-d2-net-lobby-setup-chat-input and ui-d2-net-lobby-setup-chat-target."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunOfficeDiscordDialog.c",
@@ -162,12 +129,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-office-list-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-office-list-dialog-row-status"
+  "machine": "ui-d2-office-list-dialog",
+  "reason": "Primary source of ui-d2-office-list-dialog. Also a source of ui-d2-office-list-dialog-row-status."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c",
@@ -197,12 +160,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-personalbuch-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-personalbuch-dialog-row-state"
+  "machine": "ui-d2-personalbuch-dialog",
+  "reason": "Primary source of ui-d2-personalbuch-dialog. Also a source of ui-d2-personalbuch-dialog-row-state."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
@@ -232,12 +191,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-produktion-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-produktion-dialog-order"
+  "machine": "ui-d2-produktion-dialog",
+  "reason": "Primary source of ui-d2-produktion-dialog. Also a source of ui-d2-produktion-dialog-order."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
@@ -302,12 +257,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-room-upgrade-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-room-upgrade-dialog-row"
+  "machine": "ui-d2-room-upgrade-dialog",
+  "reason": "Primary source of ui-d2-room-upgrade-dialog. Also a source of ui-d2-room-upgrade-dialog-row."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c",
@@ -417,12 +368,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-soeldnerbuch-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-soeldnerbuch-dialog-row"
+  "machine": "ui-d2-soeldnerbuch-dialog",
+  "reason": "Primary source of ui-d2-soeldnerbuch-dialog. Also a source of ui-d2-soeldnerbuch-dialog-row."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c",
@@ -462,12 +409,8 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
   "verdict": "machine",
-  "machine": "ui-d2-stammbaum-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-stammbaum-dialog-clickable"
+  "machine": "ui-d2-stammbaum-dialog",
+  "reason": "Primary source of ui-d2-stammbaum-dialog. Also a source of ui-d2-stammbaum-dialog-clickable."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunStammtischDialog.c",

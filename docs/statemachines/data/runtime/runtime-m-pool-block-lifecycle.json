@@ -145,12 +145,12 @@
       "from": "empty",
       "to": "empty",
       "event": "alloc",
-      "guard": "size <= 0 || max_items <= 0",
+      "guard": "size == 0 || max_items <= 0",
       "actions": [
         "ret = 0"
       ],
       "src": "m_alloc.c:1154",
-      "doc": "A pool request with no item size or no items per block is refused and the caller gets no item."
+      "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
       "from": "empty",
@@ -171,12 +171,12 @@
       "from": "open",
       "to": "open",
       "event": "alloc",
-      "guard": "size <= 0 || max_items <= 0",
+      "guard": "size == 0 || max_items <= 0",
       "actions": [
         "ret = 0"
       ],
       "src": "m_alloc.c:1154",
-      "doc": "A pool request with no item size or no items per block is refused and the caller gets no item."
+      "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
       "from": "open",
@@ -193,12 +193,12 @@
       "from": "full",
       "to": "full",
       "event": "alloc",
-      "guard": "size <= 0 || max_items <= 0",
+      "guard": "size == 0 || max_items <= 0",
       "actions": [
         "ret = 0"
       ],
       "src": "m_alloc.c:1154",
-      "doc": "A pool request with no item size or no items per block is refused and the caller gets no item."
+      "doc": "A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted."
     },
     {
       "from": "full",

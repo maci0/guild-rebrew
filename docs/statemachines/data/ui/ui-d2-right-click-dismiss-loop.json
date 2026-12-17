@@ -66,11 +66,8 @@
       "from": "idle",
       "to": "waiting",
       "event": "enter",
-      "actions": [
-        "close_requested = 0"
-      ],
       "src": "d2_RunRightClickDismissLoop.c:10",
-      "doc": "The wait for the player's dismissal begins."
+      "doc": "The wait for the player's dismissal begins. The flag is not cleared here, so a close request still pending from earlier code ends the loop after the first frame."
     },
     {
       "from": "waiting",

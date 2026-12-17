@@ -36,10 +36,10 @@ stateDiagram-v2
     s4 --> s7: btn1
     s5 --> s7: btn1
     s6 --> s7: btn1
-    s3 --> s7: rmb
-    s4 --> s7: rmb
-    s5 --> s7: rmb
-    s6 --> s7: rmb
+    s3 --> s7: rmb [!dragging]
+    s4 --> s7: rmb [!dragging]
+    s5 --> s7: rmb [!dragging]
+    s6 --> s7: rmb [!dragging]
     s1 --> [*]
     s7 --> [*]
 ```
@@ -67,15 +67,15 @@ stateDiagram-v2
 | 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `d2_RunTalenteDialog.c:152` |
 | 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `d2_RunTalenteDialog.c:158` |
 | 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `d2_RunTalenteDialog.c:200` |
-| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d2_DestroyForm` | `d2_RunTalenteDialog.c:216` |
+| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:216` |
 | 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
 | 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
 | 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
 | 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
-| 11 | Open: training in progress | rmb |  | Form destroyed | Only when tp_d2_SelectedControl is 0. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 12 | Open: talent at maximum | rmb |  | Form destroyed | Only when tp_d2_SelectedControl is 0. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 13 | Open: training affordable | rmb |  | Form destroyed | Only when tp_d2_SelectedControl is 0. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 14 | Open: not enough action points | rmb |  | Form destroyed | Only when tp_d2_SelectedControl is 0. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
+| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
+| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
+| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
+| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
 
 ## Events
 
@@ -95,6 +95,7 @@ stateDiagram-v2
 | `privilege` | input | bool | 0 |  | gm_CheckPrivilege(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19. |
 | `training` | input | bool | 0 |  | he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action. |
 | `points` | input | int | 12 | 0..30 | Action points at player +0x194. |
+| `dragging` | input | bool | 0 |  | tp_d2_SelectedControl is nonzero: the player holds a control, so a right click does not close the sheet. |
 | `cost` | output | int | 0 |  | Action point cost shown and charged. |
 | `textId` | output | int | 0 |  | Text id written into window 3. |
 | `started` | output | bool | 0 |  | Command 0x60 was sent. |

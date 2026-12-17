@@ -2923,7 +2923,7 @@ instruction, and edition differences.
 ### [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md)
 
 - The client function is NEAR_MATCHING in GOLDTL and SIZE_MISMATCH in GOLDDETL. The kind tests, the two slot lookups, the reject path and the common exit were read from the GOLDTL binary at the cited addresses.
-- The decay constants were decoded from the GOLDTL client bytes (0x004c8e16 to 0x004c8ee3) and agree with the server twin cm_ExCopyEntityData (EXACT in SERVER) and the client C body: mode 0 or out of range 100, -75, -5, +11; mode 1 85, -85, -8, +9; mode 2 70, -95, -12, +7; mode 3 55, -105, -16, +5; mode 4 or more 40, -115, -20, +3 (upper threshold, lower threshold, change above, change below). The result is clamped to -127..127 (0x004c8f2c to 0x004c8f67).
+- The decay constants were decoded from the GOLDTL client bytes (0x004c8e16 to 0x004c8ee3) and agree with the server twin cm_ExCopyEntityData (EXACT in SERVER) and the client C body: mode 0 100, -75, -5, +11; mode 1 85, -85, -8, +9; mode 2 70, -95, -12, +7; mode 3 55, -105, -16, +5; mode 4 or more 40, -115, -20, +3 (the mode is compared unsigned, so a negative mode also takes this set) (upper threshold, lower threshold, change above, change below). The result is clamped to -127..127 (0x004c8f2c to 0x004c8f67).
 - The server function name cm_ExCopyEntityData is inherited. Its body is this relation update.
 - Matrix names in the client C are gm_EntityRelationMatrix and gm_RelationDeltaMatrix. Rows are source slots, columns are target slots.
 
@@ -3259,6 +3259,10 @@ instruction, and edition differences.
 - In the game all rounds are computed in one call; the player sees one scene. The model steps through the rounds.
 - The reply to the instrument question is cut to its low four bits and at most 6 (0x004de13e to 0x004de15a).
 - Severity changes and the return to the court are described in cut-prozess-trial.
+
+### [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md)
+
+- cut_RunTurnRound writes the deadline (0x772f34) and clears the expired flag at three places, each right before the command's f0 handler runs for a participant: in the first participant loop for an entity of type 6 (0x004e52e8), for the local player's own slot after the loop (0x004e5567), and in the wait loop when the local player's turn comes after the previous active slot is done (0x004e5732). All three are the turn-start event here.
 
 ### [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md)
 
@@ -3794,7 +3798,7 @@ instruction, and edition differences.
 - GOLDTL 0x004528b0 to 0x00452b10 only writes vertex records, clears the per texture batch counts and calls a COM method at vtable +0x2c twice (0x00452917, 0x00452a29); it writes nothing in the effect object, so it does not affect this machine. GOLD 0x00455a80 has the same lifecycle: it calls the +0x310 callback with the global at 0x006333cc (0x00455aa9) and calls d3_DestroyEffect (0x0045632c) when there is no callback or it returns 0. Instead of drawing, GOLD queues the live particles into a sort list at 0x00fc2dc8.
 - Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3_UpdateRockDebrisParticles is not covered by this machine (see d3-rock-debris-particles).
 - d3_SpawnRockDebrisEffect creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.
-- d3_UpdateRain is not a +0x310 callback: its only caller is d3_RenderRainLines (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.
+- d3_UpdateRain is not a +0x310 callback and is not a source of this machine: its only caller is d3_RenderRainLines (call at 0x00415e7c) and it returns nothing. Read natively at 0x00415710: it moves the rain anchor to the camera, adds wind and camera motion to every drop and wraps each coordinate into the range -1 to 1 by steps of 2 (constants at 0x00662a50, 0x00662a48, 0x006629c8). A coordinate beyond -1000 or 1000 is formatted into a local buffer (Drop %li: X is %f, 0x00415a60) and set to 0. It keeps no state outside the rain record.
 - GOLD 0x00455a80 compared with GOLDTL 0x00452740 in full. Lifecycle steps are the same: no +0x310 callback or a 0 return frees the effect (GOLD d3_DestroyEffect 0x0045632c, GOLDTL d3_FreeMeshObject 0x00452ba5); both pass the effect and one global (GOLD 0x006333cc, GOLDTL 0x006b7fac) to the callback. The draw part differs because GOLD has the software renderer: it builds a view matrix (d3_BuildViewMatrix 0x00455b02) and, for each particle (stride 0x54, count +0xd0) with alive bit +0x51 bit 0 and a nonzero byte +0x4f, transforms it to view space, updates the global near and far depth (0x00fc5344, 0x00fc5338), tests it against the viewport bounds 0x00fc2930..0x00fc293c, writes four vertices (stride 0x50 at +0xdc, texture from d3_FindTextureFrame or +0xd4, colour scaled by alpha when texture flag +0x6e bit 0 is set) with clip outcode bits 0 to 3, and marks its two triangles (+0xe0, stride 0x28) visible with bit 7 of +0x24. It then appends the visible triangles, at most the free room of the sort list, to the depth sort list at 0x00fc2dc8 (count 0x00fc2dcc); with the byte at 0x00633450 clear it first recomputes the vertex fog byte +0x42 and uses a float depth key. GOLD writes no other field of the effect object, so the states and transitions of this machine hold for GOLD too.
 
 ### [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md)
@@ -4471,6 +4475,7 @@ instruction, and edition differences.
 
 - gm_Open has rows only for the two servers in functions.tsv (SERVER EXACT, SERVERDE RELOC). The client copy of this function is not part of this source file.
 - Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (spiel.c:3354), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category.
+- fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (spiel.c:921-925, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults.
 
 ### [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md)
 
@@ -5551,6 +5556,7 @@ instruction, and edition differences.
 - he_RunDailyCouncilEvent (actions slice) owns the timing: it runs daily at hour 17, spawns the first candidate always and a second with gm_RandomMod(3) nonzero, then waits for both spawn commands.
 - In Gold the application call goes to amt_SubmitOfficeApplication.
 - The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2681), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.
+- The money roll is gm_RandomMod(cost_hi - cost_lo + 1) (aemter.c:2867). gm_RandomMod takes an unsigned short and returns rand() % n (zufall.c:19), so the range 0x9c401 (levels 1 to 5), 0xea601 (level 6) or 0x186a01 (levels 7 to 9) is cut to 16 bits (0xc401, 0xa601, 0x6a01) and the result is at most 32767, or 27136 for levels 7 to 9. The candidate gets cost_lo plus that, far below cost_hi.
 
 ### [Round update of the council offices](machines/offices/amt-council-office-reconcile.md)
 
@@ -5711,10 +5717,11 @@ instruction, and edition differences.
 ### [Game text compile at start](machines/runtime/runtime-txt-compile.md)
 
 - txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.
-- Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.
+- Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of each .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.
 - The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile", "txt_OpenText" or "txt_openText". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three "String too long" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (lines 242, 264, 356, 362, 374, 379) and native code agree that the define limit and several syntax boxes do not end the run.
 - The output directory strings are "%s\resources\textbin_%s\" and "\project\DieGilde\gfx\textbin\" (0x0042c130, 0x0042c15a).
 - GOLD txt_CompileTextResources (0x0042cbc0, SIZE_MISMATCH) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff.
+- The parse, bank and .res steps run once per #include file: after each .res write the include index is incremented and compared with the include count, and control jumps back to open the next text file while it is lower (0x0042d052..0x0042d064, target 0x0042c33e). Each file gets its own m_alloc'd bank (0x0042cd0a..0x0042cd32, stored per bank index at 0x149d188) and its own <file>.res (name built at 0x0042ced5).
 
 ### [Game window and display device setup](machines/runtime/runtime-display-setup.md)
 
@@ -6046,6 +6053,7 @@ instruction, and edition differences.
 - GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.
 - Entry layout (VfsEntry, checked against GOLDTL vfs_EvictOldestCacheEntry 0x00465850): +0x30 file offset, +0x34 data, +0x38 size, +0x3c kind, +0x40 reference count, +0x44 flags, +0x48 stamp, +0x4c linked entry. Only d2_AddRefcount (0x00469942, 0x00469957) and d2_SubRefcount (0x004699a3) write the count, and only d2_AddRefcount writes the stamp (scan of the 158 GOLDTL functions that load d2_FileObjTable). Pin bit 0 of +0x44 is set, and bit 1 cleared, by d2_LoadResourceFile for every entry it registers (0x0047351f, 0x0047352f); d2_Open loads every pinned entry with a size at startup (0x00470516). Bit 1 of +0x44 is the resolution tier flag that d2_GetResourceData tests.
 - d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount.
+- Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:117-118, 251-252), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:61-62) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank.
 
 ### [2D resource reference count](machines/ui/ui-d2-resource-refcount.md)
 
@@ -6276,7 +6284,7 @@ instruction, and edition differences.
 
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - GOLD (0x00590a80) is 1988 bytes, GOLDTL and GOLDDETL 1955; the GOLD difference was not analysed.
-- The constants were checked in the GOLDTL listing: categories 2 and 5 are skipped (0x0059942d, 0x00599436); button 3 is enabled when the player's entity byte +0x162 is 0x0f or 0x0a (0x0059945c); button 7 when byte +0x160 is 0x34 to 0x39 (0x00599483); action codes are 0x6d4 plus the category (0x00599495, 0x00599595); buttons sit in two columns at x = 0x0f + (n / 2) * 0x5a; type entries use three columns of 0x5a; prototype categories 0x0f and 6 are not listed (0x0059968d); result 2 of gm_CanBuildBuildingType adds image 0x4fb (0x005997fa); text 0x17eb (0x00599411) and loop flags 0x657c7 (0x00599aad).
+- The constants were checked in the GOLDTL listing: categories 2 and 5 are skipped (0x0059942d, 0x00599436); button 3 is enabled when the player's entity byte +0x166 is 0x0f or 0x0a (0x0059945c); button 7 when byte +0x164 is 0x34 to 0x39 (0x00599483); action codes are 0x6d4 plus the category (0x00599495, 0x00599595); buttons sit in two columns at x = 0x30 + (n % 2) * 0x46, y = 0x0f + (n / 2) * 0x5a (0x005994a4 to 0x005994c5); type entries use three columns of 0x5a; prototype categories 0x0f and 6 are not listed (0x0059968d); result 2 of gm_CanBuildBuildingType adds image 0x4fb (0x005997fa); text 0x17eb (0x00599411) and loop flags 0x657c7 (0x00599aad).
 
 ### [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md)
 
@@ -6371,6 +6379,7 @@ instruction, and edition differences.
 - d2_OpenRazziaDialog (lines 29-41): map mode 1 with callback d2_RunStadtwacheDispatchDialog.
 - d2_OpenUeberfallDialog (d2_OpenUeberfallDialog.c:16-21): map mode 4 without a query, callback d2_ConfirmUeberfall.
 - d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog.c:21-24): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
+- Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog.c:34); d2_OpenUeberfallDialog.c:16 and d2_OpenFriedhofGehilfenDialog.c:21-24 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.
 
 ### [City map scrolling and person lookup](machines/ui/ui-d2-city-map-scroll-input.md)
 
@@ -8064,7 +8073,7 @@ instruction, and edition differences.
 
 ### [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md)
 
-- Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. The shared store is at 0x0046d3eb.
+- Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. Each command has its own store; 0x0046d3eb is the $R store, reached after the d2_RenderMarkupLine call at 0x0046d3d9.
 - The start value left is native: the mode slot [ebp-0x1c] is set to 0 at 0x0046c5c2 in the prologue. The only other stores to it are the four commands ($Z 0x0046d3ab, $R 0x0046d3eb, $B 0x0046d3fd, $L 0x0046d414); all other accesses are reads.
 
 ### [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md)

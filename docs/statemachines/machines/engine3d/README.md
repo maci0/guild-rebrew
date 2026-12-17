@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-160 machines, 635 states, 1340 transitions. 1007 of 1007 source files ruled on.
+160 machines, 635 states, 1341 transitions. 1007 of 1007 source files ruled on.
 
 ## Hierarchy
 
@@ -283,7 +283,7 @@ Generated. Do not edit.
 | [Scene fog and far plane cutoff](d3-fog-enable.md) | fsm | 4 | 2 | 5 | source | d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour. |
 | [Scene frame rate counters](d3-scene-frame-rate-counters.md) | fsm | 4 | 2 | 2 | native | Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts. |
 | [Scene frame render pass order](d3-render-scene-frame.md) | sequence | 2 | 23 | 34 | native | Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free. |
-| [Scene object binding to a game entity](d3-bind-entity-scene-object.md) | dispatcher | 3 | 5 | 4 | source | d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity. |
+| [Scene object binding to a game entity](d3-bind-entity-scene-object.md) | dispatcher | 3 | 5 | 5 | source | d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity. |
 | [Scene object dispose sequence](d3-object-dispose.md) | lifecycle | 3 | 7 | 7 | source | d3_DisposeObject releases one scene object: it switches to the object's universe if needed, runs the object's own dispose callback, drops attached effects and animation, unlinks it, recurses into children and unflagged siblings and frees the memory. Each step event is the next phase of the one call. |
 | [Scene object hide and light kind toggle](d3-object-kind-toggle.md) | fsm | 4 | 2 | 7 | source | A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectLightNodes also switches a visible light object whose name starts with 'r' between kind 5 and kind 6. |
 | [Scene object spawn and node kind](d3-object-spawn.md) | dispatcher | 2 | 7 | 7 | source | d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8. |

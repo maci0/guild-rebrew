@@ -934,7 +934,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c",
     "verdict": "part-of",
     "machine": "ai-master-production",
-    "reason": "GOLDDETL only: picks a random free graveyard field and sends the worker allocation command, called by ai_TryHireWorker in the graveyard upkeep step."
+    "reason": "Picks a random free graveyard field and sends the worker allocation command, called by ai_TryHireWorker in the graveyard upkeep step."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_BuryInGrave.c",
@@ -945,7 +945,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: sums fixed bonuses for seven graveyard upgrade objects present and scales the total by 0.0125."
+    "reason": "Sums fixed bonuses for seven graveyard upgrade objects present and scales the total by 0.0125."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcGravePrice.c",
@@ -955,12 +955,12 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcGraveUpgradePrice.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: price of the target grave tier minus half the current tier's price, with the owner's share."
+    "reason": "Price of the target grave tier minus half the current tier's price, with the owner's share."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcSeanceBonus.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: sums bonuses for four graveyard upgrade objects present and maps the total to a seance success factor."
+    "reason": "Sums bonuses for four graveyard upgrade objects present and maps the total to a seance success factor."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CanHireGraveyardWorker.c",
@@ -971,7 +971,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c",
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle",
-    "reason": "GOLDDETL only: gm_DecayServantHealth lowers a kind 0x14 servant's health by its decay less graveyard upgrades (all of it without a non-city owner) and returns 1 so gm_AgeAndUpdateEntity clears the alive byte."
+    "reason": "gm_DecayServantHealth lowers a kind 0x14 servant's health by its decay less graveyard upgrades (all of it without a non-city owner) and returns 1 so gm_AgeAndUpdateEntity clears the alive byte."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_EnqueueSlotCommand.c",
@@ -1001,7 +1001,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_FindLowestCostSlot.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns the valid grave slot with the lowest condition byte below the limit, for a non-city owned graveyard with the required object."
+    "reason": "Returns the valid grave slot with the lowest condition byte below the limit, for a non-city owned graveyard with the required object."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_Free3Fields.c",
@@ -1032,7 +1032,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: finds the building slot entry whose id equals the given record's id, or 0 for a missing or -1 id."
+    "reason": "Finds the building slot entry whose id equals the given record's id, or 0 for a missing or -1 id."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c",
@@ -1047,49 +1047,49 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns a used field entry of a level 1 to 3 graveyard, scanning cyclically from a random index."
+    "reason": "Returns a used field entry of a level 1 to 3 graveyard, scanning cyclically from a random index."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c",
     "verdict": "part-of",
     "machine": "graveyard-section-flags",
-    "reason": "GOLDDETL only: sends graveyard slot request 4 with owner, building and section type, which the activate-section handler applies to the section flags."
+    "reason": "Sends graveyard slot request 4 with owner, building and section type, which the activate-section handler applies to the section flags."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c",
     "verdict": "part-of",
     "machine": "cm-graveyard-command-dispatch",
-    "reason": "GOLDDETL only: despite its name, sends graveyard sub command 0 (bury) with the dead person's id, the graveyard and the slot type and index."
+    "reason": "Despite its name, sends graveyard sub command 0 (bury) with the dead person's id, the graveyard and the slot type and index."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c",
     "verdict": "part-of",
     "machine": "cm-graveyard-command-dispatch",
-    "reason": "GOLDDETL only: sends graveyard sub command 1 (rent a plot) with renter, graveyard, slot type, duration and price."
+    "reason": "Sends graveyard sub command 1 (rent a plot) with renter, graveyard, slot type, duration and price."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c",
     "verdict": "part-of",
     "machine": "graveyard-plot-lifecycle",
-    "reason": "GOLDDETL only: sends graveyard sub command 5 with a condition delta for one plot slot, which gv_UpdateGraveCondition applies."
+    "reason": "Sends graveyard sub command 5 with a condition delta for one plot slot, which gv_UpdateGraveCondition applies."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c",
     "verdict": "part-of",
     "machine": "ui-d2-friedhof-gehilfen-dialog",
-    "reason": "GOLDDETL only: for a non-city owned graveyard records crime 0x1b against the owner and sends the gravedigger allocation command for a field slot."
+    "reason": "For a non-city owned graveyard records crime 0x1b against the owner and sends the gravedigger allocation command for a field slot."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c",
     "verdict": "part-of",
     "machine": "ui-d2-friedhof-dialog",
-    "reason": "GOLDDETL only: sends the move-slot request with payer, building, source and destination work types and cost."
+    "reason": "Sends the move-slot request with payer, building, source and destination work types and cost."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c",
     "verdict": "part-of",
     "machine": "anm-queued-animal-models",
-    "reason": "GOLDDETL only: calls gv_SpawnEntities for a building whose pending spawn count at +0x1e0 is positive."
+    "reason": "GoldTL and GoldDETL only, no GOLD build: calls gv_SpawnEntities for a building whose pending spawn count at +0x1e0 is positive."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AbortActionIfFlag2.c",
@@ -1101,19 +1101,19 @@
     "file": "src/Develop/DieGildeAddOn/game/he_AccumulateEvent0a1Yield.c",
     "verdict": "part-of",
     "machine": "he-update-event0a1",
-    "reason": "GOLDDETL only: adds skill and tech scaled random yield to the action's +0xac total and may fill an empty offer slot at +0xc8 with a unique offer id."
+    "reason": "Adds skill and tech scaled random yield to the action's +0xac total and may fill an empty offer slot at +0xc8 with a unique offer id."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AddActionActor.c",
     "verdict": "part-of",
     "machine": "action-slot-assignment",
-    "reason": "GOLDDETL only: adds the entity's id to the first free of the action's eight actor slots at +0x8c unless it is already listed."
+    "reason": "Adds the entity's id to the first free of the action's eight actor slots at +0x8c unless it is already listed."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AimSensenmann.c",
     "verdict": "part-of",
     "machine": "evt-sensenmann",
-    "reason": "GOLDDETL only: once both scene models are loaded, aims the reaper at the target building, stores position and rotation in the action and sets +0xc4 to 1."
+    "reason": "Once both scene models are loaded, aims the reaper at the target building, stores position and rotation in the action and sets +0xc4 to 1."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocDummyEvent.c",
@@ -1123,7 +1123,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocNone.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: formats an invalid action type message into a local buffer and discards it."
+    "reason": "Formats an invalid action type message into a local buffer and discards it."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocSellObjekt.c",
@@ -1147,7 +1147,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_ApplyAction0x92Favor.c",
     "verdict": "part-of",
     "machine": "action-meisterpruefung",
-    "reason": "GOLDDETL only: renews a grave plot lease through gv_SendExtendProductionTime and tells another human graveyard owner his share."
+    "reason": "Renews a grave plot lease through gv_SendExtendProductionTime and tells another human graveyard owner his share."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ApplyBuildingAura.c",
@@ -1165,13 +1165,13 @@
     "file": "src/Develop/DieGildeAddOn/game/he_ApplyZigeunerBetrothal.c",
     "verdict": "part-of",
     "machine": "action-zigeuner-event-dispatch",
-    "reason": "GOLDDETL only: finds the target's idle workshop worker, sends a kind 0x33 entity data command for it and posts the gypsy message 0x41dc or 0x41dd."
+    "reason": "Finds the target's idle workshop worker, sends a kind 0x33 entity data command for it and posts the gypsy message 0x41dc or 0x41dd."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ApplyZigeunerFavorPenalty.c",
     "verdict": "part-of",
     "machine": "action-zigeuner-event-dispatch",
-    "reason": "GOLDDETL only: lowers office holders' favor toward the target, or every person's favor for a dynasty member, by 20 to 35 and posts the gypsy message."
+    "reason": "Lowers office holders' favor toward the target, or every person's favor for a dynasty member, by 20 to 35 and posts the gypsy message."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ArrangeEntityMarkers.c",
@@ -1195,13 +1195,13 @@
     "file": "src/Develop/DieGildeAddOn/game/he_BroadcastPlagueOutbreak.c",
     "verdict": "part-of",
     "machine": "action-plague-event",
-    "reason": "GOLDDETL only: posts a random plague outbreak message to every dynasty member (kind 6 or 7)."
+    "reason": "Posts a random plague outbreak message to every dynasty member (kind 6 or 7)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_BroadcastReaperEvent.c",
     "verdict": "part-of",
     "machine": "evt-sensenmann",
-    "reason": "GOLDDETL only: posts a random reaper message to every kind 6 entity."
+    "reason": "Posts a random reaper message to every kind 6 entity."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c",
@@ -1213,25 +1213,25 @@
     "file": "src/Develop/DieGildeAddOn/game/he_CancelEntityActions0x23.c",
     "verdict": "part-of",
     "machine": "action-kredit",
-    "reason": "GOLDDETL only: ends every created or replicated kind 0x23 loan whose borrower at +0xb0 is the cleaned-up entity through he_AbortActionIfFlag2."
+    "reason": "Ends every created or replicated kind 0x23 loan whose borrower at +0xb0 is the cleaned-up entity through he_AbortActionIfFlag2."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c",
     "verdict": "part-of",
     "machine": "action-0x95-ahm-unlock-recipe",
-    "reason": "GOLDDETL only: stamps the end time and sends -2 for every kind 0x95 to 0x97 laboratory action on the given building."
+    "reason": "Stamps the end time and sends -2 for every kind 0x95 to 0x97 laboratory action on the given building."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CharacterBehavior.c",
     "verdict": "part-of",
     "machine": "he-run-ueberfall",
-    "reason": "GOLDDETL only: makes each idle actor of the action either play two random gestures or walk to up to three nearby walkable points."
+    "reason": "Makes each idle actor of the action either play two random gestures or walk to up to three nearby walkable points."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ChargeOrCurseZigeuner.c",
     "verdict": "machine",
     "machine": "action-zigeuner-event-dispatch",
-    "reason": "GOLDDETL only: takes 2 to 7 action points by level when the entity has them and posts the gypsy message, else falls through to the gypsy event dispatch."
+    "reason": "Takes 2 to 7 action points by level when the entity has them and posts the gypsy message, else falls through to the gypsy event dispatch."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ClearActionProgress.c",
@@ -1243,24 +1243,24 @@
     "file": "src/Develop/DieGildeAddOn/game/he_ClearActivePlayerActions.c",
     "verdict": "part-of",
     "machine": "action-night-watchman-announcements",
-    "reason": "GOLDDETL only: frees the city's kind 0x73 record and sends a create for a new one stamped with the current time."
+    "reason": "Frees the city's kind 0x73 record and sends a create for a new one stamped with the current time."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ClearDunkleEcke.c",
     "verdict": "part-of",
     "machine": "action-dunkle-ecke",
-    "reason": "GOLDDETL only: for each dark corner building whose corner object's day stamp at +0x28 is over a day old, sends the clear request."
+    "reason": "For each dark corner building whose corner object's day stamp at +0x28 is over a day old, sends the clear request."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c",
     "verdict": "machine",
     "machine": "action-0x6f-geliebte",
-    "reason": "GOLDDETL only: ends created or replicated actions of kinds 0x41, 0x6f, 0x45, 0x2c, 0x47, 0x5e and 0x5f naming the entity, resetting the crime record state for trials."
+    "reason": "Ends created or replicated actions of kinds 0x41, 0x6f, 0x45, 0x2c, 0x47, 0x5e and 0x5f naming the entity, resetting the crime record state for trials."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CollectTransporterDummies.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: scene walk callback that appends names containing dummy_TRANSPORTER to a caller's list of at most 32."
+    "reason": "GoldTL and GoldDETL only, no GOLD build: scene walk callback that appends names containing dummy_TRANSPORTER to a caller's list of at most 32."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CountActionActors.c",
@@ -1275,7 +1275,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CountEntityActions.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: counts the entity's kind 0x35 actions and returns 0 when one already names the given target at +0xbc."
+    "reason": "Counts the entity's kind 0x35 actions and returns 0 when one already names the given target at +0xbc."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CreateAnimatedEntityMarker.c",
@@ -1287,31 +1287,31 @@
     "file": "src/Develop/DieGildeAddOn/game/he_CreateGebaeudeSceneModel.c",
     "verdict": "part-of",
     "machine": "hausbau-action",
-    "reason": "GOLDDETL only: loads the scaffold and building models for a construction site, hides the building, sets build stage fields +0xbc and +0xc8 to -1 and binds the scene object."
+    "reason": "Loads the scaffold and building models for a construction site, hides the building, sets build stage fields +0xbc and +0xc8 to -1 and binds the scene object."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_DetectNearbyPatrolAction.c",
     "verdict": "part-of",
     "machine": "action-einbruch",
-    "reason": "GOLDDETL only: finds an idle patrol (kind 0x43) of another house with a guard within range, sends its guards to the culprit and marks the patrol busy at +0xd4 for 8 hours; used as a detection guard by break-in, beating, robbery and sabotage."
+    "reason": "Finds an idle patrol (kind 0x43) of another house with a guard within range, sends its guards to the culprit and marks the patrol busy at +0xd4 for 8 hours; used as a detection guard by break-in, beating, robbery and sabotage."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureAction0x6b.c",
     "verdict": "part-of",
     "machine": "action-barde-event",
-    "reason": "GOLDDETL only: sends a create for the bard event record (kind 0x6b) owned by the local player when none exists."
+    "reason": "Sends a create for the bard event record (kind 0x6b) owned by the local player when none exists."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureAction0x6d.c",
     "verdict": "part-of",
     "machine": "action-city-population-event",
-    "reason": "GOLDDETL only: sends a create for the immigration record (kind 0x6d) owned by the local player when none exists."
+    "reason": "Sends a create for the immigration record (kind 0x6d) owned by the local player when none exists."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureAction0x7a.c",
     "verdict": "part-of",
     "machine": "action-politicians",
-    "reason": "GOLDDETL only: sends a create for the politicians record (kind 0x7a) owned by the local player when none exists; called at game start."
+    "reason": "Sends a create for the politicians record (kind 0x7a) owned by the local player when none exists; called at game start."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureAhmAction0x98.c",
@@ -1323,7 +1323,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureCityAction0x86And0xa2.c",
     "verdict": "part-of",
     "machine": "action-daily-council-event",
-    "reason": "GOLDDETL only: sends creates for the city's kind 0x86 council record and kind 0xa2 special offices record when either is missing."
+    "reason": "Sends creates for the city's kind 0x86 council record and kind 0xa2 special offices record when either is missing."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_EnsureCityBuilding0x2bActions.c",
@@ -1369,17 +1369,17 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_FindActionMetaName.c",
     "verdict": "lookup",
-    "reason": "GOLDDETL only: maps the entity's job kind at +0x180 to its scene script name from he_ActionJobNames when it works at the given building and, for timed jobs, within opening hours."
+    "reason": "Maps the entity's job kind at +0x180 to its scene script name from he_ActionJobNames when it works at the given building and, for timed jobs, within opening hours; an entity with bit 0x1000000 of +0x1cc set gets no name."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_FindNearestAction0x18.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns the live kind 0x18 record watching the given entity whose target building is nearest to self, skipping one serial."
+    "reason": "Returns the live kind 0x18 record watching the given entity whose target building is nearest to self, skipping one serial."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_FindNextTargetBuilding0a1.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: tries up to three of the action's building types at +0xc0, starting from index +0xbc, and returns the first building found."
+    "reason": "Tries up to three of the action's building types at +0xc0, starting from index +0xbc, and returns the first building found."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_FreeActionEvent154Thunk.c",
@@ -1438,18 +1438,18 @@
     "file": "src/Develop/DieGildeAddOn/game/he_GrantScaledGold0a4.c",
     "verdict": "part-of",
     "machine": "he-update-event0a4",
-    "reason": "GOLDDETL only: pays the entity 1 to 3 times the season price of item 0x2b7."
+    "reason": "Pays the entity 1 to 3 times the season price of item 0x2b7."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_GrantSmallSkillOrFavor0a4.c",
     "verdict": "part-of",
     "machine": "he-update-event0a4",
-    "reason": "GOLDDETL only: gives the entity 3 to 6 action points through gm_ModifyHealth."
+    "reason": "Gives the entity 3 to 6 action points through gm_ModifyHealth."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasActiveAction0x99.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns whether a kind 0x99 assassin record has +0xb0 equal to the key."
+    "reason": "Returns whether a kind 0x99 assassin record has +0xb0 equal to the key."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasActiveAction0xa0.c",
@@ -1459,32 +1459,32 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAction0x2e.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x2e record links the two given entities at +0xac and +0xb0."
+    "reason": "Returns 0 when a kind 0x2e record links the two given entities at +0xac and +0xb0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAction0x62.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x62 record names the building at +0xb0 with +0xb8 equal to 1."
+    "reason": "Returns 0 when a kind 0x62 record names the building at +0xb0 with +0xb8 equal to 1."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAction0x88.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x88 record of the given house targets the given entity at +0xb0."
+    "reason": "Returns 0 when a kind 0x88 record of the given house targets the given entity at +0xb0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAction0x9a.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x9a record links the two given ids at +0xac and +0xb0."
+    "reason": "Returns 0 when a kind 0x9a record links the two given ids at +0xac and +0xb0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAction0x9b.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x9b record names the entity at +0xac."
+    "reason": "Returns 0 when a kind 0x9b record names the entity at +0xac."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveAssassinAction.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: shows the assassin-busy message box and returns 0 when a kind 0x99 record already names the building."
+    "reason": "Shows the assassin-busy message box and returns 0 when a kind 0x99 record already names the building."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveBuildingAction0x18.c",
@@ -1494,12 +1494,12 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasNoActiveEvent04b.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns 0 when a kind 0x4b record links the two given entities at +0xac and +0xb0."
+    "reason": "Returns 0 when a kind 0x4b record links the two given entities at +0xac and +0xb0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_HasZigeunerAction0x9f.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns whether the entity has a kind 0x9f gypsy record."
+    "reason": "Returns whether the entity has a kind 0x9f gypsy record."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InflictAffliction.c",
@@ -1511,43 +1511,43 @@
     "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x02.c",
     "verdict": "part-of",
     "machine": "he-run-upgrade-dummy",
-    "reason": "GOLDDETL only: he_StartUpgradeDummy sets the due time to now plus the object's build hours, or one minute when every entity is controllable."
+    "reason": "he_StartUpgradeDummy sets the due time to now plus the object's build hours, or one minute when every entity is controllable."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x38.c",
     "verdict": "part-of",
     "machine": "he-run-worker-bonus",
-    "reason": "GOLDDETL only: sets the feast's due time to 4 hours after now."
+    "reason": "Sets the feast's due time to 4 hours after now."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x69.c",
     "verdict": "part-of",
     "machine": "he-run-title-grant-event",
-    "reason": "GOLDDETL only: copies the start time to the due time and clears action_state and +0xb4."
+    "reason": "Copies the start time to the due time and clears action_state and +0xb4."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitEvent09e.c",
     "verdict": "part-of",
     "machine": "he-update-event09e",
-    "reason": "GOLDDETL only: clears action_state, stamps the start time, sets the due time a day later at hour 6 and a count of 5 to 20 at +0x58."
+    "reason": "Clears action_state, stamps the start time, sets the due time a day later at hour 6 and a count of 5 to 20 at +0x58."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0a3.c",
     "verdict": "part-of",
     "machine": "he-update-event0a3",
-    "reason": "GOLDDETL only: clears action_state and sets the due time 0 to 1 days and 0 to 29 hours ahead."
+    "reason": "Clears action_state and sets the due time 0 to 1 days and 0 to 29 hours ahead."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0a4.c",
     "verdict": "part-of",
     "machine": "he-update-event0a4",
-    "reason": "GOLDDETL only: clears action_state and sets the due time 0 to 31 days ahead."
+    "reason": "Clears action_state and sets the due time 0 to 31 days ahead."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitEventSystem.c",
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
-    "reason": "GOLDDETL only: registers the create and run handlers of every action kind group and clears the event deal, event and marker tables."
+    "reason": "Registers the create and run handlers of every action kind group and clears the event deal, event and marker tables."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitSimKrankheiten.c",
@@ -1559,7 +1559,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c",
     "verdict": "machine",
     "machine": "action-sim-wirtshaus",
-    "reason": "GOLDDETL only: create handler that sets the due time to now at hour 0x16 minute 0x1e and clears the cursor +0xac and +0xb0."
+    "reason": "Create handler that sets the due time to now at hour 0x16 minute 0x1e and clears the cursor +0xac and +0xb0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitSpecialOffices.c",
@@ -1583,7 +1583,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_InitTrainieren.c",
     "verdict": "part-of",
     "machine": "he-run-trainieren-skill",
-    "reason": "GOLDDETL only: create handler of kind 0x16 that assigns the trainee a building slot, sets due time 30 hours and end time 6 days on, or frees the record when trainee or building is missing."
+    "reason": "Create handler of kind 0x16 that assigns the trainee a building slot, sets due time 30 hours and end time 6 days on, or frees the record when trainee or building is missing."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitializeAction41Time.c",
@@ -1594,65 +1594,65 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/he_IsEntityEligibleForAccident.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns whether a live kind 0 entity is at its work building and its home hashes to this client's shard."
+    "reason": "Returns whether a live kind 0 entity is at its work building and its home hashes to this client's shard."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_IsEntityEligibleForIllness.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: returns whether a live person (kind below 10) is simulated by this client."
+    "reason": "Returns whether a live person (kind below 10) is simulated by this client."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_MessageBoxQuickjump.c",
     "verdict": "stateless",
-    "reason": "GOLDDETL only: builds a kind 0x11 message packet with optional contact name and second text and sends it; shared by many machines."
+    "reason": "Builds a kind 0x11 message packet with optional contact name and second text and sends it; shared by many machines."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyAblassPurchase.c",
     "verdict": "part-of",
     "machine": "ui-d2-ablass-dialog",
-    "reason": "GOLDDETL only: posts the indulgence purchase message, chosen by side and date, to a dynasty member recipient."
+    "reason": "Posts the indulgence purchase message, chosen by side and date, to a dynasty member recipient."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Blocked.c",
     "verdict": "part-of",
     "machine": "action-0x35-pamphlet",
-    "reason": "GOLDDETL only: posts the pamphlet-blocked messages 0x20bf and 0x20c0 to both entities."
+    "reason": "Posts the pamphlet-blocked messages 0x20bf and 0x20c0 to both entities."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyAction0x35Success.c",
     "verdict": "part-of",
     "machine": "action-0x35-pamphlet",
-    "reason": "GOLDDETL only: posts pamphlet success message 0x20be to a dynasty member recipient."
+    "reason": "Posts pamphlet success message 0x20be to a dynasty member recipient."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyAlchemistDiscovery.c",
     "verdict": "part-of",
     "machine": "he-trigger-ahm-lab-event",
-    "reason": "GOLDDETL only: posts the alchemist discovery message with a quick jump to the building to a dynasty member."
+    "reason": "Posts the alchemist discovery message with a quick jump to the building to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyAlchemistEssence.c",
     "verdict": "part-of",
     "machine": "action-0x97-ahm-boost-essence",
-    "reason": "GOLDDETL only: posts the essence message 0x4074 with a quick jump to the actor's home to a dynasty member."
+    "reason": "Posts the essence message 0x4074 with a quick jump to the actor's home to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyConfession.c",
     "verdict": "part-of",
     "machine": "ui-d2-beichte-dialog",
-    "reason": "GOLDDETL only: posts confession message 0x20ba naming the confessor and church to a dynasty member."
+    "reason": "Posts confession message 0x20ba naming the confessor and church to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyContractBatch.c",
     "verdict": "part-of",
     "machine": "graveyard-round-update",
-    "reason": "GOLDDETL only: posts contract message 0x4151 with count, singular or plural text and total to a dynasty member."
+    "reason": "Posts contract message 0x4151 with count, singular or plural text and total to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
-    "reason": "GOLDDETL only: posts message 0x20c6 naming the offender to a dynasty member when cm_ExAddStraftat records a crime."
+    "reason": "Posts message 0x20c6 naming the offender to a dynasty member when cm_ExAddStraftat records a crime."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyDomizil01.c",
@@ -1670,30 +1670,30 @@
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyDomizilAccident.c",
     "verdict": "part-of",
     "machine": "he-trigger-ahm-lab-event",
-    "reason": "GOLDDETL only: posts lab accident message 0x407a with a quick jump to the building to a dynasty member."
+    "reason": "Posts lab accident message 0x407a with a quick jump to the building to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyDomizilEvent.c",
     "verdict": "part-of",
     "machine": "he-trigger-ahm-lab-event",
-    "reason": "GOLDDETL only: posts lab event message 0x407b with a quick jump to the building to a dynasty member."
+    "reason": "Posts lab event message 0x407b with a quick jump to the building to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyDomizilSkillGain.c",
     "verdict": "part-of",
     "machine": "he-trigger-ahm-lab-event",
-    "reason": "GOLDDETL only: posts skill gain message 0x407f with a quick jump to the building to a dynasty member."
+    "reason": "Posts skill gain message 0x407f with a quick jump to the building to a dynasty member."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyDomizilStatus.c",
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
-    "reason": "GOLDDETL only: posts building status message 0x4070 with variant 0 to 2, called from gm_NotifyDomizilCallback, the default cannon slot impact callback."
+    "reason": "Posts building status message 0x4070 with variant 0 to 2, called from gm_NotifyDomizilCallback, the default cannon slot impact callback."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_NotifyFeudDeclared.c",
     "verdict": "part-of",
     "machine": "ai-entity-feud",
-    "reason": "GOLDDETL only: posts a random feud declaration message naming the initiator to a dynasty member recipient."
+    "reason": "Posts a random feud declaration message naming the initiator to a dynasty member recipient."
   }
 ]

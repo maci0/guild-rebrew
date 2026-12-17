@@ -109,7 +109,7 @@
         "full_set = 0"
       ],
       "doc": "A new device starts without state, so the next apply sends the full set again.",
-      "src": "d3d_CreateRenderDevice.c:121"
+      "src": "0x004364d1"
     }
   ],
   "notes": [

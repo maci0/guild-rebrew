@@ -31,7 +31,7 @@
     "file": "src/Develop/DieGildeAddOn/game/SearchGridPathForward.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Gold twin of RunForwardPathSearch (SIZE_MISMATCH in C, listing not compared; recorded in the notes)."
+    "reason": "Gold twin of RunForwardPathSearch. SIZE_MISMATCH in C, but the Gold listing matches the RELOC GoldTL body 0x00421890 (206 instructions) once addresses are masked, as the grid-path-search notes record."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c",
@@ -106,7 +106,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
     "verdict": "machine",
-    "machine": "player-turn-begin"
+    "machine": "player-turn-begin",
+    "reason": "Primary source of player-turn-begin. Also a source of action-daily-routine-worker-flags."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c",
@@ -130,11 +131,6 @@
     "reason": "Computes the favor between two entities from their records and relation data on each call. It stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcProzessBasePenalty.c",
-    "verdict": "lookup",
-    "reason": "Maps the charges of a Prozess (trial) action to a base penalty value."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanBuildBuildingType.c",
     "verdict": "lookup",
     "reason": "Yes or no query: tests title, counts and prerequisites for a building type and player."
@@ -143,7 +139,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
     "verdict": "part-of",
     "machine": "gebaeude-visit",
-    "reason": "Sets the current room of the visited building and asks the room loop of gebaeude-visit (another author's machine) to close and reload."
+    "reason": "Sets the current room of the visited building and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: it resets both view indices to 0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
@@ -169,7 +165,8 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
     "verdict": "machine",
-    "machine": "character-entity-create"
+    "machine": "character-entity-create",
+    "reason": "Primary source of character-entity-create. Also a source of entity-kind-lifecycle."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_DamageRandomBuilding.c",
@@ -672,12 +669,6 @@
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/spiel.c",
-    "verdict": "part-of",
-    "machine": "gm-gebaeude-lifecycle",
-    "reason": "Not in the candidate list; holds gm_SearchStruct, the free slot search."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c",
     "verdict": "part-of",
     "machine": "cannon-shot-solution",
@@ -690,12 +681,6 @@
     "reason": "Not in the candidate list; edge table test used by gm_ExecuteDiceStage."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
-    "verdict": "part-of",
-    "machine": "entity-turn-event-dispatch",
-    "reason": "Not in the candidate list; holds gm_DispatchEntityMessage, the caller of the handlers. Its machine belongs to another author."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AnimateBuildStage.c",
     "verdict": "part-of",
     "machine": "hausbau-action",
@@ -706,11 +691,5 @@
     "verdict": "machine",
     "machine": "privilege-dispatch",
     "reason": "Not in the candidate list; used as the source of the dispatcher."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllBuildingLevels.c",
-    "verdict": "part-of",
-    "machine": "title-rank-advance",
-    "reason": "Not in the candidate list; holds gm_UpdateAllTitles, the caller loop."
   }
 ]

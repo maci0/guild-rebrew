@@ -96,6 +96,7 @@
       "from": "cx",
       "to": "freed",
       "event": "step",
+      "guard": "building_ok",
       "actions": [
         "upgrade_bit = 0"
       ],
@@ -105,6 +106,16 @@
       ],
       "src": "he_RunSetGebUpgrade.c:98",
       "doc": "Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunSetGebUpgrade.c:96",
+      "doc": "Upgrade cancelled and the building no longer exists, so only the action record is freed."
     },
     {
       "from": "s0",

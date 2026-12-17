@@ -201,7 +201,7 @@
   "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
   "verdict": "machine",
   "machine": "ui-d2-world-hud-loop",
-  "reason": "Primary source of ui-d2-world-hud-loop, ui-d2-world-hud-smoke-phase."
+  "reason": "Primary source of ui-d2-world-hud-loop, ui-d2-world-hud-smoke-phase. Also a source of ui-d2-enter-building-objekt."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c",

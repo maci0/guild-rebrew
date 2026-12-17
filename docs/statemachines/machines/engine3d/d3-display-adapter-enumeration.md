@@ -50,11 +50,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | mode | `duplicate` | Dropped | The same resolution and format with another refresh rate is listed only once. |  |  | `d3_EnumerateDisplayAdapters.c:93` |
-| 1 | any state | mode |  | Usable? | The graphics card reports another display mode, and the game checks whether it can use it. |  |  | `d3_EnumerateDisplayAdapters.c:100` |
-| 2 | Usable? | automatic | `!big_enough \|\| !type_ok \|\| (windowed && !desktop_fmt)` | Dropped | Too small, not usable by the 3D hardware, or in windowed play not the desktop's colour format. |  |  | `d3_EnumerateDisplayAdapters.c:103` |
-| 3 | Usable? | automatic | `!checks` | Kept | The adapter is flagged so that depth formats are not tested. The mode is kept without one. | `depth = 0` |  | `d3_EnumerateDisplayAdapters.c:108` |
-| 4 | Usable? | automatic |  | Depth format | The depth formats are tried from best to worst. |  |  | `d3_EnumerateDisplayAdapters.c:109` |
+| 0 | any state | mode | `duplicate` | Dropped | The same resolution and format with another refresh rate is listed only once. |  |  | `0x0041a542` |
+| 1 | any state | mode |  | Usable? | The graphics card reports another display mode, and the game checks whether it can use it. |  |  | `0x0041a59d` |
+| 2 | Usable? | automatic | `!big_enough \|\| !type_ok \|\| (windowed && !desktop_fmt)` | Dropped | Too small, not usable by the 3D hardware, or in windowed play not the desktop's colour format. |  |  | `0x0041a59f` |
+| 3 | Usable? | automatic | `!checks` | Kept | The adapter is flagged so that depth formats are not tested. The mode is kept without one. | `depth = 0` |  | `0x0041a614` |
+| 4 | Usable? | automatic |  | Depth format | The depth formats are tried from best to worst. |  |  | `0x0041a63d` |
 | 5 | Depth format | automatic | `d47` | Kept | A 24 bit depth buffer without stencil is available. | `depth = 0x47` |  | `0x0041a677` |
 | 6 | Depth format | automatic | `d4d` | Kept | A 24 bit depth buffer with 8 bit stencil is available. | `depth = 0x4d` |  | `0x0041a6e2` |
 | 7 | Depth format | automatic | `d50_fmt` | Kept | A 16 bit depth buffer exists for this format. The native code keeps the mode without asking for the match check. | `depth = 0x50` |  | `0x0041a717` |

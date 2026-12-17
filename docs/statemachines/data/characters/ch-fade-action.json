@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Fading in inside the active scene with alpha below 0.1, flag 0x4000 clear and another character within 30 units."
+      "doc": "The character is in the active scene, its flag 0x4000 is clear and ch_FindNearbyCharacters finds another character within 30 units. Only read during the first tenth of a fade in."
     },
     {
       "name": "visible",
@@ -175,7 +175,7 @@
       "from": "fading",
       "to": "crowd-wait",
       "event": "tick",
-      "guard": "crowd_near",
+      "guard": "fade_in && progress < 10 && crowd_near",
       "calls": [
         "ch_FindNearbyCharacters",
         "ch_InsertAction"

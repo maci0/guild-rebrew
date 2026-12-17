@@ -40,8 +40,8 @@ stateDiagram-v2
 | 0 | Time left | tick | `tick > deadline` | Time is up | The last moment of the turn has passed. | `tick++` |  | `cut_UpdateClock.c:9` |
 | 1 | Time left | tick |  | Time left | Another moment passes. | `tick++` |  | `cut_UpdateClock.c:10` |
 | 2 | Time is up | tick |  | Time is up | Time goes on although the turn is over. | `tick++` |  | `cut_UpdateClock.c:9` |
-| 3 | Time is up | turn-start |  | Time left | The next decision gets a fresh time limit. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:129` |
-| 4 | Time left | turn-start |  | Time left | The next decision gets a fresh time limit before the old one ran out. | `deadline = tick + turn_ticks` |  | `cut_RunTurnRound.c:129` |
+| 3 | Time is up | turn-start |  | Time left | The next decision gets a fresh time limit. | `deadline = tick + turn_ticks` |  | `0x004e52e8` |
+| 4 | Time left | turn-start |  | Time left | The next decision gets a fresh time limit before the old one ran out. | `deadline = tick + turn_ticks` |  | `0x004e52e8` |
 
 ## Events
 
@@ -64,3 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cut_UpdateClock` | C source | RELOC | GOLDTL `0x004e4a60` | [`cut_UpdateClock.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateClock.c) |
 | `cut_RunTurnRound` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e51d0` | [`cut_RunTurnRound.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c) |
+
+## Notes
+
+- cut_RunTurnRound writes the deadline (0x772f34) and clears the expired flag at three places, each right before the command's f0 handler runs for a participant: in the first participant loop for an entity of type 6 (0x004e52e8), for the local player's own slot after the loop (0x004e5567), and in the wait loop when the local player's turn comes after the previous active slot is done (0x004e5732). All three are the turn-start event here.

@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of the building byte +0x5a."
+      "doc": "Bit 0 (mask 1) of the building byte +0x5a. While set, a hidden model stays hidden."
     },
     {
       "name": "scene_kind",
@@ -100,7 +100,7 @@
       "from": "*",
       "to": "building",
       "event": "bind",
-      "guard": "kind == 2 && category != 10",
+      "guard": "kind == 2 && category != 10 && hidden && !ent_flag",
       "actions": [
         "scene_kind = 3"
       ],
@@ -108,7 +108,21 @@
         "d3_SetSubtreeVisible",
         "d3_ResolveSceneObjectProtoId"
       ],
-      "doc": "A hidden object whose building flag bit is clear is made visible with its subtree.",
+      "doc": "A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building.",
+      "src": "d3_BindEntitySceneObject.c:25"
+    },
+    {
+      "from": "*",
+      "to": "building",
+      "event": "bind",
+      "guard": "kind == 2 && category != 10",
+      "actions": [
+        "scene_kind = 3"
+      ],
+      "calls": [
+        "d3_ResolveSceneObjectProtoId"
+      ],
+      "doc": "The model becomes a clickable building named after its building prototype. Its visibility is left as loaded.",
       "src": "d3_BindEntitySceneObject.c:22"
     },
     {

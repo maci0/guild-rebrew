@@ -25,7 +25,7 @@ stateDiagram-v2
     s0 --> s3: tick [!rendered && !detached]
     s0 --> s3: tick [!rendered]
     s0 --> s1: tick
-    s1 --> s2: tick [crowd_near]
+    s1 --> s2: tick [fade_in && progress ＜ 10 && crowd_near]
     s1 --> s3: tick [progress ≥ 100]
     s1 --> s1: tick
     s2 --> s1: wait-done
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 | New entry (call counter 0) | tick | `!rendered && !detached` | Entry removed | The character is not on screen and still belongs to the scene, so it is hidden at once without a fade. | `visible = 0` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:58` |
 | 2 | New entry (call counter 0) | tick | `!rendered` | Entry removed | The character is not on screen, so it is shown or hidden at once without a fade. | `visible = fade_in` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:61` |
 | 3 | New entry (call counter 0) | tick |  | Fading | Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:66` |
-| 4 | Fading | tick | `crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade.c:91` |
+| 4 | Fading | tick | `fade_in && progress < 10 && crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade.c:91` |
 | 5 | Fading | tick | `progress >= 100` | Entry removed | Alpha is reset to 0xff on all three models before the final visibility is set. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:107` |
 | 6 | Fading | tick |  | Fading | One fade step: the transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:99` |
 | 7 | Postponed by a wait action | wait-done |  | Fading | The place is free again and the fade in starts. |  |  | `ch_UpdateWait.c:15` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | `detached` | input | bool | 0 |  | Scene id (+0x2c) is -1. |
 | `fade_in` | input | bool | 1 |  | Entry parameter +0x30: 1 fades in, 0 fades out. |
 | `progress` | input | int | 0 | 0..100 | Elapsed part of the fade in percent: (ch_UpdateTime - start) * 2. |
-| `crowd_near` | input | bool | 0 |  | Fading in inside the active scene with alpha below 0.1, flag 0x4000 clear and another character within 30 units. |
+| `crowd_near` | input | bool | 0 |  | The character is in the active scene, its flag 0x4000 is clear and ch_FindNearbyCharacters finds another character within 30 units. Only read during the first tenth of a fade in. |
 | `visible` | output | bool | 0 |  | Argument of the last ch_SetVisible call. |
 | `fading_flag` | output | bool | 0 |  | Character flag 0x40. |
 

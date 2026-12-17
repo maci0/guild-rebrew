@@ -5,7 +5,7 @@
   "parent": "runtime-overview",
   "subsystem": "runtime",
   "kind": "sequence",
-  "summary": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.",
+  "summary": "txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.",
   "sources": [
     {
       "function": "txt_OpenText",
@@ -51,6 +51,24 @@
       "type": "bool",
       "init": 0,
       "doc": "Second argument. The engine start passes 0, so no header file is written."
+    },
+    {
+      "name": "includes",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 128,
+      "doc": "Number of #include files collected from the definition file (at most 0x80)."
+    },
+    {
+      "name": "file",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 128,
+      "doc": "1-based number of the include file being compiled."
     },
     {
       "name": "loaded",
@@ -108,20 +126,20 @@
     {
       "id": "sources",
       "label": "Parse the text source files",
-      "doc": "Each included file is read line by line. Strings in quotes become text entries, names starting with '_' become labels.",
+      "doc": "The current included file is read line by line. Strings in quotes become text entries, names starting with '_' become labels.",
       "kind": "choice",
       "machine": "runtime-txt-source-tokenizer"
     },
     {
       "id": "bank",
       "label": "Build the text bank",
-      "doc": "All parsed strings are packed into one memory block (tag \"txt_txt:txt_textbuffer\") that the game reads its texts from.",
+      "doc": "The strings of the current file are packed into its own memory block (tag \"txt_txt:txt_textbuffer\"), stored per bank index in the table at 0x149d188, which the game reads its texts from.",
       "kind": "choice"
     },
     {
       "id": "res-file",
       "label": "Write the .res file",
-      "doc": "The packed bank is written next to the sources with the extension .res.",
+      "doc": "The current file's bank is written next to its source with the extension .res.",
       "kind": "choice"
     },
     {
@@ -150,7 +168,8 @@
       "event": "open",
       "actions": [
         "loaded = 0",
-        "box = 0"
+        "box = 0",
+        "file = 1"
       ],
       "doc": "The engine start asks for the texts of the configured language (the string \"german\" is referenced at 0x0042c124 while the paths are built).",
       "src": "0x0042bfb3"
@@ -292,11 +311,24 @@
     },
     {
       "from": "res-file",
+      "to": "sources",
+      "guard": "file < includes",
+      "actions": [
+        "file++"
+      ],
+      "calls": [
+        "sprintf"
+      ],
+      "doc": "The file was compiled. The include index is incremented and the next #include file is opened, parsed and gets its own bank and .res file.",
+      "src": "0x0042d064"
+    },
+    {
+      "from": "res-file",
       "to": "header",
       "calls": [
         "sprintf"
       ],
-      "doc": "The file was written and the text \"txt_OpenText(): %s compiled!\" formatted.",
+      "doc": "The last file was written and the text \"txt_OpenText(): %s compiled!\" formatted; the header step follows the include loop.",
       "src": "0x0042d039"
     },
     {
@@ -331,9 +363,10 @@
   ],
   "notes": [
     "txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.",
-    "Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.",
+    "Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of each .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.",
     "The message boxes use MessageBoxA with style 0x30 and the caption \"Error\", \"Error in textfile\", \"txt_OpenText\" or \"txt_openText\". All eleven failure exits return 0 (xor eax, eax before each ret, the last at 0x0042d3b7) and the success tail returns 1 (0x0042d541). The three \"String too long\" exits (0x0042d247, 0x0042d293, 0x0042d2df) show no box. C (lines 242, 264, 356, 362, 374, 379) and native code agree that the define limit and several syntax boxes do not end the run.",
     "The output directory strings are \"%s\\resources\\textbin_%s\\\" and \"\\project\\DieGilde\\gfx\\textbin\\\" (0x0042c130, 0x0042c15a).",
-    "GOLD txt_CompileTextResources (0x0042cbc0, SIZE_MISMATCH) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff."
+    "GOLD txt_CompileTextResources (0x0042cbc0, SIZE_MISMATCH) and GOLDDETL txt_OpenText (0x00425eb0) were compared instruction by instruction with the GOLDTL function: same sequence with relocated addresses. GOLD only adds one rep stosd that zeroes the 0x4800 dword table at 0x0114fe60 (0x0042ccdf) right before the same table is filled with 0xff.",
+    "The parse, bank and .res steps run once per #include file: after each .res write the include index is incremented and compared with the include count, and control jumps back to open the next text file while it is lower (0x0042d052..0x0042d064, target 0x0042c33e). Each file gets its own m_alloc'd bank (0x0042cd0a..0x0042cd32, stored per bank index at 0x149d188) and its own <file>.res (name built at 0x0042ced5)."
   ]
 }

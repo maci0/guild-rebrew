@@ -54,8 +54,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | At rest | queue-scroll |  | Return | The player scrolls a list that stood still. | `pending += request`<br>`pendingH += requestH` |  | `0x0046c329` |
-| 1 | Scrolling | queue-scroll |  | Return | The player scrolls on while the list is still moving, so the distance adds up. | `pending += request`<br>`pendingH += requestH` |  | `0x0046c329` |
+| 0 | At rest | queue-scroll |  | Return | The player scrolls a list that stood still. | `pending += request`<br>`pendingH += requestH` |  | `0x0046ed00` |
+| 1 | Scrolling | queue-scroll |  | Return | The player scrolls on while the list is still moving, so the distance adds up. | `pending += request`<br>`pendingH += requestH` |  | `0x0046ed00` |
 | 2 | At rest | frame |  | Vertical axis | The window is updated while nothing scrolls. |  |  | `0x0046c310` |
 | 3 | Scrolling | frame |  | Vertical axis | The window is updated while its content is on the move. |  |  | `0x0046c310` |
 | 4 | Vertical axis | automatic | `pending < 0` | Horizontal axis | The content moves one step toward the start of the list and stops exactly at the target or at the first line. | `off -= step`<br>`pending += step`<br>`off += max(pending, 0)`<br>`pending = min(pending, 0)`<br>`pending = off < 0 ? 0 : pending`<br>`off = max(off, 0)` |  | `0x0046c334` |
@@ -64,7 +64,7 @@ stateDiagram-v2
 | 7 | Horizontal axis | automatic | `pendingH < 0` | Move children | The content moves one step back sideways and stops at the target. | `offH -= step`<br>`pendingH += step`<br>`offH += max(pendingH, 0)`<br>`pendingH = min(pendingH, 0)` |  | `0x0046c3ca` |
 | 8 | Horizontal axis | automatic | `pendingH > 0` | Move children | The content moves one step forward sideways. It can overshoot the target by less than one step and come back on the next call. | `offH += step`<br>`pendingH -= step` |  | `0x0046c3fe` |
 | 9 | Horizontal axis | automatic |  | Move children | The content does not move sideways. |  |  | `0x0046c3fc` |
-| 10 | Move children | automatic | `off != prev \|\| offH != prevH` | Return | The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place. | `relayouts++`<br>`prev = off`<br>`prevH = offH` | `d2_PositionControl` | `0x0046c43c` |
+| 10 | Move children | automatic | `off != prev \|\| offH != prevH` | Return | The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place. Each moved control of kind 0x11 also gets +0x88 = 2 (redraw). | `relayouts++`<br>`prev = off`<br>`prevH = offH` | `d2_PositionControl` | `0x0046c43c` |
 | 11 | Move children | automatic |  | Return | The content did not move, so no control is touched. | `prev = off`<br>`prevH = offH` |  | `0x0046c4b8` |
 | 12 | Return | automatic | `pending != 0 \|\| pendingH != 0` | Scrolling | The target is not reached yet and the animation goes on. |  |  | `0x0046c4d3` |
 | 13 | Return | automatic |  | At rest | The target is reached and the list stands still. |  |  | `0x0046c4d3` |

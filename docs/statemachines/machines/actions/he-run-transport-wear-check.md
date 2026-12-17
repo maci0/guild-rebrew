@@ -78,6 +78,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunTransport` | native disassembly | NEAR_MATCHING | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
+| `he_StepTransportEntry` | C source | RELOC | GOLDTL `0x0055e4a0` | [`he_StepTransportEntry.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c) |
 
 ## Notes
 

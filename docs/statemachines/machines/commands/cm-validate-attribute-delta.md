@@ -60,13 +60,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` |  | `cm_ValidateAttributeDelta.c:22` |
+| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ValidateAttributeDelta.c:22` |
 | 1 | Resolve target | automatic | `!found` | Rejected: unknown id | The person, building or object to change does not exist, so the group is refused. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:24` |
 | 2 | Resolve target | automatic |  | Next descriptor | The target exists. Inspect the listed fields. |  |  | `cm_ValidateAttributeDelta.c:35` |
 | 3 | Next descriptor | automatic | `i >= count` | Accepted, returns 0 | No listed field is forbidden. | `ret = 0` |  | `cm_ValidateAttributeDelta.c:75` |
 | 4 | Next descriptor | automatic | `is_spieler && field == 1` | Rejected: would change the entity id | The change would rewrite a person's id, which would corrupt every reference to that person. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:43` |
-| 5 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_exists` | Rejected: partner does not exist | The change would marry the person to somebody who does not exist. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:50` |
-| 6 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_free` | Rejected: partner already married | The change would marry the person to somebody who already has a spouse. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:53` |
+| 5 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_exists` | Rejected: partner does not exist | The change would marry the person to somebody who does not exist. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:50` |
+| 6 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_free` | Rejected: partner already married | The change would marry the person to somebody who already has a spouse. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:53` |
 | 7 | Next descriptor | automatic |  | Descriptor accepted | This field may be changed freely; nothing special hangs on it. |  |  | `cm_ValidateAttributeDelta.c:57` |
 | 8 | Descriptor accepted | next |  | Next descriptor | The field passed. The check moves on to the next field of the list. | `i++` |  | `cm_ValidateAttributeDelta.c:36` |
 | 9 | Rejected: unknown id | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:24` |

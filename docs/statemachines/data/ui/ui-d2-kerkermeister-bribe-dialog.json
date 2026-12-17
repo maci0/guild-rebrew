@@ -177,7 +177,7 @@
         "io_AppendText",
         "d2_SetElementValue"
       ],
-      "doc": "All checks passed. The bribe form opens with an amount slider starting at 0x96 units and limited by the player's money."
+      "doc": "All checks passed. The bribe form opens with an amount slider that runs from 0x96 units up to the player's money in units and starts at 0xfa (d2_SetElementValue stores minimum, maximum, then current value)."
     },
     {
       "from": "open",

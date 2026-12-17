@@ -305,23 +305,14 @@
     "machine": "cut-cutscene-scheduler"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c",
-    "verdict": "part-of",
-    "machine": "cut-evt-script-exit"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcProzessBasePenalty.c",
     "verdict": "part-of",
-    "machine": "cut-prozess-trial"
+    "machine": "cut-prozess-trial",
+    "reason": "Maps the charges of a Prozess (trial) action to a base penalty level 0 to 7, one lower when the defendant carries object 0x22e; the sentence step of cut-prozess-trial uses it."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c",
     "verdict": "part-of",
     "machine": "cut-prozess-torture"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
-    "verdict": "part-of",
-    "machine": "cut-combat-poison-countdown"
   }
 ]

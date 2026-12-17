@@ -113,7 +113,7 @@
         "ret = 1",
         "close_posted = windowed && adapters <= 1"
       ],
-      "doc": "The dialog is set up: title and labels from the string table, one list entry per adapter with its name and driver version. In windowed mode the mode list is disabled, and with a single adapter the dialog closes itself at once because there is nothing to choose.",
+      "doc": "The dialog is set up: title and labels from the string table, one list entry per adapter with its name and driver version. In windowed mode the mode list is disabled and, if there is at most one adapter, the dialog closes itself at once because there is nothing to choose.",
       "src": "0x0041af56"
     },
     {

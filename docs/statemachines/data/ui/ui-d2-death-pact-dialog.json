@@ -41,12 +41,12 @@
   {
    "id": "click-accept",
    "label": "First item of text 0x40f7",
-   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+   "doc": "The player clicks the first item of list 2 (text 0x40f7): d2_DialogButtonAction is not -1 and d2_CurrentElementId is that item."
   },
   {
    "id": "click-decline",
    "label": "Second item",
-   "doc": "The player clicks this control of the dialog."
+   "doc": "The player clicks the second item of list 2, the one after the accept item."
   },
   {
    "id": "right-click",

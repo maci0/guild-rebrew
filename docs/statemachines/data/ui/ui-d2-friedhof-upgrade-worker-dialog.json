@@ -53,6 +53,27 @@
       "doc": "d2_SendFriedhofUpgradeWorkerCmd returned nonzero."
     },
     {
+      "name": "skill1_maxed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The selected helper's skill 1 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked."
+    },
+    {
+      "name": "skill2_maxed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The selected helper's skill 2 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked."
+    },
+    {
+      "name": "skill4_maxed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The selected helper's skill 4 is already 1.0 or more (gm_GetEntitySkill), so its button is disabled each frame and cannot be clicked."
+    },
+    {
       "name": "skill",
       "role": "output",
       "type": "int",
@@ -137,13 +158,20 @@
     {
       "from": "c-pre",
       "to": "refused",
-      "guard": "owner_blocked || !season_ok || running",
+      "guard": "owner_blocked",
+      "doc": "The building's master runs the business, so the function returns at once: no message box and no end of the camera mode.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:59"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "!season_ok || running",
       "calls": [
         "d2_ShowModalMessageBox",
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "One of the three conditions fails.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:59"
+      "doc": "Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:62"
     },
     {
       "from": "c-pre",
@@ -192,7 +220,7 @@
       "from": "ask",
       "to": "closed",
       "event": "click-skill1",
-      "guard": "cmd_ok",
+      "guard": "cmd_ok && !skill1_maxed",
       "actions": [
         "skill = 1"
       ],
@@ -206,7 +234,7 @@
       "from": "ask",
       "to": "closed",
       "event": "click-skill2",
-      "guard": "cmd_ok",
+      "guard": "cmd_ok && !skill2_maxed",
       "actions": [
         "skill = 2"
       ],
@@ -220,7 +248,7 @@
       "from": "ask",
       "to": "closed",
       "event": "click-skill4",
-      "guard": "cmd_ok",
+      "guard": "cmd_ok && !skill4_maxed",
       "actions": [
         "skill = 4"
       ],

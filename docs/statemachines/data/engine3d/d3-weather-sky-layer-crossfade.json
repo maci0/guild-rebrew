@@ -26,6 +26,13 @@
       "doc": "Weather intensity from d3-weather-sky-blend."
     },
     {
+      "name": "sky_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveSky is set, so a sky is shown. Without one the update returns before any picture is chosen."
+    },
+    {
       "name": "tex_class",
       "role": "output",
       "type": "int",
@@ -88,6 +95,7 @@
       "from": "base-shown",
       "to": "fading-in",
       "event": "update",
+      "guard": "sky_active",
       "actions": [
         "tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)",
         "target = 0xff"
@@ -112,6 +120,7 @@
       "from": "weather-shown",
       "to": "fading-out",
       "event": "update",
+      "guard": "sky_active",
       "actions": [
         "tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)",
         "target = 0"

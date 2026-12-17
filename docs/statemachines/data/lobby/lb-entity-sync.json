@@ -39,7 +39,7 @@
       "max": 2,
       "values": {
         "0": "nothing sent",
-        "1": "update sent to the lobby",
+        "1": "record sent to the sender",
         "2": "refusal sent to the sender"
       },
       "doc": "What the server sent in answer."
@@ -98,6 +98,9 @@
       "actions": [
         "reply = 2"
       ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
       "src": "lobbycommands.c:441"
     },
@@ -111,7 +114,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "The player exists. Its record is copied into the answer.",
+      "doc": "The player exists. Its record is copied into the answer, which goes back to the sender only.",
       "src": "lobbycommands.c:460"
     },
     {
@@ -131,7 +134,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:465"
+      "src": "lobbycommands.c:461"
     },
     {
       "from": "refused",

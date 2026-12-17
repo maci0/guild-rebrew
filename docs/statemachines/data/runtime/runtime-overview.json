@@ -235,7 +235,7 @@
     {
       "id": "runtime-txt-compile",
       "label": "Game text compile at start",
-      "doc": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids.",
+      "doc": "txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files.",
       "machine": "runtime-txt-compile"
     },
     {

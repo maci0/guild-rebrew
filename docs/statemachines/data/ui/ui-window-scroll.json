@@ -156,7 +156,7 @@
         "pendingH += requestH"
       ],
       "doc": "The player scrolls a list that stood still.",
-      "src": "0x0046c329"
+      "src": "0x0046ed00"
     },
     {
       "from": "scrolling",
@@ -166,7 +166,7 @@
         "pending += request",
         "pendingH += requestH"
       ],
-      "src": "0x0046c329",
+      "src": "0x0046ed00",
       "doc": "The player scrolls on while the list is still moving, so the distance adds up."
     },
     {
@@ -261,7 +261,7 @@
       "calls": [
         "d2_PositionControl"
       ],
-      "doc": "The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place.",
+      "doc": "The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place. Each moved control of kind 0x11 also gets +0x88 = 2 (redraw).",
       "src": "0x0046c43c"
     },
     {

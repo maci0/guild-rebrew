@@ -167,6 +167,28 @@
       "doc": "All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer."
     },
     {
+      "from": "free",
+      "to": "free",
+      "event": "load-direct",
+      "guard": "!file_ok",
+      "actions": [
+        "direct = 1"
+      ],
+      "src": "0x004708f7",
+      "doc": "The raw path is missing: -1 is returned and the direct flag stays set, so the next ordinary load also opens its name as a raw path. The only clear of the flag is on success (0x00471098)."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "load-direct",
+      "guard": "file_ok && !slot_free",
+      "actions": [
+        "direct = 1"
+      ],
+      "src": "0x004709c4",
+      "doc": "All slots up to 0x2f have windows: -1 is returned and the direct flag stays set, with the same effect on the next ordinary load."
+    },
+    {
       "from": "used",
       "to": "free",
       "event": "destroy",

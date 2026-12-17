@@ -37,7 +37,7 @@ export type CoverageReport = {
   errors: string[];
 };
 
-const RANK: Record<string, number> = { machine: 4, "part-of": 3, lookup: 2, stateless: 1 };
+const VERDICTS = new Set(["machine", "part-of", "lookup", "stateless"]);
 const VERDICT_ORDER = ["machine", "part-of", "twin", "lookup", "stateless", "library", "unruled"] as const;
 const byVerdict = (a: FileVerdict, b: FileVerdict): number => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict);
 const VERIFIED = new Set(["EXACT", "RELOC"]);
@@ -65,7 +65,7 @@ export function computeCoverage(
       errors.push(`ledger: file not in source tree: ${r.file}`);
       continue;
     }
-    if (!(r.verdict in RANK)) {
+    if (!VERDICTS.has(r.verdict)) {
       errors.push(`ledger: ${r.file}: unknown verdict ${r.verdict}`);
       continue;
     }
@@ -77,8 +77,8 @@ export function computeCoverage(
       errors.push(`ledger: ${r.file}: ${r.verdict} needs a reason`);
       continue;
     }
-    const prev = best.get(r.file);
-    if (!prev || RANK[r.verdict] > RANK[prev.verdict]) best.set(r.file, r);
+    if (best.has(r.file)) errors.push(`ledger: ${r.file}: ruled twice`);
+    best.set(r.file, r);
   }
   const signals = new Map(scanned.candidates.map((c) => [c.file, c.signals]));
   const files: FileVerdict[] = scanned.all.map((file) => {
