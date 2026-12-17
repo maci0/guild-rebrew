@@ -48,9 +48,9 @@ Gold uses `/ML` with LIBC; GoldTL uses `/MT` with LIBCMT. The configured backend
 CL, LINK, LIB, and the GoldTL resource compiler in the pinned images.
 [Toolchain setup](../docs/build.md#prepare-compiler-images)
 
-The scaffold's `/OPT:NOREF` retains selected contributions. Gold's `WinMain`
-in `src/Develop/DieGildeAddOn/game/WinMain.c` is a stub returning 0; GoldTL
-and GoldDETL have reconstructed bodies in the same file. Retention does not
+The scaffold's `/OPT:NOREF` retains selected contributions. Gold, GoldTL and
+GoldDETL compile one `WinMain` body from
+`src/Develop/DieGildeAddOn/game/WinMain.c`, with edition address macros. Retention does not
 establish original providers or successful gameplay.
 
 ## Compare
