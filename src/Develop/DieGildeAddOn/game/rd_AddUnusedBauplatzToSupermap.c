@@ -6,7 +6,7 @@
 int d3_CollectUnusedSceneObjects(int, int*);
 
 /* ADDRESS: GOLDTL 0x004bdd40 */
-/* ADDRESS: GOLDDE 0x004ab8c0 */
+/* ADDRESS: GOLDDETL 0x004ab8c0 */
 void rd_AddUnusedBauplatzToSupermap(int ctx)
 {
 	int list[256];

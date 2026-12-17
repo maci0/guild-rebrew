@@ -17,7 +17,7 @@ extern signed char gm_SelectedMissionIndex;
 
 /* ADDRESS: GOLD 0x004b63b0 */
 /* ADDRESS: GOLDTL 0x004b6580 */
-/* ADDRESS: GOLDDE 0x004a4810 */
+/* ADDRESS: GOLDDETL 0x004a4810 */
 int ls_LoadMissionJobs(void* stream)
 {
 	int jobIndex;

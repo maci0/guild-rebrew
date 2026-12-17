@@ -9,7 +9,7 @@ void* d3_AllocTextureSlot(int c, int* out);
 char* strncpy(char* d, const char* s, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
-/* ADDRESS: GOLDDE 0x00452080 */
+/* ADDRESS: GOLDDETL 0x00452080 */
 int* d3_CreateTexture(
 	char* name,
 	int texSize,
@@ -21,7 +21,7 @@ int* d3_CreateTexture(
 	char noMipmaps
 )
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)
 #else
 #define CREATE_TEXTURE_COUNT d3_TextureCount

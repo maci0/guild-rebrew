@@ -11,7 +11,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00535850 */
+/* ADDRESS: GOLDDETL 0x00535850 */
 void he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
 {
 	char buf[0x400];

@@ -27,7 +27,7 @@ __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004bbbd0 */
-/* ADDRESS: GOLDDE 0x004a9b20 */
+/* ADDRESS: GOLDDETL 0x004a9b20 */
 int gm_DispatchEntityMessage(GM_ENTITY_MESSAGE* msg)
 {
 	ENTITY_SLOT* entity;
@@ -50,7 +50,7 @@ int gm_DispatchEntityMessage(GM_ENTITY_MESSAGE* msg)
 
 /* ADDRESS: GOLD 0x004bb720 */
 /* ADDRESS: GOLDTL 0x004bbc30 */
-/* ADDRESS: GOLDDE 0x004a9b80 */
+/* ADDRESS: GOLDDETL 0x004a9b80 */
 int gm_SendRandomTurnEvents(int maxExtra, int entityId)
 {
 	char packet[0xf8];
@@ -74,7 +74,7 @@ int gm_SendRandomTurnEvents(int maxExtra, int entityId)
 }
 
 /* ADDRESS: GOLDTL 0x004bbce0 */
-/* ADDRESS: GOLDDE 0x004a9c30 */
+/* ADDRESS: GOLDDETL 0x004a9c30 */
 unsigned int gm_NextRandMod(unsigned int n)
 {
 	if (n == 0) {

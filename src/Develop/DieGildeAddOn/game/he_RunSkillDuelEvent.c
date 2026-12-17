@@ -20,7 +20,7 @@ void gm_AddTime(void*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0054b450 */
-/* ADDRESS: GOLDDE 0x00531910 */
+/* ADDRESS: GOLDDETL 0x00531910 */
 void he_RunSkillDuelEvent(char* action_record)
 {
 	float duel_score;

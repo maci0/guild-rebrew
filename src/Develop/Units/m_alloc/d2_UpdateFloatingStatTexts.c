@@ -20,7 +20,7 @@ void d2_PositionControl(int x, int y, int slot);
 void d2_SetSlotVisibility(int slot, int flag);
 
 /* ADDRESS: GOLDTL 0x004cfca0 */
-/* ADDRESS: GOLDDE 0x004bd180 */
+/* ADDRESS: GOLDDETL 0x004bd180 */
 void d2_UpdateFloatingStatTexts(void)
 {
 	int r[4];

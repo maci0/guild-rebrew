@@ -25,7 +25,7 @@ void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004b1a20 */
 /* ADDRESS: GOLDTL 0x004b1b60 */
-/* ADDRESS: GOLDDE 0x0049fe80 */
+/* ADDRESS: GOLDDETL 0x0049fe80 */
 int hst_TriggerDueEvent(void)
 {
 	char msg[0xf8];

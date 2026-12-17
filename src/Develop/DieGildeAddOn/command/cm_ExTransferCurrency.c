@@ -15,7 +15,7 @@ void gm_SubObjectNoKill(int entity_id, unsigned int object_type, int amount);
 void gm_AddObjekt(int entity_id, unsigned int object_type, int amount);
 
 /* ADDRESS: GOLDTL 0x004c7bb0 */
-/* ADDRESS: GOLDDE 0x004b5390 */
+/* ADDRESS: GOLDDETL 0x004b5390 */
 int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* packet, char* result)
 {
 	int entity_id;

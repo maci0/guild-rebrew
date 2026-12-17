@@ -47,7 +47,7 @@ void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 }
 #else
 /* ADDRESS: GOLDTL 0x00455350 */
-/* ADDRESS: GOLDDE 0x0044ac00 */
+/* ADDRESS: GOLDDETL 0x0044ac00 */
 void d3_TransformPoint(char* object, float* in, float* out)
 {
 	Node* n;

@@ -19,7 +19,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 int d2_ShowTabbedSelectionDialog();
 
-/* ADDRESS: GOLDDE 0x005ac800 */
+/* ADDRESS: GOLDDETL 0x005ac800 */
 void d2_OpenEntityPicker(int unused, int title)
 {
 	Desc d;

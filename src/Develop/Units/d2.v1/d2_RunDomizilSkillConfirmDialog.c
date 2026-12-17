@@ -47,7 +47,7 @@ void d2_DestroyForm(int);
 unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0056c2b0 */
+/* ADDRESS: GOLDDETL 0x0056c2b0 */
 int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 {
 	int item_idx;

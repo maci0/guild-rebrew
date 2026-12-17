@@ -8,9 +8,9 @@ extern int cut_PlunderedAmount;
 extern int cut_SkipMode;
 #endif
 /* Combat-state neighbours addressed from cut_CombatActive and
- * cut_CombatAttackerEntity. GOLDDE 0x4c4730 reads 0x6365f4, 0x636504,
+ * cut_CombatAttackerEntity. GOLDDETL 0x4c4730 reads 0x6365f4, 0x636504,
  * 0x636500 and 0x71d924 (D18). */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CUT_ARENA_TIMER_OFS 0x808
 #define CUT_TEAM_B_DUMMIES_OFS 0x718
 #define CUT_TEAM_A_DUMMIES_OFS 0x714
@@ -96,7 +96,7 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int u
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x004d77e0 */
-/* ADDRESS: GOLDDE 0x004c4730 */
+/* ADDRESS: GOLDDETL 0x004c4730 */
 /* ADDRESS: GOLD 0x004d63e0 */
 void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 {

@@ -91,7 +91,7 @@ extern char str_L_s_i_R_T_A[18];
 #define SUMMARY_WINDOW_STRIDE 0x3cc
 #define SUMMARY_ACCEPT_ACTION 2
 #define SUMMARY_TAX_FORMAT ((int) str_L_s_i_R_T_A)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define SUMMARY_SCROLL_FIELD 0xfbb614
 #else
 #define SUMMARY_SCROLL_FIELD 0x10161b4
@@ -108,7 +108,7 @@ extern char str_L_s_i_R_T_A[18];
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
-/* ADDRESS: GOLDDE 0x00527eb0 */
+/* ADDRESS: GOLDDETL 0x00527eb0 */
 void d2_RunRoundSummaryDialog(void)
 {
 	unsigned char panel[0x114];

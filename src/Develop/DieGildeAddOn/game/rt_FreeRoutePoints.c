@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* ADDRESS: GOLDDE 0x004abe00 */
+/* ADDRESS: GOLDDETL 0x004abe00 */
 void rt_FreeRoutePoints(char* head)
 {
 	ROUTING_NODE* point;

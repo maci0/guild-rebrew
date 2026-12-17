@@ -5,13 +5,13 @@ int d2_ResolveResourceEntry(int, int*, int*);
 int d2_AllocAnimationSlot(int, int, int, int);
 D2_SHAPE_ENTRY* d2_GetBankEntry(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ELEMENT_SLOT_LIMIT 0x300
 #else
 #define ELEMENT_SLOT_LIMIT 0x400
 #endif
 /* ADDRESS: GOLDTL 0x004699c0 */
-/* ADDRESS: GOLDDE 0x0045d2e0 */
+/* ADDRESS: GOLDDETL 0x0045d2e0 */
 int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 {
 	int resolvedResourceData;

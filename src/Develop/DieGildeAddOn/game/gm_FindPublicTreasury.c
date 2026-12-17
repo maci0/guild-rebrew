@@ -3,7 +3,7 @@
 char* gm_GetGuildHall(int);
 void* gm_QueryEntities(int, int, int, ...);
 
-/* ADDRESS: GOLDDE 0x004f2c50 */
+/* ADDRESS: GOLDDETL 0x004f2c50 */
 char* gm_FindPublicTreasury(int building_slot)
 {
 	char* building;

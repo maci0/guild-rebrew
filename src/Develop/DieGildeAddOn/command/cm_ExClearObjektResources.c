@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004cd2f0 */
 /* ADDRESS: GOLDTL 0x004cde70 */
-/* ADDRESS: GOLDDE 0x004bb650 */
+/* ADDRESS: GOLDDETL 0x004bb650 */
 int cm_ExClearObjektResources(char* packet, char* reply)
 {
 	OBJECT_INSTANCE* node;

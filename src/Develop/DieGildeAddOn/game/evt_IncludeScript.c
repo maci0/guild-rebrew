@@ -12,7 +12,7 @@ char* evt_LoadGfxScript(const char* name);
 void evt_LogScriptError(char* g, char* pos, const char* msg);
 int evt_RequestScriptExit(char* c);
 
-/* ADDRESS: GOLDDE 0x00421ee0 */
+/* ADDRESS: GOLDDETL 0x00421ee0 */
 void evt_IncludeScript(void)
 {
 	Token tok;

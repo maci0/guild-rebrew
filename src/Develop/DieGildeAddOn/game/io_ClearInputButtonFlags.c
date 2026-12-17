@@ -3,7 +3,7 @@
 /* clang-format on */
 extern int io_SwapMouseButtonsFlag;
 
-/* ADDRESS: GOLDDE 0x004112d0 */
+/* ADDRESS: GOLDDETL 0x004112d0 */
 void io_ClearInputButtonFlags(unsigned char mask)
 {
 	if (io_SwapMouseButtonsFlag != 0) {

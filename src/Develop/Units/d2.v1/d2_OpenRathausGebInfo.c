@@ -45,7 +45,7 @@ void d2_EnterBuildingObjekt(char*, int, char*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0058d930 */
+/* ADDRESS: GOLDDETL 0x0058d930 */
 void d2_OpenRathausGebInfo(void)
 {
 	int flag;

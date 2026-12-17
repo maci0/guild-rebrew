@@ -46,7 +46,7 @@ VIDEO_LIST_NODE* FindVideoById(int);
  * messages until its window closes. */
 /* ADDRESS: GOLD 0x00423390 */
 /* ADDRESS: GOLDTL 0x0041f350 */
-/* ADDRESS: GOLDDE 0x0041c680 */
+/* ADDRESS: GOLDDETL 0x0041c680 */
 int PlayVideo(int id)
 {
 	VIDEO_LIST_NODE* v;

@@ -46,7 +46,7 @@ void d2_ReorderControlStack(int slot)
 
 /* A do-while (not a for loop) gives the reference's register roles. */
 /* ADDRESS: GOLDTL 0x0046f4c0 */
-/* ADDRESS: GOLDDE 0x00462a20 */
+/* ADDRESS: GOLDDETL 0x00462a20 */
 void d2_ReorderControlStack(int slot)
 {
 	D2_STACK_ELEMENT_SLOT* s;

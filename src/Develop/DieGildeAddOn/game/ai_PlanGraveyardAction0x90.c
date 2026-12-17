@@ -22,7 +22,7 @@ int ai_FindEntityInFavorRange(
 );
 
 /* ADDRESS: GOLDTL 0x0048f710 */
-/* ADDRESS: GOLDDE 0x0047e5e0 */
+/* ADDRESS: GOLDDETL 0x0047e5e0 */
 int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req, char* out)
 {
 	int w;

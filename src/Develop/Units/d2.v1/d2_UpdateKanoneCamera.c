@@ -22,7 +22,7 @@ extern double dbl_two_pi;
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x005875c0 */
-/* ADDRESS: GOLDDE 0x0056d280 */
+/* ADDRESS: GOLDDETL 0x0056d280 */
 void d2_UpdateKanoneCamera(char* o, float dt)
 {
 	int drow;

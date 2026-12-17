@@ -96,7 +96,7 @@ int d2_RunBeweiseSichtenDialog(char*, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x005da820 */
-/* ADDRESS: GOLDDE 0x005bbdc0 */
+/* ADDRESS: GOLDDETL 0x005bbdc0 */
 /* ADDRESS: GOLD 0x005ce2f0 */
 int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 {

@@ -22,7 +22,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct
 
 char d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 
-/* ADDRESS: GOLDDE 0x004ff7f0 */
+/* ADDRESS: GOLDDETL 0x004ff7f0 */
 /* ADDRESS: GOLD 0x00511630 */
 void d3_ReparentFackelLights(int x)
 {

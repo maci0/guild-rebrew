@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLD 0x004c3630 */
 /* ADDRESS: GOLDTL 0x004c3fa0 */
-/* ADDRESS: GOLDDE 0x004b19b0 */
+/* ADDRESS: GOLDDETL 0x004b19b0 */
 int cm_RecvSceneInitPacket(void)
 {
 	CM_RECV_SCENE_INIT_CMD* packet;

@@ -2,7 +2,7 @@ void amt_HandleOfficeAction(int, int*);
 
 /* ADDRESS: GOLD 0x004a0940 */
 /* ADDRESS: GOLDTL 0x004a0380 */
-/* ADDRESS: GOLDDE 0x0048edb0 */
+/* ADDRESS: GOLDDETL 0x0048edb0 */
 int ai_RunZunftLevel3(int a, char* e)
 {
 	int msg[5];

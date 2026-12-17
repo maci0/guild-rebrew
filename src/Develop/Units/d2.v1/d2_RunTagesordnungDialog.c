@@ -15,7 +15,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005ce110 */
-/* ADDRESS: GOLDDE 0x005afba0 */
+/* ADDRESS: GOLDDETL 0x005afba0 */
 void d2_RunTagesordnungDialog(int a0, int a1, int level)
 {
 	char rec[0x90];

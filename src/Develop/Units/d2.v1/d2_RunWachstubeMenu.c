@@ -16,7 +16,7 @@ void d2_OpenTransportPanel(char*);
 void d2_RunEquipmentDialog(char*);
 void d2_RunWorkerTrainingDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00592ef0 */
+/* ADDRESS: GOLDDETL 0x00592ef0 */
 void d2_RunWachstubeMenu(char* e)
 {
 	int lager;

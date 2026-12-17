@@ -6,7 +6,7 @@ int main_RunFrameLoop(void (*)(void*), int);
 int RegisterStatusText(char*, int, int);
 void d2_RunEhrerbietungDialog(void*);
 /* ADDRESS: GOLDTL 0x005e6840 */
-/* ADDRESS: GOLDDE 0x005c7b00 */
+/* ADDRESS: GOLDDETL 0x005c7b00 */
 void d2_RunContactMenu(void* a)
 {
 	int x = 0, y = 0;

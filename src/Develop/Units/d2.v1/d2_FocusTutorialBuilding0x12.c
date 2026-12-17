@@ -8,7 +8,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_QueryEntities(int, int, int, int);
 void d2_EnterBuildingObjekt(char*, int, char*);
 
-/* ADDRESS: GOLDDE 0x00565b00 */
+/* ADDRESS: GOLDDETL 0x00565b00 */
 void d2_FocusTutorialBuilding0x12(int a)
 {
 	char* e;

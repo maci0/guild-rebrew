@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c47b0 */
 /* ADDRESS: GOLDTL 0x004c5120 */
-/* ADDRESS: GOLDDE 0x004b2b30 */
+/* ADDRESS: GOLDDETL 0x004b2b30 */
 void cm_RequestFreeEntity(unsigned short entityId)
 {
 	char buf[0x9c];

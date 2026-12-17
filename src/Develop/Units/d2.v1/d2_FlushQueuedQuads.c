@@ -58,7 +58,7 @@ extern Device* d3_Direct3DDevice8;
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c560 */
-/* ADDRESS: GOLDDE 0x0046b530 */
+/* ADDRESS: GOLDDETL 0x0046b530 */
 int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 {
 	int out;

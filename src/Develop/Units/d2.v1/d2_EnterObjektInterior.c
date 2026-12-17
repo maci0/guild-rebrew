@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
 #define OBJEKT_SCENE_DIRTY_FLAGS (0xfd7f75)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define OBJEKT_SCENE_DIRTY_FLAGS (0xfe8595)
 #else
 #define OBJEKT_SCENE_DIRTY_FLAGS (0x1043695)
@@ -41,7 +41,7 @@ void d2_RunCurseContactDialog(char*);
 /* Saves the current render/scene state, notifies the game of the incoming
  * message id, dispatches it to its handler and then restores the state. */
 /* ADDRESS: GOLDTL 0x005a86a0 */
-/* ADDRESS: GOLDDE 0x0058d3a0 */
+/* ADDRESS: GOLDDETL 0x0058d3a0 */
 void d2_EnterObjektInterior(void* objMessage)
 {
 	int save10;

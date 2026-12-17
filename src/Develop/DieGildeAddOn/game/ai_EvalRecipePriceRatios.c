@@ -26,7 +26,7 @@ extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 float gm_GetSeasonPrice(int id, unsigned char a);
 float eval_ObjektPreis2Credits(int id, int k);
 
-/* ADDRESS: GOLDDE 0x00492af0 */
+/* ADDRESS: GOLDDETL 0x00492af0 */
 int ai_EvalRecipePriceRatios(Calc* price_calculation)
 {
 	int recipe_index;

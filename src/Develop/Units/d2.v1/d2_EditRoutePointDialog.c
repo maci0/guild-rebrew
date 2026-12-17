@@ -68,7 +68,7 @@ void d2_ClearRouteMarkerSlot(int);
 #define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
 #endif
 /* ADDRESS: GOLDTL 0x004bf1b0 */
-/* ADDRESS: GOLDDE 0x004acd30 */
+/* ADDRESS: GOLDDETL 0x004acd30 */
 void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 {
 	int counts[3] = {1, 2, 3};

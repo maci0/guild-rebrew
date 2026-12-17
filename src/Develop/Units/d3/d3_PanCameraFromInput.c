@@ -28,7 +28,7 @@ extern float d3_CameraPanVelX;
 #define PAN_773E2C 0x6f1c7c
 #define PAN_774748 0x6f238c
 #define PAN_773DF4 0x6f1c44
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: 0x514aba, 0x514d40..0x514d69 */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x514440: 0x514aba, 0x514d40..0x514d69 */
 #define PAN_6A2570 0x64caa8
 #define PAN_773E24 0x71d144
 #define PAN_773E28 0x71d148
@@ -44,7 +44,7 @@ extern float d3_CameraPanVelX;
 #define PAN_773DF4 0x773df4
 #endif
 /* ADDRESS: GOLDTL 0x0052b720 */
-/* ADDRESS: GOLDDE 0x00514440 */
+/* ADDRESS: GOLDDETL 0x00514440 */
 int d3_PanCameraFromInput(void)
 {
 	unsigned short mode;

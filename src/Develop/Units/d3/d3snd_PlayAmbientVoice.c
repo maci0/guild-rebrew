@@ -4,7 +4,7 @@ extern int d3snd_ActiveAmbientVoices[];
 
 int sb_PlayVoice(int, int, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005009d0 */
+/* ADDRESS: GOLDDETL 0x005009d0 */
 void d3snd_PlayAmbientVoice(int soundName, int volume, int pitch)
 {
 	int voice_handle;

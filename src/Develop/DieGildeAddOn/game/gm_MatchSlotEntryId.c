@@ -1,6 +1,6 @@
 extern int gm_PowerOfTwoMasks[];
 
-/* ADDRESS: GOLDDE 0x004dd950 */
+/* ADDRESS: GOLDDETL 0x004dd950 */
 int gm_MatchSlotEntryId(int* needle, int* list)
 {
 	int n;

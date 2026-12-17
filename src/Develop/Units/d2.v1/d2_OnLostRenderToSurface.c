@@ -2,7 +2,7 @@
 extern int d2_RenderToSurface; /* 0x007725ec */
 typedef void(__stdcall* comfn_t)(int self);
 
-/* ADDRESS: GOLDDE 0x00469260 */
+/* ADDRESS: GOLDDETL 0x00469260 */
 void d2_OnLostRenderToSurface(void)
 {
 	int self = d2_RenderToSurface;

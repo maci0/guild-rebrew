@@ -74,7 +74,7 @@ StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVe
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
 /* ADDRESS: GOLDTL 0x0044a770 */
-/* ADDRESS: GOLDDE 0x00440d50 */
+/* ADDRESS: GOLDDETL 0x00440d50 */
 void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 {
 	StockVec3 planePoints[3];

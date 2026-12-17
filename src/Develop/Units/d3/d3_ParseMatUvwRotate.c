@@ -6,7 +6,7 @@ double atof(const char* s);
 
 /* ADDRESS: GOLD 0x0044eae0 */
 /* ADDRESS: GOLDTL 0x0044d350 */
-/* ADDRESS: GOLDDE 0x00443100 */
+/* ADDRESS: GOLDDETL 0x00443100 */
 void d3_ParseMatUvwRotate(int unused, int ctx)
 {
 	char* base;

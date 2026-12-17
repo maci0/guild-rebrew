@@ -60,7 +60,7 @@ int cm_RequestSysMessage(int, void*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a9f50 */
+/* ADDRESS: GOLDDETL 0x005a9f50 */
 void d2_ChooseWappen(void)
 {
 	int back;

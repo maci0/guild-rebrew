@@ -5,7 +5,7 @@ extern char str_GERMAN[5][64];
 #include <string.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005072b0 */
+/* ADDRESS: GOLDDETL 0x005072b0 */
 int main_SetLanguageByName(char* s)
 {
 	char buf[64];

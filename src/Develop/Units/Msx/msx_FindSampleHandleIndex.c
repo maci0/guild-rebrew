@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
 
-/* ADDRESS: GOLDDE 0x00425570 */
+/* ADDRESS: GOLDDETL 0x00425570 */
 /* ADDRESS: GOLDTL 0x0042b1c0 */
 int msx_FindSampleHandleIndex(int sample_handle)
 {

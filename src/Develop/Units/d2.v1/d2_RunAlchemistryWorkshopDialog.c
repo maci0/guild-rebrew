@@ -75,7 +75,7 @@ void d2_InitWindowBounds(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00585910 */
-/* ADDRESS: GOLDDE 0x0056b5d0 */
+/* ADDRESS: GOLDDETL 0x0056b5d0 */
 void d2_RunAlchemistryWorkshopDialog(char* e)
 {
 	/* The two editions keep progress and control IDs in different stack slots. */

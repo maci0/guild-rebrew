@@ -2,7 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* Gold emitter layout: count at 0xd0, sub-object at 0xd4, count byte at
-   sub+0x70 (TL/GOLDDE: 0xd8, 0xdc, sub+0x5c). */
+   sub+0x70 (TL/GOLDDETL: 0xd8, 0xdc, sub+0x5c). */
 typedef struct D3_PARTICLE_EMITTER {
 	float f_0;
 	float f_4;
@@ -38,7 +38,7 @@ typedef struct D3_PARTICLE_EMITTER {
 #endif
 /* ADDRESS: GOLD 0x00416550 */
 /* ADDRESS: GOLDTL 0x00418210 */
-/* ADDRESS: GOLDDE 0x00416010 */
+/* ADDRESS: GOLDDETL 0x00416010 */
 int d3_UpdateRockDebrisParticles(char* obj, int now)
 {
 	int flags;

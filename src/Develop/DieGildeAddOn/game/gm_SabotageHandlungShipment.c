@@ -30,7 +30,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9030 */
-/* ADDRESS: GOLDDE 0x004a70e0 */
+/* ADDRESS: GOLDDETL 0x004a70e0 */
 int gm_SabotageHandlungShipment(int* msg)
 {
 	char* a;

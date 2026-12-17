@@ -76,7 +76,7 @@ __inline static void fill0(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x0043f6b0 */
-/* ADDRESS: GOLDDE 0x00438260 */
+/* ADDRESS: GOLDDETL 0x00438260 */
 void d3_InitFloorGrid(Grid* g)
 {
 	int i;
@@ -131,10 +131,10 @@ __inline static void copy_43fa10(void* dst, const void* src, int size)
 }
 
 /* ADDRESS: GOLDTL 0x0043fa10 */
-/* ADDRESS: GOLDDE 0x00438580 */
+/* ADDRESS: GOLDDETL 0x00438580 */
 int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define FLOOR_PATCH_VALUE(tl, de) (de)
 #else
 #define FLOOR_PATCH_VALUE(tl, de) (tl)

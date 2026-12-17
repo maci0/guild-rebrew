@@ -14,9 +14,9 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* Same constants as gm_ApplyWealthPercentDebit: the two handlers have identical bodies, and the German client folds
-   them into one (GOLDDE 0x4a5b10, O14), so the German addresses are those of the Debit twin. */
+   them into one (GOLDDETL 0x4a5b10, O14), so the German addresses are those of the Debit twin. */
 
-/* ADDRESS: GOLDDE 0x004a5b10 */
+/* ADDRESS: GOLDDETL 0x004a5b10 */
 int gm_ApplyWealthPercentCredit(void* request)
 {
 	char buf[0x400];

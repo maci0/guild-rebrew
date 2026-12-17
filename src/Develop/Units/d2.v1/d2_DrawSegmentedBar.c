@@ -9,7 +9,7 @@ int d2_AddElementToWindow(short x, short y, int id, int win);
 void d2_AddElementToWindow(int, int, int, int);
 #endif
 
-/* ADDRESS: GOLDDE 0x0051ca50 */
+/* ADDRESS: GOLDDETL 0x0051ca50 */
 void d2_DrawSegmentedBar(int x0, int y, int len, int t)
 {
 	int w;

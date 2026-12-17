@@ -12,7 +12,7 @@ typedef struct DirtyRect {
 extern DirtyRect* d2_DirtyRects;
 
 /* ADDRESS: GOLDTL 0x00465ff0 */
-/* ADDRESS: GOLDDE 0x00459c10 */
+/* ADDRESS: GOLDDETL 0x00459c10 */
 void d2_AddDirtyRect(int x, int y, int w, int h, char* owner)
 {
 	int i;

@@ -63,7 +63,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 }
 #else
 /* ADDRESS: GOLDTL 0x00414960 */
-/* ADDRESS: GOLDDE 0x00412f10 */
+/* ADDRESS: GOLDDETL 0x00412f10 */
 void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;

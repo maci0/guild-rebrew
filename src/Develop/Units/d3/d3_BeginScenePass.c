@@ -17,7 +17,7 @@ extern unsigned char d3_ScenePassFogActive;
 extern char d3_LightingEnabled;
 
 /* ADDRESS: GOLDTL 0x00437160 */
-/* ADDRESS: GOLDDE 0x00430660 */
+/* ADDRESS: GOLDDETL 0x00430660 */
 void d3_BeginScenePass(unsigned char fog, int color, char light)
 {
 	((D3_SCENE_METHOD_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[34])((d3_Direct3DDevice8));

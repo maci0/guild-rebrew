@@ -330,7 +330,7 @@ void d2_FreeWindowSlot(int);
 #define D2_CTL_V1E0(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].value_1d0)
 #define D2_CTL_FONT(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].font)
 #else
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x583b40: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x583b40: addresses read from its body (D18) */
 #define ADDR_6A9750 0x6538f4
 #else
 #define ADDR_6A9750 0x6a9750
@@ -349,7 +349,7 @@ void d2_FreeWindowSlot(int);
 #define D2_CTL_FONT(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].font)
 #endif
 /* ADDRESS: GOLDTL 0x0059ecc0 */
-/* ADDRESS: GOLDDE 0x00583b40 */
+/* ADDRESS: GOLDDETL 0x00583b40 */
 void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 {
 	int i;

@@ -22,7 +22,7 @@ void d3_UnlockSurfaceHandle(void* surf);
 #endif
 
 /* ADDRESS: GOLDTL 0x004675f0 */
-/* ADDRESS: GOLDDE 0x0045b020 */
+/* ADDRESS: GOLDDETL 0x0045b020 */
 /* ADDRESS: GOLD 0x0046a4b0 */
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags)
 {

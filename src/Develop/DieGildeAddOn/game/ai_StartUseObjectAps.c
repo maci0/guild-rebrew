@@ -31,7 +31,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049a590 */
-/* ADDRESS: GOLDDE 0x00488fd0 */
+/* ADDRESS: GOLDDETL 0x00488fd0 */
 int ai_StartUseObjectAps(int kind, char* actor, int busy, Msg* out1, Msg* out2)
 {
 	int action = kind;

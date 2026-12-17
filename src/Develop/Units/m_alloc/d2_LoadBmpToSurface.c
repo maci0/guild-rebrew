@@ -30,7 +30,7 @@ typedef struct Surface {
 } Surface;
 
 /* ADDRESS: GOLDTL 0x00475a00 */
-/* ADDRESS: GOLDDE 0x00468080 */
+/* ADDRESS: GOLDDETL 0x00468080 */
 int d2_LoadBmpToSurface(char* name, Surface* s)
 {
 	BmpInfo bi;

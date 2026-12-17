@@ -26,7 +26,7 @@ void d2_DestroyForm(char*);
 void d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */
-/* ADDRESS: GOLDDE 0x004a4370 */
+/* ADDRESS: GOLDDETL 0x004a4370 */
 void d2_WaitHistoryMissionDialog(int flags)
 {
 	unsigned short* tab;

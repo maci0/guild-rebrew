@@ -63,7 +63,7 @@ int d2_AddWindowImage(int a, int b, int c, int d, int e);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-/* ADDRESS: GOLDDE 0x005132d0 */
+/* ADDRESS: GOLDDETL 0x005132d0 */
 void d2_InitPlayerBar(int unused, char arg)
 {
 	int owner;

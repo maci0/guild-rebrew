@@ -27,7 +27,7 @@ void* gm_FindBuildingOwner(unsigned char*);
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 
-/* ADDRESS: GOLDDE 0x005b0f80 */
+/* ADDRESS: GOLDDETL 0x005b0f80 */
 void d2_OpenMeisterbriefDialog(unsigned char* obj)
 {
 	Player* me;

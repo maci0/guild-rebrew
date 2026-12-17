@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004abee0 */
+/* ADDRESS: GOLDDETL 0x004abee0 */
 void d2_ResetRouteRadioGroup(void)
 {
 	if (*&d2_RouteRadioGroupId != -1) {

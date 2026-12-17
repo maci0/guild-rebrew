@@ -18,7 +18,7 @@ void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 
-/* ADDRESS: GOLDDE 0x0055c0b0 */
+/* ADDRESS: GOLDDETL 0x0055c0b0 */
 void he_RunAhmBoostEssence(char* u)
 {
 	int k;

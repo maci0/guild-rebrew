@@ -41,7 +41,7 @@ typedef struct D2_WIN {
 } D2_WIN;
 #endif
 
-/* ADDRESS: GOLDDE 0x00516f30 */
+/* ADDRESS: GOLDDETL 0x00516f30 */
 void d2_OpenBuildingInfoPanel(void)
 {
 	char name[128];

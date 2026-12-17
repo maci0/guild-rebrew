@@ -52,7 +52,7 @@ typedef struct {
 	char pad11[7];
 } Rec18;
 
-/* ADDRESS: GOLDDE 0x00591b10 */
+/* ADDRESS: GOLDDETL 0x00591b10 */
 /* ADDRESS: GOLD 0x005a3ce0 */
 /* ADDRESS: GOLDTL 0x005ad000 */
 void d2_RunKerkermeisterBribeDialog(char* building)

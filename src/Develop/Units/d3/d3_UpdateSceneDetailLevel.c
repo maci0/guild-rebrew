@@ -86,7 +86,7 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 }
 #else
 /* ADDRESS: GOLDTL 0x00516de0 */
-/* ADDRESS: GOLDDE 0x00501850 */
+/* ADDRESS: GOLDDETL 0x00501850 */
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 {
 	unsigned char al;

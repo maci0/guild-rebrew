@@ -46,7 +46,7 @@ extern int he_ActiveActionCount;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
-/* ADDRESS: GOLDDE 0x0052c660 */
+/* ADDRESS: GOLDDETL 0x0052c660 */
 HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 {
 	ENTITY_SLOT* e;

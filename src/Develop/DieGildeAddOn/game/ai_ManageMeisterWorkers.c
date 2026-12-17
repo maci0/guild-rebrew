@@ -45,7 +45,7 @@ void cm_SendCopyEntityData(char*);
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
 #define ADDR_7F4CA0 0x770b80
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x475fb0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x475fb0: addresses read from its body (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
 #define ADDR_7F4E0C 0x79ceac
@@ -59,7 +59,7 @@ void cm_SendCopyEntityData(char*);
 #define ADDR_7F4CA0 0x7f4ca0
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
-/* ADDRESS: GOLDDE 0x00475fb0 */
+/* ADDRESS: GOLDDETL 0x00475fb0 */
 void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 {
 	char msg[0xf8];

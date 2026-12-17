@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLD 0x004c5460 */
 /* ADDRESS: GOLDTL 0x004c5f20 */
-/* ADDRESS: GOLDDE 0x004b37e0 */
+/* ADDRESS: GOLDDETL 0x004b37e0 */
 void cm_RequestUseGate(int actorId, int buildingId, int value)
 {
 	char buf[0x9c];

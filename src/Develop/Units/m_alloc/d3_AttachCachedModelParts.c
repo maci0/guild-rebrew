@@ -20,7 +20,7 @@ void d3_AddObjectDrawData(char* o);
 void d3_AttachModelPart(char* o, void* part, char* name);
 
 /* ADDRESS: GOLDTL 0x00449f90 */
-/* ADDRESS: GOLDDE 0x00440670 */
+/* ADDRESS: GOLDDETL 0x00440670 */
 void d3_AttachCachedModelParts(char* o, void* part, char* name)
 {
 	int i;

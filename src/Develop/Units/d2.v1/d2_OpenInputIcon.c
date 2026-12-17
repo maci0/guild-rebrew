@@ -50,7 +50,7 @@ int d2_CalcTextWidth(char* s, int font);
 #endif
 
 /* ADDRESS: GOLDTL 0x00467240 */
-/* ADDRESS: GOLDDE 0x0045ac80 */
+/* ADDRESS: GOLDDETL 0x0045ac80 */
 /* ADDRESS: GOLD 0x0046a100 */
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 {

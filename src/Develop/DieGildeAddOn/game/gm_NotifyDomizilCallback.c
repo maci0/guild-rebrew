@@ -20,7 +20,7 @@ typedef struct {
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int kind);
 
-/* ADDRESS: GOLDDE 0x004db5c0 */
+/* ADDRESS: GOLDDETL 0x004db5c0 */
 int gm_NotifyDomizilCallback(Set* p)
 {
 	int i;

@@ -37,7 +37,7 @@ extern pos14_7f4c00 gm_GameTime;
 unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);
 
-/* ADDRESS: GOLDDE 0x0056b420 */
+/* ADDRESS: GOLDDETL 0x0056b420 */
 int he_SendEvent096(char* e, int* list, int idx)
 {
 	int x;

@@ -5,7 +5,7 @@ extern char str_cut_rnd_i[];
 
 int sprintf(char*, char*, ...);
 
-/* ADDRESS: GOLDDE 0x004d34d0 */
+/* ADDRESS: GOLDDETL 0x004d34d0 */
 unsigned int cut_RandMod(unsigned int n)
 {
 	char buf[0x40];

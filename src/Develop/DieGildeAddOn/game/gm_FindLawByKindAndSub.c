@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004e0a40 */
+/* ADDRESS: GOLDDETL 0x004e0a40 */
 int gm_FindLawByKindAndSub(char* obj, int sub, GM_LAW_ENTRY* out)
 {
 	int i;

@@ -53,7 +53,7 @@ extern int d3_DefaultMipLevels;
 void d3_ReleaseTexture(char* texture);
 
 /* ADDRESS: GOLDTL 0x0045c1e0 */
-/* ADDRESS: GOLDDE 0x004511d0 */
+/* ADDRESS: GOLDDETL 0x004511d0 */
 void d3_ReleaseAllRenderTextures(void)
 {
 	unsigned int texture_index;

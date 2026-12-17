@@ -99,7 +99,7 @@ void cm_StepCommandQueue(void);
 void cm_RequestChangeFloat(int, int, float);
 
 /* ADDRESS: GOLDTL 0x004fd0a0 */
-/* ADDRESS: GOLDDE 0x004e8bd0 */
+/* ADDRESS: GOLDDETL 0x004e8bd0 */
 void gm_RefreshEntityChainStats(void)
 {
 	short flag;

@@ -7,7 +7,7 @@ int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsi
 
 /* ADDRESS: GOLD 0x00497c70 */
 /* ADDRESS: GOLDTL 0x00497670 */
-/* ADDRESS: GOLDDE 0x004860f0 */
+/* ADDRESS: GOLDDETL 0x004860f0 */
 int ai_RunRaumKaufen(int unused, char* it, char* x)
 {
 	BUILDING_RECORD* t;

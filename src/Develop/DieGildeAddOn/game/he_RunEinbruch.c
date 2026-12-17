@@ -58,7 +58,7 @@ int he_HasNoActiveAction0x62(char*);
 float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_GetMsgField(char*, char*);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define EINBRUCH_AMOUNT_FORMAT (0x6364dc)
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x1450a30)
 #define EINBRUCH_TIME_SLICE gm_GameTimeSliceDword
@@ -85,7 +85,7 @@ int gm_GetMsgField(char*, char*);
 
 /* Advances the active message of the player object through its states. */
 /* ADDRESS: GOLDTL 0x00569ff0 */
-/* ADDRESS: GOLDDE 0x00550030 */
+/* ADDRESS: GOLDDETL 0x00550030 */
 void he_RunEinbruch(char* action_record)
 {
 	int* character_id_cursor;

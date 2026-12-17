@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x004e2300 */
+/* ADDRESS: GOLDDETL 0x004e2300 */
 int CountMatchingStraftatEntries(int entity_id, int player_slot)
 {
 	int count;

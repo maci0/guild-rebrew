@@ -12,7 +12,7 @@ void ch_DroppingObject(char* ev);
 #define CH_DROP_LEFT_CALLBACK ch_DroppingObject
 #endif
 
-/* ADDRESS: GOLDDE 0x00405eb0 */
+/* ADDRESS: GOLDDETL 0x00405eb0 */
 /* ADDRESS: GOLD 0x00406170 */
 int ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int param)
 {

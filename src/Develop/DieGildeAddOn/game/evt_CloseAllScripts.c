@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00424300 */
+/* ADDRESS: GOLDDETL 0x00424300 */
 void evt_CloseAllScripts(void)
 {
 	int o;

@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 char* he_StartHandlungSearch(int, int, int, ...);
 void gm_GenerateShuffledIndices(int, char*);
 
-/* ADDRESS: GOLDDE 0x00556190 */
+/* ADDRESS: GOLDDETL 0x00556190 */
 void he_InitEvent0x84Rumors(char* action)
 {
 	pos14_7f4c00* ts;

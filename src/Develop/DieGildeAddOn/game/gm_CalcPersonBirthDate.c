@@ -10,7 +10,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00509120 */
-/* ADDRESS: GOLDDE 0x004f42a0 */
+/* ADDRESS: GOLDDETL 0x004f42a0 */
 int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 {
 	int gameTime[4];

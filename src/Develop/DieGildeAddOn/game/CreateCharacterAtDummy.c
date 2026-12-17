@@ -20,7 +20,7 @@ void d3_SetNodePosition(void*, float*);
  * along the dummy's forward axis. */
 /* ADDRESS: GOLD 0x0040ba90 */
 /* ADDRESS: GOLDTL 0x0040c9b0 */
-/* ADDRESS: GOLDDE 0x0040b7c0 */
+/* ADDRESS: GOLDDETL 0x0040b7c0 */
 char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 {
 	char* ch;

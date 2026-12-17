@@ -31,7 +31,7 @@ int d2_ShowModalMessageBox(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00590ae0 */
+/* ADDRESS: GOLDDETL 0x00590ae0 */
 void d2_OpenBeichteDialog(unsigned char* e)
 {
 	int flag;

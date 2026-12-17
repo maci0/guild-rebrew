@@ -2,7 +2,7 @@
 #define D3_FLOOR_LIGHT_SCALE_BASE 0x633740
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x211
 #define D3_FLOOR_LIGHT_FLAG_MASK 0x10
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define D3_FLOOR_LIGHT_SCALE_BASE 0x661628
 #else
 #define D3_FLOOR_LIGHT_SCALE_BASE 0x6b8308
@@ -39,7 +39,7 @@ typedef struct Scene {
 #define flt_0_5 (*(float*) 0x5eb7ac)
 extern float g_633740;
 #define D3_FLOOR_LIGHT_SCALE g_633740
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 extern float g_661628;
 #define D3_FLOOR_LIGHT_SCALE g_661628
 #else
@@ -58,7 +58,7 @@ int d3_GetFloorHeight(
 	float* heightOut
 );
 /* ADDRESS: GOLDTL 0x0043ed30 */
-/* ADDRESS: GOLDDE 0x00437900 */
+/* ADDRESS: GOLDDETL 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
 char d3_CollectFloorLightCallback(char* node, LightIter* it)
 {

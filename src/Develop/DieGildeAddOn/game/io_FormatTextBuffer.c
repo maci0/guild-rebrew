@@ -86,7 +86,7 @@ int _isctype(int, int);
 int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define io_DirectivePrefixB ((char**) 0x144a360)
 #define io_DirectivePrefixU ((char**) 0x144a36c)
 #define io_DirectivePrefixE ((char**) 0x144a378)
@@ -99,7 +99,7 @@ int sprintf(char*, const char*, ...);
 #define IO_FORMAT_ENTITY_BASE 0x8680b4
 #endif
 
-/* ADDRESS: GOLDDE 0x00505970 */
+/* ADDRESS: GOLDDETL 0x00505970 */
 void io_FormatTextBuffer(char* output, int format_selector, ...)
 {
 	char num[0x14];
@@ -720,7 +720,7 @@ done:
 }
 
 #undef IO_FORMAT_ENTITY_BASE
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef txt_EntryVariantKinds
 #undef io_DirectivePrefixB
 #undef io_DirectivePrefixU

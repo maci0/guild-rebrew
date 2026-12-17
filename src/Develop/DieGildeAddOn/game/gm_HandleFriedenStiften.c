@@ -37,7 +37,7 @@ void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b9f00 */
+/* ADDRESS: GOLDDETL 0x005b9f00 */
 int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
 {
 	int result;

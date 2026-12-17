@@ -38,7 +38,7 @@ void d3_SetNodePosition(char*, int*);
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040a600 */
-/* ADDRESS: GOLDDE 0x00409500 */
+/* ADDRESS: GOLDDETL 0x00409500 */
 /* ADDRESS: GOLD 0x004097d0 */
 void ch_WalkOnPath(char* obj)
 {

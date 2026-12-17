@@ -5,7 +5,7 @@ extern int cut_SkipMode;
 
 void msx_OverrideMusicTrack(void);
 
-/* ADDRESS: GOLDDE 0x004d1810 */
+/* ADDRESS: GOLDDETL 0x004d1810 */
 void msx_StartMusicIfAllowed(void)
 {
 	if (cut_SkipMode == 0) {

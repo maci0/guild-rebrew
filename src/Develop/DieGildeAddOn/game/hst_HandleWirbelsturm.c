@@ -9,7 +9,7 @@ extern char* gm_CityEntity;
 
 void cm_SendCopyEntityData(void*);
 
-/* ADDRESS: GOLDDE 0x0049e4b0 */
+/* ADDRESS: GOLDDETL 0x0049e4b0 */
 int hst_HandleWirbelsturm(void)
 {
 	char m[0xf8];

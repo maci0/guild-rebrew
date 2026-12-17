@@ -22,7 +22,7 @@ int he_StartHandlungSearch(int, int, int, int, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x00495a80 */
-/* ADDRESS: GOLDDE 0x00484520 */
+/* ADDRESS: GOLDDETL 0x00484520 */
 int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
 {
 	register int _dummy_reg_9 = 0;

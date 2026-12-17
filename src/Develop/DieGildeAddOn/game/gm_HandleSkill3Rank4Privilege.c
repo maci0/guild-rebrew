@@ -5,7 +5,7 @@
 void io_FormatTextBuffer(void*, int, int);
 void d2_ShowPrivilegMessage(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e3670 */
+/* ADDRESS: GOLDDETL 0x004e3670 */
 int gm_HandleSkill3Rank4Privilege(void* entity, void* request)
 {
 	char buf[0x200];

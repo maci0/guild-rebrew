@@ -23,7 +23,7 @@ unsigned short gm_RandomMod(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x00542110 */
+/* ADDRESS: GOLDDETL 0x00542110 */
 int he_DetectNearbyPatrolAction(struct search* query)
 {
 	char* found;

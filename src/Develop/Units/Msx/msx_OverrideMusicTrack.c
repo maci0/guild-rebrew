@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004b0770 */
+/* ADDRESS: GOLDDETL 0x004b0770 */
 /* ADDRESS: GOLD 0x004c23f0 */
 /* ADDRESS: GOLDTL 0x004c2c50 */
 void msx_OverrideMusicTrack(char* snd)

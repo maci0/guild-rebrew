@@ -5,7 +5,7 @@ extern int d2_FindFreeElementSlot(void);
 extern int d2_ZOrderStack, d2_MaxAllocatedElementId;
 extern char* d2_Controls;
 /* ADDRESS: GOLDTL 0x00469890 */
-/* ADDRESS: GOLDDE 0x0045d1b0 */
+/* ADDRESS: GOLDDETL 0x0045d1b0 */
 int d2_AllocateElement(void)
 {
 	int id;

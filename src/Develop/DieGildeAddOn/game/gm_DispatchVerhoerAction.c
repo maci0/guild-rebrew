@@ -6,7 +6,7 @@
 int io_FormatTextBuffer(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x004f9f70 */
-/* ADDRESS: GOLDDE 0x004e5d50 */
+/* ADDRESS: GOLDDETL 0x004e5d50 */
 int gm_DispatchVerhoerAction(int actor, int req)
 {
 	int res;

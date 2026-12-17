@@ -15,7 +15,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0058db80 */
+/* ADDRESS: GOLDDETL 0x0058db80 */
 void d2_ShowGildenkasseDialog(char* e)
 {
 	OBJECT_INSTANCE* r;

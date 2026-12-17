@@ -37,7 +37,7 @@ extern short g_5fe73c;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466cb0 */
-/* ADDRESS: GOLDDE 0x0045a830 */
+/* ADDRESS: GOLDDETL 0x0045a830 */
 /* ADDRESS: GOLD 0x00469c90 */
 int d2_CreateField(int x, int y, int def, unsigned char flags)
 {

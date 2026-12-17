@@ -32,7 +32,7 @@ int vfs_fseek(char* f, int off, int whence);
 int vfs_ReadData(char* buf, int size, int count, char* f);
 
 /* ADDRESS: GOLDTL 0x00401500 */
-/* ADDRESS: GOLDDE 0x00401380 */
+/* ADDRESS: GOLDDETL 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
 {
 	int size;

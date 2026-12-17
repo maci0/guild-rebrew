@@ -35,7 +35,7 @@ extern int g_773d8c;
  * per-kind reset handler, and the remaining reference tables are rebuilt. */
 /* ADDRESS: GOLDTL 0x00525670 */
 /* ADDRESS: GOLD 0x005206e0 */
-/* ADDRESS: GOLDDE 0x0050e940 */
+/* ADDRESS: GOLDDETL 0x0050e940 */
 unsigned int gm_RebuildLoadedReferences(void)
 {
 	register int _dummy_reg_21 = 0;

@@ -8,7 +8,7 @@ __declspec(dllimport) void __stdcall CoUninitialize(void);
 void FreeVideoListNode(struct Node*);
 
 /* ADDRESS: GOLDTL 0x0041e650 */
-/* ADDRESS: GOLDDE 0x0041c080 */
+/* ADDRESS: GOLDDETL 0x0041c080 */
 void ShutdownVideo(void)
 {
 	char* node;

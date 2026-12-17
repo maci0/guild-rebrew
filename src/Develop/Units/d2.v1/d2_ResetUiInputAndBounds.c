@@ -12,7 +12,7 @@ void d2_SetOverlayAnimation(int, int);
 void d2_ShowStatusBanner(char*);
 void d2_SetMouseTooltip(char*);
 
-/* ADDRESS: GOLDDE 0x0050f1b0 */
+/* ADDRESS: GOLDDETL 0x0050f1b0 */
 void d2_ResetUiInputAndBounds(void)
 {
 	d2_SetOverlayAnimation(0, 0);

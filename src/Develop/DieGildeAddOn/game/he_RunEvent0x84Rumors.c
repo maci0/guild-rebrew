@@ -13,7 +13,7 @@ unsigned short gm_RandomMod(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00556210 */
+/* ADDRESS: GOLDDETL 0x00556210 */
 void he_RunEvent0x84Rumors(char* u)
 {
 	switch (((HE_ACTION_RECORD*) u)->action_state) {

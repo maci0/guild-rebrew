@@ -38,7 +38,7 @@ void d2_FreeWindowSlot(int);
 #define COUNT_ACCEPT_ACTION 2
 #define COUNT_INITIAL_VALUE ((unsigned char) (*(int*) &gm_PlayerCount))
 #endif
-/* ADDRESS: GOLDDE 0x00520b80 */
+/* ADDRESS: GOLDDETL 0x00520b80 */
 /* ADDRESS: GOLD 0x00532850 */
 int d2_ChoosePlayerCount(void)
 {

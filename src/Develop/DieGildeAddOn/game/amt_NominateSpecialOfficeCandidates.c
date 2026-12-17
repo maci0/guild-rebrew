@@ -19,7 +19,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #define ADDR_664E18 0x5edb80
 #define ADDR_664E0C 0x5edb74
 #define ADDR_664E24 0x5edb8c
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b620: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x49b620: addresses read from its body (D18) */
 #define ADDR_664E18 0x617d08
 #define ADDR_664E0C 0x617cfc
 #define ADDR_664E24 0x617d14
@@ -31,7 +31,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
 #define OFFICE_ENTITY_BASE 0x770b80
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define OFFICE_TIME gm_GameTime.a
 #define OFFICE_ENTITY_BASE 0x79cd40
 #else
@@ -39,7 +39,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #define OFFICE_ENTITY_BASE 0x7f4ca0
 #endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
-/* ADDRESS: GOLDDE 0x0049b620 */
+/* ADDRESS: GOLDDETL 0x0049b620 */
 void amt_NominateSpecialOfficeCandidates(void)
 {
 	OfficeCandidateHit hits[4];

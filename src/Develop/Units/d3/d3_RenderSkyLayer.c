@@ -83,7 +83,7 @@ char d3_RenderSkyLayer(char* dome, char* layer)
 void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 extern int d3_ViewportRect[4];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define SKY_VIEW_TOP 0xfe7874
 #define SKY_VIEW_RIGHT 0xfe7878
 #define SKY_VIEW_BOTTOM 0xfe787c
@@ -93,7 +93,7 @@ extern int d3_ViewportRect[4];
 #define SKY_VIEW_BOTTOM 0x104257c
 #endif
 /* ADDRESS: GOLDTL 0x00458e00 */
-/* ADDRESS: GOLDDE 0x0044e5c0 */
+/* ADDRESS: GOLDDETL 0x0044e5c0 */
 char d3_RenderSkyLayer(char* dome, char* layer)
 {
 	void* obj;

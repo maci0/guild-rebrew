@@ -16,7 +16,7 @@ char* gm_FindNearestBuildingByKind(char*, int);
 void he_FreeAction(char*);
 void d3_TransformPoint(char*, float*, float*);
 
-/* ADDRESS: GOLDDE 0x00552e70 */
+/* ADDRESS: GOLDDETL 0x00552e70 */
 /* ADDRESS: GOLDTL 0x0056ce70 */
 void he_StartHausbrand(char* obj)
 {

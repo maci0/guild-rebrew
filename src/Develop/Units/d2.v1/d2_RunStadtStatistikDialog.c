@@ -51,7 +51,7 @@ extern double dbl_2_5;
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[1]
 #define dbl_1_0 dbl_1_0_alt
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5b5b40: addresses read from its body (D18) */
 #else
 #endif
 #if !defined(REBREW_GOLD)
@@ -62,7 +62,7 @@ extern double dbl_2_5;
 #define STATS_POSITIVE_VALUE gfx.f[3]
 #endif
 /* ADDRESS: GOLDTL 0x005d42e0 */
-/* ADDRESS: GOLDDE 0x005b5b40 */
+/* ADDRESS: GOLDDETL 0x005b5b40 */
 void d2_RunStadtStatistikDialog(void)
 {
 	unsigned char colors[15];

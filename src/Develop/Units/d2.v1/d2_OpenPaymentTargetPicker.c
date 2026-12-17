@@ -23,7 +23,7 @@ typedef struct {
 void io_FormatTextBuffer(char*, int, ...);
 int d2_OpenTargetPicker(Req*, char*, int, void*);
 
-/* ADDRESS: GOLDDE 0x005a2ab0 */
+/* ADDRESS: GOLDDETL 0x005a2ab0 */
 void d2_OpenPaymentTargetPicker(void)
 {
 	Req req;

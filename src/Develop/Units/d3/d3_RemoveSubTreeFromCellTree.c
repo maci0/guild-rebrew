@@ -4,7 +4,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int cont
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 char d3_RemoveObjectFromCellTree(char*, char*);
 
-/* ADDRESS: GOLDDE 0x0044a960 */
+/* ADDRESS: GOLDDETL 0x0044a960 */
 void d3_RemoveSubTreeFromCellTree(int node, int* cellTree)
 {
 	if (cellTree == 0) {

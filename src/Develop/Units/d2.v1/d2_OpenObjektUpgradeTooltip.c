@@ -47,7 +47,7 @@ void d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
 double eval_ObjektPreis2Credits(int, int);
 
-/* ADDRESS: GOLDDE 0x00576e40 */
+/* ADDRESS: GOLDDETL 0x00576e40 */
 int d2_OpenObjektUpgradeTooltip(int id)
 {
 	int dlg;

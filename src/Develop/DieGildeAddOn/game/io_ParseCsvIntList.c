@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x00501c10 */
+/* ADDRESS: GOLDDETL 0x00501c10 */
 int io_ParseCsvIntList(char* s, int* out, int max)
 {
 	char buf[256];

@@ -40,7 +40,7 @@ void d2_UnlockSurface(Tex*);
 void d2_ReleaseSurface(Tex*);
 
 /* ADDRESS: GOLDTL 0x005e3d20 */
-/* ADDRESS: GOLDDE 0x005c5270 */
+/* ADDRESS: GOLDDETL 0x005c5270 */
 void ls_CaptureSavePreview(void)
 {
 	Rect src;

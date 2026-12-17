@@ -35,7 +35,7 @@ extern int cut_CombatSelectedUnitCount;
 #define HUD_CARD_END 0x9304c0
 #define HUD_COUNTER cut_CombatSelectedUnitCount
 #define HUD_WINDOW_STRIDE 0x3c4
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define HUD_CARD_END 0x95c680
 #define HUD_COUNTER (*(int*) 0x71c1d8)
 #define HUD_WINDOW_STRIDE 0x3cc
@@ -199,7 +199,7 @@ unsigned short* gm_FindEntityActiveItem(char* entity);
 int sprintf(char* buffer, const char* format, ...);
 long _ftol(double);
 /* ADDRESS: GOLDTL 0x004d0a20 */
-/* ADDRESS: GOLDDE 0x004bdd10 */
+/* ADDRESS: GOLDDETL 0x004bdd10 */
 void d2_UpdateCombatUnitHud(void)
 {
 	char buf[0x100];

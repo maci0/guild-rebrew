@@ -33,7 +33,7 @@ extern char g_slot_table[];
 #endif
 
 /* ADDRESS: GOLDTL 0x005d6ea0 */
-/* ADDRESS: GOLDDE 0x005b8700 */
+/* ADDRESS: GOLDDETL 0x005b8700 */
 /* ADDRESS: GOLD 0x005cac00 */
 int d2_ShowBecircenDialog(unsigned short* target)
 {

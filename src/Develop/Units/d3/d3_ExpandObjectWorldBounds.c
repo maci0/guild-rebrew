@@ -39,7 +39,7 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 }
 #else
 /* ADDRESS: GOLDTL 0x00414830 */
-/* ADDRESS: GOLDDE 0x00412de0 */
+/* ADDRESS: GOLDDETL 0x00412de0 */
 void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
 {
 	float* corner;

@@ -2,7 +2,7 @@
 #include "d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00459eb0 */
+/* ADDRESS: GOLDDETL 0x00459eb0 */
 void d2_SetElementImage(int element, int bild)
 {
 	D2_GUI_ITEM* eintrag;

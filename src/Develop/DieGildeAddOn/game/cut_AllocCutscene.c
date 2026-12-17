@@ -12,7 +12,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004d3330 */
+/* ADDRESS: GOLDDETL 0x004d3330 */
 char* cut_AllocCutscene(void* src)
 {
 	char* p;

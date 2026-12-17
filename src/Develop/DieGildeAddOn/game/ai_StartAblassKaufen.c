@@ -19,7 +19,7 @@ int gm_HasActiveSpecialObject(void*, int);
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x0049c310 */
-/* ADDRESS: GOLDDE 0x0048ad50 */
+/* ADDRESS: GOLDDETL 0x0048ad50 */
 int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 {
 	int crime_severity;

@@ -37,7 +37,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0052d7b0 */
+/* ADDRESS: GOLDDETL 0x0052d7b0 */
 void he_EnsureCityBuilding0x2bActions(void)
 {
 	struct msg m;

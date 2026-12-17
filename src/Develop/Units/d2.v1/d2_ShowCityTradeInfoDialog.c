@@ -24,7 +24,7 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x005a31b0 */
-/* ADDRESS: GOLDDE 0x00588030 */
+/* ADDRESS: GOLDDETL 0x00588030 */
 void d2_ShowCityTradeInfoDialog(char* building)
 {
 	char name[260];

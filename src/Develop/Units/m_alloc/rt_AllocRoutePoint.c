@@ -8,7 +8,7 @@ extern char str_rt_point[9];
 
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
-/* ADDRESS: GOLDDE 0x004abd70 */
+/* ADDRESS: GOLDDETL 0x004abd70 */
 ROUTING_NODE* rt_AllocRoutePoint(ROUTING_NODE* head)
 {
 	int routePointCount;

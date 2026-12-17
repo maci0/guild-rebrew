@@ -11,7 +11,7 @@ void* d3snd_GetLastTrackedVoice(void);
 
 /* ADDRESS: GOLDTL 0x004c0a80 */
 /* ADDRESS: GOLD 0x004c0230 */
-/* ADDRESS: GOLDDE 0x004ae5b0 */
+/* ADDRESS: GOLDDETL 0x004ae5b0 */
 int d3snd_TrackQueuedVoice(char* voice, int queue_delay)
 {
 	char* queued_voice_node;

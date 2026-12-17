@@ -8,7 +8,7 @@ int gm_AmountToUnits(int, char);
 
 /* ADDRESS: GOLD 0x004b4830 */
 /* ADDRESS: GOLDTL 0x004b49a0 */
-/* ADDRESS: GOLDDE 0x004a2c90 */
+/* ADDRESS: GOLDDETL 0x004a2c90 */
 int gm_CheckCombinedAmountThreshold(int id, char* thr)
 {
 	ENTITY_TABLE_ENTRY* p;
@@ -22,7 +22,7 @@ int gm_CheckCombinedAmountThreshold(int id, char* thr)
 
 /* ADDRESS: GOLD 0x004b4870 */
 /* ADDRESS: GOLDTL 0x004b49e0 */
-/* ADDRESS: GOLDDE 0x004a2cd0 */
+/* ADDRESS: GOLDDETL 0x004a2cd0 */
 int gm_CheckPrimaryAmountThreshold(int id, char* thr)
 {
 	ENTITY_TABLE_ENTRY* p;
@@ -36,7 +36,7 @@ int gm_CheckPrimaryAmountThreshold(int id, char* thr)
 
 /* ADDRESS: GOLD 0x004b48b0 */
 /* ADDRESS: GOLDTL 0x004b4a20 */
-/* ADDRESS: GOLDDE 0x004a2d10 */
+/* ADDRESS: GOLDDETL 0x004a2d10 */
 int gm_CheckSecondaryAmountThreshold(int id, char* thr)
 {
 	ENTITY_TABLE_ENTRY* p;

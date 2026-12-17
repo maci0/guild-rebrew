@@ -8,7 +8,7 @@ int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, int* out
 int he_HasNoActiveAction0x88(ENTITY_RECORD* t, char* e);
 double gm_RandomFloat01(void);
 
-/* ADDRESS: GOLDDE 0x004989e0 */
+/* ADDRESS: GOLDDETL 0x004989e0 */
 int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 {
 	int cnt;

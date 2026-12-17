@@ -46,7 +46,7 @@ unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #define DISMISS_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
 #endif
 /* ADDRESS: GOLD 0x005a1540 */
-/* ADDRESS: GOLDDE 0x0058f370 */
+/* ADDRESS: GOLDDETL 0x0058f370 */
 int d2_RunOfficeDismissalDialog(unsigned short* target)
 {
 	Req s;

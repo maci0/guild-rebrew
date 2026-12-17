@@ -18,7 +18,7 @@ typedef struct Anim {
 extern Anim_100e7a0 d2_AnimationSlots[0x30];
 
 /* ADDRESS: GOLDTL 0x0047a200 */
-/* ADDRESS: GOLDDE 0x004694b0 */
+/* ADDRESS: GOLDDETL 0x004694b0 */
 int d2_AllocAnimationSlot(short x, short y, void* img, unsigned char flag)
 {
 	int i;

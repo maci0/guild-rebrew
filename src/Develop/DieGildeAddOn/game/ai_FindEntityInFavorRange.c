@@ -7,7 +7,7 @@ unsigned short gm_RandomMod(int modulus);
 float gm_CalcEntityFavor(int entityId, int targetId, int flags);
 
 /* ADDRESS: GOLDTL 0x004a5e60 */
-/* ADDRESS: GOLDDE 0x00494860 */
+/* ADDRESS: GOLDDETL 0x00494860 */
 int ai_FindEntityInFavorRange(
 	unsigned short* entity,
 	int kind,

@@ -5,7 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004907c0 */
-/* ADDRESS: GOLDDE 0x0047f670 */
+/* ADDRESS: GOLDDETL 0x0047f670 */
 int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

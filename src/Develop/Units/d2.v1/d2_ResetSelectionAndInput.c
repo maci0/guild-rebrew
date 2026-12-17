@@ -12,7 +12,7 @@ void d2_ResetSelectionAndInput(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x00473660 */
-/* ADDRESS: GOLDDE 0x004663c0 */
+/* ADDRESS: GOLDDETL 0x004663c0 */
 void d2_ResetSelectionAndInput(void)
 {
 	*&d2_DialogButtonAction = 0xffffffff;

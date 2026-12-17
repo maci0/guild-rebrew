@@ -19,7 +19,7 @@ void d2_ShowLagerOptions(char*, int);
 void d2_RunMetalProduktionDialog(char*);
 void d2_RunWorkerTrainingDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00581aa0 */
+/* ADDRESS: GOLDDETL 0x00581aa0 */
 void d2_RunSchmiedeInteriorHud(char* e)
 {
 	int d;

@@ -29,7 +29,7 @@ int gm_GetEntityMood(unsigned char*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005aa5d0 */
+/* ADDRESS: GOLDDETL 0x005aa5d0 */
 void d2_ShowBuildingStatsDetail(unsigned char* a)
 {
 	int st[21];

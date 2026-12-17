@@ -3,7 +3,7 @@ extern char str_sp_ESCAPE[];
 
 int strcmpi(char*, char*);
 
-/* ADDRESS: GOLDDE 0x004c07a0 */
+/* ADDRESS: GOLDDETL 0x004c07a0 */
 char d3_CollectEscapePointsCallback(char* name, char** arr)
 {
 	if (strcmpi(name, str_sp_ESCAPE) == 0) {

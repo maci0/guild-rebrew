@@ -9,7 +9,7 @@ void main_CloseFrameRateTimer(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x00525ee0 */
-/* ADDRESS: GOLDDE 0x0050f1a0 */
+/* ADDRESS: GOLDDETL 0x0050f1a0 */
 void main_CloseFrameRateTimer(void)
 {
 	tb_CloseFunction((void*) main_SampleFrameCounter);

@@ -44,7 +44,7 @@ extern char d3_TerrainDetailSetting;
 #define FLOOR_FLAGS_OFFSET 0x8036
 #endif
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x58cdd0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x58cdd0: paired native operands (D18) */
 #define CONTEXT_SKY_BASE 0xfe8278
 #define NORMAL_STEP_NAME_START 0x654f18
 #define NORMAL_STEP_NAME_SUFFIX 0x654f1c
@@ -64,7 +64,7 @@ extern char d3_TerrainDetailSetting;
 #define CONTEXT_SLOT_FLAG_BASE 0x1043695
 #endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
-/* ADDRESS: GOLDDE 0x0058cdd0 */
+/* ADDRESS: GOLDDETL 0x0058cdd0 */
 void d2_EnterGebaeudeInterior(unsigned char* building)
 {
 	unsigned char* buildingPtr;

@@ -2,7 +2,7 @@
 int d3_LoadOrReuseTexture(int name, int style, int flags, int control);
 void d3_LoadTextureSurfaceTl(int texture);
 
-/* ADDRESS: GOLDDE 0x0044f190 */
+/* ADDRESS: GOLDDETL 0x0044f190 */
 void d3_SetSkyLayerTexture(void* skyLayer, int assetName)
 {
 	int asset;

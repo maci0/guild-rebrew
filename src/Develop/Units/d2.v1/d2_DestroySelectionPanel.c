@@ -15,7 +15,7 @@ extern int d2_InfoPanelPlantingBtnId;
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x529ff0 */
 
-/* ADDRESS: GOLDDE 0x005180a0 */
+/* ADDRESS: GOLDDETL 0x005180a0 */
 /* ADDRESS: GOLD 0x00529ff0 */
 void d2_DestroySelectionPanel(void)
 {

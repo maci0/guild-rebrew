@@ -10,7 +10,7 @@ typedef struct {
 } D3_VBUF_VTBL;
 /* SIZE 0xc */
 
-/* ADDRESS: GOLDDE 0x00416440 */
+/* ADDRESS: GOLDDETL 0x00416440 */
 void d3_ReleaseRenderVertexBuffers(void)
 {
 	void** p;

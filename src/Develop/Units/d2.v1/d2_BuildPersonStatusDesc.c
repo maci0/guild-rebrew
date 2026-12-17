@@ -29,7 +29,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 int CountMatchingStraftatEntries(int, unsigned short);
 float gm_GetEntityHealth(char*);
 
-/* ADDRESS: GOLDDE 0x005abff0 */
+/* ADDRESS: GOLDDETL 0x005abff0 */
 int d2_BuildPersonStatusDesc(Sel* s)
 {
 	char* e;

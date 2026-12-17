@@ -102,7 +102,7 @@ int d3_CollectUnusedSceneObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 
 /* gm_EntitySlotTable + 0x65402: native compares against the folded constant. */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ENTITY_SLOTS_END_ID 0x802142
 #elif defined(REBREW_GOLD)
 #define ENTITY_SLOTS_END_ID 0x7d5f82
@@ -110,7 +110,7 @@ void d3_ComputeObjectYawToTarget(float*, int);
 #define ENTITY_SLOTS_END_ID 0x85a0a2
 #endif
 /* ADDRESS: GOLDTL 0x00512ee0 */
-/* ADDRESS: GOLDDE 0x004fda80 */
+/* ADDRESS: GOLDDETL 0x004fda80 */
 void gm_InitStartingEntitiesAndRelations(void)
 {
 	int i = 0;

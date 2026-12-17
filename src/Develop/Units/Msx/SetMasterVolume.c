@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-/* ADDRESS: GOLDDE 0x0041cc90 */
+/* ADDRESS: GOLDDETL 0x0041cc90 */
 /* ADDRESS: GOLD 0x004239a0 */
 /* ADDRESS: GOLDTL 0x0041fc80 */
 void SetMasterVolume(int vol)

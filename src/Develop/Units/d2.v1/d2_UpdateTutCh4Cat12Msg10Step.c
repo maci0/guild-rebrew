@@ -34,7 +34,7 @@ extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005651d0 */
+/* ADDRESS: GOLDDETL 0x005651d0 */
 int d2_UpdateTutCh4Cat12Msg10Step(int* ev)
 {
 	struct item* p;

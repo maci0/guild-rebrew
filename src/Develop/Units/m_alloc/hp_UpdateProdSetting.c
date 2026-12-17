@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x005a84e0 */
 /* ADDRESS: GOLDTL 0x005b1960 */
-/* ADDRESS: GOLDDE 0x00596360 */
+/* ADDRESS: GOLDDETL 0x00596360 */
 void ls_FreeProdNodes(HP_PROD_ENTRY* node)
 {
 	HP_PROD_ENTRY* next;
@@ -35,7 +35,7 @@ HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char*);
 
 /* ADDRESS: GOLD 0x005a8500 */
 /* ADDRESS: GOLDTL 0x005b1980 */
-/* ADDRESS: GOLDDE 0x00596380 */
+/* ADDRESS: GOLDDETL 0x00596380 */
 void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 {
 	unsigned char* prod_entry;
@@ -107,7 +107,7 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 
 /* ADDRESS: GOLD 0x005a8620 */
 /* ADDRESS: GOLDTL 0x005b1aa0 */
-/* ADDRESS: GOLDDE 0x005964a0 */
+/* ADDRESS: GOLDDETL 0x005964a0 */
 HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
 {
 	int i;

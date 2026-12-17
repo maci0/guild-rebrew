@@ -5,7 +5,7 @@ extern char* evt_CurrentScript;
 char* ch_QueueStandUpAnimation(char* e, int v);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040c640 */
+/* ADDRESS: GOLDDETL 0x0040c640 */
 /* ADDRESS: GOLD 0x0040c910 */
 int GetUp(char** character, int* animation_name)
 {

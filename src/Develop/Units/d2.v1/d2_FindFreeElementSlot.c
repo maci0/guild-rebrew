@@ -23,7 +23,7 @@ int d2_FindFreeElementSlot(void)
 #else
 
 /* ADDRESS: GOLDTL 0x00465920 */
-/* ADDRESS: GOLDDE 0x00459550 */
+/* ADDRESS: GOLDDETL 0x00459550 */
 int d2_FindFreeElementSlot(void)
 {
 	int i;

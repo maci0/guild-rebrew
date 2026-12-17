@@ -29,7 +29,7 @@ typedef struct PathGrid {
 	int width;
 	PathNode* nodes;
 } PathGrid;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41ea70: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x41ea70: addresses read from its body (D18) */
 #define ADDR_678C10 0xfd0c8d
 #else
 #define ADDR_678C10 0x678c10
@@ -51,7 +51,7 @@ typedef struct PathGrid {
 #endif
 
 /* ADDRESS: GOLDTL 0x00421ba0 */
-/* ADDRESS: GOLDDE 0x0041ea70 */
+/* ADDRESS: GOLDDETL 0x0041ea70 */
 unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 {
 	PathNode* p;

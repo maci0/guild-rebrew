@@ -42,7 +42,7 @@ void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f
 void io_FormatTextBuffer(char* buf, int id, ...);
 
 /* ADDRESS: GOLDTL 0x00553cd0 */
-/* ADDRESS: GOLDDE 0x0053a080 */
+/* ADDRESS: GOLDDETL 0x0053a080 */
 void he_RunBetriebsPruefung(char* event)
 {
 	char buf[1024];

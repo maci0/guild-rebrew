@@ -42,7 +42,7 @@ void d2_DestroyForm(int h);
 void d3_SetFogEnabled(int v);
 void sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e);
 
-/* ADDRESS: GOLDDE 0x0051d820 */
+/* ADDRESS: GOLDDETL 0x0051d820 */
 void d3_CloseBookPagerDialog(Pager* p)
 {
 	char* e;

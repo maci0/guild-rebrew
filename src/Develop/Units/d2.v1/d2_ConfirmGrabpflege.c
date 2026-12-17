@@ -53,7 +53,7 @@ int cm_SendCopyEntityData(struct msg*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00572e40 */
+/* ADDRESS: GOLDDETL 0x00572e40 */
 int d2_ConfirmGrabpflege(char* who, char* request)
 {
 	int r;

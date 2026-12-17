@@ -38,7 +38,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
 #endif
 
 /* ADDRESS: GOLD 0x0053eb10 */
-/* ADDRESS: GOLDDE 0x0052ced0 */
+/* ADDRESS: GOLDDETL 0x0052ced0 */
 void he_CreateEventGfxInfo(HE_ACTION* event)
 {
 	BUILDING_RECORD* r;

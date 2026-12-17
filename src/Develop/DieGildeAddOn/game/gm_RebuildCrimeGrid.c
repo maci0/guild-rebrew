@@ -11,7 +11,7 @@ extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
 #define CRIME_GRID_START 0x91ae6c
 #define CRIME_REC_END 0x925100
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define CRIME_GRID_START 0x94702c
 #define CRIME_REC_END 0x9512c0
 #else
@@ -28,7 +28,7 @@ extern CrimeCell g_0091ae6c[8][8];
 
 /* ADDRESS: GOLD 0x004f8920 */
 /* ADDRESS: GOLDTL 0x004fad10 */
-/* ADDRESS: GOLDDE 0x004e6af0 */
+/* ADDRESS: GOLDDETL 0x004e6af0 */
 void gm_RebuildCrimeGrid(void)
 {
 	char* rec;

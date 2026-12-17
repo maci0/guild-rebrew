@@ -11,7 +11,7 @@
 
 /* ADDRESS: GOLD 0x005048e0 */
 /* ADDRESS: GOLDTL 0x00507910 */
-/* ADDRESS: GOLDDE 0x004f2ab0 */
+/* ADDRESS: GOLDDETL 0x004f2ab0 */
 int gm_MapBuildingCatToGuildSlot(int k)
 {
 	switch (k) {
@@ -59,7 +59,7 @@ typedef struct {
  * knows the callee leaves edx alone and keeps k there across the call. */
 /* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */
-/* ADDRESS: GOLDDE 0x004faeb0 */
+/* ADDRESS: GOLDDETL 0x004faeb0 */
 float gm_GetHireWage(unsigned char* p, int k, int a, int b)
 {
 	int c;

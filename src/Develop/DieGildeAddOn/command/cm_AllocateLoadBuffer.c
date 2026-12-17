@@ -12,7 +12,7 @@ unsigned int cm_LoadBufOffset;
 
 /* ADDRESS: GOLD 0x004c6a90 */
 /* ADDRESS: GOLDTL 0x004c7630 */
-/* ADDRESS: GOLDDE 0x004b4e10 */
+/* ADDRESS: GOLDDETL 0x004b4e10 */
 int cm_AllocateLoadBuffer(void* packet, char* reply)
 {
 	int n;

@@ -10,7 +10,7 @@ extern char str_empty[];
 void io_FormatTextBuffer(void*, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x005970e0 */
+/* ADDRESS: GOLDDETL 0x005970e0 */
 void he_NotifyLawChange(ENTITY_SLOT* noticeEntity, int lawName)
 {
 	if (noticeEntity->entity_index.u16 != *(unsigned short*) ((char*) &gm_LocalPlayerSlot)) {

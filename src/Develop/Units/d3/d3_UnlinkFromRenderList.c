@@ -3,7 +3,7 @@
 /* clang-format on */
 extern char g_1040960[];
 
-/* ADDRESS: GOLDDE 0x00447c50 */
+/* ADDRESS: GOLDDETL 0x00447c50 */
 void d3_UnlinkFromRenderList(char* node)
 {
 	char* owner;

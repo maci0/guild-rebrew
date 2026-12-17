@@ -36,7 +36,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x004931f0 */
 /* ADDRESS: GOLDTL 0x004927c0 */
-/* ADDRESS: GOLDDE 0x00481670 */
+/* ADDRESS: GOLDDETL 0x00481670 */
 int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 {
 	ENTITY_TABLE_ENTRY* d;

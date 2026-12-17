@@ -10,12 +10,12 @@ typedef int(__stdcall* VTBLFN)(void* self, int a, int b, int c, int d, void* rec
 
 extern char d3_ShowDisplaySetupDialog(int a, int b);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4186b0: addresses read from its body (D18) */
 #define DIRECT3D_INTERFACE_VA 0x65f0fc
 #else
 #define DIRECT3D_INTERFACE_VA 0x6b5ddc
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4186b0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4186b0: paired native operands (D18) */
 #define DISPLAY_ADAPTER_TABLE_VA 0x65f0f0
 #define DEVICE_TYPE_VA 0x147362c
 #define PRESENT_WINDOW_HANDLE_VA 0x1473630
@@ -55,7 +55,7 @@ extern char d3_ShowDisplaySetupDialog(int a, int b);
 #define SELECTED_DISPLAY_MODE_VA 0x14ce860
 #endif
 /* ADDRESS: GOLDTL 0x0041a970 */
-/* ADDRESS: GOLDDE 0x004186b0 */
+/* ADDRESS: GOLDDETL 0x004186b0 */
 char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
 {
 	int ready;

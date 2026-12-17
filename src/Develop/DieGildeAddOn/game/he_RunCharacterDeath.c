@@ -29,7 +29,7 @@ CUTSCENE_RECORD* cut_FindCutsceneById(int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0056e3c0 */
-/* ADDRESS: GOLDDE 0x005543c0 */
+/* ADDRESS: GOLDDETL 0x005543c0 */
 void he_RunCharacterDeath(char* eventState)
 {
 	char* s;

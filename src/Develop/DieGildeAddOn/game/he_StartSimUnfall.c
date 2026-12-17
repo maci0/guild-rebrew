@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-/* ADDRESS: GOLDDE 0x0053ab20 */
+/* ADDRESS: GOLDDETL 0x0053ab20 */
 void he_StartSimUnfall(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);

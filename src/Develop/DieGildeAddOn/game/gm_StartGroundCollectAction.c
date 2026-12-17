@@ -15,7 +15,7 @@ char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
 char* ch_CreateQueuedAction(int, void*, int, int, int);
 
 /* ADDRESS: GOLD 0x004d7000 */
-/* ADDRESS: GOLDDE 0x004c5350 */
+/* ADDRESS: GOLDDETL 0x004c5350 */
 void gm_StartGroundCollectAction(int* args)
 {
 	ENTITY_SLOT* e;

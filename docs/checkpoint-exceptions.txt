@@ -13,15 +13,15 @@ GOLD 0x00564780 Inherited at 3f5c02b58: he_RunFireEvent stores STUB and measures
 GOLD 0x00564c50 Inherited at 3f5c02b58: he_RunHausbrand stores STUB and measures STUB size 2304 on both trees
 GOLD 0x00582e00 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1449 on both trees
 GOLD 0x005a7b30 Inherited at 3f5c02b58: d2_UpdateWindowDrag stores STUB and measures STUB size 473 on both trees
-GOLDDE 0x0044bbc0 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
-GOLDDE 0x00450350 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
-GOLDDE 0x004b7600 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
-GOLDDE 0x004da4f0 Inherited at 3f5c02b58: ahm_CalcRecipeScore stores STUB and measures NEAR_MATCHING size 173 on both trees
-GOLDDE 0x0050b180 Inherited at 3f5c02b58: ls_LoadSavegameHeader stores RELOC and measures NEAR_MATCHING on both trees
-GOLDDE 0x00536a10 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
-GOLDDE 0x00551700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
-GOLDDE 0x00571100 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
-GOLDDE 0x005c7e60 Inherited at 3f5c02b58: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
+GOLDDETL 0x0044bbc0 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
+GOLDDETL 0x00450350 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
+GOLDDETL 0x004b7600 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
+GOLDDETL 0x004da4f0 Inherited at 3f5c02b58: ahm_CalcRecipeScore stores STUB and measures NEAR_MATCHING size 173 on both trees
+GOLDDETL 0x0050b180 Inherited at 3f5c02b58: ls_LoadSavegameHeader stores RELOC and measures NEAR_MATCHING on both trees
+GOLDDETL 0x00536a10 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
+GOLDDETL 0x00551700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
+GOLDDETL 0x00571100 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
+GOLDDETL 0x005c7e60 Inherited at 3f5c02b58: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
 GOLDTL 0x00449630 Inherited at 3f5c02b58: d3_HandleDebugObjectInput stores STUB and measures STUB size 1131 on both trees
 GOLDTL 0x00456400 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
 GOLDTL 0x0045b290 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
@@ -38,13 +38,13 @@ GOLD 0x0049dc00 Inherited at 93e248240: RunBuergermeister stores RELOC and measu
 GOLD 0x00506000 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
 GOLD 0x005c1f40 Inherited at 93e248240: d2_RunAmtChamberMenuEntry stores RELOC and measures NEAR_MATCHING on both trees
 GOLD 0x005cf3b0 Inherited at 93e248240: d2_ShowChooseProfessionDialog2 stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
-GOLDDE 0x004684d0 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
-GOLDDE 0x0046c7d0 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
-GOLDDE 0x0048c080 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
-GOLDDE 0x004f41d0 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
-GOLDDE 0x00531150 Inherited at 93e248240: he_RunAction0x2c stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
-GOLDDE 0x00537780 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
-GOLDDE 0x00556560 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x004684d0 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
+GOLDDETL 0x0046c7d0 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x0048c080 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x004f41d0 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x00531150 Inherited at 93e248240: he_RunAction0x2c stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x00537780 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDETL 0x00556560 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 GOLDTL 0x004239b0 Inherited at 93e248240: sbs_GetLastSet stores EXACT and measures RELOC on both trees
 GOLDTL 0x004239e0 Inherited at 93e248240: sbs_GetLastRootSample stores EXACT and measures RELOC on both trees
 GOLDTL 0x00423a50 Inherited at 93e248240: sbs_FindRootSample stores EXACT and measures RELOC on both trees
@@ -65,9 +65,9 @@ GOLD 0x005d9f30 Inherited at 2eff998a4: d2_OpenPokerDialog stores STUB and measu
 
 # 2026-12-10: 9c8c7b7fd made gm_TransferEntityBuildings the native size (1498 bytes) and raised positional matches from ~250 to ~543; rebrew grades equal-size, low-positional bodies STUB.
 GOLDTL 0x005099e0 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 543
-GOLDDE 0x004f4a60 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 542
+GOLDDETL 0x004f4a60 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 542
 GOLD 0x00506890 Reviewed 2026-12-10: gm_TransferEntityBuildings STUB at native size, positional matches 271 -> 573
 
 # 2026-12-12: 8316b00d8 replaced the raw command-sync addresses in cm_BeginCommandSync with the cm_CommandSyncStart/cm_CommandTick symbols; the body is unchanged and relocates.
 GOLDTL 0x004c44a0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
-GOLDDE 0x004b1eb0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
+GOLDDETL 0x004b1eb0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols

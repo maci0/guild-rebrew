@@ -58,7 +58,7 @@ typedef struct {
 #define MAX411FE0(a, b) ((a) > (b) ? (a) : (b))
 #if defined(REBREW_GOLD)
 #define IO_MOUSE_SCALE 0x5f3234
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define IO_MOUSE_SCALE 0x622224
 #else
 #define IO_MOUSE_SCALE 0x6772b8
@@ -81,7 +81,7 @@ typedef struct {
 #endif
 
 /* ADDRESS: GOLDTL 0x00411fe0 */
-/* ADDRESS: GOLDDE 0x00410c40 */
+/* ADDRESS: GOLDDETL 0x00410c40 */
 /* ADDRESS: GOLD 0x00410f20 */
 void io_PollMouseInput(void)
 {

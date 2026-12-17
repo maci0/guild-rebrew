@@ -5,7 +5,7 @@
 
 extern char sb_VoicePoolBase[];
 
-/* ADDRESS: GOLDDE 0x0041f3b0 */
+/* ADDRESS: GOLDDETL 0x0041f3b0 */
 /* ADDRESS: GOLD 0x004260c0 */
 /* ADDRESS: GOLDTL 0x00422530 */
 SB_BANK_SAMPLE_SLOT* sb_FindSampleByName(SB_SAMPLE_BANK* bank, const char* name)

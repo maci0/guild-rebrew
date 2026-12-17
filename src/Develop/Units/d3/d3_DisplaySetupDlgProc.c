@@ -33,7 +33,7 @@ extern HWND d3_DisplaySetupModeCombo;
 extern unsigned int d3_DisplayAdapterCount;
 extern char str_d8_vesa[8];
 /* ADDRESS: GOLDTL 0x0041adc0 */
-/* ADDRESS: GOLDDE 0x00418b00 */
+/* ADDRESS: GOLDDETL 0x00418b00 */
 int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
 	unsigned int i;

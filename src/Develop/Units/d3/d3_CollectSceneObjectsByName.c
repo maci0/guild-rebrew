@@ -7,7 +7,7 @@ typedef struct {
 } pickctx;
 /* SIZE 0xa4 */
 
-/* ADDRESS: GOLDDE 0x004aa910 */
+/* ADDRESS: GOLDDETL 0x004aa910 */
 int d3_CollectSceneObjectsByName(char* name, pickctx* c)
 {
 	if (strcmp(name, c->name) == 0) {

@@ -2,7 +2,7 @@
 #include <math.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004475b0 */
+/* ADDRESS: GOLDDETL 0x004475b0 */
 void d3_MatrixToEulerAngles(float* m, float* e)
 {
 	float c;

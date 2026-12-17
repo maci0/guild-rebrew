@@ -9,7 +9,7 @@ extern char str_fmt_s_i[];
 int d3_AppendVfsAssetPath(char*, char*);
 
 /* ADDRESS: GOLDTL 0x00449db0 */
-/* ADDRESS: GOLDDE 0x00440490 */
+/* ADDRESS: GOLDDETL 0x00440490 */
 char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
 {
 	int i;

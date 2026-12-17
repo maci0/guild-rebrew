@@ -42,7 +42,7 @@ int cm_SendCopyEntityData(Packet*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00591e90 */
+/* ADDRESS: GOLDDETL 0x00591e90 */
 int d2_ConfirmEinbruch(int unused, char* e)
 {
 	int r;

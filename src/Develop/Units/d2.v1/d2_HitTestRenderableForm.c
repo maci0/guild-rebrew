@@ -56,7 +56,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define HIT_PX d2_SliderCaptureX
 #define HIT_PY d2_SliderCaptureY
 #define HIT_RESULT d2_HitWindowResult
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define HIT_TEXTURE_NAME 0xfbb180
 #define HIT_FORM_BEGIN 0xfdd738
 #define HIT_FORM_END 0xfe5a78
@@ -68,7 +68,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #endif
 
 /* ADDRESS: GOLDTL 0x0046acf0 */
-/* ADDRESS: GOLDDE 0x0045e4e0 */
+/* ADDRESS: GOLDDETL 0x0045e4e0 */
 int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
 {
 	char* q;

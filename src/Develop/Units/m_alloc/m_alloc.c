@@ -492,7 +492,7 @@ extern struct ALLOC_GROUP_NODE m_AllocRoot;
 
 /* ADDRESS: GOLD 0x004223c0 */
 /* ADDRESS: GOLDTL 0x0041db70 */
-/* ADDRESS: GOLDDE 0x0041b660 */
+/* ADDRESS: GOLDDETL 0x0041b660 */
 /* ADDRESS: SERVER 0x10006580 */
 /* ADDRESS: SERVERDE 0x10006190 */
 void* m_alloc(unsigned int size, const char* tag)
@@ -702,7 +702,7 @@ extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* me
 /* Returns 1 when ptr is null or a tracked allocation. */
 /* ADDRESS: GOLD 0x004225e0 */
 /* ADDRESS: GOLDTL 0x0041dd90 */
-/* ADDRESS: GOLDDE 0x0041b880 */
+/* ADDRESS: GOLDDETL 0x0041b880 */
 int m_is_tracked(void* ptr)
 {
 	char* entry;
@@ -727,7 +727,7 @@ int m_is_tracked(void* ptr)
 
 /* ADDRESS: GOLD 0x00422620 */
 /* ADDRESS: GOLDTL 0x0041ddd0 */
-/* ADDRESS: GOLDDE 0x0041b8c0 */
+/* ADDRESS: GOLDDETL 0x0041b8c0 */
 /* ADDRESS: SERVER 0x10006820 */
 /* ADDRESS: SERVERDE 0x100063b0 */
 void m_FreeTracked(void* ptr)
@@ -815,7 +815,7 @@ void m_FreeTracked(void* ptr)
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x004226a0 */
 /* ADDRESS: GOLDTL 0x0041de50 */
-/* ADDRESS: GOLDDE 0x0041b940 */
+/* ADDRESS: GOLDDETL 0x0041b940 */
 /* ADDRESS: SERVER 0x100068e0 */
 /* ADDRESS: SERVERDE 0x10006430 */
 void m_init(int n)
@@ -901,7 +901,7 @@ void m_init(int n)
 
 /* ADDRESS: GOLD 0x00422750 */
 /* ADDRESS: GOLDTL 0x0041df00 */
-/* ADDRESS: GOLDDE 0x0041b9f0 */
+/* ADDRESS: GOLDDETL 0x0041b9f0 */
 /* ADDRESS: SERVER 0x10006990 */
 /* ADDRESS: SERVERDE 0x100064e0 */
 void m_ReportGroupInfo(const char* toggle)
@@ -1031,7 +1031,7 @@ void m_ReportGroupInfo(const char* toggle)
 #endif
 /* ADDRESS: GOLD 0x00422910 */
 /* ADDRESS: GOLDTL 0x0041e0c0 */
-/* ADDRESS: GOLDDE 0x0041bbb0 */
+/* ADDRESS: GOLDDETL 0x0041bbb0 */
 /* ADDRESS: SERVER 0x10006c00 */
 /* ADDRESS: SERVERDE 0x100066a0 */
 void m_ShutdownAllocator(void)
@@ -1141,7 +1141,7 @@ struct M_POOL_BLOCK {
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00422a20 */
 /* ADDRESS: GOLDTL 0x0041e1d0 */
-/* ADDRESS: GOLDDE 0x0041bcc0 */
+/* ADDRESS: GOLDDETL 0x0041bcc0 */
 /* ADDRESS: SERVER 0x10006d20 */
 /* ADDRESS: SERVERDE 0x100067b0 */
 void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
@@ -1242,7 +1242,7 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 
 /* ADDRESS: GOLD 0x00422b30 */
 /* ADDRESS: GOLDTL 0x0041e2e0 */
-/* ADDRESS: GOLDDE 0x0041bdd0 */
+/* ADDRESS: GOLDDETL 0x0041bdd0 */
 /* ADDRESS: SERVER 0x10006e30 */
 /* ADDRESS: SERVERDE 0x100068c0 */
 void m_pool_free(int* pool, int* block)
@@ -1296,7 +1296,7 @@ void m_pool_free(int* pool, int* block)
 #include "m_pool.h"
 /* ADDRESS: GOLD 0x00422ba0 */
 /* ADDRESS: GOLDTL 0x0041e350 */
-/* ADDRESS: GOLDDE 0x0041be40 */
+/* ADDRESS: GOLDDETL 0x0041be40 */
 void* m_pool_next(int* it)
 {
 	int idx;
@@ -1338,7 +1338,7 @@ void* m_pool_next(int* it)
 
 /* ADDRESS: GOLD 0x00422c30 */
 /* ADDRESS: GOLDTL 0x0041e3e0 */
-/* ADDRESS: GOLDDE 0x0041bed0 */
+/* ADDRESS: GOLDDETL 0x0041bed0 */
 void* m_pool_first(struct M_POOL_BLOCK* head, int* it)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -1356,7 +1356,7 @@ void* m_pool_first(struct M_POOL_BLOCK* head, int* it)
 
 /* ADDRESS: GOLD 0x00422c60 */
 /* ADDRESS: GOLDTL 0x0041e410 */
-/* ADDRESS: GOLDDE 0x0041bf00 */
+/* ADDRESS: GOLDDETL 0x0041bf00 */
 void m_pool_free_all(struct M_POOL_BLOCK** head)
 {
 	struct M_POOL_BLOCK* block;
@@ -1379,7 +1379,7 @@ void m_pool_free_all(struct M_POOL_BLOCK** head)
 }
 
 /* ADDRESS: GOLDTL 0x0041e440 */
-/* ADDRESS: GOLDDE 0x0041bf30 */
+/* ADDRESS: GOLDDETL 0x0041bf30 */
 int m_pool_clear(struct M_POOL_BLOCK** head)
 {
 	int n;

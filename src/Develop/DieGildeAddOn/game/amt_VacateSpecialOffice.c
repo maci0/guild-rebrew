@@ -10,7 +10,7 @@ int gm_LookupEntityRecordById(int h);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0049b970 */
+/* ADDRESS: GOLDDETL 0x0049b970 */
 void amt_VacateSpecialOffice(void)
 {
 	int info[6];

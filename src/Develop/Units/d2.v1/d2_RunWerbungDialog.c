@@ -60,7 +60,7 @@ void io_ClearInputAxes(int);
 #define WERBUNG_FORM "privillegien\\werbung2"
 #endif
 
-/* ADDRESS: GOLDDE 0x005b4590 */
+/* ADDRESS: GOLDDETL 0x005b4590 */
 int d2_RunWerbungDialog(unsigned short* target)
 {
 	Packet pkt;

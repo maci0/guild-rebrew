@@ -34,13 +34,13 @@ void he_FreeActionHandlerThunk(char*);
 /* 1-byte ret no-op handler (ICF-folded per edition) pushed at +0x1a8. */
 #if defined(REBREW_GOLD)
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00541cb0)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00413700)
 #else
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00575700)
 #endif
 
-/* ADDRESS: GOLDDE 0x0055b660 */
+/* ADDRESS: GOLDDETL 0x0055b660 */
 int he_RegisterCoreActionHandlers(void)
 {
 	if (he_RegisterHandler(3, he_StartAbbau, he_RunAbbau) != 0) {

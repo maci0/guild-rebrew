@@ -48,7 +48,7 @@ typedef struct GOLDTL_TileUv {
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00457c10 */
-/* ADDRESS: GOLDDE 0x0044d3d0 */
+/* ADDRESS: GOLDDETL 0x0044d3d0 */
 void* d3_BuildShadowPatchFromMap(
 	void* vb,
 	void* ib,

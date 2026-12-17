@@ -9,7 +9,7 @@ int gm_RandomMod(int);
 void gm_ReplaceCardSlot(void*, int);
 
 /* ADDRESS: GOLDTL 0x004a7900 */
-/* ADDRESS: GOLDDE 0x00495c50 */
+/* ADDRESS: GOLDDETL 0x00495c50 */
 void ai_PlayCardGameTurn(void)
 {
 	char* p;

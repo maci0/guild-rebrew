@@ -23,7 +23,7 @@ void init_SpawnBuildingCharacter(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004cba10 */
 /* ADDRESS: GOLDTL 0x004cc590 */
-/* ADDRESS: GOLDDE 0x004b9d70 */
+/* ADDRESS: GOLDDETL 0x004b9d70 */
 int cm_ExAllocCharacter(unsigned char* request, char* response)
 {
 	BUILDING_RECORD* e;

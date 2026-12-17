@@ -24,7 +24,7 @@ extern char* d2_Controls;
 #endif
 
 /* ADDRESS: GOLDTL 0x0046f2c0 */
-/* ADDRESS: GOLDDE 0x00462850 */
+/* ADDRESS: GOLDDETL 0x00462850 */
 int d2_ClearWindowChildren(int win, int keep)
 {
 	int i;

@@ -22,7 +22,7 @@ int d2_CheckOwnerBlocked(char*);
 void d2_InitPlayerBar(char*, int);
 void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 
-/* ADDRESS: GOLDDE 0x00593ee0 */
+/* ADDRESS: GOLDDETL 0x00593ee0 */
 void d2_ShowProductionSelection(char* a)
 {
 	Req req;

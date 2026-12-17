@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x004162c0 */
-/* ADDRESS: GOLDDE 0x004146c0 */
+/* ADDRESS: GOLDDETL 0x004146c0 */
 void d3_DestroySnowEffect(char* p)
 {
 	if (p == 0) {

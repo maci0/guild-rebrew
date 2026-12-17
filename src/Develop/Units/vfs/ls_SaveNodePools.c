@@ -19,7 +19,7 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 /* Writes the 0x99-byte command and client packet pools into a save stream,
  * turning each linked-list pointer back into its pool index. */
 /* ADDRESS: GOLDTL 0x00521530 */
-/* ADDRESS: GOLDDE 0x0050a800 */
+/* ADDRESS: GOLDDETL 0x0050a800 */
 int ls_SaveNodePools(void* fp)
 {
 	int index;

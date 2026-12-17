@@ -9,7 +9,7 @@ extern char str_d3sndw_Init[];
 
 /* ADDRESS: GOLD 0x00417ec0 */
 /* ADDRESS: GOLDTL 0x00419480 */
-/* ADDRESS: GOLDDE 0x004171c0 */
+/* ADDRESS: GOLDDETL 0x004171c0 */
 int d3sndw_Init(unsigned short n)
 {
 	int cnt;

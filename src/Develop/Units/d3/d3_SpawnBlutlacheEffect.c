@@ -9,7 +9,7 @@ int d3_ApplyObjectAnimation(int h, char* name, int k);
 
 /* ADDRESS: GOLD 0x004de4b0 */
 /* ADDRESS: GOLDTL 0x004dfd10 */
-/* ADDRESS: GOLDDE 0x004cc7e0 */
+/* ADDRESS: GOLDDETL 0x004cc7e0 */
 int d3_SpawnBlutlacheEffect(char* e)
 {
 	float rot[3];

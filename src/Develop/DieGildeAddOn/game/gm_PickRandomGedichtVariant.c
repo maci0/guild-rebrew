@@ -6,7 +6,7 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLD 0x004ac170 */
 /* ADDRESS: GOLDTL 0x004ac290 */
-/* ADDRESS: GOLDDE 0x0049a5d0 */
+/* ADDRESS: GOLDDETL 0x0049a5d0 */
 unsigned short gm_PickRandomGedichtVariant(int id)
 {
 	unsigned short variantId;

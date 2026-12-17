@@ -29,7 +29,7 @@ void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005d6540 */
-/* ADDRESS: GOLDDE 0x005b7da0 */
+/* ADDRESS: GOLDDETL 0x005b7da0 */
 /* ADDRESS: GOLD 0x005ca2a0 */
 int d2_ShowGesetzDialog(char* entity, int* request)
 {

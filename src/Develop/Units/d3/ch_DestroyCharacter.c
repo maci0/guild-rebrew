@@ -13,7 +13,7 @@ void m_FreeTracked(char*);
 /* Removes an object from the live-object table and releases its scene
  * nodes. */
 /* ADDRESS: GOLDTL 0x004030e0 */
-/* ADDRESS: GOLDDE 0x00402610 */
+/* ADDRESS: GOLDDETL 0x00402610 */
 int ch_DestroyCharacter(char* obj)
 {
 	int i = 0;

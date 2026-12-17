@@ -3,7 +3,7 @@
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
-/* ADDRESS: GOLDDE 0x00443310 */
+/* ADDRESS: GOLDDETL 0x00443310 */
 void d3_ParseMeshTimeIndex(int unused, char* out)
 {
 	char* p;

@@ -52,7 +52,7 @@ int io_AppendText(char*, ...);
 void d2_DestroyForm(int h);
 void d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);
 
-/* ADDRESS: GOLDDE 0x004fa4c0 */
+/* ADDRESS: GOLDDETL 0x004fa4c0 */
 int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 {
 	Slot* s;

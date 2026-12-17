@@ -48,7 +48,7 @@ int d2_AddElementToWindow(int, int, int, int);
 #define D2_CTRL_F38(h) (D2_CTRL_ARR[(h)].value_038)
 #endif
 
-/* ADDRESS: GOLDDE 0x00579200 */
+/* ADDRESS: GOLDDETL 0x00579200 */
 void d2_PopulateNetLobbyPlayerList(void)
 {
 	int y;

@@ -630,5 +630,5 @@ def test_gate_lib_matches_both_d3dx8_clients() -> None:
     # Both clients that select d3dx8.lib in rebrew-project.toml are screened;
     # Gold (no D3DX8 external lib) and the servers are not.
     assert '"Europa1400Gold_TL.exe:GOLDTL"' in text
-    assert '"GildeGold_TL.exe:GOLDDE"' in text
+    assert '"GildeGold_TL.exe:GOLDDETL"' in text
     assert text.count("rebrew library match --lib references/dxsdk8/lib/d3dx8.lib") == 1

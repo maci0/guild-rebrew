@@ -7,7 +7,7 @@ extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
 
 /* ADDRESS: GOLD 0x004c4f50 */
 /* ADDRESS: GOLDTL 0x004c5930 */
-/* ADDRESS: GOLDDE 0x004b32d0 */
+/* ADDRESS: GOLDDETL 0x004b32d0 */
 int cm_RequestSendCutInfo(int playerId, int cutsceneId)
 {
 	char buf[0x19c];

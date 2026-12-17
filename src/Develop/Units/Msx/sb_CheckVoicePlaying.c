@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
-/* ADDRESS: GOLDDE 0x00420210 */
+/* ADDRESS: GOLDDETL 0x00420210 */
 /* ADDRESS: GOLD 0x00426f20 */
 /* ADDRESS: GOLDTL 0x00423460 */
 int sb_CheckVoicePlaying(int* voice)

@@ -25,7 +25,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005c6110 */
+/* ADDRESS: GOLDDETL 0x005c6110 */
 void d2_ShowSchneidereiPlauschDialog(ENTITY_RECORD* other)
 {
 	int count;

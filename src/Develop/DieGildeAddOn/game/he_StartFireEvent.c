@@ -17,7 +17,7 @@ void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005528f0 */
+/* ADDRESS: GOLDDETL 0x005528f0 */
 void he_StartFireEvent(char* u)
 {
 	unsigned short n;

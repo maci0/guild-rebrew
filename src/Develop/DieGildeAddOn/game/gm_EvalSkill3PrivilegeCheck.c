@@ -7,7 +7,7 @@ float gm_RandomFloat01(void);
 int gm_CheckPrivilege(int index, char* a2, int a3);
 
 /* ADDRESS: GOLDTL 0x00494740 */
-/* ADDRESS: GOLDDE 0x00483200 */
+/* ADDRESS: GOLDDETL 0x00483200 */
 int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unused)
 {
 	float v;

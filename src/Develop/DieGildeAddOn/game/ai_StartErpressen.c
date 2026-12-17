@@ -16,7 +16,7 @@ typedef struct Msg {
 int ai_SelectPrivTarget(int forwarded_arg, int entity, int unused, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
-/* ADDRESS: GOLDDE 0x0048bb10 */
+/* ADDRESS: GOLDDETL 0x0048bb10 */
 int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;

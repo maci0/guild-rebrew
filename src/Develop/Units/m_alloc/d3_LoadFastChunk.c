@@ -17,7 +17,7 @@ void* d3_LoadOrReuseTexture(void* name, D3_FAST_CHUNK_TEXTURE_STYLE style, unsig
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0044f250 */
-/* ADDRESS: GOLDDE 0x00444e70 */
+/* ADDRESS: GOLDDETL 0x00444e70 */
 int d3_LoadFastChunk(
 	unsigned int chunkPath,
 	unsigned int chunkName,

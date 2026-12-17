@@ -2,7 +2,7 @@
 BARD_EVENT* gm_GetBardEventEntry(unsigned short bardEventId);
 
 /* ADDRESS: GOLDTL 0x004ac2c0 */
-/* ADDRESS: GOLDDE 0x0049a600 */
+/* ADDRESS: GOLDDETL 0x0049a600 */
 unsigned short d2_GetBardPoemTextId(unsigned short bardEventId, unsigned short poemVariant)
 {
 	unsigned short poemVariantIndex;

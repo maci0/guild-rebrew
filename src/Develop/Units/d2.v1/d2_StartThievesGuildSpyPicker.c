@@ -24,7 +24,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowThievesGuildSpyDialog(void);
 void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
-/* ADDRESS: GOLDDE 0x00592460 */
+/* ADDRESS: GOLDDETL 0x00592460 */
 void d2_StartThievesGuildSpyPicker(unsigned char* building)
 {
 	Req req;

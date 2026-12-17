@@ -1,6 +1,6 @@
 extern int* d2_TutorialState;
 
-/* ADDRESS: GOLDDE 0x005658c0 */
+/* ADDRESS: GOLDDETL 0x005658c0 */
 int d2_CheckTutCh5Msg29Node155Gate(int* msg)
 {
 	int* g;

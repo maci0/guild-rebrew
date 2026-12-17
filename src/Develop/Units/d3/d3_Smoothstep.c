@@ -1,7 +1,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-/* ADDRESS: GOLDDE 0x004165f0 */
+/* ADDRESS: GOLDDETL 0x004165f0 */
 float d3_Smoothstep(float lo, float hi, float x)
 {
 	float t;

@@ -35,7 +35,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) d2_Windows)
 #endif
 
-/* ADDRESS: GOLDDE 0x00462330 */
+/* ADDRESS: GOLDDETL 0x00462330 */
 void d2_ScrollWindow(int delta, int step, int k)
 {
 	int scroll;

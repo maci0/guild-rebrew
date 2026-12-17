@@ -30,7 +30,7 @@ void d2_DestroySurface(D2_BMP24_SURFACE*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
 /* ADDRESS: GOLDTL 0x005bd820 */
-/* ADDRESS: GOLDDE 0x0059ffc0 */
+/* ADDRESS: GOLDDETL 0x0059ffc0 */
 void d2_LoadCityMapImage(void)
 {
 #ifdef REBREW_GOLD

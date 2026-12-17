@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLD 0x00491fa0 */
 /* ADDRESS: GOLDTL 0x00491570 */
-/* ADDRESS: GOLDDE 0x00480420 */
+/* ADDRESS: GOLDDETL 0x00480420 */
 int ai_EvaluateLaw0x11(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

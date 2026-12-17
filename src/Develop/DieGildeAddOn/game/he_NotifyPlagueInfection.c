@@ -9,7 +9,7 @@ int sprintf(char*, const char*, ...);
 void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597210 */
+/* ADDRESS: GOLDDETL 0x00597210 */
 void he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
 {
 	char buf[0x40];

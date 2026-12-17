@@ -34,7 +34,7 @@ typedef struct {
 	unsigned char pad64[0x94];
 } DuelRec;
 /* ADDRESS: GOLDTL 0x005d6030 */
-/* ADDRESS: GOLDDE 0x005b7890 */
+/* ADDRESS: GOLDDETL 0x005b7890 */
 int gm_RunDuelChallengeAction(char* actor, char* request)
 {
 	unsigned int init[20];

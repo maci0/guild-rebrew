@@ -3,7 +3,7 @@
 /* clang-format on */
 extern unsigned int d3_DisplayAdapterCount;
 
-/* ADDRESS: GOLDDE 0x00417fe0 */
+/* ADDRESS: GOLDDETL 0x00417fe0 */
 void d3_ClearDisplayAdapterList(void)
 {
 	while (*&d3_DisplayAdapterCount > 0) {

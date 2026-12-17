@@ -19,7 +19,7 @@ typedef struct Ent {
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x00491000 */
-/* ADDRESS: GOLDDE 0x0047feb0 */
+/* ADDRESS: GOLDDETL 0x0047feb0 */
 int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

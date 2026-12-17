@@ -15,7 +15,7 @@ extern char tp_ch_PathGrid[];
 extern int ch_GridBackupLayerA[];
 extern int ch_GridBackupLayerB[];
 
-/* ADDRESS: GOLDDE 0x00404b90 */
+/* ADDRESS: GOLDDETL 0x00404b90 */
 void ch_BackupGrid(Grid* grid_view)
 {
 	int* backup_layer;

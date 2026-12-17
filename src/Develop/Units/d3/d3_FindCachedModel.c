@@ -3,7 +3,7 @@
 int _strnicmp(const char* a, const char* b, int n);
 
 /* ADDRESS: GOLDTL 0x00449b60 */
-/* ADDRESS: GOLDDE 0x00440240 */
+/* ADDRESS: GOLDDETL 0x00440240 */
 char* d3_FindCachedModel(const char* name)
 {
 	char* p;

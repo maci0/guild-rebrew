@@ -44,7 +44,7 @@ unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
 #endif
 /* ADDRESS: GOLD 0x005a1680 */
-/* ADDRESS: GOLDDE 0x0058f4b0 */
+/* ADDRESS: GOLDDETL 0x0058f4b0 */
 void d2_RunOfficeDiscordDialog(int officeKind)
 {
 	Req s;

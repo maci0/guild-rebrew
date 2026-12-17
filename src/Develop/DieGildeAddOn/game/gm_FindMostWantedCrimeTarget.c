@@ -5,13 +5,13 @@
 /* clang-format on */
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 unsigned char* gm_LookupEntityRecordById(int id);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define EVIDENCE_END 0x94b8a4
 #else
 #define EVIDENCE_END 0x9a3804
 #endif
 /* ADDRESS: GOLDTL 0x004f65a0 */
-/* ADDRESS: GOLDDE 0x004e2380 */
+/* ADDRESS: GOLDDETL 0x004e2380 */
 void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT* a1, int cap, int* out, int* out_count)
 {
 	unsigned char* groups[0x300];

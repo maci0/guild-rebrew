@@ -34,7 +34,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005ab2b0 */
+/* ADDRESS: GOLDDETL 0x005ab2b0 */
 int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 {
 	int cnt;

@@ -80,7 +80,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-/* ADDRESS: GOLDDE 0x004bdf60 */
+/* ADDRESS: GOLDDETL 0x004bdf60 */
 void d2_InitCombatUnitCards(void)
 {
 	char* unit;

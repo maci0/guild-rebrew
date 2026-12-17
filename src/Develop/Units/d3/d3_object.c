@@ -141,7 +141,7 @@ int d3_ClipVertexList(unsigned int* a0)
 #endif
 
 /* Inferred name and placement; this removes a list node, not its hierarchy. */
-/* ADDRESS: GOLDDE 0x00432a40 */
+/* ADDRESS: GOLDDETL 0x00432a40 */
 void d3_RemoveObjectFromList(D3_OBJECT* object)
 {
 	switch (object->art) {
@@ -165,7 +165,7 @@ void d3_RemoveObjectFromList(D3_OBJECT* object)
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x00439c90 */
-/* ADDRESS: GOLDDE 0x00432ba0 */
+/* ADDRESS: GOLDDETL 0x00432ba0 */
 void d3_ReleaseObjectResources(char* o)
 {
 	D3_RELEASE_COL col;
@@ -206,7 +206,7 @@ void d3_ReleaseObjectResources(char* o)
 #endif
 
 /* Inferred name and placement; native draw-part providers remain separate. */
-/* ADDRESS: GOLDDE 0x00432c90 */
+/* ADDRESS: GOLDDETL 0x00432c90 */
 void d3_CleanupObjectDrawData(D3_OBJECT* object)
 {
 	int i;
@@ -231,7 +231,7 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 	object->kontext = 0;
 }
 
-/* ADDRESS: GOLDDE 0x00432fb0 */
+/* ADDRESS: GOLDDETL 0x00432fb0 */
 void d3_UnlinkObject(D3_OBJECT* object)
 {
 	if (object->naechstes != 0) {
@@ -257,7 +257,7 @@ void d3_UnlinkObject(D3_OBJECT* object)
 	object->flags0 &= ~2;
 }
 
-/* ADDRESS: GOLDDE 0x0043b030 */
+/* ADDRESS: GOLDDETL 0x0043b030 */
 char d3_DestroyObject(D3_OBJECT* object)
 {
 	if (object != 0) {
@@ -278,7 +278,7 @@ void d3_ReleaseResourceSlot(char*);
 #else
 void d3_ReleaseMeshSlotTextures(char*);
 #endif
-/* ADDRESS: GOLDDE 0x0044c340 */
+/* ADDRESS: GOLDDETL 0x0044c340 */
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 {
 	int i;

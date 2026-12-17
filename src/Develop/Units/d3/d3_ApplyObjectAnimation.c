@@ -13,7 +13,7 @@
  * it is absent and attaches it, falling back to loading a whole object
  * animation named "<prefix><name>.oam" when no stream context is set. */
 /* ADDRESS: GOLDTL 0x00412f10 */
-/* ADDRESS: GOLDDE 0x00411680 */
+/* ADDRESS: GOLDDETL 0x00411680 */
 int d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 {
 	D3_ANIMATION_OPTIONS opt;

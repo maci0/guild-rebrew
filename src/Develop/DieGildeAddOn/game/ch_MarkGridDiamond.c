@@ -32,7 +32,7 @@ extern int ch_DirtyGridMaxY;
 #endif
 
 /* ADDRESS: GOLDTL 0x00405a50 */
-/* ADDRESS: GOLDDE 0x00404cf0 */
+/* ADDRESS: GOLDDETL 0x00404cf0 */
 int ch_MarkGridDiamond(int center_x, int center_y, int scene_index, int cell_type, int radius)
 {
 	Grid* grid_view;

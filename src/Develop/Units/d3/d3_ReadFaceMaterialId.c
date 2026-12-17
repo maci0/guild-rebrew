@@ -19,7 +19,7 @@ char* vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLD 0x0044f540 */
 /* ADDRESS: GOLDTL 0x0044de70 */
-/* ADDRESS: GOLDDE 0x00443bb0 */
+/* ADDRESS: GOLDDETL 0x00443bb0 */
 void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 {
 	unsigned char materialIdByte;

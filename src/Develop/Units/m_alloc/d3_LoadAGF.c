@@ -105,7 +105,7 @@ typedef struct BGF_OBJ {
 
 BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define AGF_STREAM 0x6612fc
 #define AGF_ANGLE_B 0x615c08
 #define AGF_ANGLE_A 0x615bc8
@@ -119,7 +119,7 @@ BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044b480 */
-/* ADDRESS: GOLDDE 0x00441920 */
+/* ADDRESS: GOLDDETL 0x00441920 */
 BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int namecount)
 {
 	char buf[0x120];

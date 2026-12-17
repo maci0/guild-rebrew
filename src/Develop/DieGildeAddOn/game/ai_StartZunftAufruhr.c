@@ -28,7 +28,7 @@ int ai_FindEntityInFavorRange(
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
  * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
 /* ADDRESS: GOLD 0x004a0040 */
-/* ADDRESS: GOLDDE 0x0048e4b0 */
+/* ADDRESS: GOLDDETL 0x0048e4b0 */
 int ai_RunZunftPreismanipulation(int actor, char* e)
 {
 	int m[5];
@@ -43,7 +43,7 @@ int ai_RunZunftPreismanipulation(int actor, char* e)
 	return 0;
 }
 
-/* ADDRESS: GOLDDE 0x0048e500 */
+/* ADDRESS: GOLDDETL 0x0048e500 */
 int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 {
 	int v;

@@ -10,7 +10,7 @@ int d3_BuildSceneQuadtree(int, int, int, int);
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004ff8a0 */
+/* ADDRESS: GOLDDETL 0x004ff8a0 */
 /* ADDRESS: GOLD 0x005116e0 */
 void d3_RebuildSceneQuadtreeAndLighting(void)
 {

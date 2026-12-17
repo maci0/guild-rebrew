@@ -30,7 +30,7 @@ void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b6800 */
+/* ADDRESS: GOLDDETL 0x005b6800 */
 int d2_ShowMedicusDialog(unsigned char* e)
 {
 	int money;

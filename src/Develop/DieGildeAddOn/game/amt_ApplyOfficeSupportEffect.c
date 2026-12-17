@@ -9,7 +9,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005bc0d0 */
+/* ADDRESS: GOLDDETL 0x005bc0d0 */
 void amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 {
 	int n;

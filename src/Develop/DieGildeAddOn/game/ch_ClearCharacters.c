@@ -2,7 +2,7 @@ extern char ch_CharacterSlots[];
 
 void ch_DestroyCharacter(int);
 
-/* ADDRESS: GOLDDE 0x0040af70 */
+/* ADDRESS: GOLDDETL 0x0040af70 */
 void ch_ClearCharacters(void)
 {
 	int a;

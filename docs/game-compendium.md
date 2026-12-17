@@ -59,10 +59,10 @@ handling must not alter a faithful reconstruction.
 
 `ls_LoadSavegameHeader` calls `ls_ReadVfsDataChecked` throughout. Both are in
 `src/Develop/DieGildeAddOn/loadsave/loadsave.c` under stacked anchors:
-`ls_ReadVfsDataChecked` is `SERVER 0x10012440` (also GOLDTL/GOLD/GOLDDE/
+`ls_ReadVfsDataChecked` is `SERVER 0x10012440` (also GOLDTL/GOLD/GOLDDETL/
 SERVERDE rows on the same definition); `ls_LoadSavegameHeader` itself has no
 `SERVER` anchor (only `SERVERDE 0x100111a0`, `GOLDTL 0x00521eb0`,
-`GOLDDE 0x0050b180`), and under `REBREW_SERVER` it allocates its preview
+`GOLDDETL 0x0050b180`), and under `REBREW_SERVER` it allocates its preview
 buffer with the literal `"ls:tmp"` label instead of the client label. The
 client (non-server) build converts the buffer to `ls_SavePreviewPixels`.
 Logging and allocation labels are native witnesses. Game-guide

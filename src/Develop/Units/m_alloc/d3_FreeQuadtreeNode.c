@@ -4,7 +4,7 @@ void m_pool_free(int* pool, void* p);
 
 /* ADDRESS: GOLD 0x00457c20 */
 /* ADDRESS: GOLDTL 0x00454560 */
-/* ADDRESS: GOLDDE 0x00449e10 */
+/* ADDRESS: GOLDDETL 0x00449e10 */
 void d3_FreeQuadtreeNode(char** n)
 {
 	char* p;

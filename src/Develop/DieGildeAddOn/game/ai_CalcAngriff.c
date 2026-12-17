@@ -37,7 +37,7 @@ void cm_SendCopyEntityData(char*);
 #define AI_ATTACK_DEMAND_SCALE 0x5eb914
 #define AI_ATTACK_LEVEL_SCALE 0x5eb804
 #define AI_ATTACK_WEIGHT_SCALE 0x5eb7e8
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define AI_ATTACK_GRID_BEGIN 0x947022
 #define AI_ATTACK_GRID_END 0x9470e2
 #define AI_ATTACK_DEMAND_SCALE 0x615954
@@ -52,7 +52,7 @@ void cm_SendCopyEntityData(char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00480c60 */
-/* ADDRESS: GOLDDE 0x0046fc10 */
+/* ADDRESS: GOLDDETL 0x0046fc10 */
 int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 {
 	char msg[0xf8];

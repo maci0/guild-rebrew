@@ -1,6 +1,6 @@
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
-/* ADDRESS: GOLDDE 0x004dd340 */
+/* ADDRESS: GOLDDETL 0x004dd340 */
 void gm_GetArtilleryLimits(char* p, int* a, int* b)
 {
 	*b = 0;

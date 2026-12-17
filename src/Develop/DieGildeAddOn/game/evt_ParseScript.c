@@ -17,7 +17,7 @@ unsigned int evt_ParseVarDecl(int script, unsigned int kind);
 void evt_IncludeScript(void);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x00422960 */
+/* ADDRESS: GOLDDETL 0x00422960 */
 /* ADDRESS: GOLD 0x00429670 */
 int evt_ParseScript(char* script)
 {

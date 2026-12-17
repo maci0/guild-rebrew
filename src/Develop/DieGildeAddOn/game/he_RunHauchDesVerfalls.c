@@ -27,7 +27,7 @@ void he_NotifyHauchDesVerfalls(char*, char*, char*, int);
 void he_ShowFriedhofMessage(char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x00578a10 */
-/* ADDRESS: GOLDDE 0x0055e8e0 */
+/* ADDRESS: GOLDDETL 0x0055e8e0 */
 int he_RunHauchDesVerfalls(char* event)
 {
 	ENTITY_SLOT* p;

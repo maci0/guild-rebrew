@@ -20,7 +20,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowBriberyDialog(void);
 void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
-/* ADDRESS: GOLDDE 0x00582c50 */
+/* ADDRESS: GOLDDETL 0x00582c50 */
 void d2_SelectBriberyTarget(int e)
 {
 	Req req;

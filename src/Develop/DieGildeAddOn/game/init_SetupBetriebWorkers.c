@@ -54,7 +54,7 @@ int gm_CheckEntityType(Player*);
 Site* gm_FindBuildingPrimarySlot(Player*);
 void init_Betrieb(Player*);
 
-/* ADDRESS: GOLDDE 0x004fd8c0 */
+/* ADDRESS: GOLDDETL 0x004fd8c0 */
 void init_SetupBetriebWorkers(Player* p)
 {
 	BUILDING_PROTOTYPE* o;

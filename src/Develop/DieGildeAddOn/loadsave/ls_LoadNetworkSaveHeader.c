@@ -45,7 +45,7 @@ extern int lb_NetSessionStartYear;
 
 /* ADDRESS: GOLD 0x00532ae0 */
 /* ADDRESS: GOLDTL 0x00539600 */
-/* ADDRESS: GOLDDE 0x00520e00 */
+/* ADDRESS: GOLDDETL 0x00520e00 */
 int ls_LoadNetworkSaveHeader(void)
 {
 	char saveHeader[0xfc];
@@ -107,7 +107,7 @@ int ls_LoadNetworkSaveHeader(void)
 	}
 	return 0;
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 unsigned char _dpad_7e258a[374];
 #elif defined(REBREW_GOLD)
 unsigned char _dpad_75e74a[374];

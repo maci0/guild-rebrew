@@ -1,6 +1,6 @@
 extern char str_Game[5];
 extern char str_message_filter_mask[20];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define FILTER_INI_ADDR 0x7262a0
 #define FILTER_MASK_ADDR 0x71db14
 #define PROFILE_READER_IAT 0x6150a8
@@ -22,7 +22,7 @@ extern char str_message_filter_mask[20];
 
 typedef int(__stdcall* MAIN_FILTER_FN)(int, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00563bf0 */
+/* ADDRESS: GOLDDETL 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
 void main_LoadMessageFilterMask(char* text)
 {

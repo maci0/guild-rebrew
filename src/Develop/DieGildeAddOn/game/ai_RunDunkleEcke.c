@@ -3,7 +3,7 @@ void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMa
 
 /* ADDRESS: GOLD 0x0049ee20 */
 /* ADDRESS: GOLDTL 0x0049e860 */
-/* ADDRESS: GOLDDE 0x0048d290 */
+/* ADDRESS: GOLDDETL 0x0048d290 */
 int ai_RunDunkleEcke(char* e, char* a, char* b)
 {
 	if (a[0] == 4 && b[0] == 1) {

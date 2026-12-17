@@ -87,7 +87,7 @@ int d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* fram
 #endif
 
 /* ADDRESS: GOLDTL 0x00546590 */
-/* ADDRESS: GOLDDE 0x0052cc10 */
+/* ADDRESS: GOLDDETL 0x0052cc10 */
 /* ADDRESS: GOLD 0x0053e850 */
 char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 {

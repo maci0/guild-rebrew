@@ -15,7 +15,7 @@ int vfs_ReadDword(void*, void*);
 #define FAST_CHUNK_MODE str_rb
 #define FAST_CHUNK_ROOT vfs_RootDir
 
-/* ADDRESS: GOLDDE 0x00444db0 */
+/* ADDRESS: GOLDDETL 0x00444db0 */
 void* vfs_OpenFastChunk(char* asset_path)
 {
 	int file_header_dword;

@@ -17,7 +17,7 @@ extern int* d3_InteriorSupermap;
 void gv_Free3Fields(int* slot);
 
 /* ADDRESS: GOLDTL 0x00456cf0 */
-/* ADDRESS: GOLDDE 0x0044c4b0 */
+/* ADDRESS: GOLDDETL 0x0044c4b0 */
 void d3s_ReleaseCache(void)
 {
 	int a;

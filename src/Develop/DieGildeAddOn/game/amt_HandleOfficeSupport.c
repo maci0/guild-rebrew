@@ -33,7 +33,7 @@ int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005bc230 */
+/* ADDRESS: GOLDDETL 0x005bc230 */
 int amt_HandleOfficeSupport(char* e, char* o)
 {
 	Query q;

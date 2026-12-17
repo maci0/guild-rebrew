@@ -10,7 +10,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004c5d80 */
 /* ADDRESS: GOLDTL 0x004c6900 */
-/* ADDRESS: GOLDDE 0x004b4100 */
+/* ADDRESS: GOLDDETL 0x004b4100 */
 void cm_RequestJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_BODY* data)
 {
 	char buf[0x9c];

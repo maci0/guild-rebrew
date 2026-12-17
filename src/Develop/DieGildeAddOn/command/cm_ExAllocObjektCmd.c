@@ -5,7 +5,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004c89c0 */
-/* ADDRESS: GOLDDE 0x004b61a0 */
+/* ADDRESS: GOLDDETL 0x004b61a0 */
 int cm_ExAllocObjektCmd(char* packet, char* response)
 {
 	char* object;

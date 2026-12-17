@@ -17,7 +17,7 @@ void he_FreeAction(char*);
 /* Runs the plague-heimsuchung action message through its states and updates
  * the action duration it reports back to the caller. */
 /* ADDRESS: GOLDTL 0x005784d0 */
-/* ADDRESS: GOLDDE 0x0055e3a0 */
+/* ADDRESS: GOLDDETL 0x0055e3a0 */
 void he_RunHeimsuchung(char* obj)
 {
 	ENTITY_SLOT* lager;

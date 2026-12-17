@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLD 0x004c62a0 */
 /* ADDRESS: GOLDTL 0x004c6e20 */
-/* ADDRESS: GOLDDE 0x004b4620 */
+/* ADDRESS: GOLDDETL 0x004b4620 */
 void cm_SendSetObjektRoute(char* record, char* head)
 {
 	char buf[0x9c];

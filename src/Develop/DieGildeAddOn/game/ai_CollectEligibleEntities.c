@@ -16,7 +16,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x004a5c40 */
-/* ADDRESS: GOLDDE 0x00494640 */
+/* ADDRESS: GOLDDETL 0x00494640 */
 unsigned int ai_CollectEligibleEntities(
 	unsigned short* source,
 	unsigned int count,

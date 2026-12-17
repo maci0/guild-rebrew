@@ -35,7 +35,7 @@ void d2_UpdatePagedPanel(Book*);
 int main_RunFrameLoop(void*, int);
 void d3_CloseBookPagerDialog(Book*);
 
-/* ADDRESS: GOLDDE 0x005afef0 */
+/* ADDRESS: GOLDDETL 0x005afef0 */
 void d2_RunGesetzbuchDialog(int cmd)
 {
 	int base;

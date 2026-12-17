@@ -22,7 +22,7 @@ typedef struct CUTSCENE_SLOT_RECORD {
 
 unsigned int vfs_fwrite(void* p, int size, int n, int f);
 
-/* ADDRESS: GOLDDE 0x0050a590 */
+/* ADDRESS: GOLDDETL 0x0050a590 */
 int ls_SaveCutscenes(int saveStream)
 {
 	int activeCutsceneCount;

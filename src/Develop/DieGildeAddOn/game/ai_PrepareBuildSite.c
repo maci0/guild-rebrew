@@ -15,7 +15,7 @@ typedef struct Query {
 int gm_CheckPrivilege(int k, char* e, Query* q);
 int gm_CanBuildBuildingType(int k, int id);
 
-/* ADDRESS: GOLDDE 0x004935b0 */
+/* ADDRESS: GOLDDETL 0x004935b0 */
 int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)
 {
 	Query q;

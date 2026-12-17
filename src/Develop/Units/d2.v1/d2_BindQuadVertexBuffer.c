@@ -8,7 +8,7 @@ extern int d2_QuadVertexBufferBound;
 extern int tp_d2_QuadVertexBuffer;
 
 /* ADDRESS: GOLDTL 0x0047c4e0 */
-/* ADDRESS: GOLDDE 0x0046b4b0 */
+/* ADDRESS: GOLDDETL 0x0046b4b0 */
 void d2_BindQuadVertexBuffer(void)
 {
 	if (d2_QuadVertexBufferBound == 0) {

@@ -200,7 +200,7 @@ void d2_DestroyForm(int form_index);
 #define PROFESSION_FLAGS (((D2_CONTROL_TL*) d2_Controls)[control_id].flags_1d0)
 #define PROFESSION_TEXT (((char*) &((D2_CONTROL_TL*) d2_Controls)[control_id] + 0xcc))
 #define PROFESSION_COLOR (((D2_CONTROL_TL*) d2_Controls)[control_id].value_1cc)
-/* ADDRESS: GOLDDE 0x005bce80 */
+/* ADDRESS: GOLDDETL 0x005bce80 */
 /* ADDRESS: GOLDTL 0x005db8e0 */
 int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 {

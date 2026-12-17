@@ -9,7 +9,7 @@ __declspec(dllimport) int __stdcall GetMessageA(void*, HWND, unsigned int, unsig
 __declspec(dllimport) int __stdcall TranslateMessage(void*);
 __declspec(dllimport) int __stdcall DispatchMessageA(void*);
 
-/* ADDRESS: GOLDDE 0x0051df40 */
+/* ADDRESS: GOLDDETL 0x0051df40 */
 int main_PumpWindowMessages(void)
 {
 	while (PeekMessageA(main_WindowMsg, main_GameWindow, 0, 0, 0) != 0) {

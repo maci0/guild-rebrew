@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0050f170 */
+/* ADDRESS: GOLDDETL 0x0050f170 */
 void main_InitFrameProfile(void)
 {
 	tb_OpenFunction(main_SampleFrameCounter, 0x47);

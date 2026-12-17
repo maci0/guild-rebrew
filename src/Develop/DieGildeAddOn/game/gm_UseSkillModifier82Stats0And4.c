@@ -66,7 +66,7 @@ __inline static void send_hit(int id)
 }
 
 /* ADDRESS: GOLDTL 0x005dcbb0 */
-/* ADDRESS: GOLDDE 0x005be150 */
+/* ADDRESS: GOLDDETL 0x005be150 */
 int gm_UseSkillModifier82Stats0And4(char* e, char* request)
 {
 	Req req;

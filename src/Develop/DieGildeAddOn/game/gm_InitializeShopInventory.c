@@ -38,7 +38,7 @@ int cm_SendSellObjekt(int, int, int, int, char, int);
 Estate* gm_AddObjekt(void);
 Estate* gm_FindNextFilteredEntity(void);
 
-/* ADDRESS: GOLDDE 0x004fd4b0 */
+/* ADDRESS: GOLDDETL 0x004fd4b0 */
 void gm_InitializeShopInventory(void)
 {
 	Estate* s;

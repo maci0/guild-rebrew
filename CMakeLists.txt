@@ -548,7 +548,7 @@ if(MSVC_FOR_DECOMP)
     rebrew_apply_cflags("Europa1400Gold_TL.exe" europa1400gold_tl GOLDTL_SOURCES "-goldtl")
   endif()
   if(TARGET gildegold_tl)
-    rebrew_apply_cflags("GildeGold_TL.exe" gildegold_tl GOLDDETL_SOURCES "-goldde")
+    rebrew_apply_cflags("GildeGold_TL.exe" gildegold_tl GOLDDETL_SOURCES "-golddetl")
   endif()
 endif()
 

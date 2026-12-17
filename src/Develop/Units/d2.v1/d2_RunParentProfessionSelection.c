@@ -84,7 +84,7 @@ void d3_DestroySkyLayer(void);
 extern int d2_HistoryMessageBoxForm;
 #define PARENT_PREVIOUS_FORM (d2_HistoryMessageBoxForm)
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PARENT_PROFESSION_SLOTS 0x78a340
 #define PARENT_MODEL_NN_FRAU 0x64dffc
 #define PARENT_MODEL_HW_FRAU 0x64e094
@@ -98,7 +98,7 @@ extern int d2_HistoryMessageBoxForm;
 #define PARENT_MODEL_RH_FRAU 0x6a3c78
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
-/* ADDRESS: GOLDDE 0x00523d60 */
+/* ADDRESS: GOLDDETL 0x00523d60 */
 int d2_RunParentProfessionSelection(void)
 {
 	int ret = 0;

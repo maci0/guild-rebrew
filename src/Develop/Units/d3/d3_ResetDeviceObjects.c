@@ -21,7 +21,7 @@ void d3_CreateSkyDomeBuffers(int a);
 #include "Develop/Units/d3/client_lighting.h"
 
 /* ADDRESS: GOLDTL 0x0043b360 */
-/* ADDRESS: GOLDDE 0x00434120 */
+/* ADDRESS: GOLDDETL 0x00434120 */
 char d3_ResetDeviceObjects(void)
 {
 	char* o;

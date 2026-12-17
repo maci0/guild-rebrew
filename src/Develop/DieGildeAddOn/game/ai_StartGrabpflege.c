@@ -20,7 +20,7 @@ int gm_GetEntitySlotIndex(char* a, void* e);
 void cm_SendCopyEntityData(int packet);
 
 /* ADDRESS: GOLDTL 0x004831f0 */
-/* ADDRESS: GOLDDE 0x004721a0 */
+/* ADDRESS: GOLDDETL 0x004721a0 */
 void ai_StartGrabpflege(char* obj)
 {
 	char* e;

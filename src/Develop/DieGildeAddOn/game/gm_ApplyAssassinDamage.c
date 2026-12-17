@@ -4,7 +4,7 @@
 /* clang-format on */
 float gm_RandomFloat01(void);
 
-/* ADDRESS: GOLDDE 0x0055d8e0 */
+/* ADDRESS: GOLDDETL 0x0055d8e0 */
 int gm_ApplyAssassinDamage(char* a, unsigned short* b, int c)
 {
 	float fa;

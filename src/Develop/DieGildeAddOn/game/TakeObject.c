@@ -5,7 +5,7 @@ extern char* evt_CurrentScript;
 int ch_QueueTakeObject(char* e, char* name, char* src, int param);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040c0c0 */
+/* ADDRESS: GOLDDETL 0x0040c0c0 */
 /* ADDRESS: GOLD 0x0040c390 */
 int TakeObject(char** character, char** name, int* param, char** src)
 {

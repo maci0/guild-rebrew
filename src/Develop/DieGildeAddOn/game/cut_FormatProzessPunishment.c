@@ -4,7 +4,7 @@
 /* clang-format on */
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e2ac0 */
+/* ADDRESS: GOLDDETL 0x004e2ac0 */
 void cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 {
 	int v;

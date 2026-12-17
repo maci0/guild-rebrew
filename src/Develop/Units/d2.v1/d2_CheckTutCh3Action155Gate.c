@@ -3,7 +3,7 @@
 /* clang-format on */
 extern int* d2_TutorialState;
 
-/* ADDRESS: GOLDDE 0x00565710 */
+/* ADDRESS: GOLDDETL 0x00565710 */
 int d2_CheckTutCh3Action155Gate(int* m)
 {
 	if (m[0] == 0x20) {

@@ -3,7 +3,7 @@ extern int gm_QueuedCommandCount;
 
 void cm_StepCommandQueue(void);
 
-/* ADDRESS: GOLDDE 0x004e8b80 */
+/* ADDRESS: GOLDDETL 0x004e8b80 */
 void gm_CollectAllTaxes(void)
 {
 	int buf[4];

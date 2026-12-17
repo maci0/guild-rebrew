@@ -12,7 +12,7 @@ int gm_QueryEntities(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0055b8e0 */
+/* ADDRESS: GOLDDETL 0x0055b8e0 */
 void he_StartAhmUnlockRecipe(char* u)
 {
 	ENTITY_SLOT* h;

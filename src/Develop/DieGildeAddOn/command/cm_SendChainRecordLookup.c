@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c5050 */
 /* ADDRESS: GOLDTL 0x004c5aa0 */
-/* ADDRESS: GOLDDE 0x004b33d0 */
+/* ADDRESS: GOLDDETL 0x004b33d0 */
 void cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,

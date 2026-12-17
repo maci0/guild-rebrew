@@ -33,7 +33,7 @@ int ai_SelectAction037Target(char*, char*, int, char*, int);
 
 int ai_PrivilegeAction33AlwaysAllowed(char*, char*, int, char*, int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 int CheckGameDisc();
 #define PRIVILEGE_IDS_BEGIN 0x62a0a8
 #define PRIVILEGE_IDS_END 0x62a0f4
@@ -46,7 +46,7 @@ int CheckGameDisc();
 #endif
 
 /* ADDRESS: GOLDTL 0x004a9b20 */
-/* ADDRESS: GOLDDE 0x00497e60 */
+/* ADDRESS: GOLDDETL 0x00497e60 */
 int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char* ctx, int unused4)
 {
 	sel_ctx c;
@@ -156,7 +156,7 @@ int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char
 		r = ai_CheckAction01dPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x21:
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		r = CheckGameDisc(unused0, actorEntity, (int) &c, ctx, unused4);
 #else
 		r = ai_PrivilegeAction33AlwaysAllowed(unused0, actorEntity, (int) &c, ctx, unused4);

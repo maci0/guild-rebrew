@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004809b0 */
+/* ADDRESS: GOLDDETL 0x004809b0 */
 int ai_EvaluateLaw0x16(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

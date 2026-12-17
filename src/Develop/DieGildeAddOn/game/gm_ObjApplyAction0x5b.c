@@ -28,7 +28,7 @@ char* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(char*, int);
 float gm_RandomFloat01(void);
 
-/* ADDRESS: GOLDDE 0x005c0060 */
+/* ADDRESS: GOLDDETL 0x005c0060 */
 int gm_ObjApplyAction0x5b(char* e, char* action)
 {
 	Req req;

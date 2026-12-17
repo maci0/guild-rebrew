@@ -11,7 +11,7 @@ void d2_OpenMeisterbriefDialog(char* obj);
 void d2_ShowMoneyExchangeDialog(char* obj);
 
 /* ADDRESS: GOLDTL 0x005a7200 */
-/* ADDRESS: GOLDDE 0x0058bf10 */
+/* ADDRESS: GOLDDETL 0x0058bf10 */
 void d2_RunBankContactMenu(char* subject)
 {
 	char* s1;

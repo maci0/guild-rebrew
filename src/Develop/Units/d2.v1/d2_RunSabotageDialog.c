@@ -33,7 +33,7 @@ void cm_SendTraceEnd(char* s);
 void d2_DestroyForm(int dlg);
 
 /* ADDRESS: GOLDTL 0x005bf0d0 */
-/* ADDRESS: GOLDDE 0x005a1510 */
+/* ADDRESS: GOLDDETL 0x005a1510 */
 int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 {
 	unsigned int count;

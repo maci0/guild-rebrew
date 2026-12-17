@@ -55,7 +55,7 @@ int d2_GetControlValue(int slot)
 }
 #else
 /* ADDRESS: GOLDTL 0x00471f80 */
-/* ADDRESS: GOLDDE 0x004653e0 */
+/* ADDRESS: GOLDDETL 0x004653e0 */
 int d2_GetControlValue(int slot)
 {
 	Slot* s;

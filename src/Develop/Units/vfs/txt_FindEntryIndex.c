@@ -24,7 +24,7 @@ int txt_FindEntryIndex(char* name)
 extern char txt_TextRecords[][0x50];
 
 /* ADDRESS: GOLDTL 0x0042dc90 */
-/* ADDRESS: GOLDDE 0x00427a60 */
+/* ADDRESS: GOLDDETL 0x00427a60 */
 int txt_FindEntryIndex(const char* name)
 {
 	int i;

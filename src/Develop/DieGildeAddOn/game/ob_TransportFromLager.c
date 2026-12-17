@@ -37,7 +37,7 @@ void d2_ShowStatusBanner(char*);
 void sb_PlayVoice(int, char*, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005ba0e0 */
-/* ADDRESS: GOLDDE 0x0059c8e0 */
+/* ADDRESS: GOLDDETL 0x0059c8e0 */
 int ob_TransportFromLager(
 	int destination_entity_id,
 	char* source_storage_record,

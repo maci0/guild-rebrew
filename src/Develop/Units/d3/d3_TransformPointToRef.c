@@ -7,7 +7,7 @@ typedef struct Vec3 {
 
 void d3_TransformPoint(char*, Vec3*, Vec3*);
 
-/* ADDRESS: GOLDDE 0x0044ad00 */
+/* ADDRESS: GOLDDETL 0x0044ad00 */
 void d3_TransformPointToRef(char* node, char* ref, Vec3* point, Vec3* out)
 {
 	float t[4];

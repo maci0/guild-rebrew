@@ -57,7 +57,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0059d060 */
-/* ADDRESS: GOLDDE 0x00582300 */
+/* ADDRESS: GOLDDETL 0x00582300 */
 int d2_RunTaschendiebstahlDialog(int unused, char* param)
 {
 	Packet pkt;

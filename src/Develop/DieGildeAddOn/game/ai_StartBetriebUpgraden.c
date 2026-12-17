@@ -32,7 +32,7 @@ void gm_ResolveEntityById(void** out, int, int, int id);
 extern float flt_0_44;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
-/* ADDRESS: GOLDDE 0x00487870 */
+/* ADDRESS: GOLDDETL 0x00487870 */
 int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
 {
 	Blk24 b2;

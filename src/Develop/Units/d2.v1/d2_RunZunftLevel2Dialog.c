@@ -43,7 +43,7 @@ void gm_ExecZunftAufruhr(ZUNFT_ENTITY_VIEW*, ZUNFT_LEVEL2_REQUEST*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0058ec30 */
+/* ADDRESS: GOLDDETL 0x0058ec30 */
 int d2_RunZunftLevel2Dialog(int unused, char* target)
 {
 	int w2;

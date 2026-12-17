@@ -15,7 +15,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void d2_OpenTargetPicker(void*, void*, int, int);
 
 /* ADDRESS: GOLDTL 0x005c1090 */
-/* ADDRESS: GOLDDE 0x005a34d0 */
+/* ADDRESS: GOLDDETL 0x005a34d0 */
 void d2_OpenDuelTargetPicker(int enabled)
 {
 	char buf[0x90];

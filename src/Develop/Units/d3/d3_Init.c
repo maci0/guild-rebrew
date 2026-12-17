@@ -59,7 +59,7 @@ void d3_SetFogEnabled(char on);
 void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x00439020 */
-/* ADDRESS: GOLDDE 0x00432100 */
+/* ADDRESS: GOLDDETL 0x00432100 */
 char d3_Init(D3_INIT_CONFIG* cfg)
 {
 	unsigned int n;

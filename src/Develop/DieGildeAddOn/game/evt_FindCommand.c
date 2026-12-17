@@ -9,7 +9,7 @@ typedef struct {
 
 extern void* evt_CommandEntryTable;
 
-/* ADDRESS: GOLDDE 0x00424830 */
+/* ADDRESS: GOLDDETL 0x00424830 */
 Var* evt_FindCommand(const char* name)
 {
 	int i;

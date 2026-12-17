@@ -8,7 +8,7 @@ char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
 void io_FormatTextBuffer(void*, int, void*, void*, void*);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597c70 */
+/* ADDRESS: GOLDDETL 0x00597c70 */
 void he_NotifyDomizilAccident(ENTITY_SLOT* entity, int actor, BUILDING_RECORD* building)
 {
 	char kind;

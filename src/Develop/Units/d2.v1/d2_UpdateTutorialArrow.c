@@ -11,7 +11,7 @@ void d2_PositionControl(int, int, int);
 int d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x00584160 */
-/* ADDRESS: GOLDDE 0x00569ed0 */
+/* ADDRESS: GOLDDETL 0x00569ed0 */
 void d2_UpdateTutorialArrow(int a0)
 {
 	char* o;

@@ -7,7 +7,7 @@ extern void (*he_EventDispatchHandlers[])(unsigned char*);
 
 void he_CancelInvalidBuildingAction(unsigned char*);
 
-/* ADDRESS: GOLDDE 0x0052d460 */
+/* ADDRESS: GOLDDETL 0x0052d460 */
 void he_DispatchFlaggedEvents(void)
 {
 	int i;

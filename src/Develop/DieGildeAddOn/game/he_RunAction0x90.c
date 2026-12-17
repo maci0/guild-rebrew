@@ -10,7 +10,7 @@ typedef struct Bld57aa Bld57aa;
 void he_ApplyBuildingAura(Bld57aa*, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00560bb0 */
+/* ADDRESS: GOLDDETL 0x00560bb0 */
 void he_RunAction0x90(char* o)
 {
 	pos14_7f4c00* p;

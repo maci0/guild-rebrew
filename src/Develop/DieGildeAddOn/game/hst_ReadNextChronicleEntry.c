@@ -9,7 +9,7 @@ int hst_ParseTextPasses(char*, int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3720 */
-/* ADDRESS: GOLDDE 0x004a1a40 */
+/* ADDRESS: GOLDDETL 0x004a1a40 */
 int hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 {
 	int pos;

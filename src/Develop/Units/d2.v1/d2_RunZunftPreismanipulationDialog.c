@@ -59,7 +59,7 @@ void d2_UpdateWindowSpriteBounds(int);
 #endif
 /* ADDRESS: GOLD 0x005a1150 */
 /* ADDRESS: GOLDTL 0x005aa480 */
-/* ADDRESS: GOLDDE 0x0058ef90 */
+/* ADDRESS: GOLDDETL 0x0058ef90 */
 void d2_RunZunftPreismanipulationDialog(int menu)
 {
 	int sel[3];

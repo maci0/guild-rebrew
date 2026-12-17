@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00406f30 */
+/* ADDRESS: GOLDDETL 0x00406f30 */
 int ch_FindNearbyWalkers(char* self, char** out)
 {
 	int count;

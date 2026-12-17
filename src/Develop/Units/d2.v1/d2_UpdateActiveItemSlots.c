@@ -27,7 +27,7 @@ extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 #define ADDR_776C64 ((int) ((char*) d2_InventoryItemButtons + 0x04))
 #define ADDR_776C94 ((int) ((char*) d2_InventoryItemButtons + 0x34))
 /* ADDRESS: GOLDTL 0x005c5e70 */
-/* ADDRESS: GOLDDE 0x005a80f0 */
+/* ADDRESS: GOLDDETL 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)
 {
 	int container;

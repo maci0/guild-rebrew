@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005962c0 */
+/* ADDRESS: GOLDDETL 0x005962c0 */
 void d2_DestroyMapDialog(int* obj)
 {
 	int i;

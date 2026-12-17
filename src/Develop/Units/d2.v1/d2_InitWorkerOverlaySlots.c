@@ -130,7 +130,7 @@ int gm_CollectEntityCarts(char* a, void** out);
 int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5986b0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5986b0: addresses read from its body (D18) */
 #define WORKER_LABEL_IDS 0x72027c
 #define WORKER_LABEL_IDS_END 0x720288
 #define WORKER_CART_RECORDS 0x720264
@@ -139,13 +139,13 @@ void io_FormatTextBuffer(char* buf, int fmt, ...);
 #define WORKER_LABEL_IDS_END 0x777ce8
 #define WORKER_CART_RECORDS 0x777cc4
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5986b0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5986b0: paired native operands (D18) */
 #define WORKER_OVERLAY_IDS 0x720270
 #else
 #define WORKER_OVERLAY_IDS 0x777cd0
 #endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
-/* ADDRESS: GOLDDE 0x005986b0 */
+/* ADDRESS: GOLDDETL 0x005986b0 */
 void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 {
 	int worker_icons[4];

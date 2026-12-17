@@ -10,7 +10,7 @@ typedef struct Vtx {
 /* SIZE 0x1c */
 
 /* ADDRESS: GOLDTL 0x0047b8b0 */
-/* ADDRESS: GOLDDE 0x0046a8a0 */
+/* ADDRESS: GOLDDETL 0x0046a8a0 */
 int d2_BuildQuadVertices(int x, int y, int w, int h, Vtx* v)
 {
 	v[0].x = (x - 0.5f);
@@ -71,7 +71,7 @@ typedef struct Tex {
 void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
 
 /* ADDRESS: GOLDTL 0x0047c1f0 */
-/* ADDRESS: GOLDDE 0x0046b1e0 */
+/* ADDRESS: GOLDDETL 0x0046b1e0 */
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex* tex, int x, int y)
 {
 	int cw;

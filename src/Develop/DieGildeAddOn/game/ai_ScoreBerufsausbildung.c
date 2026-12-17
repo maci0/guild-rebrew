@@ -21,7 +21,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004a1000 */
 /* ADDRESS: GOLDTL 0x004a0a40 */
-/* ADDRESS: GOLDDE 0x0048f470 */
+/* ADDRESS: GOLDDETL 0x0048f470 */
 int ai_ScoreBerufsausbildung(
 	float* s1,
 	float* s2,

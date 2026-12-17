@@ -30,7 +30,7 @@ void* evt_FindChildScript(char*, char*);
 
 /* Lexes the next token of the script text at source_text. */
 /* ADDRESS: GOLDTL 0x00426680 */
-/* ADDRESS: GOLDDE 0x00421150 */
+/* ADDRESS: GOLDDETL 0x00421150 */
 void evt_ReadToken(char* source_text, void* token_out)
 {
 	struct tok_426680* token = token_out;
@@ -224,7 +224,7 @@ int evt_EvaluateScriptExpression(int a);
 
 /* Parses an if head: evaluates the condition and pushes a block level. */
 /* ADDRESS: GOLDTL 0x00427280 */
-/* ADDRESS: GOLDDE 0x00421ce0 */
+/* ADDRESS: GOLDDETL 0x00421ce0 */
 int evt_ParseIfHead(void)
 {
 	struct tok_427280 t;
@@ -299,7 +299,7 @@ void evt_LogScriptError(char* script, unsigned int position, const char* message
 void evt_RequestScriptExit(char* c);
 
 /* ADDRESS: GOLDTL 0x00427600 */
-/* ADDRESS: GOLDDE 0x00422060 */
+/* ADDRESS: GOLDDETL 0x00422060 */
 int evt_ParseFunctionArgs(char* script, int result_on_success)
 {
 	char* function_entry;

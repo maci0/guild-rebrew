@@ -854,7 +854,7 @@ def test_existing_header_cast_arrow_and_target_scoping(tmp_path: Path) -> None:
         'include = "Develop/Units/d2/ctrl.h"\n'
         "stride = 0x10\n"
         "existing_header = true\n"
-        'targets = ["GOLDTL", "GOLDDE"]\n'
+        'targets = ["GOLDTL", "GOLDDETL"]\n'
         'tables = ["d2_Controls"]\n'
         "table_addrs = []\n"
         'table_struct_types = ["D2_CTRL_TEST"]\n'

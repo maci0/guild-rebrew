@@ -21,7 +21,7 @@ void d2_DrawDimmedSpriteFrame(int x, int y, int tex, void* seq, int frame);
 void d2_DrawSpriteFromSet(int x, int y, int tex, void* seq, int frame);
 
 /* ADDRESS: GOLDTL 0x0047cd70 */
-/* ADDRESS: GOLDDE 0x0046bd40 */
+/* ADDRESS: GOLDDETL 0x0046bd40 */
 void d2_DrawAnimationSlot(int i, int tex)
 {
 	short x;

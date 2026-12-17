@@ -20,7 +20,7 @@ void d2_InitPlayerBar(char*, int);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_RunCityScrollMapDialog(int, Query*, char*, void*, int);
 
-/* ADDRESS: GOLDDE 0x00582ef0 */
+/* ADDRESS: GOLDDETL 0x00582ef0 */
 void d2_StartRaubzugTargetSelect(char* building)
 {
 	Query q;

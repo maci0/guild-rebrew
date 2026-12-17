@@ -5,7 +5,7 @@ char* gm_LookupTortureRecord(int);
 int cut_RandMod(int);
 
 /* ADDRESS: GOLDTL 0x00493920 */
-/* ADDRESS: GOLDDE 0x00482770 */
+/* ADDRESS: GOLDDETL 0x00482770 */
 int cut_EvaluateTortureStep(char* e)
 {
 	float delta;

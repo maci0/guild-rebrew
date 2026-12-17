@@ -32,7 +32,7 @@ void cm_SendCopyEntityData(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005bf9e0 */
-/* ADDRESS: GOLDDE 0x005a1e20 */
+/* ADDRESS: GOLDDETL 0x005a1e20 */
 int d2_RunBeatupDialog(unsigned short* entity)
 {
 	unsigned int data[136];

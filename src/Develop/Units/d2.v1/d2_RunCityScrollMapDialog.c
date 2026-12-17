@@ -49,7 +49,7 @@ int d2_DispatchLawTargetDialog(char*, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005bdc30 */
-/* ADDRESS: GOLDDE 0x005a0090 */
+/* ADDRESS: GOLDDETL 0x005a0090 */
 int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int, int))
 {
 	MsgCtx ctx;

@@ -11,7 +11,7 @@ void d3_RemoveObjectAnim(int h);
 
 void ch_LeaveLowPolyUnchanged(char* e);
 
-/* ADDRESS: GOLDDE 0x00402860 */
+/* ADDRESS: GOLDDETL 0x00402860 */
 void ch_SetLowPolyMode(unsigned char mode)
 {
 	int saved;

@@ -47,7 +47,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 void evt_RequestScriptExit(char*);
 
-/* ADDRESS: GOLDDE 0x00574720 */
+/* ADDRESS: GOLDDETL 0x00574720 */
 void d2_RunSeanceItemsDialog(char* e, char* res)
 {
 	char* m;

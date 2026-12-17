@@ -18,7 +18,7 @@ extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00549c50 */
-/* ADDRESS: GOLDDE 0x00530130 */
+/* ADDRESS: GOLDDETL 0x00530130 */
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 {
 	char text1[0x400];

@@ -16,7 +16,7 @@ int gm_CompareGameTime(void* first_time, void* second_time);
 void he_FreeAction(char* u);
 
 /* ADDRESS: GOLDTL 0x00558220 */
-/* ADDRESS: GOLDDE 0x0053e580 */
+/* ADDRESS: GOLDDETL 0x0053e580 */
 void he_RunUnkendunk(char* obj)
 {
 	char* rec;

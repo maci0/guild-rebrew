@@ -7,7 +7,7 @@ int d2_ShowPrivilegMessage(void*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLD 0x004f68d0 */
-/* ADDRESS: GOLDDE 0x004e4aa0 */
+/* ADDRESS: GOLDDETL 0x004e4aa0 */
 int gm_HandleKerkermeisterPrivilege(unsigned char* entity, int* context)
 {
 	char buf[0x400];

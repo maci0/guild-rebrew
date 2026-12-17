@@ -9,7 +9,7 @@ void d3_RebuildFloorMeshes(int);
 void d3_UniverseFloorInitNoop(int);
 void d3sm_Rebuild(int, int);
 
-/* ADDRESS: GOLDDE 0x004337f0 */
+/* ADDRESS: GOLDDETL 0x004337f0 */
 char d3_InitUniverse(int flags)
 {
 	char buf[0x100];

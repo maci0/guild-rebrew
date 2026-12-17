@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* Native expects valid coordinates and distinct low-byte region values. */
-/* ADDRESS: GOLDDE 0x00434c20 */
+/* ADDRESS: GOLDDETL 0x00434c20 */
 void d3_FillWaterRegion(unsigned char* regionen, int breite, int x, int y, int alte_region, int neue_region)
 {
 	regionen[y * breite + x] = neue_region;

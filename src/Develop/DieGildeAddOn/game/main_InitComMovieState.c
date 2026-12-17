@@ -10,7 +10,7 @@ int main_InitComMovieState(void)
 	return 1;
 }
 #else
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define COINITIALIZE_SLOT 0x6153b4
 #define MOVIE_STATE 0x14714bc
 #define MOVIE_FLAGS 0x14714b8
@@ -21,7 +21,7 @@ int main_InitComMovieState(void)
 #endif
 
 /* ADDRESS: GOLDTL 0x0041e620 */
-/* ADDRESS: GOLDDE 0x0041c050 */
+/* ADDRESS: GOLDDETL 0x0041c050 */
 int main_InitComMovieState(void)
 {
 	((void*(__stdcall*) (int) ) * (void**) COINITIALIZE_SLOT)(0);

@@ -6,7 +6,7 @@
 #define VA_7E5FC0 0x7e5fc0
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define SCENE_OBJECT_CACHE 0x78c800
 #define SCENE_OBJECT_CACHE_END 0x78e100
 #else
@@ -16,7 +16,7 @@
 
 /* ADDRESS: GOLD 0x0052e1a0 */
 /* ADDRESS: GOLDTL 0x00533880 */
-/* ADDRESS: GOLDDE 0x0051c170 */
+/* ADDRESS: GOLDDETL 0x0051c170 */
 void d3_ClearSceneObjectCache(void)
 {
 	int a;

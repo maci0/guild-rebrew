@@ -14,7 +14,7 @@ void d3sm_DrawMeshTriangles(void);
 void d3_RelabelMatchingCells(int*, int, int);
 
 /* ADDRESS: GOLDTL 0x0045b290 */
-/* ADDRESS: GOLDDE 0x00450350 */
+/* ADDRESS: GOLDDETL 0x00450350 */
 void d3sm_Rebuild(int* m, unsigned char* t)
 {
 	D3SM_BBOX box;

@@ -26,7 +26,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005775a0 */
+/* ADDRESS: GOLDDETL 0x005775a0 */
 void d2_RunPersonDialog(ENTITY_SLOT* w)
 {
 	int h;

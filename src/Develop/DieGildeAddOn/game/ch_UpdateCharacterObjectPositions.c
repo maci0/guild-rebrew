@@ -5,7 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00402520 */
+/* ADDRESS: GOLDDETL 0x00402520 */
 void ch_UpdateCharacterObjectPositions(void)
 {
 	void** p;

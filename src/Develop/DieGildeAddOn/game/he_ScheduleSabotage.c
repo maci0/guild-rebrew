@@ -8,7 +8,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x005474b0 */
+/* ADDRESS: GOLDDETL 0x005474b0 */
 void he_ScheduleSabotage(char* e)
 {
 	BUILDING_RECORD* t;

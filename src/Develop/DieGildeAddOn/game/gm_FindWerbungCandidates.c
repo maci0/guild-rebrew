@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005b4140 */
+/* ADDRESS: GOLDDETL 0x005b4140 */
 void gm_FindWerbungCandidates(char* e, int* count, int* out)
 {
 	unsigned short ids[10];
@@ -54,7 +54,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005d2ec0 */
-/* ADDRESS: GOLDDE 0x005b4720 */
+/* ADDRESS: GOLDDETL 0x005b4720 */
 int d2_RunWerbungSelectDialog(char* a0)
 {
 	int count;

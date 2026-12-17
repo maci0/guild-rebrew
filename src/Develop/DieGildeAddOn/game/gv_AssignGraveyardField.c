@@ -6,7 +6,7 @@ int gm_GetEntitySlotIndex(int d, int* s);
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004df7b0 */
+/* ADDRESS: GOLDDETL 0x004df7b0 */
 int gv_AssignGraveyardField(char* e)
 {
 	int* r;

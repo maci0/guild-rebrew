@@ -23,7 +23,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
  * function at 0x5cc100 (314 bytes). */
 /* ADDRESS: GOLD 0x005bfd90 */
 /* ADDRESS: GOLDTL 0x005cbfb0 */
-/* ADDRESS: GOLDDE 0x005ada40 */
+/* ADDRESS: GOLDDETL 0x005ada40 */
 unsigned int d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)
 {
 	int m;

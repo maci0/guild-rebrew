@@ -2,7 +2,7 @@ double sqrt(double);
 #pragma intrinsic(sqrt)
 void d3_TransformPoint(int, int, float*);
 
-/* ADDRESS: GOLDDE 0x0057df70 */
+/* ADDRESS: GOLDDETL 0x0057df70 */
 int d3_FindNearestSceneObject(float* pos, int* list)
 {
 	float best;

@@ -90,7 +90,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 
 extern char str_empty[];
 
-/* ADDRESS: GOLDDE 0x004ccf10 */
+/* ADDRESS: GOLDDETL 0x004ccf10 */
 void cut_HandleDuellOfficeLoss(char* duel)
 {
 	int office_slot[6];

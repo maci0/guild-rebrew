@@ -27,7 +27,7 @@ int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateRadioGroup(int, ...);
 
 /* ADDRESS: GOLDTL 0x004be3d0 */
-/* ADDRESS: GOLDDE 0x004abf50 */
+/* ADDRESS: GOLDDETL 0x004abf50 */
 int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* point)
 {
 	float out[4];

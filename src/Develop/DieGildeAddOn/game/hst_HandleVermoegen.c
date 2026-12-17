@@ -10,7 +10,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004b0360 */
 /* ADDRESS: GOLDTL 0x004b04a0 */
-/* ADDRESS: GOLDDE 0x0049e7c0 */
+/* ADDRESS: GOLDDETL 0x0049e7c0 */
 int hst_HandleVermoegen(int* entries, int index, char* text)
 {
 	int sign[2] = {-1, 1};

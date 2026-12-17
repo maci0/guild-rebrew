@@ -90,7 +90,7 @@ float* __stdcall D3DXMatrixTranspose(float*, const float*);
 float d3_WrapYawDelta(float*, float*);
 
 /* ADDRESS: GOLDTL 0x0052c060 */
-/* ADDRESS: GOLDDE 0x00514d80 */
+/* ADDRESS: GOLDDETL 0x00514d80 */
 int d3_UpdateCameraFromMouse(void)
 {
 	short s902;

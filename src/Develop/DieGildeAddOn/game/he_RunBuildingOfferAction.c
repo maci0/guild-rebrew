@@ -56,7 +56,7 @@ void he_FreeAction(Order_5635b0*);
  * scaled by the order's value, then re-arms the order. */
 /* ADDRESS: GOLD 0x0055b390 */
 /* ADDRESS: GOLDTL 0x005635b0 */
-/* ADDRESS: GOLDDE 0x00549780 */
+/* ADDRESS: GOLDDETL 0x00549780 */
 void he_RunBuildingOfferAction(Order_5635b0* o)
 {
 	char m[0xf8];

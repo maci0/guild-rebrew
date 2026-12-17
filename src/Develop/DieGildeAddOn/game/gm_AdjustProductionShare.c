@@ -4,7 +4,7 @@
 
 #include <stdlib.h>
 /* ADDRESS: GOLDTL 0x005b1ce0 */
-/* ADDRESS: GOLDDE 0x005966e0 */
+/* ADDRESS: GOLDDETL 0x005966e0 */
 void gm_AdjustProductionShare(char* building, int entryKey, unsigned char requestedShare)
 {
 	char* p;

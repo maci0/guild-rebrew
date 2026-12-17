@@ -4,7 +4,7 @@ __declspec(dllimport) int __stdcall AIL_set_stream_loop_count(int, int);
 int msx_FindStreamIndex(int);
 typedef int(__stdcall* f)(int, int);
 
-/* ADDRESS: GOLDDE 0x00425380 */
+/* ADDRESS: GOLDDETL 0x00425380 */
 /* ADDRESS: GOLDTL 0x0042ae90 */
 int msx_SetStreamLoopCount(int streamHandle, int loopCount)
 {

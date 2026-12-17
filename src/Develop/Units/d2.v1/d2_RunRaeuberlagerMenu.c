@@ -33,7 +33,7 @@ void d2_OpenAngriffDialog(unsigned char*);
 void d2_ShowPersonalbuch(unsigned char*, char*);
 void d2_OpenMeisterbriefDialog(unsigned char*);
 
-/* ADDRESS: GOLDDE 0x00592cc0 */
+/* ADDRESS: GOLDDETL 0x00592cc0 */
 void d2_RunRaeuberlagerMenu(unsigned char* building)
 {
 	int a;

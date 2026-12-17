@@ -19,7 +19,7 @@ extern float flt_0_33;
 extern float flt_0_44;
 extern float flt_0_66;
 /* ADDRESS: GOLDTL 0x00490c90 */
-/* ADDRESS: GOLDDE 0x0047fb40 */
+/* ADDRESS: GOLDDETL 0x0047fb40 */
 int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 {
 	GM_LAW_ENTRY law;

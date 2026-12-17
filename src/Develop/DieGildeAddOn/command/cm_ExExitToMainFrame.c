@@ -3,7 +3,7 @@ void main_RunGameLoop(int);
 void main_ExitToFrameHandler(int);
 
 /* ADDRESS: GOLDTL 0x004c9530 */
-/* ADDRESS: GOLDDE 0x004b6d10 */
+/* ADDRESS: GOLDDETL 0x004b6d10 */
 int cm_ExExitToMainFrame(int unused, char* out)
 {
 	main_ExitToFrameHandler((int) main_RunGameLoop);

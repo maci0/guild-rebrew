@@ -12,7 +12,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 
 /* ADDRESS: GOLD 0x00509cb0 */
 /* ADDRESS: GOLDTL 0x0050d0c0 */
-/* ADDRESS: GOLDDE 0x004f7e50 */
+/* ADDRESS: GOLDDETL 0x004f7e50 */
 int gm_CalcOwnerAndStockValue(char* bld, int flag)
 {
 	OBJECT_INSTANCE* slot;

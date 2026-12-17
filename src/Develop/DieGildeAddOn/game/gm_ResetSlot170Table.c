@@ -23,7 +23,7 @@ extern pos14_7f4c00 gm_CannonLastUpdateTime;
 extern pos14_7f4c00 gm_GameTime;
 extern int d2_ActiveCannonUiState[8];
 
-/* ADDRESS: GOLDDE 0x004dbfc0 */
+/* ADDRESS: GOLDDETL 0x004dbfc0 */
 void gm_ResetSlot170Table(void)
 {
 	int i;

@@ -116,7 +116,7 @@ extern char str_wimpel_STADTTURM[];
 #define CITY_ANIMATION_SLOT ((int) str_wimpel_STADTTURM)
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
-/* ADDRESS: GOLDDE 0x00525880 */
+/* ADDRESS: GOLDDETL 0x00525880 */
 int d2_RunChooseCityDialog(int unused, int network)
 {
 	struct {

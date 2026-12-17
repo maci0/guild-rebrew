@@ -19,7 +19,7 @@ void d3sm_Rebuild(int, int);
 #define WORLD_OBJ_FLAGS_OR 1
 #endif
 
-/* ADDRESS: GOLDDE 0x004ff980 */
+/* ADDRESS: GOLDDETL 0x004ff980 */
 void d3_RebuildWorldScene(void)
 {
 	char* e;

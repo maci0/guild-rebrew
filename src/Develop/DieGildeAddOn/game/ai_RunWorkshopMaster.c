@@ -90,7 +90,7 @@ int wsprintfA(char*, char*, ...);
 #define WORKSHOP_RESOURCE_SNAPSHOT 0xf898a0
 #define WORKSHOP_RESOURCE_BASE 0xf86a40
 #define WORKSHOP_DISPATCH_SNAPSHOT 0xf89740
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define WORKSHOP_GOODS_END 0xfb5700
 #define WORKSHOP_FMT_PRIMARY 0x6282d8
 #define WORKSHOP_FMT_FALLBACK 0x628310
@@ -159,7 +159,7 @@ __inline static void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECO
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00483f20 */
-/* ADDRESS: GOLDDE 0x00472ed0 */
+/* ADDRESS: GOLDDETL 0x00472ed0 */
 void ai_RunWorkshopMaster(Master47de* master)
 {
 	AI_MASTER_ENTITY* e;

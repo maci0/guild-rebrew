@@ -6,7 +6,7 @@ extern MSX_CLOSE_STREAM_FN imp_AIL_close_stream;
 int msx_FindStreamDriverIndex(int);
 int msx_FindStreamIndex(int);
 
-/* ADDRESS: GOLDDE 0x00425210 */
+/* ADDRESS: GOLDDETL 0x00425210 */
 /* ADDRESS: GOLD 0x0042bf20 */
 /* ADDRESS: GOLDTL 0x0042ac40 */
 int msx_CloseStream(int stream_handle)

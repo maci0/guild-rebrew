@@ -74,7 +74,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
-/* ADDRESS: GOLDDE 0x00403350 */
+/* ADDRESS: GOLDDETL 0x00403350 */
 void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 {
 	char* model;

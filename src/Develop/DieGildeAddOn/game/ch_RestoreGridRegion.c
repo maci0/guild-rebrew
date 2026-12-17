@@ -19,7 +19,7 @@ extern int ch_DirtyGridMinY;
 extern int ch_DirtyGridMaxX;
 extern int ch_DirtyGridMaxY;
 
-/* ADDRESS: GOLDDE 0x00404c00 */
+/* ADDRESS: GOLDDETL 0x00404c00 */
 void ch_RestoreGridRegion(Grid* grid_view)
 {
 	int* backup_layer;

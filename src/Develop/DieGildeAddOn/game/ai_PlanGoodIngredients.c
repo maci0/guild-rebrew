@@ -9,7 +9,7 @@ extern int gm_ItemSupplierCount;
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 
 /* ADDRESS: GOLDTL 0x004868d0 */
-/* ADDRESS: GOLDDE 0x00475880 */
+/* ADDRESS: GOLDDETL 0x00475880 */
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 {
 	int* ingredient_request_index_ptr;

@@ -28,7 +28,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004cd6e0 */
 /* ADDRESS: GOLDTL 0x004ce2a0 */
-/* ADDRESS: GOLDDE 0x004bba40 */
+/* ADDRESS: GOLDDETL 0x004bba40 */
 int cm_SendChatMessage(int channel, char* text)
 {
 	CHAT_INFO info;

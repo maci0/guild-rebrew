@@ -4,7 +4,7 @@ char* strtok(char*, char*);
 char* strrchr(char*, int);
 void d3_ValidateTextureDimensions(char*, int);
 
-/* ADDRESS: GOLDDE 0x00442d20 */
+/* ADDRESS: GOLDDETL 0x00442d20 */
 void d3_ParseMatBaseMap(int unused, int* o)
 {
 	char* s;

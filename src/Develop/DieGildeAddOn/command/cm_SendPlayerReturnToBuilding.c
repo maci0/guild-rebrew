@@ -7,7 +7,7 @@ extern char str_dummy_EINGANG[];
 extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
-/* ADDRESS: GOLDDE 0x00565740 */
+/* ADDRESS: GOLDDETL 0x00565740 */
 void cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;

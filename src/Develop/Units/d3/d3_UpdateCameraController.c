@@ -34,7 +34,7 @@ void io_SetMouseCursorPos(int a, int b);
 extern short d2_GoldViewportWidth;
 extern short d2_GoldScreenHeight;
 
-/* ADDRESS: GOLDDE 0x005156d0 */
+/* ADDRESS: GOLDDETL 0x005156d0 */
 /* ADDRESS: GOLD 0x00527680 */
 int d3_UpdateCameraController(void)
 {

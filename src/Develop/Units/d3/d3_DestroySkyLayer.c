@@ -6,7 +6,7 @@ extern int d3_CutsceneSkyDome;
 void d3_RemoveSkyLayer(int, int);
 void d3_FreeSkyDome(int);
 
-/* ADDRESS: GOLDDE 0x004d1580 */
+/* ADDRESS: GOLDDETL 0x004d1580 */
 void d3_DestroySkyLayer(void)
 {
 	if (cut_SkipMode == 0) {

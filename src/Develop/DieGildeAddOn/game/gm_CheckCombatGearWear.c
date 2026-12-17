@@ -20,7 +20,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004cdb80 */
 /* ADDRESS: GOLDTL 0x004ce740 */
-/* ADDRESS: GOLDDE 0x004bbee0 */
+/* ADDRESS: GOLDDETL 0x004bbee0 */
 char gm_CheckCombatGearWear(ENTITY_SLOT* entity)
 {
 	char buf[0x800];

@@ -44,7 +44,7 @@ extern unsigned long d3_LastReleaseRefCount;
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x0043c0d0 */
-/* ADDRESS: GOLDDE 0x00434d90 */
+/* ADDRESS: GOLDDETL 0x00434d90 */
 /* ADDRESS: GOLD 0x004402f0 */
 void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
 {
@@ -65,7 +65,7 @@ void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0
 #if !defined(REBREW_GOLD)
 
 /* ADDRESS: GOLDTL 0x0043db70 */
-/* ADDRESS: GOLDDE 0x00436740 */
+/* ADDRESS: GOLDDETL 0x00436740 */
 void PrepareFloorWater(char* floor)
 {
 	char texture_slot_or_open_span;

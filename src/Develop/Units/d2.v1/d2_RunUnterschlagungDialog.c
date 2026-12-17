@@ -35,7 +35,7 @@ int d2_CheckActionBlocker(int a, int b);
 #define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
 
 /* ADDRESS: GOLDTL 0x005d6c50 */
-/* ADDRESS: GOLDDE 0x005b84b0 */
+/* ADDRESS: GOLDDETL 0x005b84b0 */
 int d2_RunUnterschlagungDialog(char* entity, int* request)
 {
 	int actor = (int) entity;

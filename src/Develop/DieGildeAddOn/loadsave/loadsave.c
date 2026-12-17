@@ -258,7 +258,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 
 /* ADDRESS: GOLD 0x004f1aa0 */
 /* ADDRESS: GOLDTL 0x004f3bb0 */
-/* ADDRESS: GOLDDE 0x004dfc70 */
+/* ADDRESS: GOLDDETL 0x004dfc70 */
 /* ADDRESS: SERVER 0x10012000 */
 /* ADDRESS: SERVERDE 0x10010d70 */
 int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
@@ -743,7 +743,7 @@ int ls_SaveDynamicEntities(void* f)
  * the server reads that field into a local because it has no such variable; and the client writes the
  * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
  * loader does not. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x508750: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x508750: addresses read from its body (D18) */
 #define LOCAL_PLAYER_SLOT_ADDR 0x71da90
 #elif defined(REBREW_GOLD)
 #define LOCAL_PLAYER_SLOT_ADDR 0x6f25b8
@@ -752,7 +752,7 @@ int ls_SaveDynamicEntities(void* f)
 #endif
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
-/* ADDRESS: GOLDDE 0x00508750 */
+/* ADDRESS: GOLDDETL 0x00508750 */
 int ls_SaveEntities(void* file)
 {
 #if defined(REBREW_SERVER)
@@ -1329,7 +1329,7 @@ int ls_SaveRelationships(void* stream)
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 /* ADDRESS: GOLD 0x0051c950 */
 /* ADDRESS: GOLDTL 0x005218f0 */
-/* ADDRESS: GOLDDE 0x0050abc0 */
+/* ADDRESS: GOLDDETL 0x0050abc0 */
 /* ADDRESS: SERVER 0x10012440 */
 /* ADDRESS: SERVERDE 0x10011170 */
 int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
@@ -1352,7 +1352,7 @@ int d2_PackColorForPixelFormat(char a, char b, char c);
 
 /* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
-/* ADDRESS: GOLDDE 0x0050b180 */
+/* ADDRESS: GOLDDETL 0x0050b180 */
 /* ADDRESS: SERVER 0x10012470 */
 /* ADDRESS: SERVERDE 0x100111a0 */
 int ls_LoadSavegameHeader(void* stream, char* dest)
@@ -1490,7 +1490,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 void gm_CleanupObjectEntities(void);
 /* ADDRESS: GOLD 0x0051d400 */
 /* ADDRESS: GOLDTL 0x00522390 */
-/* ADDRESS: GOLDDE 0x0050b660 */
+/* ADDRESS: GOLDDETL 0x0050b660 */
 /* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: SERVERDE 0x10011500 */
 int ls_LoadExistingEntities(void* stream_ctx)
@@ -1851,7 +1851,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 
 /* ADDRESS: GOLD 0x0051db30 */
 /* ADDRESS: GOLDTL 0x00522ac0 */
-/* ADDRESS: GOLDDE 0x0050bd90 */
+/* ADDRESS: GOLDDETL 0x0050bd90 */
 /* ADDRESS: SERVER 0x10012eb0 */
 /* ADDRESS: SERVERDE 0x10011bd0 */
 int ls_LoadDynamicEntities(void* file)
@@ -1977,7 +1977,7 @@ int ls_LoadDynamicEntities(void* file)
 
 /* ADDRESS: GOLD 0x0051dea0 */
 /* ADDRESS: GOLDTL 0x00522e30 */
-/* ADDRESS: GOLDDE 0x0050c100 */
+/* ADDRESS: GOLDDETL 0x0050c100 */
 /* ADDRESS: SERVER 0x10013230 */
 /* ADDRESS: SERVERDE 0x10011f40 */
 int ls_LoadEntities(void* stream_ctx)

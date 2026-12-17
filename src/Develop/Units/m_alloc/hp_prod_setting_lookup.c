@@ -10,7 +10,7 @@ int hp_FindProdSetting(int);
 
 /* ADDRESS: GOLD 0x005a8600 */
 /* ADDRESS: GOLDTL 0x005b1a80 */
-/* ADDRESS: GOLDDE 0x00596480 */
+/* ADDRESS: GOLDDETL 0x00596480 */
 HP_PROD_ENTRY* hp_FindProdSettingNode(int key)
 {
 	HP_PROD_ENTRY* node;
@@ -27,7 +27,7 @@ HP_PROD_ENTRY* hp_FindProdSettingNode(int key)
 
 /* ADDRESS: GOLD 0x005a8810 */
 /* ADDRESS: GOLDTL 0x005b1c90 */
-/* ADDRESS: GOLDDE 0x00596690 */
+/* ADDRESS: GOLDDETL 0x00596690 */
 int hp_RemoveProdEntry(int id)
 {
 	HP_PROD_ENTRY* prev;
@@ -57,7 +57,7 @@ void hp_UpdateProdSetting(int a, char* o);
 
 /* ADDRESS: GOLD 0x005a89a0 */
 /* ADDRESS: GOLDTL 0x005b1e20 */
-/* ADDRESS: GOLDDE 0x00596820 */
+/* ADDRESS: GOLDDETL 0x00596820 */
 void hp_SyncProdSetting(char* p)
 {
 	HP_PROD_ENTRY* entry;
@@ -70,7 +70,7 @@ void hp_SyncProdSetting(char* p)
 
 /* ADDRESS: GOLD 0x005a89c0 */
 /* ADDRESS: GOLDTL 0x005b1e40 */
-/* ADDRESS: GOLDDE 0x00596840 */
+/* ADDRESS: GOLDDETL 0x00596840 */
 int hp_PickWeightedProdItem(char* p)
 {
 	HP_PROD_ENTRY* entry;
@@ -105,7 +105,7 @@ int hp_PickWeightedProdItem(char* p)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005b1eb0 */
-/* ADDRESS: GOLDDE 0x005968b0 */
+/* ADDRESS: GOLDDETL 0x005968b0 */
 float hp_GetProdSellPriceFactor(BUILDING_RECORD* a)
 {
 	int p;

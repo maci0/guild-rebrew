@@ -8,7 +8,7 @@ typedef struct {
 
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040ec50 */
+/* ADDRESS: GOLDDETL 0x0040ec50 */
 int SetTransient(S40fe50** a1, char* value)
 {
 	S40fe50* obj;

@@ -75,7 +75,7 @@ void d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
 }
 #else
 /* ADDRESS: GOLDTL 0x00438100 */
-/* ADDRESS: GOLDDE 0x00431350 */
+/* ADDRESS: GOLDDETL 0x00431350 */
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force)
 {
 	float m[16];

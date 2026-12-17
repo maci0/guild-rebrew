@@ -111,7 +111,7 @@ void d3_FreeObjectAnimation(char*);
 #define BF(e) ((char*) ((BldFrm*) (frames) + (e)))
 
 /* ADDRESS: GOLDTL 0x00432480 */
-/* ADDRESS: GOLDDE 0x0042ba40 */
+/* ADDRESS: GOLDDETL 0x0042ba40 */
 char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 {
 	Frame frame;

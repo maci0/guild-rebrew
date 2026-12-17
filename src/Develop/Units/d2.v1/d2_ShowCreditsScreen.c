@@ -105,7 +105,7 @@ void d2_ShowCreditsScreen(void)
 extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x005e4970 */
-/* ADDRESS: GOLDDE 0x005c5c30 */
+/* ADDRESS: GOLDDETL 0x005c5c30 */
 void d2_ShowCreditsScreen(void)
 {
 	unsigned char* fade;

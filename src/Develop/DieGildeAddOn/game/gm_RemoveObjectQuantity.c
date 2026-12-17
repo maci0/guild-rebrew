@@ -6,7 +6,7 @@ OBJECT_INSTANCE* gm_AllocObjekt(int a, int b, int c);
 int gm_RemoveObjectByType(char* list, int b);
 int sprintf(char* buf, const char* fmt, ...);
 
-/* ADDRESS: GOLDDE 0x004eec10 */
+/* ADDRESS: GOLDDETL 0x004eec10 */
 int gm_RemoveObjectQuantity(int a, int b, int c)
 {
 	char* list_head;

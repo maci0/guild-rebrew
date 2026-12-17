@@ -29,7 +29,7 @@ double sin(double);
 #pragma intrinsic(sin)
 int gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
-/* ADDRESS: GOLDDE 0x005c9dc0 */
+/* ADDRESS: GOLDDETL 0x005c9dc0 */
 void gm_UpdateWeatherWave(void)
 {
 	int elapsedMinutes;

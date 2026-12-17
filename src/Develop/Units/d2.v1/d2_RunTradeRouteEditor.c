@@ -34,13 +34,13 @@ extern char* d2_TradeRouteDefaultName;
 #define ADDR_14B5E90 ((int) ((char*) &d2_TradeRouteDefaultName + 0x0c))
 #define ADDR_14B5E94 ((int) ((char*) &d2_TradeRouteDefaultName + 0x10))
 #define ADDR_14B5E98 ((int) ((char*) &d2_TradeRouteDefaultName + 0x14))
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ad980: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
 #define ADDR_102CBC8 0xfd2028
 #else
 #define ADDR_102CBC8 0x102cbc8
 #endif
 /* ADDRESS: GOLDTL 0x004bfe00 */
-/* ADDRESS: GOLDDE 0x004ad980 */
+/* ADDRESS: GOLDDETL 0x004ad980 */
 int d2_RunTradeRouteEditor(char* obj)
 {
 	char town[0x27ac];

@@ -25,7 +25,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a6e20 */
+/* ADDRESS: GOLDDETL 0x005a6e20 */
 void d2_ShowGebaeudeOptions(unsigned char* p)
 {
 	int h1;

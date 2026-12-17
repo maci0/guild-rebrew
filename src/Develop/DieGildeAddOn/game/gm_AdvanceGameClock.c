@@ -11,7 +11,7 @@ extern pos14_7f4c00 gm_SyncGameTime;
 
 void gm_AddTime(char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0051f960 */
+/* ADDRESS: GOLDDETL 0x0051f960 */
 void gm_AdvanceGameClock(void)
 {
 	int t;

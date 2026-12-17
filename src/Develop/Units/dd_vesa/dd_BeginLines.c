@@ -10,7 +10,7 @@ struct DD_LINE_VB {
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0041b5b0 */
-/* ADDRESS: GOLDDE 0x00419250 */
+/* ADDRESS: GOLDDETL 0x00419250 */
 void dd_BeginLines(void)
 {
 	if (dd_LineVertexCount != -1) {

@@ -25,7 +25,7 @@ __declspec(dllimport) void* __stdcall LocalFree(void*);
  * broadcast destination on the given port. */
 /* ADDRESS: GOLD 0x00401d50 */
 /* ADDRESS: GOLDTL 0x00402220 */
-/* ADDRESS: GOLDDE 0x00401b90 */
+/* ADDRESS: GOLDDETL 0x00401b90 */
 void nt_InitBroadcastSocket(unsigned short port)
 {
 	int one;

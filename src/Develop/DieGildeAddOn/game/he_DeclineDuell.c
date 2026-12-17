@@ -21,7 +21,7 @@ void cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLD 0x00547520 */
 /* ADDRESS: GOLDTL 0x0054f4a0 */
-/* ADDRESS: GOLDDE 0x00535940 */
+/* ADDRESS: GOLDDETL 0x00535940 */
 void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
 {
 	Row_54f4a0 role;

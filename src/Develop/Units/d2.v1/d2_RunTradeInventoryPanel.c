@@ -195,7 +195,7 @@ extern int gm_GameTime;
 extern int d2_ViewportWidth;
 extern char* txt_TradeInventoryBannerText;
 extern char* d2_TradeRouteDefaultName;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59d110: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59d110: addresses read from its body (D18) */
 #define ADDR_772500 0x71b820
 #define ADDR_779130 0x7214b0
 #define ADDR_665EE8 0x618dc0
@@ -247,7 +247,7 @@ extern char* d2_TradeRouteDefaultName;
 #define TRADE_ROUTE_FLAG_SET_TEXT 0x14b5ecc
 #endif
 /* ADDRESS: GOLDTL 0x005ba910 */
-/* ADDRESS: GOLDDE 0x0059d110 */
+/* ADDRESS: GOLDDETL 0x0059d110 */
 int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 {
 	TRADE_PANEL_FRAME f;

@@ -4,7 +4,7 @@
 
 void d3_FreeSkyDome(void*);
 
-/* ADDRESS: GOLDDE 0x0044f380 */
+/* ADDRESS: GOLDDETL 0x0044f380 */
 void d3_DestroySkySystem(void)
 {
 	if (*&d3_ActiveSky != 0) {

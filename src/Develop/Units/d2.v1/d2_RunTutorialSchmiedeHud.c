@@ -16,7 +16,7 @@ void d2_OpenTransportPanel(char*);
 void d2_ShowPersonalbuch(char*, char*);
 void d2_OpenMeisterbriefDialog(char*);
 
-/* ADDRESS: GOLDDE 0x005832b0 */
+/* ADDRESS: GOLDDETL 0x005832b0 */
 void d2_RunTutorialSchmiedeHud(char* e)
 {
 	int lager;

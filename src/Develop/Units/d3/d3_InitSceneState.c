@@ -13,7 +13,7 @@ extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 /* clang-format on */
 extern int lb_LobbySessionParam;
 
-/* ADDRESS: GOLDDE 0x004bb8e0 */
+/* ADDRESS: GOLDDETL 0x004bb8e0 */
 void d3_InitSceneState(int clientId, int sessionParam)
 {
 	memset(&lb_LobbyPlayerIdTable, 0, 0x24);

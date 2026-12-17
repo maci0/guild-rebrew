@@ -85,7 +85,7 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_STR_94 0x62a310
 #define KANONE_STR_9C 0x62a2fc
 #define KANONE_VEC_9C 0x5eec80
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
 #define ADDR_662D80 0x615c80
 #define ADDR_6A93F8 0x65359c
 #define KANONE_FLAG_BYTE 0x147462f
@@ -119,7 +119,7 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_VEC_9C 0x665f28
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
-/* ADDRESS: GOLDDE 0x0056c8d0 */
+/* ADDRESS: GOLDDETL 0x0056c8d0 */
 void d2_RunKanoneUI(BUILDING_RECORD* obj)
 {
 	int flags;

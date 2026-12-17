@@ -26,7 +26,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0055fd10 */
-/* ADDRESS: GOLDDE 0x00545ee0 */
+/* ADDRESS: GOLDDETL 0x00545ee0 */
 void he_RunBuildingExpansion(char* u)
 {
 	OBJECT_INSTANCE* h;

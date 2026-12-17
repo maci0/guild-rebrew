@@ -26,7 +26,7 @@ char* d2_OpenTargetPicker(Req*, char*, int, int);
 char* gm_LookupEntityRecordById(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005c0e90 */
+/* ADDRESS: GOLDDETL 0x005c0e90 */
 int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 {
 	int out;

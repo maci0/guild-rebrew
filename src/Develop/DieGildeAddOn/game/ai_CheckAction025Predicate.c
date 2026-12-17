@@ -5,7 +5,7 @@ int ai_SelectRankedCandidates(int a, int n, int* lim, int minimum_score, float r
 
 /* ADDRESS: GOLD 0x004a8c80 */
 /* ADDRESS: GOLDTL 0x004a8da0 */
-/* ADDRESS: GOLDDE 0x004970e0 */
+/* ADDRESS: GOLDDETL 0x004970e0 */
 int ai_CheckAction025Predicate(int unused1, int actor, int unused3, int unused4, char* out)
 {
 	unsigned short ids[2];

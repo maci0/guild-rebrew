@@ -12,7 +12,7 @@ extern char gm_SmallEntityTable[];
 
 void d2_OpenEntityStatusPopup(int, Ent21c*);
 
-/* ADDRESS: GOLDDE 0x004bd0e0 */
+/* ADDRESS: GOLDDETL 0x004bd0e0 */
 void d2_UpdateEntityOverlays(int context)
 {
 	Ent21c* entity;

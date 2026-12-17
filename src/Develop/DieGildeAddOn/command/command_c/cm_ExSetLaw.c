@@ -5,7 +5,7 @@
 /* Inferred name. Writes found ? 1 : 2 to result[0], clears result[1], [6..9]. */
 
 /* ADDRESS: GOLD 0x004cb910 */
-/* ADDRESS: GOLDDE 0x004b9c70 */
+/* ADDRESS: GOLDDETL 0x004b9c70 */
 int cm_ExSetLaw(int cmd, char* result)
 {
 	int found;

@@ -80,7 +80,7 @@ extern char str_0_ii_Stk[12];
 extern char str_1f_t[7];
 extern char str_1f_kg[8];
 extern char str_li_g[6];
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x45a0d0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
 #define ADDR_6629C8 0x6158e8
 #define ADDR_662A20 0x615940
 #define ADDR_662C38 0x615b38
@@ -92,7 +92,7 @@ extern char str_li_g[6];
 #define ADDR_664060 0x664060
 #endif
 /* ADDRESS: GOLDTL 0x00466550 */
-/* ADDRESS: GOLDDE 0x0045a0d0 */
+/* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
 void d2_DrawField(int idx, int surf)
 {

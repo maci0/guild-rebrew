@@ -15,7 +15,7 @@ void he_SendCmdMessage(void*, void*, char*, char*);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004ce8b0 */
+/* ADDRESS: GOLDDETL 0x004ce8b0 */
 int gm_NotifyHochzeit(char* event)
 {
 	char buf[0x200];

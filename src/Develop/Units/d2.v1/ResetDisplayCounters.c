@@ -2,7 +2,7 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004664c0 */
+/* ADDRESS: GOLDDETL 0x004664c0 */
 void ResetDisplayCounters(void)
 {
 	int i;

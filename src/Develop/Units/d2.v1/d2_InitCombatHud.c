@@ -47,7 +47,7 @@ void d2_InitCombatUnitCards(void);
 #define HUD_CTRL_GAUGE_TYPE unsigned int
 #define HUD_CTRL_FLAG_B 0x5c
 #define HUD_WIN_WIDTH(p) (*(int*) ((p) + 0xc))
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define HUD_FORM_NAME_OFF 0x714
 #define HUD_GAUGE_MAX_OFF 0x800
 #define HUD_SUBFORM_OFF 0x804
@@ -61,7 +61,7 @@ void d2_InitCombatUnitCards(void);
 
 /* ADDRESS: GOLD 0x004d6a50 */
 /* ADDRESS: GOLDTL 0x004d7e50 */
-/* ADDRESS: GOLDDE 0x004c4da0 */
+/* ADDRESS: GOLDDETL 0x004c4da0 */
 void d2_InitCombatHud(void)
 {
 	int dialog;

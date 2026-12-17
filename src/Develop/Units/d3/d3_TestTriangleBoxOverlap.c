@@ -24,7 +24,7 @@ int d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxMax)
 }
 #else
 /* ADDRESS: GOLDTL 0x00413e00 */
-/* ADDRESS: GOLDDE 0x004123b0 */
+/* ADDRESS: GOLDDETL 0x004123b0 */
 int d3_TestTriangleBoxOverlap(float* pointA, float* pointB, float* pointC, float* boxMin, float* boxMax)
 {
 	float triMin[4];

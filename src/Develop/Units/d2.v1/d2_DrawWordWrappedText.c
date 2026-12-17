@@ -24,7 +24,7 @@ int d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
 int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 
 /* ADDRESS: GOLDTL 0x0046bd20 */
-/* ADDRESS: GOLDDE 0x0045f3a0 */
+/* ADDRESS: GOLDDETL 0x0045f3a0 */
 int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int text_address, int flags)
 {
 	char words[16][0x60];

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x004d8c60 */
+/* ADDRESS: GOLDDETL 0x004d8c60 */
 int ahm_CountActiveSlots(ENTITY_SLOT* entity)
 {
 	char* q;

@@ -78,7 +78,7 @@ extern char str_dollar_A[3];
 #define PRIV_FORM "panel\\privilegien"
 #define PRIV_DISABLED (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x3c))
 #define PRIV_VALUE (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x50))
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5b6280: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
 #define PRIV_WINDOW_FIRST 0xfbb5f4
 #define PRIV_MESSAGE (*(char**) 0x14515fc)
@@ -94,7 +94,7 @@ extern char str_dollar_A[3];
 #define PRIV_VALUE (((D2_CONTROL_TL*) d2_Controls)[h].value_060)
 #endif
 /* ADDRESS: GOLDTL 0x005d4a20 */
-/* ADDRESS: GOLDDE 0x005b6280 */
+/* ADDRESS: GOLDDETL 0x005b6280 */
 /* ADDRESS: GOLD 0x005c8790 */
 void d2_ShowPrivilegien(void)
 {

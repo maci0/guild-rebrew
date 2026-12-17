@@ -19,7 +19,7 @@ void d2_ShowPersonalbuch(char*, char*);
 void d2_SelectPatrolTarget(char*);
 void d2_OpenMeisterbriefDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00594720 */
+/* ADDRESS: GOLDDETL 0x00594720 */
 void d2_RunZollamtMenu(char* building)
 {
 	int a;

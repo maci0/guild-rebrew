@@ -14,7 +14,7 @@
 /* clang-format on */
 void cm_SendCopyEntityData(void*);
 
-/* ADDRESS: GOLDDE 0x0049fb40 */
+/* ADDRESS: GOLDDETL 0x0049fb40 */
 int hst_CmdSoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;

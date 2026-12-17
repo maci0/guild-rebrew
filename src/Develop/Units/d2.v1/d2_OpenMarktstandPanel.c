@@ -12,7 +12,7 @@ int gm_QueryEntities(int, int, int, int);
 void d2_DispatchTutorialInput(int, int, int, int);
 void d2_RunTradeInventoryPanel(int, int);
 
-/* ADDRESS: GOLDDE 0x00588750 */
+/* ADDRESS: GOLDDETL 0x00588750 */
 void d2_OpenMarktstandPanel(int buildingArg, int queryTypeId)
 {
 	(*(int*) &d2_SelectedBuilding) = 0;

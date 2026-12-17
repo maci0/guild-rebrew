@@ -1,13 +1,13 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define STATUS_TEXT_TABLE_VA 0x78c800
 #else
 #define STATUS_TEXT_TABLE_VA 0x7e46c0
 #endif
 
 /* ADDRESS: GOLDTL 0x005338a0 */
-/* ADDRESS: GOLDDE 0x0051c190 */
+/* ADDRESS: GOLDDETL 0x0051c190 */
 void d2_ClearStatusTextSlots(void)
 {
 	int a;

@@ -41,12 +41,12 @@ int cut_AssignTargetOrder(int, int, int, int, int);
 int cut_RandMod(int);
 int gm_HasActiveSpecialObject(int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c56b0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4c56b0: addresses read from its body (D18) */
 #elif defined(REBREW_GOLD)
 #else
 #endif
 /* ADDRESS: GOLDTL 0x004d89c0 */
-/* ADDRESS: GOLDDE 0x004c56b0 */
+/* ADDRESS: GOLDDETL 0x004c56b0 */
 unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
 {
 	Ev_4d89c0 ev;

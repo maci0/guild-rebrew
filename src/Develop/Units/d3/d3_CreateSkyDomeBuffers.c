@@ -23,7 +23,7 @@ typedef struct D3_CREATE_BUFFER_DEVICE {
 
 extern unsigned long d3_LastReleaseRefCount;
 
-/* ADDRESS: GOLDDE 0x0044f1d0 */
+/* ADDRESS: GOLDDETL 0x0044f1d0 */
 void d3_CreateSkyDomeBuffers(IUnk** o)
 {
 	IUnk** ib;

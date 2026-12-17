@@ -34,7 +34,7 @@ void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int 
 #endif
 
 /* ADDRESS: GOLDTL 0x00468e40 */
-/* ADDRESS: GOLDDE 0x0045c7c0 */
+/* ADDRESS: GOLDDETL 0x0045c7c0 */
 /* ADDRESS: GOLD 0x0046bf50 */
 void d2_DrawTextButton(int slotIndex, int surface)
 {

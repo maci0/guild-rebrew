@@ -34,7 +34,7 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00553110 */
-/* ADDRESS: GOLDDE 0x005394c0 */
+/* ADDRESS: GOLDDETL 0x005394c0 */
 void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 {
 	BUILDING_RECORD* msg;

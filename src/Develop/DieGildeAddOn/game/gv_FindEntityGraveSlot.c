@@ -10,7 +10,7 @@ void* FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filt
 int gm_SameEntityId(int* wanted, int* entry);
 #endif
 
-/* ADDRESS: GOLDDE 0x004e07a0 */
+/* ADDRESS: GOLDDETL 0x004e07a0 */
 int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot)
 {
 	unsigned char* rec;

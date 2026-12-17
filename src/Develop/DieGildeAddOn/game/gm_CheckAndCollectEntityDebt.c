@@ -19,7 +19,7 @@ void io_FormatTextBuffer(char*, int, ...);
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x004f8890 */
+/* ADDRESS: GOLDDETL 0x004f8890 */
 int gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 {
 	char msg[0x800];

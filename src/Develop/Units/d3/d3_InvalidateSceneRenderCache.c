@@ -43,7 +43,7 @@ void d3_VisitSceneObjects(int scene, int node, int mask, char (*callback)(void*,
 void d3_ResetSkyDomeNormals(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00438af0 */
-/* ADDRESS: GOLDDE 0x00431cd0 */
+/* ADDRESS: GOLDDETL 0x00431cd0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
 {
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1ff, d3_InvalidateNodeRenderCacheCallback, a);

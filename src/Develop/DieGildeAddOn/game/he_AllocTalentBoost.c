@@ -8,7 +8,7 @@ void* he_fn_Handlung(void);
 void he_FreeAction(char* obj);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x537fd0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x537fd0: addresses read from its body (D18) */
 #define TB_SHADE_TABLE 0x79cdc0
 #define TB_SHADE_LIMIT 0x61702c
 #define TB_SHADE_SCALE 0x617058
@@ -19,7 +19,7 @@ void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 #endif
 
 /* ADDRESS: GOLDTL 0x00551c20 */
-/* ADDRESS: GOLDDE 0x00537fd0 */
+/* ADDRESS: GOLDDETL 0x00537fd0 */
 void he_AllocTalentBoost(char* obj)
 {
 	char* otherAction;

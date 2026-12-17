@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c5840 */
 /* ADDRESS: GOLDTL 0x004c6300 */
-/* ADDRESS: GOLDDE 0x004b3bc0 */
+/* ADDRESS: GOLDDETL 0x004b3bc0 */
 void cm_RequestUpdateBuildingSmoke(int building_id)
 {
 	char buf[0x9c];

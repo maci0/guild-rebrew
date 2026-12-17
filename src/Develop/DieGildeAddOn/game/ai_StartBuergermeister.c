@@ -15,7 +15,7 @@ int gm_RandomMod(int);
 int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */
-/* ADDRESS: GOLDDE 0x0048bd40 */
+/* ADDRESS: GOLDDETL 0x0048bd40 */
 int ai_StartBuergermeister(
 	int method_or_treasury,
 	unsigned short* actor,

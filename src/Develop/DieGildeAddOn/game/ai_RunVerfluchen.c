@@ -10,7 +10,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDTL 0x004abb10 */
-/* ADDRESS: GOLDDE 0x00499e50 */
+/* ADDRESS: GOLDDETL 0x00499e50 */
 int ai_RunVerfluchen(char* actor, char* action)
 {
 	char msg[0xf8];

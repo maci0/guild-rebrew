@@ -88,7 +88,7 @@ void d2_DestroyForm(int);
 void io_FormatTextBuffer(char*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005cff20 */
-/* ADDRESS: GOLDDE 0x005b1930 */
+/* ADDRESS: GOLDDETL 0x005b1930 */
 int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
 {
 	char _pad_5[12];

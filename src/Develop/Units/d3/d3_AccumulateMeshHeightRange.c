@@ -148,7 +148,7 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 }
 #else
 /* ADDRESS: GOLDTL 0x00413fb0 */
-/* ADDRESS: GOLDDE 0x00412560 */
+/* ADDRESS: GOLDDETL 0x00412560 */
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
 {
 	int no_eligible_mesh;

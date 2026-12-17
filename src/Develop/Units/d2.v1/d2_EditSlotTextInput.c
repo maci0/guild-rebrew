@@ -31,7 +31,7 @@ void d2_DestroyGuiElement(int);
 #define SLOT_INPUT_ARG2 d2_SlotInputArg2
 #endif
 
-/* ADDRESS: GOLDDE 0x005c20a0 */
+/* ADDRESS: GOLDDETL 0x005c20a0 */
 int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 {
 	int result;

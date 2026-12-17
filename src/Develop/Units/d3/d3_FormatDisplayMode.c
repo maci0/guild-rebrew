@@ -2,7 +2,7 @@ extern char str_uxuxuxu[];
 
 int sprintf(char*, const char*, ...);
 
-/* ADDRESS: GOLDDE 0x00418f90 */
+/* ADDRESS: GOLDDETL 0x00418f90 */
 char* d3_FormatDisplayMode(int* mode, char* buf)
 {
 	char* result;

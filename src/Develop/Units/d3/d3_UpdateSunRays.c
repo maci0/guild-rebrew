@@ -117,7 +117,7 @@ D3_OBJECT_VIEW_TL* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, 
 void d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLDTL 0x00418860 */
-/* ADDRESS: GOLDDE 0x00416660 */
+/* ADDRESS: GOLDDETL 0x00416660 */
 void d3_UpdateSunRays(char* obj)
 {
 	float vec[4];

@@ -18,7 +18,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b82f0 */
-/* ADDRESS: GOLDDE 0x004a63a0 */
+/* ADDRESS: GOLDDETL 0x004a63a0 */
 int gm_HandleMsg1aDropFavor(int* obj)
 {
 	int a;

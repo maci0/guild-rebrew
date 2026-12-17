@@ -6,7 +6,7 @@ int d3_FindSceneObjectMatchCallback(char*, char**);
 
 /* ADDRESS: GOLD 0x00449710 */
 /* ADDRESS: GOLDTL 0x00445680 */
-/* ADDRESS: GOLDDE 0x0043d410 */
+/* ADDRESS: GOLDDETL 0x0043d410 */
 int d3_FindSceneObjectMatchCallback(char* s, char** st)
 {
 	char* p;
@@ -29,7 +29,7 @@ int d3_FindSceneObjectMatchCallback(char* s, char** st)
 }
 
 /* ADDRESS: GOLDTL 0x004456e0 */
-/* ADDRESS: GOLDDE 0x0043d470 */
+/* ADDRESS: GOLDDETL 0x0043d470 */
 char* d3_FindSceneObjectByPtrOrName(char* o, int flags, char* ptr, char* name)
 {
 	char* st[3];

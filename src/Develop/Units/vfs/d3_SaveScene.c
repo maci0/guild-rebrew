@@ -50,7 +50,7 @@ void d3_WriteEventTable(void*, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00446f70 */
-/* ADDRESS: GOLDDE 0x0043e6f0 */
+/* ADDRESS: GOLDDETL 0x0043e6f0 */
 void d3_SaveScene(const char* name, void* stream)
 {
 	void* s;

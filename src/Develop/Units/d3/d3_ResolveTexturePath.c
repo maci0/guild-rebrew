@@ -7,7 +7,7 @@ extern char d3_ResolvedTexturePathBuf[];
 
 int vfs_ResolvePath(char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00450f00 */
+/* ADDRESS: GOLDDETL 0x00450f00 */
 void d3_ResolveTexturePath(char* name)
 {
 	char buf[0x100];

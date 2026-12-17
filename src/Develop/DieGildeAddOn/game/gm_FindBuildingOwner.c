@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004f89e0 */
+/* ADDRESS: GOLDDETL 0x004f89e0 */
 char* gm_FindBuildingOwner(int building)
 {
 	int i;

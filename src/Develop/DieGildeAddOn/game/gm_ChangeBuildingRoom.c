@@ -11,7 +11,7 @@ void d3_SetNodePosition(char*, char*);
 void d3_SetObjectRotation(char*, char*);
 void sb_PlayVoice(int, char*, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0058c030 */
+/* ADDRESS: GOLDDETL 0x0058c030 */
 void gm_ChangeBuildingRoom(int n, short v)
 {
 	short* r;

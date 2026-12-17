@@ -25,7 +25,7 @@ int main_RunFrameLoop(int (*)(void), int);
 char* d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00520fc0 */
+/* ADDRESS: GOLDDETL 0x00520fc0 */
 int d2_PromptNetworkHost(void)
 {
 	int ok;

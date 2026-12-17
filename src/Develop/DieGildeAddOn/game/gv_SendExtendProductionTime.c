@@ -19,7 +19,7 @@ typedef struct {
 
 int gv_EnqueueSlotCommand(void*);
 
-/* ADDRESS: GOLDDE 0x004de8d0 */
+/* ADDRESS: GOLDDETL 0x004de8d0 */
 int gv_SendExtendProductionTime(ENTITY_SLOT* slot, int building, int worktype, int slotIndex, short duration, int cost)
 {
 	GV_EXTEND_SLOT_MSG msg;

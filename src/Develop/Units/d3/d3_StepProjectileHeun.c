@@ -21,7 +21,7 @@ int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
  */
 /* ADDRESS: GOLDTL 0x005e9da0 */
 /* ADDRESS: GOLD 0x005dcb20 */
-/* ADDRESS: GOLDDE 0x005ca8c0 */
+/* ADDRESS: GOLDDETL 0x005ca8c0 */
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
 	float inv;

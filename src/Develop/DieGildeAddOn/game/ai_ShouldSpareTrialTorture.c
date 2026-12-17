@@ -4,7 +4,7 @@ unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/game/trial_event_view.h"
 
 /* ADDRESS: GOLDTL 0x00493800 */
-/* ADDRESS: GOLDDE 0x00482650 */
+/* ADDRESS: GOLDDETL 0x00482650 */
 int ai_ShouldSpareTrialTorture(TRIAL_EVENT_VIEW* trial)
 {
 	TRIAL_EVENT_VIEW* event;

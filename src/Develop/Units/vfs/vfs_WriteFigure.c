@@ -44,7 +44,7 @@ typedef struct {
 
 unsigned int vfs_fwrite(void*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00509020 */
+/* ADDRESS: GOLDDETL 0x00509020 */
 int vfs_WriteFigure(Figure* figure, int linked_entity_id, void* stream)
 {
 	float fallback[7];

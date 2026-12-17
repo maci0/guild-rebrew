@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 int main_RunFrameLoop(int, int);
 
-/* ADDRESS: GOLDDE 0x005841a0 */
+/* ADDRESS: GOLDDETL 0x005841a0 */
 void d2_RunIdleBuildingInterior0xd6(void)
 {
 	d2_ClearStatusTextSlots();

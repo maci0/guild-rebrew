@@ -11,7 +11,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005af820 */
+/* ADDRESS: GOLDDETL 0x005af820 */
 void d2_ShowAmtInfo(int k)
 {
 	int h;

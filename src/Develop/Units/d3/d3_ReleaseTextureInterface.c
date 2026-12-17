@@ -3,7 +3,7 @@
 typedef int(__stdcall* D3_TEX_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
-/* ADDRESS: GOLDDE 0x00451030 */
+/* ADDRESS: GOLDDETL 0x00451030 */
 void d3_ReleaseTextureInterface(char* texture_record)
 {
 	D3_TEXTURE_TL* texture = (D3_TEXTURE_TL*) texture_record;

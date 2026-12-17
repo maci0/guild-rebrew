@@ -10,7 +10,7 @@ typedef struct {
 
 extern char* lpObjektePROT;
 
-/* ADDRESS: GOLDDE 0x004ecb10 */
+/* ADDRESS: GOLDDETL 0x004ecb10 */
 int gm_IsRawItem(int i)
 {
 	OBJECT_PROTOTYPE* e;

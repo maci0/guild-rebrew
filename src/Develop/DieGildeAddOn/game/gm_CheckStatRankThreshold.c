@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x004a29f0 */
+/* ADDRESS: GOLDDETL 0x004a29f0 */
 int gm_CheckStatRankThreshold(char* a, char* b, int u)
 {
 	(void) u;

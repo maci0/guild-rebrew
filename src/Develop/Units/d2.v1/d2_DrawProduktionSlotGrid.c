@@ -40,7 +40,7 @@ extern void d2_MoveElement(short, short, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00597940 */
-/* ADDRESS: GOLDDE 0x0057d400 */
+/* ADDRESS: GOLDDETL 0x0057d400 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
 {
 	int* r;

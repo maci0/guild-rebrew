@@ -77,7 +77,7 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00414fb0 */
-/* ADDRESS: GOLDDE 0x00413560 */
+/* ADDRESS: GOLDDETL 0x00413560 */
 int d3_CreateFlightAnimation(int* obj, int duration, int count, void** list)
 {
 	FRAME frames[64];

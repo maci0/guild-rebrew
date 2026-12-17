@@ -5,7 +5,7 @@ extern int cut_CombatActionWeights[];
 /* Seed the 6x6 control-point lattice, run the cumulative edge interpolation
  * and clear the duplicate corners where the rows meet. */
 /* ADDRESS: GOLDTL 0x004d3800 */
-/* ADDRESS: GOLDDE 0x004c0af0 */
+/* ADDRESS: GOLDDETL 0x004c0af0 */
 void cut_InitCombatActionWeights(void)
 {
 	int i;

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-/* ADDRESS: GOLDDE 0x004100b0 */
+/* ADDRESS: GOLDDETL 0x004100b0 */
 int io_OpenRegistryKey(const char* sub, int mode)
 {
 	HKEY key;

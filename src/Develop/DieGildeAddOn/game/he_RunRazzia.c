@@ -36,7 +36,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 void he_AssignActionSlot(char*, char*, unsigned int, char*);
 void he_FreeAction(char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x534830: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x534830: addresses read from its body (D18) */
 #define ADDR_6A5AD8 0x64fd48
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
@@ -52,7 +52,7 @@ void he_FreeAction(char*);
 #define ADDR_85A20C 0x85a20c
 #endif
 /* ADDRESS: GOLDTL 0x0054e390 */
-/* ADDRESS: GOLDDE 0x00534830 */
+/* ADDRESS: GOLDDETL 0x00534830 */
 void he_RunRazzia(char* e)
 {
 	int n;

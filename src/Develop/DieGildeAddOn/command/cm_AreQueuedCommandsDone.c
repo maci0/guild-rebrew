@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c3b50 */
 /* ADDRESS: GOLDTL 0x004c44c0 */
-/* ADDRESS: GOLDDE 0x004b1ed0 */
+/* ADDRESS: GOLDDETL 0x004b1ed0 */
 int cm_AreQueuedCommandsDone(void)
 {
 	unsigned int i;

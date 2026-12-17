@@ -19,7 +19,7 @@ int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
-/* ADDRESS: GOLDDE 0x004be7a0 */
+/* ADDRESS: GOLDDETL 0x004be7a0 */
 int cut_AssignGuardOrder(char* rec, char* e)
 {
 	int a;

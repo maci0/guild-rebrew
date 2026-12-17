@@ -23,7 +23,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* Advances a message action through its states, resolves the sender entity
  * and updates the message-table entry it belongs to. */
 /* ADDRESS: GOLDTL 0x00572a50 */
-/* ADDRESS: GOLDDE 0x005589e0 */
+/* ADDRESS: GOLDDETL 0x005589e0 */
 void he_RunResourceSuchen(char* obj)
 {
 	BUILDING_RECORD* ref1;

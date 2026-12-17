@@ -6,7 +6,7 @@
 extern unsigned char* lpGebaeudeINST;
 extern float flt_0_0;
 
-/* ADDRESS: GOLDDE 0x004e7990 */
+/* ADDRESS: GOLDDETL 0x004e7990 */
 float gm_GetBuildingLevelRatio(void)
 {
 	int s1;

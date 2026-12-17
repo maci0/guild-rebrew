@@ -11,7 +11,7 @@ void d3_SelectSceneContext(int, int);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 
 /* ADDRESS: GOLDTL 0x004cc030 */
-/* ADDRESS: GOLDDE 0x004b9810 */
+/* ADDRESS: GOLDDETL 0x004b9810 */
 int cm_ExSwapEntityModel(char* cmd, char* result)
 {
 	ENTITY_SLOT* o;

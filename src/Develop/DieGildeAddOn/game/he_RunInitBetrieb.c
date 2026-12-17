@@ -17,7 +17,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00553f50 */
+/* ADDRESS: GOLDDETL 0x00553f50 */
 void he_RunInitBetrieb(char* u)
 {
 	int site;

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x0052bc00 */
+/* ADDRESS: GOLDDETL 0x0052bc00 */
 int he_ShutdownEventSystem(void)
 {
 	he_FreeAllActions();

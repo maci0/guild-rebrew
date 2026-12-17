@@ -15,7 +15,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void (*cb)(int), int flags);
 void d2_DestroyForm(int h);
 
-/* ADDRESS: GOLDDE 0x004a44a0 */
+/* ADDRESS: GOLDDETL 0x004a44a0 */
 void d2_ShowMissionDialog(int arg)
 {
 	int mode;

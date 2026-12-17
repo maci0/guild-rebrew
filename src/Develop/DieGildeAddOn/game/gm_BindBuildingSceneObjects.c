@@ -10,7 +10,7 @@ int strcmpi(const char* a0, const char* a1);
 char* strcpy(char* a0, const char* a1);
 int sprintf(char* a0, const char* a1, ...);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fb6c0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fb6c0: addresses read from its body (D18) */
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
 #define BUILDING_SCENE_NAME_TABLE 0x144b4b8
@@ -20,7 +20,7 @@ int sprintf(char* a0, const char* a1, ...);
 #define BUILDING_SCENE_NAME_TABLE 0x14a6558
 #endif
 /* ADDRESS: GOLDTL 0x005109f0 */
-/* ADDRESS: GOLDDE 0x004fb6c0 */
+/* ADDRESS: GOLDDETL 0x004fb6c0 */
 void gm_BindBuildingSceneObjects(int sceneObject)
 {
 	char name[128];

@@ -53,7 +53,7 @@ void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c6d10: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c6d10: addresses read from its body (D18) */
 #define ADDR_14B5A24 0x145a984
 #define ADDR_14B5A28 0x145a988
 #define ADDR_14B5A2C 0x145a98c
@@ -79,7 +79,7 @@ void d2_DestroyForm(int);
 #define ADDR_14B5A84 0x14b5a84
 #endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
-/* ADDRESS: GOLDDE 0x005c6d10 */
+/* ADDRESS: GOLDDETL 0x005c6d10 */
 void d2_RunBlutracheDialog(char* entity)
 {
 	char text[512];

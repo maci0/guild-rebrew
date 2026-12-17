@@ -8,7 +8,7 @@ typedef struct {
 /* SIZE 0xe */
 #pragma pack(pop)
 
-/* ADDRESS: GOLDDE 0x004ec3f0 */
+/* ADDRESS: GOLDDETL 0x004ec3f0 */
 int gm_CompareGameTime(GAME_TIME_COMPARISON* first_time, GAME_TIME_COMPARISON* second_time)
 {
 	int first_seconds;

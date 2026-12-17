@@ -40,7 +40,7 @@ void cm_SendCopyEntityData(struct msg*);
 #define EXAM_ACCEPT_BUTTON 2
 #endif
 
-/* ADDRESS: GOLDDE 0x00536db0 */
+/* ADDRESS: GOLDDETL 0x00536db0 */
 void he_RunMeisterpruefungExam(char* u)
 {
 	int t;

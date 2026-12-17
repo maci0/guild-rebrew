@@ -20,7 +20,7 @@ extern char str_empty[];
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDTL 0x005acf90 */
-/* ADDRESS: GOLDDE 0x00591aa0 */
+/* ADDRESS: GOLDDETL 0x00591aa0 */
 void d2_RunKerkerplanHotspot(int a)
 {
 	int x;
@@ -36,7 +36,7 @@ void d2_RunKerkerplanHotspot(int a)
 
 /* ADDRESS: GOLD 0x005d7fe0 */
 /* ADDRESS: GOLDTL 0x005e4c50 */
-/* ADDRESS: GOLDDE 0x005c5f10 */
+/* ADDRESS: GOLDDETL 0x005c5f10 */
 void d2_PauseGameLoop(void)
 {
 	int flags;

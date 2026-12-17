@@ -10,7 +10,7 @@ int cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00556a20 */
-/* ADDRESS: GOLDDE 0x0053cdd0 */
+/* ADDRESS: GOLDDETL 0x0053cdd0 */
 void he_StartAllocGeliebte(char* action)
 {
 	ENTITY_SLOT* target;

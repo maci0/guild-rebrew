@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/client_lighting.h"
 
-/* ADDRESS: GOLDDE 0x0040daa0 */
+/* ADDRESS: GOLDDETL 0x0040daa0 */
 int LightCalc(char* p)
 {
 	UpdateSceneLighting(*p);

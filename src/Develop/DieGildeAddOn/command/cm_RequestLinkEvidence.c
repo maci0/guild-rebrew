@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c4ed0 */
 /* ADDRESS: GOLDTL 0x004c58b0 */
-/* ADDRESS: GOLDDE 0x004b3250 */
+/* ADDRESS: GOLDDETL 0x004b3250 */
 void cm_RequestLinkEvidence(int evidenceKey, int ownerId)
 {
 	char buf[0x9c];

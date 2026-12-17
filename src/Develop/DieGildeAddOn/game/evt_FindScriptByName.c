@@ -8,7 +8,7 @@ typedef struct {
 /* clang-format on */
 int strcmpi(char*, char*);
 
-/* ADDRESS: GOLDDE 0x004217d0 */
+/* ADDRESS: GOLDDETL 0x004217d0 */
 T426d00* evt_FindScriptByName(char* name)
 {
 	int i;

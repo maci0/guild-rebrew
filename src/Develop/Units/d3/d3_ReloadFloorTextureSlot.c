@@ -4,7 +4,7 @@ extern char str_empty[];
 
 int d3_LoadFloorTexture(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00438540 */
+/* ADDRESS: GOLDDETL 0x00438540 */
 int d3_ReloadFloorTextureSlot(char* floor, int name, int idx)
 {
 	int r;

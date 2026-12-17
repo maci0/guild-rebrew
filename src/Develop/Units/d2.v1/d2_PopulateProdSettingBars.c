@@ -106,7 +106,7 @@ void d2_SetElementEnabled(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-/* ADDRESS: GOLDDE 0x005b07a0 */
+/* ADDRESS: GOLDDETL 0x005b07a0 */
 void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 {
 	int i;

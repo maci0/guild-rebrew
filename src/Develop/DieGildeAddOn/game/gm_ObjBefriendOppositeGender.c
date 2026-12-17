@@ -19,7 +19,7 @@ char* gm_LookupEntityRecordById(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005c01a0 */
+/* ADDRESS: GOLDDETL 0x005c01a0 */
 int gm_ObjBefriendOppositeGender(char* ent, int* arg)
 {
 	int tmp;

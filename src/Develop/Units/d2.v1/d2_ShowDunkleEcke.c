@@ -67,7 +67,7 @@ void d2_UpdateWindowSpriteBounds(int);
 #endif
 /* ADDRESS: GOLD 0x00599790 */
 /* ADDRESS: GOLDTL 0x005a2970 */
-/* ADDRESS: GOLDDE 0x005877f0 */
+/* ADDRESS: GOLDDETL 0x005877f0 */
 void d2_ShowDunkleEcke(char* building, char* a1)
 {
 	struct sel sel[3];

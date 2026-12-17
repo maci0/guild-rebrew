@@ -79,7 +79,7 @@ extern short gm_GameTimeTailWord;
 extern char gm_SlotTableKindView[];
 extern char gm_EntityNameField[];
 extern char g_entity_base[];
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x470360: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x470360: paired native operands (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
 #else
@@ -87,7 +87,7 @@ extern char g_entity_base[];
 #define ADDR_85A205 0x85a205
 #endif
 /* ADDRESS: GOLDTL 0x004813b0 */
-/* ADDRESS: GOLDDE 0x00470360 */
+/* ADDRESS: GOLDDETL 0x00470360 */
 void ai_CalcMeisterDiebe(Master47de* master)
 {
 	ENTITY_SLOT* rec;

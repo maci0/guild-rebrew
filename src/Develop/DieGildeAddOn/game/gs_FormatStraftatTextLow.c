@@ -17,7 +17,7 @@ typedef struct tag_req_2d_b {
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e1270 */
+/* ADDRESS: GOLDDETL 0x004e1270 */
 int gs_FormatStraftatTextLow(void* dst, GS_STRAFTAT_REC rec, int count)
 {
 	unsigned short targetId;

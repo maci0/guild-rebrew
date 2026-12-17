@@ -52,7 +52,7 @@ def test_replay_map_usage() -> None:
 
 def test_replay_map_maps_twin_symbol_library_and_unmapped(tmp_path: Path) -> None:
     # Full mapping fixture (usage test above pins only the arg guard):
-    # a GOLDDE row follows its GOLDTL twin by address to the renamed
+    # a GOLDDETL row follows its GOLDTL twin by address to the renamed
     # definition, a twinless row falls back to its unique symbol, a
     # LIBRARY row keeps its vendored file, and a row with neither twin
     # nor symbol nor existing path is UNMAPPED (new_file None, which
@@ -81,13 +81,13 @@ def test_replay_map_maps_twin_symbol_library_and_unmapped(tmp_path: Path) -> Non
     old = (
         "format = 3\n"
         '["GOLDTL.0x00401000"]\nfile = "src/old.c"\nname = "foo_old"\nsymbol = "_foo_old"\n'
-        '["GOLDDE.0x00403000"]\nfile = "src/old.c"\nname = "foo_old"\nsymbol = "_foo_old"\n'
+        '["GOLDDETL.0x00403000"]\nfile = "src/old.c"\nname = "foo_old"\nsymbol = "_foo_old"\n'
         'kind = "FUNCTION"\n'
-        '["GOLDDE.0x00404000"]\nfile = "src/gone.c"\nname = "sym_fn"\nsymbol = "_sym_fn"\n'
+        '["GOLDDETL.0x00404000"]\nfile = "src/gone.c"\nname = "sym_fn"\nsymbol = "_sym_fn"\n'
         'kind = "FUNCTION"\n'
-        '["GOLDDE.0x00405000"]\nfile = "src/nothere.c"\nname = "lost_fn"\nsymbol = "_lost_fn"\n'
+        '["GOLDDETL.0x00405000"]\nfile = "src/nothere.c"\nname = "lost_fn"\nsymbol = "_lost_fn"\n'
         'kind = "FUNCTION"\nsize = 0x20\n'
-        '["GOLDDE.0x00407000"]\nfile = "src/lib.c"\nname = "lib_fn"\nsymbol = "_lib_fn"\n'
+        '["GOLDDETL.0x00407000"]\nfile = "src/lib.c"\nname = "lib_fn"\nsymbol = "_lib_fn"\n'
         'kind = "LIBRARY"\n'
     )
     functions = tmp_path / "rebrew-functions.toml"
@@ -148,7 +148,7 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
     source.write_text(original, encoding="latin-1")
     rows = [
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x401000,
             "name": "foo",
             "new_file": str(source),
@@ -160,7 +160,7 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
             "blocker": None,
         },
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x404000,
             "name": "libfn",
             "new_file": str(source),
@@ -172,7 +172,7 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
             "blocker": None,
         },
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x405000,
             "name": "missing_fn",
             "new_file": str(source),
@@ -184,7 +184,7 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
             "blocker": None,
         },
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x406000,
             "name": "orphan",
             "new_file": None,
@@ -381,7 +381,7 @@ def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
     source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")
     rows = [
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x401000,
             "name": "foo",
             "new_file": str(source),
@@ -393,7 +393,7 @@ def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
             "blocker": None,
         },
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x406000,
             "name": "orphan",
             "new_file": None,
@@ -434,11 +434,11 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
     # double-anchoring before crashing) passed this test green.
     source = tmp_path / "src/game.c"
     source.parent.mkdir()
-    anchored = "/* ADDRESS: GOLDDE 0x00401000 */\nint __cdecl foo(void) { return 1; }\n"
+    anchored = "/* ADDRESS: GOLDDETL 0x00401000 */\nint __cdecl foo(void) { return 1; }\n"
     source.write_text(anchored, encoding="latin-1")
     rows = [
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x401000,
             "name": "foo",
             "new_file": str(source),
@@ -482,7 +482,7 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
     assert "written" not in applied.stdout, applied.stdout
     assert "anchors in 0 files; rows 1; definition not found 0" in applied.stdout, applied.stdout
     assert source.read_text(encoding="latin-1") == anchored
-    assert source.read_text(encoding="latin-1").count("ADDRESS: GOLDDE 0x00401000") == 1
+    assert source.read_text(encoding="latin-1").count("ADDRESS: GOLDDETL 0x00401000") == 1
 
 
 def test_replay_rows_missing_list_capped_at_ten(tmp_path: Path) -> None:
@@ -494,7 +494,7 @@ def test_replay_rows_missing_list_capped_at_ten(tmp_path: Path) -> None:
     source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")
     rows = [
         {
-            "module": "GOLDDE",
+            "module": "GOLDDETL",
             "va": 0x401000 + i * 0x1000,
             "name": f"missing_{i:02d}",
             "new_file": str(source),

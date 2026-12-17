@@ -51,7 +51,7 @@ int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pit
 
 /* ADDRESS: GOLD 0x00401000 */
 /* ADDRESS: GOLDTL 0x00401000 */
-/* ADDRESS: GOLDDE 0x00401000 */
+/* ADDRESS: GOLDDETL 0x00401000 */
 unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
 {
 	unsigned int crc;
@@ -65,7 +65,7 @@ unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
 	return ~crc;
 }
 
-/* ADDRESS: GOLDDE 0x00401040 */
+/* ADDRESS: GOLDDETL 0x00401040 */
 /* ADDRESS: GOLD 0x00401040 */
 /* ADDRESS: GOLDTL 0x00401040 */
 char* StripPathAndExt(char* path)
@@ -89,7 +89,7 @@ char* StripPathAndExt(char* path)
 	return p;
 }
 
-/* ADDRESS: GOLDDE 0x00401090 */
+/* ADDRESS: GOLDDETL 0x00401090 */
 /* ADDRESS: GOLD 0x00401090 */
 /* ADDRESS: GOLDTL 0x00401090 */
 int vfs_FileExists(char* path)
@@ -98,7 +98,7 @@ int vfs_FileExists(char* path)
 	return vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
 }
 
-/* ADDRESS: GOLDDE 0x004010b0 */
+/* ADDRESS: GOLDDETL 0x004010b0 */
 /* ADDRESS: GOLD 0x004010b0 */
 /* ADDRESS: GOLDTL 0x004010b0 */
 char* vfs_ReadConfigLine(void* stream)
@@ -129,7 +129,7 @@ char* vfs_ReadConfigLine(void* stream)
 }
 
 /* ADDRESS: GOLDTL 0x00401180 */
-/* ADDRESS: GOLDDE 0x00401180 */
+/* ADDRESS: GOLDDETL 0x00401180 */
 /* ADDRESS: GOLD 0x00401180 */
 int vfs_ReadByte(void* a, void* b)
 {
@@ -137,7 +137,7 @@ int vfs_ReadByte(void* a, void* b)
 }
 
 /* ADDRESS: GOLDTL 0x004011a0 */
-/* ADDRESS: GOLDDE 0x004011a0 */
+/* ADDRESS: GOLDDETL 0x004011a0 */
 /* ADDRESS: GOLD 0x004011a0 */
 void vfs_ReadCString(void* a0, char* text)
 {
@@ -152,7 +152,7 @@ void vfs_ReadCString(void* a0, char* text)
 
 /* ADDRESS: GOLD 0x004011d0 */
 /* ADDRESS: GOLDTL 0x004011d0 */
-/* ADDRESS: GOLDDE 0x004011d0 */
+/* ADDRESS: GOLDDETL 0x004011d0 */
 int vfs_ReadDword(void* a, void* b)
 {
 	return vfs_ReadData(b, 4, 1, a);
@@ -168,13 +168,13 @@ int vfs_ReadDwordTL(void* a, void* x)
 
 /* ADDRESS: GOLD 0x004011f0 */
 /* ADDRESS: GOLDTL 0x00401210 */
-/* ADDRESS: GOLDDE 0x004011f0 */
+/* ADDRESS: GOLDDETL 0x004011f0 */
 void vfs_WriteByte(int a, int b)
 {
 	vfs_fwrite(&b, 1, 1, a);
 }
 
-/* ADDRESS: GOLDDE 0x00401210 */
+/* ADDRESS: GOLDDETL 0x00401210 */
 /* ADDRESS: GOLD 0x00401210 */
 /* ADDRESS: GOLDTL 0x00401230 */
 void vfs_WriteCString(int stream, char* text)
@@ -188,7 +188,7 @@ void vfs_WriteInt32(int a, int b)
 	vfs_fwrite(&b, 4, 1, a);
 }
 
-/* ADDRESS: GOLDDE 0x00401240 */
+/* ADDRESS: GOLDDETL 0x00401240 */
 /* ADDRESS: GOLD 0x00401240 */
 /* ADDRESS: GOLDTL 0x00401280 */
 void vfs_ReadVec3(void* stream, void* dst)
@@ -198,7 +198,7 @@ void vfs_ReadVec3(void* stream, void* dst)
 	vfs_ReadDword(stream, (char*) dst + 8);
 }
 
-/* ADDRESS: GOLDDE 0x00401270 */
+/* ADDRESS: GOLDDETL 0x00401270 */
 /* ADDRESS: GOLD 0x00401270 */
 /* ADDRESS: GOLDTL 0x004012b0 */
 void ReadVfsFourDwords(void* stream, void* dst)
@@ -210,7 +210,7 @@ void ReadVfsFourDwords(void* stream, void* dst)
 }
 
 /* ADDRESS: GOLD 0x4012b0 */
-/* ADDRESS: GOLDDE 0x004012b0 */
+/* ADDRESS: GOLDDETL 0x004012b0 */
 /* ADDRESS: GOLDTL 0x004012f0 */
 void vfs_WriteVec3(int a1, int* values)
 {
@@ -219,7 +219,7 @@ void vfs_WriteVec3(int a1, int* values)
 	vfs_WriteInt32(a1, values[2]);
 }
 
-/* ADDRESS: GOLDDE 0x004012e0 */
+/* ADDRESS: GOLDDETL 0x004012e0 */
 /* ADDRESS: GOLD 0x004012e0 */
 /* ADDRESS: GOLDTL 0x00401320 */
 void vfs_WriteVec4(int stream, int* values)
@@ -236,14 +236,14 @@ void vfs_WriteDword(int a, int b)
 	vfs_fwrite(&b, 4, 1, a);
 }
 
-/* ADDRESS: GOLDDE 0x00401320 */
+/* ADDRESS: GOLDDETL 0x00401320 */
 /* ADDRESS: GOLDTL 0x00401360 */
 void vfs_WriteInt(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, a);
 }
 
-/* ADDRESS: GOLDDE 0x00401340 */
+/* ADDRESS: GOLDDETL 0x00401340 */
 /* ADDRESS: GOLD 0x00401340 */
 /* ADDRESS: GOLDTL 0x00401430 */
 int vfs_WriteArray(int stream, int size, int count, int buffer)
@@ -253,7 +253,7 @@ int vfs_WriteArray(int stream, int size, int count, int buffer)
 	return vfs_fwrite(buffer, size, count, stream);
 }
 
-/* ADDRESS: GOLDDE 0x00401410 */
+/* ADDRESS: GOLDDETL 0x00401410 */
 /* ADDRESS: GOLD 0x00401410 */
 /* ADDRESS: GOLDTL 0x00401590 */
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
@@ -291,7 +291,7 @@ char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 
 /* ADDRESS: GOLD 0x004014d0 */
 /* ADDRESS: GOLDTL 0x00401650 */
-/* ADDRESS: GOLDDE 0x004014d0 */
+/* ADDRESS: GOLDDETL 0x004014d0 */
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 {
 	BmpInfoHeader bih;

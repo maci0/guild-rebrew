@@ -38,7 +38,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 float gm_GetNormalizedWeatherStrength(int a0);
 extern int gm_GameTicks;
 extern int d2_CurrentWindowId;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689
 #elif defined(REBREW_GOLD)
@@ -79,7 +79,7 @@ extern int d2_CurrentWindowId;
 #endif
 
 /* ADDRESS: GOLDTL 0x005893d0 */
-/* ADDRESS: GOLDDE 0x0056f090 */
+/* ADDRESS: GOLDDETL 0x0056f090 */
 void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 {
 	int width;

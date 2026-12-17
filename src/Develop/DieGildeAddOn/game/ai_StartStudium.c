@@ -37,7 +37,7 @@ int gm_GetSeasonTreasury(char* e, unsigned char b);
 
 /* The block-scoped r shares the stat-record return slot. The unsigned p[8]
  * test matches the reference's jbe. */
-/* ADDRESS: GOLDDE 0x0048f850 */
+/* ADDRESS: GOLDDETL 0x0048f850 */
 int ai_StartStudium(
 	int parent_method,
 	char* actor,

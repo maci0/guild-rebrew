@@ -3,7 +3,7 @@ extern char* evt_CurrentScript;
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);
 void evt_CallScriptFunction(char* o, int n, ...);
 
-/* ADDRESS: GOLDDE 0x0040b340 */
+/* ADDRESS: GOLDDETL 0x0040b340 */
 char* ecmd_RunScriptInt(int* script_name, int* argument)
 {
 	EVT_SCRIPT_RECORD* script;

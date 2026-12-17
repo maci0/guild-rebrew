@@ -28,7 +28,7 @@ int io_AppendText(char*, ...);
 int d2_FindResourceByName(char* name);
 int d2_AddElementToWindow(int, int, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x578eb0: native addresses 0x578ec6, 0x578fbc, 0x578fc7 */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x578eb0: native addresses 0x578ec6, 0x578fbc, 0x578fc7 */
 #define ADDR_14B5D34 0x145ac94
 #define ADDR_6A9BB8 0x653d5c
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (d2_Controls))

@@ -22,7 +22,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 
-/* ADDRESS: GOLDDE 0x0048cf00 */
+/* ADDRESS: GOLDDETL 0x0048cf00 */
 int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 {
 	char msg[0xf8];

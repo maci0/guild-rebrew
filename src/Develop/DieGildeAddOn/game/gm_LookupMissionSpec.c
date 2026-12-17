@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x004b3ae0 */
 /* ADDRESS: GOLDTL 0x004b3c50 */
-/* ADDRESS: GOLDDE 0x004a1f40 */
+/* ADDRESS: GOLDDETL 0x004a1f40 */
 char* gm_LookupMissionSpec(int key)
 {
 	int i;

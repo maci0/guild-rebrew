@@ -7,7 +7,7 @@ extern volatile int gm_GameTicks;
 
 char* gm_FindSlot170Entry(int lookup_key);
 
-/* ADDRESS: GOLDDE 0x004dcfd0 */
+/* ADDRESS: GOLDDETL 0x004dcfd0 */
 int gm_ExecCannonFire(int* a, int flag)
 {
 	SLOT170_ACTION_BLK blk;

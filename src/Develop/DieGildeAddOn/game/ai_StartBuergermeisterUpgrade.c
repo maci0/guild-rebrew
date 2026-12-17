@@ -32,7 +32,7 @@ int ai_FindEntityInFavorRange(
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
-/* ADDRESS: GOLDDE 0x0048c200 */
+/* ADDRESS: GOLDDETL 0x0048c200 */
 int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)
 {
 	int v[2];

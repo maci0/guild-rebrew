@@ -27,7 +27,7 @@ void cm_RequestMoveCredits(int, int, char, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00588b20 */
+/* ADDRESS: GOLDDETL 0x00588b20 */
 void d2_RunWeinkellerDialog(void)
 {
 	int sl;

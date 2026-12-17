@@ -8,7 +8,7 @@ void m_ShutdownAllocator(void);
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-/* ADDRESS: GOLDDE 0x0051ff90 */
+/* ADDRESS: GOLDDETL 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
 void main_ShutdownClientSubsystems(void)
 {

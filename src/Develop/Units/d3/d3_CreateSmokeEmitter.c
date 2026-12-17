@@ -24,7 +24,7 @@ extern volatile int gm_GameTicks;
 #endif
 
 /* ADDRESS: GOLDTL 0x00418000 */
-/* ADDRESS: GOLDDE 0x00415e00 */
+/* ADDRESS: GOLDDETL 0x00415e00 */
 /* ADDRESS: GOLD 0x00416340 */
 int* d3_CreateSmokeEmitter(
 	int attached_scene_object,

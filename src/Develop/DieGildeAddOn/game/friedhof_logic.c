@@ -14,7 +14,7 @@ extern const int g_field_worker_count_wt2[4];
 
 extern const int g_field_worker_count_wt3[4];
 
-/* ADDRESS: GOLDDE 0x004dd6c0 */
+/* ADDRESS: GOLDDETL 0x004dd6c0 */
 /* ADDRESS: SERVERDE 0x1000f350 */
 int gv_CheckSlotActive(void* slot, int type)
 {
@@ -45,7 +45,7 @@ int gv_CheckSlotActive(void* slot, int type)
 	return 1;
 }
 
-/* ADDRESS: GOLDDE 0x004dd740 */
+/* ADDRESS: GOLDDETL 0x004dd740 */
 /* ADDRESS: SERVERDE 0x1000f3d0 */
 void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
 {
@@ -141,7 +141,7 @@ typedef struct {
 /* SIZE 0x14 */
 
 /* ADDRESS: GOLDTL 0x004f1790 */
-/* ADDRESS: GOLDDE 0x004dd880 */
+/* ADDRESS: GOLDDETL 0x004dd880 */
 int gm_GetEntitySlotIndex(char* owner, SLOT_ENTRY* entry)
 {
 	if (entry->kind == 0) {
@@ -266,7 +266,7 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
  * The slot list is selected by type (0..3) or derived from the building
  * stats for type 0xff.  Returns the first slot for which the filter
  * returns non-zero, or NULL. */
-/* ADDRESS: GOLDDE 0x004dd990 */
+/* ADDRESS: GOLDDETL 0x004dd990 */
 /* ADDRESS: SERVERDE 0x1000f520 */
 void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type)
 {
@@ -508,7 +508,7 @@ extern void* memset(void* dest, int c, unsigned int count);
  * the slot plus its worker table and slot-entry table, initializes the
  * production slots for the field type, and links the slot to the field. */
 
-/* ADDRESS: GOLDDE 0x004ddde0 */
+/* ADDRESS: GOLDDETL 0x004ddde0 */
 /* ADDRESS: SERVERDE 0x1000f7e0 */
 int gv_AllocGraveyardField(unsigned char* field)
 {
@@ -854,7 +854,7 @@ void gv_FreeFieldAllocs(int* slot);
  */
 /* ADDRESS: GOLDTL 0x004f2060 */
 /* ADDRESS: GOLD 0x004eff50 */
-/* ADDRESS: GOLDDE 0x004de120 */
+/* ADDRESS: GOLDDETL 0x004de120 */
 int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
@@ -1179,7 +1179,7 @@ int gv_HireProductionWorker(void* req)
 #endif
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
-/* ADDRESS: GOLDDE 0x004de940 */
+/* ADDRESS: GOLDDETL 0x004de940 */
 unsigned int gv_ExtendProductionTime(uint32_t* building)
 {
 	void* entity;
@@ -1316,7 +1316,7 @@ int gv_SetGraveHolder(void* a)
 
 /* ADDRESS: GOLDTL 0x004f2a80 */
 /* ADDRESS: GOLD 0x004f0970 */
-/* ADDRESS: GOLDDE 0x004deb40 */
+/* ADDRESS: GOLDDETL 0x004deb40 */
 int gv_SetGraveHolder(void* a)
 {
 	void* rec;
@@ -1435,7 +1435,7 @@ int gv_ActivateSection(void* cmd)
 
 /* ADDRESS: GOLDTL 0x004f2c00 */
 /* ADDRESS: GOLD 0x004f0af0 */
-/* ADDRESS: GOLDDE 0x004decc0 */
+/* ADDRESS: GOLDDETL 0x004decc0 */
 int gv_ActivateSection(void* cmd)
 {
 	void* entity;
@@ -1497,7 +1497,7 @@ int gv_ActivateSection(void* cmd)
 }
 #endif
 
-/* ADDRESS: GOLDDE 0x004dee50 */
+/* ADDRESS: GOLDDETL 0x004dee50 */
 int gv_UpdateGraveCondition(void* building)
 {
 	void* entity;
@@ -1568,7 +1568,7 @@ extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 #endif
 
 /* ADDRESS: GOLDTL 0x004f2ee0 */
-/* ADDRESS: GOLDDE 0x004defa0 */
+/* ADDRESS: GOLDDETL 0x004defa0 */
 int gv_ValidateEntityAction(void* cmd)
 {
 	void* entity;
@@ -1617,7 +1617,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
  * for the current season. */
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */
-/* ADDRESS: GOLDDE 0x004df0a0 */
+/* ADDRESS: GOLDDETL 0x004df0a0 */
 int gv_MoveSlotEntry(void* a)
 {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
@@ -1978,7 +1978,7 @@ void ch_AssignHeadIcon(struct Figure*);
 #define GV_ADDON_CLIENT 0
 #endif
 
-/* ADDRESS: GOLDDE 0x004df3d0 */
+/* ADDRESS: GOLDDETL 0x004df3d0 */
 /* ADDRESS: SERVERDE 0x100109b0 */
 uint gv_ExAllocGraveyardWorker(void* req)
 {

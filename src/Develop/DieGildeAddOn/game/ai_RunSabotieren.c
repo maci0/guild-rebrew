@@ -12,7 +12,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_SendCopyEntityData(char* msg);
 
-/* ADDRESS: GOLDDE 0x00487f00 */
+/* ADDRESS: GOLDDETL 0x00487f00 */
 int ai_RunSabotieren(char* actor, char* cmd)
 {
 	char msg[0xf8];

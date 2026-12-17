@@ -40,7 +40,7 @@ int main_RunFrameLoop(void*, int);
 void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00575d30 */
+/* ADDRESS: GOLDDETL 0x00575d30 */
 void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 {
 	int b2;

@@ -2,7 +2,7 @@ void d3_TransformWorldToParent(int, int, int, void*, void*);
 void d3_SetNodePosition(char*, void*);
 void d3_SetObjectRotation(char*, void*);
 
-/* ADDRESS: GOLDDE 0x0043d630 */
+/* ADDRESS: GOLDDETL 0x0043d630 */
 void d3_ApplyWorldTransformToObject(int object, int pos, int rotMatrix)
 {
 	char a[0xc];

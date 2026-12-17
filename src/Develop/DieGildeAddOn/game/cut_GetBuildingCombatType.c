@@ -9,7 +9,7 @@ typedef struct {
 } Tile;
 /* SIZE 0x24d */
 
-/* ADDRESS: GOLDDE 0x004c23a0 */
+/* ADDRESS: GOLDDETL 0x004c23a0 */
 int cut_GetBuildingCombatType(unsigned char* building)
 {
 	BUILDING_PROTOTYPE* tile;

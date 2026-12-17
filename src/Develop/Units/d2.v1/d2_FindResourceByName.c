@@ -24,7 +24,7 @@ int d2_FindResourceByName(const char* name)
 #else
 
 /* ADDRESS: GOLDTL 0x00465950 */
-/* ADDRESS: GOLDDE 0x00459580 */
+/* ADDRESS: GOLDDETL 0x00459580 */
 int d2_FindResourceByName(const char* name)
 {
 	int i;

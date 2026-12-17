@@ -47,7 +47,7 @@ void d3_RemoveObjectAnimation(char* o, char* name)
 }
 
 #else
-/* ADDRESS: GOLDDE 0x0042eac0 */
+/* ADDRESS: GOLDDETL 0x0042eac0 */
 void d3_RemoveObjectAnimation(char* o, char* name)
 {
 	int h;

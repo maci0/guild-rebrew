@@ -22,7 +22,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* ADDRESS: GOLD 0x00557dc0 */
 /* ADDRESS: GOLDTL 0x0055ffe0 */
-/* ADDRESS: GOLDDE 0x005461b0 */
+/* ADDRESS: GOLDDETL 0x005461b0 */
 void he_RunLagerErweitern(char* action)
 {
 	char* next_update_time;

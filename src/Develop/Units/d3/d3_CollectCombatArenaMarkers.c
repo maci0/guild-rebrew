@@ -8,7 +8,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int cont
 
 /* ADDRESS: GOLD 0x004d0ca0 */
 /* ADDRESS: GOLDTL 0x004d1cf0 */
-/* ADDRESS: GOLDDE 0x004befe0 */
+/* ADDRESS: GOLDDETL 0x004befe0 */
 void d3_CollectCombatArenaMarkers(void)
 {
 	int handle;

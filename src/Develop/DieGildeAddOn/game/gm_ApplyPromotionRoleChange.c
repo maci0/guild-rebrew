@@ -5,7 +5,7 @@ void cm_AppendCommandSyncField(int a, int b, int c, int* d);
 
 /* ADDRESS: GOLD 0x00504840 */
 /* ADDRESS: GOLDTL 0x00507870 */
-/* ADDRESS: GOLDDE 0x004f2a10 */
+/* ADDRESS: GOLDDETL 0x004f2a10 */
 int gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
 {
 	int v;

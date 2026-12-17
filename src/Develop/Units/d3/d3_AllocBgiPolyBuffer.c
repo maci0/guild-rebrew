@@ -20,7 +20,7 @@ int vfs_ReadDwordTL(void* a, void* b);
 void* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLDTL 0x0044dfb0 */
-/* ADDRESS: GOLDDE 0x00443cc0 */
+/* ADDRESS: GOLDDETL 0x00443cc0 */
 void d3_AllocBgiPolyBuffer(void* a, char* s)
 {
 	int* n;

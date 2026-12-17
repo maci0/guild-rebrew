@@ -2,7 +2,7 @@
 /* Mark eligible scene objects for the edition's quadtree update. */
 
 /* ADDRESS: GOLDTL 0x00514f90 */
-/* ADDRESS: GOLDDE 0x004ffa00 */
+/* ADDRESS: GOLDDETL 0x004ffa00 */
 void d3_MarkSceneObjectForQuadtree(char* a)
 {
 	int t;

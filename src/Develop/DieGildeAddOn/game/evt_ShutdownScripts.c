@@ -18,7 +18,7 @@ extern void* evt_CommandLineArgs;
 extern void* evt_ConsoleBuffer;
 extern void* evt_ScriptErrorLog;
 
-/* ADDRESS: GOLDDE 0x00424220 */
+/* ADDRESS: GOLDDETL 0x00424220 */
 void evt_ShutdownScripts(void)
 {
 	int i;

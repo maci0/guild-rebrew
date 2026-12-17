@@ -31,7 +31,7 @@ unsigned short gm_RandomMod(unsigned short);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x005017a0 */
-/* ADDRESS: GOLDDE 0x004ecde0 */
+/* ADDRESS: GOLDDETL 0x004ecde0 */
 void gm_UpdateMarketStockSlots(int player)
 {
 	Slot rec;

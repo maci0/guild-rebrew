@@ -65,7 +65,7 @@ char* gm_FindKind47ByOwner(int);
 void gm_AddTime(void*, int, int, int);
 int gm_eval_SlotVoll(char*, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x54e0a0: addresses read from its body (D18) */
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x55fd80: mov at 0x560576, cmp at 0x560a6a */
@@ -77,7 +77,7 @@ int gm_eval_SlotVoll(char*, int, int);
 #define ADDR_868C30 0x868c30
 #endif
 /* ADDRESS: GOLDTL 0x00568060 */
-/* ADDRESS: GOLDDE 0x0054e0a0 */
+/* ADDRESS: GOLDDETL 0x0054e0a0 */
 void he_RunMarktSupervisor(char* action)
 {
 	float uf;

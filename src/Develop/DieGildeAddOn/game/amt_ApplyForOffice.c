@@ -23,7 +23,7 @@ typedef struct {
 /* SIZE 0x20 */
 
 /* ADDRESS: GOLDTL 0x004e7d40 */
-/* ADDRESS: GOLDDE 0x004d4350 */
+/* ADDRESS: GOLDDETL 0x004d4350 */
 int amt_ApplyForOffice(char* entityRecord, int officeKind)
 {
 	OFFICE_APPLICATION_INFO info;

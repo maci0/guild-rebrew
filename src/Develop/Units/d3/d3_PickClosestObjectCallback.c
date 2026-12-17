@@ -47,7 +47,7 @@ char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 }
 #else
 /* ADDRESS: GOLDTL 0x00443b00 */
-/* ADDRESS: GOLDDE 0x0043bf50 */
+/* ADDRESS: GOLDDETL 0x0043bf50 */
 char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 {
 	float view_center[4];

@@ -3,7 +3,7 @@ extern char d2_Controls[];
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
 
-/* ADDRESS: GOLDDE 0x005c5060 */
+/* ADDRESS: GOLDDETL 0x005c5060 */
 int d2_AddMenuOptionButton(int menu_option_index, int text_resource_id, int window_id)
 {
 	int control_index;

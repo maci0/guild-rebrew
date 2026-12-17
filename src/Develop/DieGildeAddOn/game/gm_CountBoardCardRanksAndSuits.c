@@ -13,7 +13,7 @@ typedef Card_1007ce0 Card;
 extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLDTL 0x004a7f90 */
-/* ADDRESS: GOLDDE 0x004962e0 */
+/* ADDRESS: GOLDDETL 0x004962e0 */
 void gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int* suit_n, int* suit)
 {
 	int suits[4] = {0};

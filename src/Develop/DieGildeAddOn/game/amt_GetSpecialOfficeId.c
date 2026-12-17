@@ -9,7 +9,7 @@
 #if defined(REBREW_GOLD)
 #define SPECIAL_OFFICE_HOLDER 0x6f0720
 #define SPECIAL_OFFICE_IDS 0x5edb78
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define SPECIAL_OFFICE_HOLDER 0x71bbf0
 #define SPECIAL_OFFICE_IDS 0x617d00
 #else
@@ -21,7 +21,7 @@
 
 /* ADDRESS: GOLD 0x004ad190 */
 /* ADDRESS: GOLDTL 0x004ad2b0 */
-/* ADDRESS: GOLDDE 0x0049b5f0 */
+/* ADDRESS: GOLDDETL 0x0049b5f0 */
 int amt_GetSpecialOfficeId(void)
 {
 	unsigned int h;

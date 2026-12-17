@@ -10,7 +10,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 /* ADDRESS: GOLDTL 0x00501d20 */
-/* ADDRESS: GOLDDE 0x004ed360 */
+/* ADDRESS: GOLDDETL 0x004ed360 */
 void gm_RefreshLocalMarketStock(int season)
 {
 	unsigned int ids[8];

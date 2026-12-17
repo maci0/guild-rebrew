@@ -16,7 +16,7 @@ extern char d2_NetLobbyLeaveBtnId[];
 void d2_SetForm(int, int);
 void d2_CreateButtonRow(int, int, char*, int, ...);
 
-/* ADDRESS: GOLDDE 0x00578dc0 */
+/* ADDRESS: GOLDDETL 0x00578dc0 */
 void d2_InitNetLobbyButtons(void)
 {
 	d2_SetForm(d2_NetLobbyForm, 4);

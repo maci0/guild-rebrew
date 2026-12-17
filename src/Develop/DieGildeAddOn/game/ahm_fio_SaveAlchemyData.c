@@ -7,7 +7,7 @@ extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 /* ADDRESS: GOLDTL 0x004edae0 */
-/* ADDRESS: GOLDDE 0x004d9f30 */
+/* ADDRESS: GOLDDETL 0x004d9f30 */
 int ahm_fio_SaveAlchemyData(void)
 {
 	void* f;

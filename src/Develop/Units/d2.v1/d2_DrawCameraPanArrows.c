@@ -127,7 +127,7 @@ void d2_DrawCameraPanArrows(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x004d03e0 */
-/* ADDRESS: GOLDDE 0x004bd6d0 */
+/* ADDRESS: GOLDDETL 0x004bd6d0 */
 void d2_DrawCameraPanArrows(void)
 {
 	int res;

@@ -26,7 +26,7 @@ char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0052f710 */
+/* ADDRESS: GOLDDETL 0x0052f710 */
 void he_ClearActivePlayerActions(void)
 {
 	struct msg m;

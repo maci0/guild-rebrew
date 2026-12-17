@@ -69,7 +69,7 @@ int d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b0540 */
+/* ADDRESS: GOLDDETL 0x005b0540 */
 void d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 {
 	int btn2;

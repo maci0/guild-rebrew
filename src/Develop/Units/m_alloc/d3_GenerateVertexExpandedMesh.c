@@ -34,7 +34,7 @@ typedef struct {
 extern char str_d3io_StockObjectVertexRepeat[29];
 extern char str_d3io_StockObjectUV[19];
 /* ADDRESS: GOLDTL 0x0044a9f0 */
-/* ADDRESS: GOLDDE 0x00440fd0 */
+/* ADDRESS: GOLDDETL 0x00440fd0 */
 void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* mesh)
 {
 	int* counts;

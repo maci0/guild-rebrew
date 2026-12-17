@@ -15,7 +15,7 @@ int gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_FindRecordById(int);
 void d2_EnterBuildingObjekt(int, int, char*);
 
-/* ADDRESS: GOLDDE 0x005779b0 */
+/* ADDRESS: GOLDDETL 0x005779b0 */
 void d2_FocusBookmarkSlot(void)
 {
 	int i;

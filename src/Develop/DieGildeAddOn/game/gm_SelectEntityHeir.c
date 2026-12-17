@@ -11,7 +11,7 @@ void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLD 0x00493e90 */
 /* ADDRESS: GOLDTL 0x004934c0 */
-/* ADDRESS: GOLDDE 0x00482310 */
+/* ADDRESS: GOLDDETL 0x00482310 */
 char* gm_SelectEntityHeir(char* e)
 {
 	char* pick;

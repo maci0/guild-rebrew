@@ -71,7 +71,7 @@ typedef struct {
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x004432d0 */
-/* ADDRESS: GOLDDE 0x0043b720 */
+/* ADDRESS: GOLDDETL 0x0043b720 */
 char d3_SelectSceneContext(int contextIndex, char a1)
 {
 	if (contextIndex >= 0x40) {

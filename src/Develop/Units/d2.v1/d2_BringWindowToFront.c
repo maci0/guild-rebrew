@@ -69,7 +69,7 @@ void d2_BringWindowToFront(int win)
 }
 #else
 /* ADDRESS: GOLDTL 0x0046f540 */
-/* ADDRESS: GOLDDE 0x00462aa0 */
+/* ADDRESS: GOLDDETL 0x00462aa0 */
 void d2_BringWindowToFront(int win)
 {
 	D2_WIN* w;

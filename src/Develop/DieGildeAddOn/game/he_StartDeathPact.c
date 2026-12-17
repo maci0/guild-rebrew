@@ -9,7 +9,7 @@ void gm_AddTime(void*, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x00578e10 */
-/* ADDRESS: GOLDDE 0x0055ece0 */
+/* ADDRESS: GOLDDETL 0x0055ece0 */
 void he_StartDeathPact(char* action)
 {
 	int flag;

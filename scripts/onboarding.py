@@ -28,7 +28,7 @@ EDITIONS = {
         "0x10001000",
         "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
     ),
-    "goldde": (
+    "golddetl": (
         "GildeGold_TL.exe",
         "0x00419250",
         "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",

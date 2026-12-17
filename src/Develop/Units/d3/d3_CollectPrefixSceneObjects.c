@@ -11,7 +11,7 @@ char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
-/* ADDRESS: GOLDDE 0x0057d800 */
+/* ADDRESS: GOLDDETL 0x0057d800 */
 char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 {
 	float pa[4];

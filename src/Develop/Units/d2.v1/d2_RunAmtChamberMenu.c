@@ -28,7 +28,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005cde50 */
-/* ADDRESS: GOLDDE 0x005af8e0 */
+/* ADDRESS: GOLDDETL 0x005af8e0 */
 void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 {
 	int btn[14];

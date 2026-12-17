@@ -47,7 +47,7 @@ extern char str_d3_AddObjectDrawData[];
 
 void* m_alloc(int, void*);
 
-/* ADDRESS: GOLDDE 0x00432eb0 */
+/* ADDRESS: GOLDDETL 0x00432eb0 */
 void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 {
 	int i;

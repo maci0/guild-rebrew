@@ -48,7 +48,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 unsigned short gm_RandomMod(int);
 int cm_RequestSpawnBuildingCharacter(int, int, int);
 
-/* ADDRESS: GOLDDE 0x0053fac0 */
+/* ADDRESS: GOLDDETL 0x0053fac0 */
 int he_TryDispatchNpcAction(char* s, int n, int m)
 {
 	int tgt;

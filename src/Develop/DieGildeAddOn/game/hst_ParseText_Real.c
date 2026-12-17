@@ -9,7 +9,7 @@ void io_FormatTextBuffer(int, int, ...);
 
 /* ADDRESS: GOLDTL 0x004b2e20 */
 /* ADDRESS: GOLD 0x004b2ce0 */
-/* ADDRESS: GOLDDE 0x004a1140 */
+/* ADDRESS: GOLDDETL 0x004a1140 */
 void hst_ParseText_Real(int out, int src)
 {
 	char buf[0x17d0];

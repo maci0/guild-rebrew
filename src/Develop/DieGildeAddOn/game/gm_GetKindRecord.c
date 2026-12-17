@@ -1,6 +1,6 @@
 #include "client_game_tables.h"
 
-/* ADDRESS: GOLDDE 0x004f33a0 */
+/* ADDRESS: GOLDDETL 0x004f33a0 */
 int gm_GetKindRecord(int idx, SeasonKindRecord* out)
 {
 	if (idx >= 10) {

@@ -35,7 +35,7 @@ int d2_ShowTxt(int, int, char*, int);
 int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x00593360 */
-/* ADDRESS: GOLDDE 0x00579010 */
+/* ADDRESS: GOLDDETL 0x00579010 */
 void d2_DrawNetLobbyPlayerInfo(void)
 {
 	char buf[0x100];

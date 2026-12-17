@@ -12,7 +12,7 @@ extern int d3_RenderVertexBufferCapacity;
 extern int d3_RenderVertexBufferCursor;
 
 /* ADDRESS: GOLDTL 0x00452360 */
-/* ADDRESS: GOLDDE 0x00447c10 */
+/* ADDRESS: GOLDDETL 0x00447c10 */
 void d3_AllocRenderVertexBuffer(void)
 {
 	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(

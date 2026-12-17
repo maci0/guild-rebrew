@@ -21,7 +21,7 @@ void cm_RequestTransferCurrencyNoKill(
  * 0x004bb210..0x004bb312 (259 bytes); rows 0x004bb210 (47) and 0x004bb23f (212)
  * are one function split at the head's branch target. */
 /* ADDRESS: GOLDTL 0x004bb210 */
-/* ADDRESS: GOLDDE 0x004a9280 */
+/* ADDRESS: GOLDDETL 0x004a9280 */
 int gm_HandleMsg39DebitWealth(int* request)
 {
 	int v;

@@ -15,7 +15,7 @@ typedef struct tag_GS_STRAFTAT_REC_HIGH {
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e1440 */
+/* ADDRESS: GOLDDETL 0x004e1440 */
 int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 {
 	char* buildingName;

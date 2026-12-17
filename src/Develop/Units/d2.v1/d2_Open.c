@@ -117,7 +117,7 @@ char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 #endif
 
 /* ADDRESS: GOLDTL 0x004700a0 */
-/* ADDRESS: GOLDDE 0x004635e0 */
+/* ADDRESS: GOLDDETL 0x004635e0 */
 int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectName, char* resourceSubpath)
 {
 #if defined(REBREW_GOLD)

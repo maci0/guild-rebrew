@@ -41,7 +41,7 @@ extern char gm_EntityIdField[];
 extern char str_fmt_s[];
 #define ADDR_679060 ((int) str_fmt_s)
 /* ADDRESS: GOLDTL 0x0059e740 */
-/* ADDRESS: GOLDDE 0x005835c0 */
+/* ADDRESS: GOLDDETL 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 {
 	int _t848;

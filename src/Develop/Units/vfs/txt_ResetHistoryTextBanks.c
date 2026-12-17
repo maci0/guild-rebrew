@@ -20,7 +20,7 @@ extern char str_historie_prefix[];
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004b2070 */
-/* ADDRESS: GOLDDE 0x004a0390 */
+/* ADDRESS: GOLDDETL 0x004a0390 */
 void txt_ResetHistoryTextBanks(void)
 {
 	int j;

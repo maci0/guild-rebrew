@@ -4,7 +4,7 @@ int d3_CreateSceneModelObject(int, char*, char*, int);
 void d3_UpdateObjectLighting(int);
 #endif
 
-/* ADDRESS: GOLDDE 0x0040d660 */
+/* ADDRESS: GOLDDETL 0x0040d660 */
 int CreateObjectAtDummy(int* a1, char** dummy)
 {
 	char transformedPosition[0x10];

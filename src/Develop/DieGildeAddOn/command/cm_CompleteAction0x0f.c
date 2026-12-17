@@ -8,7 +8,7 @@ char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLD 0x005ae9c0 */
 /* ADDRESS: GOLDTL 0x005b9fb0 */
-/* ADDRESS: GOLDDE 0x0059c7b0 */
+/* ADDRESS: GOLDDETL 0x0059c7b0 */
 void cm_CompleteAction0x0f(char* e)
 {
 	char* p;

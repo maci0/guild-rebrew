@@ -9,7 +9,7 @@ extern char d3_ResolvedAssetPath[];
 
 int vfs_ResolvePath(char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x004401a0 */
+/* ADDRESS: GOLDDETL 0x004401a0 */
 void d3_AppendVfsAssetPath(char* a, char* b)
 {
 	char buf[0x100];

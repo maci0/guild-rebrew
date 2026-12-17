@@ -1,5 +1,5 @@
 #include <string.h>
-/* ADDRESS: GOLDDE 0x005437f0 */
+/* ADDRESS: GOLDDETL 0x005437f0 */
 char he_CollectTransporterDummies(char* name, int* list)
 {
 	if (strstr(name, "dummy_TRANSPORTER")) {

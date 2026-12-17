@@ -8,7 +8,7 @@ typedef struct CM_ELECTION_TRADE_BODY {
 
 /* ADDRESS: GOLD 0x004c5d40 */
 /* ADDRESS: GOLDTL 0x004c68c0 */
-/* ADDRESS: GOLDDE 0x004b40c0 */
+/* ADDRESS: GOLDDETL 0x004b40c0 */
 void cm_RequestElectionOrTrade(CM_ELECTION_TRADE_BODY* body)
 {
 	char buf[0x9c];

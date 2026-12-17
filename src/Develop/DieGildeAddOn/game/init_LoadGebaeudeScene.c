@@ -40,7 +40,7 @@ typedef struct {
 	char pad1[0x24c];
 } GebProt_5110d0;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fbda0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fbda0: addresses read from its body (D18) */
 #define ADDR_1043695 0xfe8595
 #define ADDR_538060 0x51f960
 #define ADDR_526BF0 0x50fea0
@@ -58,7 +58,7 @@ typedef struct {
 #define ADDR_14D0C20 0x14d0c20
 #endif
 /* ADDRESS: GOLDTL 0x005110d0 */
-/* ADDRESS: GOLDDE 0x004fbda0 */
+/* ADDRESS: GOLDDETL 0x004fbda0 */
 void init_LoadGebaeudeScene(int prototypeIndex)
 {
 	char name[260];

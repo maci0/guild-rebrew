@@ -40,7 +40,7 @@ extern char ch_WalkPathState[];
 #define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
 
 /* ADDRESS: GOLDTL 0x00510c90 */
-/* ADDRESS: GOLDDE 0x004fb960 */
+/* ADDRESS: GOLDDETL 0x004fb960 */
 void init_LoadObjektScene(int objectTypeIndex)
 {
 	char path[0x100];

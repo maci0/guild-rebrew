@@ -12,7 +12,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005dd2f0 */
-/* ADDRESS: GOLDDE 0x005be890 */
+/* ADDRESS: GOLDDETL 0x005be890 */
 /* ADDRESS: GOLD 0x005d0dc0 */
 unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 {

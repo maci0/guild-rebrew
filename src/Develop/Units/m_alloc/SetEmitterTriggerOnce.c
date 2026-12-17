@@ -11,7 +11,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x00410710 */
-/* ADDRESS: GOLDDE 0x0040f510 */
+/* ADDRESS: GOLDDETL 0x0040f510 */
 int SetEmitterTriggerOnce(char** objectRef, unsigned char* triggerOnce)
 {
 	char* emitter;

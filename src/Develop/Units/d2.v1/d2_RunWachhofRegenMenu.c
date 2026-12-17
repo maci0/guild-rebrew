@@ -15,7 +15,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_RunWorkerTrainingDialog(int);
 
-/* ADDRESS: GOLDDE 0x00594a10 */
+/* ADDRESS: GOLDDETL 0x00594a10 */
 void d2_RunWachhofRegenMenu(int building)
 {
 	int x;

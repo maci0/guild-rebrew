@@ -14,7 +14,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005857e0 */
+/* ADDRESS: GOLDDETL 0x005857e0 */
 void d2_ShowWirtshausRules(void)
 {
 	int h;

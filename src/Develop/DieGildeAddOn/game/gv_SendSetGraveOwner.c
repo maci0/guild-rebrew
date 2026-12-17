@@ -14,7 +14,7 @@ typedef struct {
 
 int gv_EnqueueSlotCommand(GV_SLOT_CMD_MSG* m);
 
-/* ADDRESS: GOLDDE 0x004dead0 */
+/* ADDRESS: GOLDDETL 0x004dead0 */
 int gv_SendSetGraveOwner(int* a, char* b, int c, int d)
 {
 	GV_SLOT_CMD_MSG m;

@@ -25,7 +25,7 @@ void d2_ShowCenteredText(int, int, int, int, int);
 void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
-/* ADDRESS: GOLDDE 0x005ae320 */
+/* ADDRESS: GOLDDETL 0x005ae320 */
 int d2_LayoutDuelOrPruegelCandidates(int dialogId, int formId, int altFormId, unsigned int n, Item* items)
 {
 	int y;

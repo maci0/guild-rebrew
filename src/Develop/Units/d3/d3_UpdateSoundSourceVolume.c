@@ -12,7 +12,7 @@ void sb_StopVoice(char*, int);
 char* sb_PrepareVoice(int, char*);
 void d3snd_PlaySource(char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00416e10 */
+/* ADDRESS: GOLDDETL 0x00416e10 */
 void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
 {
 	float position[4];

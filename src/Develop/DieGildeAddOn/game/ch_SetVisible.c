@@ -42,7 +42,7 @@ void ch_SetVisible(char* character, int visible)
 }
 #else
 /* ADDRESS: GOLDTL 0x00402a00 */
-/* ADDRESS: GOLDDE 0x004022c0 */
+/* ADDRESS: GOLDDETL 0x004022c0 */
 void ch_SetVisible(char* e, int on)
 {
 	if (e != 0 && *(void**) (e + 0x34) != 0) {

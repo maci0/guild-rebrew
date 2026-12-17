@@ -21,7 +21,7 @@ void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMa
 
 /* ADDRESS: GOLD 0x0048f980 */
 /* ADDRESS: GOLDTL 0x0048ef30 */
-/* ADDRESS: GOLDDE 0x0047de00 */
+/* ADDRESS: GOLDDETL 0x0047de00 */
 int ai_RunAlchemistryItems(char* e, char* p, char* q)
 {
 	float* d;

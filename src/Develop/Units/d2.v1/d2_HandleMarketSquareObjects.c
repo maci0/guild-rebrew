@@ -18,7 +18,7 @@ extern int g_14a7860;
 
 char* RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00588840 */
+/* ADDRESS: GOLDDETL 0x00588840 */
 void d2_HandleMarketSquareObjects(int arg)
 {
 	char* c;

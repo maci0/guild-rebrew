@@ -43,7 +43,7 @@ void d3_InitGateNodeFlags(void);
 
 /* ADDRESS: GOLD 0x00513080 */
 /* ADDRESS: GOLDTL 0x005167c0 */
-/* ADDRESS: GOLDDE 0x00501230 */
+/* ADDRESS: GOLDDETL 0x00501230 */
 void d3_UpdateBuildingView(unsigned char* building, int queryId)
 {
 	int mode;

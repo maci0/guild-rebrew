@@ -6,7 +6,7 @@ int ai_SelectRankedCandidates(char* e, int n, int* lim, float minimum_score, flo
 
 /* ADDRESS: GOLD 0x004a95d0 */
 /* ADDRESS: GOLDTL 0x004a96f0 */
-/* ADDRESS: GOLDDE 0x00497a30 */
+/* ADDRESS: GOLDDETL 0x00497a30 */
 int ai_CheckAction031Predicate(int unused1, char* e, int unused3, int unused4, char* out)
 {
 	int lim;

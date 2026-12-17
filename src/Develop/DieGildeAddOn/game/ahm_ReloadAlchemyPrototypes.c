@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 
-/* ADDRESS: GOLDDE 0x004d9650 */
+/* ADDRESS: GOLDDETL 0x004d9650 */
 int ahm_ReloadAlchemyPrototypes(int loadFromIni)
 {
 	if (loadFromIni != 0) {

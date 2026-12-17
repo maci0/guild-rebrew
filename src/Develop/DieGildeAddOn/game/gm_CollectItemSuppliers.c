@@ -9,7 +9,7 @@ int gm_GetStorageSlotCapacity(int, int);
 int gm_GetMsgField(int, int);
 float gm_GetSeasonPrice(int id, unsigned char a);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eedf0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4eedf0: addresses read from its body (D18) */
 #define ITEM_SUPPLIER_COUNT_VA 0x8100fc
 #elif defined(REBREW_GOLD)
 #define ITEM_SUPPLIER_COUNT_VA 0x7e3f3c
@@ -34,7 +34,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 #define SECOND_SUPPLY_CANDIDATE_VA 0x868c58
 #endif
 /* ADDRESS: GOLDTL 0x00503a70 */
-/* ADDRESS: GOLDDE 0x004eedf0 */
+/* ADDRESS: GOLDDETL 0x004eedf0 */
 int gm_CollectItemSuppliers(int itemId)
 {
 	char* p;

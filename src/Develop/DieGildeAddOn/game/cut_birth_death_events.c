@@ -45,7 +45,7 @@ float gm_GetEntityHealth(char*);
 
 /* ADDRESS: GOLD 0x004e0e90 */
 /* ADDRESS: GOLDTL 0x004e27b0 */
-/* ADDRESS: GOLDDE 0x004cf1c0 */
+/* ADDRESS: GOLDDETL 0x004cf1c0 */
 int gm_NotifyGeburt(char* event)
 {
 	char buf[0x200];
@@ -72,7 +72,7 @@ int gm_NotifyGeburt(char* event)
 }
 
 /* ADDRESS: GOLDTL 0x004e2890 */
-/* ADDRESS: GOLDDE 0x004cf2a0 */
+/* ADDRESS: GOLDDETL 0x004cf2a0 */
 void cut_PlayBirthCutscene(char* event)
 {
 	char buf[0x10];
@@ -167,7 +167,7 @@ void cut_PlayBirthCutscene(char* event)
 
 /* ADDRESS: GOLD 0x004e1220 */
 /* ADDRESS: GOLDTL 0x004e2b40 */
-/* ADDRESS: GOLDDE 0x004cf550 */
+/* ADDRESS: GOLDDETL 0x004cf550 */
 int cut_CheckDeathCutscene(char* event)
 {
 	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {

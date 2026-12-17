@@ -46,7 +46,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #else
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define MODEL_SELECTION_NAME ((char*) 0x78a7b5)
 #else
 #define MODEL_SELECTION_NAME ((char*) 0x7e2435)
@@ -58,7 +58,7 @@ int d2_ChooseCharacterModel(void);
 #define MODEL_SELECTION_CALLBACK ((int) d2_ChooseCharacterModel)
 
 /* ADDRESS: GOLDTL 0x0053b6b0 */
-/* ADDRESS: GOLDDE 0x00522eb0 */
+/* ADDRESS: GOLDDETL 0x00522eb0 */
 unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	float pos[4];

@@ -45,7 +45,7 @@ typedef struct {
 void* d3_GetObjectMesh(char* o, float* r);
 void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
 #define D3_DEVICE8_VA 0x65f100
 #define ADDR_6B8054 0x661374
@@ -55,7 +55,7 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 #define ADDR_6B8054 0x6b8054
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
-/* ADDRESS: GOLDDE 0x00431830 */
+/* ADDRESS: GOLDDETL 0x00431830 */
 unsigned char d3_RenderRootSceneObjects(int scene_object)
 {
 	Obj4385e0* render_object;

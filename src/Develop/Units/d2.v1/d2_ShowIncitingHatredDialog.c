@@ -47,7 +47,7 @@ void d2_ShowModalMessageBox(char* text, int a);
 int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
-/* ADDRESS: GOLDDE 0x005b9140 */
+/* ADDRESS: GOLDDETL 0x005b9140 */
 int d2_ShowIncitingHatredDialog(char* actor, char* request)
 {
 	Query req;

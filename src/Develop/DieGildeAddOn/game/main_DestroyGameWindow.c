@@ -10,7 +10,7 @@ void main_DestroyGameWindow(void)
 }
 #else
 extern char main_AppInstance[];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DESTROY_WINDOW_SLOT 0x615264
 #define UNREGISTER_CLASS_SLOT 0x615224
 #define GAME_WINDOW 0x71da60
@@ -23,7 +23,7 @@ extern char main_AppInstance[];
 #endif
 
 /* ADDRESS: GOLDTL 0x00538140 */
-/* ADDRESS: GOLDDE 0x0051fa10 */
+/* ADDRESS: GOLDDETL 0x0051fa10 */
 void main_DestroyGameWindow(void)
 {
 	((int(__stdcall*)(int)) * (void**) DESTROY_WINDOW_SLOT)(*(int*) GAME_WINDOW);

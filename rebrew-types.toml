@@ -522,7 +522,7 @@ saved_effects = 80
 other_effects = 112
 flags = 144
 
-[types."am.method".GOLDDE]
+[types."am.method".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
 symbol = "AM_METHOD"
 size = 148
@@ -535,7 +535,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."am.method".GOLDDE.offsets]
+[types."am.method".GOLDDETL.offsets]
 type = 0
 name = 1
 score = 36
@@ -829,7 +829,7 @@ symbol = "CH_ACTION"
 size = 404
 native_size = 404
 extent = "stride"
-evidence = "Inferred shared action record; client native free-slot helpers stride 0x194 and allocation is 2000 times that extent. Existing action routines and TL 0x406a10 use these member offsets. Names and semantics remain inferred; independent occupancy view has the same stride. See .scratch/queue-type/native-fields.json. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. GoldDE 0x40536e stores 1 to the cancellation byte. Gold 0x409825 and GoldTL 0x40a655 read the byte during walk updates."
+evidence = "Inferred shared action record; client native free-slot helpers stride 0x194 and allocation is 2000 times that extent. Existing action routines and TL 0x406a10 use these member offsets. Names and semantics remain inferred; independent occupancy view has the same stride. See .scratch/queue-type/native-fields.json. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. GoldDETL 0x40536e stores 1 to the cancellation byte. Gold 0x409825 and GoldTL 0x40a655 read the byte during walk updates."
 cflags = "/O2 /Gd"
 source_hash = "f917aec369a19df85a16881dfd8ee3d960237cd16b9c1ead38a143a2a5db6c9c"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -862,7 +862,7 @@ symbol = "CH_ACTION"
 size = 404
 native_size = 404
 extent = "stride"
-evidence = "Inferred shared action record; client native free-slot helpers stride 0x194 and allocation is 2000 times that extent. Existing action routines and TL 0x406a10 use these member offsets. Names and semantics remain inferred; independent occupancy view has the same stride. See .scratch/queue-type/native-fields.json. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. GoldDE 0x40536e stores 1 to the cancellation byte. Gold 0x409825 and GoldTL 0x40a655 read the byte during walk updates."
+evidence = "Inferred shared action record; client native free-slot helpers stride 0x194 and allocation is 2000 times that extent. Existing action routines and TL 0x406a10 use these member offsets. Names and semantics remain inferred; independent occupancy view has the same stride. See .scratch/queue-type/native-fields.json. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. GoldDETL 0x40536e stores 1 to the cancellation byte. Gold 0x409825 and GoldTL 0x40a655 read the byte during walk updates."
 cflags = "/O2 /Gd"
 source_hash = "f917aec369a19df85a16881dfd8ee3d960237cd16b9c1ead38a143a2a5db6c9c"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -1095,7 +1095,7 @@ symbol = "Offer"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDETL 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "a166b7308dbae32b9de371bff8b5d866a3bf78491e50828116205ea8c96ec102"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -1118,7 +1118,7 @@ symbol = "Offer"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDETL 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "a166b7308dbae32b9de371bff8b5d866a3bf78491e50828116205ea8c96ec102"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -1135,20 +1135,20 @@ run = 20
 textId = 24
 level = 26
 
-[types."client.special_object_offer".GOLDDE]
+[types."client.special_object_offer".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/offer.h"
 symbol = "Offer"
 size = 28
 native_size = 28
 extent = "stride"
-evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDETL 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "a166b7308dbae32b9de371bff8b5d866a3bf78491e50828116205ea8c96ec102"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."client.special_object_offer".GOLDDE.offsets]
+[types."client.special_object_offer".GOLDDETL.offsets]
 id = 0
 reuseDelay = 4
 crimeKind = 8
@@ -1172,7 +1172,7 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.entity_defect_word.GOLDTL.offsets]
 
-[types.entity_defect_word.GOLDDE]
+[types.entity_defect_word.GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
 symbol = "ENTITY_DEFECT_WORD"
 size = 4
@@ -1185,14 +1185,14 @@ headers_hash = "9a58f2ba6c6dd1a56ecb26d4ba1b5106f9b780b5f6b685d6998ec00ec080976d
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types.entity_defect_word.GOLDDE.offsets]
+[types.entity_defect_word.GOLDDETL.offsets]
 [types."d3.flight_keyframe".GOLD]
 file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 symbol = "D3_FLIGHT_KEYFRAME"
 size = 88
 native_size = 88
 extent = "stride"
-evidence = "Gold413a46/413a8a advance frame rotation pointer by0x58,413a59 addresses position4 and413a79 writes prior duration0. Gold413960 allocates/zeros64 frames1600B; unobserved tail20..57 is a byte view. Definition, native extent and offsets unchanged; rebound after merging GOLDTL/GOLDDE twin into same TU under REBREW_GOLD guard."
+evidence = "Gold413a46/413a8a advance frame rotation pointer by0x58,413a59 addresses position4 and413a79 writes prior duration0. Gold413960 allocates/zeros64 frames1600B; unobserved tail20..57 is a byte view. Definition, native extent and offsets unchanged; rebound after merging GOLDTL/GOLDDETL twin into same TU under REBREW_GOLD guard."
 cflags = "/O2 /Gd"
 source_hash = "35d569448369881fe20a6cdf9b6456633f0ca6956178e28b2bf038ac296723b0"
 headers_hash = "05088bb593659c4d654c422e6a3277f5aef33d01a5cbcb43de81ec5bada8732b"
@@ -1255,7 +1255,7 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 id = 0
 b = 4
 
-[types."d2.radio_slot".GOLDDE]
+[types."d2.radio_slot".GOLDDETL]
 file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
 symbol = "D2_RADIO_SLOT"
 size = 8
@@ -1268,7 +1268,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."d2.radio_slot".GOLDDE.offsets]
+[types."d2.radio_slot".GOLDDETL.offsets]
 id = 0
 b = 4
 [types."d3snd.source".GOLDTL]
@@ -1311,7 +1311,7 @@ idleCounter = 60
 playbackControl = 68
 keepVoice = 80
 
-[types."d3snd.source".GOLDDE]
+[types."d3snd.source".GOLDDETL]
 file = "src/Develop/Units/Msx/client_sound.h"
 symbol = "SOUND_SOURCE"
 size = 84
@@ -1324,7 +1324,7 @@ headers_hash = "70883649ac531f1c949a36df1674a9154c3cd34a0d3bd052b93068d0bd68ec4d
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."d3snd.source".GOLDDE.offsets]
+[types."d3snd.source".GOLDDETL.offsets]
 voice = 52
 objekt = 56
 idleCounter = 60
@@ -1366,7 +1366,7 @@ name = 0
 lo = 64
 hi = 80
 
-[types."aux.bk_box".GOLDDE]
+[types."aux.bk_box".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
 symbol = "BK_BOX"
 size = 96
@@ -1379,7 +1379,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."aux.bk_box".GOLDDE.offsets]
+[types."aux.bk_box".GOLDDETL.offsets]
 name = 0
 lo = 64
 hi = 80
@@ -1419,7 +1419,7 @@ type = 0
 object = 4
 param = 16
 
-[types."am.method-result".GOLDDE]
+[types."am.method-result".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/client_method_result.h"
 symbol = "AM_METHOD_RESULT"
 size = 24
@@ -1432,7 +1432,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."am.method-result".GOLDDE.offsets]
+[types."am.method-result".GOLDDETL.offsets]
 type = 0
 object = 4
 param = 16
@@ -1489,7 +1489,7 @@ check = 32
 initial_count = 16
 severity = 12
 
-[types."gm.law-entry".GOLDDE]
+[types."gm.law-entry".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/game_law_record.h"
 symbol = "GM_LAW_ENTRY"
 size = 36
@@ -1502,7 +1502,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."gm.law-entry".GOLDDE.offsets]
+[types."gm.law-entry".GOLDDETL.offsets]
 id = 0
 category = 1
 minimum = 4
@@ -1551,7 +1551,7 @@ used = 0
 value = 8
 amount = 32
 
-[types."gm.tax-slots".GOLDDE]
+[types."gm.tax-slots".GOLDDETL]
 file = "src/Develop/DieGildeAddOn/game/tax_slots.h"
 symbol = "GM_TAX_SLOTS"
 size = 56
@@ -1564,7 +1564,7 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."gm.tax-slots".GOLDDE.offsets]
+[types."gm.tax-slots".GOLDDETL.offsets]
 used = 0
 value = 8
 amount = 32
@@ -1623,7 +1623,7 @@ vol = 36
 pan = 40
 callback = 44
 
-[types."audio.sound_voice".GOLDDE]
+[types."audio.sound_voice".GOLDDETL]
 file = "src/Develop/client_types.h"
 symbol = "SOUND_VOICE"
 size = 48
@@ -1636,7 +1636,7 @@ headers_hash = "be99a16e81a4ac6bf9915f5967e393b2fa17a4add07ca8cdb3c4a26848cef520
 context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
-[types."audio.sound_voice".GOLDDE.offsets]
+[types."audio.sound_voice".GOLDDETL.offsets]
 sample_handle = 0
 sample = 4
 last_start_tick = 8

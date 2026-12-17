@@ -11,7 +11,7 @@ void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x005ab080 */
+/* ADDRESS: GOLDDETL 0x005ab080 */
 void d2_DrawLawCandidateStatus(int* o)
 {
 	GM_LAW_ENTRY info;

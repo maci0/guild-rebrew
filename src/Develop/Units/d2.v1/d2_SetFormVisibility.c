@@ -58,7 +58,7 @@ void d2_SetFormVisibility(int index, int value)
 }
 #else
 /* ADDRESS: GOLDTL 0x00471af0 */
-/* ADDRESS: GOLDDE 0x00464ff0 */
+/* ADDRESS: GOLDDETL 0x00464ff0 */
 void d2_SetFormVisibility(int formId, int visible)
 {
 	Obj* form;

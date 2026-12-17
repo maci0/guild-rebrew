@@ -32,7 +32,7 @@ void d2_StartScreenFade(
 );
 
 /* ADDRESS: GOLDTL 0x004e4730 */
-/* ADDRESS: GOLDDE 0x004d10d0 */
+/* ADDRESS: GOLDDETL 0x004d10d0 */
 void cut_StartSceneCutscene(char* sceneName)
 {
 	char buf[0x80];

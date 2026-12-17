@@ -2,8 +2,8 @@
 
 usage: uv run --frozen python scripts/de_replay_map.py <old-ref> rows.json names.json
 
-For every GOLDDE/SERVERDE row of <old-ref>, its English twin there (same file and name; GOLDTL for
-GOLDDE, SERVER for SERVERDE) gives an English address. The current English row at that address
+For every GOLDDETL/SERVERDE row of <old-ref>, its English twin there (same file and name; GOLDTL for
+GOLDDETL, SERVER for SERVERDE) gives an English address. The current English row at that address
 names the definition now (file, name, object symbol), which survives upstream moves, merges and
 renames. Rows without such a twin fall back to the same object symbol, then the same path; LIBRARY
 rows keep their vendored file. rows.json feeds scripts/de_replay_rows.py. names.json maps every
@@ -66,9 +66,9 @@ for (m, va), v in olds.items():
 rows: list[dict[str, object]] = []
 how: collections.Counter[tuple[str, str]] = collections.Counter()
 for (m, va), v in olds.items():
-    if m not in ("GOLDDE", "SERVERDE") or not v.get("file"):
+    if m not in ("GOLDDETL", "SERVERDE") or not v.get("file"):
         continue
-    en = "GOLDTL" if m == "GOLDDE" else "SERVER"
+    en = "GOLDTL" if m == "GOLDDETL" else "SERVER"
     new = None
     if v.get("kind") == "LIBRARY" and Path(v["file"]).exists():
         new, h = (v["file"], v.get("name"), v.get("symbol")), "library"

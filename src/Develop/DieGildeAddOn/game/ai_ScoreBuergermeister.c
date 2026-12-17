@@ -8,7 +8,7 @@ extern double dbl_0_4_f32;
 float gm_GetCityStatsSummary(char* p);
 
 /* ADDRESS: GOLDTL 0x0049d220 */
-/* ADDRESS: GOLDDE 0x0048bc60 */
+/* ADDRESS: GOLDDETL 0x0048bc60 */
 int ai_ScoreBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,

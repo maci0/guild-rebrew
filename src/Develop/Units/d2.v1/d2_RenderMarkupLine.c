@@ -108,7 +108,7 @@ int d2_DrawSpriteFromSet(int, int, int, char*, int);
 int d2_DrawHighlightSprite(int, int, int, char*, int);
 int d2_DrawBankSpriteColored(int, int, int, char*, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45ec70: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45ec70: addresses read from its body (D18) */
 #define ADDR_1011AE8 0xfb6f68
 #else
 #define ADDR_1011AE8 0x1011ae8
@@ -138,7 +138,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define MARKUP_DRAW_HIGHLIGHT d2_DrawHighlightSprite
 #endif
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x45ec70: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45ec70: paired native operands (D18) */
 #define ADDR_67D3B4 0x627bbc
 #define ADDR_772608 0x71b928
 #else
@@ -146,7 +146,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define ADDR_772608 0x772608
 #endif
 /* ADDRESS: GOLDTL 0x0046b5f0 */
-/* ADDRESS: GOLDDE 0x0045ec70 */
+/* ADDRESS: GOLDDETL 0x0045ec70 */
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
 {
 	D2_MARKUP_WINDOW* w;

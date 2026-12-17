@@ -85,10 +85,10 @@ __inline static void copy0(char* d, char* s, int n)
 }
 
 /* ADDRESS: GOLDTL 0x004b3010 */
-/* ADDRESS: GOLDDE 0x004a1330 */
+/* ADDRESS: GOLDDETL 0x004a1330 */
 int hst_ParseDate(int key, int flags, int* out, char* text)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define gm_CityDisplayNames ((char*) 0x810120)
@@ -269,13 +269,13 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #undef HST_DATE_FORMAT_DAY
 #undef HST_DATE_CACHE_ADDRESS
 #undef c
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef hst_CommandlineErrorFlag
 #undef hst_HistoryTextBase
 #undef gm_ActiveTownIndex
 #undef gm_CityDisplayNames
 #endif
 }
-#if !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLDDETL)
 unsigned char _dpad_868080[5120];
 #endif

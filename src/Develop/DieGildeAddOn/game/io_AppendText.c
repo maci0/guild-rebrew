@@ -38,7 +38,7 @@ long atoi(char*);
 	 : (tl) == 0x10161d0 ? 0xf8f3a0                                                                                    \
 	 : (tl) == 0x14a5320 ? 0x143a1c0                                                                                   \
 						 : (tl))
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define IO_APPEND_ADDRESS(tl, de) (de)
 #else
 #define IO_APPEND_ADDRESS(tl, de) (tl)

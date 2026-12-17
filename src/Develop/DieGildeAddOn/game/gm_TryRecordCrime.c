@@ -24,7 +24,7 @@ typedef struct {
 } CRIME_REPORT_MSG;
 #pragma pack()
 /* ADDRESS: GOLDTL 0x004f4f60 */
-/* ADDRESS: GOLDDE 0x004e1000 */
+/* ADDRESS: GOLDDETL 0x004e1000 */
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
 	GM_LAW_ENTRY rec;

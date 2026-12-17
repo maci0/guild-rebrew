@@ -3,7 +3,7 @@ void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004a1360 */
 /* ADDRESS: GOLDTL 0x004a0da0 */
-/* ADDRESS: GOLDDE 0x0048f7d0 */
+/* ADDRESS: GOLDDETL 0x0048f7d0 */
 int ai_RunBerufsausbildung(char* actor, char* selected_entity_request, char* training_parameters)
 {
 	char msg[0xf8];

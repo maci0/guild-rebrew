@@ -7,7 +7,7 @@ int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
 void d3_LoadTextureSurfaceTl(int texture);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
-/* ADDRESS: GOLDDE 0x00447d90 */
+/* ADDRESS: GOLDDETL 0x00447d90 */
 char* d3_CreateParticleSystem(
 	unsigned int entryCount,
 	char* assetName,

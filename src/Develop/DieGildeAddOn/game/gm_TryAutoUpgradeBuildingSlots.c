@@ -40,7 +40,7 @@ void io_FormatTextBuffer(void* out, int id, ...);
 void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
 
 /* ADDRESS: GOLD 0x4884a0 */
-/* ADDRESS: GOLDDE 0x00476920 */
+/* ADDRESS: GOLDDETL 0x00476920 */
 /* ADDRESS: GOLD 0x004884a0 */
 void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
 {

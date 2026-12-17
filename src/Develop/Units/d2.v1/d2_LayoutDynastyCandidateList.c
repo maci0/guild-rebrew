@@ -34,7 +34,7 @@ void d2_ShowCenteredText(int, int, int, int, int);
 void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
-/* ADDRESS: GOLDDE 0x005addb0 */
+/* ADDRESS: GOLDDETL 0x005addb0 */
 int d2_LayoutDynastyCandidateList(int dialogId, int stage, int textStage, unsigned int item_count, Item* items)
 {
 	int scroll_limit;

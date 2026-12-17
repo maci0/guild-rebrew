@@ -5,7 +5,7 @@ void gm_GetSeason(char*);
 int gm_CheckEntityType(unsigned char*);
 void d3snd_PlayAmbientVoice(const char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00500a20 */
+/* ADDRESS: GOLDDETL 0x00500a20 */
 void d3snd_PlayBuildingAmbient(unsigned char* building_entity)
 {
 	gm_GetSeason(((char*) &gm_GameTime));

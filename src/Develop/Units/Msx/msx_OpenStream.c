@@ -8,7 +8,7 @@ typedef void(__stdcall* AILLastErrorFn)(void);
 extern AILOpenStreamFn imp_AIL_open_stream;
 extern AILLastErrorFn imp_AIL_last_error;
 
-/* ADDRESS: GOLDDE 0x004251a0 */
+/* ADDRESS: GOLDDETL 0x004251a0 */
 /* ADDRESS: GOLD 0x0042beb0 */
 /* ADDRESS: GOLDTL 0x0042abd0 */
 int msx_OpenStream(int* wave_driver, int filename, int* out_handle)

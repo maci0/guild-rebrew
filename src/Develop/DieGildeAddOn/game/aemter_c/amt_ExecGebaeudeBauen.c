@@ -38,7 +38,7 @@ int sprintf(char*, const char*, ...);
 char* strupr(char*);
 
 /* ADDRESS: GOLDTL 0x004a4d90 */
-/* ADDRESS: GOLDDE 0x00493790 */
+/* ADDRESS: GOLDDETL 0x00493790 */
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 {
 	char buildingName[260];

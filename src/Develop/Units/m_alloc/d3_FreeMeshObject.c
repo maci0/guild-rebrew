@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* ADDRESS: GOLDDE 0x00447cd0 */
+/* ADDRESS: GOLDDETL 0x00447cd0 */
 void d3_FreeMeshObject(char* o)
 {
 	char* owner;

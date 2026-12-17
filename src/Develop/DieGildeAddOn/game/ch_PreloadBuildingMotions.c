@@ -20,7 +20,7 @@ typedef struct {
 
 void ch_PreloadCharacterMotions(char* view, int n, ...);
 
-/* ADDRESS: GOLDDE 0x00501110 */
+/* ADDRESS: GOLDDETL 0x00501110 */
 void ch_PreloadBuildingMotions(unsigned char* home)
 {
 	BuildingMotionSet* s;

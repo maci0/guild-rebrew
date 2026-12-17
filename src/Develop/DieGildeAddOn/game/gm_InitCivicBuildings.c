@@ -19,7 +19,7 @@ char* cm_AreQueuedCommandsDone(void);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x0053abe0 */
-/* ADDRESS: GOLDDE 0x005223e0 */
+/* ADDRESS: GOLDDETL 0x005223e0 */
 void gm_InitCivicBuildings(unsigned int ownerSlot)
 {
 	BUILDING_RECORD* bld;

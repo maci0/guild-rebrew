@@ -16,7 +16,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kin
 float* gm_LookupSpecialObject(int id);
 
 /* ADDRESS: GOLDTL 0x0049be10 */
-/* ADDRESS: GOLDDE 0x0048a850 */
+/* ADDRESS: GOLDDETL 0x0048a850 */
 int ai_RunUseTrank(char* entity, int* args, int* ctx)
 {
 	float* d;

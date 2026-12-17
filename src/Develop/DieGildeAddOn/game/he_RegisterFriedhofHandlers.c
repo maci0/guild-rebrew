@@ -24,7 +24,7 @@ void he_StartMeisterpruefung(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0055df80 */
+/* ADDRESS: GOLDDETL 0x0055df80 */
 int he_RegisterFriedhofHandlers(void)
 {
 	if (he_RegisterHandler(0x88, (void (*)(char*)) he_StartAction0x88, (void (*)(char*)) he_RunHeimsuchung) ||

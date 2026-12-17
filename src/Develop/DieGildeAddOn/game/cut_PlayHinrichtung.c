@@ -20,7 +20,7 @@ int gm_RandomMod(unsigned short);
 int d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */
-/* ADDRESS: GOLDDE 0x004ce510 */
+/* ADDRESS: GOLDDETL 0x004ce510 */
 void cut_PlayHinrichtung(int eventRecord)
 {
 	int mode;
@@ -54,21 +54,21 @@ void cut_PlayHinrichtung(int eventRecord)
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0);
 	if (mode == 1) {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + 0x64cd50));
 #else
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + ((int) &str_fmt_s + 0x297b8)));
 #endif
 	}
 	else if (mode == 2) {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + 0x64cc68));
 #else
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + ((int) &str_fmt_s + 0x296d0)));
 #endif
 	}
 	else {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + 0x64cb38));
 #else
 		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + ((int) &str_fmt_s + 0x295a0)));

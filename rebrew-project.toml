@@ -151,23 +151,23 @@ ADVAPI32 = "ADVAPI32.lib"
 # (.text SHA-256 52877ae2...). Same compiler generation as the English TL; shares src/ with it.
 # Inventory and EN->DE address map from Lennard's work on the German build (Ghidra export, used with permission).
 [targets."GildeGold_TL.exe"]
-binsync_state_dir = "binsync-goldde"
+binsync_state_dir = "binsync-golddetl"
 check_known_bindings = true
-# German-only source differences use #if defined(REBREW_GOLDDE) (see docs/de/decisions.md).
-defines = ["REBREW_GOLDDE"]
+# German-only source differences use #if defined(REBREW_GOLDDETL) (see docs/de/decisions.md).
+defines = ["REBREW_GOLDDETL"]
 compiler = { profile = "msvc-6.0-sp5-pp" }
 # Statically linked D3DX8 band of the German image. Game thunks sit below
 # the band like the English client: 0x5cb2d0/0x5cb2e0 are the Miles atexit
 # registration and its destructor, mirroring GOLDTL 0x5eaad0/0x5eaae0.
 external_ranges = ["0x5cb000-0x5cb2cf", "0x5cb2f0-0x604fff"]
 binary = "original/de/GildeGold_TL.exe"
-raw_link = "build/goldde/GildeGold_TL.exe"
+raw_link = "build/golddetl/GildeGold_TL.exe"
 format = "pe"
 arch = "x86_32"
 reversed_dir = "src"
 inventory_file = "db/inventory-GildeGold_TL.exe.json"
 bin_dir = "bin/GildeGold_TL.exe"
-module = "GOLDDE"
+module = "GOLDDETL"
 [targets."GildeGold_TL.exe".external_libs]
 KERNEL32 = "KERNEL32.lib"
 USER32 = "USER32.lib"
@@ -192,7 +192,7 @@ DINPUT8 = "references/dxsdk8/lib/dinput8.lib"
 binsync_state_dir = "binsync-serverde"
 check_known_bindings = true
 # REBREW_SERVERDE marks German-server code that differs from the English server
-# (docs/de/decisions.md D14), as REBREW_GOLDDE does for the German client.
+# (docs/de/decisions.md D14), as REBREW_GOLDDETL does for the German client.
 defines = ["REBREW_SERVER", "REBREW_SERVERDE"]
 # `rebrew toolchain detect original/de/server.dll`: 9 Processor-Pack x87 compares, 0 plain
 # (the English server.dll is plain), so the German server uses the Processor Pack code generator.

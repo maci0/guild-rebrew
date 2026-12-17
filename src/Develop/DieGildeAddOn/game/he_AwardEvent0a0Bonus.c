@@ -15,7 +15,7 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLD 0x005744b0 */
 /* ADDRESS: GOLDTL 0x0057c9f0 */
-/* ADDRESS: GOLDDE 0x00562820 */
+/* ADDRESS: GOLDDETL 0x00562820 */
 void he_AwardEvent0a0Bonus(char* action)
 {
 	char buf[512];

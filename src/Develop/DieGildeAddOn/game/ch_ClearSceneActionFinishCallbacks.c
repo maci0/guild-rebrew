@@ -12,7 +12,7 @@ typedef struct {
 	char pad3[0x17c];
 } T40c300;
 
-/* ADDRESS: GOLDDE 0x0040b200 */
+/* ADDRESS: GOLDDETL 0x0040b200 */
 void ch_ClearSceneActionFinishCallbacks(int key)
 {
 	int i;

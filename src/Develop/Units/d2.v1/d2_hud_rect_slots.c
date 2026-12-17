@@ -32,7 +32,7 @@ extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 
 /* ADDRESS: GOLD 0x00478880 */
 /* ADDRESS: GOLDTL 0x00475290 */
-/* ADDRESS: GOLDDE 0x00467f40 */
+/* ADDRESS: GOLDDETL 0x00467f40 */
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 {
 	int n;
@@ -56,7 +56,7 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 
 /* ADDRESS: GOLD 0x004788e0 */
 /* ADDRESS: GOLDTL 0x004752e0 */
-/* ADDRESS: GOLDDE 0x00467f90 */
+/* ADDRESS: GOLDDETL 0x00467f90 */
 void d2_FreeHudRectSlot(int i)
 {
 	if (HUD_RECT_COUNT >= 1 && i >= 0) {

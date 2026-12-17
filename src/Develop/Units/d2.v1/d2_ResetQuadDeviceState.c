@@ -7,7 +7,7 @@ typedef int(__stdcall* D2_SET_STREAM_SOURCE_FN)(D3D_DEVICE_VIEW*, int, int, int)
 extern int d2_QuadVertexBufferBound;
 
 /* ADDRESS: GOLDTL 0x0047c520 */
-/* ADDRESS: GOLDDE 0x0046b4f0 */
+/* ADDRESS: GOLDDETL 0x0046b4f0 */
 void d2_ResetQuadDeviceState(void)
 {
 	if (d2_QuadVertexBufferBound != 0) {

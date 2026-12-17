@@ -47,7 +47,7 @@ void d2_DestroyForm(int);
 extern float flt_500_0;
 
 /* ADDRESS: GOLDTL 0x005c02a0 */
-/* ADDRESS: GOLDDE 0x005a26e0 */
+/* ADDRESS: GOLDDETL 0x005a26e0 */
 int d2_RunPaymentTargetDialog(char* entity)
 {
 	int result;

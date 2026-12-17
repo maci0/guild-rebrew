@@ -9,7 +9,7 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004adfe0 */
-/* ADDRESS: GOLDDE 0x0049c320 */
+/* ADDRESS: GOLDDETL 0x0049c320 */
 void gm_AdvanceHistoricalEntry(void)
 {
 	int i;

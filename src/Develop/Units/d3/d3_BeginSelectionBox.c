@@ -6,7 +6,7 @@
 #define MAX_(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_(a, b) ((a) < (b) ? (a) : (b))
 
-/* ADDRESS: GOLDDE 0x0051ce10 */
+/* ADDRESS: GOLDDETL 0x0051ce10 */
 void d3_BeginSelectionBox(void)
 {
 	int a;

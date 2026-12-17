@@ -7,7 +7,7 @@ extern int d2_InventoryPanelWindowId;
 
 int d2_CloseWindow(int);
 
-/* ADDRESS: GOLDDE 0x005a8440 */
+/* ADDRESS: GOLDDETL 0x005a8440 */
 void d2_CloseInventoryPanel(void)
 {
 	ResetDisplayCounters();

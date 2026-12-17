@@ -55,7 +55,7 @@ int* d3_SpawnBlutEffect(
 #else
 
 /* ADDRESS: GOLDTL 0x00417b50 */
-/* ADDRESS: GOLDDE 0x00415950 */
+/* ADDRESS: GOLDDETL 0x00415950 */
 int* d3_SpawnBlutEffect(
 	int attached_scene_object,
 	int mode,

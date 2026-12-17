@@ -11,7 +11,7 @@ int RegisterStatusText(char*, int, int);
 void d2_OpenMeisterbriefDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 
-/* ADDRESS: GOLDDE 0x00581fc0 */
+/* ADDRESS: GOLDDETL 0x00581fc0 */
 void d2_RunGildeInfoHud(int a)
 {
 	int x;

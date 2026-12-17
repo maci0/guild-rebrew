@@ -88,7 +88,7 @@ void ReportClientMessage(const char*);
 void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLDTL 0x00446540 */
-/* ADDRESS: GOLDDE 0x0043dfa0 */
+/* ADDRESS: GOLDDETL 0x0043dfa0 */
 void d3_WriteSceneNodeTree(int stream, Node* n)
 {
 	char buf[0x100];

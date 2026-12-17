@@ -9,7 +9,7 @@ extern int g_99f7f0;
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
-/* ADDRESS: GOLDDE 0x004e85a0 */
+/* ADDRESS: GOLDDETL 0x004e85a0 */
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)
 {
 	GM_LAW_ENTRY info;

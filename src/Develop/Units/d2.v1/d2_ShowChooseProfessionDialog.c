@@ -72,7 +72,7 @@ extern unsigned char g_75e5a3;
 void d2_AddToRadioGroup(int, int);
 void d2_ClearRadioGroup(int);
 #endif
-/* ADDRESS: GOLDDE 0x00524540 */
+/* ADDRESS: GOLDDETL 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */
 int d2_ShowChooseProfessionDialog(int flags)
 {

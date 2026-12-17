@@ -5,7 +5,7 @@ typedef void(__stdcall* D2_CLEAR_SCREEN_FN)(void*, int, int, int, int, float, in
 
 void d2_ClearBackdropResource(void);
 
-/* ADDRESS: GOLDDE 0x0045eb70 */
+/* ADDRESS: GOLDDETL 0x0045eb70 */
 void d2_ClearScreen(void)
 {
 	void* obj;

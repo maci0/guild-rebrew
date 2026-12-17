@@ -31,7 +31,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 #define SELL_SET_VALUES d2_SetElementValue
 #define SELL_FORM 0x62ce8c
 #define SELL_REJECT_SLOT 0x144013c
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 #define SELL_SET_VALUES d2_SetElementValue
 #define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
@@ -44,7 +44,7 @@ extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 #endif
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
-/* ADDRESS: GOLDDE 0x005a5a10 */
+/* ADDRESS: GOLDDETL 0x005a5a10 */
 void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	char pkt[0xf8];

@@ -14,7 +14,7 @@ typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
 #define d3_GetObjectEntity cut_GetObjectEntity
 #endif
 /* ADDRESS: GOLDTL 0x004cf9f0 */
-/* ADDRESS: GOLDDE 0x004bced0 */
+/* ADDRESS: GOLDDETL 0x004bced0 */
 int d3_GetObjectEntity(char* p)
 {
 	return *(int*) (p + 0x204);
@@ -47,7 +47,7 @@ void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLD 0x004d3390 */
 /* ADDRESS: GOLDTL 0x004d4790 */
-/* ADDRESS: GOLDDE 0x004c16e0 */
+/* ADDRESS: GOLDDETL 0x004c16e0 */
 int cut_HandleUnitDefeat(char* e)
 {
 	char buf[0x100];
@@ -94,7 +94,7 @@ char d3_SetSubtreeVisible(int, unsigned char);
 
 /* ADDRESS: GOLD 0x004d3ae0 */
 /* ADDRESS: GOLDTL 0x004d4ee0 */
-/* ADDRESS: GOLDDE 0x004c1e30 */
+/* ADDRESS: GOLDDETL 0x004c1e30 */
 void cut_CollectGroundItem(char* e)
 {
 	char* q;

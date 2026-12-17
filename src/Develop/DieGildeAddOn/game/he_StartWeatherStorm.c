@@ -15,7 +15,7 @@ unsigned short gm_RandomMod(unsigned short);
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005538c0 */
+/* ADDRESS: GOLDDETL 0x005538c0 */
 void he_StartWeatherStorm(char* u)
 {
 	int i;

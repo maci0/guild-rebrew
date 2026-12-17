@@ -22,7 +22,7 @@ enum {
 };
 
 /* ADDRESS: GOLDTL 0x0045bfb0 */
-/* ADDRESS: GOLDDE 0x00451070 */
+/* ADDRESS: GOLDDETL 0x00451070 */
 void d3_ReleaseTexture(int texture_address)
 {
 	D3_TEXTURE_RELEASE_RECORD* texture;

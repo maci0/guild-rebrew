@@ -18,7 +18,7 @@ extern int ai_PreparePrivErpressung(int unused, int obj, void* rec, char* reques
 extern int ai_PreparePrivFurchtEinfloessen(int unused, int obj, void* rec, char* request, int result_out);
 extern int ai_PreparePrivWerbung(int unused, int obj, void* rec, char* request, int result_out);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PRIV_TARGET_IDS_BEGIN 0x62a0f4
 #define PRIV_TARGET_IDS_END 0x62a100
 #elif defined(REBREW_GOLD)
@@ -30,7 +30,7 @@ extern int ai_PreparePrivWerbung(int unused, int obj, void* rec, char* request, 
 #endif
 
 /* ADDRESS: GOLDTL 0x004aa240 */
-/* ADDRESS: GOLDDE 0x00498580 */
+/* ADDRESS: GOLDDETL 0x00498580 */
 unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* request, int extraOut)
 {
 	SAVE_REC rec;

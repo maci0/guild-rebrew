@@ -10,7 +10,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 /* Finds the first linked object of kind 4, 149, 150 or 151 and reports its
  * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */
 /* ADDRESS: GOLDTL 0x004ecf00 */
-/* ADDRESS: GOLDDE 0x004d9350 */
+/* ADDRESS: GOLDDETL 0x004d9350 */
 int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
 {
 	HE_ACTION_RECORD* p;

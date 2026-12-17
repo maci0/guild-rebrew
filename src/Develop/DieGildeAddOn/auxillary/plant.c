@@ -38,7 +38,7 @@ PLANT_INFO plt_PlantInfo[4] = {
 /* ADDRESS: SERVER 0x10014ee0 */
 /* ADDRESS: GOLD 0x004bc5a0 */
 /* ADDRESS: GOLDTL 0x004bcb80 */
-/* ADDRESS: GOLDDE 0x004aaa00 */
+/* ADDRESS: GOLDDETL 0x004aaa00 */
 /* ADDRESS: SERVERDE 0x100139a0 */
 char* plt_FindPlantInfo(int key)
 {
@@ -57,7 +57,7 @@ char* plt_FindPlantInfo(int key)
 /* ADDRESS: SERVER 0x10014f30 */
 /* ADDRESS: GOLD 0x004bc5f0 */
 /* ADDRESS: GOLDTL 0x004bcbd0 */
-/* ADDRESS: GOLDDE 0x004aaa50 */
+/* ADDRESS: GOLDDETL 0x004aaa50 */
 /* ADDRESS: SERVERDE 0x100139f0 */
 char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 {
@@ -83,7 +83,7 @@ char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 
 /* ADDRESS: GOLD 0x004bc640 */
 /* ADDRESS: GOLDTL 0x004bcc20 */
-/* ADDRESS: GOLDDE 0x004aaaa0 */
+/* ADDRESS: GOLDDETL 0x004aaaa0 */
 char* plt_FindRecordByOwner(char* base, int owner)
 {
 	char* p;
@@ -99,7 +99,7 @@ char* plt_FindRecordByOwner(char* base, int owner)
 
 /* ADDRESS: GOLD 0x004bc670 */
 /* ADDRESS: GOLDTL 0x004bcc50 */
-/* ADDRESS: GOLDDE 0x004aaad0 */
+/* ADDRESS: GOLDDETL 0x004aaad0 */
 char* plt_FindRecordById(char* base, int id)
 {
 	char* p;
@@ -116,7 +116,7 @@ char* plt_FindRecordById(char* base, int id)
 /* ADDRESS: SERVER 0x10014f80 */
 /* ADDRESS: GOLD 0x004bc6a0 */
 /* ADDRESS: GOLDTL 0x004bcc80 */
-/* ADDRESS: GOLDDE 0x004aab00 */
+/* ADDRESS: GOLDDETL 0x004aab00 */
 /* ADDRESS: SERVERDE 0x10013a40 */
 int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 {
@@ -156,7 +156,7 @@ int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 /* ADDRESS: SERVER 0x10014ff0 */
 /* ADDRESS: GOLD 0x004bc710 */
 /* ADDRESS: GOLDTL 0x004bccf0 */
-/* ADDRESS: GOLDDE 0x004aab70 */
+/* ADDRESS: GOLDDETL 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
 int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int map_y, int footprint_width)
 {

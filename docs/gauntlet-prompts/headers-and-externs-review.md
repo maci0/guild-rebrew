@@ -23,7 +23,7 @@ Review the following:
 
 3. Compiler-sensitive declaration order and multi-target parity
 - Declaration order or struct/typedef visibility changes that alter MSVC6 register allocation, stack layout, or debug/metadata output in any target (`server.dll`, `server_de.dll`, `Europa1400Gold.exe`, `Europa1400Gold_TL.exe`, `GildeGold_TL.exe`)
-- Edition-specific declarations (`REBREW_SERVER`, `REBREW_SERVERDE`, `REBREW_GOLD`, `REBREW_GOLDDE`, `REBREW_LEGACY_SERVER_LAYOUT`) missing `#if defined(...)` guards or breaking sibling targets; the `Europa1400Gold_TL.exe` target defines none (there is no `REBREW_GOLDTL` guard in `rebrew-project.toml`), so TL-shared code must sit outside any edition guard
+- Edition-specific declarations (`REBREW_SERVER`, `REBREW_SERVERDE`, `REBREW_GOLD`, `REBREW_GOLDDETL`, `REBREW_LEGACY_SERVER_LAYOUT`) missing `#if defined(...)` guards or breaking sibling targets; the `Europa1400Gold_TL.exe` target defines none (there is no `REBREW_GOLDTL` guard in `rebrew-project.toml`), so TL-shared code must sit outside any edition guard
 - Header moves that break `uv run --frozen rebrew source organize guards <touched-files...>` or `uv run --frozen rebrew source organize check <before-raw-link> <after-raw-link> --json` (both raw links are required arguments; preserve the pre-move raw link before editing; without preserved before/after raw links, skip `check` and rely on `test --source-targets` + `lint`)
 
 4. Type-binding integrity

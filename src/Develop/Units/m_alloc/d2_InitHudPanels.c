@@ -53,7 +53,7 @@ int d2_CreateElement(int, int, int);
 void d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x00526db0 */
-/* ADDRESS: GOLDDE 0x00510060 */
+/* ADDRESS: GOLDDETL 0x00510060 */
 void d2_InitHudPanels(char* name)
 {
 	D2_SURFACE_DESC_HUD desc2;

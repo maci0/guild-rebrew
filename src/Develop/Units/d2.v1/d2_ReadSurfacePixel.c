@@ -67,7 +67,7 @@ void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, un
 #endif
 
 /* ADDRESS: GOLDTL 0x00476a50 */
-/* ADDRESS: GOLDDE 0x00468c20 */
+/* ADDRESS: GOLDDETL 0x00468c20 */
 void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 {
 	char* b;

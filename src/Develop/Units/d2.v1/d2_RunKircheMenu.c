@@ -15,7 +15,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 int gm_QueryEntities(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00591790 */
+/* ADDRESS: GOLDDETL 0x00591790 */
 void d2_RunKircheMenu(char* e, int msg)
 {
 	int predigt;

@@ -40,7 +40,7 @@ void d2_ShowBeweiseDetails(unsigned short*, unsigned short*);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005c0020 */
-/* ADDRESS: GOLDDE 0x005a2460 */
+/* ADDRESS: GOLDDETL 0x005a2460 */
 void d2_RunOwnBeweiseSichtenDialog(char* unused)
 {
 	int ids[32];

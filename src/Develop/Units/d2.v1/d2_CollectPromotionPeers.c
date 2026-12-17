@@ -6,7 +6,7 @@ int d2_BuildPersonStatusDesc(void* sel);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cc100 */
-/* ADDRESS: GOLDDE 0x005adb90 */
+/* ADDRESS: GOLDDETL 0x005adb90 */
 int d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* results, int query)
 {
 	int n;

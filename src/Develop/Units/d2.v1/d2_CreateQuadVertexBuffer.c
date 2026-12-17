@@ -5,7 +5,7 @@ extern int tp_d2_QuadVertexBuffer;
 
 typedef int(__stdcall* D2_QUAD_VB_FN)(void*, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0046b440 */
+/* ADDRESS: GOLDDETL 0x0046b440 */
 int d2_CreateQuadVertexBuffer(void)
 {
 	void* obj;

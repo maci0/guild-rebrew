@@ -14,7 +14,7 @@ typedef struct Msg {
 
 /* ADDRESS: GOLD 0x00490820 */
 /* ADDRESS: GOLDTL 0x0048fdd0 */
-/* ADDRESS: GOLDDE 0x0047eca0 */
+/* ADDRESS: GOLDDETL 0x0047eca0 */
 int ai_RunGraveyardOwner(char* e, Msg* m, Msg* out)
 {
 	{

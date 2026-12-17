@@ -66,7 +66,7 @@ void d3_SelectSceneContext(int, int);
 void d3_FreeQuadtreeNode(int);
 void gv_Free3Fields(int);
 
-/* ADDRESS: GOLDDE 0x004fb600 */
+/* ADDRESS: GOLDDETL 0x004fb600 */
 void d3_ClearAllSceneContexts(void)
 {
 	int i;

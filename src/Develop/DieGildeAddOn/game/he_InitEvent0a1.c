@@ -7,7 +7,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
 void gm_GenerateShuffledIndices(int, int*);
 
-/* ADDRESS: GOLDDE 0x00562b80 */
+/* ADDRESS: GOLDDETL 0x00562b80 */
 void he_InitEvent0a1(char* u)
 {
 	short kinds[4];

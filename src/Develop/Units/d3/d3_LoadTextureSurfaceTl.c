@@ -32,7 +32,7 @@ int d3_ResolveTexturePath(char* name);
 void d3_SyncClonedTextureHandles(D3_TEXTURE_LOAD_RECORD* texture);
 
 /* ADDRESS: GOLDTL 0x0045ce90 */
-/* ADDRESS: GOLDDE 0x00451e40 */
+/* ADDRESS: GOLDDETL 0x00451e40 */
 void d3_LoadTextureSurfaceTl(D3_TEXTURE_LOAD_RECORD* texture)
 {
 	D3_TEXTURE_LOAD_RECORD* candidate;

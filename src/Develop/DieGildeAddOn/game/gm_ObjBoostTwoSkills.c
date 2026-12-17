@@ -7,7 +7,7 @@
 void gm_GenerateShuffledIndices(int, int*);
 void io_FormatTextBuffer(char*, int, ...);
 
-/* ADDRESS: GOLDDE 0x005bef20 */
+/* ADDRESS: GOLDDETL 0x005bef20 */
 int gm_ObjBoostTwoSkills(unsigned char* e, int* ctx)
 {
 	int first;

@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* ADDRESS: GOLDDE 0x004466f0 */
+/* ADDRESS: GOLDDETL 0x004466f0 */
 void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;

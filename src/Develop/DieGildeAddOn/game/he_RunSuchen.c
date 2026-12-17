@@ -36,7 +36,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00558780 */
+/* ADDRESS: GOLDDETL 0x00558780 */
 void he_RunSuchen(char* e)
 {
 	BUILDING_RECORD* r;

@@ -9,7 +9,7 @@
  * releases the seat object held at +0x74. The name is inferred; no string
  * names this function. */
 /* ADDRESS: GOLDTL 0x00406560 */
-/* ADDRESS: GOLDDE 0x00405700 */
+/* ADDRESS: GOLDDETL 0x00405700 */
 void ch_ClearSitting(unsigned char* ch)
 {
 	unsigned char* p;

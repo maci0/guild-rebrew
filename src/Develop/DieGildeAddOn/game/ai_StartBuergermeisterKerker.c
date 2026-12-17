@@ -40,7 +40,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 extern float gm_GetCityStatsSummary(float* city_stats_out);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
-/* ADDRESS: GOLDDE 0x0048c7c0 */
+/* ADDRESS: GOLDDETL 0x0048c7c0 */
 int ai_StartBuergermeisterKerker(
 	int a0,
 	unsigned short* actor,

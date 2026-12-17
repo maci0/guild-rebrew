@@ -17,7 +17,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004c2100 */
-/* ADDRESS: GOLDDE 0x004afc20 */
+/* ADDRESS: GOLDDETL 0x004afc20 */
 /* ADDRESS: GOLD 0x004c18a0 */
 void msx_StartLocationTrack(void)
 {

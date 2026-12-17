@@ -12,7 +12,7 @@ int RegisterStatusText(char* s, int a, int b);
 
 /* ADDRESS: GOLD 0x0059ae50 */
 /* ADDRESS: GOLDTL 0x005a4030 */
-/* ADDRESS: GOLDDE 0x00588d40 */
+/* ADDRESS: GOLDDETL 0x00588d40 */
 void d2_RunWeinschrankMenu(void)
 {
 	d2_ClearStatusTextSlots();

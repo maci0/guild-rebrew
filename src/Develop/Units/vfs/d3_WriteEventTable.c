@@ -10,7 +10,7 @@ typedef struct Event {
 void vfs_WriteInt(int, int);
 void vfs_WriteCString(int, char*);
 
-/* ADDRESS: GOLDDE 0x004344f0 */
+/* ADDRESS: GOLDDETL 0x004344f0 */
 void d3_WriteEventTable(int w, Event* ev)
 {
 	int n;

@@ -7,7 +7,7 @@ extern char str_empty[];
 void io_FormatTextBuffer(void*, int, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597750 */
+/* ADDRESS: GOLDDETL 0x00597750 */
 void he_NotifyContractBatch(void* recipient, int sourceName, int count, int total)
 {
 	char t;

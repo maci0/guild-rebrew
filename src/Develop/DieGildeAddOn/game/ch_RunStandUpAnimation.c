@@ -5,7 +5,7 @@
 /* clang-format on */
 int ch_FinishAnimation(CH_ACTION* t);
 
-/* ADDRESS: GOLDDE 0x00405760 */
+/* ADDRESS: GOLDDETL 0x00405760 */
 void ch_RunStandUpAnimation(CH_ACTION* t)
 {
 	char* e;

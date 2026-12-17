@@ -19,7 +19,7 @@ int gm_CheckEntityType(unsigned char* e);
 int gm_IsWarehouse(unsigned char* e);
 void d3_TransformPoint(char* view, char* pos, Vec4* out);
 
-/* ADDRESS: GOLDDE 0x004f0010 */
+/* ADDRESS: GOLDDETL 0x004f0010 */
 unsigned char* gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
 {
 	float best_d;

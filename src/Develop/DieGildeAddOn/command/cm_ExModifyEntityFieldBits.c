@@ -7,7 +7,7 @@ int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLD 0x004c8110 */
 /* ADDRESS: GOLDTL 0x004c8cb0 */
-/* ADDRESS: GOLDDE 0x004b6490 */
+/* ADDRESS: GOLDDETL 0x004b6490 */
 int cm_ExModifyEntityFieldBits(char* x, char* out)
 {
 	char* e1;

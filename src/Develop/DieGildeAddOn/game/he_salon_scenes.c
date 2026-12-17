@@ -49,7 +49,7 @@ void d3_InitUniverse(char);
 
 /* ADDRESS: GOLD 0x004e2860 */
 /* ADDRESS: GOLDTL 0x004e4180 */
-/* ADDRESS: GOLDDE 0x004d0b90 */
+/* ADDRESS: GOLDDETL 0x004d0b90 */
 void he_RunSalonEvent(char* event)
 {
 	int* m;
@@ -83,7 +83,7 @@ void he_RunSalonEvent(char* event)
 }
 
 /* ADDRESS: GOLDTL 0x004e4230 */
-/* ADDRESS: GOLDDE 0x004d0c40 */
+/* ADDRESS: GOLDDETL 0x004d0c40 */
 void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 {
 	int flags;

@@ -20,7 +20,7 @@ int io_AppendText(char*, ...);
 int gm_CompareGameTime(void* first_time, void* second_time);
 
 /* ADDRESS: GOLDTL 0x0055b020 */
-/* ADDRESS: GOLDDE 0x005412d0 */
+/* ADDRESS: GOLDDETL 0x005412d0 */
 void d2_ShowTitleAward(char* o)
 {
 	unsigned short* slot;

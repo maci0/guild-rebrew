@@ -203,7 +203,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 
 #else
 /* ADDRESS: GOLDTL 0x005373e0 */
-/* ADDRESS: GOLDDE 0x0051ed60 */
+/* ADDRESS: GOLDDETL 0x0051ed60 */
 int main_RunFrameLoop(int handler_fn, unsigned int flags)
 {
 	int result;

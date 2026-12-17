@@ -66,7 +66,7 @@ void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b8a50 */
+/* ADDRESS: GOLDDETL 0x005b8a50 */
 int gm_HandleGegenspionage(unsigned char* e)
 {
 	int cancel;

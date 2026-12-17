@@ -12,7 +12,7 @@
 
 /* ADDRESS: GOLD 0x0049d5f0 */
 /* ADDRESS: GOLDTL 0x0049d030 */
-/* ADDRESS: GOLDDE 0x0048ba70 */
+/* ADDRESS: GOLDDETL 0x0048ba70 */
 int ai_ScoreErpressen(
 	float* firstOut,
 	float* secondOut,

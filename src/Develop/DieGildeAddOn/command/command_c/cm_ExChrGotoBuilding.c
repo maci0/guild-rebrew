@@ -64,7 +64,7 @@ extern char tp_ch_PathGrid[];
 #endif
 
 /* ADDRESS: GOLDTL 0x004ca970 */
-/* ADDRESS: GOLDDE 0x004b8150 */
+/* ADDRESS: GOLDDETL 0x004b8150 */
 int cm_ExChrGotoBuilding(char* e, char* out)
 {
 	BUILDING_RECORD* C;

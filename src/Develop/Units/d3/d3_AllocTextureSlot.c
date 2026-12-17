@@ -52,7 +52,7 @@ extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0045c290 */
-/* ADDRESS: GOLDDE 0x00451240 */
+/* ADDRESS: GOLDDETL 0x00451240 */
 D3_TEXTURE_TL* d3_AllocTextureSlot(D3_TEXTURE_SLOT_STYLE style, int* out_slot_index)
 {
 	D3_TEXTURE_TL* slot;

@@ -8,7 +8,7 @@ extern int cm_SendSetHE(int a, void* b);
 
 /* ADDRESS: GOLD 0x00549180 */
 /* ADDRESS: GOLDTL 0x005511a0 */
-/* ADDRESS: GOLDDE 0x00537590 */
+/* ADDRESS: GOLDDETL 0x00537590 */
 void he_RunAction0x5a(char* action)
 {
 	int state;

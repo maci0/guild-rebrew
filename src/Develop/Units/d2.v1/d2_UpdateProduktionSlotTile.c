@@ -104,7 +104,7 @@ void d2_DestroyGuiElement(int);
 #define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
 #endif
 /* ADDRESS: GOLDTL 0x00596d70 */
-/* ADDRESS: GOLDDE 0x0057c830 */
+/* ADDRESS: GOLDDETL 0x0057c830 */
 void d2_UpdateProduktionSlotTile(
 	int dialog,
 	int form,

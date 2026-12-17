@@ -16,7 +16,7 @@ void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 
-/* ADDRESS: GOLDDE 0x0048caf0 */
+/* ADDRESS: GOLDDETL 0x0048caf0 */
 int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 {
 	char msg[0xf8];

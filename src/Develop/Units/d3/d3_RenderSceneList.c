@@ -12,7 +12,7 @@ extern unsigned int d3_RenderVertexFvf;
 
 void d3_UpdateAndRenderEffect(char*);
 
-/* ADDRESS: GOLDDE 0x00448470 */
+/* ADDRESS: GOLDDETL 0x00448470 */
 void d3_RenderSceneList(void)
 {
 	char* p;

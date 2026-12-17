@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00512210 */
+/* ADDRESS: GOLDDETL 0x00512210 */
 void he_AddActionActor(int slot_idx, char* action)
 {
 	char* rec;

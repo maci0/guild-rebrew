@@ -27,7 +27,7 @@ extern float d3_FogDistanceScale;
 void d3_SetFog(float, float, Col);
 
 /* ADDRESS: GOLDTL 0x004463f0 */
-/* ADDRESS: GOLDDE 0x0043de50 */
+/* ADDRESS: GOLDDETL 0x0043de50 */
 char d3_InterpolateSceneFog(unsigned int slotA, unsigned int slotB, float t)
 {
 	Col col;

@@ -16,7 +16,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00566d00 */
-/* ADDRESS: GOLDDE 0x0054cd40 */
+/* ADDRESS: GOLDDETL 0x0054cd40 */
 void he_RunCaptiveReleaseOffer(int action)
 {
 	char buf[256];

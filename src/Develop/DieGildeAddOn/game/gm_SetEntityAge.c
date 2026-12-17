@@ -8,7 +8,7 @@ extern int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLD 0x004fc6f0 */
 /* ADDRESS: GOLDTL 0x004fee50 */
-/* ADDRESS: GOLDDE 0x004ea8d0 */
+/* ADDRESS: GOLDDETL 0x004ea8d0 */
 void gm_SetEntityAge(char* o, int v)
 {
 	float f;

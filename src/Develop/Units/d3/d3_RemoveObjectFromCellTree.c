@@ -19,7 +19,7 @@ extern char d3_QuadtreeLinkPool[];
 
 void m_pool_free(void*, void*);
 
-/* ADDRESS: GOLDDE 0x0044a8b0 */
+/* ADDRESS: GOLDDETL 0x0044a8b0 */
 char d3_RemoveObjectFromCellTree(char* e, Cell* c)
 {
 	Link* l;

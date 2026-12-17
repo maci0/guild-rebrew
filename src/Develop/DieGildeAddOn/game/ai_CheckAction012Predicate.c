@@ -46,7 +46,7 @@ Ent* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 
-/* ADDRESS: GOLDDE 0x00496bd0 */
+/* ADDRESS: GOLDDETL 0x00496bd0 */
 /* ADDRESS: GOLD 0x004a8760 */
 int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order* out)
 {

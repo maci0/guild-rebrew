@@ -16,7 +16,7 @@ void d2_ShowPersonalbuch(char*, char*);
 void d2_ShowLagerOptions(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 
-/* ADDRESS: GOLDDE 0x005843f0 */
+/* ADDRESS: GOLDDETL 0x005843f0 */
 void d2_RunSteinmetzMenu(char* e)
 {
 	int prod;

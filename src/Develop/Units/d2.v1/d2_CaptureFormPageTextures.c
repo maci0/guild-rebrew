@@ -84,7 +84,7 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 }
 #else
 /* ADDRESS: GOLDTL 0x004713b0 */
-/* ADDRESS: GOLDDE 0x004648b0 */
+/* ADDRESS: GOLDDETL 0x004648b0 */
 void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 {
 	Obj* form;

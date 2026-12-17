@@ -5,7 +5,7 @@ extern int d2_BackdropResourceId;
 extern void* d2_BackdropSurface;
 
 /* ADDRESS: GOLDTL 0x00469e70 */
-/* ADDRESS: GOLDDE 0x0045d790 */
+/* ADDRESS: GOLDDETL 0x0045d790 */
 void d2_ClearBackdropResource(void)
 {
 	if (d2_BackdropResourceId != -1) {

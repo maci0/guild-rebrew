@@ -6,7 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x004912d0 */
-/* ADDRESS: GOLDDE 0x0047f750 */
+/* ADDRESS: GOLDDETL 0x0047f750 */
 int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

@@ -4,7 +4,7 @@
 extern char str_s_s_s[];
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x00571680 */
+/* ADDRESS: GOLDDETL 0x00571680 */
 void d2_FormatWorkerFullName(void* record, void* output)
 {
 	if (*(int*) ((char*) record + 0x2c) != 0) {

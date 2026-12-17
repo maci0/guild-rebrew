@@ -10,7 +10,7 @@ typedef struct {
 /* SIZE 0xc */
 
 /* ADDRESS: GOLDTL 0x0043bcf0 */
-/* ADDRESS: GOLDDE 0x004349b0 */
+/* ADDRESS: GOLDDETL 0x004349b0 */
 void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 {
 	char* e;

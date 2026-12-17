@@ -18,7 +18,7 @@ extern double dbl_0_0025;
 extern double dbl_0_0005;
 
 /* ADDRESS: GOLDTL 0x00502450 */
-/* ADDRESS: GOLDDE 0x004eda90 */
+/* ADDRESS: GOLDDETL 0x004eda90 */
 int gm_CalcTownSlotTargetStock(int a, int b)
 {
 	unsigned short w;
@@ -41,7 +41,7 @@ unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDTL 0x005024e0 */
-/* ADDRESS: GOLDDE 0x004edb20 */
+/* ADDRESS: GOLDDETL 0x004edb20 */
 int gm_CalcTownSlotProductionSupply(int a, int b)
 {
 	char* c;

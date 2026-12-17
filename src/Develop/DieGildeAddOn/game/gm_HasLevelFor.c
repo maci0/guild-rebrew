@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004f72f0 */
+/* ADDRESS: GOLDDETL 0x004f72f0 */
 int gm_HasLevelFor(unsigned char* e, unsigned char* x)
 {
 	BUILDING_PROTOTYPE* t;

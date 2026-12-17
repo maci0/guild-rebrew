@@ -34,7 +34,7 @@ char* strncat(char* dst, char* src, int n);
 #define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
 
 /* ADDRESS: GOLDTL 0x0042bf20 */
-/* ADDRESS: GOLDDE 0x00425eb0 */
+/* ADDRESS: GOLDDETL 0x00425eb0 */
 int txt_OpenText(char* definitionPath, char* writeHeader)
 {
 	int v10;

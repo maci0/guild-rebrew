@@ -9,7 +9,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004c5e80 */
 /* ADDRESS: GOLDTL 0x004c6a00 */
-/* ADDRESS: GOLDDE 0x004b4200 */
+/* ADDRESS: GOLDDETL 0x004b4200 */
 void cm_SendRandomEventState(SCHEDULER_STATE_CMD* body)
 {
 	char buf[0x9c];

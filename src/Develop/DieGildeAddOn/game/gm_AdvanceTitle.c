@@ -34,7 +34,7 @@ extern char s_6903e8[];
 /* Erhoeht den Diebstahls-Zaehler eines Objekts und schickt je nach
  * Objektart ein Aendern-Paket 0x69 oder die Quickjump-Meldung. */
 /* ADDRESS: GOLDTL 0x004f6d60 */
-/* ADDRESS: GOLDDE 0x004e2b40 */
+/* ADDRESS: GOLDDETL 0x004e2b40 */
 void gm_AdvanceTitle(unsigned int entityIndex)
 {
 	char text[0x200];

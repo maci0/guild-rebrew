@@ -15,7 +15,7 @@ void he_PostEntityMessage(int h, int a, char* text, int b, int c, char* snd);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
-/* ADDRESS: GOLDDE 0x004fac40 */
+/* ADDRESS: GOLDDETL 0x004fac40 */
 void gm_AdjustGebaeudeCondition(char* o, int delta)
 {
 	char d;

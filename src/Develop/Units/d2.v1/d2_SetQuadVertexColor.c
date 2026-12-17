@@ -10,7 +10,7 @@ typedef struct {
 /* SIZE 0x1c */
 
 /* ADDRESS: GOLDTL 0x0047b9a0 */
-/* ADDRESS: GOLDDE 0x0046a990 */
+/* ADDRESS: GOLDDETL 0x0046a990 */
 void d2_SetQuadVertexColor(d2_SetQuadVertexColor_vertex* v, unsigned char r, unsigned char g, unsigned char b)
 {
 	int i;

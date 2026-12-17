@@ -43,7 +43,7 @@ PLANT_RECORD* plt_FindRecordByOwner(int, int);
 void cm_SendCopyEntityData(char*);
 void d2_SetMouseTooltip(char*);
 
-/* ADDRESS: GOLDDE 0x005a7c10 */
+/* ADDRESS: GOLDDETL 0x005a7c10 */
 void d2_HandleErnten(char* building, int plant_table)
 {
 	PLANT_RECORD* entry;

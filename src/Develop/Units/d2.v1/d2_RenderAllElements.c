@@ -69,7 +69,7 @@ void d2_GetElementResourceSize(int a, int* w, int* h);
 
 /* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDTL 0x0046a110 */
-/* ADDRESS: GOLDDE 0x0045d900 */
+/* ADDRESS: GOLDDETL 0x0045d900 */
 void d2_RenderAllElements(int clearAll)
 {
 #if defined(REBREW_GOLD)

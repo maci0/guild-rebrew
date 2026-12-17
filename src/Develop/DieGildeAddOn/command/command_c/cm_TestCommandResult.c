@@ -2,7 +2,7 @@
 
 /* Inferred name. */
 
-/* ADDRESS: GOLDDE 0x004844a0 */
+/* ADDRESS: GOLDDETL 0x004844a0 */
 int cm_TestCommandResult(int cmd, int dummy, char* result)
 {
 	if (cmd != 0) {

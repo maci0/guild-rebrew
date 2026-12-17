@@ -46,7 +46,7 @@ void cm_RequestChangeAttribute(void);
 void cm_RequestChangeFloat(int entity_id, int offset, float delta);
 
 /* ADDRESS: GOLDTL 0x004ff210 */
-/* ADDRESS: GOLDDE 0x004eac20 */
+/* ADDRESS: GOLDDETL 0x004eac20 */
 float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 {
 	char dead;

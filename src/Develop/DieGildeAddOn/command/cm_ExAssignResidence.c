@@ -19,7 +19,7 @@ int gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 
 /* ADDRESS: GOLD 0x004cab40 */
 /* ADDRESS: GOLDTL 0x004cb6f0 */
-/* ADDRESS: GOLDDE 0x004b8ed0 */
+/* ADDRESS: GOLDDETL 0x004b8ed0 */
 int cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* request, char* result)
 {
 	struct BUILDING_SLOT_LIMITS slot_limits;

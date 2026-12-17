@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x004c3d90 */
 /* ADDRESS: GOLDTL 0x004c4700 */
-/* ADDRESS: GOLDDE 0x004b2110 */
+/* ADDRESS: GOLDDETL 0x004b2110 */
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data)
 {
 	unsigned int size;

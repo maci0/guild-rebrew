@@ -45,7 +45,7 @@ int evt_RequestScriptExit(int);
 void gm_UpdateBuildingSmokeEffect(char*);
 
 /* ADDRESS: GOLDTL 0x004cb7f0 */
-/* ADDRESS: GOLDDE 0x004b8fd0 */
+/* ADDRESS: GOLDDETL 0x004b8fd0 */
 int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 {
 	BUILDING_RECORD* upgradeBuilding;

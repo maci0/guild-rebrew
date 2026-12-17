@@ -10,7 +10,7 @@ typedef struct {
 /* clang-format on */
 extern Slot170_7731b8 gm_CannonTowers[8];
 
-/* ADDRESS: GOLDDE 0x004dc0e0 */
+/* ADDRESS: GOLDDETL 0x004dc0e0 */
 void d3_ReleaseLightSlot(int id)
 {
 	int i;

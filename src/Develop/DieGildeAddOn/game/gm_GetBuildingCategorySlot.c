@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004f9260 */
+/* ADDRESS: GOLDDETL 0x004f9260 */
 int gm_GetBuildingCategorySlot(int buildingType, int* out)
 {
 	int r;

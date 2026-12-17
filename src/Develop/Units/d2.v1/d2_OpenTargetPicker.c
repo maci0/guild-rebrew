@@ -22,7 +22,7 @@ int d2_RunOfficeListDialog(int, char*, char*, int, void*);
 int d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
 
 /* ADDRESS: GOLDTL 0x005cd440 */
-/* ADDRESS: GOLDDE 0x005aeed0 */
+/* ADDRESS: GOLDDETL 0x005aeed0 */
 int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback)
 {
 	int btn[9];

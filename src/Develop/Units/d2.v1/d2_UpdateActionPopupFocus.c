@@ -28,7 +28,7 @@ extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
 void d2_SetFormVisibility(int, int);
 
-/* ADDRESS: GOLDDE 0x0052c120 */
+/* ADDRESS: GOLDDETL 0x0052c120 */
 void d2_UpdateActionPopupFocus(void)
 {
 	int i;
@@ -68,7 +68,7 @@ void d2_UpdateActionPopupFocus(void)
 			}
 			/* literal address: c2 must assume it may alias the slot read below,
 			 * which schedules the store ahead of the load as the original does */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 			*(struct slot**) 0x71db04 = &((struct slot*) d2_ActionPopupSlots)[i];
 #else
 			*(struct slot**) 0x7749e4 = &((struct slot*) d2_ActionPopupSlots)[i];

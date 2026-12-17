@@ -11,7 +11,7 @@ extern char* txt_TextBuffer;
 
 /* ADDRESS: GOLD 0x0042c4b0 */
 /* ADDRESS: GOLDTL 0x0042b810 */
-/* ADDRESS: GOLDDE 0x004257a0 */
+/* ADDRESS: GOLDDETL 0x004257a0 */
 int txt_ParseTextVariants(char* text, int index)
 {
 	char suffixText[128];

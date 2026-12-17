@@ -9,7 +9,7 @@ typedef struct {
 
 void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
 
-/* ADDRESS: GOLDDE 0x00559d10 */
+/* ADDRESS: GOLDDETL 0x00559d10 */
 void d3_AnimateBuildStage(char* obj, char* buildAction)
 {
 	D3_VEC3_BUILD offset;

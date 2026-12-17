@@ -5,7 +5,7 @@ extern int d2_NetLobbyForm;
 void d2_SetForm(int, int);
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 
-/* ADDRESS: GOLDDE 0x00578e50 */
+/* ADDRESS: GOLDDETL 0x00578e50 */
 void d2_InitNetLobbyScrollbar(void)
 {
 	int count_label_id;

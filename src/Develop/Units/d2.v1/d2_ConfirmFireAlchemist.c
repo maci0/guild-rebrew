@@ -19,7 +19,7 @@ int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(int (*)(char*), int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0056c740 */
+/* ADDRESS: GOLDDETL 0x0056c740 */
 int d2_ConfirmFireAlchemist(char* a, int* unused)
 {
 	int result;

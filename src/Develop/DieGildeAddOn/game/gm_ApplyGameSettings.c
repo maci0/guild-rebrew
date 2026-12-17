@@ -5,7 +5,7 @@ extern int io_SwapMouseButtonsFlag;
 extern float ch_GameWalkSpeedScale;
 extern unsigned int io_OptMouseSpeed;
 
-/* ADDRESS: GOLDDE 0x005c3a70 */
+/* ADDRESS: GOLDDETL 0x005c3a70 */
 void gm_ApplyGameSettings(void)
 {
 	io_SwapMouseButtonsFlag = 0;

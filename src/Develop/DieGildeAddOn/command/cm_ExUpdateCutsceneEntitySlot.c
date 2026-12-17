@@ -9,7 +9,7 @@ int* gm_FindOrCreateEntitySlot(char*, char*);
 
 /* ADDRESS: GOLD 0x004cc1b0 */
 /* ADDRESS: GOLDTL 0x004ccd30 */
-/* ADDRESS: GOLDDE 0x004ba510 */
+/* ADDRESS: GOLDDETL 0x004ba510 */
 int cm_ExUpdateCutsceneEntitySlot(char* x, char* out)
 {
 	int i;

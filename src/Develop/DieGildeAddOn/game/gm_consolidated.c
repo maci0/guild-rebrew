@@ -23,7 +23,7 @@ void cm_RequestModifyHealth(int id, int k);
 extern char s_67fb50[];
 
 /* ADDRESS: GOLDTL 0x004aaa60 */
-/* ADDRESS: GOLDDE 0x00498da0 */
+/* ADDRESS: GOLDDETL 0x00498da0 */
 int aip_ExecPamphlet(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
@@ -54,7 +54,7 @@ int aip_ExecPamphlet(char* actor, int a2, char* x)
 }
 
 /* ADDRESS: GOLDTL 0x004aab30 */
-/* ADDRESS: GOLDDE 0x00498e70 */
+/* ADDRESS: GOLDDETL 0x00498e70 */
 int aip_ExecDrohen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
@@ -85,7 +85,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 }
 
 /* ADDRESS: GOLDTL 0x004aac00 */
-/* ADDRESS: GOLDDE 0x00498f40 */
+/* ADDRESS: GOLDDETL 0x00498f40 */
 int aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];

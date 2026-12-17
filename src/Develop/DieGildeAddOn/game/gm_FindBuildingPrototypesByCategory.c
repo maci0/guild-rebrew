@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00504ef0 */
-/* ADDRESS: GOLDDE 0x004f0270 */
+/* ADDRESS: GOLDDETL 0x004f0270 */
 int gm_FindBuildingPrototypesByCategory(int type, int* out)
 {
 	int n;

@@ -31,7 +31,7 @@ char* gm_QueryEntities(int id, int arg_count, int filter_kind, int filter_word_2
 unsigned short* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
-/* ADDRESS: GOLDDE 0x0048dcc0 */
+/* ADDRESS: GOLDDETL 0x0048dcc0 */
 /* ADDRESS: GOLD 0x0049f850 */
 /* ADDRESS: GOLDTL 0x0049f290 */
 int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Act* out2)

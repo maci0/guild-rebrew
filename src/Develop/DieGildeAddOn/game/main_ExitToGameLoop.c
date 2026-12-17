@@ -4,7 +4,7 @@ void main_ExitToFrameHandler(void* handler_fn);
 int main_RunGameLoop(void);
 
 /* ADDRESS: GOLDTL 0x004b5b20 */
-/* ADDRESS: GOLDDE 0x004a3db0 */
+/* ADDRESS: GOLDDETL 0x004a3db0 */
 void main_ExitToGameLoop(void* unused)
 {
 	main_ExitGameLoopFlag = 1;

@@ -6,7 +6,7 @@
 /* clang-format on */
 void d3_BindEntitySceneObject(char*, char*, int);
 
-/* ADDRESS: GOLDDE 0x0050b780 */
+/* ADDRESS: GOLDDETL 0x0050b780 */
 char d3_BindBuildingSceneObjects(char* e)
 {
 	int i;

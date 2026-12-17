@@ -24,7 +24,7 @@ int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x0051e490 */
-/* ADDRESS: GOLDDE 0x00507760 */
+/* ADDRESS: GOLDDETL 0x00507760 */
 int ls_WriteSaveHeader(void* outputStream, int flags)
 {
 	char hdr[0x10];

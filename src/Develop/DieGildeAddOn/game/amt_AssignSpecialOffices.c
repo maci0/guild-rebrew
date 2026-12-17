@@ -80,11 +80,11 @@ extern short g_770aec;
 #define gm_GameTimeHour g_770ae4
 #define gm_GameTimeSliceDword g_770ae8
 #define gm_GameTimeTailWord g_770aec
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x49b9e0: addresses read from its body (D18) */
 #else
 #endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
-/* ADDRESS: GOLDDE 0x0049b9e0 */
+/* ADDRESS: GOLDDETL 0x0049b9e0 */
 /* ADDRESS: GOLD 0x004ad580 */
 void amt_AssignSpecialOffices(void)
 {

@@ -21,7 +21,7 @@ typedef struct {
 int d3_StepAnimFrame(T4321a0, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0044c460 */
-/* ADDRESS: GOLDDE 0x00442900 */
+/* ADDRESS: GOLDDETL 0x00442900 */
 char* d3_LoadObjectAnim(char* path, char* object, char loop)
 {
 	char* r;

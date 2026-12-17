@@ -17,7 +17,7 @@ int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0054b9d0 */
+/* ADDRESS: GOLDDETL 0x0054b9d0 */
 void he_RunAction0x27(char* u)
 {
 	char text[0x400];

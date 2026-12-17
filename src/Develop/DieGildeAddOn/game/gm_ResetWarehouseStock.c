@@ -4,7 +4,7 @@ void* gm_FindNextFilteredEntity(void);
 void* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x00510100 */
-/* ADDRESS: GOLDDE 0x004fadd0 */
+/* ADDRESS: GOLDDETL 0x004fadd0 */
 void gm_ResetWarehouseStock(void)
 {
 	char* entity;

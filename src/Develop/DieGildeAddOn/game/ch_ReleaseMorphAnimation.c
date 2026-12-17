@@ -8,7 +8,7 @@ int sprintf(char*, char*, ...);
 #include "Develop/Units/d3/d3_animation.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00403a90 */
+/* ADDRESS: GOLDDETL 0x00403a90 */
 void ch_ReleaseMorphAnimation(char* p)
 {
 	char buf[0x60];

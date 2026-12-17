@@ -27,7 +27,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x005495b0 */
+/* ADDRESS: GOLDDETL 0x005495b0 */
 void he_StartGebVerkaufen(char* u)
 {
 	struct BUILDING_PROTOTYPE* gd;

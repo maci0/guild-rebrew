@@ -18,7 +18,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00498570 */
-/* ADDRESS: GOLDDE 0x00486ff0 */
+/* ADDRESS: GOLDDETL 0x00486ff0 */
 int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)
 {
 	Msg a;

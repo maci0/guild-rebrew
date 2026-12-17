@@ -2,7 +2,7 @@
 
 unsigned short gm_RandomMod(unsigned short);
 
-/* ADDRESS: GOLDDE 0x00597ee0 */
+/* ADDRESS: GOLDDETL 0x00597ee0 */
 unsigned short gm_PickRandomOfferId(int lo, int hi)
 {
 	int r;

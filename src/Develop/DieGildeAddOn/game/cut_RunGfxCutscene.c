@@ -16,7 +16,7 @@ extern char str_cutscenes_kampf_Kampf_Intro_Fluege_esc[];
 unsigned short gm_RandomMod(int);
 char* evt_LoadGfxScript(char*);
 
-/* ADDRESS: GOLDDE 0x004c0150 */
+/* ADDRESS: GOLDDETL 0x004c0150 */
 void cut_RunGfxCutscene(void)
 {
 	int r;

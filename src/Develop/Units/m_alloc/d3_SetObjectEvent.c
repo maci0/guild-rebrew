@@ -12,7 +12,7 @@ extern char str_d3e_RegisterEvent_eventtable[];
 
 /* ADDRESS: GOLD 0x0043e740 */
 /* ADDRESS: GOLDTL 0x0043b580 */
-/* ADDRESS: GOLDDE 0x00434330 */
+/* ADDRESS: GOLDDETL 0x00434330 */
 char d3_SetObjectEvent(char* o, int idx, int id, char* name)
 {
 	Event* e;

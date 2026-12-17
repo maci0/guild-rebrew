@@ -12,7 +12,7 @@ extern unsigned int gm_ProducerInitDataTable[0xaa0];
 void* m_alloc(int, char*);
 
 /* ADDRESS: GOLDTL 0x00501040 */
-/* ADDRESS: GOLDDE 0x004ec750 */
+/* ADDRESS: GOLDDETL 0x004ec750 */
 int gm_InitGameData(char* dir)
 {
 	unsigned int* src;

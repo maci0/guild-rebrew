@@ -45,7 +45,7 @@ void d2_RenderAllElements(int v);
 void d3_PresentFrame(void);
 #endif
 
-/* ADDRESS: GOLDDE 0x0050fea0 */
+/* ADDRESS: GOLDDETL 0x0050fea0 */
 void d2_UpdateProgressOverlay(int phase, int cur, int max)
 {
 #ifdef REBREW_GOLD

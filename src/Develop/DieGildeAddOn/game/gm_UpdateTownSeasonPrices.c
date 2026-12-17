@@ -35,7 +35,7 @@ void gm_PackGameTime(char*, Stamp*);
 void cm_SendRandomMarktSlotDelta(int);
 
 /* ADDRESS: GOLDTL 0x005020e0 */
-/* ADDRESS: GOLDDE 0x004ed720 */
+/* ADDRESS: GOLDDETL 0x004ed720 */
 void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 {
 	Stamp stamp;

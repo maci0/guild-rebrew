@@ -1,5 +1,5 @@
 #include <string.h>
-/* ADDRESS: GOLDDE 0x0040d410 */
+/* ADDRESS: GOLDDETL 0x0040d410 */
 int d3_CollectMatchingSubObjects(char* name, char* query)
 {
 	if (strstr(name, query + 0x84) != 0) {

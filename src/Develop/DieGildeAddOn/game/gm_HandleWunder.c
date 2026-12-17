@@ -62,7 +62,7 @@ int gm_HandleWunder(char* e)
 }
 #else
 /* ADDRESS: GOLDTL 0x005d96d0 */
-/* ADDRESS: GOLDDE 0x005baf30 */
+/* ADDRESS: GOLDDETL 0x005baf30 */
 int gm_HandleWunder(char* e)
 {
 	int r;

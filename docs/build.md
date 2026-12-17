@@ -180,7 +180,7 @@ download, extraction and hash steps.
 | GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; two `d3dx8-xpsp1.lib` objects extracted at build time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
 | German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
 
-`scripts/gate.sh` screens GoldTL and GoldDE against
+`scripts/gate.sh` screens GoldTL and GoldDETL against
 `references/dxsdk8/lib/d3dx8.lib` and skips that check when the file is missing.
 
 ## Prepare compiler images
@@ -197,7 +197,7 @@ make setup
 ```
 
 Use `make setup EDITION=goldtl` to fetch only that edition's toolchain.
-The choices are `goldtl`, `gold`, `server`, `goldde`, `serverde`, and
+The choices are `goldtl`, `gold`, `server`, `golddetl`, `serverde`, and
 `all` (the default). To refresh only the cache, run `make setup-toolchains`
 with the same selection.
 
@@ -244,7 +244,7 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 | `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
 | `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | |
-| `build/goldde/` | German client | [German client recipe](#link-the-german-client) | |
+| `build/golddetl/` | German client | [German client recipe](#link-the-german-client) | |
 
 Both client trees live inside `build/`.
 
@@ -253,14 +253,14 @@ Both client trees live inside `build/`.
 Supply `original/de/GildeGold_TL.exe` and prepare the pinned VC6 SP5 Processor Pack image.
 
 ```sh
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde \
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/golddetl \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
   -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDETL=ON
-uv run --frozen cmake --build build/goldde --config Release --target gildegold_tl --parallel "$(nproc)"
+uv run --frozen cmake --build build/golddetl --config Release --target gildegold_tl --parallel "$(nproc)"
 ```
 
-The comparison link writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/goldde/`. Its unresolved game providers use the German comparison scaffold.
+The comparison link writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/golddetl/`. Its unresolved game providers use the German comparison scaffold.
 
 ## Build the server
 
@@ -312,7 +312,7 @@ tree and also checks build-tree integrity, functions, lint (Rebrew and
 Python/shell/C89 hygiene), toolchain alignment and pins, and Wine load/exports.
 It requires raw file equality with `cmp`; the expected .text VirtualSize
 0x22846 and 100 imports come from `verify --whole-binary` and
-`rebrew binary pe`. It screens GoldTL and GoldDE against the D3DX8 archive when present
+`rebrew binary pe`. It screens GoldTL and GoldDETL against the D3DX8 archive when present
 (`references/dxsdk8/lib/d3dx8.lib`; skipped, not failed, when absent).
 The gate records server verdicts in managed metadata; run it only while
 sources are stable:

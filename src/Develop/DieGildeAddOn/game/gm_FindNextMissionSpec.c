@@ -3,7 +3,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x004b3ce0 */
 /* ADDRESS: GOLD 0x004b3b70 */
-/* ADDRESS: GOLDDE 0x004a1fd0 */
+/* ADDRESS: GOLDDETL 0x004a1fd0 */
 int* gm_FindNextMissionSpec(int key, int* previous)
 {
 	int i;

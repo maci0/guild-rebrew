@@ -4,7 +4,7 @@
 
 unsigned int vfs_fwrite(void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00509b30 */
+/* ADDRESS: GOLDDETL 0x00509b30 */
 int ls_SaveRelationMatrices(int x)
 {
 	int i;

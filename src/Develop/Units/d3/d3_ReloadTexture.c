@@ -6,7 +6,7 @@ extern unsigned long d3_LastReleaseRefCount;
 void d3_LoadTextureSurfaceTl(char* a);
 
 /* ADDRESS: GOLDTL 0x0045d040 */
-/* ADDRESS: GOLDDE 0x00451ff0 */
+/* ADDRESS: GOLDDETL 0x00451ff0 */
 char d3_ReloadTexture(char* a)
 {
 	void** t;

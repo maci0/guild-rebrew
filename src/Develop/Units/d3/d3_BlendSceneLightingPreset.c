@@ -20,7 +20,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* contex
 void UpdateSceneLighting(int a);
 
 /* ADDRESS: GOLDTL 0x00445f50 */
-/* ADDRESS: GOLDDE 0x0043daf0 */
+/* ADDRESS: GOLDDETL 0x0043daf0 */
 char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
 {
 	float pos;

@@ -23,7 +23,7 @@ typedef struct {
 } d2_UnlockSurface_obj;
 
 /* ADDRESS: GOLDTL 0x00476060 */
-/* ADDRESS: GOLDDE 0x00468410 */
+/* ADDRESS: GOLDDETL 0x00468410 */
 int d2_UnlockSurface(d2_UnlockSurface_obj* o)
 {
 	if (o->f3c == 0) {

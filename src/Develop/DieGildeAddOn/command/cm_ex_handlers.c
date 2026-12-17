@@ -17,7 +17,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x004cb9b0 */
 /* ADDRESS: GOLDTL 0x004cc530 */
-/* ADDRESS: GOLDDE 0x004b9d10 */
+/* ADDRESS: GOLDDETL 0x004b9d10 */
 int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 {
 	unsigned short* p;
@@ -38,7 +38,7 @@ int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 
 /* ADDRESS: GOLD 0x004cbbd0 */
 /* ADDRESS: GOLDTL 0x004cc750 */
-/* ADDRESS: GOLDDE 0x004b9f30 */
+/* ADDRESS: GOLDDETL 0x004b9f30 */
 int cm_ExBroadcastChatMessage(char* cmd, char* result)
 {
 	char* p;

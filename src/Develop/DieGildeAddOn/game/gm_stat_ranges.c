@@ -17,7 +17,7 @@ int gm_CheckStatInRange(int a)
 /* gm_IsInRange */
 
 /* ADDRESS: GOLDTL 0x00506df0 */
-/* ADDRESS: GOLDDE 0x004f2100 */
+/* ADDRESS: GOLDDETL 0x004f2100 */
 int gm_IsInRange(int x)
 {
 	int stat_range;

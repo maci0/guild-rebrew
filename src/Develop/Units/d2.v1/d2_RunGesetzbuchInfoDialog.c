@@ -11,7 +11,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b01a0 */
+/* ADDRESS: GOLDDETL 0x005b01a0 */
 void d2_RunGesetzbuchInfoDialog(int textId, int value)
 {
 	int h;

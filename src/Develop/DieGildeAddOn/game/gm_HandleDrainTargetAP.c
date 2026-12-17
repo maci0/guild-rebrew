@@ -38,7 +38,7 @@ void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b96e0 */
+/* ADDRESS: GOLDDETL 0x005b96e0 */
 int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 {
 	int result;

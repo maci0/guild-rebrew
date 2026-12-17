@@ -6,7 +6,7 @@ typedef struct {
 	int pad[6];
 } Slot;
 
-/* ADDRESS: GOLDDE 0x0058a690 */
+/* ADDRESS: GOLDDETL 0x0058a690 */
 int d2_FindSelectedListRow(Slot* tbl)
 {
 	int i;

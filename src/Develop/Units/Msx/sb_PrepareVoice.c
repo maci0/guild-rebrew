@@ -11,7 +11,7 @@ void msx_SetSampleVolume(int sample_handle, int value);
 void msx_SetSamplePan(int sample_handle, int value);
 void msx_SetSampleLoopCount(int sample_handle, int value);
 
-/* ADDRESS: GOLDDE 0x0041f320 */
+/* ADDRESS: GOLDDETL 0x0041f320 */
 /* ADDRESS: GOLD 0x00426030 */
 /* ADDRESS: GOLDTL 0x00422460 */
 Voice* sb_PrepareVoice(int bank_address, int sample_name_address)

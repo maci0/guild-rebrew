@@ -7,7 +7,7 @@ int strncmp(int, int, int);
 
 /* ADDRESS: GOLD 0x004d2650 */
 /* ADDRESS: GOLDTL 0x004d36b0 */
-/* ADDRESS: GOLDDE 0x004c09a0 */
+/* ADDRESS: GOLDDETL 0x004c09a0 */
 char d3_CollectConquerNode(int node)
 {
 	int index;

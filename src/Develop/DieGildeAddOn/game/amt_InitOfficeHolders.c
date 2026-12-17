@@ -31,7 +31,7 @@ int gm_ConvertUnitsToAmount(int, int);
 void amt_SpawnHistoricalOfficeHolders(void);
 extern unsigned char gm_ActiveTownIndex;
 /* ADDRESS: GOLDTL 0x00511c60 */
-/* ADDRESS: GOLDDE 0x004fc800 */
+/* ADDRESS: GOLDDETL 0x004fc800 */
 int amt_InitOfficeHolders(void)
 {
 	int active_flag_or_partner;

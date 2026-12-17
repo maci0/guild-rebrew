@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x00507130 */
-/* ADDRESS: GOLDDE 0x004f22d0 */
+/* ADDRESS: GOLDDETL 0x004f22d0 */
 int gm_GetJobTrainingAttributes(int skill, int* first, int* second)
 {
 	switch (skill) {

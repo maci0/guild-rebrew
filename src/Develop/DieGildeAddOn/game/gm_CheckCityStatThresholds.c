@@ -4,7 +4,7 @@
 
 double gm_GetCityStatsSummary(float*);
 
-/* ADDRESS: GOLDDE 0x004a3290 */
+/* ADDRESS: GOLDDETL 0x004a3290 */
 int gm_CheckCityStatThresholds(void)
 {
 	float buf[10];

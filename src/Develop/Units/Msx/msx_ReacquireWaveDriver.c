@@ -3,7 +3,7 @@ int msx_FindWaveDriverIndex(int);
 __declspec(dllimport) int __stdcall AIL_digital_handle_reacquire(int);
 __declspec(dllimport) int __stdcall PostMessageA(int, unsigned int, int*, int);
 
-/* ADDRESS: GOLDDE 0x00424da0 */
+/* ADDRESS: GOLDDETL 0x00424da0 */
 /* ADDRESS: GOLD 0x0042bab0 */
 /* ADDRESS: GOLDTL 0x0042a410 */
 void msx_ReacquireWaveDriver(int* audio, int window, unsigned int message)

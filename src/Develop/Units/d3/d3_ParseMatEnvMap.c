@@ -23,7 +23,7 @@ void d3_ValidateTextureDimensions(char* name, int flag);
 
 /* ADDRESS: GOLD 0x0044e7e0 */
 /* ADDRESS: GOLDTL 0x0044d010 */
-/* ADDRESS: GOLDDE 0x00442e00 */
+/* ADDRESS: GOLDDETL 0x00442e00 */
 void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 {
 	char* tok;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
-/* ADDRESS: GOLDDE 0x0055c3d0 */
+/* ADDRESS: GOLDDETL 0x0055c3d0 */
 int ahm_HasActiveLabFeature(char* e, unsigned short t)
 {
 	OBJECT_INSTANCE* r;

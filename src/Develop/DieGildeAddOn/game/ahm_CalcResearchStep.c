@@ -8,7 +8,7 @@ int* ahm_FindRecipeSlot(char*, unsigned int);
 int ahm_CalcResearchDuration(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004ecd50 */
-/* ADDRESS: GOLDDE 0x004d91a0 */
+/* ADDRESS: GOLDDETL 0x004d91a0 */
 float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* maxDuration)
 {
 	float x;

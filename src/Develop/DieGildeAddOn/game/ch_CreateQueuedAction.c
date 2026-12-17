@@ -17,7 +17,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040b130 */
+/* ADDRESS: GOLDDETL 0x0040b130 */
 CH_ACTION* ch_CreateQueuedAction(char* e, void (*done)(CH_ACTION* t), unsigned char level, int kind, ...)
 {
 	CH_ACTION* t;

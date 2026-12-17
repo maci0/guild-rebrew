@@ -11,7 +11,7 @@ int ai_StartHandleGrave(void);
 
 /* ADDRESS: GOLD 0x00490c00 */
 /* ADDRESS: GOLDTL 0x004901d0 */
-/* ADDRESS: GOLDDE 0x0047f080 */
+/* ADDRESS: GOLDDETL 0x0047f080 */
 int ai_RegisterGraveyardMethods(char* e)
 {
 	AM_METHOD d;

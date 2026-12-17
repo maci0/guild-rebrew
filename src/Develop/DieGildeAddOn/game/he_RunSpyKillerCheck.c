@@ -9,7 +9,7 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 void he_PostEntityMessage();
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55dd40: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55dd40: addresses read from its body (D18) */
 #define ADDR_6A7EA8 0x652118
 #define ADDR_6A7E3C 0x6520ac
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x56f9d0: lea at 0x56fabc, pushes at 0x56fb52/0x56fb83/0x56fbd7 */
@@ -22,7 +22,7 @@ extern char g_628dec[];
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
 /* ADDRESS: GOLDTL 0x00577e70 */
-/* ADDRESS: GOLDDE 0x0055dd40 */
+/* ADDRESS: GOLDDETL 0x0055dd40 */
 /* ADDRESS: GOLD 0x0056f9d0 */
 unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {

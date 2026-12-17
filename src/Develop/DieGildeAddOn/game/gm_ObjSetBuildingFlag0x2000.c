@@ -19,7 +19,7 @@ char* d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
 char* gm_SearchTable67(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005c0aa0 */
+/* ADDRESS: GOLDDETL 0x005c0aa0 */
 int gm_ObjSetBuildingFlag0x2000(char* e, char* request)
 {
 	Req req;

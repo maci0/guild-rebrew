@@ -15,7 +15,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 int gm_LookupSpecialObjectRecord(int, char*);
 
 /* ADDRESS: GOLDTL 0x005dd5a0 */
-/* ADDRESS: GOLDDE 0x005beb40 */
+/* ADDRESS: GOLDDETL 0x005beb40 */
 unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request)
 {
 	char pickerTitle[256];

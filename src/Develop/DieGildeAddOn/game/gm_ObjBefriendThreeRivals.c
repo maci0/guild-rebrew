@@ -20,7 +20,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005bf000 */
+/* ADDRESS: GOLDDETL 0x005bf000 */
 int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 {
 	Ent* picks[3];

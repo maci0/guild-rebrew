@@ -376,7 +376,7 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 }
 #else
 /* ADDRESS: GOLD 0x004f6f10 */
-/* ADDRESS: GOLDDE 0x004e50e0 */
+/* ADDRESS: GOLDDETL 0x004e50e0 */
 int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {
 	int state;

@@ -50,7 +50,7 @@ void __stdcall D3DXMatrixMultiply(void* out, void* a, void* b);
 void __stdcall D3DXMatrixTranslation(SceneMatrix* out, float x, float y, float z);
 void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
 
-/* ADDRESS: GOLDDE 0x00447830 */
+/* ADDRESS: GOLDDETL 0x00447830 */
 char d3_VisitRenderSceneNode(char* e, void* parent)
 {
 	char* o;

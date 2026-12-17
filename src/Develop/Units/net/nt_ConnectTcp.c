@@ -56,7 +56,7 @@ __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16
  * half-second select rounds; returns the socket or -1. */
 /* ADDRESS: GOLDTL 0x00420db0 */
-/* ADDRESS: GOLDDE 0x0041dc80 */
+/* ADDRESS: GOLDDETL 0x0041dc80 */
 int nt_ConnectTcp(char* host, int port)
 {
 	char startup_data[0x190];

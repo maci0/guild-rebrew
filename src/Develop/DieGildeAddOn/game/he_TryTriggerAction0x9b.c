@@ -35,7 +35,7 @@ void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0055d9f0 */
+/* ADDRESS: GOLDDETL 0x0055d9f0 */
 int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 {
 	float a;

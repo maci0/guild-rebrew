@@ -100,7 +100,7 @@ void d2_ApplyElementEnabled(int, int);
 #define g_14ac64c (*(char**) 0x14414ec)
 #endif
 
-/* ADDRESS: GOLDDE 0x005c24f0 */
+/* ADDRESS: GOLDDETL 0x005c24f0 */
 int d2_ShowNetworkLoadGame(const char* preview)
 {
 	int i;

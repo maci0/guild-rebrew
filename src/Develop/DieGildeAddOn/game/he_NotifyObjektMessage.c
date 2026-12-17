@@ -8,7 +8,7 @@ void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLD 0x005a8e50 */
-/* ADDRESS: GOLDDE 0x00596cd0 */
+/* ADDRESS: GOLDDETL 0x00596cd0 */
 void he_NotifyObjektMessage(ENTITY_SLOT* noticeEntity)
 {
 	char entityKind;

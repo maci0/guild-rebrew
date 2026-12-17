@@ -19,7 +19,7 @@ char* gm_SetupEntityQuery(char*);
 void d2_EnterBuildingObjekt(char*, int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00556370 */
+/* ADDRESS: GOLDDETL 0x00556370 */
 void he_RunEvent0x85(char* action)
 {
 	char* candidates[0x40];

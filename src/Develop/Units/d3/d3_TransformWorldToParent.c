@@ -80,7 +80,7 @@ void d3_TransformWorldToParent(
 }
 #else
 /* ADDRESS: GOLDTL 0x00445760 */
-/* ADDRESS: GOLDDE 0x0043d4f0 */
+/* ADDRESS: GOLDDETL 0x0043d4f0 */
 void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* out, int outAngles)
 {
 	D3_NODE* p;

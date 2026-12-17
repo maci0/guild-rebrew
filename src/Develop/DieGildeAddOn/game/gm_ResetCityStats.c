@@ -17,7 +17,7 @@ extern char gm_CityStatsBuffer[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004e6470 */
+/* ADDRESS: GOLDDETL 0x004e6470 */
 void gm_ResetCityStats(void)
 {
 	memset(&gm_DisasterState, 0, 36);

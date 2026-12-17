@@ -56,7 +56,7 @@ void d2_SetLabelText(int, char*);
 void d2_AddDisplayCounter(int key, int amt);
 void d2_LayoutEntityList(int);
 
-/* ADDRESS: GOLDDE 0x0058a150 */
+/* ADDRESS: GOLDDETL 0x0058a150 */
 int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
 {
 	int changed;

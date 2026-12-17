@@ -14,7 +14,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00410400 */
-/* ADDRESS: GOLDDE 0x0040f200 */
+/* ADDRESS: GOLDDETL 0x0040f200 */
 int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int* positionZ, int* timeAlpha)
 {
 	char* emitter;

@@ -9,7 +9,7 @@ float gm_CalcEntityFavor(int entityId, int targetId, int flags);
 int gm_HasActiveSpecialObject(char* entity, int objId);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
-/* ADDRESS: GOLDDE 0x00482880 */
+/* ADDRESS: GOLDDETL 0x00482880 */
 int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 {
 	TRIAL_EVENT_VIEW* trial_event;

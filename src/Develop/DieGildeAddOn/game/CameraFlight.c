@@ -4,7 +4,7 @@ extern char evt_CameraFlightErrStr[];
 int d3_StartCameraFlight(int duration, int count, ...);
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040e400 */
+/* ADDRESS: GOLDDETL 0x0040e400 */
 int CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
 {
 	if (((int (*)(int, int, int, int))

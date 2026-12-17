@@ -37,7 +37,7 @@ int io_AppendText(char*, ...);
 #define LANDKARTE_WINDOW_MODE (*(int*) (d2_CurrentWindow + 0x3c8))
 #endif
 
-/* ADDRESS: GOLDDE 0x005957d0 */
+/* ADDRESS: GOLDDETL 0x005957d0 */
 /* ADDRESS: GOLD 0x005a79f0 */
 int d2_InitLandkarteDialog(MsgBox* m)
 {

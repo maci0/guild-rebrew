@@ -4,7 +4,7 @@
 
 int gm_GetSeasonTreasury(char*, char);
 
-/* ADDRESS: GOLDDE 0x00488490 */
+/* ADDRESS: GOLDDETL 0x00488490 */
 int PrepareBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
 {
 	(void) kontext;

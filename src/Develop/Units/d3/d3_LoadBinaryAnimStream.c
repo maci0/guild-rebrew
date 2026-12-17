@@ -25,7 +25,7 @@ void vfs_ReadVec3(void*, void*);
 void ReportClientMessage(const char*);
 void CloseVfsStream(void*);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ANIM_STR_RB str_rb
 #define ANIM_RECORD_ALLOC_TAG str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_4
 #define ANIM_FRAME_TABLE_ALLOC_TAG str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_3
@@ -51,7 +51,7 @@ void CloseVfsStream(void*);
  * bytes; its frame records are 0xc0 bytes each. */
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
-/* ADDRESS: GOLDDE 0x00443ed0 */
+/* ADDRESS: GOLDDETL 0x00443ed0 */
 char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 {
 	int header_or_frame_value;

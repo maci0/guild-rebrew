@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDTL 0x00405180 */
-/* ADDRESS: GOLDDE 0x00404590 */
+/* ADDRESS: GOLDDETL 0x00404590 */
 void ch_ValidateActionLinks(void* owner, void* action)
 {
 	void* action_cursor;

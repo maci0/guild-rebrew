@@ -19,7 +19,7 @@ void d3_SelectSceneContext(int, int);
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004ffcc0 */
+/* ADDRESS: GOLDDETL 0x004ffcc0 */
 void init_LocalData(void)
 {
 	ENTITY_RECORD** p;

@@ -26,7 +26,7 @@ int gm_GetMsgField(char* pkt, unsigned short* q);
 int gm_GetStorageSlotCapacity(char* pkt, int item_id);
 unsigned short* gm_NextEntityQueryMatch(void);
 
-/* ADDRESS: GOLDDE 0x004f7bb0 */
+/* ADDRESS: GOLDDETL 0x004f7bb0 */
 int gm_CollectStockEntries(char* o, Stock* out, int producers)
 {
 	char* b;

@@ -4,7 +4,7 @@ __declspec(dllimport) void __stdcall AIL_init_sample(int);
 int msx_FindSampleHandleIndex(int);
 typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
 
-/* ADDRESS: GOLDDE 0x00424ff0 */
+/* ADDRESS: GOLDDETL 0x00424ff0 */
 /* ADDRESS: GOLDTL 0x0042a7c0 */
 int msx_InitSample(int sampleHandle)
 {

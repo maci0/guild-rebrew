@@ -4,7 +4,7 @@ int ai_FireCannonVolley(char* actor, char* cannon);
 
 /* ADDRESS: GOLD 0x0048f1d0 */
 /* ADDRESS: GOLDTL 0x0048e780 */
-/* ADDRESS: GOLDDE 0x0047d650 */
+/* ADDRESS: GOLDDETL 0x0047d650 */
 int ai_RunCannonTower(int actor, char* cannon_entry, char* secondary_entry)
 {
 	int cannon;

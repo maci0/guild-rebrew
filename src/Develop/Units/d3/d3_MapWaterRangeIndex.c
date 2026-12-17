@@ -9,7 +9,7 @@ typedef struct D3_WATER_RANGE_RECORD {
 /* SIZE 0x14 */
 
 /* ADDRESS: GOLDTL 0x0043c070 */
-/* ADDRESS: GOLDDE 0x00434d30 */
+/* ADDRESS: GOLDDETL 0x00434d30 */
 int d3_MapWaterRangeIndex(char* floor_cell, int x, int id, unsigned char tag)
 {
 	D3_WATER_RANGE_RECORD* range;

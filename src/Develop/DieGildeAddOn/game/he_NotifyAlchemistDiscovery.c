@@ -8,7 +8,7 @@
 void io_FormatTextBuffer(void*, int, void*, void*, void*, int);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597d30 */
+/* ADDRESS: GOLDDETL 0x00597d30 */
 void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void* record)
 {
 	char kind;

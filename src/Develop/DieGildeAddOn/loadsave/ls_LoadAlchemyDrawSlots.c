@@ -12,7 +12,7 @@ extern int ahm_AlchemyRngSeed;
 
 /* ADDRESS: GOLD 0x004ec140 */
 /* ADDRESS: GOLDTL 0x004edec0 */
-/* ADDRESS: GOLDDE 0x004da310 */
+/* ADDRESS: GOLDDETL 0x004da310 */
 int ls_LoadAlchemyDrawSlots(void* file)
 {
 	int drawSlotIndex;

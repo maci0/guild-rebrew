@@ -14,7 +14,7 @@ unsigned short gm_RandomMod(int);
 int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005761b0 */
+/* ADDRESS: GOLDDETL 0x005761b0 */
 void d3_TriggerFriedhofChatScript(void)
 {
 	int va;

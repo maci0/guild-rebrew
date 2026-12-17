@@ -39,7 +39,7 @@ int d2_CloseWindow(int);
 int io_AppendText(char*, ...);
 int gm_GetElapsedMinutes(void*, void*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f9bc0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f9bc0: addresses read from its body (D18) */
 #define ADDR_1038150 0xfdd5b0
 #define ITEM_STRIDE 0x2bc
 #elif defined(REBREW_GOLD)
@@ -61,7 +61,7 @@ int gm_GetElapsedMinutes(void*, void*);
 	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x24) = 1
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
-/* ADDRESS: GOLDDE 0x004f9bc0 */
+/* ADDRESS: GOLDDETL 0x004f9bc0 */
 void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 {
 	DEPENDENCY_DIAGRAM_NODE* p;

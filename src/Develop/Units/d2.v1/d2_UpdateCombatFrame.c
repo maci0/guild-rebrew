@@ -33,7 +33,7 @@ int d3_UpdateMineExplosions(void);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
-/* ADDRESS: GOLDDE 0x004c4cc0 */
+/* ADDRESS: GOLDDETL 0x004c4cc0 */
 void d2_UpdateCombatFrame(char* rec)
 {
 	ent2c l;

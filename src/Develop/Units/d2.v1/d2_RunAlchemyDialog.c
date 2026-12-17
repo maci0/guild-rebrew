@@ -42,7 +42,7 @@ extern char gm_TownTable[];
 #define ADDR_868060 ((int) gm_TownTable)
 void d2_RunAlchemyDialog(int, int);
 #define ADDR_5848B0 ((int) d2_RunAlchemyDialog)
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x56a570: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56a570: paired native operands (D18) */
 #define ADDR_14B5404 0x145a364
 #define ADDR_14B5428 0x145a388
 #define ADDR_14B542C 0x145a38c
@@ -70,7 +70,7 @@ void d2_RunAlchemyDialog(int, int);
 #define ALCHEMY_SHOW_TXT d2_ShowTxt
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
-/* ADDRESS: GOLDDE 0x0056a570 */
+/* ADDRESS: GOLDDETL 0x0056a570 */
 void d2_RunAlchemyDialog(char* a0)
 {
 	char msg[1024];

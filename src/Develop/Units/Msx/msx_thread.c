@@ -8,7 +8,7 @@ void msx_RunTrackThread(void* arg);
 
 /* ADDRESS: GOLD 0x00423770 */
 /* ADDRESS: GOLDTL 0x0041fa10 */
-/* ADDRESS: GOLDDE 0x0041ca60 */
+/* ADDRESS: GOLDDETL 0x0041ca60 */
 void msx_RunTrackThread(void* arg)
 {
 	LARGE_INTEGER counter;
@@ -30,7 +30,7 @@ void msx_RunTrackThread(void* arg)
 
 /* ADDRESS: GOLD 0x00423830 */
 /* ADDRESS: GOLDTL 0x0041fad0 */
-/* ADDRESS: GOLDDE 0x0041cb20 */
+/* ADDRESS: GOLDDETL 0x0041cb20 */
 int msx_InitDrivers(int channels, int bits_per_sample, int sample_rate)
 {
 	DWORD thread_id;

@@ -9,7 +9,7 @@ extern s_7e2ac0 he_ActionJobNames[48];
 
 /* ADDRESS: GOLD 0x00524940 */
 /* ADDRESS: GOLDTL 0x00529800 */
-/* ADDRESS: GOLDDE 0x00512a10 */
+/* ADDRESS: GOLDDETL 0x00512a10 */
 int d2_GetEntityGearIcons(char* entity, int* out)
 {
 	int n;

@@ -16,7 +16,7 @@ void d2_ShowPersonalbuch(char*, char*);
 void d2_ShowLagerOptions(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00583470 */
+/* ADDRESS: GOLDDETL 0x00583470 */
 void d2_RunTischlereiInteriorHud(char* e)
 {
 	int prod;

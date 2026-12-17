@@ -13,7 +13,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLD 0x004bb430 */
 /* ADDRESS: GOLDTL 0x004bb820 */
-/* ADDRESS: GOLDDE 0x004a9890 */
+/* ADDRESS: GOLDDETL 0x004a9890 */
 int gm_HandleMsg3fCheckState(int* request)
 {
 	char buf[0x400];

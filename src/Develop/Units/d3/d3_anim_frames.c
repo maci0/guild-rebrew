@@ -18,7 +18,7 @@ void d3_InvalidateSubTreeFlags(int node, int clearBit);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
-/* ADDRESS: GOLDDE 0x0042b7d0 */
+/* ADDRESS: GOLDDETL 0x0042b7d0 */
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 {
 	unsigned char f;
@@ -139,7 +139,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 /* Claims the first free animation slot of the context, fills it from the
  * named animation and the 12-byte options block, and returns the slot. */
 /* ADDRESS: GOLDTL 0x00434970 */
-/* ADDRESS: GOLDDE 0x0042df30 */
+/* ADDRESS: GOLDDETL 0x0042df30 */
 char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
 {
 	D3_ANIM* object;
@@ -241,7 +241,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 
 /* ADDRESS: GOLD 0x00435950 */
 /* ADDRESS: GOLDTL 0x00436a00 */
-/* ADDRESS: GOLDDE 0x0042ff20 */
+/* ADDRESS: GOLDDETL 0x0042ff20 */
 void d3_SetAnimFrame(int object, char* animState, int index)
 {
 	char* owner;

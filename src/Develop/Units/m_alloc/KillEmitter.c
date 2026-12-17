@@ -5,7 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040ffd0 */
-/* ADDRESS: GOLDDE 0x0040edd0 */
+/* ADDRESS: GOLDDETL 0x0040edd0 */
 int KillEmitter(int* allocation)
 {
 	if (m_is_tracked((void*) *allocation) != 0) {

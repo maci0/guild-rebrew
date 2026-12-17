@@ -21,7 +21,7 @@ void d3_FreeSlotBufferTables(void);
 #define SHUTDOWN_ACTIVE_FLAG main_WindowActivated
 #define SHUTDOWN_FREE_BUFFERS d3_FreeRenderVertexBuffers
 #endif
-/* ADDRESS: GOLDDE 0x0051fa30 */
+/* ADDRESS: GOLDDETL 0x0051fa30 */
 /* ADDRESS: GOLD 0x005316c0 */
 void main_ShutdownSubsystems(void)
 {

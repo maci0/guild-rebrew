@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00473150 */
-/* ADDRESS: GOLDDE 0x00466160 */
+/* ADDRESS: GOLDDETL 0x00466160 */
 void d2_ReleaseOverlaySprite(char* p)
 {
 	int i;

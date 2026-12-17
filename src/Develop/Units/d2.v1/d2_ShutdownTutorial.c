@@ -10,7 +10,7 @@ void sb_ReleaseSampleBank(int);
 void d2_FreeTutorialNodes(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00566990 */
+/* ADDRESS: GOLDDETL 0x00566990 */
 void d2_ShutdownTutorial(void)
 {
 	int i;

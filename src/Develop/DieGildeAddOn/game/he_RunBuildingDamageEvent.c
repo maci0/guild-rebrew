@@ -13,7 +13,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00537440 */
+/* ADDRESS: GOLDDETL 0x00537440 */
 void he_RunBuildingDamageEvent(char* u)
 {
 	unsigned char* cand[16];

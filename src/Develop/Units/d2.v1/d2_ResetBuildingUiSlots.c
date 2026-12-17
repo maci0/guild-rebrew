@@ -35,7 +35,7 @@ extern Slot d2_WareProdSlots[16];
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 
-/* ADDRESS: GOLDDE 0x00579e00 */
+/* ADDRESS: GOLDDETL 0x00579e00 */
 void d2_ResetBuildingUiSlots(void)
 {
 	int i;
@@ -199,12 +199,12 @@ typedef struct {
 	char pad70[0x88];
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5812a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5812a0: addresses read from its body (D18) */
 #define FRAME_TOKEN 0x5812a0
 #else
 #define FRAME_TOKEN 0x59c000
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5812a0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5812a0: paired native operands (D18) */
 #define PROD_ROW_INGREDIENT_IDS 0x7214e4
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
 #define PROD_ROW_FILTER_INDEX 0x72150c
@@ -226,7 +226,7 @@ typedef struct {
 #define ADDR_10162E8 0x10162e8
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
-/* ADDRESS: GOLDDE 0x005812a0 */
+/* ADDRESS: GOLDDETL 0x005812a0 */
 int d2_RunMetalProduktionDialog(char* building)
 {
 	Req_59c000 req;

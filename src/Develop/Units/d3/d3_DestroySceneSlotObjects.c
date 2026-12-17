@@ -15,7 +15,7 @@ extern Slot170_7731b8 gm_CannonTowers[8];
 
 void d3_SelectSceneContext(int, int);
 
-/* ADDRESS: GOLDDE 0x004dc040 */
+/* ADDRESS: GOLDDETL 0x004dc040 */
 void d3_DestroySceneSlotObjects(void)
 {
 	int save;

@@ -26,7 +26,7 @@ void gm_TryRecordCrime(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLD 0x00543260 */
 /* ADDRESS: GOLDTL 0x0054b150 */
-/* ADDRESS: GOLDDE 0x00531610 */
+/* ADDRESS: GOLDDETL 0x00531610 */
 void he_StartAction0x2e(char* entity)
 {
 	char buf[0x200];

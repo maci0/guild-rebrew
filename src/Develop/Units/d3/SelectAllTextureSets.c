@@ -23,7 +23,7 @@ void d3_VisitSceneObjects(
 );
 
 /* ADDRESS: GOLDTL 0x0040f4b0 */
-/* ADDRESS: GOLDDE 0x0040e2b0 */
+/* ADDRESS: GOLDDETL 0x0040e2b0 */
 int SelectAllTextureSets(char** args, char* pflag)
 {
 	struct query_40f4b0 q;

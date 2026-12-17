@@ -19,7 +19,7 @@ typedef struct Cmd {
 void cm_RequestChangeFloat(int, int, float);
 void io_FormatTextBuffer(char*, int, ...);
 
-/* ADDRESS: GOLDDE 0x005bd790 */
+/* ADDRESS: GOLDDETL 0x005bd790 */
 int gm_ObjBoostEntityHealth(Ent* ent, Cmd* cmd)
 {
 	char text[0x800];

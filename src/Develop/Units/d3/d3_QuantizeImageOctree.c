@@ -5,7 +5,7 @@
 extern int d3_OctreeTablesInitialized;
 int d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
 
-/* ADDRESS: GOLDDE 0x00419970 */
+/* ADDRESS: GOLDDETL 0x00419970 */
 int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
 {
 	if (d3_OctreeTablesInitialized == 0) {

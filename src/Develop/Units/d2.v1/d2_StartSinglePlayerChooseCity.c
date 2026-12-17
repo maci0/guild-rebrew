@@ -8,7 +8,7 @@ void d2_SetOverlayAnimation(int, int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
-/* ADDRESS: GOLDDE 0x00525f80 */
+/* ADDRESS: GOLDDETL 0x00525f80 */
 int d2_StartSinglePlayerChooseCity(void)
 {
 	int r;

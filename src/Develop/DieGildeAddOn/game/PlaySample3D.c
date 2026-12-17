@@ -9,7 +9,7 @@ int sb_StartVoice(int o, int a, int b);
 #include "Develop/Units/Msx/client_sound.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040fdc0 */
+/* ADDRESS: GOLDDETL 0x0040fdc0 */
 int PlaySample3D(int* a, int* b, int* c, int* d)
 {
 	int o;

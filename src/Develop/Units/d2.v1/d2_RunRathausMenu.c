@@ -11,7 +11,7 @@ extern int sv_ClickedObjekt;
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x0058dcc0 */
+/* ADDRESS: GOLDDETL 0x0058dcc0 */
 void d2_RunRathausMenu(void)
 {
 	int kauf;

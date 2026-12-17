@@ -5,7 +5,7 @@
 extern int d2_CloseWindow(int index);
 extern int d2_ReleaseSurface(void* o);
 /* ADDRESS: GOLDTL 0x00471e30 */
-/* ADDRESS: GOLDDE 0x00465330 */
+/* ADDRESS: GOLDDETL 0x00465330 */
 void d2_DestroyForm(int dialogIndex)
 {
 	D2_FORM_RECORD* base;

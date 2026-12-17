@@ -5,7 +5,7 @@
 
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005656d0 */
+/* ADDRESS: GOLDDETL 0x005656d0 */
 void d2_GrantTutorialGold(int a)
 {
 	if (a == 0) {

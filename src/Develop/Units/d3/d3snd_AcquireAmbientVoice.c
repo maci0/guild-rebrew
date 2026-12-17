@@ -12,7 +12,7 @@ int sb_PrepareVoice(int, char*);
 /* Native Gold ambient slots, handles, sample names and direct callees. */
 #define D3_AMBIENT_SLOT_A 0x631148
 #define D3_AMBIENT_SLOT_B 0x63119c
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define D3_AMBIENT_SLOT_A 0x65f040
 #define D3_AMBIENT_SLOT_B 0x65f094
 #else
@@ -21,7 +21,7 @@ int sb_PrepareVoice(int, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00419640 */
-/* ADDRESS: GOLDDE 0x00417380 */
+/* ADDRESS: GOLDDETL 0x00417380 */
 /* ADDRESS: GOLD 0x00418080 */
 unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 {

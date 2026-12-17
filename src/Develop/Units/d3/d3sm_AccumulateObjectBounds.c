@@ -6,7 +6,7 @@ void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 /* Clamps eight 0x50-byte rows of the corner buffer against the first
  * three floats: low corner to the minimum, +0x10 corner to the maximum. */
 /* ADDRESS: GOLDTL 0x0045a910 */
-/* ADDRESS: GOLDDE 0x0044f9d0 */
+/* ADDRESS: GOLDDETL 0x0044f9d0 */
 char d3sm_AccumulateObjectBounds(char* object, float* bounds)
 {
 	unsigned int draw_data_address;

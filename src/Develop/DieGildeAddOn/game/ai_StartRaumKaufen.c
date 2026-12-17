@@ -19,7 +19,7 @@ struct unit* he_StartHandlungSearch(int, ...);
 struct unit* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x004974e0 */
-/* ADDRESS: GOLDDE 0x00485f60 */
+/* ADDRESS: GOLDDETL 0x00485f60 */
 int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
 {
 	BUILDING_RECORD* building;

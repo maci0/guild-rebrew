@@ -13,7 +13,7 @@ extern void __stdcall D3DXVec3TransformCoord(float* dst, unsigned int* src, void
 extern void __stdcall D3DXVec3Project(float* dst, unsigned int* src, char* a, float* b, float* c, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00444ff0 */
-/* ADDRESS: GOLDDE 0x0043cd80 */
+/* ADDRESS: GOLDDETL 0x0043cd80 */
 unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
 {
 	char* holder;

@@ -40,7 +40,7 @@ void gm_AddTime(Clock* c, int a, int b, int d);
 
 /* One step of the accident simulation: walks twelve players in a
  * pseudo-random order and rolls an accident for each. */
-/* ADDRESS: GOLDDE 0x0053abd0 */
+/* ADDRESS: GOLDDETL 0x0053abd0 */
 /* ADDRESS: GOLD 0x0054c7c0 */
 void RunSimUnfall(char* s)
 {

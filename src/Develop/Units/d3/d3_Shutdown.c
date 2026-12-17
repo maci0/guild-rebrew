@@ -170,7 +170,7 @@ void d3_ResetLightBuffers(void);
 void d3_ShutdownFinalNoop(void);
 
 /* ADDRESS: GOLDTL 0x00439490 */
-/* ADDRESS: GOLDDE 0x004323a0 */
+/* ADDRESS: GOLDDETL 0x004323a0 */
 void d3_Shutdown(void)
 {
 	int saved;

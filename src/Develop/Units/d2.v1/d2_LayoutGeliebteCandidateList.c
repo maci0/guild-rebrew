@@ -34,7 +34,7 @@ void d2_ShowCenteredText(int, int, int, int, int);
 void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
-/* ADDRESS: GOLDDE 0x005ae0b0 */
+/* ADDRESS: GOLDDETL 0x005ae0b0 */
 int d2_LayoutGeliebteCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
 	int y;

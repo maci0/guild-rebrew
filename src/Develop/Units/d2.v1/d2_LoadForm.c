@@ -326,7 +326,7 @@ int d2_LoadForm(short x, short y, char* name)
 	return slot;
 }
 #else
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x463d60: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x463d60: addresses read from its body (D18) */
 #define FORM_ADDR(tl, de) (de)
 #define ADDR_1038580 0xfdd9e0
 #else
@@ -334,7 +334,7 @@ int d2_LoadForm(short x, short y, char* name)
 #define ADDR_1038580 0x1038580
 #endif
 /* ADDRESS: GOLDTL 0x00470820 */
-/* ADDRESS: GOLDDE 0x00463d60 */
+/* ADDRESS: GOLDDETL 0x00463d60 */
 int d2_LoadForm(int posX, int posY, char* formName)
 {
 	char error_message_buffer[256];

@@ -9,7 +9,7 @@ void evt_LogScriptError(int*, int, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040c910 */
+/* ADDRESS: GOLDDETL 0x0040c910 */
 int StopCharacter(void* actorRef)
 {
 	void* actor;

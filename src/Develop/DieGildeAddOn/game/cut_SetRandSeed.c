@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-/* ADDRESS: GOLDDE 0x004d3480 */
+/* ADDRESS: GOLDDETL 0x004d3480 */
 void cut_SetRandSeed(int seed)
 {
 	char buf[0x40];

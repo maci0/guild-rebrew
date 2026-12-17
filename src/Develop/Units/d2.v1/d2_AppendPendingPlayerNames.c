@@ -16,7 +16,7 @@ extern char str_dollar_A[];
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x004d1990 */
+/* ADDRESS: GOLDDETL 0x004d1990 */
 void d2_AppendPendingPlayerNames(unsigned char* ctx)
 {
 	int i;

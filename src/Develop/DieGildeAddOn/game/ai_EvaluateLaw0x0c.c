@@ -22,7 +22,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x00491b10 */
 /* ADDRESS: GOLDTL 0x004910e0 */
-/* ADDRESS: GOLDDE 0x0047ff90 */
+/* ADDRESS: GOLDDETL 0x0047ff90 */
 int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

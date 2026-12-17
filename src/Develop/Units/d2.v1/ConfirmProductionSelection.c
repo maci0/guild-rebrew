@@ -42,7 +42,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* Inferred name from the selection dialog and production-command packet. */
-/* ADDRESS: GOLDDE 0x00593cf0 */
+/* ADDRESS: GOLDDETL 0x00593cf0 */
 int ConfirmProductionSelection(int unused, char* a)
 {
 	int btn1;

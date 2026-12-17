@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-/* ADDRESS: GOLDDE 0x004f81c0 */
+/* ADDRESS: GOLDDETL 0x004f81c0 */
 short* gm_ResolveEntityOwnerBuilding(short* entity)
 {
 	BUILDING_RECORD* dynamic_ent;

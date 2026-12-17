@@ -46,7 +46,7 @@ void d3_SetFloorMipmapping(unsigned char);
 void d3_ReleaseUnusedSceneObjects(void);
 void d3_SetGammaParams(float*, float*, float*);
 
-/* ADDRESS: GOLDDE 0x005c3800 */
+/* ADDRESS: GOLDDETL 0x005c3800 */
 void d3_ApplyGraphicsOptions(void)
 {
 	unsigned char hi;

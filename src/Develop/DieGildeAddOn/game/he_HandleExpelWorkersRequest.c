@@ -5,7 +5,7 @@
 /* clang-format on */
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e6310 */
+/* ADDRESS: GOLDDETL 0x004e6310 */
 int he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
 {
 	int result;

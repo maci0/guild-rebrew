@@ -23,7 +23,7 @@ ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 
 /* ADDRESS: GOLD 0x004a58d0 */
 /* ADDRESS: GOLDTL 0x004a5340 */
-/* ADDRESS: GOLDDE 0x00493d40 */
+/* ADDRESS: GOLDDETL 0x00493d40 */
 int ai_SelectRankedCandidates(
 	unsigned short* actor,
 	unsigned int requested_count,

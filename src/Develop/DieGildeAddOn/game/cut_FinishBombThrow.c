@@ -14,10 +14,10 @@ void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004d4d80 */
-/* ADDRESS: GOLDDE 0x004c1cd0 */
+/* ADDRESS: GOLDDETL 0x004c1cd0 */
 void cut_FinishBombThrow(char* a0)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CUT_BOMB_SAMPLE_NAME 0x63649c
 #else
 #define CUT_BOMB_SAMPLE_NAME 0x68be64
@@ -43,7 +43,7 @@ void cut_FinishBombThrow(char* a0)
 		}
 	}
 #undef CUT_BOMB_SAMPLE_NAME
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef cut_BombSampleBank
 #undef cut_ActivePlayerEntity
 #undef cut_CombatActive

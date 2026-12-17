@@ -116,7 +116,7 @@ typedef struct Master47de Master47de;
 #define RESOURCE_SCENE_STRIDE 0x3e0
 #define RESOURCE_COPY_COUNT 0xf895bc
 #define RESOURCE_COPY_BUFFER 0xf89740
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define RESOURCE_SCENE_GRID 0xfe826c
 #define RESOURCE_SCENE_STRIDE 0x3dc
 #define RESOURCE_COPY_COUNT 0xfb577c
@@ -129,7 +129,7 @@ typedef struct Master47de Master47de;
 #endif
 
 /* ADDRESS: GOLDTL 0x0047f6b0 */
-/* ADDRESS: GOLDDE 0x0046e660 */
+/* ADDRESS: GOLDDETL 0x0046e660 */
 void ai_RunResourceMaster(Master47de* master)
 {
 	register char* prod_slot;

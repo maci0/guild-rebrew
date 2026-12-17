@@ -18,7 +18,7 @@ extern char* d3_TextureBank;
 
 void d3_LoadTextureSurfaceTl(D3_TEX_RELOAD_REC* r);
 
-/* ADDRESS: GOLDDE 0x00451f50 */
+/* ADDRESS: GOLDDETL 0x00451f50 */
 void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS cb)
 {
 	D3_TEX_RELOAD_REC* r;

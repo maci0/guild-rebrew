@@ -17,7 +17,7 @@ void d3_AppendObjectSibling(D3_SCENE_NODE* a, D3_SCENE_NODE* b);
 void d3_RegisterSceneObjectTl(D3_SCENE_NODE* b);
 
 /* ADDRESS: GOLDTL 0x00439c00 */
-/* ADDRESS: GOLDDE 0x00432b10 */
+/* ADDRESS: GOLDDETL 0x00432b10 */
 void d3_AttachSceneNode(D3_SCENE_NODE* a, D3_SCENE_NODE* b)
 {
 	b->isRoot = a == 0;

@@ -10,7 +10,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_ShowBlutracheDialog(char*);
 
-/* ADDRESS: GOLDDE 0x005c7c10 */
+/* ADDRESS: GOLDDETL 0x005c7c10 */
 void d2_RunTheaterInteriorHud(int a)
 {
 	int x;

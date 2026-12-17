@@ -10,7 +10,7 @@ extern char str_contact_BEICHTE[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00590d60 */
+/* ADDRESS: GOLDDETL 0x00590d60 */
 void d2_RunBeichtstuhlMenu(int building)
 {
 	int x;

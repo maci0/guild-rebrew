@@ -86,7 +86,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_FIND d3_FindSceneObjectGold
 #else
 #define CITY_GRID tp_ch_PathGrid
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CITY_BASE_X 0x8103ec
 #define CITY_BASE_Y 0x8103f0
 #else
@@ -131,7 +131,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_FIND d3_FindSceneObject
 #endif
 /* ADDRESS: GOLDTL 0x005b0230 */
-/* ADDRESS: GOLDDE 0x00594c30 */
+/* ADDRESS: GOLDDETL 0x00594c30 */
 /* ADDRESS: GOLD 0x005a6e00 */
 void d2_BuildCityScrollMap(char* town)
 {

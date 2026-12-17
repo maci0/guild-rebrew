@@ -37,7 +37,7 @@ void ch_RunAnimationScript();
  * the calling script waits for it when it blocks. */
 /* ADDRESS: GOLD 0x0040bfc0 */
 /* ADDRESS: GOLDTL 0x0040cee0 */
-/* ADDRESS: GOLDDE 0x0040bcf0 */
+/* ADDRESS: GOLDDETL 0x0040bcf0 */
 int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level, char** sound)
 {
 	char* task;
@@ -71,7 +71,7 @@ int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level
 /* Task callback for PlayCharacterAniScript(): loads the script named in the
  * task, runs it, and passes the task parameter to it. */
 /* ADDRESS: GOLDTL 0x0040cfb0 */
-/* ADDRESS: GOLDDE 0x0040bdc0 */
+/* ADDRESS: GOLDDETL 0x0040bdc0 */
 void ch_RunAnimationScript(char* task)
 {
 	EVT_SCRIPT_RECORD* script;
@@ -87,7 +87,7 @@ void ch_RunAnimationScript(char* task)
  * script; the calling script waits for it when it blocks. */
 /* ADDRESS: GOLD 0x0040c0d0 */
 /* ADDRESS: GOLDTL 0x0040cff0 */
-/* ADDRESS: GOLDDE 0x0040be00 */
+/* ADDRESS: GOLDDETL 0x0040be00 */
 int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* level, char** func)
 {
 	char* task;
@@ -131,7 +131,7 @@ int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* l
  * integer parameter handed to the script. */
 /* ADDRESS: GOLD 0x0040c210 */
 /* ADDRESS: GOLDTL 0x0040d130 */
-/* ADDRESS: GOLDDE 0x0040bf40 */
+/* ADDRESS: GOLDDETL 0x0040bf40 */
 int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char* level, char** func, int* param)
 {
 	char* task;

@@ -9,7 +9,7 @@ char* sb_FindSampleByName(char* bank, const char* name);
 void sb_LoadEntry(char* bank, char* sample);
 int sb_StartVoice(Voice* voice, int fade_in, int loop_limit);
 
-/* ADDRESS: GOLDDE 0x00420340 */
+/* ADDRESS: GOLDDETL 0x00420340 */
 /* ADDRESS: GOLD 0x00427050 */
 /* ADDRESS: GOLDTL 0x004235b0 */
 Voice* sb_PlayPrioritizedVoice(

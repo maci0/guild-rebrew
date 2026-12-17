@@ -17,7 +17,7 @@ extern int he_HandlungFilterTarget;
 
 HE_ACTION* he_fn_Handlung(void);
 
-/* ADDRESS: GOLDDE 0x0052ca20 */
+/* ADDRESS: GOLDDETL 0x0052ca20 */
 HE_ACTION* he_StartHandlungSearch(int n, ...)
 {
 	va_list ap;

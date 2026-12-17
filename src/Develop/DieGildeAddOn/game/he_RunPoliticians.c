@@ -19,7 +19,7 @@ int he_ReturnPoliticianFromJob(struct job*);
 int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x005401f0 */
+/* ADDRESS: GOLDDETL 0x005401f0 */
 void he_RunPoliticians(char* u)
 {
 	int n;

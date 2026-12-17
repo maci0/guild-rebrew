@@ -15,7 +15,7 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x004a4e80 */
+/* ADDRESS: GOLDDETL 0x004a4e80 */
 int gm_ApplyEntityPercentDebit(void* request)
 {
 	int n;

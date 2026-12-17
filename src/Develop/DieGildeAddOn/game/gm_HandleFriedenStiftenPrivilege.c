@@ -4,7 +4,7 @@ void io_FormatTextBuffer(void* buffer, int format, ...);
 
 /* ADDRESS: GOLD 0x004f7400 */
 /* ADDRESS: GOLDTL 0x004f97f0 */
-/* ADDRESS: GOLDDE 0x004e55d0 */
+/* ADDRESS: GOLDDETL 0x004e55d0 */
 int gm_HandleFriedenStiftenPrivilege(char* rec, int* ctx)
 {
 	int action;

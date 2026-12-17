@@ -113,7 +113,7 @@ void d2_FreeWindowSlot(int);
 #define D2_CTL_FLAGS1D0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].flags_1c0)
 #define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_1d0)
 #else
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57eb00: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x57eb00: addresses read from its body (D18) */
 #define ADDR_6AA298 0x654440
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
@@ -153,7 +153,7 @@ void d2_FreeWindowSlot(int);
 #define D2_CTL_V1E0(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_1e0)))
 #endif
 /* ADDRESS: GOLDTL 0x00599350 */
-/* ADDRESS: GOLDDE 0x0057eb00 */
+/* ADDRESS: GOLDDETL 0x0057eb00 */
 void d2_ShowBuildingMenu(void)
 {
 	int gm_CheckEntityStock(void*, int, unsigned char);

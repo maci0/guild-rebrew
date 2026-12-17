@@ -44,7 +44,7 @@ int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x005e0140 */
-/* ADDRESS: GOLDDE 0x005c16a0 */
+/* ADDRESS: GOLDDETL 0x005c16a0 */
 void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* records, char* path, int mode)
 {
 	int i, count, file, index, element, x;

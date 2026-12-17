@@ -31,7 +31,7 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_StepCommandQueue(void);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x004fc240 */
+/* ADDRESS: GOLDDETL 0x004fc240 */
 void gm_InitCityOfficialsAndCitizens(void)
 {
 	int flag;

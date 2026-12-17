@@ -22,7 +22,7 @@ int io_AppendText(char*, ...);
 #define MEISTER_DLG_ACCEPT_ACTION 2
 #endif
 
-/* ADDRESS: GOLDDE 0x005406c0 */
+/* ADDRESS: GOLDDETL 0x005406c0 */
 void he_RunMeisterpruefungNoticePrompt(char* u)
 {
 	HE_ACTION_RECORD* o;

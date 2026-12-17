@@ -12,7 +12,7 @@ void d2_RunKanoneUI(int h);
 void d2_RunDomizilKanoneMenu(int dlg, char* msg);
 
 /* ADDRESS: GOLDTL 0x0058ae60 */
-/* ADDRESS: GOLDDE 0x00570b20 */
+/* ADDRESS: GOLDDETL 0x00570b20 */
 void d2_RunDomizilKanoneMenu(int dlg, char* msg)
 {
 	char* control;

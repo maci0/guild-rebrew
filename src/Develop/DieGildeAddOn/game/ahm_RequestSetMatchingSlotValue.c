@@ -21,7 +21,7 @@ typedef struct {
 int ahm_CheckFlag(void* p);
 int ahm_FindRecipeSlot(void* p, int id);
 int cm_RequestAhmCommand(void* m);
-/* ADDRESS: GOLDDE 0x004dae00 */
+/* ADDRESS: GOLDDETL 0x004dae00 */
 /* ADDRESS: GOLDTL 0x004eea30 */
 int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
 {

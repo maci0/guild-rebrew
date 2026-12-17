@@ -51,7 +51,7 @@ void d2_MoveElement(short, short, int);
 #endif
 
 /* ADDRESS: GOLD 0x0053db90 */
-/* ADDRESS: GOLDDE 0x0052bf60 */
+/* ADDRESS: GOLDDETL 0x0052bf60 */
 void d2_CreateEventBar(void)
 {
 	int i;

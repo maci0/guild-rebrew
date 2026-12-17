@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x00426630 */
 /* ADDRESS: GOLDTL 0x00422aa0 */
-/* ADDRESS: GOLDDE 0x0041f920 */
+/* ADDRESS: GOLDDETL 0x0041f920 */
 char* sb_GetLastBank(void)
 {
 	SB_SAMPLE_BANK* bank;

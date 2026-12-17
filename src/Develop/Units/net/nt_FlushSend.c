@@ -6,7 +6,7 @@ __declspec(dllimport) int __stdcall WSAGetLastError(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
 
-/* ADDRESS: GOLDDE 0x0041e160 */
+/* ADDRESS: GOLDDETL 0x0041e160 */
 int nt_FlushSend(void)
 {
 	int bytes_sent;

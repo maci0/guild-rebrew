@@ -9,7 +9,7 @@ extern char str_d2_SubRefcount_invalid_refcount[];
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00469960 */
-/* ADDRESS: GOLDDE 0x0045d280 */
+/* ADDRESS: GOLDDETL 0x0045d280 */
 void d2_SubRefcount(int i)
 {
 	D2_FILE_OBJ* e;

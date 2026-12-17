@@ -30,7 +30,7 @@ int gm_GetBuildingTechEffect(int, int, int);
 void gm_UpdateEntityPregnancy(char*);
 
 /* ADDRESS: GOLDTL 0x004fe5f0 */
-/* ADDRESS: GOLDDE 0x004ea070 */
+/* ADDRESS: GOLDDETL 0x004ea070 */
 double gm_AgeAndUpdateEntity(char* entity)
 {
 	char msg[0xf8];

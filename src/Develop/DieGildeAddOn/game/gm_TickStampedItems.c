@@ -25,7 +25,7 @@ void cm_SendSellObjekt(int, int, int, int, char, int);
 void io_FormatTextBuffer(char*, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 /* ADDRESS: GOLDTL 0x005c6310 */
-/* ADDRESS: GOLDDE 0x005a8590 */
+/* ADDRESS: GOLDDETL 0x005a8590 */
 /* ADDRESS: GOLD 0x005ba8a0 */
 void gm_TickStampedItems(void)
 {

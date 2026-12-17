@@ -13,7 +13,7 @@ void cm_SendCopyEntityData(int packet);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00488e10 */
-/* ADDRESS: GOLDDE 0x00477ce0 */
+/* ADDRESS: GOLDDETL 0x00477ce0 */
 void ai_SendAction0x8f(char* e)
 {
 	char s[0xf8];
@@ -60,7 +60,7 @@ void ai_SendAction0x8f(char* e)
 	*(int*) (s + 0x60) = r->entity_id.s32;
 #if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 	p = (char*) 0x79cd40;
 #else
 	p = (char*) 0x7f4ca0;

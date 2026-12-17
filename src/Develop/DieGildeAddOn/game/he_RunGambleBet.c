@@ -8,7 +8,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 int he_FreeAction(char* entity);
 
 /* ADDRESS: GOLDTL 0x00550be0 */
-/* ADDRESS: GOLDDE 0x00537010 */
+/* ADDRESS: GOLDDETL 0x00537010 */
 void he_RunGambleBet(char* entity)
 {
 	char buf[0x418];

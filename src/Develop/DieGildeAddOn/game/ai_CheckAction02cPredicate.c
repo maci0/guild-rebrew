@@ -7,7 +7,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x004a9080 */
 /* ADDRESS: GOLDTL 0x004a91a0 */
-/* ADDRESS: GOLDDE 0x004974e0 */
+/* ADDRESS: GOLDDETL 0x004974e0 */
 int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, char* out)
 {
 	int d[32];

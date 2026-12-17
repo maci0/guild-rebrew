@@ -41,7 +41,7 @@ void cm_SendCopyEntityData(struct msg*);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
-/* ADDRESS: GOLDDE 0x00561fa0 */
+/* ADDRESS: GOLDDETL 0x00561fa0 */
 void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 {
 	struct msg m;

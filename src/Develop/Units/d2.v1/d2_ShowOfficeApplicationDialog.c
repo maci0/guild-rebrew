@@ -36,7 +36,7 @@ int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0058e520 */
+/* ADDRESS: GOLDDETL 0x0058e520 */
 void d2_ShowOfficeApplicationDialog(void)
 {
 	int flag;

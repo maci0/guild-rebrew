@@ -16,7 +16,7 @@ extern int g_1040954;
 extern int g_1040c78;
 extern int d3_RenderVertexBufferCursor;
 
-/* ADDRESS: GOLDDE 0x00447b30 */
+/* ADDRESS: GOLDDETL 0x00447b30 */
 void d3_InitRenderVertexBuffer(void)
 {
 	unsigned int fvf;

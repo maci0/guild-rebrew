@@ -7,7 +7,7 @@
 char* evt_FindScriptById(int);
 void main_RunFrameLoop(int, unsigned int);
 
-/* ADDRESS: GOLDDE 0x00519c50 */
+/* ADDRESS: GOLDDETL 0x00519c50 */
 void evt_WaitForScriptExit(int script_id)
 {
 	unsigned int fl;

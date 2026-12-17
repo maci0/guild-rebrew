@@ -7,7 +7,7 @@ extern char str_empty[];
 void io_FormatTextBuffer(void*, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00596bd0 */
+/* ADDRESS: GOLDDETL 0x00596bd0 */
 void he_NotifyConfession(void* entity, void* recipient, int church)
 {
 	char t;

@@ -7,14 +7,14 @@ void amt_SetSpecialOfficeIndex(int value)
 	amt_SelectedSpecialOfficeIdx = value;
 }
 #else
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define SPECIAL_OFFICE_INDEX 0x71bbf0
 #else
 #define SPECIAL_OFFICE_INDEX 0x7728d0
 #endif
 
 /* ADDRESS: GOLDTL 0x004ad2d0 */
-/* ADDRESS: GOLDDE 0x0049b610 */
+/* ADDRESS: GOLDDETL 0x0049b610 */
 void amt_SetSpecialOfficeIndex(int index)
 {
 	*(int*) SPECIAL_OFFICE_INDEX = index;

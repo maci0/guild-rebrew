@@ -39,7 +39,7 @@ void d2_PositionControl(int x, int y, int slot);
 /* clang-format on */
 void d2_MoveElement(int x, int y, int slot);
 #endif
-/* ADDRESS: GOLDDE 0x0045ca10 */
+/* ADDRESS: GOLDDETL 0x0045ca10 */
 /* ADDRESS: GOLD 0x0046c1c0 */
 void d2_CenterElement(int slot)
 {

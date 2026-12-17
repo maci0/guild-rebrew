@@ -25,7 +25,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x0056caf0 */
-/* ADDRESS: GOLDDE 0x00552af0 */
+/* ADDRESS: GOLDDETL 0x00552af0 */
 /* Five-state job machine. State 0 queues the search request, state 1 picks
  * the nearest of the sixteen stored entity ids and stores it as the new
  * target, state 2 drops that target and reports the removal, state 3

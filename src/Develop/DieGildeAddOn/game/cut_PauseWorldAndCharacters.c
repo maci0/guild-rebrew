@@ -5,7 +5,7 @@
 /* clang-format on */
 void ch_SetAnimationPaused(char*, int);
 
-/* ADDRESS: GOLDDE 0x004d21d0 */
+/* ADDRESS: GOLDDETL 0x004d21d0 */
 void cut_PauseWorldAndCharacters(void)
 {
 	char** p;

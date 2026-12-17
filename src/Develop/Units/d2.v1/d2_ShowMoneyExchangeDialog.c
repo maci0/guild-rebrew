@@ -59,7 +59,7 @@ int main_RunFrameLoop(void*, int);
 int d3_EndCameraAndUiMode(void);
 char* itoa(int, char*, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58a6e0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
 #else
 #define ADDR_8680B4 0x8680b4
@@ -116,7 +116,7 @@ void d2_ApplyElementEnabled(int, int);
 #endif
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
-/* ADDRESS: GOLDDE 0x0058a6e0 */
+/* ADDRESS: GOLDDETL 0x0058a6e0 */
 int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 {
 	int offset_or_control_id;

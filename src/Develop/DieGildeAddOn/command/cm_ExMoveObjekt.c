@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* ADDRESS: GOLD 0x004c7c30 */
 /* ADDRESS: GOLDTL 0x004c87d0 */
-/* ADDRESS: GOLDDE 0x004b5fb0 */
+/* ADDRESS: GOLDDETL 0x004b5fb0 */
 int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 {
 	char* dyn;

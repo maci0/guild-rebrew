@@ -1,6 +1,6 @@
 extern char d3_Universes[];
 
-/* ADDRESS: GOLDDE 0x00411900 */
+/* ADDRESS: GOLDDETL 0x00411900 */
 int d3_GetContextIndex(char* p)
 {
 	int r;

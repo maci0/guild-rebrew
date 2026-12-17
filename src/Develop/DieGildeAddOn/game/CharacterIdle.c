@@ -8,7 +8,7 @@ extern char str_CharacterIdle_Invalid_character[];
 
 void evt_LogScriptError(void*, int, void*);
 
-/* ADDRESS: GOLDDE 0x0040c8d0 */
+/* ADDRESS: GOLDDETL 0x0040c8d0 */
 int CharacterIdle(int** charakter_argument)
 {
 	void* g;

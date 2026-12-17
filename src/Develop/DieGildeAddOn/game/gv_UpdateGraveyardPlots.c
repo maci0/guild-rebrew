@@ -45,7 +45,7 @@ extern int cm_SendCopyEntityData(void* msg);
 
 /* ADDRESS: GOLD 0x004f1de0 */
 /* ADDRESS: GOLDTL 0x004f3ef0 */
-/* ADDRESS: GOLDDE 0x004dffb0 */
+/* ADDRESS: GOLDDETL 0x004dffb0 */
 void gv_UpdateGraveyardPlots(char* entity)
 {
 	int n;

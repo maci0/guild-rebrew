@@ -3,7 +3,7 @@
  * reference encodings. */
 /* ADDRESS: GOLD 0x005d3b50 */
 /* ADDRESS: GOLDTL 0x005e0090 */
-/* ADDRESS: GOLDDE 0x005c15f0 */
+/* ADDRESS: GOLDDETL 0x005c15f0 */
 __declspec(naked) void ls_AssignSavegameSlot(void)
 {
 	/* clang-format off */

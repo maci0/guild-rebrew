@@ -61,14 +61,14 @@ int cm_SendCopyEntityData(Packet*);
 void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ENTITY_SCAN_END 0x802144
 #else
 #define ENTITY_SCAN_END 0x85a0a4
 #endif
 
 /* ADDRESS: GOLDTL 0x00509fc0 */
-/* ADDRESS: GOLDDE 0x004f5040 */
+/* ADDRESS: GOLDDETL 0x004f5040 */
 void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
 {
 	char buf[0x800];

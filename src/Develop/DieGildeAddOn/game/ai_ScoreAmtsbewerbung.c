@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004973e0 */
 /* ADDRESS: GOLDTL 0x00496dc0 */
-/* ADDRESS: GOLDDE 0x00485860 */
+/* ADDRESS: GOLDDETL 0x00485860 */
 int ai_ScoreAmtsbewerbung(
 	float* o1,
 	float* o2,

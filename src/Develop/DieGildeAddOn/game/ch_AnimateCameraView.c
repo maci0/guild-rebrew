@@ -4,7 +4,7 @@
 void d3_FreeObjectAnimation(void*);
 void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
-/* ADDRESS: GOLDDE 0x00404b00 */
+/* ADDRESS: GOLDDETL 0x00404b00 */
 void ch_AnimateCameraView(char* object, int view, int mode)
 {
 	float rotation[3];

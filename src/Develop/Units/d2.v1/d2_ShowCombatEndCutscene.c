@@ -71,7 +71,7 @@ void gm_AdjustGebaeudeCondition(char*, int);
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 
 /* ADDRESS: GOLDTL 0x004d6170 */
-/* ADDRESS: GOLDDE 0x004c30c0 */
+/* ADDRESS: GOLDDETL 0x004c30c0 */
 void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 {
 	volatile int mode;

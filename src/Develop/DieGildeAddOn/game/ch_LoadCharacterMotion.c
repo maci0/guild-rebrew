@@ -8,7 +8,7 @@
 /* Loads a character's motion into its motion slot and takes a reference. */
 /* ADDRESS: GOLD 0x00403b00 */
 /* ADDRESS: GOLDTL 0x00404300 */
-/* ADDRESS: GOLDDE 0x00403830 */
+/* ADDRESS: GOLDDETL 0x00403830 */
 char* ch_LoadCharacterMotion(char* obj, char* name, char slot)
 {
 	int looped;

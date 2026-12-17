@@ -9,7 +9,7 @@ void* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLD 0x0044eb20 */
 /* ADDRESS: GOLDTL 0x0044d390 */
-/* ADDRESS: GOLDDE 0x00443140 */
+/* ADDRESS: GOLDDETL 0x00443140 */
 void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 {
 	int n;

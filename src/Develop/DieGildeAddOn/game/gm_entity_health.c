@@ -13,7 +13,7 @@ typedef struct {
 } ENTITY_HEALTH_OBJ;
 /* SIZE 0x28 */
 
-/* ADDRESS: GOLDDE 0x004eaa00 */
+/* ADDRESS: GOLDDETL 0x004eaa00 */
 float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 {
 	float x;
@@ -50,7 +50,7 @@ typedef struct {
 } ENTITY_HEALTH_VIEW;
 /* SIZE 0x24 */
 
-/* ADDRESS: GOLDDE 0x004eaa70 */
+/* ADDRESS: GOLDDETL 0x004eaa70 */
 float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 {
 	float v;
@@ -71,7 +71,7 @@ float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004ff040 */
-/* ADDRESS: GOLDDE 0x004eaac0 */
+/* ADDRESS: GOLDDETL 0x004eaac0 */
 float gm_GetEntityHealthRatio(char* ent)
 {
 	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;

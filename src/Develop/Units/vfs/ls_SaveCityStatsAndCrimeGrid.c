@@ -18,7 +18,7 @@ extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 
 /* ADDRESS: GOLD 0x0051b940 */
 /* ADDRESS: GOLDTL 0x005208e0 */
-/* ADDRESS: GOLDDE 0x00509bb0 */
+/* ADDRESS: GOLDDETL 0x00509bb0 */
 int ls_SaveCityStatsAndCrimeGrid(char* saveStream)
 {
 	int entryIndex;

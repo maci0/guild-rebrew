@@ -35,7 +35,7 @@ void cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
 void d2_DestroyForm(int dialogIndex);
 int d3_EndCameraAndUiMode(void);
 void d2_ShowModalMessageBox(int text, int flags);
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575890: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x575890: addresses read from its body (D18) */
 #define ADDR_7F4E28 0x79cec8
 #define ADDR_14B556C 0x145a4cc
 #else
@@ -43,7 +43,7 @@ void d2_ShowModalMessageBox(int text, int flags);
 #define ADDR_14B556C 0x14b556c
 #endif
 /* ADDRESS: GOLDTL 0x0058fbd0 */
-/* ADDRESS: GOLDDE 0x00575890 */
+/* ADDRESS: GOLDDETL 0x00575890 */
 int d2_RunDeathPactDialog(char* gebaeude)
 {
 	int id1;

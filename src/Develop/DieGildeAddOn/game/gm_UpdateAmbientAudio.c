@@ -60,7 +60,7 @@ extern char s_68a124[];
 #define flt_time_scale (0.0005f)
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
-/* ADDRESS: GOLDDE 0x004af1e0 */
+/* ADDRESS: GOLDDETL 0x004af1e0 */
 void gm_UpdateAmbientAudio(void)
 {
 	char buf[16];

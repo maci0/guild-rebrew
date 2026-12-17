@@ -38,7 +38,7 @@ int cm_SendSetHE(int, Ent*);
 int amt_SpawnOfficeCandidate(int);
 short gm_RandomMod(int);
 
-/* ADDRESS: GOLDDE 0x00540f50 */
+/* ADDRESS: GOLDDETL 0x00540f50 */
 void he_RunDailyCouncilEvent(Ent* e)
 {
 	int n;

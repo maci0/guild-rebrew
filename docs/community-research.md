@@ -36,7 +36,7 @@ English GOG D3D8 and DirectDraw executables are `Europa1400Gold_TL.exe` and
 `Europa1400Gold.exe` respectively. German GOG uses `GildeGold_TL.exe` and
 `GildeGold.exe`. German Steam uses the English filenames with the renderer roles
 reversed. The database lists one German 2.06 server hash for GOG and Steam.
-Our `GOLDDE` is the German GOG D3D8 executable. The German GOG DirectDraw
+Our `GOLDDETL` is the German GOG D3D8 executable. The German GOG DirectDraw
 and both German Steam executable hashes are catalogued external builds.
 [Exact file records](https://github.com/europa1400-community/europa1400-database/blob/f048b8b7476c33ed230ccf134bf4ed14a87a89ea/data/game_file.yml)
 · [Local build map](de/README.md)
@@ -64,7 +64,7 @@ bound operands before transferring a name from a short signature.
 · [Table format and porting notes](https://github.com/europa1400-community/europa1400-patches/blob/acfa33793008f9c9f53e8500c6bd8c0ee1f3d5ff/docs/builds.md)
 
 The memory editor's `LANG` columns are RU and DE. Its DE `0x00520500`,
-`0x0051df40` and `0x004ecc20` are current `GOLDDE` function identities.
+`0x0051df40` and `0x004ecc20` are current `GOLDDETL` function identities.
 Its DE `0x006438e4` and `0x0079cd40` have local data rows. The editor also
 points to building and room pointers, the market, character pools, animation
 records and rendering data. Its packed `Character` (0x21c), object-instance

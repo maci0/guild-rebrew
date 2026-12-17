@@ -27,7 +27,7 @@ int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005bc410 */
+/* ADDRESS: GOLDDETL 0x005bc410 */
 int d2_ShowExpelWorkersDialog(char* e)
 {
 	Law x;

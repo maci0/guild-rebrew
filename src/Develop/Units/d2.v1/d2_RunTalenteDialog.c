@@ -65,7 +65,7 @@ int gm_GetElapsedMinutes(void*, void*);
 void cm_SendCopyEntityData(MsgBebe* msg);
 
 /* ADDRESS: GOLDTL 0x005bebe0 */
-/* ADDRESS: GOLDDE 0x005a1020 */
+/* ADDRESS: GOLDDETL 0x005a1020 */
 void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 {
 	int big[0x88];

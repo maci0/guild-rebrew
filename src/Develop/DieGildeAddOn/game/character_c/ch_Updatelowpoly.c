@@ -250,7 +250,7 @@ void d3_PreloadLowPolyAnims(char*, int, ...);
 
 #undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDTL 0x004033e0 */
-/* ADDRESS: GOLDDE 0x00402910 */
+/* ADDRESS: GOLDDETL 0x00402910 */
 void ch_Updatelowpoly(char* obj)
 {
 	D3_ANIMATION_OPTIONS opt;

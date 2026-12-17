@@ -5,7 +5,7 @@
 /* clang-format on */
 void ch_SetAnimationPaused(char*, int);
 
-/* ADDRESS: GOLDDE 0x004d2210 */
+/* ADDRESS: GOLDDETL 0x004d2210 */
 void gm_ResumeGame(void)
 {
 	char** p;

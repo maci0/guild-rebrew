@@ -182,7 +182,7 @@ void gm_AdvanceGameClock(void);
 #define LOOP_FRAME_CALLBACK ((int) main_RunGameLoop)
 #define LOOP_PAUSE_CALLBACK ((int) gm_AdvanceGameClock)
 /* ADDRESS: GOLDTL 0x005438c0 */
-/* ADDRESS: GOLDDE 0x0052a150 */
+/* ADDRESS: GOLDDETL 0x0052a150 */
 void main_RunGameLoop(int skipBuildingInit)
 {
 	register int _dummy_reg_8 = 0;

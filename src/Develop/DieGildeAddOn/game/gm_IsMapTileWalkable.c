@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004bc340 */
+/* ADDRESS: GOLDDETL 0x004bc340 */
 int gm_IsMapTileWalkable(int x, int y)
 {
 	char* m;

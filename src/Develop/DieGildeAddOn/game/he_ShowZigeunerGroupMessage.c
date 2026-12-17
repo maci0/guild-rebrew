@@ -14,7 +14,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005b2a40 */
-/* ADDRESS: GOLDDE 0x00597440 */
+/* ADDRESS: GOLDDETL 0x00597440 */
 void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 {
 	char buf[0x80];

@@ -53,7 +53,7 @@ int gm_SameEntityId(void);
 #define SEANCE_SLOT_PREDICATE ((int) gm_SameEntityId)
 
 /* ADDRESS: GOLDTL 0x0058ee70 */
-/* ADDRESS: GOLDDE 0x00574b30 */
+/* ADDRESS: GOLDDETL 0x00574b30 */
 void d2_RunSeanceAction(char* e)
 {
 	Result_58ee70 result;

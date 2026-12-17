@@ -15,7 +15,7 @@ char* gm_LookupEntityRecordById(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0054c3b0 */
+/* ADDRESS: GOLDDETL 0x0054c3b0 */
 void he_StartBefoerdern(char* o)
 {
 	char* p;

@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x00495ff0 */
 /* ADDRESS: GOLDTL 0x004959c0 */
-/* ADDRESS: GOLDDE 0x00484470 */
+/* ADDRESS: GOLDDETL 0x00484470 */
 int ai_StartDummyFortpflanzung(int action, int entity, int phase)
 {
 	if (action != 0) {

@@ -208,7 +208,7 @@ extern int d2_ExtraSymbolsResourceId;
 
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
-/* ADDRESS: GOLDDE 0x004679f0 */
+/* ADDRESS: GOLDDETL 0x004679f0 */
 void d2_SelectControl(int slot)
 {
 	Item0474cf0* it;

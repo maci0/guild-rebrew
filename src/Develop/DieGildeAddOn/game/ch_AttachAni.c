@@ -19,7 +19,7 @@ int d3_GetSceneContextIndex(char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00404dc0 */
-/* ADDRESS: GOLDDE 0x004041d0 */
+/* ADDRESS: GOLDDETL 0x004041d0 */
 char* ch_AttachAni(char* obj, char* name, unsigned char force)
 {
 	D3_ANIMATION_OPTIONS opt;
@@ -58,7 +58,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 		}
 		else {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 			int frame = ch_AttachFrameValue;
 #else
 			int frame = ch_AttachAniFrameValue;

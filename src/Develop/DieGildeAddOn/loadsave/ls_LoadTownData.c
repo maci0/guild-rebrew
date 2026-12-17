@@ -10,7 +10,7 @@ int txt_FindEntryIndex(const char* name);
 
 /* ADDRESS: GOLD 0x0051f0b0 */
 /* ADDRESS: GOLDTL 0x00524040 */
-/* ADDRESS: GOLDDE 0x0050d310 */
+/* ADDRESS: GOLDDETL 0x0050d310 */
 int ls_LoadTownData(void* stream)
 {
 	char town_info_text_key[256];

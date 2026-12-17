@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 /* ADDRESS: GOLDTL 0x00420bf0 */
-/* ADDRESS: GOLDDE 0x0041db50 */
+/* ADDRESS: GOLDDETL 0x0041db50 */
 void nt_FormatPacketStats(void)
 {
 	unsigned int packetType;

@@ -34,7 +34,7 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, void* ents);
 
 /* ADDRESS: GOLDTL 0x00414d20 */
-/* ADDRESS: GOLDDE 0x004132d0 */
+/* ADDRESS: GOLDDETL 0x004132d0 */
 int d3_StartCameraFlight(int duration, int waypoint_name_count, ...)
 {
 	char keyframe_storage[0x1600];

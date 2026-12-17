@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x0042b2f0 */
-/* ADDRESS: GOLDDE 0x004256a0 */
+/* ADDRESS: GOLDDETL 0x004256a0 */
 char* io_SelectDelimitedString(char* base, int count, char mode)
 {
 	char* p;

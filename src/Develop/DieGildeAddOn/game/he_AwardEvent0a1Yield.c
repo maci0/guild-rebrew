@@ -26,7 +26,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
 /* ADDRESS: GOLDTL 0x0057ceb0 */
-/* ADDRESS: GOLDDE 0x00562ce0 */
+/* ADDRESS: GOLDDETL 0x00562ce0 */
 void he_AwardEvent0a1Yield(char* entity)
 {
 	char message[0x200];

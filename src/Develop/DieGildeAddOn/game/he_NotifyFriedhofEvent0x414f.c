@@ -16,7 +16,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
 #endif
 
-/* ADDRESS: GOLDDE 0x005977b0 */
+/* ADDRESS: GOLDDETL 0x005977b0 */
 /* ADDRESS: GOLD 0x005a9930 */
 void he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus)
 {

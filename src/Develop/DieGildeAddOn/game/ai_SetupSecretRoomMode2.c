@@ -16,7 +16,7 @@ int gm_CalcPersonWealth(unsigned short raw_idx);
 
 /* ADDRESS: GOLD 0x0048e820 */
 /* ADDRESS: GOLDTL 0x0048ddd0 */
-/* ADDRESS: GOLDDE 0x0047cca0 */
+/* ADDRESS: GOLDDETL 0x0047cca0 */
 int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 {
 	int mask;

@@ -142,7 +142,7 @@ void vfs_WriteVec3(void* s, void* v);
 void vfs_WriteVec4(void*, int*);
 
 /* ADDRESS: GOLDTL 0x004469e0 */
-/* ADDRESS: GOLDDE 0x0043e440 */
+/* ADDRESS: GOLDDETL 0x0043e440 */
 void d3_SaveFloor(void* s, char* o)
 {
 	void* buf;

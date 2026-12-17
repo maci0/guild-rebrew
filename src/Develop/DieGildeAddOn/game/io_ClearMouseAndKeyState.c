@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define INPUT_STATE_C_ADDR 0x1473840
 #elif defined(REBREW_GOLD)
 #define INPUT_STATE_C_ADDR 0x1467400
@@ -11,7 +11,7 @@
 
 /* ADDRESS: GOLD 0x00410690 */
 /* ADDRESS: GOLDTL 0x00411740 */
-/* ADDRESS: GOLDDE 0x004103a0 */
+/* ADDRESS: GOLDDETL 0x004103a0 */
 void io_ClearMouseAndKeyState(void)
 {
 	*(int*) ((char*) &io_RightButtonReleased + 12) = 0;

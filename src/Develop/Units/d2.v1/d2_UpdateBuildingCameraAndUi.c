@@ -59,7 +59,7 @@ void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int, int);
 
-#ifdef REBREW_GOLDDE
+#ifdef REBREW_GOLDDETL
 #define D2_BUILDING_FRAME_HANDLER 0x57f660
 #elif defined(REBREW_GOLD)
 #define D2_BUILDING_FRAME_HANDLER 0x591600
@@ -68,7 +68,7 @@ void gm_ChangeBuildingRoom(int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00533090 */
-/* ADDRESS: GOLDDE 0x0051b980 */
+/* ADDRESS: GOLDDETL 0x0051b980 */
 void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	volatile char* d;

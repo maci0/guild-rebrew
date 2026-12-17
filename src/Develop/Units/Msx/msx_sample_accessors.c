@@ -15,7 +15,7 @@ __declspec(dllimport) int __stdcall AIL_sample_position(int);
 __declspec(dllimport) int __stdcall AIL_set_sample_ms_position(int, int);
 __declspec(dllimport) int __stdcall AIL_register_EOS_callback(int, int);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a8b0 */
 int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 {
@@ -30,7 +30,7 @@ int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a8e0 */
 int msx_GetSamplePlaybackRate(int sampleHandle, int* out)
 {
@@ -53,7 +53,7 @@ int msx_GetSamplePlaybackRate(int sampleHandle, int* out)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042a920 */
-/* ADDRESS: GOLDDE 0x004250b0 */
+/* ADDRESS: GOLDDETL 0x004250b0 */
 int msx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int result = 0;
@@ -73,7 +73,7 @@ int msx_SetSampleVolume(int sampleHandle, int volume)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a960 */
 int msx_GetSampleVolume(int key, int* out)
 {
@@ -96,7 +96,7 @@ int msx_GetSampleVolume(int key, int* out)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042a9a0 */
-/* ADDRESS: GOLDDE 0x004250f0 */
+/* ADDRESS: GOLDDETL 0x004250f0 */
 int msx_SetSamplePan(int sampleHandle, int pan)
 {
 	int r = 0;
@@ -116,7 +116,7 @@ int msx_SetSamplePan(int sampleHandle, int pan)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a9e0 */
 int msx_GetSamplePan(int sampleHandle, int* out)
 {
@@ -139,7 +139,7 @@ int msx_GetSamplePan(int sampleHandle, int* out)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042aa20 */
-/* ADDRESS: GOLDDE 0x00425130 */
+/* ADDRESS: GOLDDETL 0x00425130 */
 int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 {
 	int result = 0;
@@ -159,7 +159,7 @@ int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042aa60 */
 int msx_GetSampleLoopCount(int sampleHandle, int* output)
 {
@@ -182,7 +182,7 @@ int msx_GetSampleLoopCount(int sampleHandle, int* output)
 
 /* ADDRESS: GOLDTL 0x0042aaa0 */
 /* ADDRESS: GOLD 0x0042be80 */
-/* ADDRESS: GOLDDE 0x00425170 */
+/* ADDRESS: GOLDDETL 0x00425170 */
 int msx_GetSampleStatus(int sampleHandle)
 {
 	int r = -1;
@@ -193,7 +193,7 @@ int msx_GetSampleStatus(int sampleHandle)
 	return r;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042aad0 */
 int msx_GetSamplePositionMs(int sampleHandle, int outPositionMs)
 {
@@ -214,7 +214,7 @@ int msx_GetSamplePositionMs(int sampleHandle, int outPositionMs)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042ab10 */
 int msx_GetSamplePosition(int sampleHandle, int* out)
 {
@@ -235,7 +235,7 @@ int msx_GetSamplePosition(int sampleHandle, int* out)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042ab50 */
 int msx_SetSampleMsPosition(int sampleHandle, int msPos)
 {
@@ -256,7 +256,7 @@ int msx_SetSampleMsPosition(int sampleHandle, int msPos)
 }
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042ab90 */
 int msx_RegisterSampleEosCallback(int sampleHandle, int callback)
 {

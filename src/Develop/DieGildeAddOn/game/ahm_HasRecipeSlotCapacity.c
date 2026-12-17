@@ -2,7 +2,7 @@
 
 int ahm_CountActiveSlots(char*);
 
-/* ADDRESS: GOLDDE 0x004d8df0 */
+/* ADDRESS: GOLDDETL 0x004d8df0 */
 int ahm_HasRecipeSlotCapacity(char* entity)
 {
 	int count;

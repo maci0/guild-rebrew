@@ -26,7 +26,7 @@ void d3_FreeObjectAnimation(View* v);
 void d3_SetNodePosition(View* v, float* p);
 void d3_SetObjectRotation(View* v, float* r);
 
-/* ADDRESS: GOLDDE 0x0051b7e0 */
+/* ADDRESS: GOLDDETL 0x0051b7e0 */
 void d3_EndCameraAndUiMode(void)
 {
 	int done;

@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004692c0 */
-/* ADDRESS: GOLDDE 0x0045cc40 */
+/* ADDRESS: GOLDDETL 0x0045cc40 */
 int d2_AddWindowBitmapElement(int dx, int dy, int width, int height, int src, int win)
 {
 	int r;

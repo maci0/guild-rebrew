@@ -36,7 +36,7 @@ struct D3_EXPLOSION_TRACK {
 };
 
 /* ADDRESS: GOLDTL 0x00417bf0 */
-/* ADDRESS: GOLDDE 0x004159f0 */
+/* ADDRESS: GOLDDETL 0x004159f0 */
 int d3_UpdateExplosionParticles(struct D3_EXPLOSION_TRACK* track, unsigned int tick)
 {
 	struct D3_EXPLOSION_KEYFRAME* keyframes;

@@ -22,7 +22,7 @@ extern int d2_PendingTradeCartCostDelta;
 int d2_GetControlValue(int);
 float gm_GetSeasonPrice(int id, unsigned char a);
 
-/* ADDRESS: GOLDDE 0x0059cf50 */
+/* ADDRESS: GOLDDETL 0x0059cf50 */
 void d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 {
 	float sum;

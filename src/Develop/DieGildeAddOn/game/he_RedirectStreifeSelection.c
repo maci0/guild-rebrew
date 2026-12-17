@@ -36,7 +36,7 @@ void cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 #if defined(REBREW_GOLD)
 #define STREIFE_SELECTION_BEGIN 0x770cec
 #define STREIFE_SELECTION_END 0x7d60ec
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define STREIFE_SELECTION_BEGIN 0x79ceac
 #define STREIFE_SELECTION_END 0x8022ac
 #else
@@ -44,7 +44,7 @@ void cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 #define STREIFE_SELECTION_END 0x85a20c
 #endif
 /* ADDRESS: GOLDTL 0x00531320 */
-/* ADDRESS: GOLDDE 0x00519ca0 */
+/* ADDRESS: GOLDDETL 0x00519ca0 */
 void he_RedirectStreifeSelection(void)
 {
 	STREIFE_REDIRECT_MSG msg;

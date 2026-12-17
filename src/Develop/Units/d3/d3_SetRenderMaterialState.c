@@ -18,7 +18,7 @@ extern unsigned char d3_SphereEnvMapActive;
 extern char d3_ReflectionPassActive;
 char d3_LightingEnabled = 1;
 
-/* ADDRESS: GOLDDE 0x004307d0 */
+/* ADDRESS: GOLDDETL 0x004307d0 */
 void d3_SetRenderMaterialState(
 	unsigned char alpha,
 	unsigned char flags,

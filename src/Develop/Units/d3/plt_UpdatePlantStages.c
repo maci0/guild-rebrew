@@ -13,7 +13,7 @@ typedef struct {
 void d3_ShowPflanzenMapEntries(plt_UpdatePlantStages_Entry* tab);
 
 /* ADDRESS: GOLDTL 0x004bceb0 */
-/* ADDRESS: GOLDDE 0x004aad30 */
+/* ADDRESS: GOLDDETL 0x004aad30 */
 void plt_UpdatePlantStages(plt_UpdatePlantStages_Entry* tab)
 {
 	unsigned char* plant_info;

@@ -23,7 +23,7 @@ BUILDING_RECORD* gm_SearchTable67(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x005c2910 */
-/* ADDRESS: GOLDDE 0x005a4d50 */
+/* ADDRESS: GOLDDETL 0x005a4d50 */
 void d2_ShowGebaeudeSaleDialog(char* e)
 {
 	int win;

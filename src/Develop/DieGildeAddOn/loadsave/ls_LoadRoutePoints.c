@@ -17,7 +17,7 @@ void* m_alloc(int size, char* file);
 void m_FreeTracked(void* p);
 OBJECT_INSTANCE* gm_FindRecordById(int id);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define LS_ROUTE_ALLOC_TAG str_rt_load
 #elif defined(REBREW_GOLD)
 #define LS_ROUTE_ALLOC_TAG ((char*) 0x602ae0)
@@ -28,7 +28,7 @@ OBJECT_INSTANCE* gm_FindRecordById(int id);
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
 /* ADDRESS: GOLD 0x004c0040 */
 /* ADDRESS: GOLDTL 0x004c0840 */
-/* ADDRESS: GOLDDE 0x004ae3c0 */
+/* ADDRESS: GOLDDETL 0x004ae3c0 */
 int ls_LoadRoutePoints(int streamHandle)
 {
 	LS_SAVED_ROUTE_POINT* routeRecord;

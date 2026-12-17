@@ -22,7 +22,7 @@ void d2_SetFormVisibility(int, int);
 int d2_RunRentGraveDialog(char*, int, unsigned char);
 int main_RunFrameLoop(void*, int);
 
-/* ADDRESS: GOLDDE 0x00572950 */
+/* ADDRESS: GOLDDETL 0x00572950 */
 void d2_RunRentAGraveMenu(char* input, Req* s)
 {
 	int ids[2];

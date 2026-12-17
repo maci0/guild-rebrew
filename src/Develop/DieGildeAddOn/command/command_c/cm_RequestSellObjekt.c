@@ -28,7 +28,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x005371d0 */
+/* ADDRESS: GOLDDETL 0x005371d0 */
 void cm_RequestSellObjekt(char* e)
 {
 	int v;

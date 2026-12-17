@@ -62,7 +62,7 @@ extern int g_770ae0;
 #define TAUFE_OWNER (((BUILDING_RECORD*) e)->slot_index.u16)
 
 /* ADDRESS: GOLDTL 0x005ab810 */
-/* ADDRESS: GOLDDE 0x00590320 */
+/* ADDRESS: GOLDDETL 0x00590320 */
 /* ADDRESS: GOLD 0x005a24f0 */
 void d2_RunTaufeDialog(char* e, int unused)
 {

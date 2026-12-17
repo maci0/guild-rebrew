@@ -14,7 +14,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 
-/* ADDRESS: GOLDDE 0x0047d970 */
+/* ADDRESS: GOLDDETL 0x0047d970 */
 int ai_RunSculpture(char* a1, char* a2, char* a3)
 {
 	char msg[0xf8];

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/route_point.h"
 /* ADDRESS: GOLDTL 0x004be340 */
-/* ADDRESS: GOLDDE 0x004abec0 */
+/* ADDRESS: GOLDDETL 0x004abec0 */
 int rt_CountRoutePoints(char* head)
 {
 	ROUTING_NODE* point = (ROUTING_NODE*) head;

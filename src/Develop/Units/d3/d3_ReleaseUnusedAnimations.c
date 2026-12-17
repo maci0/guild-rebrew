@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-/* ADDRESS: GOLDDE 0x0042deb0 */
+/* ADDRESS: GOLDDETL 0x0042deb0 */
 char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 {
 	char* animation;

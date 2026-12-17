@@ -4,7 +4,7 @@ extern char g_77df20[];
 int sprintf(char*, const char*, ...);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
-/* ADDRESS: GOLDDE 0x00563c30 */
+/* ADDRESS: GOLDDETL 0x00563c30 */
 void io_SaveMessageFilterMask(void)
 {
 	char buf[12];

@@ -16,7 +16,7 @@ extern Pt5d36_99ec2c g_99ec2c[16];
 
 void d2_DrawLine(int, int, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005b4f50 */
+/* ADDRESS: GOLDDETL 0x005b4f50 */
 int d2_DrawHistoryGraph(Arg5d36 s, int w, int h)
 {
 	int steps[9];

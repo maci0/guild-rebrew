@@ -11,7 +11,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6a00 */
-/* ADDRESS: GOLDDE 0x004a4c90 */
+/* ADDRESS: GOLDDETL 0x004a4c90 */
 int gm_HandleMsg03DebitWealth(int* request)
 {
 	ENTITY_SLOT* f;

@@ -38,7 +38,7 @@ int ai_FindEntityInFavorRange(
 
 /* ADDRESS: GOLD 0x00490340 */
 /* ADDRESS: GOLDTL 0x0048f8f0 */
-/* ADDRESS: GOLDDE 0x0047e7c0 */
+/* ADDRESS: GOLDDETL 0x0047e7c0 */
 int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 {
 	ENTITY_SLOT* p;

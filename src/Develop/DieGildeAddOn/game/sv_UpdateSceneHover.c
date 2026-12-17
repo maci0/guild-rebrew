@@ -41,7 +41,7 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x623dd8
 #define HOVER_ENTER_BUILDING_HINT_ADDR 0x144a48c
 #define ADDR_14A5530 0x144a490
@@ -58,7 +58,7 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 #define ADDR_7E46C0 0x7e46c0
 #endif
 /* ADDRESS: GOLDTL 0x0052fde0 */
-/* ADDRESS: GOLDDE 0x00518760 */
+/* ADDRESS: GOLDDETL 0x00518760 */
 void sv_UpdateSceneHover(void)
 {
 	char key[0x60];

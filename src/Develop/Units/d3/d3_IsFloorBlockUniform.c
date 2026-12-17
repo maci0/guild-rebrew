@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_floor_tl.h"
 /* ADDRESS: GOLD 0x00441270 */
 /* ADDRESS: GOLDTL 0x0043c140 */
-/* ADDRESS: GOLDDE 0x00434e00 */
+/* ADDRESS: GOLDDETL 0x00434e00 */
 char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
 {
 	unsigned char c = 0xff;
@@ -37,7 +37,7 @@ void d3_BuildTerrainTileMeshes(Tile*);
 void d3_RebuildFloorMeshes(char*);
 
 /* ADDRESS: GOLDTL 0x0043c2c0 */
-/* ADDRESS: GOLDDE 0x00434e90 */
+/* ADDRESS: GOLDDETL 0x00434e90 */
 /* ADDRESS: GOLD 0x00441300 */
 void d3_BuildFloorGeometry(int* floor)
 {

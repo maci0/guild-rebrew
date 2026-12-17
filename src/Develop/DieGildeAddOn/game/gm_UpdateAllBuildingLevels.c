@@ -2,7 +2,7 @@
 
 void gm_AdvanceTitle(unsigned int);
 
-/* ADDRESS: GOLDDE 0x004e2ee0 */
+/* ADDRESS: GOLDDETL 0x004e2ee0 */
 void gm_UpdateAllTitles(void)
 {
 	int i;

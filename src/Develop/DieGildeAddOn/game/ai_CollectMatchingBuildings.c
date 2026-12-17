@@ -8,7 +8,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, int flags
 
 /* ADDRESS: GOLD 0x004a6570 */
 /* ADDRESS: GOLDTL 0x004a5fe0 */
-/* ADDRESS: GOLDDE 0x004949e0 */
+/* ADDRESS: GOLDDETL 0x004949e0 */
 int ai_CollectMatchingBuildings(
 	unsigned short* actor,
 	int arg1,

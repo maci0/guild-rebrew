@@ -19,7 +19,7 @@ char* he_fn_Handlung(void);
 void he_NotifyAction0x35Blocked(char*, char*);
 void cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x005bf450 */
+/* ADDRESS: GOLDDETL 0x005bf450 */
 int gm_ObjTriggerAction0x35(char* e)
 {
 	char* p;

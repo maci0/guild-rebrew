@@ -4,7 +4,7 @@
 #define ENTITY_RESET_FIRST 0x770d08
 #define ENTITY_RESET_END 0x7d6108
 #define ENTITY_RESET_STATE_3 0x6f2334
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define ENTITY_RESET_STATE_1 0x792480
 #define ENTITY_RESET_STATE_2 0x71d7dc
 #define ENTITY_RESET_FIRST 0x79cec8
@@ -19,7 +19,7 @@
 #endif
 
 /* ADDRESS: GOLDTL 0x005305a0 */
-/* ADDRESS: GOLDDE 0x00518f20 */
+/* ADDRESS: GOLDDETL 0x00518f20 */
 void sv_ClearObjectSelection(void)
 {
 	int p;

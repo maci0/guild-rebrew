@@ -100,7 +100,7 @@ extern char d2_WindowElementIdView[];
 #define BROWSER_SAVE_BUFFER 0x7e254a
 #endif
 /* ADDRESS: GOLDTL 0x00539930 */
-/* ADDRESS: GOLDDE 0x00521130 */
+/* ADDRESS: GOLDDETL 0x00521130 */
 /* ADDRESS: GOLD 0x00532e10 */
 int d2_ShowServerBrowser(int load_saved_game)
 {

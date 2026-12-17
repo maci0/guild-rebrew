@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004a2d50 */
+/* ADDRESS: GOLDDETL 0x004a2d50 */
 int gm_HasMinOwnedEntityPercent(char* entity, char* spec)
 {
 	int total;

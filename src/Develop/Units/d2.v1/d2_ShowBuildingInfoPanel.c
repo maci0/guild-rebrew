@@ -85,7 +85,7 @@ typedef struct D2_WIN {
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
-/* ADDRESS: GOLDDE 0x005168d0 */
+/* ADDRESS: GOLDDETL 0x005168d0 */
 void d2_ShowBuildingInfoPanel(unsigned char* building)
 {
 	int _dummy_98;

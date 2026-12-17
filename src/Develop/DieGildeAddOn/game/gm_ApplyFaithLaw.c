@@ -29,7 +29,7 @@ int gm_SubmitCrimeReport(int, int, int, int, int);
 #else
 int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define FAITH_SCAN_START 0x79cd42
 #else
 #define FAITH_SCAN_START 0x7f4ca2
@@ -44,7 +44,7 @@ extern int gm_QueuedCommandCount;
  * the objects selected by the current filter. */
 
 /* ADDRESS: GOLDTL 0x004fd780 */
-/* ADDRESS: GOLDDE 0x004e92b0 */
+/* ADDRESS: GOLDDETL 0x004e92b0 */
 void gm_ApplyFaithLaw(void)
 {
 	GM_LAW_ENTRY info;

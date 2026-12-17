@@ -25,7 +25,7 @@ typedef struct Ent {
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x00488a20 */
-/* ADDRESS: GOLDDE 0x004778f0 */
+/* ADDRESS: GOLDDETL 0x004778f0 */
 int ai_FlagWorkerTrainingNeeded(Ent* e)
 {
 	int found;

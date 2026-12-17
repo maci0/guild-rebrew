@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x004a1f70 */
+/* ADDRESS: GOLDDETL 0x004a1f70 */
 int gm_HasActiveMission(int key)
 {
 	int p;

@@ -49,7 +49,7 @@ void gm_AddTime(void*, int, int, int);
 char* plt_FindPlantInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
-/* ADDRESS: GOLDDE 0x0054bc00 */
+/* ADDRESS: GOLDDETL 0x0054bc00 */
 void he_UpdateErnten(char* harvest_action)
 {
 	char* worker_script_target;

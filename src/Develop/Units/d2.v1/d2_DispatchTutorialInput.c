@@ -46,7 +46,7 @@ typedef struct {
 extern Seq* d2_TutorialState;
 extern volatile unsigned int gm_GameTicks;
 
-/* ADDRESS: GOLDDE 0x00564670 */
+/* ADDRESS: GOLDDETL 0x00564670 */
 void d2_DispatchTutorialInput(int a, int b, int c, int d)
 {
 	Msg m;

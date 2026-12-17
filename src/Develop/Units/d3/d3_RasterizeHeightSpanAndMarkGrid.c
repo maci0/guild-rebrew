@@ -8,7 +8,7 @@ typedef struct Cell0455e60 {
 } Cell0455e60;
 /* SIZE 0x1c */
 
-/* ADDRESS: GOLDDE 0x0044b620 */
+/* ADDRESS: GOLDDETL 0x0044b620 */
 void d3_RasterizeHeightSpanAndMarkGrid(
 	int fixed,
 	int unused,

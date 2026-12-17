@@ -21,7 +21,7 @@ int gm_GetBuildingTypeCategory(int id);
 int gm_MapBuildingCatToGuildSlot(int kind);
 
 /* ADDRESS: GOLDTL 0x00504f30 */
-/* ADDRESS: GOLDDE 0x004f02b0 */
+/* ADDRESS: GOLDDETL 0x004f02b0 */
 unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex)
 {
 	Loc* rec;

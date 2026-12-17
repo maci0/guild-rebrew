@@ -30,7 +30,7 @@ struct IDev {
 void d3_NormalizeVector(float* v);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x439230: addresses read from its body (D18) */
 #define FLOOR_CELL_AXIS_Z_X_VA 0xfe7470
 #define SCENE_LIGHTING_Y_VA 0x6619e8
 #define SCENE_AMBIENT_BLUE_VA 0x62649c
@@ -39,7 +39,7 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 #define SCENE_LIGHTING_Y_VA 0x6b86c8
 #define SCENE_AMBIENT_BLUE_VA 0x67bbe4
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x439230: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x439230: paired native operands (D18) */
 #define WATER_COLOR_CHANNEL_MAX_VA 0x6157c4
 #define UNIT_AXIS_X_VA 0x615c40
 #define UNIT_AXIS_Y_VA 0x615c44
@@ -73,7 +73,7 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 #define RENDERED_VERTEX_COUNT_VA 0x1052bac
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
-/* ADDRESS: GOLDDE 0x00439230 */
+/* ADDRESS: GOLDDETL 0x00439230 */
 void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 {
 	char* floor;

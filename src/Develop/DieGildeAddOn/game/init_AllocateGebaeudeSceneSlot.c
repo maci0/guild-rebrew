@@ -58,7 +58,7 @@ extern char d3_Universes[];
 void init_LoadGebaeudeScene(int);
 
 /* ADDRESS: GOLDTL 0x005155e0 */
-/* ADDRESS: GOLDDE 0x00500050 */
+/* ADDRESS: GOLDDETL 0x00500050 */
 int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 {
 	int k;

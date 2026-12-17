@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004438b0 */
-/* ADDRESS: GOLDDE 0x0043bd00 */
+/* ADDRESS: GOLDDETL 0x0043bd00 */
 char d3_TransferObjectSceneCallback(char* node, char** moveCtx)
 {
 	char* p;

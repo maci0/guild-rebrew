@@ -43,7 +43,7 @@ int gm_IsEntityAtBuilding(void*, void*);
 
 /* ADDRESS: GOLD 0x0055a280 */
 /* ADDRESS: GOLDTL 0x005624a0 */
-/* ADDRESS: GOLDDE 0x00548670 */
+/* ADDRESS: GOLDDETL 0x00548670 */
 void he_RunSpionage(char* ctx)
 {
 	char text[0x400];

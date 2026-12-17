@@ -90,13 +90,13 @@ void d2_FreeWindowSlot(int);
  * closes, then writes the selected name back to the ini file. */
 #if defined(REBREW_GOLD)
 #define ADDR_9BAA76 0x936476
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5793a0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5793a0: addresses read from its body (D18) */
 #define ADDR_9BAA76 0x962636
 #else
 #define ADDR_9BAA76 0x9baa76
 #endif
 /* ADDRESS: GOLDTL 0x005936f0 */
-/* ADDRESS: GOLDDE 0x005793a0 */
+/* ADDRESS: GOLDDETL 0x005793a0 */
 int d2_RunPlayerEditorDialog(int msg, int param)
 {
 	char text[0x100];

@@ -27,7 +27,7 @@ int gm_QueryEntities(int, int, int, int, int);
 void d3_SetupInteriorScene(unsigned char*, int);
 void d2_OpenContactEinkaufPanel(unsigned char*);
 
-/* ADDRESS: GOLDDE 0x0057f400 */
+/* ADDRESS: GOLDDETL 0x0057f400 */
 void d3_UpdateBuildingInteriorState(void)
 {
 	int x;

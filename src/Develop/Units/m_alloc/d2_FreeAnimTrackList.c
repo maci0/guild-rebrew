@@ -8,7 +8,7 @@ typedef struct {
 /* SIZE 0x1c */
 
 /* ADDRESS: GOLDTL 0x0047b5d0 */
-/* ADDRESS: GOLDDE 0x0046a5c0 */
+/* ADDRESS: GOLDDETL 0x0046a5c0 */
 void d2_FreeAnimTrackList(D2_ANIM_TRACK_LIST* l)
 {
 	int i;

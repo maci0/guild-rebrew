@@ -15,7 +15,7 @@ char d3_GetObjectScreenRect(void*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
 /* ADDRESS: GOLDTL 0x00532650 */
-/* ADDRESS: GOLDDE 0x0051afd0 */
+/* ADDRESS: GOLDDETL 0x0051afd0 */
 void d2_RenderHoverTooltips(void)
 {
 	char** s;

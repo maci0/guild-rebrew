@@ -7,7 +7,7 @@ extern int* d2_TutorialState;
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x00565e80 */
+/* ADDRESS: GOLDDETL 0x00565e80 */
 int d2_ClearTutorialText(void)
 {
 	char* p;

@@ -41,7 +41,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #define ROUTE_NAME(t) ((char*) &((D2_CONTROL_TL*) d2_Controls)[t] + 0xcc)
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
-/* ADDRESS: GOLDDE 0x004ac0e0 */
+/* ADDRESS: GOLDDETL 0x004ac0e0 */
 unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
 {
 	int one;

@@ -88,7 +88,7 @@ extern unsigned short* cut_CombatDefenderEntity;
 extern char str_dummy_sp_OFF_WARENSAVE[23];
 extern char str_dummy_sp_DEF_WARENSAVE[23];
 extern int gm_TaskProgressCounter;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4c59f0: addresses read from its body (D18) */
 #define ADDR_664F20 0x617e08
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
 #define ADDR_664F20 0x5edc78
@@ -96,7 +96,7 @@ extern int gm_TaskProgressCounter;
 #define ADDR_664F20 0x664f20
 #endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
-/* ADDRESS: GOLDDE 0x004c59f0 */
+/* ADDRESS: GOLDDETL 0x004c59f0 */
 void gm_UpdateTaskProgress(char* context)
 {
 	char b118[0x30];

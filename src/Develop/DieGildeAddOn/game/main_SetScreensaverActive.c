@@ -1,6 +1,6 @@
 extern int(__stdcall* imp_SystemParametersInfoA)(int, void*, int, int);
 
-/* ADDRESS: GOLDDE 0x0051fed0 */
+/* ADDRESS: GOLDDETL 0x0051fed0 */
 /* ADDRESS: GOLD 0x00531be0 */
 int main_SetScreensaverActive(void* p)
 {

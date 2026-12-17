@@ -30,7 +30,7 @@ void cm_StepCommandQueue(void);
 void ls_CaptureSavePreview(void);
 
 /* ADDRESS: GOLDTL 0x005e3b70 */
-/* ADDRESS: GOLDDE 0x005c50c0 */
+/* ADDRESS: GOLDDETL 0x005c50c0 */
 void d2_EnterMenuScreen(void)
 {
 	int flags;
@@ -56,7 +56,7 @@ void d2_EnterMenuScreen(void)
 
 /* ADDRESS: GOLD 0x005d7580 */
 /* ADDRESS: GOLDTL 0x005e40b0 */
-/* ADDRESS: GOLDDE 0x005c54c0 */
+/* ADDRESS: GOLDDETL 0x005c54c0 */
 void ls_QuickSave(void)
 {
 	SaveReq s;

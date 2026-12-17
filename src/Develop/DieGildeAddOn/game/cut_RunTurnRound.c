@@ -70,13 +70,13 @@ int cut_FindPrevActiveSlot(unsigned char*, int);
 void cut_SetRandSeed(int);
 int sprintf(char*, const char*, ...);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d1a20: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4d1a20: addresses read from its body (D18) */
 #define ADDR_9B084C 0x9586cc
 #else
 #define ADDR_9B084C 0x9b084c
 #endif
 /* ADDRESS: GOLDTL 0x004e51d0 */
-/* ADDRESS: GOLDDE 0x004d1a20 */
+/* ADDRESS: GOLDDETL 0x004d1a20 */
 void cut_RunTurnRound(unsigned char* cutscene, int id)
 {
 	rec35c c1;

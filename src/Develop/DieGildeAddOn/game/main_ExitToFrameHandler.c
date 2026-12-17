@@ -3,7 +3,7 @@
 extern int main_FrameHandlerStack[];
 
 /* ADDRESS: GOLDTL 0x005356b0 */
-/* ADDRESS: GOLDDE 0x0051df10 */
+/* ADDRESS: GOLDDETL 0x0051df10 */
 void main_ExitToFrameHandler(int handler_fn)
 {
 	int i;

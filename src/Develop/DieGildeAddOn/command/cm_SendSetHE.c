@@ -11,7 +11,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004c4c60 */
 /* ADDRESS: GOLDTL 0x004c5620 */
-/* ADDRESS: GOLDDE 0x004b2fe0 */
+/* ADDRESS: GOLDDETL 0x004b2fe0 */
 int cm_SendSetHE(char mode, unsigned char* action_record)
 {
 	char packet[0x9c];

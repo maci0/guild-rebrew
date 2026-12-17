@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_production_rows.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PROD_MESSAGE_FULL 0x144a57c
 #define PROD_MESSAGE_TYPE 0x144a578
 #define PROD_MESSAGE_MATERIALS 0x144a580
@@ -74,7 +74,7 @@ void d2_DestroyForm(int);
 void d2_RestoreHudAfterDialog(void);
 
 /* ADDRESS: GOLDTL 0x005944d0 */
-/* ADDRESS: GOLDDE 0x00579f90 */
+/* ADDRESS: GOLDDETL 0x00579f90 */
 unsigned int d2_RunProduktionDialog(unsigned char* building)
 {
 	int window;

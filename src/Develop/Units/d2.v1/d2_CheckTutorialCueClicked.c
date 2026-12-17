@@ -1,7 +1,7 @@
 extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x00566700 */
+/* ADDRESS: GOLDDETL 0x00566700 */
 int d2_CheckTutorialCueClicked(void)
 {
 	int cue_clicked;

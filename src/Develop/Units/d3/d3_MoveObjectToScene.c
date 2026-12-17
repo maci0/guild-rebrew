@@ -59,7 +59,7 @@ void d3_InflateObject(char*);
 
 /* ADDRESS: GOLD 0x00447fd0 */
 /* ADDRESS: GOLDTL 0x00443900 */
-/* ADDRESS: GOLDDE 0x0043bd50 */
+/* ADDRESS: GOLDDETL 0x0043bd50 */
 char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 {
 	D3_SCENE_OBJ* p;

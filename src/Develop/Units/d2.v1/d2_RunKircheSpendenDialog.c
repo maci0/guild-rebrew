@@ -72,7 +72,7 @@ void d2_SetElementValue(int, ...);
 #endif
 /* ADDRESS: GOLD 0x005a1c40 */
 /* ADDRESS: GOLDTL 0x005aaf60 */
-/* ADDRESS: GOLDDE 0x0058fa70 */
+/* ADDRESS: GOLDDETL 0x0058fa70 */
 void d2_RunKircheSpendenDialog(char* gebaeude)
 {
 	char buf[512];

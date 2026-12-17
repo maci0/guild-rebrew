@@ -9,7 +9,7 @@ extern int he_EventDeals;
 
 /* ADDRESS: GOLD 0x0051fbc0 */
 /* ADDRESS: GOLDTL 0x00524b50 */
-/* ADDRESS: GOLDDE 0x0050de20 */
+/* ADDRESS: GOLDDETL 0x0050de20 */
 int ls_LoadActionsAndEvents(void* stream)
 {
 	unsigned char *record_bytes, *message_data;

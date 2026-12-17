@@ -19,7 +19,7 @@ int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, i
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 /* ADDRESS: GOLDTL 0x00533a60 */
-/* ADDRESS: GOLDDE 0x0051c350 */
+/* ADDRESS: GOLDDETL 0x0051c350 */
 void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 {
 #ifdef REBREW_GOLD

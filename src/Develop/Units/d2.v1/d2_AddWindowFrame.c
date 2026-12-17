@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 int d2_AddElementToWindow(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00594bc0 */
+/* ADDRESS: GOLDDETL 0x00594bc0 */
 void d2_AddWindowFrame(int layer, int id)
 {
 	d2_ReorderControlStack(d2_AddElementToWindow(0, 0, id, layer));

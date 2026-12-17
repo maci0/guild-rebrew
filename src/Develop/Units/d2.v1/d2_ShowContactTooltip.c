@@ -11,7 +11,7 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x00577090 */
+/* ADDRESS: GOLDDETL 0x00577090 */
 int d2_ShowContactTooltip(char* name)
 {
 	char base[0x80];

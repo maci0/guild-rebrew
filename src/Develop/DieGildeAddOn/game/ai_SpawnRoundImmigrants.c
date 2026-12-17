@@ -72,7 +72,7 @@ int gm_ReplenishPersonFunds();
 		}                                                                                                              \
 	}
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define IMM_SLOT_F0C 0x79cd4c
 #else
 #define IMM_SLOT_F0C 0x7f4cac
@@ -80,7 +80,7 @@ int gm_ReplenishPersonFunds();
 
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLD 0x0053f910 */
-/* ADDRESS: GOLDDE 0x0052dcd0 */
+/* ADDRESS: GOLDDETL 0x0052dcd0 */
 void ai_SpawnRoundImmigrants(void)
 {
 	int cnt2[33];

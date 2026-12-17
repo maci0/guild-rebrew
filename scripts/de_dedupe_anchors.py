@@ -4,8 +4,8 @@ usage: uv run --frozen python scripts/de_dedupe_anchors.py [--apply]
 
 `de_bind_twins.py` placed a German anchor above every definition of the bound name; where a file
 holds alternative definitions under #if (server / client / Gold), only one is compiled for the
-German target. The #if stack above each copy is evaluated with that target's defines (GOLDDE:
-REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_SERVERDE); the anchor is
+German target. The #if stack above each copy is evaluated with that target's defines (GOLDDETL:
+REBREW_GOLDDETL; SERVERDE: REBREW_SERVER, REBREW_SERVERDE); the anchor is
 kept on the compiled copy and removed from the others. Ambiguous cases are reported and left alone.
 """
 
@@ -16,10 +16,10 @@ from collections import defaultdict
 from pathlib import Path
 
 DEFINES: dict[str, set[str]] = {
-    "GOLDDE": {"REBREW_GOLDDE"},
+    "GOLDDETL": {"REBREW_GOLDDETL"},
     "SERVERDE": {"REBREW_SERVER", "REBREW_SERVERDE"},
 }
-ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.MULTILINE)
+ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDETL|SERVERDE) (0x[0-9a-f]+) \*/\n", re.MULTILINE)
 
 
 def _eval_node(node: ast.expr) -> bool:

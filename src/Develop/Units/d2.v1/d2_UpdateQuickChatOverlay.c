@@ -34,7 +34,7 @@ void d2_FreeWindowSlot(int);
 #define QUICK_PREFIX str_dollar_C
 #define QUICK_BUFFER lb_QuickChatBuffer
 /* ADDRESS: GOLDTL 0x00536b10 */
-/* ADDRESS: GOLDDE 0x0051e4d0 */
+/* ADDRESS: GOLDDETL 0x0051e4d0 */
 /* ADDRESS: GOLD 0x00530130 */
 void d2_UpdateQuickChatOverlay(void)
 {

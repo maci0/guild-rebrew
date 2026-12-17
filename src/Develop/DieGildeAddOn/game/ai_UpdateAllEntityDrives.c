@@ -17,7 +17,7 @@ void ai_UpdateAllEntityDrives(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x0047cf30 */
-/* ADDRESS: GOLDDE 0x0046bef0 */
+/* ADDRESS: GOLDDETL 0x0046bef0 */
 void ai_UpdateAllEntityDrives(void)
 {
 	int p;

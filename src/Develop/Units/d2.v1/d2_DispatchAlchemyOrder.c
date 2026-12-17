@@ -19,7 +19,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 #define AHM_ERR_BUSY_STR 0x144a2e0
 #define AHM_ORDER_NAME1_TBL 0x144a7a8
 #define AHM_ORDER_NAME2_TBL 0x144a80c
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define AHM_ERR_BUSY_STR 0x145a3a0
 #define AHM_ORDER_NAME1_TBL 0x145a868
 #define AHM_ORDER_NAME2_TBL 0x145a8cc
@@ -30,7 +30,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 #endif
 
 /* ADDRESS: GOLDTL 0x00584f00 */
-/* ADDRESS: GOLDDE 0x0056abc0 */
+/* ADDRESS: GOLDDETL 0x0056abc0 */
 /* ADDRESS: GOLD 0x0057c820 */
 int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 {

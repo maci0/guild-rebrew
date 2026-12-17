@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
-/* ADDRESS: GOLDDE 0x004b4d40 */
+/* ADDRESS: GOLDDETL 0x004b4d40 */
 int cm_ChkCutsceneReady(char* command)
 {
 	int i;

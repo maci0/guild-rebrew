@@ -13,7 +13,7 @@ extern char str_VERKAUF[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00583220 */
+/* ADDRESS: GOLDDETL 0x00583220 */
 void d2_RunKontorTradeHud(int a)
 {
 	int x;

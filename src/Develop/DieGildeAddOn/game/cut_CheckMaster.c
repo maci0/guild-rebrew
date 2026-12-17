@@ -9,7 +9,7 @@ int cm_RequestSetCutsceneMaster(int*, char*);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x004e63e0 */
-/* ADDRESS: GOLDDE 0x004d2c30 */
+/* ADDRESS: GOLDDETL 0x004d2c30 */
 int cut_CheckMaster(int* event)
 {
 	int flag;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
-/* ADDRESS: GOLDDE 0x004b3320 */
+/* ADDRESS: GOLDDETL 0x004b3320 */
 int cm_EnqueueStagedPacket(void* data)
 {
 	char buf[0x9c];

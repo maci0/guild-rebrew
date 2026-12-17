@@ -23,7 +23,7 @@ unsigned short gm_AllocClientSpieler(
 
 /* ADDRESS: GOLD 0x004c6cd0 */
 /* ADDRESS: GOLDTL 0x004c7870 */
-/* ADDRESS: GOLDDE 0x004b5050 */
+/* ADDRESS: GOLDDETL 0x004b5050 */
 int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 {
 	unsigned int entity;

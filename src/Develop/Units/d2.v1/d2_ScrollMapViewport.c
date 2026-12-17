@@ -5,7 +5,7 @@
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 
-/* ADDRESS: GOLDDE 0x00595ae0 */
+/* ADDRESS: GOLDDETL 0x00595ae0 */
 int d2_ScrollMapViewport(char* w)
 {
 	int r;

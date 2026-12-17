@@ -6,7 +6,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005397d0 */
+/* ADDRESS: GOLDDETL 0x005397d0 */
 void he_InitSchutzgeld(char* o)
 {
 	((HE_ACTION_RECORD*) o)->pending_command_id = -1;

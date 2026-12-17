@@ -32,7 +32,7 @@ extern int gm_GetEntityTableEntry(int entity);
 extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 extern int d2_RadioGroupItems[1];
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59c180: addresses read from its body (D18) */
 #define NEW_CART_FORM_NAME_ADDRESS 0x655f24
 #elif defined(REBREW_GOLD)
 #define NEW_CART_FORM_NAME_ADDRESS 0x62cc6c
@@ -40,7 +40,7 @@ extern int d2_RadioGroupItems[1];
 #define NEW_CART_FORM_NAME_ADDRESS 0x6ac354
 #endif
 /* ADDRESS: GOLDTL 0x005b9980 */
-/* ADDRESS: GOLDDE 0x0059c180 */
+/* ADDRESS: GOLDDETL 0x0059c180 */
 void d2_ShowNewCartDialog(int sourceObj)
 {
 	int choiceIndex;

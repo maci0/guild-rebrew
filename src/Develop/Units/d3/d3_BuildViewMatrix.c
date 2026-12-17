@@ -27,7 +27,7 @@ void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 }
 #else
 /* ADDRESS: GOLDTL 0x00455700 */
-/* ADDRESS: GOLDDE 0x0044aec0 */
+/* ADDRESS: GOLDDETL 0x0044aec0 */
 void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
 {
 	float tmp[16];

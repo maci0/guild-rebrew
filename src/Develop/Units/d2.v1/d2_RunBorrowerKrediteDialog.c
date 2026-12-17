@@ -20,7 +20,7 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id);
 #define BORROWER_DIALOG_FRAME ((void*) d2_RunBorrowerKrediteDialog)
 
 /* ADDRESS: GOLDTL 0x005a4960 */
-/* ADDRESS: GOLDDE 0x00589670 */
+/* ADDRESS: GOLDDETL 0x00589670 */
 void d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
 	int slot[9][3];

@@ -73,7 +73,7 @@ int amt_SubmitOfficeApplication(char*, int);
 #define AMT_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
 #endif
 /* ADDRESS: GOLD 0x005a0370 */
-/* ADDRESS: GOLDDE 0x0058e1b0 */
+/* ADDRESS: GOLDDETL 0x0058e1b0 */
 int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 {
 	int d;

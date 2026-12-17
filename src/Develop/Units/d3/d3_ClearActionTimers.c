@@ -14,7 +14,7 @@ extern Timer14 d3_ActionTimers[16];
 #endif
 void d2_DestroyElement(int);
 
-/* ADDRESS: GOLDDE 0x004bd300 */
+/* ADDRESS: GOLDDETL 0x004bd300 */
 void d3_ClearActionTimers(void)
 {
 	int i;

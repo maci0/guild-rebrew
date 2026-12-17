@@ -56,7 +56,7 @@ void gm_AssignBuildingOwner(void*, int, int);
 void* gm_AddObjekt(void);
 int d3sm_CreateMap(Device*, int, int);
 
-/* ADDRESS: GOLDDE 0x004fecc0 */
+/* ADDRESS: GOLDDETL 0x004fecc0 */
 int gm_LoadCityMap(char* map)
 {
 	void* folder;
@@ -72,7 +72,7 @@ int gm_LoadCityMap(char* map)
 	}
 	srv_InitBuildingTypeTable();
 	cm_InitCrimeRecords();
-#if !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLDDETL)
 	/* The German build removes no language folder from the city scene. */
 	if (main_GetLanguage() != 0) {
 		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_GER");

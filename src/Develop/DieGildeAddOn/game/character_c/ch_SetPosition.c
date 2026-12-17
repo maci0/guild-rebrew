@@ -72,7 +72,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
-/* ADDRESS: GOLDDE 0x00402360 */
+/* ADDRESS: GOLDDETL 0x00402360 */
 void ch_SetPosition(char* obj, float* pos, int flag)
 {
 	d3_SetNodePosition(*(char**) (obj + 0x34), (int*) pos);

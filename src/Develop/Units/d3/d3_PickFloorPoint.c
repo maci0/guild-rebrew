@@ -24,7 +24,7 @@ float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
-/* ADDRESS: GOLDDE 0x0043a430 */
+/* ADDRESS: GOLDDETL 0x0043a430 */
 int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* out)
 {
 	float world[16];

@@ -30,7 +30,7 @@ int CompareVector3WithinTolerance(float* a, float* b, float eps);
 extern char d3_GridPointToWorld(void*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x00409c90 */
-/* ADDRESS: GOLDDE 0x00408b90 */
+/* ADDRESS: GOLDDETL 0x00408b90 */
 unsigned int ch_UpdateWalkOnPath(int walk_action, int supermap)
 {
 	char* eventEntry;

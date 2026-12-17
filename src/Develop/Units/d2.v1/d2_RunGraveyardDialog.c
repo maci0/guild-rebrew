@@ -30,7 +30,7 @@ int d2_ShowModalMessageBox(int a, int b);
 
 /* ADDRESS: GOLD 0x005874a0 */
 /* ADDRESS: GOLDTL 0x0058fa40 */
-/* ADDRESS: GOLDDE 0x00575700 */
+/* ADDRESS: GOLDDETL 0x00575700 */
 void d2_RunGraveyardDialog(unsigned char* input)
 {
 	unsigned char text[0x100];

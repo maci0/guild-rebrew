@@ -8,7 +8,7 @@ __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void cm_RequestSysMessage(int, int*);
 void cm_StepCommandQueue(void);
 
-/* ADDRESS: GOLDDE 0x004a1dc0 */
+/* ADDRESS: GOLDDETL 0x004a1dc0 */
 void hst_ShowDueHistoryScroll(int mode)
 {
 	int buf[0x1f];

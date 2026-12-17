@@ -119,7 +119,7 @@ void d3_NormalizeVector(float*);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 
 /* ADDRESS: GOLDTL 0x00459050 */
-/* ADDRESS: GOLDDE 0x0044e810 */
+/* ADDRESS: GOLDDETL 0x0044e810 */
 void d3_RebuildSkyDomeMesh(int sky_handle)
 {
 	unsigned char* sky;

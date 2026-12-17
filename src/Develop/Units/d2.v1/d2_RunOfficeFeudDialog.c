@@ -42,7 +42,7 @@ unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #define FEUD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
 #endif
 /* ADDRESS: GOLD 0x005a17c0 */
-/* ADDRESS: GOLDDE 0x0058f5f0 */
+/* ADDRESS: GOLDDETL 0x0058f5f0 */
 void d2_RunOfficeFeudDialog(int a1)
 {
 	Req s;

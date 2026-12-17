@@ -8,7 +8,7 @@ void d2_BuildPersonStatusDesc(int* out);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cbe00 */
-/* ADDRESS: GOLDDE 0x005ad890 */
+/* ADDRESS: GOLDDETL 0x005ad890 */
 int d2_CollectDuelOrPruegelCandidates(int* src, unsigned limit, int* out, int filterKind)
 {
 	HE_ACTION_RECORD* rec;

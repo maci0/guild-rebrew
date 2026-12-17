@@ -7,7 +7,7 @@ typedef SOUND_VOICE Voice;
 #include "Develop/Units/m_alloc/m_alloc.h"
 void msx_InitSample(int sample_handle);
 
-/* ADDRESS: GOLDDE 0x0041f830 */
+/* ADDRESS: GOLDDETL 0x0041f830 */
 /* ADDRESS: GOLD 0x00426540 */
 /* ADDRESS: GOLDTL 0x004229b0 */
 Voice* sb_AllocVoice(void)

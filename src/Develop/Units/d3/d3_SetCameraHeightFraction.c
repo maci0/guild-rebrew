@@ -33,7 +33,7 @@ extern float d3_CameraMaxPitch;
 void d3_SetNodePosition(View* v, Vec4* p);
 void d3_SetObjectRotation(View* v, Vec3* r);
 
-/* ADDRESS: GOLDDE 0x00513e70 */
+/* ADDRESS: GOLDDETL 0x00513e70 */
 void d3_SetCameraHeightFraction(float t)
 {
 	float h;

@@ -22,7 +22,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLD 0x0055c950 */
 /* ADDRESS: GOLDTL 0x00564b90 */
-/* ADDRESS: GOLDDE 0x0054ad40 */
+/* ADDRESS: GOLDDETL 0x0054ad40 */
 void he_RunKredit(int loanEvent)
 {
 	char info[0x80];

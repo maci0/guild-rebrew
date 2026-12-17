@@ -8,7 +8,7 @@ extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00565960 */
+/* ADDRESS: GOLDDETL 0x00565960 */
 int d2_CheckTutCh3Cat12BuyGate(int* m)
 {
 	if (d2_TutorialState[14] >= 0 && m[0] == 0x28 && m[3] == 0x155) {

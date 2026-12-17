@@ -46,7 +46,7 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_HAS_ADVANCED 0
 #define GFX_OPTIONS_HIDE_CONTROL3 0
 #define GFX_OPTIONS_RESOLUTION_LIMIT (*(unsigned char*) 0x631227 ? 2 : (*(unsigned char*) 0x631226 ? 1 : 0))
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define GFX_OPTIONS_FRAME_FLAGS (0x78c7f8)
 #define GFX_OPTIONS_WINDOW_ID (0x71b834)
 #define GFX_OPTIONS_SCENE_DETAIL_SETTING (0x71f784)
@@ -164,7 +164,7 @@ void d2_SetElementPipeStrings(int, int, ...);
 #endif
 
 /* ADDRESS: GOLDTL 0x005e2b60 */
-/* ADDRESS: GOLDDE 0x005c40b0 */
+/* ADDRESS: GOLDDETL 0x005c40b0 */
 /* ADDRESS: GOLD 0x005d6120 */
 void d2_ShowGraphicsOptions(void)
 {

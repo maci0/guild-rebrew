@@ -22,7 +22,7 @@ void io_FormatTextBuffer(char*, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004bb0b0 */
-/* ADDRESS: GOLDDE 0x004a9120 */
+/* ADDRESS: GOLDDETL 0x004a9120 */
 int gm_HandleEntityMsg38(int* request)
 {
 	unsigned short* found[6];

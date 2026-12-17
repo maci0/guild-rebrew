@@ -9,7 +9,7 @@
 #endif
 
 /* ADDRESS: GOLD 0x00417710 */
-/* ADDRESS: GOLDDE 0x00416a10 */
+/* ADDRESS: GOLDDETL 0x00416a10 */
 SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, float range)
 {
 	SOUND_SOURCE* source = 0;
@@ -36,7 +36,7 @@ SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, flo
 	return source;
 }
 
-/* ADDRESS: GOLDDE 0x00416b00 */
+/* ADDRESS: GOLDDETL 0x00416b00 */
 SOUND_SOURCE* d3snd_FindFreeSource(void)
 {
 	int source_index = 0;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004a1eb0 */
+/* ADDRESS: GOLDDETL 0x004a1eb0 */
 char* gm_FindMissionByEntityId(int* query)
 {
 	int i;

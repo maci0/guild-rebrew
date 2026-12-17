@@ -12,7 +12,7 @@ int* cut_FindLowestIdFlaggedCutscene(void);
 
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 
-/* ADDRESS: GOLDDE 0x004d3160 */
+/* ADDRESS: GOLDDETL 0x004d3160 */
 char cut_RunPendingCutscenes(int idx)
 {
 	char ok;

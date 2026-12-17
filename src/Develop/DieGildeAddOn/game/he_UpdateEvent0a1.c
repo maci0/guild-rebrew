@@ -18,7 +18,7 @@ void gm_AddTime(void*, int, int, int);
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */
-/* ADDRESS: GOLDDE 0x00562f00 */
+/* ADDRESS: GOLDDETL 0x00562f00 */
 void he_UpdateEvent0a1(char* entity)
 {
 	int found;

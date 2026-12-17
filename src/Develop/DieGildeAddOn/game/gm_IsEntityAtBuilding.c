@@ -3,7 +3,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
-/* ADDRESS: GOLDDE 0x00512880 */
+/* ADDRESS: GOLDDETL 0x00512880 */
 int gm_IsEntityAtBuilding(char* a, char* b)
 {
 	float pos[4];

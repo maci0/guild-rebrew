@@ -36,7 +36,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLD 0x0055b630 */
-/* ADDRESS: GOLDDE 0x00549a20 */
+/* ADDRESS: GOLDDETL 0x00549a20 */
 void he_StartGebaeudeReparieren(struct unit* u)
 {
 	BUILDING_RECORD* e;

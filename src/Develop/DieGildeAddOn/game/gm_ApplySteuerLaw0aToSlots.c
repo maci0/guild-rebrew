@@ -19,7 +19,7 @@ char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
-/* ADDRESS: GOLDDE 0x004e8230 */
+/* ADDRESS: GOLDDETL 0x004e8230 */
 int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned char flags)
 {
 	GM_LAW_ENTRY offer;

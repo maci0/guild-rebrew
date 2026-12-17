@@ -17,7 +17,7 @@ extern int hst_DueEventEndOffset;
 
 int sprintf(char*, char*, ...);
 
-/* ADDRESS: GOLDDE 0x004a02a0 */
+/* ADDRESS: GOLDDETL 0x004a02a0 */
 void hst_ResetHistoryState(void)
 {
 	char buf[0x40];

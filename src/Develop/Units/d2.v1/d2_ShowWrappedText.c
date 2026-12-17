@@ -16,7 +16,7 @@ typedef struct {
 /* clang-format on */
 void d2_SetElementFont(int, int);
 
-/* ADDRESS: GOLDDE 0x005ab020 */
+/* ADDRESS: GOLDDETL 0x005ab020 */
 void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 {
 	int idx;

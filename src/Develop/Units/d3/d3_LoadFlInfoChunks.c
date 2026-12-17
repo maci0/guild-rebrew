@@ -5,7 +5,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadDwordTL(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0044e190 */
-/* ADDRESS: GOLDDE 0x00443e80 */
+/* ADDRESS: GOLDDETL 0x00443e80 */
 void d3_LoadFlInfoChunks(void* magic, int info)
 {
 	void* h;

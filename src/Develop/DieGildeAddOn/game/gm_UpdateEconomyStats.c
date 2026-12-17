@@ -28,7 +28,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004fb390 */
 /* ADDRESS: GOLD 0x004f8ed0 */
-/* ADDRESS: GOLDDE 0x004e70a0 */
+/* ADDRESS: GOLDDETL 0x004e70a0 */
 void gm_UpdateEconomyStats(void)
 {
 	ECON_STATS buf;

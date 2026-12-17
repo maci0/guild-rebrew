@@ -28,7 +28,7 @@ char* strcat(char*, const char*);
 unsigned int strlen(const char*);
 
 /* ADDRESS: GOLDTL 0x005609c0 */
-/* ADDRESS: GOLDDE 0x00546b90 */
+/* ADDRESS: GOLDDETL 0x00546b90 */
 void he_RunGetier(char* jobState)
 {
 	char text[256];

@@ -8,7 +8,7 @@ int gm_CompareGameTime(int* first_time, int* second_time);
 int sim_SetSyncParams(int* a, int mode, int b, int c);
 
 /* ADDRESS: GOLDTL 0x0050cad0 */
-/* ADDRESS: GOLDDE 0x004f7870 */
+/* ADDRESS: GOLDDETL 0x004f7870 */
 int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
 {
 	pos14_7f4c00 cur;

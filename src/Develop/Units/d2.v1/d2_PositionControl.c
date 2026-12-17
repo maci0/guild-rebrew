@@ -48,7 +48,7 @@ extern Win2_469 d2_Windows[0x60];
 extern UI_FIELD d2_UiFields[0x10];
 
 /* ADDRESS: GOLDTL 0x00469c40 */
-/* ADDRESS: GOLDDE 0x0045d560 */
+/* ADDRESS: GOLDDETL 0x0045d560 */
 void d2_PositionControl(int x, int y, int index)
 {
 	D2_CONTROL_TL* e;

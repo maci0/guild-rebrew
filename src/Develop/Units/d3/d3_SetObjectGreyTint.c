@@ -39,7 +39,7 @@ void d3_SetObjectGreyTint(int object_address, int enabled)
 	}
 }
 #else
-/* ADDRESS: GOLDDE 0x004131e0 */
+/* ADDRESS: GOLDDETL 0x004131e0 */
 void d3_SetObjectGreyTint(int object_address, int enabled)
 {
 	if (enabled != 0) {

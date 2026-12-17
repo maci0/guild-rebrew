@@ -2,7 +2,7 @@ void d3_SetNodePosition(char*, float*);
 #include "Develop/Units/d3/d3_object.h"
 void d3_TransformPoint(char*, char*, float*);
 
-/* ADDRESS: GOLDDE 0x0057e010 */
+/* ADDRESS: GOLDDETL 0x0057e010 */
 void d3_SetObjectGroundPosition(char* obj, float* pos)
 {
 	float v[4];

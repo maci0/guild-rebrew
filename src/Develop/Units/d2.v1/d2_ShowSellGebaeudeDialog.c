@@ -39,13 +39,13 @@ void d2_DestroyForm(int);
 
 extern char* txt_SellBuildingConfirmMsg;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a47f0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a47f0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
 #else
 #define ADDR_8680B4 0x8680b4
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
-/* ADDRESS: GOLDDE 0x005a47f0 */
+/* ADDRESS: GOLDDETL 0x005a47f0 */
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	Msg5c23b0 m;

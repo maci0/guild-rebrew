@@ -45,7 +45,7 @@ int main_RunFrameLoop(int handler_fn, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x0059fa80 */
-/* ADDRESS: GOLDDE 0x00584900 */
+/* ADDRESS: GOLDDETL 0x00584900 */
 void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner_entity, int relationship_action)
 {
 	unsigned int partner_entity_id;

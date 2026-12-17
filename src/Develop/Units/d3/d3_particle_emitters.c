@@ -103,7 +103,7 @@ typedef struct EMITTER_TEXTURE_INFO {
 extern char d3_TwoPi[];
 
 #define PARTICLE_STRIDE 0x54
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510 / 0x448d20: addresses read from its body */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x448510 / 0x448d20: addresses read from its body */
 #define RANDOM_UNIT_SCALE_VA 0x615938
 #define TWO_PI_FLOAT_VA 0x6157e8
 #else
@@ -119,7 +119,7 @@ extern char d3_TwoPi[];
 #pragma data_seg(".text")
 
 /* ADDRESS: GOLDTL 0x00452c60 */
-/* ADDRESS: GOLDDE 0x00448510 */
+/* ADDRESS: GOLDDETL 0x00448510 */
 unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int tick)
 {
 	EMITTER_PARTICLE* particle;
@@ -310,7 +310,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
    random direction, integrate live slots by the elapsed time, fade and retire
    expired slots. Returns 0 once the slot budget is filled. */
 /* ADDRESS: GOLDTL 0x00453470 */
-/* ADDRESS: GOLDDE 0x00448d20 */
+/* ADDRESS: GOLDDETL 0x00448d20 */
 char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 {
 	char* emitter;

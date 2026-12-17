@@ -33,7 +33,7 @@ void amt_InitRulerEntity(int type, int a, int b, char* rec);
 #define F(p, o) (*(float*) ((char*) (p) + (o)))
 
 /* ADDRESS: GOLDTL 0x0050a7e0 */
-/* ADDRESS: GOLDDE 0x004f5860 */
+/* ADDRESS: GOLDDETL 0x004f5860 */
 short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
@@ -45,7 +45,7 @@ short gm_AllocClientSpieler(
 	int arg8
 )
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define GM_ALLOC_VA_665408 0x6182f0
 #define GM_ALLOC_VA_69939D 0x64391d
 #define GM_ALLOC_VA_6999D8 0x643f58
@@ -553,7 +553,7 @@ short gm_AllocClientSpieler(
 #undef GM_ALLOC_VA_14A5DBC
 #undef GM_ALLOC_VA_14A60D0
 #undef GM_ALLOC_VA_14A62D8
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef gm_EntityCount
 #undef gm_NextEntityId
 #undef lpGebaeudePROT

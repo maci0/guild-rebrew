@@ -11,7 +11,7 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
 
-/* ADDRESS: GOLDDE 0x0057d670 */
+/* ADDRESS: GOLDDETL 0x0057d670 */
 void d2_OpenContactEinkaufPanel(char* e)
 {
 	int r;

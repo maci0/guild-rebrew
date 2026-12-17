@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0053ab70 */
+/* ADDRESS: GOLDDETL 0x0053ab70 */
 int he_IsEntityEligibleForAccident(unsigned short* e)
 {
 	int ok;

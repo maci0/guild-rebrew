@@ -32,7 +32,7 @@ int he_HasNoActiveAction0x9b(Unit*);
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00507f10 */
-/* ADDRESS: GOLDDE 0x004f3090 */
+/* ADDRESS: GOLDDETL 0x004f3090 */
 float gm_GetEntitySkill(char* entity, int skill_index)
 {
 	Unit* entity_view;

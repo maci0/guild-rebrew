@@ -4,7 +4,7 @@ __declspec(dllimport) int __stdcall AIL_stream_ms_position(int, int, int);
 int msx_FindStreamIndex(int);
 typedef int(__stdcall* f)(int, int, int);
 
-/* ADDRESS: GOLDDE 0x00425470 */
+/* ADDRESS: GOLDDETL 0x00425470 */
 /* ADDRESS: GOLDTL 0x0042b080 */
 int msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
 {

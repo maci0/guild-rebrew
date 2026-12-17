@@ -3,7 +3,7 @@ extern int cut_SkipMode;
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(void*);
 
-/* ADDRESS: GOLDDE 0x004d1000 */
+/* ADDRESS: GOLDDETL 0x004d1000 */
 void evt_StopScriptIfActive(int scriptId)
 {
 	void* p;

@@ -17,7 +17,7 @@ extern char gm_EntityIdField[];
 
 /* ADDRESS: GOLD 0x0056aa50 */
 /* ADDRESS: GOLDTL 0x00572e40 */
-/* ADDRESS: GOLDDE 0x00558dc0 */
+/* ADDRESS: GOLDDETL 0x00558dc0 */
 void he_StartHandelsrouteTrade(char* c)
 {
 	char buf[0xf8];

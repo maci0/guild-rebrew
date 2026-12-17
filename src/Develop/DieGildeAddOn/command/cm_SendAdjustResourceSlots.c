@@ -7,7 +7,7 @@ typedef struct CM_ADJUST_RESOURCE_SLOTS_BODY {
 
 /* ADDRESS: GOLD 0x004c6260 */
 /* ADDRESS: GOLDTL 0x004c6de0 */
-/* ADDRESS: GOLDDE 0x004b45e0 */
+/* ADDRESS: GOLDDETL 0x004b45e0 */
 void cm_SendAdjustResourceSlots(CM_ADJUST_RESOURCE_SLOTS_BODY* source)
 {
 	char buf[0x9c];

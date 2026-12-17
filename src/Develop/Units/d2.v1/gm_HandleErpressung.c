@@ -54,7 +54,7 @@ void d2_DestroyForm(int);
 #define ERPRESSUNG_ACCEPT 2
 #endif
 
-/* ADDRESS: GOLDDE 0x005b6ed0 */
+/* ADDRESS: GOLDDETL 0x005b6ed0 */
 int gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
 {
 	int chance;

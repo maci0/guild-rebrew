@@ -5,7 +5,7 @@ void gv_SendMoveSlotEntry(int actor_id, int dstWorktype, int x, int srcWorktype,
 
 /* ADDRESS: GOLD 0x00490b80 */
 /* ADDRESS: GOLDTL 0x00490130 */
-/* ADDRESS: GOLDDE 0x0047f000 */
+/* ADDRESS: GOLDDETL 0x0047f000 */
 int ai_RunHandleGrave(int actor_id, char* action_request, char* related_request)
 {
 	int target_entity;

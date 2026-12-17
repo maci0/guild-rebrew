@@ -62,7 +62,7 @@ __inline static void send_hit(int id)
 }
 
 /* ADDRESS: GOLDTL 0x005deda0 */
-/* ADDRESS: GOLDDE 0x005c0340 */
+/* ADDRESS: GOLDDETL 0x005c0340 */
 int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 {
 	int out;

@@ -12,7 +12,7 @@ typedef struct {
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
-/* ADDRESS: GOLDDE 0x004a36d0 */
+/* ADDRESS: GOLDDETL 0x004a36d0 */
 void gm_SummarizeBuildingOwnership(int kind, stat12* out)
 {
 	BUILDING_RECORD* e;

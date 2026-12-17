@@ -43,7 +43,7 @@ int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned
 
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
-/* ADDRESS: GOLDDE 0x0044bd50 */
+/* ADDRESS: GOLDDETL 0x0044bd50 */
 int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int x8)
 {
 	Col c;
@@ -88,7 +88,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 
 /* ADDRESS: GOLD 0x0045ac50 */
 /* ADDRESS: GOLDTL 0x00456630 */
-/* ADDRESS: GOLDDE 0x0044bdf0 */
+/* ADDRESS: GOLDDETL 0x0044bdf0 */
 int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)
 {
 	D3_SHADOW_TEX_CACHE_SLOT* s;

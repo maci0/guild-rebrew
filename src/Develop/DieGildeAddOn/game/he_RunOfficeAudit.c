@@ -26,7 +26,7 @@ void gm_AddTime(void*, int, int, int);
 void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x0055a0b0 */
-/* ADDRESS: GOLDDE 0x005403f0 */
+/* ADDRESS: GOLDDETL 0x005403f0 */
 void he_RunOfficeAudit(char* action)
 {
 	int cnt;

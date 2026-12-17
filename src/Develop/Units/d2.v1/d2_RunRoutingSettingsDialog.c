@@ -46,7 +46,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x004bf080 */
 /* ADDRESS: GOLDTL 0x004bf8e0 */
-/* ADDRESS: GOLDDE 0x004ad460 */
+/* ADDRESS: GOLDDETL 0x004ad460 */
 void d2_RunRoutingSettingsDialog(char* p, int arg)
 {
 	int ids[10];

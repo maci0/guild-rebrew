@@ -20,7 +20,7 @@ void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
 }
 #else
 /* ADDRESS: GOLDTL 0x0043a5a0 */
-/* ADDRESS: GOLDDE 0x004334b0 */
+/* ADDRESS: GOLDDETL 0x004334b0 */
 void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
 {
 	if (objectHandle == 0) {

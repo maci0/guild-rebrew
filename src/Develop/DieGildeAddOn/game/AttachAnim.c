@@ -6,7 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0040ed40 */
-/* ADDRESS: GOLDDE 0x0040db40 */
+/* ADDRESS: GOLDDETL 0x0040db40 */
 /* ADDRESS: GOLD 0x0040de30 */
 int AttachAnim(char** character, char** animation, int* kind)
 {

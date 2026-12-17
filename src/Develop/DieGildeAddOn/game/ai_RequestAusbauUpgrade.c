@@ -16,7 +16,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 
 /* ADDRESS: GOLD 0x00488730 */
 /* ADDRESS: GOLDTL 0x00487c00 */
-/* ADDRESS: GOLDDE 0x00476bb0 */
+/* ADDRESS: GOLDDETL 0x00476bb0 */
 void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 {
 	unsigned char msg[0xf8];

@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c4920 */
 /* ADDRESS: GOLDTL 0x004c5290 */
-/* ADDRESS: GOLDDE 0x004b2ca0 */
+/* ADDRESS: GOLDDETL 0x004b2ca0 */
 void cm_RequestMoveObjekt(int destination_owner_id, int source_owner_id, int object_id)
 {
 	char buf[0x9c];

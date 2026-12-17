@@ -23,7 +23,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*ca
 /* 0x442d50 / Gold 0x447300 keeps a numeric object context. */
 char d3_SetSubtreeVisible(int, unsigned char);
 
-/* ADDRESS: GOLDDE 0x0057dae0 */
+/* ADDRESS: GOLDDETL 0x0057dae0 */
 void lc_SetVegetationVisible(char* node, int flag)
 {
 	LC_OBJECT_LIST list;

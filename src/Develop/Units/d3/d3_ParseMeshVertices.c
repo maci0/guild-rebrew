@@ -14,7 +14,7 @@ typedef struct Vert {
 char* strtok(char*, char*);
 double atof(char*);
 
-/* ADDRESS: GOLDDE 0x004433d0 */
+/* ADDRESS: GOLDDETL 0x004433d0 */
 void d3_ParseMeshVertices(void* r, char* o)
 {
 	int i;

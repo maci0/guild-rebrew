@@ -15,7 +15,7 @@ void io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
 void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 
 /* ADDRESS: GOLDTL 0x004ba830 */
-/* ADDRESS: GOLDDE 0x004a88d0 */
+/* ADDRESS: GOLDDETL 0x004a88d0 */
 int gm_HandleMsg30DamageWorker(unsigned short* request)
 {
 	char buf[0x100];

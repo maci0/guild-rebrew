@@ -8,7 +8,7 @@ typedef int(__stdcall* Fn4)(void* self, int a, int b, int c);
 extern unsigned char d3_ScenePassFogActive;
 
 /* ADDRESS: GOLDTL 0x00437270 */
-/* ADDRESS: GOLDDE 0x00430770 */
+/* ADDRESS: GOLDDETL 0x00430770 */
 void d3_EndScenePass(void)
 {
 	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xc8 / 4])(((void**) d3_Direct3DDevice8), 0x1c, 0);

@@ -15,7 +15,7 @@ void d2_DestroyHudForm(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x004d0050 */
-/* ADDRESS: GOLDDE 0x004bd340 */
+/* ADDRESS: GOLDDETL 0x004bd340 */
 void d2_DestroyHudForm(void)
 {
 	if (*&d2_CombatCommandFormId != -1) {

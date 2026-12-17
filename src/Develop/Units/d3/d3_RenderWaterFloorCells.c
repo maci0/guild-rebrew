@@ -16,7 +16,7 @@ float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 void d3_UpdateAnimatedFloorMaterials(int, int, int);
 void d3_RenderFloorCellWater(char*, Cell*);
 
-/* ADDRESS: GOLDDE 0x00439930 */
+/* ADDRESS: GOLDDETL 0x00439930 */
 void d3_RenderWaterFloorCells(char* floor, char update_animated_materials)
 {
 	float floor_transform[16];

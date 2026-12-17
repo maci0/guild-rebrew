@@ -7,7 +7,7 @@ struct sockaddr_in nt_BroadcastAddr;
 extern int(__stdcall* imp_sendto)(int, int, int, int, int, int);
 #endif
 
-/* ADDRESS: GOLDDE 0x00401cb0 */
+/* ADDRESS: GOLDDETL 0x00401cb0 */
 void nt_SendBroadcast(int packetBuffer, int packetLength)
 {
 	int socketHandle;

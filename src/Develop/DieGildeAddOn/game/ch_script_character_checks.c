@@ -5,7 +5,7 @@ extern char evt_CurrentScript[];
 #include <string.h>
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040cf10 */
+/* ADDRESS: GOLDDETL 0x0040cf10 */
 int CharacterSitsDown(char** object)
 {
 	unsigned char* p;
@@ -25,7 +25,7 @@ int CharacterSitsDown(char** object)
 	return 0;
 }
 
-/* ADDRESS: GOLDDE 0x0040cf50 */
+/* ADDRESS: GOLDDETL 0x0040cf50 */
 /* ADDRESS: GOLD 0x0040d220 */
 int FindInCharacterName(char** character, int* needle)
 {

@@ -543,11 +543,11 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00467920 */
-/* ADDRESS: GOLDDE 0x0045b2a0 */
+/* ADDRESS: GOLDDETL 0x0045b2a0 */
 void d2_DrawValueGauge(int slotIndex, int surface)
 {
-#if defined(REBREW_GOLDDE)
-/* German operands paired with the native TL body; raw ones have no GOLDDE owner yet. */
+#if defined(REBREW_GOLDDETL)
+/* German operands paired with the native TL body; raw ones have no GOLDDETL owner yet. */
 #define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)
@@ -1065,7 +1065,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	}
 
 	(*(D2_CONTROL_TL*) e).value_074 = 0;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef d2_CurrentElementId
 #undef d2_CurrentFont

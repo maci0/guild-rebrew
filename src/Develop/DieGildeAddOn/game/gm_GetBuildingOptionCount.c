@@ -1,6 +1,6 @@
 void* gm_QueryEntities(int, int, int, ...);
 
-/* ADDRESS: GOLDDE 0x004fb220 */
+/* ADDRESS: GOLDDETL 0x004fb220 */
 int gm_GetBuildingOptionCount(char* building)
 {
 	int n;

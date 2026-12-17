@@ -19,7 +19,7 @@ void* d3_LoadTextureWithDefaultTint(int name, int force_full_resolution);
 #define OVERLAY_SPRITE_SLOT_COUNT 0x20
 
 /* ADDRESS: GOLDTL 0x004730c0 */
-/* ADDRESS: GOLDDE 0x004660d0 */
+/* ADDRESS: GOLDDETL 0x004660d0 */
 Sprite* d2_StartScreenFade(
 	int left,
 	int top,

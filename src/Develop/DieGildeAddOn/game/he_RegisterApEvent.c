@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0052d4e0 */
+/* ADDRESS: GOLDDETL 0x0052d4e0 */
 HE_AP_EVENT* he_RegisterApEvent(int a, char* name, int b, int c)
 {
 	int i;

@@ -13,7 +13,7 @@ void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004902a0 */
 /* ADDRESS: GOLDTL 0x0048f850 */
-/* ADDRESS: GOLDDE 0x0047e720 */
+/* ADDRESS: GOLDDETL 0x0047e720 */
 int ai_SendNecromancerFog(char* actor, char* home, int req, char* plan)
 {
 	char msg[0xf8];

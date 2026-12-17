@@ -10,7 +10,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-/* ADDRESS: GOLDDE 0x00575ff0 */
+/* ADDRESS: GOLDDETL 0x00575ff0 */
 void d2_RunFriedhofInteriorHud(int a)
 {
 	int x;

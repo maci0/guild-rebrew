@@ -72,7 +72,7 @@ typedef int CenterWindow;
 #endif
 
 /* ADDRESS: GOLDTL 0x00471c80 */
-/* ADDRESS: GOLDDE 0x00465180 */
+/* ADDRESS: GOLDDETL 0x00465180 */
 void d2_CenterWindow(int idx, unsigned char flags)
 {
 	CenterWindow* p;
@@ -107,7 +107,7 @@ void d2_CenterWindow(int idx, unsigned char flags)
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00471d80 */
-/* ADDRESS: GOLDDE 0x00465280 */
+/* ADDRESS: GOLDDETL 0x00465280 */
 void d2_CenterForm(int k, int flags)
 {
 	d2_CenterWindow(d2_Forms[k].wins[0], flags);

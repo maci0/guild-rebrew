@@ -3,7 +3,7 @@ extern int d3_ActiveRain;
 
 int d3_CreateRain(int);
 
-/* ADDRESS: GOLDDE 0x004d15c0 */
+/* ADDRESS: GOLDDETL 0x004d15c0 */
 void d3_CreateSceneRain(int count)
 {
 	if (*&cut_SkipMode == 0) {

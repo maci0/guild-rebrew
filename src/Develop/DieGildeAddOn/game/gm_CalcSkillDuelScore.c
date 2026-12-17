@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00507e70 */
-/* ADDRESS: GOLDDE 0x004f2ff0 */
+/* ADDRESS: GOLDDETL 0x004f2ff0 */
 float gm_CalcSkillDuelScore(char* attacker, char* defender, int skill_index)
 {
 	float attacker_skill;

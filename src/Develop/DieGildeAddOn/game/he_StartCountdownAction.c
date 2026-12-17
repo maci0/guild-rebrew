@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 /* ADDRESS: GOLD 0x00552730 */
 /* ADDRESS: GOLDTL 0x0055a820 */
-/* ADDRESS: GOLDDE 0x00540b10 */
+/* ADDRESS: GOLDDETL 0x00540b10 */
 void he_StartCountdownAction(unsigned char* e)
 {
 	if ((e[0x78] & 4) == 0) {

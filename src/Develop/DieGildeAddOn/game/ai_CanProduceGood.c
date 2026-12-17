@@ -10,7 +10,7 @@ extern int gm_ItemSupplierCount;
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 
 /* ADDRESS: GOLDTL 0x00486640 */
-/* ADDRESS: GOLDDE 0x004755f0 */
+/* ADDRESS: GOLDDETL 0x004755f0 */
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 {
 	int* request_index_ptr;

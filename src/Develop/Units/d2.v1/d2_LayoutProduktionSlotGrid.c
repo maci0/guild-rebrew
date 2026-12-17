@@ -25,7 +25,7 @@ void d2_UpdateProduktionSlotTile(
 int d2_GetControlValue(int element);
 
 /* ADDRESS: GOLDTL 0x00596b10 */
-/* ADDRESS: GOLDDE 0x0057c5d0 */
+/* ADDRESS: GOLDDETL 0x0057c5d0 */
 void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned int building_address)
 {
 	int* r;

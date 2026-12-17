@@ -72,7 +72,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
-/* ADDRESS: GOLDDE 0x0040c220 */
+/* ADDRESS: GOLDDETL 0x0040c220 */
 int TakeObjectScript(char** ch, char** ani, int* kind, char** dummy, unsigned char* level, char** func)
 {
 	char* task;

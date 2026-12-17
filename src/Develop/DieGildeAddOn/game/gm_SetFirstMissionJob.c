@@ -5,7 +5,7 @@ extern char g_10069c0;
 
 void sim_SetSyncParams(void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004a2030 */
+/* ADDRESS: GOLDDETL 0x004a2030 */
 /* ADDRESS: GOLD 0x004b3bd0 */
 void gm_SetFirstMissionJob(int entityId, int missionOp)
 {

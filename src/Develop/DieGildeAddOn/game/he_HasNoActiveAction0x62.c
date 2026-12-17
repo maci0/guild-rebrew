@@ -2,7 +2,7 @@
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 
-/* ADDRESS: GOLDDE 0x005422f0 */
+/* ADDRESS: GOLDDETL 0x005422f0 */
 int he_HasNoActiveAction0x62(char* a)
 {
 	HE_ACTION_RECORD* r;

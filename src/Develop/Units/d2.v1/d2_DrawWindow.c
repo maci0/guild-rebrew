@@ -46,7 +46,7 @@ char* itoa(int, char*, int);
 /* Draw one window slot: sync the item states, size the frame, then blit the
  * border and the hatch pattern for the selected building. */
 /* ADDRESS: GOLDTL 0x0046dff0 */
-/* ADDRESS: GOLDDE 0x00461670 */
+/* ADDRESS: GOLDDETL 0x00461670 */
 void d2_DrawWindow(int windowIndex, int destinationSurface)
 {
 	char* b;

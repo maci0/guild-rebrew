@@ -21,7 +21,7 @@ void d2_OpenTransportPanel(char*);
 void d2_RunMetalProduktionDialog(char*);
 void d2_RunWorkerTrainingDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00581de0 */
+/* ADDRESS: GOLDDETL 0x00581de0 */
 void d2_RunSteinbruchInteriorHud(char* e)
 {
 	int gelage;

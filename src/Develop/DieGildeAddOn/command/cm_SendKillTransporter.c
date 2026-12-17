@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c5a70 */
 /* ADDRESS: GOLDTL 0x004c6530 */
-/* ADDRESS: GOLDDE 0x004b3df0 */
+/* ADDRESS: GOLDDETL 0x004b3df0 */
 void cm_SendKillTransporter(int transporter_id)
 {
 	char buf[0x9c];

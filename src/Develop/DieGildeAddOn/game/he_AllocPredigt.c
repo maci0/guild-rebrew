@@ -21,7 +21,7 @@ void cm_SendSetHE(int, char*);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 void cm_RequestAllocThemaPredigt(int, struct target7);
 
-/* ADDRESS: GOLDDE 0x00530a80 */
+/* ADDRESS: GOLDDETL 0x00530a80 */
 void he_AllocPredigt(char* u)
 {
 	BUILDING_RECORD* found;

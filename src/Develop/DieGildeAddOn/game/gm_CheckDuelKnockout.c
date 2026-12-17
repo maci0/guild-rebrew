@@ -19,7 +19,7 @@ void d3_SpawnBlutEffect(char*, int, float, float, float, float);
 #include "Develop/Units/d3/client_scene_loader.h"
 char* ch_CreateQueuedAction(char*, void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004cc860 */
+/* ADDRESS: GOLDDETL 0x004cc860 */
 int gm_CheckDuelKnockout(char* e)
 {
 	char* o;

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
-/* ADDRESS: GOLDDE 0x0040f5b0 */
+/* ADDRESS: GOLDDETL 0x0040f5b0 */
 int TriggerEmitter(char** emitterRef)
 {
 	char* p;

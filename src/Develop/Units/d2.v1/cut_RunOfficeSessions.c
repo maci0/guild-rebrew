@@ -50,15 +50,15 @@ void msx_StopAmbientTrack(int);
 void msx_RestoreMusicIfAllowed(void);
 void d2_DispatchTutorialInput(int, int, int, int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #include <stdio.h>
 #endif
 
 /* ADDRESS: GOLDTL 0x004da690 */
-/* ADDRESS: GOLDDE 0x004c7160 */
+/* ADDRESS: GOLDDETL 0x004c7160 */
 void cut_RunOfficeSessions(char* event)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CUT_OFFICE_VA_68C010 0x636640
 #define CUT_OFFICE_VA_68C038 0x636668
 #define CUT_OFFICE_VA_68C044 0x636674
@@ -1084,7 +1084,7 @@ void cut_RunOfficeSessions(char* event)
 #undef CUT_OFFICE_VA_9B0EB4
 #undef CUT_OFFICE_VA_9B43F0
 #undef CUT_OFFICE_VA_1015EA0
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef d2_FileObjTable
 #undef gm_LocalPlayerSlot
 #undef sprintf

@@ -20,14 +20,14 @@ struct D2_DIRTY_SLOT {
 	int f10;
 };
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DIRTY_SLOT_LIMIT 0x3c00
 #else
 #define DIRTY_SLOT_LIMIT 0x5000
 #endif
 
 /* ADDRESS: GOLDTL 0x00465e60 */
-/* ADDRESS: GOLDDE 0x00459a90 */
+/* ADDRESS: GOLDDETL 0x00459a90 */
 void d2_ClearOwnerDirtyRects(struct D2_DIRTY_OWNER* e)
 {
 	int i;

@@ -2,13 +2,13 @@ char* gm_FindBuildingOwner(int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 
-/* ADDRESS: GOLDDE 0x00576160 */
+/* ADDRESS: GOLDDETL 0x00576160 */
 void he_SetEntityScriptFlag(char* obj, unsigned int flag)
 {
 	int id;
 	int h;
 
-#if !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLDDETL)
 	/* The German build has no owner check. */
 	if (*(int*) (obj + 0x16c) != 0 && obj == gm_FindBuildingOwner(*(int*) (obj + 0x16c))) {
 		return;

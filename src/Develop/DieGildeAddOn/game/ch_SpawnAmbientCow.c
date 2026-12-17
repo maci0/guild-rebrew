@@ -8,7 +8,7 @@ void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_CreateAction(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x004aa2d0 */
+/* ADDRESS: GOLDDETL 0x004aa2d0 */
 void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];

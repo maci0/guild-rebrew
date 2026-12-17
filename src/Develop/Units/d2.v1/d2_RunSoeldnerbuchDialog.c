@@ -178,7 +178,7 @@ extern int d2_DialogCloseRequested;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x59a080: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native operands (D18) */
 #define ADDR_1015F4C 0xfbb3ac
 #define ADDR_1015F50 0xfbb3b0 /* window-table delta 0x5aba0, as 0x1015f4c */
 #define ADDR_14ABBB0 0x1450b10
@@ -192,7 +192,7 @@ extern unsigned char io_LastKeyScancode;
 #define ADDR_14ABC28 0x14abc28
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
-/* ADDRESS: GOLDDE 0x0059a080 */
+/* ADDRESS: GOLDDETL 0x0059a080 */
 void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 {
 	FRAME f;

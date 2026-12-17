@@ -5,7 +5,7 @@ void d3_GridPointToWorld(char*, int, int, int);
 
 /* ADDRESS: GOLD 0x004f86a0 */
 /* ADDRESS: GOLDTL 0x004faa90 */
-/* ADDRESS: GOLDDE 0x004e6870 */
+/* ADDRESS: GOLDDETL 0x004e6870 */
 void cm_CrimeGridCellToWorld(int x, int y, int c)
 {
 	char* g;

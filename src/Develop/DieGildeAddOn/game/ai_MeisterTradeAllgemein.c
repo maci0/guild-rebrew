@@ -139,7 +139,7 @@ int gm_GetStorageSlotCapacity(void*, int);
 char* he_fn_Handlung(void);
 char* he_StartHandlungSearch(int, int, int, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47a0f0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x47a0f0: addresses read from its body (D18) */
 #define ADDR_100B0FC 0xfb2c3c
 #define PRODUCTION_GOODS_COUNT_ADDR 0xfb2bec
 #define ADDR_100B0C0 0xfb2c00
@@ -157,12 +157,12 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #endif
 #if defined(REBREW_GOLD)
 #define TOWN_STOCK_TABLE_BASE 0xf88a40
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define TOWN_STOCK_TABLE_BASE 0xfb4c00
 #else
 #define TOWN_STOCK_TABLE_BASE 0x100d0c0
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TRADE_MARKET 0xfb6288
 #define TRADE_ENTITIES 0x79cd40
 #define TRADE_PRODUCER_END 0xfb4c3c
@@ -182,7 +182,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #define TRADE_COUNT 0x100b0a4
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
-/* ADDRESS: GOLDDE 0x0047a0f0 */
+/* ADDRESS: GOLDDETL 0x0047a0f0 */
 int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 {
 	int j;

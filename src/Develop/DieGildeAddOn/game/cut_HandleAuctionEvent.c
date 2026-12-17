@@ -5,7 +5,7 @@ float cut_RandFloat(void);
 unsigned int cut_RandMod(int);
 
 /* ADDRESS: GOLDTL 0x004e3ff0 */
-/* ADDRESS: GOLDDE 0x004d0a00 */
+/* ADDRESS: GOLDDETL 0x004d0a00 */
 void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 {
 	int i;

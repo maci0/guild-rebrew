@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x004346f0 */
-/* ADDRESS: GOLDDE 0x0042dcb0 */
+/* ADDRESS: GOLDDETL 0x0042dcb0 */
 int d3_GetAnimSize(char* o)
 {
 	int r = 0;

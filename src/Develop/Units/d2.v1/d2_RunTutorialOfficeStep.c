@@ -8,7 +8,7 @@ int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
 void amt_ApplyForOffice(EntityStruct* slot, int value);
 
 /* ADDRESS: GOLDTL 0x0057fea0 */
-/* ADDRESS: GOLDDE 0x00565c40 */
+/* ADDRESS: GOLDDETL 0x00565c40 */
 void d2_RunTutorialOfficeStep(int action)
 {
 	unsigned char* p;

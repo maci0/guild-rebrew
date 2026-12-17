@@ -3,7 +3,7 @@
 /* clang-format on */
 void io_FormatTextBuffer(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e3520 */
+/* ADDRESS: GOLDDETL 0x004e3520 */
 int gm_HandleDuelChallengeCommand(void* entity, void* params)
 {
 	int mode;

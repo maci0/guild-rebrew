@@ -10,7 +10,7 @@ extern char* gm_CityEntity;
 int atoi(char*);
 void cm_SendCopyEntityData(void*);
 
-/* ADDRESS: GOLDDE 0x0049e230 */
+/* ADDRESS: GOLDDETL 0x0049e230 */
 int hst_HandleFest(int sel, int id, char* arg)
 {
 	char m[0xf8];

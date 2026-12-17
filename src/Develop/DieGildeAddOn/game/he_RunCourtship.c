@@ -41,7 +41,7 @@ unsigned short gm_RandomMod(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0054ca10 */
-/* ADDRESS: GOLDDE 0x00532eb0 */
+/* ADDRESS: GOLDDETL 0x00532eb0 */
 void he_RunCourtship(char* action_record)
 {
 	ENTITY_SLOT* courting_entity;

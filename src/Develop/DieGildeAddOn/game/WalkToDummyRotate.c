@@ -9,7 +9,7 @@ extern char* evt_CurrentScript;
 void ch_QueueWalkToDummyRotate(char* a, char* b);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040b9b0 */
+/* ADDRESS: GOLDDETL 0x0040b9b0 */
 /* ADDRESS: GOLD 0x0040bc80 */
 int WalkToDummyRotate(char** character, char** dummy)
 {

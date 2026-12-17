@@ -4,7 +4,7 @@
 /* clang-format on */
 extern int* d2_TutorialState;
 
-/* ADDRESS: GOLDDE 0x00564a40 */
+/* ADDRESS: GOLDDETL 0x00564a40 */
 int d2_IsTutorialActionAllowed(int mask)
 {
 	char* p;

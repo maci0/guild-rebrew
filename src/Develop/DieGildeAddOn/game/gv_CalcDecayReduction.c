@@ -2,7 +2,7 @@ extern float flt_0_0125;
 
 char* gm_QueryEntities(int obj, int mode, ...);
 
-/* ADDRESS: GOLDDE 0x004df8c0 */
+/* ADDRESS: GOLDDETL 0x004df8c0 */
 float gv_CalcDecayReduction(char* graveyard)
 {
 	int sum;

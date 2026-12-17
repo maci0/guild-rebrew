@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c3d00 */
 /* ADDRESS: GOLDTL 0x004c4670 */
-/* ADDRESS: GOLDDE 0x004b2080 */
+/* ADDRESS: GOLDDETL 0x004b2080 */
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data)
 {
 	unsigned int new_packet_size;

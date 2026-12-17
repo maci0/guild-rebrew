@@ -97,7 +97,7 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
 #define WECHSEL_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
 #define WECHSEL_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58b590: margins at 0xfbb748, pushes itself (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58b590: margins at 0xfbb748, pushes itself (D18) */
 #define WECHSEL_MARGIN(n) (*(int*) (0xfbb748 + i * 0x3cc + (n) * 4))
 #else
 #define WECHSEL_MARGIN(n) (*(int*) (0x10162e8 + i * 0x3cc + (n) * 4))
@@ -107,7 +107,7 @@ void d2_RunGeldleiheWechselDialog(char* obj);
 #define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
-/* ADDRESS: GOLDDE 0x0058b590 */
+/* ADDRESS: GOLDDETL 0x0058b590 */
 void d2_RunGeldleiheWechselDialog(char* obj)
 {
 	int i;

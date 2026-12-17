@@ -7,7 +7,7 @@ void d3_LoadModel(int, int);
 void d3_AttachCachedModelParts(char*, int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
-/* ADDRESS: GOLDDE 0x0043b1e0 */
+/* ADDRESS: GOLDDETL 0x0043b1e0 */
 char d3_ReplaceObjectModel(char* o, int model_name)
 {
 	char* p;

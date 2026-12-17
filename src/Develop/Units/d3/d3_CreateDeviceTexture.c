@@ -15,7 +15,7 @@ long __stdcall D3DXCreateTexture(
 );
 
 /* ADDRESS: GOLDTL 0x00437110 */
-/* ADDRESS: GOLDDE 0x00430610 */
+/* ADDRESS: GOLDDETL 0x00430610 */
 int d3_CreateDeviceTexture(
 	int edge_length,
 	int format,

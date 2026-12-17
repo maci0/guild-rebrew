@@ -17,13 +17,13 @@ int gm_CountStraftatenForEntity(int a)
 }
 #else
 /* ADDRESS: GOLDTL 0x004f5da0 */
-/* ADDRESS: GOLDDE 0x004e1b80 */
+/* ADDRESS: GOLDDETL 0x004e1b80 */
 int gm_CountStraftatenForEntity(int a)
 {
 	int p;
 	int n;
 	n = 0;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	for (p = 0x94b8e5; p < 0x9512e5; p += 0x2d) {
 #else
 	for (p = 0x9a3825; p < 0x9a9225; p += 0x2d) {

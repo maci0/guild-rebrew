@@ -36,7 +36,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00560230 */
+/* ADDRESS: GOLDDETL 0x00560230 */
 /* ADDRESS: GOLD 0x00571f30 */
 void he_RunUpgraden(char* e)
 {

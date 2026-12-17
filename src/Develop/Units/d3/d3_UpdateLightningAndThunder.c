@@ -25,7 +25,7 @@ int sb_PlayVoice(int, char*, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/sonnenstrahlen.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0051ea40 */
+/* ADDRESS: GOLDDETL 0x0051ea40 */
 void d3_UpdateLightningAndThunder(void)
 {
 	if (d3_RainEffect != 0) {

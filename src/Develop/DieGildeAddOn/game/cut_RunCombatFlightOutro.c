@@ -10,7 +10,7 @@ extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 /* clang-format on */
 char* evt_LoadGfxScript(char*);
 
-/* ADDRESS: GOLDDE 0x004c0200 */
+/* ADDRESS: GOLDDETL 0x004c0200 */
 void cut_RunCombatFlightOutro(void)
 {
 	char* p;

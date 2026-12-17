@@ -23,7 +23,7 @@ int gv_ActivateSection(char*);
 
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
-/* ADDRESS: GOLDDE 0x004bb040 */
+/* ADDRESS: GOLDDETL 0x004bb040 */
 int cm_ExUpdateWarEvent(char* input, char* response)
 {
 	BUILDING_RECORD* e1;
@@ -71,7 +71,7 @@ found:
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cd990 */
-/* ADDRESS: GOLDDE 0x004bb170 */
+/* ADDRESS: GOLDDETL 0x004bb170 */
 int cm_DispatchGraveyardCommand(char* input, char* response)
 {
 	int r;

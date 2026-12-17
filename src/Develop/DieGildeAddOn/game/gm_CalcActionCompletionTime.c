@@ -21,7 +21,7 @@ int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x00507540 */
-/* ADDRESS: GOLDDE 0x004f26e0 */
+/* ADDRESS: GOLDDETL 0x004f26e0 */
 float gm_CalcActionCompletionTime(int entity_slot_index, GAME_TIMESTAMP* completion_time)
 {
 	int opposite_stat_index;

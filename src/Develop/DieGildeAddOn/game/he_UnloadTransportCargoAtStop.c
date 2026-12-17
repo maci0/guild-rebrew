@@ -23,7 +23,7 @@ int gm_GetSeasonTreasury(char*, int);
 int cm_SendSellObjekt(int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c0240 */
-/* ADDRESS: GOLDDE 0x004addc0 */
+/* ADDRESS: GOLDDETL 0x004addc0 */
 void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 {
 	char* route_cursor;

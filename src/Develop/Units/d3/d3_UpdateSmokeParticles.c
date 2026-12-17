@@ -32,7 +32,7 @@ struct D3_SMOKE_TRACK {
 };
 
 /* ADDRESS: GOLDTL 0x00417f00 */
-/* ADDRESS: GOLDDE 0x00415d00 */
+/* ADDRESS: GOLDDETL 0x00415d00 */
 int d3_UpdateSmokeParticles(struct D3_SMOKE_TRACK* track, unsigned int tick)
 {
 	struct D3_SMOKE_KEYFRAME* keyframe;

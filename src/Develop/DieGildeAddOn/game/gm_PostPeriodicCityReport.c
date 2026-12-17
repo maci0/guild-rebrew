@@ -29,7 +29,7 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
 
 /* ADDRESS: GOLDTL 0x004fbdd0 */
-/* ADDRESS: GOLDDE 0x004e7a20 */
+/* ADDRESS: GOLDDETL 0x004e7a20 */
 void gm_PostPeriodicCityReport(void)
 {
 	float sum[3];

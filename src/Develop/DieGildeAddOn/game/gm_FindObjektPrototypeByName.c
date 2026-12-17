@@ -12,7 +12,7 @@ extern char* lpObjektePROT;
 
 int strcmpi(char*, char*);
 
-/* ADDRESS: GOLDDE 0x004ecad0 */
+/* ADDRESS: GOLDDETL 0x004ecad0 */
 int gm_FindObjektPrototypeByName(char* name)
 {
 	int i;

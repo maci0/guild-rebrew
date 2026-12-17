@@ -35,7 +35,7 @@ char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 #define CH_UPDATE_SCENE_OFF 0x20c
 #endif
 
-/* ADDRESS: GOLDDE 0x00405050 */
+/* ADDRESS: GOLDDETL 0x00405050 */
 int ch_Update(void)
 {
 	char** p;

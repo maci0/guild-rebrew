@@ -262,7 +262,7 @@ char* d2_SelectFont(int idx);
 #define HOVER_WINDOW_ID(w) ((w)->id)
 #endif
 
-/* ADDRESS: GOLDDE 0x00466810 */
+/* ADDRESS: GOLDDETL 0x00466810 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
 	int sel;

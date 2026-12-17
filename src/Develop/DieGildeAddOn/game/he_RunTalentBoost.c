@@ -24,7 +24,7 @@ int sprintf(char*, const char*, ...);
 
 /* Sends one behaviour event to the server when its delay has elapsed. */
 /* ADDRESS: GOLDTL 0x00551d50 */
-/* ADDRESS: GOLDDE 0x00538100 */
+/* ADDRESS: GOLDDETL 0x00538100 */
 void he_RunTalentBoost(char* actionRecord)
 {
 	char buf[0x800];

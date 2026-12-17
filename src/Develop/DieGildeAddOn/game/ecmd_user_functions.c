@@ -10,7 +10,7 @@ extern char str_CallUserFunctionExtended_Invalid_userfunction[];
 /* Iterate the 128 0xc98-byte records behind g_6b7e94 and call evt_RequestScriptExit
  * for each active record whose owner differs from g_6b7e98's record. */
 /* ADDRESS: GOLDTL 0x0040c6d0 */
-/* ADDRESS: GOLDDE 0x0040b4e0 */
+/* ADDRESS: GOLDDETL 0x0040b4e0 */
 int KillLocalScripts(void)
 {
 	int i;
@@ -39,7 +39,7 @@ int KillLocalScripts(void)
 
 /* ADDRESS: GOLD 0x0040b820 */
 /* ADDRESS: GOLDTL 0x0040c740 */
-/* ADDRESS: GOLDDE 0x0040b550 */
+/* ADDRESS: GOLDDETL 0x0040b550 */
 int CallUserFunction(int** pp, int** pp2)
 {
 	void* g;
@@ -55,7 +55,7 @@ int CallUserFunction(int** pp, int** pp2)
 
 /* ADDRESS: GOLD 0x0040b860 */
 /* ADDRESS: GOLDTL 0x0040c780 */
-/* ADDRESS: GOLDDE 0x0040b590 */
+/* ADDRESS: GOLDDETL 0x0040b590 */
 int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 {
 	void* g;

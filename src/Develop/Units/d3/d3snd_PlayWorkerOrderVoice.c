@@ -14,7 +14,7 @@ extern char str_MITTLERE_GUNST[15];
 extern char* ch_ContextCharacters[32];
 extern float d3_DaylightCloudFactor;
 /* ADDRESS: GOLDTL 0x004c35f0 */
-/* ADDRESS: GOLDDE 0x004b10a0 */
+/* ADDRESS: GOLDDETL 0x004b10a0 */
 void d3snd_PlayWorkerOrderVoice(void)
 {
 	int* context_character_slot;

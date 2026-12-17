@@ -7,7 +7,7 @@
 /* clang-format on */
 int cm_RequestAhmCommand(int*);
 
-/* ADDRESS: GOLDDE 0x004daf20 */
+/* ADDRESS: GOLDDETL 0x004daf20 */
 int ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
 {
 	int buf[6];

@@ -18,7 +18,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestJoinLeaveElection(Msg* msg);
 
-/* ADDRESS: GOLDDE 0x0052da50 */
+/* ADDRESS: GOLDDETL 0x0052da50 */
 void he_PruneStammtischSeats(void)
 {
 	char* e;

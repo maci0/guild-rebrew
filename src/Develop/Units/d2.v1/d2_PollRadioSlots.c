@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004bdca0 */
 /* ADDRESS: GOLDTL 0x004be530 */
-/* ADDRESS: GOLDDE 0x004ac0b0 */
+/* ADDRESS: GOLDDETL 0x004ac0b0 */
 void d2_PollRadioSlots(void)
 {
 	D2_RADIO_SLOT* tp_eintrag;

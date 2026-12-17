@@ -5,7 +5,7 @@ int gm_GetSeasonTreasury(char* entity, char season);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void he_FreeAction(void* action);
 float gm_ApplyEntityHealthDelta(unsigned short id, int delta);
-/* ADDRESS: GOLDDE 0x0055ffe0 */
+/* ADDRESS: GOLDDETL 0x0055ffe0 */
 /* ADDRESS: GOLDTL 0x0057a180 */
 void he_RunDeathPactCollection(char* action)
 {

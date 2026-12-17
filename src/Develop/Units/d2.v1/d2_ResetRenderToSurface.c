@@ -3,7 +3,7 @@
 /* clang-format on */
 typedef void(__stdcall* f)(void*);
 
-/* ADDRESS: GOLDDE 0x00469270 */
+/* ADDRESS: GOLDDETL 0x00469270 */
 void d2_ResetRenderToSurface(void)
 {
 	void* p;

@@ -8,7 +8,7 @@ extern char str_d3l_ActiveLights[];
 extern char str_d3l_LightList[];
 
 /* ADDRESS: GOLDTL 0x00450a30 */
-/* ADDRESS: GOLDDE 0x00446650 */
+/* ADDRESS: GOLDDETL 0x00446650 */
 void d3_InitLightBuffers(int nlist, int nactive)
 {
 	int i;

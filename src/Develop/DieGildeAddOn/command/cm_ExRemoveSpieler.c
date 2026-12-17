@@ -7,7 +7,7 @@ void gm_KillSpieler(int slotIndex, int removeMode);
 
 /* ADDRESS: GOLD 0x004c8de0 */
 /* ADDRESS: GOLDTL 0x004c9980 */
-/* ADDRESS: GOLDDE 0x004b7160 */
+/* ADDRESS: GOLDDETL 0x004b7160 */
 int cm_ExRemoveSpieler(char* x, char* out)
 {
 	ENTITY_SLOT* e;

@@ -30,7 +30,7 @@ int d2_OpenTargetPicker(Req*, char*, int, void*);
 void d2_ShowModalMessageBox(int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-/* ADDRESS: GOLDDE 0x00593360 */
+/* ADDRESS: GOLDDETL 0x00593360 */
 void d2_StartEntfuehrungDialog(char* building)
 {
 	Req req;

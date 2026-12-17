@@ -18,7 +18,7 @@ float gm_GetTileDistance(int x0, int y0, int x1, int y1);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004942a0 */
-/* ADDRESS: GOLDDE 0x00482d60 */
+/* ADDRESS: GOLDDETL 0x00482d60 */
 void gm_CalcStudiumOffers(unsigned short* entity_id, STUDIUM_OFFER* offers)
 {
 	int base_tuition_cost;

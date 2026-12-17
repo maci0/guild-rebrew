@@ -21,7 +21,7 @@ int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, i
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 /* ADDRESS: GOLDTL 0x00468df0 */
-/* ADDRESS: GOLDDE 0x0045c770 */
+/* ADDRESS: GOLDDETL 0x0045c770 */
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int win)
 {
 	int buttonId;

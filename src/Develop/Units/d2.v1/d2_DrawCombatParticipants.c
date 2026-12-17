@@ -50,7 +50,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDTL 0x004d5740 */
-/* ADDRESS: GOLDDE 0x004c2690 */
+/* ADDRESS: GOLDDETL 0x004c2690 */
 void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 {
 	char buf[0x100];

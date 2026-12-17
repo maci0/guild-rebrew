@@ -5,7 +5,7 @@
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
-/* ADDRESS: GOLDDE 0x00442fc0 */
+/* ADDRESS: GOLDDETL 0x00442fc0 */
 void d3_ParseMatScrollY(int unused, char* ctx)
 {
 	char v;

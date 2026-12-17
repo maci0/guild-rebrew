@@ -27,7 +27,7 @@ int d2_AddElementToWindow(short x, short y, int a3, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
 
-/* ADDRESS: GOLDDE 0x0051cb00 */
+/* ADDRESS: GOLDDETL 0x0051cb00 */
 void d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)
 {
 	int w;

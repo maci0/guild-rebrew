@@ -3,7 +3,7 @@
 char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
 
-/* ADDRESS: GOLDDE 0x005570b0 */
+/* ADDRESS: GOLDDETL 0x005570b0 */
 void he_CancelEntityActions0x23(char* a)
 {
 	char* u;

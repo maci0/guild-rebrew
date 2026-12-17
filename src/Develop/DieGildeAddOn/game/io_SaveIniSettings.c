@@ -4,9 +4,9 @@ extern char str_cur_res[];
 
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
-/* German twin GOLDDE 0x5c2830: its key strings sit 0x764 lower, its section
+/* German twin GOLDDETL 0x5c2830: its key strings sit 0x764 lower, its section
  * name 4 higher and its INI path and value slots 0xda0 lower than the GoldTL offsets (D18). */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define INI_KEY_ADJ (-0x764)
 #define INI_SECTION_ADJ 4
 #define INI_ARR_ADJ (-0xda0)
@@ -30,7 +30,7 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, cons
 #define INI_ARR(off) ((char*) ((int) &main_ResolutionIndex + (off) + INI_ARR_ADJ))
 
 /* ADDRESS: GOLDTL 0x005e12d0 */
-/* ADDRESS: GOLDDE 0x005c2830 */
+/* ADDRESS: GOLDDETL 0x005c2830 */
 /* ADDRESS: GOLD 0x005d4dc0 */
 void io_SaveIniSettings(void)
 {

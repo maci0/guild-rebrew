@@ -9,7 +9,7 @@ void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(void));
 void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDTL 0x00438b40 */
-/* ADDRESS: GOLDDE 0x00431d20 */
+/* ADDRESS: GOLDDETL 0x00431d20 */
 void d3_SetNodePosition(char* p, int* v)
 {
 	if (p == (d3_ActiveCamera)) {

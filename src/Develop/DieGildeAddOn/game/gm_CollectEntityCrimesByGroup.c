@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e1fa0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e1fa0: addresses read from its body (D18) */
 #define ADDR_9A3800 0x94b8c0
 #define CRIME_ENTITY_BASE 0x79cd40
 #define CRIME_PAIR_BEGIN 0x9478a4
@@ -12,7 +12,7 @@
 #define CRIME_PAIR_END 0x9a3804
 #endif
 /* ADDRESS: GOLDTL 0x004f61c0 */
-/* ADDRESS: GOLDDE 0x004e1fa0 */
+/* ADDRESS: GOLDDETL 0x004e1fa0 */
 int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
 	int found[0x200];

@@ -59,7 +59,7 @@ extern struct path_421350 ch_WalkPathState;
 #endif
 /* ADDRESS: GOLD 0x0051e930 */
 /* ADDRESS: GOLDTL 0x005238c0 */
-/* ADDRESS: GOLDDE 0x0050cb90 */
+/* ADDRESS: GOLDDETL 0x0050cb90 */
 int ls_LoadCharacter(void* stream)
 {
 	char name[128];

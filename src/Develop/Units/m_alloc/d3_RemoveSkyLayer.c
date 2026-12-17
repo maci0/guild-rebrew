@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004597f0 */
-/* ADDRESS: GOLDDE 0x0044efb0 */
+/* ADDRESS: GOLDDETL 0x0044efb0 */
 void d3_RemoveSkyLayer(char* owner, char* n)
 {
 	char* p;

@@ -19,7 +19,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 char* gm_LookupEntityRecordById(int id);
 int gm_CheckPrivilege(int k, char* e, Query* q);
 
-/* ADDRESS: GOLDDE 0x00498400 */
+/* ADDRESS: GOLDDETL 0x00498400 */
 int ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 {
 	Query query;

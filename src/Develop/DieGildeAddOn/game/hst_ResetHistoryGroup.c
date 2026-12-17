@@ -12,7 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004b2020 */
-/* ADDRESS: GOLDDE 0x004a0340 */
+/* ADDRESS: GOLDDETL 0x004a0340 */
 int hst_ResetHistoryGroup(unsigned short g)
 {
 	int i;

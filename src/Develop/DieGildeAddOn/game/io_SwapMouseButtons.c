@@ -18,7 +18,7 @@ typedef struct {
 extern int io_SwapMouseButtonsFlag;
 extern int io_ActiveInputState[];
 
-/* ADDRESS: GOLDDE 0x00410bf0 */
+/* ADDRESS: GOLDDETL 0x00410bf0 */
 void io_SwapMouseButtons(void)
 {
 	T411f90 t;

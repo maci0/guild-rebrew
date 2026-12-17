@@ -1,6 +1,6 @@
 void* sb_CheckVoicePlaying(void*);
 
-/* ADDRESS: GOLDDE 0x00417110 */
+/* ADDRESS: GOLDDETL 0x00417110 */
 void* d3snd_GetObjectVoiceStatus(char* sound_obj)
 {
 	void* voice;

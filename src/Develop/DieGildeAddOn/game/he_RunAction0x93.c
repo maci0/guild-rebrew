@@ -34,7 +34,7 @@ void cm_SendCopyEntityData(Msg5* m);
 void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 void he_FreeAction(char* e);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5611f0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5611f0: addresses read from its body (D18) */
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_85A0A0 0x802140
 #else
@@ -42,7 +42,7 @@ void he_FreeAction(char* e);
 #define ADDR_85A0A0 0x85a0a0
 #endif
 /* ADDRESS: GOLDTL 0x0057b390 */
-/* ADDRESS: GOLDDE 0x005611f0 */
+/* ADDRESS: GOLDDETL 0x005611f0 */
 void he_RunAction0x93(char* e)
 {
 	int count;

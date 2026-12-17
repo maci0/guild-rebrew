@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define BRIBERY_VA(tl, de) (de)
 #else
 #define BRIBERY_VA(tl, de) (tl)
@@ -31,7 +31,7 @@ int main_RunFrameLoop(int handler_fn, int flags);
 void d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0059d6b0 */
-/* ADDRESS: GOLDDE 0x00582950 */
+/* ADDRESS: GOLDDETL 0x00582950 */
 void d2_ShowBriberyDialog(unsigned int id, char* obj)
 {
 	char msg[0x400];

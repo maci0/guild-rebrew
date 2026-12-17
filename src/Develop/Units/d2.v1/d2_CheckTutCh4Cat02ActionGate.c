@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00565650 */
+/* ADDRESS: GOLDDETL 0x00565650 */
 int d2_CheckTutCh4Cat02ActionGate(int* m)
 {
 	if (m[0] == 0x2b && m[1] != 0 &&

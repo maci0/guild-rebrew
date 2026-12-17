@@ -14,7 +14,7 @@ char* gm_FindEntityActiveItem(char*);
 
 /* ADDRESS: GOLD 0x004d0920 */
 /* ADDRESS: GOLDTL 0x004d1970 */
-/* ADDRESS: GOLDDE 0x004bec60 */
+/* ADDRESS: GOLDDETL 0x004bec60 */
 void* cut_SpawnCombatActor(int entityId, int dummyName)
 {
 	char* src;

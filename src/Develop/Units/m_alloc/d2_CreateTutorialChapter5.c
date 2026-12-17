@@ -47,7 +47,7 @@ void d2_SendTutorialTownMsgA0(void);
 #define TUTORIAL_SCREEN_WIDTH d2_ViewportWidth
 #endif
 
-/* ADDRESS: GOLDDE 0x005694d0 */
+/* ADDRESS: GOLDDETL 0x005694d0 */
 int* d2_CreateTutorialChapter5(void)
 {
 	int* first;

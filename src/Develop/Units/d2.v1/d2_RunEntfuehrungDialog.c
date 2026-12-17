@@ -40,7 +40,7 @@ void gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationI
 void sv_ClearObjectSelection(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ae6a0 */
-/* ADDRESS: GOLDDE 0x005930a0 */
+/* ADDRESS: GOLDDETL 0x005930a0 */
 int d2_RunEntfuehrungDialog(void* target_entity)
 {
 	char msg[0xf8];

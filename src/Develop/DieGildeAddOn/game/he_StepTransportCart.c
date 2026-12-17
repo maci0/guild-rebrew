@@ -54,7 +54,7 @@ int cm_SendSetHE(int, char*);
 void d3_SelectSceneContext(int, int);
 void d2_RunTradeInventoryPanel(void*, int);
 
-/* ADDRESS: GOLDDE 0x00543980 */
+/* ADDRESS: GOLDDETL 0x00543980 */
 /* ADDRESS: GOLD 0x005555a0 */
 void he_StepTransportCart(char* action)
 {

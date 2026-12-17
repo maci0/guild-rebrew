@@ -17,7 +17,7 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x005de420 */
-/* ADDRESS: GOLDDE 0x005bf9c0 */
+/* ADDRESS: GOLDDETL 0x005bf9c0 */
 /* ADDRESS: GOLD 0x005d1ef0 */
 int gm_ObjForceSellBuildingStock(char* actor, char* action)
 {

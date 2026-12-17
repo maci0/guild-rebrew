@@ -24,7 +24,7 @@ char* CreateObject(int* x, int* y, int* z, char** model)
 #else
 void d3_CreateSceneModelObject(int, int*, float*, int);
 
-/* ADDRESS: GOLDDE 0x0040d600 */
+/* ADDRESS: GOLDDETL 0x0040d600 */
 void CreateObject(int* x, int* y, int* z, int* nameRef)
 {
 	float rotation[3];

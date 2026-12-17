@@ -32,7 +32,7 @@ typedef struct {
 /* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 
-/* ADDRESS: GOLDDE 0x004f5790 */
+/* ADDRESS: GOLDDETL 0x004f5790 */
 int gm_CanDeleteEntity(unsigned char* p)
 {
 	int id;

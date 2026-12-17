@@ -1,7 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/sb_sample_bank.h"
 
-/* ADDRESS: GOLDDE 0x0041f740 */
+/* ADDRESS: GOLDDETL 0x0041f740 */
 /* ADDRESS: GOLD 0x00426450 */
 /* ADDRESS: GOLDTL 0x004228c0 */
 char* sb_FindSampleBank(char* sample_slot)

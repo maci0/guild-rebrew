@@ -1,5 +1,5 @@
 #include <string.h>
-/* ADDRESS: GOLDDE 0x005166d0 */
+/* ADDRESS: GOLDDETL 0x005166d0 */
 /* ADDRESS: GOLD 0x005286a0 */
 char d3_CollectWimpelNodes(char* name, int* list)
 {

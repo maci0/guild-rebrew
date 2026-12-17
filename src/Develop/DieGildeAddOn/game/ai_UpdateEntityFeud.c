@@ -27,7 +27,7 @@ void he_NotifyFeudEnded(void*, void*);
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
 /* ADDRESS: GOLDTL 0x0047d2a0 */
-/* ADDRESS: GOLDDE 0x0046c260 */
+/* ADDRESS: GOLDDETL 0x0046c260 */
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 {
 	AI_TURN_ENTITY* ret;

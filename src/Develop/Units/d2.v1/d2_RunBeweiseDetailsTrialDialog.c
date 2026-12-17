@@ -155,7 +155,7 @@ int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */
-/* ADDRESS: GOLDDE 0x005bb7d0 */
+/* ADDRESS: GOLDDETL 0x005bb7d0 */
 int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 {
 	unsigned short* entity = (unsigned short*) actor;

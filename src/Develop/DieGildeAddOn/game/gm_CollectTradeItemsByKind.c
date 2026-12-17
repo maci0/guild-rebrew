@@ -11,7 +11,7 @@ extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 extern unsigned short gm_CollectedTradeItemCount;
 extern int gm_CollectedTradeItemIds[];
 
-/* ADDRESS: GOLDDE 0x004eed60 */
+/* ADDRESS: GOLDDETL 0x004eed60 */
 int gm_CollectTradeItemsByKind(unsigned char* p)
 {
 	Rec15* r;

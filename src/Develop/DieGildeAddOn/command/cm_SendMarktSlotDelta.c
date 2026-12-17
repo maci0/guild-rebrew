@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c5710 */
 /* ADDRESS: GOLDTL 0x004c61d0 */
-/* ADDRESS: GOLDDE 0x004b3a90 */
+/* ADDRESS: GOLDDETL 0x004b3a90 */
 int cm_SendMarktSlotDelta(CM_MARKET_SLOT* source_slot, unsigned char town_index)
 {
 	CM_MARKET_SLOT slot_delta;

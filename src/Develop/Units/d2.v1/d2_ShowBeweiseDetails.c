@@ -50,7 +50,7 @@ int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a2230 */
+/* ADDRESS: GOLDDETL 0x005a2230 */
 void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 {
 	int h;

@@ -1,7 +1,7 @@
 int d3_CollectUnusedSceneObjects(int, int*);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
-/* ADDRESS: GOLDDE 0x0057dcc0 */
+/* ADDRESS: GOLDDETL 0x0057dcc0 */
 void d3_ReleaseUnusedSceneObjects(void)
 {
 	int ids[0x100];

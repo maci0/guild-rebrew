@@ -4,7 +4,7 @@ void evt_EnterFunction(char* context, char* script_function);
 void evt_RunGfxScript(char* c);
 void evt_LogScriptError(char* c, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x00423180 */
+/* ADDRESS: GOLDDETL 0x00423180 */
 int evt_RequestScriptExit(char* c)
 {
 	unsigned int flags;

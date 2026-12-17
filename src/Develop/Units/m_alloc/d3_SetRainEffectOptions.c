@@ -44,7 +44,7 @@ enum {
 };
 
 /* ADDRESS: GOLDTL 0x00415510 */
-/* ADDRESS: GOLDDE 0x00413910 */
+/* ADDRESS: GOLDDETL 0x00413910 */
 void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 {
 	Drop* drop;

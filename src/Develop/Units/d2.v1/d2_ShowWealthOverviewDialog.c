@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define WEALTH_VA(tl, de) (de)
 #else
 #define WEALTH_VA(tl, de) (tl)
@@ -25,7 +25,7 @@ int main_RunFrameLoop(int, int);
 int d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005a6e90 */
-/* ADDRESS: GOLDDE 0x0058bba0 */
+/* ADDRESS: GOLDDETL 0x0058bba0 */
 int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 {
 	int activeTab, refreshNeeded;

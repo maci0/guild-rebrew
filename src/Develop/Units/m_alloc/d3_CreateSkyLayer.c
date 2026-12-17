@@ -5,7 +5,7 @@ void d3_LoadTextureSurfaceTl(void* texture);
 extern char str_d3_sky_CreateLayer[19];
 
 /* ADDRESS: GOLDTL 0x00459870 */
-/* ADDRESS: GOLDDE 0x0044f030 */
+/* ADDRESS: GOLDDETL 0x0044f030 */
 unsigned int* d3_CreateSkyLayer(
 	char* sceneObject,
 	unsigned int insertAtHead,

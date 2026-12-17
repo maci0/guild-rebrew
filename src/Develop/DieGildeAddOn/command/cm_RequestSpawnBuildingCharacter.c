@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x004c5d60 */
 /* ADDRESS: GOLD 0x004c52a0 */
-/* ADDRESS: GOLDDE 0x004b3620 */
+/* ADDRESS: GOLDDETL 0x004b3620 */
 void cm_RequestSpawnBuildingCharacter(int id, int type, int sub)
 {
 	char buf[0x9c];

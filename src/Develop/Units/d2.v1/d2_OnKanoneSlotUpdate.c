@@ -8,7 +8,7 @@ struct DATENSATZ_KOPIE {
 extern int d2_DealSummaryDirty;
 
 /* ADDRESS: GOLDTL 0x00586bd0 */
-/* ADDRESS: GOLDDE 0x0056c890 */
+/* ADDRESS: GOLDDETL 0x0056c890 */
 int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz)
 {
 	if (datensatz == 0) {

@@ -26,7 +26,7 @@ typedef struct {
 void d3_CloneTexture(unsigned char* source, D3_TEXTURE_COLOR_STYLE style, char clone_animation_frames);
 
 /* ADDRESS: GOLDTL 0x0045d3b0 */
-/* ADDRESS: GOLDDE 0x00452360 */
+/* ADDRESS: GOLDDETL 0x00452360 */
 void d3_CloneTextureWithColorKey(unsigned char* source, D3_TEXTURE_COLOR_STYLE style, char clone_animation_frames)
 {
 	D3_TEXTURE_COLOR_VIEW* texture = (D3_TEXTURE_COLOR_VIEW*) source;

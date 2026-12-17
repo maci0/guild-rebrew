@@ -10,7 +10,7 @@ int cut_ShowSessionDialog(char c, char* a, int* args, int* out);
 int sprintf(char* buf, char* fmt, ...);
 /* ADDRESS: GOLD 0x4dada0 */
 
-/* ADDRESS: GOLDDE 0x004c90c0 */
+/* ADDRESS: GOLDDETL 0x004c90c0 */
 /* ADDRESS: GOLD 0x004dada0 */
 void cut_HandleOfficeSessionStep(char* o, int* m)
 {

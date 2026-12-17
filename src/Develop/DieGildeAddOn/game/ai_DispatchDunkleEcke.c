@@ -34,7 +34,7 @@ void cm_SendCopyEntityData(MsgF8* m);
 void gm_ModifyHealth(int id, int v);
 
 #pragma optimize("y", off)
-/* ADDRESS: GOLDDE 0x00499410 */
+/* ADDRESS: GOLDDETL 0x00499410 */
 int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 {
 	MsgF8 m;

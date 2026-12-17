@@ -24,7 +24,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x00566360 */
-/* ADDRESS: GOLDDE 0x0054c470 */
+/* ADDRESS: GOLDDETL 0x0054c470 */
 void he_RunBefoerdern(char* action)
 {
 	int saved_character_link;

@@ -43,7 +43,7 @@ void io_FormatTextBuffer(void*, char*, ...);
 void d2_SetLabelText(int, char*);
 void d2_SetElementFont(int, int);
 
-/* ADDRESS: GOLDDE 0x0058a470 */
+/* ADDRESS: GOLDDETL 0x0058a470 */
 void d2_PopulateGeldleiheRows(Row* rows, int window, int form, int a4)
 {
 	char buf[0x80];

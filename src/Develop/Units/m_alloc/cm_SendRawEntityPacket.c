@@ -20,7 +20,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int value);
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDTL 0x004c5580 */
-/* ADDRESS: GOLDDE 0x004b2f40 */
+/* ADDRESS: GOLDDETL 0x004b2f40 */
 int cm_SendRawEntityPacket(char* rec, int size, char* src)
 {
 	char tmp[0x9c];

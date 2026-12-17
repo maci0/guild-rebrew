@@ -54,14 +54,14 @@ typedef struct {
 } FxRow_4a6550;
 
 #define ADDR_772870 ((int) &gm_CannonSpreadAxisX)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x494f50: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494f50: addresses read from its body (D18) */
 #define ADDR_665288 0x618170
 #else
 #define ADDR_665288 0x665288
 #endif
 /* ADDRESS: GOLDTL 0x004a6550 */
 /* ADDRESS: GOLD 0x004a6ae0 */
-/* ADDRESS: GOLDDE 0x00494f50 */
+/* ADDRESS: GOLDDETL 0x00494f50 */
 int ai_FireCannonVolley(char* actor, char* cannon)
 {
 	char buf1[104];

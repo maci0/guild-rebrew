@@ -4,7 +4,7 @@
 void he_FreeAction(void);
 
 /* ADDRESS: GOLDTL 0x00005756f0 */
-/* ADDRESS: GOLDDE 0x0055b650 */
+/* ADDRESS: GOLDDETL 0x0055b650 */
 void he_FreeActionHandlerThunk(void)
 {
 	he_FreeAction();

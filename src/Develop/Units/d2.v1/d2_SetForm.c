@@ -57,7 +57,7 @@ int d2_SetForm(int k, int i)
 }
 #else
 /* ADDRESS: GOLDTL 0x004727a0 */
-/* ADDRESS: GOLDDE 0x00465960 */
+/* ADDRESS: GOLDDETL 0x00465960 */
 int d2_SetForm(int k, int i)
 {
 	if (k) {

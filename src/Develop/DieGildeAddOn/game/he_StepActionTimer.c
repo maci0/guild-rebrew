@@ -9,7 +9,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x00548510 */
 /* ADDRESS: GOLDTL 0x005504c0 */
-/* ADDRESS: GOLDDE 0x00536920 */
+/* ADDRESS: GOLDDETL 0x00536920 */
 unsigned char he_StepActionTimer(HE_TIMER_ACTION* a)
 {
 	int v;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x004a8b70 */
-/* ADDRESS: GOLDDE 0x00496ec0 */
+/* ADDRESS: GOLDDETL 0x00496ec0 */
 int ai_CheckLawActionPredicate(int unused1, int actor, char* ctx, int unused4, char* out)
 {
 	GM_LAW_ENTRY st;

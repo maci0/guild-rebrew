@@ -27,7 +27,7 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 extern char str_menu_options_game[18];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c4a70: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c4a70: addresses read from its body (D18) */
 #define GAME_OPTIONS_GROUNDPLAN_DIRTY 0x71d830
 #define GAME_OPTIONS_TEXT_TABLE 0x1451458
 #elif defined(REBREW_GOLD)
@@ -39,7 +39,7 @@ extern char str_menu_options_game[18];
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLD 0x005d6aa0 */
-/* ADDRESS: GOLDDE 0x005c4a70 */
+/* ADDRESS: GOLDDETL 0x005c4a70 */
 void d2_ShowGameOptions(void)
 {
 	int apply_settings, accept_button_id, cancel_button_id, button_ids[2];

@@ -39,7 +39,7 @@ void gm_LiquidateEntityAssets(void* a, void* b, int c);
 void cut_RegisterEventCallbacks(void);
 
 /* ADDRESS: GOLDTL 0x004e3020 */
-/* ADDRESS: GOLDDE 0x004cfa30 */
+/* ADDRESS: GOLDDETL 0x004cfa30 */
 void cut_RunPleiteCutscene(void* arg)
 {
 	int table[6];
@@ -54,7 +54,7 @@ void cut_RunPleiteCutscene(void* arg)
 	unsigned char flags;
 
 	obj = (void*) gm_LookupEntityRecordById(*(void**) ((char*) arg + 0x34));
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	mask = *(unsigned int*) 0x79cca4;
 #else
 	mask = *(unsigned int*) 0x7f4c04;

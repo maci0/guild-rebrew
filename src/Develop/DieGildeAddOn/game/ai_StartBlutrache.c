@@ -132,7 +132,7 @@ int ai_SelectRankedCandidates(int*, int, int*, int, float, unsigned short*);
 int ai_CollectEligibleEntities(int*, int, int, float, float, int, unsigned short*);
 
 /* ADDRESS: GOLDTL 0x004ab500 */
-/* ADDRESS: GOLDDE 0x00499840 */
+/* ADDRESS: GOLDDETL 0x00499840 */
 int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, char* additional_participants_request)
 {
 	unsigned char* building_entry;

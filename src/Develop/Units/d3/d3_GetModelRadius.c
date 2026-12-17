@@ -1,6 +1,6 @@
 extern float flt_0_0;
 /* ADDRESS: GOLDTL 0x0044c0c0 */
-/* ADDRESS: GOLDDE 0x00442560 */
+/* ADDRESS: GOLDDETL 0x00442560 */
 float d3_GetModelRadius(int unused, char* node)
 {
 	if (node != 0) {
@@ -8,7 +8,7 @@ float d3_GetModelRadius(int unused, char* node)
 			return *(float*) (*(int*) (node + 0x318) + 0x1d4);
 		}
 	}
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	return flt_0_0;
 #else
 	return flt_0_0;

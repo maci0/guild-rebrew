@@ -67,7 +67,7 @@ void d2_DestroyForm(int h);
 void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x005ad640 */
-/* ADDRESS: GOLDDE 0x00592150 */
+/* ADDRESS: GOLDDETL 0x00592150 */
 int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 {
 	int cnt;

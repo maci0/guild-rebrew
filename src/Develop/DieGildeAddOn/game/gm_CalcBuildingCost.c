@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-/* ADDRESS: GOLDDE 0x004f7f90 */
+/* ADDRESS: GOLDDETL 0x004f7f90 */
 int gm_CalcBuildingCost(unsigned char* p, int k)
 {
 	GM_LAW_ENTRY info;

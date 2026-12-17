@@ -8,7 +8,7 @@ int gm_CollectStockEntries(void*, void*, int);
 void d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c3800 */
-/* ADDRESS: GOLDDE 0x004b12b0 */
+/* ADDRESS: GOLDDETL 0x004b12b0 */
 void d3snd_PlayShopFavorGreeting(void* arg)
 {
 	volatile int stock_has_no_entries; /* native rereads flag from its stack slot before each test */

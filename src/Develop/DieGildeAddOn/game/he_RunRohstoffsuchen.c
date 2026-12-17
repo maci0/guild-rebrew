@@ -36,13 +36,13 @@ extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e, int f, i
 extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x55f600: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x55f600: paired native operands (D18) */
 #define ADDR_7F4C00 0x79cca0
 #else
 #define ADDR_7F4C00 0x7f4c00
 #endif
 /* ADDRESS: GOLDTL 0x005797a0 */
-/* ADDRESS: GOLDDE 0x0055f600 */
+/* ADDRESS: GOLDDETL 0x0055f600 */
 void he_RunRohstoffsuchen(char* event)
 {
 	int has_yield_contributors;

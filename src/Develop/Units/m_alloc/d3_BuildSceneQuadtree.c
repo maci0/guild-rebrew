@@ -14,7 +14,7 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 
 /* ADDRESS: GOLD 0x004582c0 */
 /* ADDRESS: GOLDTL 0x00454c00 */
-/* ADDRESS: GOLDDE 0x0044a4b0 */
+/* ADDRESS: GOLDDETL 0x0044a4b0 */
 char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
 {
 	char* ctx;

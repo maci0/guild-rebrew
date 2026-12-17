@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLD 0x004c5c40 */
 /* ADDRESS: GOLDTL 0x004c67c0 */
-/* ADDRESS: GOLDDE 0x004b3fc0 */
+/* ADDRESS: GOLDDETL 0x004b3fc0 */
 void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)
 {
 	char buf[0x9c];

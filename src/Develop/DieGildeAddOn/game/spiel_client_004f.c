@@ -19,7 +19,7 @@ void gm_AddObjekt(int, int, int);
 void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004f25a0 */
-/* ADDRESS: GOLDDE 0x004de660 */
+/* ADDRESS: GOLDDETL 0x004de660 */
 int gv_RentGravePlot(char* req)
 {
 	BUILDING_RECORD* entity1;
@@ -104,7 +104,7 @@ int gm_ConvertUnitsToAmount(int a, unsigned char k);
 /* ADDRESS: GOLD 0x4f24a0 */
 
 /* ADDRESS: GOLDTL 0x004f45b0 */
-/* ADDRESS: GOLDDE 0x004e0670 */
+/* ADDRESS: GOLDDETL 0x004e0670 */
 int gm_CalcScaledWealthValue(unsigned short* e)
 {
 	double x;

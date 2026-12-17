@@ -13,7 +13,7 @@ void d3_RasterizeFlatHeightSpan(int, int, int, int, int, int, int, int, int, int
 void d3_FillDiamondAreaIfHeight(int, int, int, int, int, int, int, int, int, int);
 void d3_RasterizeHeightSpanAndMarkGrid(int, int, int, int, int, int, int, int, int, int);
 /* ADDRESS: GOLDTL 0x00455d30 */
-/* ADDRESS: GOLDDE 0x0044b4f0 */
+/* ADDRESS: GOLDDETL 0x0044b4f0 */
 void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int unused, int startY)
 {
 	void (*cb)(int, int, int, int, int, int, int, int, int, int);

@@ -64,7 +64,7 @@ typedef struct D2_CONTROL_TL {
 	void* associated_object;
 } D2_CONTROL_TL;
 #endif
-/* ADDRESS: GOLDDE 0x00570cf0 */
+/* ADDRESS: GOLDDETL 0x00570cf0 */
 void d2_InitGraveyardSelectionList(char* a, struct seldlg* d)
 {
 	char* s;

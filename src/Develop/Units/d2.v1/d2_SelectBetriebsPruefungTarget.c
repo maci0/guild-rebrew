@@ -60,7 +60,7 @@ int cm_SendCopyEntityData(Packet*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00594450 */
+/* ADDRESS: GOLDDETL 0x00594450 */
 int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 {
 	int btn1;

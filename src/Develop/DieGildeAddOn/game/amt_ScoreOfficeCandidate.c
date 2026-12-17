@@ -3,7 +3,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 float amt_GetOfficeAffinityScore(unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x004ad500 */
-/* ADDRESS: GOLDDE 0x0049b840 */
+/* ADDRESS: GOLDDETL 0x0049b840 */
 float amt_ScoreOfficeCandidate(
 	unsigned char* subjectEntity,
 	unsigned short* otherEntity,

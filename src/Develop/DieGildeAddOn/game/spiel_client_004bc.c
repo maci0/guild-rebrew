@@ -12,7 +12,7 @@ char* ch_CreateAction(char*, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004bc030 */
 /* ADDRESS: GOLDTL 0x004bc540 */
-/* ADDRESS: GOLDDE 0x004aa490 */
+/* ADDRESS: GOLDDETL 0x004aa490 */
 void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 {
 	int x;
@@ -57,7 +57,7 @@ void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 
 /* ADDRESS: GOLD 0x004bc1a0 */
 /* ADDRESS: GOLDTL 0x004bc6b0 */
-/* ADDRESS: GOLDDE 0x004aa600 */
+/* ADDRESS: GOLDDETL 0x004aa600 */
 void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 {
 	int x;

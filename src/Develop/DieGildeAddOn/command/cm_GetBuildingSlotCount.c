@@ -5,7 +5,7 @@
  * 0x100104a0); the client keeps its own cm_GetBuildingStatCount at 0x4f1320
  * with different constants. */
 
-/* ADDRESS: GOLDDE 0x004dd640 */
+/* ADDRESS: GOLDDETL 0x004dd640 */
 int cm_GetBuildingSlotCount(unsigned char* cmd)
 {
 	int upgrade_data;

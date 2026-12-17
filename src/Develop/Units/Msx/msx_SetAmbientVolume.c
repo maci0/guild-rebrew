@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
-/* ADDRESS: GOLDDE 0x0041cd40 */
+/* ADDRESS: GOLDDETL 0x0041cd40 */
 /* ADDRESS: GOLDTL 0x0041fd30 */
 void msx_SetAmbientVolume(void* ambientVolume)
 {

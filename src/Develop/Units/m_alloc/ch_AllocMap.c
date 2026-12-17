@@ -13,7 +13,7 @@ int ch_AllocMap(int mapValue)
 }
 #else
 /* ADDRESS: GOLDTL 0x00408220 */
-/* ADDRESS: GOLDDE 0x004073c0 */
+/* ADDRESS: GOLDDETL 0x004073c0 */
 int ch_AllocMap(int mapValue)
 {
 	void* p;

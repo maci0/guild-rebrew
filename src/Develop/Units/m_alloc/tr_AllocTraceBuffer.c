@@ -11,7 +11,7 @@ char* strncpy(char* dst, const char* src, unsigned int n);
 
 /* ADDRESS: GOLD 0x0042ea90 */
 /* ADDRESS: GOLDTL 0x0042dfb0 */
-/* ADDRESS: GOLDDE 0x00427d80 */
+/* ADDRESS: GOLDDETL 0x00427d80 */
 int tr_AllocTraceBuffer(unsigned short count)
 {
 	char tmpl[0x84];
@@ -80,7 +80,7 @@ int tr_AllocTraceBuffer(unsigned short count)
 
 /* ADDRESS: GOLD 0x0042ebc0 */
 /* ADDRESS: GOLDTL 0x0042e0e0 */
-/* ADDRESS: GOLDDE 0x00427eb0 */
+/* ADDRESS: GOLDDETL 0x00427eb0 */
 void tr_FreeStartupBuffer(void)
 {
 	if (err_TraceStackBase != 0 && err_TraceStackBase >= err_TraceStackTop) {

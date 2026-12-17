@@ -8,7 +8,7 @@ int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
 ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00508eb0 */
-/* ADDRESS: GOLDDE 0x004f4030 */
+/* ADDRESS: GOLDDETL 0x004f4030 */
 int amt_GetEffectiveRoleLevel(unsigned short id, int a1)
 {
 	Rec18_68da68 rec;

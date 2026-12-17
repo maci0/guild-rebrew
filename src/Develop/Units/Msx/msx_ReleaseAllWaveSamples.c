@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
 
-/* ADDRESS: GOLDDE 0x00424f90 */
+/* ADDRESS: GOLDDETL 0x00424f90 */
 /* ADDRESS: GOLD 0x0042bca0 */
 /* ADDRESS: GOLDTL 0x0042a760 */
 int msx_ReleaseAllWaveSamples(void)

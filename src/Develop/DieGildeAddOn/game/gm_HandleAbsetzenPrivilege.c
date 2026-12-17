@@ -7,7 +7,7 @@ int d2_ShowAbsetzenDialog(char*, int*);
 
 /* ADDRESS: GOLD 0x004f5c30 */
 /* ADDRESS: GOLDTL 0x004f8020 */
-/* ADDRESS: GOLDDE 0x004e3e00 */
+/* ADDRESS: GOLDDETL 0x004e3e00 */
 int gm_HandleAbsetzenPrivilege(char* e, int* s)
 {
 	int r;

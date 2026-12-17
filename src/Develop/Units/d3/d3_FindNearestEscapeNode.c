@@ -10,7 +10,7 @@ void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(cha
 #endif
 void d3_TransformPoint(char*, char*, float*);
 
-/* ADDRESS: GOLDDE 0x004c07e0 */
+/* ADDRESS: GOLDDETL 0x004c07e0 */
 char* d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 {
 	float best;

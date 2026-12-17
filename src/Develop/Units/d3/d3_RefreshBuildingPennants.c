@@ -21,7 +21,7 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 void d3_CreateEntityFlagPennant(char*);
 
-/* ADDRESS: GOLDDE 0x005167e0 */
+/* ADDRESS: GOLDDETL 0x005167e0 */
 void d3_RefreshBuildingPennants(void)
 {
 	int save;

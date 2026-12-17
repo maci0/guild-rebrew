@@ -53,7 +53,7 @@ extern void* d3_SceneLightListHead;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00450e90 */
-/* ADDRESS: GOLDDE 0x00446a70 */
+/* ADDRESS: GOLDDETL 0x00446a70 */
 void d3_SelectActiveObjectLights(float radius, float scale, char* probes, float* dirMat, float* posMat)
 {
 	D3_SCENE_LIGHT_NODE* light;

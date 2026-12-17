@@ -16,7 +16,7 @@ extern int ReportClientMessage(char* text);
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
  * into the slot. Native body ends at 0x42dabe (extent 0x240). */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TEXT_FILE_SLOTS 0x1442080
 #define TEXT_FILE_SLOTS_END 0x1445a80
 #define TEXT_POINTERS 0x144a280
@@ -27,7 +27,7 @@ extern int ReportClientMessage(char* text);
 #endif
 
 /* ADDRESS: GOLDTL 0x0042d880 */
-/* ADDRESS: GOLDDE 0x00427820 */
+/* ADDRESS: GOLDDETL 0x00427820 */
 unsigned int txt_loadTextFile(char* name)
 {
 	register int i;

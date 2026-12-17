@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 /* ADDRESS: GOLD 0x004c5540 */
 /* ADDRESS: GOLDTL 0x004c6000 */
-/* ADDRESS: GOLDDE 0x004b38c0 */
+/* ADDRESS: GOLDDETL 0x004b38c0 */
 void cm_RequestSetWohnsitz(int entity_id, int building_id)
 {
 	char buf[0x9c];

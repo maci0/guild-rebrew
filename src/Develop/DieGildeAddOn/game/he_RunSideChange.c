@@ -15,7 +15,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(char, char*);
 
 /* ADDRESS: GOLDTL 0x0055a920 */
-/* ADDRESS: GOLDDE 0x00540bd0 */
+/* ADDRESS: GOLDDETL 0x00540bd0 */
 void he_RunSideChange(char* action_record)
 {
 	int changed_entity_count;

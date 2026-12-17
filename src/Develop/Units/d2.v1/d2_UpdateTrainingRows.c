@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TRAINING_ENTITY_LIST 0x78c560
 #define TRAINING_ENTITY_LIST_END 0x78c5e0
 #define TRAINING_HEALTH_FORMAT 0x6562ec
@@ -31,7 +31,7 @@ void d2_AddDisplayCounter(int key, int amt);
 float gm_GetEntityHealthRatio(char*);
 
 /* ADDRESS: GOLDTL 0x005c6a10 */
-/* ADDRESS: GOLDDE 0x005a8c90 */
+/* ADDRESS: GOLDDETL 0x005a8c90 */
 unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {
 	OBJECT_INSTANCE* item;

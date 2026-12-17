@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/vfs/vfs.h"
 
-/* ADDRESS: GOLDDE 0x0050ab10 */
+/* ADDRESS: GOLDDETL 0x0050ab10 */
 int ls_SaveWeatherAndSlots(int stream)
 {
 	int i;

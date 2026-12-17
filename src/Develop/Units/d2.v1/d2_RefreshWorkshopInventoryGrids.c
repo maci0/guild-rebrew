@@ -43,7 +43,7 @@ extern Pair d2_WareOutputLanes[2];
 #define ADDR_779130 ((int) ((char*) d2_WareOutputLanes + 0x08))
 #define ADDR_779154 ((int) ((char*) d2_WareOutputLanes + 0x2c))
 #define ADDR_779158 ((int) ((char*) d2_WareOutputLanes + 0x30))
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x57beb0: paired operands, all English - 0x57c80 (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x57beb0: paired operands, all English - 0x57c80 (D18) */
 #define ADDR_7796EC 0x721a6c
 #define ADDR_7796F0 0x721a70
 #define ADDR_7798AC 0x721c2c
@@ -55,7 +55,7 @@ extern Pair d2_WareOutputLanes[2];
 #define ADDR_7798B0 0x7798b0
 #endif
 /* ADDRESS: GOLDTL 0x005963f0 */
-/* ADDRESS: GOLDDE 0x0057beb0 */
+/* ADDRESS: GOLDDETL 0x0057beb0 */
 void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsigned int building_address)
 {
 	int idx;

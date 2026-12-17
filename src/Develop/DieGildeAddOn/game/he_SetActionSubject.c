@@ -5,7 +5,7 @@
 /* clang-format on */
 /* ADDRESS: GOLD 0x005414b0 */
 /* ADDRESS: GOLDTL 0x00549330 */
-/* ADDRESS: GOLDDE 0x0052f870 */
+/* ADDRESS: GOLDDETL 0x0052f870 */
 void he_SetActionSubject(char* p, int slotId)
 {
 	((HE_ACTION_RECORD*) p)->house = slotId;

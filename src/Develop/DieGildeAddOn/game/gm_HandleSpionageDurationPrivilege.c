@@ -6,7 +6,7 @@
 int d2_ShowPrivilegMessage(void*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e51d0 */
+/* ADDRESS: GOLDDETL 0x004e51d0 */
 int gm_HandleSpionageDurationPrivilege(unsigned char* entity, int* request)
 {
 	char buf[0x400];

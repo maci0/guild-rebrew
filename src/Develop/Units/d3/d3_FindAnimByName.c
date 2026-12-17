@@ -21,7 +21,7 @@ char* d3_FindAnimByName(const char* name)
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDTL 0x00433ba0 */
-/* ADDRESS: GOLDDE 0x0042d160 */
+/* ADDRESS: GOLDDETL 0x0042d160 */
 char* d3_FindAnimByName(const char* name)
 {
 	char* p;

@@ -7,7 +7,7 @@ int gs_FormatStraftatTextLow(int a, S2d s, int c);
 int gs_FormatStraftatTextMid(int a, S2d s, int c);
 int gs_FormatStraftatTextHigh(int a, S2d s, int c);
 
-/* ADDRESS: GOLDDE 0x004e1750 */
+/* ADDRESS: GOLDDETL 0x004e1750 */
 int gs_FormatStraftatText(int output, S2d rec, int count)
 {
 	if ((unsigned char) rec.b[0x1c] < 9) {

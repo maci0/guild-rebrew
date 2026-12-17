@@ -16,7 +16,7 @@ void d2_SetElementFont(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define POKER_BUTTON_TEXT 0x145aba4
 #define POKER_WINDOW_EXTENT 0xfbb5f4
 #define POKER_TEXT_0 0x145ab7c
@@ -41,7 +41,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x005e7e30 */
-/* ADDRESS: GOLDDE 0x005c90e0 */
+/* ADDRESS: GOLDDETL 0x005c90e0 */
 void d2_ShowPokerHandsDialog(void)
 {
 	int dialog_id, content_window_or_control_id, close_button_id, scroll_count_label, scroll_up_control,

@@ -4,7 +4,7 @@ char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_ar
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
-/* ADDRESS: GOLDDE 0x0048ee00 */
+/* ADDRESS: GOLDDETL 0x0048ee00 */
 int ai_ScoreUpgradeZunft(
 	float* o1,
 	float* o2,

@@ -249,7 +249,7 @@ int d2_GetResourceData(int table, int index);
  * glyph buffer and emits the runs through the draw helpers. */
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45fc20: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45fc20: addresses read from its body (D18) */
 #define ADDR_67D52C 0x627d34
 #define ADDR_67D526 0x627d2e
 #else
@@ -257,7 +257,7 @@ int d2_GetResourceData(int table, int index);
 #define ADDR_67D526 0x67d526
 #endif
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef MARKUP_WINDOW
 #define MARKUP_WINDOW(win) ((win) * 0x3cc + 0xfbb3a0)
 #undef MARKUP_TEXT
@@ -313,7 +313,7 @@ int d2_GetResourceData(int table, int index);
 #endif
 
 /* ADDRESS: GOLDTL 0x0046c5a0 */
-/* ADDRESS: GOLDDE 0x0045fc20 */
+/* ADDRESS: GOLDDETL 0x0045fc20 */
 void d2_RenderMarkupText(int a0, int a1)
 {
 	int i;

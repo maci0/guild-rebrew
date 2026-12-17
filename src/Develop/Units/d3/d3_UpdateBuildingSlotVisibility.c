@@ -21,7 +21,7 @@ extern int evt_CallScriptFunction(char* handle, int a, ...);
 extern void SelectTextureSet(char* record, int target, char mode, int flag);
 
 /* ADDRESS: GOLDTL 0x005156a0 */
-/* ADDRESS: GOLDDE 0x00500110 */
+/* ADDRESS: GOLDDETL 0x00500110 */
 void d3_UpdateBuildingSlotVisibility(char* record)
 {
 	char* list;

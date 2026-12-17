@@ -25,7 +25,7 @@ extern char d3_ShadowFormatSupported;
 		(f)                                                                                                            \
 	)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44bf10: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x44bf10: addresses read from its body (D18) */
 extern int g_1473644;
 #define SHADOW_MODE_WIDTH g_1473644
 extern int g_147362c;
@@ -36,7 +36,7 @@ extern int g_14ce744;
 extern int g_14ce72c;
 #define SHADOW_MODE_HEIGHT g_14ce72c
 #endif
-/* ADDRESS: GOLDDE 0x0044bf10 */
+/* ADDRESS: GOLDDETL 0x0044bf10 */
 /* ADDRESS: GOLDTL 0x00456750 */
 void d3_SelectShadowTextureFormat(
 	unsigned int minSize,

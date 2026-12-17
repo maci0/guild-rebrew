@@ -15,7 +15,7 @@ int ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
 /* Original source-unit home is unproved; retained beside its selection caller. */
 /* ADDRESS: GOLD 0x00406340 */
 /* ADDRESS: GOLDTL 0x00406ee0 */
-/* ADDRESS: GOLDDE 0x00406080 */
+/* ADDRESS: GOLDDETL 0x00406080 */
 int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 {
 	char names[15][64] = {
@@ -51,7 +51,7 @@ int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
  * function at 0x407390 (632 bytes). */
 /* ADDRESS: GOLD 0x00406790 */
 /* ADDRESS: GOLDTL 0x00407330 */
-/* ADDRESS: GOLDDE 0x004064d0 */
+/* ADDRESS: GOLDDETL 0x004064d0 */
 char* ch_SelectRandomDummy(void)
 {
 	CH_DUMMY_PICKS p;

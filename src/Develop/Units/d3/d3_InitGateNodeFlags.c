@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-/* ADDRESS: GOLDDE 0x00500960 */
+/* ADDRESS: GOLDDETL 0x00500960 */
 void d3_InitGateNodeFlags(char* e)
 {
 	if (strstr(e, "gate")) {

@@ -76,7 +76,7 @@ typedef struct D2_WIN {
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00585030 */
-/* ADDRESS: GOLDDE 0x0056acf0 */
+/* ADDRESS: GOLDDETL 0x0056acf0 */
 void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 {
 	char* e;

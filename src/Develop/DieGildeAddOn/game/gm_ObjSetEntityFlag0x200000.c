@@ -9,7 +9,7 @@ void* d2_OpenTargetPicker(void* desc, void* buf, int a, int b);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 
 /* ADDRESS: GOLDTL 0x005de9a0 */
-/* ADDRESS: GOLDDE 0x005bff40 */
+/* ADDRESS: GOLDDETL 0x005bff40 */
 /* ADDRESS: GOLD 0x005d2470 */
 int gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 {

@@ -21,7 +21,7 @@ void* memset(void*, int, unsigned int);
 extern int d2_RadioGroupItems[1];
 extern int d2_RoutingCategoryLabels[];
 /* ADDRESS: GOLDTL 0x004bec20 */
-/* ADDRESS: GOLDDE 0x004ac7a0 */
+/* ADDRESS: GOLDDETL 0x004ac7a0 */
 unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, unsigned int current_good_type)
 {
 	int k;

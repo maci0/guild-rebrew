@@ -23,7 +23,7 @@ extern int he_GraveSlotTextIds[];
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 #define HIRE_BTN_TEXT_ADDR 0x144ad84
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define HIRE_BTN_TEXT_ADDR 0x145ae44
 #else
 #define HIRE_BTN_TEXT_ADDR 0x14b5ee4
@@ -58,7 +58,7 @@ typedef struct D2_CONTROL_TL {
 #define HIRE_SCROLL(n) (*(unsigned int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView + 0x24c))
 #endif
 /* ADDRESS: GOLDTL 0x0058b440 */
-/* ADDRESS: GOLDDE 0x00571100 */
+/* ADDRESS: GOLDDETL 0x00571100 */
 void d2_PopulateHireCandidateRows(
 	unsigned int unused_graveyard,
 	unsigned int* dialog_state,

@@ -12,7 +12,7 @@ void d3_LoadTextureSurfaceTl(int texture);
 
 /* The one-bit assignment preserves the other bits in style byte 2. */
 /* ADDRESS: GOLDTL 0x0047ce00 */
-/* ADDRESS: GOLDDE 0x0046bdd0 */
+/* ADDRESS: GOLDDETL 0x0046bdd0 */
 int d3_LoadTextureWithDefaultTint(char* name, unsigned char force_full_resolution)
 {
 	Tint tint;

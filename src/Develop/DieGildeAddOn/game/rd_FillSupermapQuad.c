@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004be000 */
-/* ADDRESS: GOLDDE 0x004abb80 */
+/* ADDRESS: GOLDDETL 0x004abb80 */
 void rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value)
 {
 	float x0;

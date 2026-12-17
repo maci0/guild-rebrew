@@ -43,7 +43,7 @@ double gm_CalcLaw00And01Factor(int*);
 
 /* ADDRESS: GOLD 0x004f8ae0 */
 /* ADDRESS: GOLDTL 0x004faed0 */
-/* ADDRESS: GOLDDE 0x004e6cb0 */
+/* ADDRESS: GOLDDETL 0x004e6cb0 */
 void gm_CollectOccupancyStats(float* out)
 {
 	char* rec;

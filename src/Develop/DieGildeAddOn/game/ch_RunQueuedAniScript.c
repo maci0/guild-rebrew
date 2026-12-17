@@ -1,7 +1,7 @@
 char* evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x0040bf00 */
+/* ADDRESS: GOLDDETL 0x0040bf00 */
 void ch_RunQueuedAniScript(char* task)
 {
 	char* script;

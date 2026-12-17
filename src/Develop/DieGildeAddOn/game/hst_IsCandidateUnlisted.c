@@ -12,7 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004ae0f0 */
-/* ADDRESS: GOLDDE 0x0049c410 */
+/* ADDRESS: GOLDDETL 0x0049c410 */
 int hst_IsCandidateUnlisted(int id)
 {
 	int j;

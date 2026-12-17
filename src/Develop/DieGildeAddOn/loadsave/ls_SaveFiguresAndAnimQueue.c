@@ -15,14 +15,14 @@ int ch_GetQueueEntryByIndex(int a);
 int m_is_tracked(void* object);
 unsigned int vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x509290: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x509290: addresses read from its body (D18) */
 #define ADDR_7F4E24 0x79cec4
 #else
 #define ADDR_7F4E24 0x7f4e24
 #endif
 /* ADDRESS: GOLD 0x0051b020 */
 /* ADDRESS: GOLDTL 0x0051ffc0 */
-/* ADDRESS: GOLDDE 0x00509290 */
+/* ADDRESS: GOLDDETL 0x00509290 */
 int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 {
 	CH_QUEUE_SLOT rec;

@@ -9,7 +9,7 @@ typedef struct {
 
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040ec00 */
+/* ADDRESS: GOLDDETL 0x0040ec00 */
 int SetBlocked(S40fe00** a1, char* blocked)
 {
 	S40fe00* p;

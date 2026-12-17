@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004cb210 */
 /* ADDRESS: GOLDTL 0x004cbda0 */
-/* ADDRESS: GOLDDE 0x004b9580 */
+/* ADDRESS: GOLDDETL 0x004b9580 */
 int cm_ExUpdateStraftatState(CM_EX_UPDATE_STRAFTAT_STATE_CMD* input, char* response)
 {
 	char b;

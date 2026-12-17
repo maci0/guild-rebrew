@@ -90,7 +90,7 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 /* Resets an alchemy entity to its initial state by zeroing
  * out its operational fields via memset. */
 
-/* ADDRESS: GOLDDE 0x0046cdb0 */
+/* ADDRESS: GOLDDETL 0x0046cdb0 */
 /* ADDRESS: SERVERDE 0x1000b030 */
 void ahm_ResetEntityState(void* a)
 {
@@ -107,7 +107,7 @@ void ahm_ResetEntityState(void* a)
  * non-zero when the entity type table marks it as an alchemy building
  * (0x1e) and the record carries an allocated data pointer. */
 
-/* ADDRESS: GOLDDE 0x004d8ca0 */
+/* ADDRESS: GOLDDETL 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
 int ahm_CheckFlag(void* a)
 {
@@ -165,7 +165,7 @@ int* ahm_FindRecipeSlot(char* entity, int key)
 #endif
 
 /* ADDRESS: GOLDTL 0x004ec960 */
-/* ADDRESS: GOLDDE 0x004d8db0 */
+/* ADDRESS: GOLDDETL 0x004d8db0 */
 int* ahm_FindRecipeSlotImpl(char* entity, int key)
 {
 	char* slots;
@@ -298,7 +298,7 @@ void ch_AssignHeadIcon(unsigned short*);
  * Matches the reference (1002 bytes).  The inline comments at each block say
  * which spelling is load-bearing. */
 /* ADDRESS: SERVERDE 0x1000b0d0 */
-/* ADDRESS: GOLDDE 0x004da6d0 */
+/* ADDRESS: GOLDDETL 0x004da6d0 */
 unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 {
 	void* dynamic;
@@ -460,7 +460,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		char* dst;
 		char c;
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		src = *(char**) (0x145a868 + *(int*) (cmd_payload + 0x18) * 4);
 #else
 		src = *(char**) (0x14b5908 + *(int*) (cmd_payload + 0x18) * 4);
@@ -470,7 +470,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		src = *(char**) (0x145a8cc + *(int*) (cmd_payload + 0x1c) * 4);
 #else
 		src = *(char**) (0x14b596c + *(int*) (cmd_payload + 0x1c) * 4);
@@ -604,7 +604,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	return *(unsigned short*) slot;
 }
 
-/* ADDRESS: GOLDDE 0x004dabd0 */
+/* ADDRESS: GOLDDETL 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
 int ahm_ApplyColorComponent(char* color_cmd, char* target)
 {
@@ -664,7 +664,7 @@ void gm_RefreshLocalMarketStock(int season);
 
 /* ADDRESS: GOLDTL 0x004ee8c0 */
 /* ADDRESS: GOLD 0x004ecb30 */
-/* ADDRESS: GOLDDE 0x004dad00 */
+/* ADDRESS: GOLDDETL 0x004dad00 */
 int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 {
 	int i;
@@ -689,7 +689,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 }
 #endif
 
-/* ADDRESS: GOLDDE 0x004dad90 */
+/* ADDRESS: GOLDDETL 0x004dad90 */
 /* ADDRESS: SERVERDE 0x1000b5d0 */
 int ahm_SlotClearMatch(char* data, char* target, char* src)
 {
@@ -928,7 +928,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 }
 #endif
 
-/* ADDRESS: GOLDDE 0x004db210 */
+/* ADDRESS: GOLDDETL 0x004db210 */
 /* ADDRESS: SERVERDE 0x1000b790 */
 int ahm_AllocAhmInfo(void* stream, int arg2)
 {

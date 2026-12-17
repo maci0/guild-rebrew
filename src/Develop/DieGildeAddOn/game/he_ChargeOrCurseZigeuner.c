@@ -7,7 +7,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_DispatchZigeunerEvent(char*, char*, int);
 
-/* ADDRESS: GOLDDE 0x00562460 */
+/* ADDRESS: GOLDDETL 0x00562460 */
 void he_ChargeOrCurseZigeuner(char* o, int lvl)
 {
 	char buf[0x200];

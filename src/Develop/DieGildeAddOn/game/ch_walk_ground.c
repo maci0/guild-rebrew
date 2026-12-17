@@ -10,7 +10,7 @@ void d3_SetNodePosition(char*, float*);
 /* Eases a character's height towards the ground of its map cell; returns
  * the cell type. */
 /* ADDRESS: GOLDTL 0x00407610 */
-/* ADDRESS: GOLDDE 0x004067b0 */
+/* ADDRESS: GOLDDETL 0x004067b0 */
 int ch_AdjustHeightToGround(char* ev)
 {
 	char* map;
@@ -73,7 +73,7 @@ typedef struct PairRun {
 } PairRun;
 
 /* ADDRESS: GOLDTL 0x00407760 */
-/* ADDRESS: GOLDDE 0x00406900 */
+/* ADDRESS: GOLDDETL 0x00406900 */
 int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 {
 	int n;

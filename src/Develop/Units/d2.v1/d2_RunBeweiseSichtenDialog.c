@@ -43,7 +43,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* e, char* who);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005bbab0 */
+/* ADDRESS: GOLDDETL 0x005bbab0 */
 int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 {
 	int result;

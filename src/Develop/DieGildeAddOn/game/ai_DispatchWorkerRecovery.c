@@ -81,7 +81,7 @@ OBJECT_INSTANCE* gm_QueryEntities(
 );
 void cm_SendCopyEntityData(WORKER_RECOVERY_MSG* msg);
 
-/* ADDRESS: GOLDDE 0x00477ad0 */
+/* ADDRESS: GOLDDETL 0x00477ad0 */
 void ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
 {
 	WORKER_RECOVERY_MSG msg;

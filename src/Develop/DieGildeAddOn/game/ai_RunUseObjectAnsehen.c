@@ -16,7 +16,7 @@ float* gm_LookupSpecialObject(int id);
 
 /* ADDRESS: GOLD 0x0049aa70 */
 /* ADDRESS: GOLDTL 0x0049a4b0 */
-/* ADDRESS: GOLDDE 0x00488ef0 */
+/* ADDRESS: GOLDDETL 0x00488ef0 */
 int ai_RunUseObjectAnsehen(char* e, int* p, int* q)
 {
 	float* d;

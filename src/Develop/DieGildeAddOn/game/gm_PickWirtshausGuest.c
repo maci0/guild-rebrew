@@ -7,7 +7,7 @@ extern unsigned char gm_WirtshausGuestScratch[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00492590 */
-/* ADDRESS: GOLDDE 0x00481440 */
+/* ADDRESS: GOLDDETL 0x00481440 */
 int gm_PickWirtshausGuest(int kind)
 {
 	float tab[15];

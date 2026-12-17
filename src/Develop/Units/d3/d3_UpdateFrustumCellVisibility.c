@@ -25,7 +25,7 @@ typedef struct Cell {
 
 Res d3_TestBoxAgainstFrustum(int, char*, char*);
 
-/* ADDRESS: GOLDDE 0x0044a830 */
+/* ADDRESS: GOLDDETL 0x0044a830 */
 void d3_UpdateFrustumCellVisibility(Cell* c, char* e, int v)
 {
 	Res r;

@@ -3,7 +3,7 @@
 #if defined(REBREW_GOLD)
 #define TABLE_START 0x91f700
 #define TABLE_END 0x925100
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define TABLE_START 0x94b8c0
 #define TABLE_END 0x9512c0
 #else
@@ -13,7 +13,7 @@
 
 /* ADDRESS: GOLD 0x004f36e0 */
 /* ADDRESS: GOLDTL 0x004f5810 */
-/* ADDRESS: GOLDDE 0x004e18b0 */
+/* ADDRESS: GOLDDETL 0x004e18b0 */
 int FindStraftatIndexById(int a)
 {
 	int i;
@@ -55,7 +55,7 @@ extern Rec2d cm_CrimeRecords[512];
 extern Pair cm_CrimeEvidenceLinks[0x800];
 
 /* ADDRESS: GOLDTL 0x004f6040 */
-/* ADDRESS: GOLDDE 0x004e1e20 */
+/* ADDRESS: GOLDDETL 0x004e1e20 */
 int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 {
 	int list[0x200];

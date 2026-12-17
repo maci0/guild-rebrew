@@ -15,7 +15,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004cc330 */
 /* ADDRESS: GOLDTL 0x004cceb0 */
-/* ADDRESS: GOLDDE 0x004ba690 */
+/* ADDRESS: GOLDDETL 0x004ba690 */
 int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 {
 	char* target_entity;

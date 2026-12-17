@@ -129,7 +129,7 @@ void d2_SetElementEnabledVisibility(int, int);
 
 /* ADDRESS: GOLD 0x005a2fb0 */
 /* ADDRESS: GOLDTL 0x005ac2d0 */
-/* ADDRESS: GOLDDE 0x00590de0 */
+/* ADDRESS: GOLDDETL 0x00590de0 */
 void d2_RunChurchSermonDialog(char* building)
 {
 	SERMON_ACTION_PKT pkt;

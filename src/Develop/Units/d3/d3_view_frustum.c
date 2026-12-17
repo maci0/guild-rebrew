@@ -239,7 +239,7 @@ extern float d3_FrameMaxDepth;
 /* Rebuilds the view frustum: the four side planes from the half-angles of the
  * viewport, the four corner rays and the near and far planes. */
 /* ADDRESS: GOLDTL 0x00437bc0 */
-/* ADDRESS: GOLDDE 0x00430e10 */
+/* ADDRESS: GOLDDETL 0x00430e10 */
 void d3_UpdateViewFrustum(void)
 {
 	double angle_x;
@@ -318,7 +318,7 @@ void d3_UpdateViewFrustum(void)
  * depths. Returns the plane mask; bit 6 marks a corner outside every plane.
  * When the ray set is not culled, stores the extreme depths. */
 /* ADDRESS: GOLDTL 0x00437ee0 */
-/* ADDRESS: GOLDDE 0x00431130 */
+/* ADDRESS: GOLDDETL 0x00431130 */
 unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 {
 	Mask f;

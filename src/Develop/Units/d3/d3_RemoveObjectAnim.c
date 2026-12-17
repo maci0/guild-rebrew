@@ -33,7 +33,7 @@ int d3_RemoveObjectAnim(char* model)
 }
 #else
 /* ADDRESS: GOLDTL 0x00413120 */
-/* ADDRESS: GOLDDE 0x00411890 */
+/* ADDRESS: GOLDDETL 0x00411890 */
 int d3_RemoveObjectAnim(char* p)
 {
 	int i;

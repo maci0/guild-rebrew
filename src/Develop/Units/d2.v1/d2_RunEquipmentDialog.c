@@ -59,7 +59,7 @@ int main_RunFrameLoop(int, int);
 char* _itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
-/* ADDRESS: GOLDDE 0x005a9190 */
+/* ADDRESS: GOLDDETL 0x005a9190 */
 void d2_RunEquipmentDialog(int building_record)
 {
 	int record_index_or_result;

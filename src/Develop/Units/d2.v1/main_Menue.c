@@ -79,7 +79,7 @@ void msx_StopTrack(int, int);
    local at [ebp-*] (FPO off). */
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521c00: addresses read from its body */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x521c00: addresses read from its body */
 #define MENU_NEW_GAME_LABEL 0x145140c
 #define MENU_LOAD_GAME_LABEL 0x14513f0
 #define MENU_TUTORIAL_LABEL 0x1459ee4
@@ -113,7 +113,7 @@ enum {
 };
 
 /* ADDRESS: GOLDTL 0x0053a400 */
-/* ADDRESS: GOLDDE 0x00521c00 */
+/* ADDRESS: GOLDDETL 0x00521c00 */
 void main_Menue(void)
 {
 	char selected_single_player_ini[260];

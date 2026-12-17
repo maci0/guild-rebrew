@@ -4,7 +4,7 @@ void d3_SetObjectRotation(char* p, float* v);
 
 /* ADDRESS: GOLD 0x00455a30 */
 /* ADDRESS: GOLDTL 0x004526f0 */
-/* ADDRESS: GOLDDE 0x00447fa0 */
+/* ADDRESS: GOLDDETL 0x00447fa0 */
 void d3_SetEffectDirection(char* effect, int dir, int angle)
 {
 	float m[16];

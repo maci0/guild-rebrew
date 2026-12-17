@@ -26,7 +26,7 @@ int d3_GetContextIndex(int);
 /* Attaches the named motion of a character kind to an object. */
 /* ADDRESS: GOLD 0x00403950 */
 /* ADDRESS: GOLDTL 0x00404150 */
-/* ADDRESS: GOLDDE 0x00403680 */
+/* ADDRESS: GOLDDETL 0x00403680 */
 char* ch_AttachMotion(char* obj, int kind)
 {
 	D3_ANIMATION_OPTIONS opt;

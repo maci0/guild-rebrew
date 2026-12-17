@@ -18,7 +18,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
-/* ADDRESS: GOLDDE 0x00561e50 */
+/* ADDRESS: GOLDDETL 0x00561e50 */
 void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 {
 	rec18 r;

@@ -2,7 +2,7 @@
 #include <string.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0049c3a0 */
+/* ADDRESS: GOLDDETL 0x0049c3a0 */
 void hst_SplitFormatPrefix(char* src, char* out, int* consumed, int* rest)
 {
 	int dashes;

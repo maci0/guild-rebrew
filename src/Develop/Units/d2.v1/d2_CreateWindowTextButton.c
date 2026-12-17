@@ -13,7 +13,7 @@ void d2_SetElementFont(int, int);
 #endif
 
 /* ADDRESS: GOLD 0x00528840 */
-/* ADDRESS: GOLDDE 0x00516870 */
+/* ADDRESS: GOLDDETL 0x00516870 */
 int d2_CreateWindowTextButton(int a, int b, int c)
 {
 	int h;

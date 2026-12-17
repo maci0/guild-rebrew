@@ -16,7 +16,7 @@ extern char str_empty[];
 int _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x00517250 */
-/* ADDRESS: GOLDDE 0x00501cc0 */
+/* ADDRESS: GOLDDETL 0x00501cc0 */
 int gm_LoadCityIniData(char* name, int idx)
 {
 	char staedte[8][0x40];

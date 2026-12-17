@@ -31,7 +31,7 @@ char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0052f680 */
+/* ADDRESS: GOLDDETL 0x0052f680 */
 void he_RestartMarktSupervisor(void)
 {
 	struct msg m;

@@ -1,7 +1,7 @@
 int gm_QueryEntities(int, int, int, int);
 int gm_GetMsgField(void*, int);
 
-/* ADDRESS: GOLDDE 0x004f8cf0 */
+/* ADDRESS: GOLDDETL 0x004f8cf0 */
 int gm_GetMsgObjektField(void* msg, int obj_id)
 {
 	int r;

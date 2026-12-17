@@ -67,7 +67,7 @@ int d2_BuildQuadVertices(int, int, int, int, Quad*);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c7b0 */
-/* ADDRESS: GOLDDE 0x0046b780 */
+/* ADDRESS: GOLDDETL 0x0046b780 */
 void d2_DrawSurfaceQuad(int x, int y, int w, int h, Tex* tex, float alpha)
 {
 	TexDesc desc;

@@ -14,7 +14,7 @@ int gm_LookupEntityRecordById(int);
 int gm_CheckPrivilege(int, void*, void*);
 
 /* ADDRESS: GOLDTL 0x004aa550 */
-/* ADDRESS: GOLDDE 0x00498890 */
+/* ADDRESS: GOLDDETL 0x00498890 */
 int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 {
 	char privilege_label[0x40];

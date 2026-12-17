@@ -80,7 +80,7 @@ int he_StartHandlungSearch();
 int d2_OpenTargetPicker();
 
 /* ADDRESS: GOLDTL 0x005c18e0 */
-/* ADDRESS: GOLDDE 0x005a3d20 */
+/* ADDRESS: GOLDDETL 0x005a3d20 */
 void d2_ShowFestInvitation(int venue_record, int invitation_record)
 {
 	int record_or_guest_selection;

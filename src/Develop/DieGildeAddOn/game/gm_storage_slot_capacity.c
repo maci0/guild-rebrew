@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* ADDRESS: GOLDTL 0x0050dfd0 */
 /* 52 native calls supply an unused second dword; int is an inferred carrier. */
-/* ADDRESS: GOLDDE 0x004f8d20 */
+/* ADDRESS: GOLDDETL 0x004f8d20 */
 int gm_GetStorageSlotCapacity(char* slot, int unused)
 {
 	int n;
@@ -31,7 +31,7 @@ extern int gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x0050e170 */
 /* ADDRESS: GOLD 0x0050acf0 */
-/* ADDRESS: GOLDDE 0x004f8ec0 */
+/* ADDRESS: GOLDDETL 0x004f8ec0 */
 int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 {
 	int total;

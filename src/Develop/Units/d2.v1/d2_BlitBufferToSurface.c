@@ -32,7 +32,7 @@ char* d2_CreateSurface(Desc* d, int kind);
 int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, char* img, int dst_x, int dst_y, Target* dst);
 void d2_ReleaseSurface(char* img);
 
-/* ADDRESS: GOLDDE 0x00468a10 */
+/* ADDRESS: GOLDDETL 0x00468a10 */
 int d2_BlitBufferToSurface(int x, int y, int w, int h, char* src, int sx, int sy, Target* t)
 {
 	Desc d;

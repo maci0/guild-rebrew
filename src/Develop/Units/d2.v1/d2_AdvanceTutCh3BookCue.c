@@ -3,7 +3,7 @@ extern int* d2_TutorialState;
 void d2_TurnBookPagesForward(int);
 void d2_TurnBookPagesBack(int);
 
-/* ADDRESS: GOLDDE 0x00565ac0 */
+/* ADDRESS: GOLDDETL 0x00565ac0 */
 int d2_AdvanceTutCh3BookCue(void)
 {
 	int* g;

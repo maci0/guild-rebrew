@@ -10,7 +10,7 @@ void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x00536770 */
+/* ADDRESS: GOLDDETL 0x00536770 */
 void he_StartAction0x4b(char* u)
 {
 	char text[0x400];

@@ -19,7 +19,7 @@ int gm_HasActiveSpecialObject(char*, int);
 void gm_TryRecordCrime(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005c07e0 */
+/* ADDRESS: GOLDDETL 0x005c07e0 */
 int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 {
 	int ok;

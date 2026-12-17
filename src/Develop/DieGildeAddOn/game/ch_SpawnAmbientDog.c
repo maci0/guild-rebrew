@@ -7,7 +7,7 @@ extern char str_hund_HUND[];
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_CreateAction(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x004aa1c0 */
+/* ADDRESS: GOLDDETL 0x004aa1c0 */
 void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];

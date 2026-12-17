@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x004254d0 */
+/* ADDRESS: GOLDDETL 0x004254d0 */
 /* ADDRESS: GOLD 0x0042c1e0 */
 /* ADDRESS: GOLDTL 0x0042b120 */
 int msx_FindWaveDriverIndex(int wave_driver_address)

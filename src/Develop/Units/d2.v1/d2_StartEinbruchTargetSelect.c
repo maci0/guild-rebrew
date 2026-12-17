@@ -24,7 +24,7 @@ void d2_RestoreHudAfterDialog(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005920b0 */
+/* ADDRESS: GOLDDETL 0x005920b0 */
 void d2_StartEinbruchTargetSelect(char* building)
 {
 	Req req;

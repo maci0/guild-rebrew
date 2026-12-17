@@ -33,7 +33,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 typedef BANQUET_PARTY Party;
 
 /* ADDRESS: GOLDTL 0x00494470 */
-/* ADDRESS: GOLDDE 0x00482f30 */
+/* ADDRESS: GOLDDETL 0x00482f30 */
 int gm_ResolveDinnerParty(Party* p, int flag)
 {
 	int i;

@@ -11,7 +11,7 @@ extern volatile int gm_GameTicks;
 #define VA_7E5FC0 0x7e5fc0
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define STATUS_BANNER_TEXT 0x78e100
 #define STATUS_BANNER_TIME 0x64ca54
 #else
@@ -19,7 +19,7 @@ extern volatile int gm_GameTicks;
 #define STATUS_BANNER_TIME VA_6A251C
 #endif
 
-/* ADDRESS: GOLDDE 0x0051c330 */
+/* ADDRESS: GOLDDETL 0x0051c330 */
 /* ADDRESS: GOLD 0x0052e360 */
 void d2_ShowStatusBanner(char* a)
 {

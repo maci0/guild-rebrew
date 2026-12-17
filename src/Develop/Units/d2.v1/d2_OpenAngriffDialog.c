@@ -23,7 +23,7 @@ void d2_InitPlayerBar(int, int);
 void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 void sv_ClearObjectSelection(void);
 
-/* ADDRESS: GOLDDE 0x00592ab0 */
+/* ADDRESS: GOLDDETL 0x00592ab0 */
 void d2_OpenAngriffDialog(int a)
 {
 	Req req;

@@ -39,7 +39,7 @@ typedef struct {
 	float values[5];
 } CannonMassEntry;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x494c10: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494c10: addresses read from its body (D18) */
 #define ADDR_665290 0x618178
 #define ADDR_66528C 0x618174
 #define ADDR_665288 0x618170
@@ -64,7 +64,7 @@ extern struct {
 } g_77284c;
 #define ADDR_7728A0 (&g_77284c.entry)
 #endif
-/* ADDRESS: GOLDDE 0x00494c10 */
+/* ADDRESS: GOLDDETL 0x00494c10 */
 /* ADDRESS: GOLDTL 0x004a6210 */
 int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 {
@@ -166,7 +166,7 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	gm_CannonSpreadAxisY = shot.normal[1];
 	gm_CannonSpreadAxisZ = shot.normal[2];
 	gm_CachedCannonActorId = *(int*) (actor + 4);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	gm_CachedCannonBuildingId = *(int*) (building + 1);
 	gm_CannonShotDamage = shot.res.amount;
 	gm_CannonShotCost = shot.res.cost;

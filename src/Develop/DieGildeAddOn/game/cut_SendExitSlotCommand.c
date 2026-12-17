@@ -13,7 +13,7 @@ typedef struct {
 CUT_ENTITY_SLOT_MSG* gm_FindOrCreateEntitySlot(char*, char*);
 void cm_SendUpdateCutsceneEntitySlot(int, CUT_ENTITY_SLOT_MSG*);
 
-/* ADDRESS: GOLDDE 0x004be860 */
+/* ADDRESS: GOLDDETL 0x004be860 */
 void cut_SendExitSlotCommand(char* ctx, char* entity)
 {
 	CUT_ENTITY_SLOT_MSG* s;

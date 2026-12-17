@@ -14,7 +14,7 @@ int d2_SetForm(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00545670 */
-/* ADDRESS: GOLDDE 0x0052bd20 */
+/* ADDRESS: GOLDDETL 0x0052bd20 */
 int d2_CreateActionPopupSlot(char* e, short a2, short a3, int a4, int a5)
 {
 	int a;

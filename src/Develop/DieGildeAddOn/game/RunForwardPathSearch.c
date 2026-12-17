@@ -44,7 +44,7 @@ extern float ch_PathHeuristicScale;
 unsigned short ExpandPathNode(PathGrid* grid, unsigned short node);
 void ReversePathLinks(PathGrid* grid, unsigned short node);
 
-/* ADDRESS: GOLDDE 0x0041e760 */
+/* ADDRESS: GOLDDETL 0x0041e760 */
 unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
 {
 	int grid_half_width;

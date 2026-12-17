@@ -21,7 +21,7 @@ void d3_AnimateObjectTransform(void*, float*, float*, int, int);
  * camera chain and the resolved entity expose a view target. The aim vector
  * is rotated by the view direction and sent as a placement message. */
 /* ADDRESS: GOLDTL 0x00558b70 */
-/* ADDRESS: GOLDDE 0x0053eed0 */
+/* ADDRESS: GOLDDETL 0x0053eed0 */
 unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 {
 	float from[4];

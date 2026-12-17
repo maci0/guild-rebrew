@@ -59,7 +59,7 @@ void d2_UpdateWindowSpriteBounds(int);
 #define g_14b5e38 (*(char**) 0x144acd8)
 #endif
 
-/* ADDRESS: GOLDDE 0x00525680 */
+/* ADDRESS: GOLDDETL 0x00525680 */
 void d2_RunChooseOpponentsDialog(int n)
 {
 	int h;

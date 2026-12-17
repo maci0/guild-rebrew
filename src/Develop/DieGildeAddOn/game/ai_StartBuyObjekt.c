@@ -13,7 +13,7 @@ int gm_GetSeasonTreasury(char*, char);
 float gm_GetSeasonPrice(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x00497030 */
-/* ADDRESS: GOLDDE 0x00485ad0 */
+/* ADDRESS: GOLDDETL 0x00485ad0 */
 int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
 {
 	OBJECT_INSTANCE* rec;

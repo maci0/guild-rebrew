@@ -69,7 +69,7 @@ char* m_alloc(int size, char* tag);
 void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x00439750 */
-/* ADDRESS: GOLDDE 0x00432660 */
+/* ADDRESS: GOLDDETL 0x00432660 */
 char* d3_SpawnObject(int kind, char* name)
 {
 	char* o;

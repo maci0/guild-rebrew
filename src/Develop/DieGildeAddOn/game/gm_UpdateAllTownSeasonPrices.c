@@ -12,7 +12,7 @@ typedef struct {
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
-/* ADDRESS: GOLDDE 0x004ecd00 */
+/* ADDRESS: GOLDDETL 0x004ecd00 */
 void gm_UpdateAllTownSeasonPrices(void)
 {
 	int i;

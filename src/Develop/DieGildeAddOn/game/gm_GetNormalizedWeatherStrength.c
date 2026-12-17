@@ -19,7 +19,7 @@ void gm_GetNormalizedWeatherStrength(void)
 }
 
 #else
-/* ADDRESS: GOLDDE 0x005c9b10 */
+/* ADDRESS: GOLDDETL 0x005c9b10 */
 float gm_GetNormalizedWeatherStrength(void)
 {
 	return d3_ClampNormalizeFloat(g_6ad634);

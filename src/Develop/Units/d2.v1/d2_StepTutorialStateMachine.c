@@ -21,7 +21,7 @@ int d2_DispatchTutorialInput(int, int, int, int);
 void d2_ShowTutorialStep(void);
 
 /* ADDRESS: GOLDTL 0x0057e0a0 */
-/* ADDRESS: GOLDDE 0x00563e90 */
+/* ADDRESS: GOLDDETL 0x00563e90 */
 int d2_StepTutorialStateMachine(void)
 {
 	void (*cb)(int);

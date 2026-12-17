@@ -5,7 +5,7 @@ typedef struct {
 	unsigned char* data;
 } Map;
 
-/* ADDRESS: GOLDDE 0x00411d90 */
+/* ADDRESS: GOLDDETL 0x00411d90 */
 int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y)
 {
 	int tmp;
@@ -71,7 +71,7 @@ extern float flt_1;
 #endif
 
 /* ADDRESS: GOLDTL 0x00413870 */
-/* ADDRESS: GOLDDE 0x00411e20 */
+/* ADDRESS: GOLDDETL 0x00411e20 */
 /* ADDRESS: GOLD 0x00412090 */
 int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d, void* e)
 {

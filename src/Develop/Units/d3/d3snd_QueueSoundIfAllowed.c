@@ -4,7 +4,7 @@
 
 int d3snd_QueueSound(void);
 
-/* ADDRESS: GOLDDE 0x004d14c0 */
+/* ADDRESS: GOLDDETL 0x004d14c0 */
 int d3snd_QueueSoundIfAllowed(void)
 {
 	if (*&cut_SkipMode != 0) {

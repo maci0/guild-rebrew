@@ -52,7 +52,7 @@ int d2_ShowModalMessageBox(int, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a8a50 */
+/* ADDRESS: GOLDDETL 0x005a8a50 */
 void d2_ShowInventoryDialog(void)
 {
 	int dlg;

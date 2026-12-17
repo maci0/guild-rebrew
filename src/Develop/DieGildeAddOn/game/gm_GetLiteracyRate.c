@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-/* ADDRESS: GOLDDE 0x004e8090 */
+/* ADDRESS: GOLDDETL 0x004e8090 */
 float gm_GetJusticeRating(void)
 {
 	float w[7] = {0.3f, 0.25f, 0.12f, 0.1f, 0.05f, 0.08f, 0.1f};

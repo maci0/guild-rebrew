@@ -3,7 +3,7 @@ extern void* m_alloc(int size, void* pool);
 extern char str_d3_io_b_BGIMaterialBuffer;
 
 /* ADDRESS: GOLDTL 0x0044dcf0 */
-/* ADDRESS: GOLDDE 0x00443a30 */
+/* ADDRESS: GOLDDETL 0x00443a30 */
 void d3_ReadNumMaterials(void* p, char* obj)
 {
 	int count;

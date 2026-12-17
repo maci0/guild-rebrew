@@ -5,7 +5,7 @@
 
 #include "Develop/Units/d3/object_kinds.h"
 /* clang-format on */
-/* ADDRESS: GOLDDE 0x0043b050 */
+/* ADDRESS: GOLDDETL 0x0043b050 */
 char d3_SetObjectVisible(char* o, char on)
 {
 	char buf[0x40];

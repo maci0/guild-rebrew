@@ -9,7 +9,7 @@ extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00480ff0 */
+/* ADDRESS: GOLDDETL 0x00480ff0 */
 int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

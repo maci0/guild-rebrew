@@ -43,7 +43,7 @@ int d2_BlitSurface(
 );
 
 /* ADDRESS: GOLDTL 0x00476120 */
-/* ADDRESS: GOLDDE 0x004684d0 */
+/* ADDRESS: GOLDDETL 0x004684d0 */
 int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, char* src, int dst_x, int dst_y, char* dest)
 {
 	int area[6];

@@ -1,6 +1,6 @@
 unsigned short gm_RandomMod(unsigned short n);
 
-/* ADDRESS: GOLDDE 0x004f3f00 */
+/* ADDRESS: GOLDDETL 0x004f3f00 */
 void gm_RandomizeIntArray(unsigned int n, int* arr)
 {
 	unsigned int c;

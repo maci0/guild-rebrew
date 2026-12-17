@@ -13,7 +13,7 @@ void he_UpdateEvent0a3(char* a);
 void he_InitEvent0a4(void);
 void he_UpdateEvent0a4(void);
 
-/* ADDRESS: GOLDDE 0x005619f0 */
+/* ADDRESS: GOLDDETL 0x005619f0 */
 int he_RegisterZigeunerHandlers(void)
 {
 	if (he_RegisterHandler(0x9d, (void*) he_StartAction0x9d, (void*) he_RunAction0x9d) != 0 ||

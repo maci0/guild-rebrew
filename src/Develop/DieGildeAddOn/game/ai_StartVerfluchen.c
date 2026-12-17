@@ -21,7 +21,7 @@ int gm_SumQueryEntryValues(int a, char b);
 
 /* ADDRESS: GOLD 0x004ab7f0 */
 /* ADDRESS: GOLDTL 0x004ab910 */
-/* ADDRESS: GOLDDE 0x00499c50 */
+/* ADDRESS: GOLDDETL 0x00499c50 */
 int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)
 {
 	int lim;

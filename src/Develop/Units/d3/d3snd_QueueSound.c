@@ -6,7 +6,7 @@ int sb_SetVoiceVolume(int*, int);
 int d3snd_TrackQueuedVoice(char* voice, int queue_delay);
 
 /* ADDRESS: GOLDTL 0x004c30a0 */
-/* ADDRESS: GOLDDE 0x004b0b50 */
+/* ADDRESS: GOLDDETL 0x004b0b50 */
 int* d3snd_QueueSound(int code, int bank, int sample_name, int variation, int delay)
 {
 	int* voice;

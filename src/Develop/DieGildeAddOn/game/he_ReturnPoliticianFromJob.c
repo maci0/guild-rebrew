@@ -28,7 +28,7 @@ struct obj* gm_LookupEntityRecordById(int);
 int gm_IsEntityAtBuilding(struct obj*, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0053f9c0 */
+/* ADDRESS: GOLDDETL 0x0053f9c0 */
 int he_ReturnPoliticianFromJob(struct slot* s)
 {
 	struct obj* o;

@@ -49,7 +49,7 @@ void d2_SetElementScale(int id, int scale)
 }
 #else
 /* ADDRESS: GOLDTL 0x00472680 */
-/* ADDRESS: GOLDDE 0x00465870 */
+/* ADDRESS: GOLDDETL 0x00465870 */
 void d2_SetElementScale(int id, int scale)
 {
 	int h;

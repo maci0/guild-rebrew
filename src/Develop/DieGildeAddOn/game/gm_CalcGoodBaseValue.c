@@ -15,7 +15,7 @@ typedef struct Rec {
 extern char* lpObjektePROT;
 extern char* g_entity_type_table;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f6880: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f6880: addresses read from its body (D18) */
 #define ADDR_99E0A0 0x946140
 #elif defined(REBREW_GOLD)
 #define ADDR_99E0A0 0x919f80
@@ -23,7 +23,7 @@ extern char* g_entity_type_table;
 #define ADDR_99E0A0 0x99e0a0
 #endif
 /* ADDRESS: GOLDTL 0x0050b840 */
-/* ADDRESS: GOLDDE 0x004f6880 */
+/* ADDRESS: GOLDDETL 0x004f6880 */
 float gm_CalcGoodBaseValue(int goodId)
 {
 	float acc;

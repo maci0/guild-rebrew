@@ -9,7 +9,7 @@ extern float flt_1_0;
 
 void gm_SummarizeEntityOwnership(int, int, stat12*);
 
-/* ADDRESS: GOLDDE 0x004a2dc0 */
+/* ADDRESS: GOLDDETL 0x004a2dc0 */
 int gm_HasEntityTypes13AndOptionalOwnership(int key)
 {
 	stat12 s;

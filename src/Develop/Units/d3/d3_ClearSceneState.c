@@ -57,7 +57,7 @@ void d3_FreeSkyDome(int);
 void m_FreeTracked(int);
 
 /* ADDRESS: GOLDTL 0x00442e30 */
-/* ADDRESS: GOLDDE 0x0043b280 */
+/* ADDRESS: GOLDDETL 0x0043b280 */
 void d3_ClearSceneState(void)
 {
 	int i;

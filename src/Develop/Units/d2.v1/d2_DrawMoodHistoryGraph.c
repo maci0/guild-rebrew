@@ -18,7 +18,7 @@ extern float flt_10_0;
 
 void d2_DrawLine(int, int, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005b50e0 */
+/* ADDRESS: GOLDDETL 0x005b50e0 */
 void d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 {
 	int step;

@@ -31,7 +31,7 @@ typedef struct {
 } BUILDING_SLOTS;
 
 /* ADDRESS: GOLDTL 0x00505d00 */
-/* ADDRESS: GOLDDE 0x004f1080 */
+/* ADDRESS: GOLDDETL 0x004f1080 */
 int gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
 {
 	BUILDING_TYPE_INFO* type;

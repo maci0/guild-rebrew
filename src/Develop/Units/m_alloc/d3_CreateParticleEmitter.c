@@ -18,7 +18,7 @@ enum {
 };
 
 /* ADDRESS: GOLDTL 0x00454460 */
-/* ADDRESS: GOLDDE 0x00449d10 */
+/* ADDRESS: GOLDDETL 0x00449d10 */
 int d3_CreateParticleEmitter(
 	int particleParameter,
 	int effectPosition,

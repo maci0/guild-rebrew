@@ -24,7 +24,7 @@ void he_FreeAction(char*);
 /* Timed action 0x33 (HE_PERSONAL_KUENDIGEN) START: if the person still exists and is not
  * class 0x14, due = start; otherwise the action is freed. */
 /* ADDRESS: GOLD 0x0055e400 */
-/* ADDRESS: GOLDDE 0x0054c7c0 */
+/* ADDRESS: GOLDDETL 0x0054c7c0 */
 void he_StartWorkerQuitAction(char* h)
 {
 	char* p;
@@ -37,7 +37,7 @@ void he_StartWorkerQuitAction(char* h)
 	he_FreeAction(h);
 }
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define QUIT_MOVE_TAG str_Entlassen
 #define QUIT_MESSAGE_TAG ((char*) 0x650b44)
 #else
@@ -45,7 +45,7 @@ void he_StartWorkerQuitAction(char* h)
 #define QUIT_MESSAGE_TAG "_NACHRICHTEN_HS_01"
 #endif
 
-/* ADDRESS: GOLDDE 0x0054c810 */
+/* ADDRESS: GOLDDETL 0x0054c810 */
 void he_RunWorkerQuitAction(char* u)
 {
 	int v;
@@ -85,7 +85,7 @@ void he_RunWorkerQuitAction(char* u)
 		);
 		q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c));
 		io_FormatTextBuffer(text, 0x1bac, *(unsigned short*) h, *(char**) (h + 0x16c));
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		h = *(char**) (h + 0x16c);
 		he_MessageBoxQuickjump(
 			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id,

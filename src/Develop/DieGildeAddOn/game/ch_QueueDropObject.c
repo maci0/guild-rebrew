@@ -6,7 +6,7 @@
 
 void ch_DroppingObject(char* ev);
 
-/* ADDRESS: GOLDDE 0x00405e10 */
+/* ADDRESS: GOLDDETL 0x00405e10 */
 /* ADDRESS: GOLD 0x004060d0 */
 int ch_QueueDropObject(char* e, const char* name, const char* name2, int param)
 {

@@ -22,7 +22,7 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
-/* ADDRESS: GOLDDE 0x004be6c0 */
+/* ADDRESS: GOLDDETL 0x004be6c0 */
 int he_QueueTradeWareCommand(char* rec, char* e, char* obj)
 {
 	float v[4];

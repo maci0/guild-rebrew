@@ -25,7 +25,7 @@ typedef struct {
 typedef struct VFS_DIR VFS_DIR;
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
-/* ADDRESS: GOLDDE 0x005c0fd0 */
+/* ADDRESS: GOLDDETL 0x005c0fd0 */
 int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 {
 	int match_count;

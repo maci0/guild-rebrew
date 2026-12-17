@@ -39,7 +39,7 @@ extern int rand(void);
 extern void d3_UpdateBloodParticles(void);
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
-/* ADDRESS: GOLDDE 0x0040e980 */
+/* ADDRESS: GOLDDETL 0x0040e980 */
 /* ADDRESS: GOLD 0x0040ec70 */
 Emitter* CreateParticle(int* arg)
 {

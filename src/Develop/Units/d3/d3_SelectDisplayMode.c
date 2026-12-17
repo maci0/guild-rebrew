@@ -2,7 +2,7 @@ extern int main_ScreenWidth;
 extern int main_ScreenHeight;
 
 /* ADDRESS: GOLDTL 0x005387c0 */
-/* ADDRESS: GOLDDE 0x0051ffc0 */
+/* ADDRESS: GOLDDETL 0x0051ffc0 */
 int d3_SelectDisplayMode(int count, char* list)
 {
 	int ids[5];

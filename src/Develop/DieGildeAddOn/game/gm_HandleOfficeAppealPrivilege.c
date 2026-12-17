@@ -8,7 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x004f89b0 */
 /* ADDRESS: GOLD 0x004f65c0 */
-/* ADDRESS: GOLDDE 0x004e4790 */
+/* ADDRESS: GOLDDETL 0x004e4790 */
 int gm_HandleOfficeAppealPrivilege(unsigned char* entity, int* context)
 {
 	char buf[0x400];

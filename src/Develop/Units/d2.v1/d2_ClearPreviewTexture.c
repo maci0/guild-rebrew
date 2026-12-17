@@ -6,7 +6,7 @@ extern int d2_CityMapPreviewSurface;
 int d2_DestroySurface(char* surface);
 #endif
 
-/* ADDRESS: GOLDDE 0x005a9f30 */
+/* ADDRESS: GOLDDETL 0x005a9f30 */
 void d2_ClearPreviewTexture(void)
 {
 #ifdef REBREW_GOLD

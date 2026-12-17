@@ -67,7 +67,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestMoveCredits(int, int, char, int);
 void gm_AllocMissionJob(int, int, int);
 
-/* ADDRESS: GOLDDE 0x00529e70 */
+/* ADDRESS: GOLDDETL 0x00529e70 */
 void gm_CreateSetupFamily(void)
 {
 	Figure* p;

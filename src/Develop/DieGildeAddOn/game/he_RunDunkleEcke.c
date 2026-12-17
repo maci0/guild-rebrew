@@ -33,14 +33,14 @@ float gm_RandomFloat01(void);
 int gm_RandomMod(int n);
 void cm_RequestLinkEvidence(int a, int b);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DUNKLE_TEXT_SINK 0x6501ec
 #else
 #define DUNKLE_TEXT_SINK 0x6a5f7c
 #endif
 
 /* ADDRESS: GOLDTL 0x00557460 */
-/* ADDRESS: GOLDDE 0x0053d7c0 */
+/* ADDRESS: GOLDDETL 0x0053d7c0 */
 void he_RunDunkleEcke(char* dlg)
 {
 	BUILDING_RECORD* hit;

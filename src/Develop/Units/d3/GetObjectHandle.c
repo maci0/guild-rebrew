@@ -6,7 +6,7 @@ int sprintf(char*, const char*, ...);
 extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040d3b0 */
+/* ADDRESS: GOLDDETL 0x0040d3b0 */
 int GetObjectHandle(int* id)
 {
 	char buf[0x200];

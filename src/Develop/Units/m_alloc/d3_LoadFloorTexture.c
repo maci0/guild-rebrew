@@ -18,7 +18,7 @@ int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int flags, int control
 void d3_LoadTextureSurfaceTl(int texture);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
-/* ADDRESS: GOLDDE 0x00438390 */
+/* ADDRESS: GOLDDETL 0x00438390 */
 int d3_LoadFloorTexture(D3_FLOOR_TL* floorView, char* textureName, int textureSlot)
 {
 	D3_FLOOR_TINT tint;

@@ -16,7 +16,7 @@ int main_RunFrameLoop(void (*)(void), int);
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x530820 */
 
-/* ADDRESS: GOLDDE 0x0051ebc0 */
+/* ADDRESS: GOLDDETL 0x0051ebc0 */
 /* ADDRESS: GOLD 0x00530820 */
 void main_RunAdvanceGameDialog(void)
 {

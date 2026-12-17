@@ -11,7 +11,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00531770 */
+/* ADDRESS: GOLDDETL 0x00531770 */
 void he_HandleAction0x2e(char* u)
 {
 	char text[0x100];

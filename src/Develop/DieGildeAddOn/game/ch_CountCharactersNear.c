@@ -34,7 +34,7 @@ int ch_CountCharactersNear(int universe_index, int include_stationary, float* po
 }
 #else
 /* ADDRESS: GOLDTL 0x00402c00 */
-/* ADDRESS: GOLDDE 0x00402490 */
+/* ADDRESS: GOLDDETL 0x00402490 */
 int ch_CountCharactersNear(int universe_index, int include_stationary, float* position, float tolerance)
 {
 	int count;

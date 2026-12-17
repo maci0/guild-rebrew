@@ -264,7 +264,7 @@ done2:
  * !(f < w) to emit the reference's test ah,5 / jnp. */
 /* ADDRESS: GOLDTL 0x004ffd90 */
 /* ADDRESS: GOLD 0x004fd5c0 */
-/* ADDRESS: GOLDDE 0x004eb7a0 */
+/* ADDRESS: GOLDDETL 0x004eb7a0 */
 unsigned short sim_FindAndMatchParents(unsigned int param)
 {
 	int weights[6];
@@ -373,7 +373,7 @@ int sim_IsUnderage(int slot)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004fd7e0 */
 /* ADDRESS: GOLDTL 0x004fffb0 */
-/* ADDRESS: GOLDDE 0x004eb9c0 */
+/* ADDRESS: GOLDDETL 0x004eb9c0 */
 int gm_CheckEntityAgeLimit(int index)
 {
 	unsigned short w;
@@ -389,7 +389,7 @@ int gm_CheckEntityAgeLimit(int index)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ffff0 */
-/* ADDRESS: GOLDDE 0x004eba00 */
+/* ADDRESS: GOLDDETL 0x004eba00 */
 char* gm_FindAvailableResidence(int unused, int nearEntity)
 {
 	char* candidate_building;
@@ -473,7 +473,7 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 /* Updates entity priority/scheduling. Called during simulation
  * tick to adjust entity processing order based on game state. */
 
-/* ADDRESS: GOLDDE 0x004ebbf0 */
+/* ADDRESS: GOLDDETL 0x004ebbf0 */
 /* ADDRESS: SERVERDE 0x10013e80 */
 void sim_PriorityUpdate(char* ctx, char* entity)
 {
@@ -546,7 +546,7 @@ found:
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500240 */
 /* ADDRESS: GOLD 0x004fda70 */
-/* ADDRESS: GOLDDE 0x004ebc50 */
+/* ADDRESS: GOLDDETL 0x004ebc50 */
 Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 {
 	int slot_index;
@@ -599,7 +599,7 @@ found:
  * Dispatches entity iteration across buildings, citizens, or
  * other entity categories based on the type selector. */
 
-/* ADDRESS: GOLDDE 0x004ebdf0 */
+/* ADDRESS: GOLDDETL 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
 unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 {
@@ -684,7 +684,7 @@ char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500480 */
 /* ADDRESS: GOLD 0x004fdcb0 */
-/* ADDRESS: GOLDDE 0x004ebe90 */
+/* ADDRESS: GOLDDETL 0x004ebe90 */
 char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 {
 	char* found_ent;
@@ -779,7 +779,7 @@ error:
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500580 */
-/* ADDRESS: GOLDDE 0x004ebf90 */
+/* ADDRESS: GOLDDETL 0x004ebf90 */
 char* sim_CreateCitizenClient(
 	unsigned char flags,
 	int citizen_type,
@@ -971,7 +971,7 @@ void sim_LoadBmpShape(char* path)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500900 */
 /* ADDRESS: GOLD 0x004fde90 */
-/* ADDRESS: GOLDDE 0x004ec070 */
+/* ADDRESS: GOLDDETL 0x004ec070 */
 void init_LoadCharacterNames(void)
 {
 	char path[260];
@@ -1006,7 +1006,7 @@ void init_LoadCharacterNames(void)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a20 */
-/* ADDRESS: GOLDDE 0x004ec190 */
+/* ADDRESS: GOLDDETL 0x004ec190 */
 void gm_FreeHeadIconTable(void)
 {
 	if (*(int*) &gm_HeadIconEntries != 0) {
@@ -1031,14 +1031,14 @@ void gm_FreeHeadIconTable(void)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a40 */
-/* ADDRESS: GOLDDE 0x004ec1b0 */
+/* ADDRESS: GOLDDETL 0x004ec1b0 */
 void gm_CollectPopulationStats(void)
 {
 	char* entity_record;
 	int slot_index;
 	int idx;
 	float* max_health_cursor;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	const int entityTableEnd = 0x802140;
 #else
 	const int entityTableEnd = 0x85a0a0;
@@ -1165,7 +1165,7 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 #pragma optimize("a", on)
 /* ADDRESS: GOLD 0x004fe140 */
 /* ADDRESS: GOLDTL 0x00500bb0 */
-/* ADDRESS: GOLDDE 0x004ec320 */
+/* ADDRESS: GOLDDETL 0x004ec320 */
 void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_to_add)
 {
 	unsigned short* hour_field = &clock->hour;
@@ -1198,7 +1198,7 @@ void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_t
 
 /* ADDRESS: GOLDTL 0x00500c50 */
 /* ADDRESS: GOLD 0x004fe1e0 */
-/* ADDRESS: GOLDDE 0x004ec3c0 */
+/* ADDRESS: GOLDDETL 0x004ec3c0 */
 /* ADDRESS: SERVERDE 0x100140c0 */
 void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
 {

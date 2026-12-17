@@ -65,7 +65,7 @@ char* strupr(char*);
 #if defined(REBREW_GOLD)
 #define ADDR_6A24EC 0x62379c
 #define ADDR_6A2519 0x6237c9
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x510c00: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x510c00: addresses read from its body (D18) */
 #define ADDR_6A24EC 0x64ca24
 #define ADDR_6A2519 0x64ca51
 #else
@@ -73,7 +73,7 @@ char* strupr(char*);
 #define ADDR_6A2519 0x6a2519
 #endif
 /* ADDRESS: GOLDTL 0x005279f0 */
-/* ADDRESS: GOLDDE 0x00510c00 */
+/* ADDRESS: GOLDDETL 0x00510c00 */
 void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 {
 	int v9;

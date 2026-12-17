@@ -21,7 +21,7 @@ extern short gm_GameTimeTailWord;
 /* SIZE 0xe */
 
 /* ADDRESS: GOLDTL 0x004b1740 */
-/* ADDRESS: GOLDDE 0x0049fa60 */
+/* ADDRESS: GOLDDETL 0x0049fa60 */
 int he_ScheduleSellObjektForPersons(void)
 {
 	char msg[0xf8];
@@ -30,7 +30,7 @@ int he_ScheduleSellObjektForPersons(void)
 	int i;
 	int id;
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	*(int*) &stamp = *(int*) &gm_GameTime;
 	*((int*) &stamp + 1) = gm_GameTimeHour;
 	*((int*) &stamp + 2) = gm_GameTimeSliceDword;

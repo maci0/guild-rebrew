@@ -4,7 +4,7 @@
 int gm_DispatchEntityMessage(void*);
 int he_FreeAction(int);
 
-/* ADDRESS: GOLDDE 0x00533cb0 */
+/* ADDRESS: GOLDDETL 0x00533cb0 */
 void he_RunAction0x42EntityMsg(char* action)
 {
 	if (((HE_ACTION_RECORD*) action)->action_state != -2) {

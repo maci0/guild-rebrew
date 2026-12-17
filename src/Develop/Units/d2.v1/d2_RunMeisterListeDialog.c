@@ -46,7 +46,7 @@ int gm_AmountToUnits(int, unsigned char);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005aa800 */
+/* ADDRESS: GOLDDETL 0x005aa800 */
 int d2_RunMeisterListeDialog(void)
 {
 	int n;

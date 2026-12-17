@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c61f0 */
 /* ADDRESS: GOLDTL 0x004c6d70 */
-/* ADDRESS: GOLDDE 0x004b4570 */
+/* ADDRESS: GOLDDETL 0x004b4570 */
 void cm_RequestSetCutsceneMaster(char* event, ENTITY_SLOT* entity)
 {
 	char buf[0x9c];

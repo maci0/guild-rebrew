@@ -10,7 +10,7 @@ int ch_QueuePlayAnimation(char* e, char* name, int param);
 char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* ch_CreateAction(char*, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0052f8a0 */
+/* ADDRESS: GOLDDETL 0x0052f8a0 */
 void he_CharacterBehavior(char* u, int where)
 {
 	int* p;

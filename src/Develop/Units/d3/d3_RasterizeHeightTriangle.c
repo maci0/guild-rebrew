@@ -13,7 +13,7 @@ extern int d3_RasterHeightGrid;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00456080 */
-/* ADDRESS: GOLDDE 0x0044b840 */
+/* ADDRESS: GOLDDETL 0x0044b840 */
 void d3_RasterizeHeightTriangle(
 	float* v,
 	unsigned char* colors,

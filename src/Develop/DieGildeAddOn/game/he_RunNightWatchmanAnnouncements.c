@@ -20,7 +20,7 @@ extern char gm_InWorldHud;
 /* Night-watchman action 0x73 START: due and start are now, picks a random id offset and
  * the announce hour from the table. */
 /* ADDRESS: GOLDTL 0x0056e8e0 */
-/* ADDRESS: GOLDDE 0x005548e0 */
+/* ADDRESS: GOLDDETL 0x005548e0 */
 void he_StartNightWatchmanAnnouncements(char* a0)
 {
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
@@ -35,7 +35,7 @@ void he_StartNightWatchmanAnnouncements(char* a0)
  * when the game time enters the action's window. */
 /* ADDRESS: GOLD 0x00566610 */
 /* ADDRESS: GOLDTL 0x0056e980 */
-/* ADDRESS: GOLDDE 0x00554980 */
+/* ADDRESS: GOLDDETL 0x00554980 */
 void he_RunNightWatchmanAnnouncements(char* action)
 {
 	int idx;

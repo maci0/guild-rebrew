@@ -26,7 +26,7 @@ extern char str_RegisterStatusText_Object_not_found_s[];
 
 char* d3_FindSceneObjectByName(char* name, int mode);
 
-/* ADDRESS: GOLDDE 0x0051c1c0 */
+/* ADDRESS: GOLDDETL 0x0051c1c0 */
 char* RegisterStatusText(char* name, char* path, int arg)
 {
 	char buf[256];

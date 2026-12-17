@@ -3,7 +3,7 @@
 extern int d3_DefaultMipLevels;
 
 /* ADDRESS: GOLDTL 0x0045bda0 */
-/* ADDRESS: GOLDDE 0x00450e60 */
+/* ADDRESS: GOLDDETL 0x00450e60 */
 void d3_CreateTextureSurface(char* texture, int format, int usage)
 {
 	unsigned char additional_mip_levels;

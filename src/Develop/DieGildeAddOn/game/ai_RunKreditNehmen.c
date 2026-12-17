@@ -24,7 +24,7 @@ void cm_SendCopyEntityData(char* msg);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 
-/* ADDRESS: GOLDDE 0x0048d7e0 */
+/* ADDRESS: GOLDDETL 0x0048d7e0 */
 int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 {
 	BUILDING_RECORD* p1;

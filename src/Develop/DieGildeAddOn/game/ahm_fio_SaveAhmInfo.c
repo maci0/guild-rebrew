@@ -7,7 +7,7 @@
 /* clang-format on */
 unsigned int vfs_fwrite(void* p, int size, int n, int file);
 
-/* ADDRESS: GOLDDE 0x004db0e0 */
+/* ADDRESS: GOLDDETL 0x004db0e0 */
 int ahm_fio_SaveAhmInfo(int file, BUILDING_RECORD* obj)
 {
 	char buf[0x3c];

@@ -12,7 +12,7 @@ void d2_AddDirtyRect(int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x004da1b0 */
-/* ADDRESS: GOLDDE 0x004c6ea0 */
+/* ADDRESS: GOLDDETL 0x004c6ea0 */
 void d2_DrawElapsedTimer(void)
 {
 	char buf[0x80];

@@ -37,14 +37,14 @@ extern char s_67d59c[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* GOLDDE native has no bound test before either memmove (0x462bf7). */
-#if defined(REBREW_GOLDDE)
+/* GOLDDETL native has no bound test before either memmove (0x462bf7). */
+#if defined(REBREW_GOLDDETL)
 #define MOVE_BOUND_CHECK 1
 #else
 #define MOVE_BOUND_CHECK (i < d2_ELEMENT_CAPACITY - 1)
 #endif
 /* ADDRESS: GOLDTL 0x0046f650 */
-/* ADDRESS: GOLDDE 0x00462bb0 */
+/* ADDRESS: GOLDDETL 0x00462bb0 */
 void d2_InsertControlAfterWindow(int slot, char* parent)
 {
 	int i;

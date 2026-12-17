@@ -15,7 +15,7 @@ int io_AppendText(char*, ...);
 int gm_CompareGameTime(void* first_time, void* second_time);
 
 /* ADDRESS: GOLDTL 0x0057b1f0 */
-/* ADDRESS: GOLDDE 0x00561050 */
+/* ADDRESS: GOLDDETL 0x00561050 */
 void he_RunMeisterpruefung(char* a)
 {
 	int state;

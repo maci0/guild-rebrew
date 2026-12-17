@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00564c70 */
+/* ADDRESS: GOLDDETL 0x00564c70 */
 int d2_AllowTutCh2Cat0fOr02Msg19(int* msg)
 {
 	unsigned char* e;

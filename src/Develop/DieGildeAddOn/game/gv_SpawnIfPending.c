@@ -1,6 +1,6 @@
 void gv_SpawnEntities(void*);
 
-/* ADDRESS: GOLDDE 0x004428e0 */
+/* ADDRESS: GOLDDETL 0x004428e0 */
 void gv_SpawnIfPending(char* p)
 {
 	if (p == 0) {

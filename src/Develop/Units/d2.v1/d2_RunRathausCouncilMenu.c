@@ -28,7 +28,7 @@ extern char s_6aaedc[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x0058e760 */
+/* ADDRESS: GOLDDETL 0x0058e760 */
 void d2_RunRathausCouncilMenu(int building)
 {
 	int a;

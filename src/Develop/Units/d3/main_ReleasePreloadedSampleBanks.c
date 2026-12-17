@@ -16,7 +16,7 @@ void main_ReleasePreloadedSampleBanks(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x0053f8f0 */
-/* ADDRESS: GOLDDE 0x00526400 */
+/* ADDRESS: GOLDDETL 0x00526400 */
 void main_ReleasePreloadedSampleBanks(void)
 {
 	int* entry;

@@ -30,7 +30,7 @@ int amt_GetRoleTemplate(int, Rec18*);
 int gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
 
 /* ADDRESS: GOLDTL 0x004ab1a0 */
-/* ADDRESS: GOLDDE 0x004994e0 */
+/* ADDRESS: GOLDDETL 0x004994e0 */
 int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMessage, AM_METHOD_RESULT* secondMessage)
 {
 	Rec18 rec;

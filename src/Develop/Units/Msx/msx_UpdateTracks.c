@@ -11,7 +11,7 @@ int msx_SetStreamVolume(int h, int v);
 #define msx_SetStreamVolume msx_SetStreamVolumeChecked
 #endif
 
-/* ADDRESS: GOLDDE 0x0041d170 */
+/* ADDRESS: GOLDDETL 0x0041d170 */
 /* ADDRESS: GOLD 0x00423e80 */
 /* ADDRESS: GOLDTL 0x00420210 */
 void msx_UpdateTracks(void)

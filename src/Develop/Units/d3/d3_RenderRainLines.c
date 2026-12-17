@@ -79,7 +79,7 @@ void d3_BeginScenePass(int, int, int);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 void d3_EndScenePass(void);
 
-/* ADDRESS: GOLDDE 0x00414170 */
+/* ADDRESS: GOLDDETL 0x00414170 */
 void d3_RenderRainLines(Lines* l)
 {
 	int span;

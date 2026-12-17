@@ -13,7 +13,7 @@ int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0053e340 */
+/* ADDRESS: GOLDDETL 0x0053e340 */
 void he_RunTimedEffectAction(char* action)
 {
 	char* target;

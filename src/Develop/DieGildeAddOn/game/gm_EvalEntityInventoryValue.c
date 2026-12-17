@@ -14,7 +14,7 @@ int gm_GetMsgField(char* pkt, char* q);
 float eval_ObjektPreis2Credits(int id, int pct);
 char* gm_NextEntityQueryMatch(void);
 
-/* ADDRESS: GOLDDE 0x004f7370 */
+/* ADDRESS: GOLDDETL 0x004f7370 */
 int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 {
 	BUILDING_PROTOTYPE* rec;

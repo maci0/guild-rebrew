@@ -11,7 +11,7 @@ void cm_AppendPacketFieldDelta(int a, int b, int c, int* flags);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00495890 */
-/* ADDRESS: GOLDDE 0x00484350 */
+/* ADDRESS: GOLDDETL 0x00484350 */
 void ai_RollNpcActionFlags(void)
 {
 	int flags;

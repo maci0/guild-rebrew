@@ -7,7 +7,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00536890 */
+/* ADDRESS: GOLDDETL 0x00536890 */
 void he_HandleAction0x4b(char* u)
 {
 	if (((HE_ACTION_RECORD*) u)->pending_command_id != -1 &&

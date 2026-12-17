@@ -18,7 +18,7 @@ typedef long(__stdcall* LockFn)(void*, int, void*);
 typedef long(__stdcall* UnlockFn)(void*);
 
 /* ADDRESS: GOLDTL 0x0044aec0 */
-/* ADDRESS: GOLDDE 0x004414a0 */
+/* ADDRESS: GOLDDETL 0x004414a0 */
 int d3_BuildStockObjectMesh(D3_MESH* o)
 {
 	int** mesh;

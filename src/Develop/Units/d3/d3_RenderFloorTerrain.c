@@ -58,7 +58,7 @@ float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
 float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
-/* ADDRESS: GOLDDE 0x00439dc0 */
+/* ADDRESS: GOLDDETL 0x00439dc0 */
 /* ADDRESS: GOLDTL 0x00441400 */
 void d3_RenderFloorTerrain(Terrain* terrain)
 {

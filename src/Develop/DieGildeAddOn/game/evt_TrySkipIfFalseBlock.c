@@ -4,7 +4,7 @@
 void evt_ReadToken(char* pos, void* t);
 void evt_SeekSemicolon(void);
 
-/* ADDRESS: GOLDDE 0x00422000 */
+/* ADDRESS: GOLDDETL 0x00422000 */
 int evt_TrySkipIfFalseBlock(void)
 {
 	int buf[0x19];

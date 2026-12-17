@@ -24,7 +24,7 @@ int ai_SetupSecretRoomMode3(char* e, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0048da10 */
 /* ADDRESS: GOLD 0x0048e460 */
-/* ADDRESS: GOLDDE 0x0047c8e0 */
+/* ADDRESS: GOLDDETL 0x0047c8e0 */
 int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;

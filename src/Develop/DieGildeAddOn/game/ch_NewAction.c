@@ -7,7 +7,7 @@
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040afa0 */
+/* ADDRESS: GOLDDETL 0x0040afa0 */
 CH_ACTION* ch_NewAction(char* e)
 {
 	CH_ACTION* t;

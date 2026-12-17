@@ -56,7 +56,7 @@ void d3_ReleaseAnim(char* a, char force)
 }
 #else
 /* ADDRESS: GOLDTL 0x00434760 */
-/* ADDRESS: GOLDDE 0x0042dd20 */
+/* ADDRESS: GOLDDETL 0x0042dd20 */
 void d3_ReleaseAnim(char* a, char force)
 {
 	char* e;

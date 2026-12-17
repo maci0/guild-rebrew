@@ -11,7 +11,7 @@ extern float d3_BasisUpY;
 
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLD 0x005dd250 */
-/* ADDRESS: GOLDDE 0x005caff0 */
+/* ADDRESS: GOLDDETL 0x005caff0 */
 int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i)
 {
 	float *origin, *target, *bounds, *angle, *bearing, *speed, *velocity, *direction, *normal;

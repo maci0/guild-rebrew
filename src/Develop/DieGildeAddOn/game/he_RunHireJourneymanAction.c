@@ -12,7 +12,7 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x005365f0 */
+/* ADDRESS: GOLDDETL 0x005365f0 */
 void he_RunHireJourneymanAction(char* action)
 {
 	int target_id;

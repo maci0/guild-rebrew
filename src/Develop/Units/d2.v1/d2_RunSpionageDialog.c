@@ -41,7 +41,7 @@ void cm_SendTraceEnd(char*);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x005bf580 */
-/* ADDRESS: GOLDDE 0x005a19c0 */
+/* ADDRESS: GOLDDETL 0x005a19c0 */
 int d2_RunSpionageDialog(char* rec)
 {
 	char* p;

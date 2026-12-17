@@ -30,7 +30,7 @@ struct s_1015f4c {
 extern s_1015f4c d2_WindowMetricsView[];
 
 /* ADDRESS: GOLDTL 0x005340f0 */
-/* ADDRESS: GOLDDE 0x0051c9e0 */
+/* ADDRESS: GOLDDETL 0x0051c9e0 */
 void d2_InitWindowBounds(int i)
 {
 	struct D2_RES_BOUNDS* p;

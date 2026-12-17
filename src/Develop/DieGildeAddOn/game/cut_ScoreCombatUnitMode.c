@@ -6,7 +6,7 @@ char* gm_FindEntityActiveItem(void* obj);
 float gm_CalcCombatStrength(void* obj);
 
 /* ADDRESS: GOLDTL 0x004d3e90 */
-/* ADDRESS: GOLDDE 0x004c1180 */
+/* ADDRESS: GOLDDETL 0x004c1180 */
 float cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 {
 	float r;

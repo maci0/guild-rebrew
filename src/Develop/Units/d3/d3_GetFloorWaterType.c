@@ -27,7 +27,7 @@ int d3_GetFloorWaterType(int* floor, int x, int y)
 }
 #else
 /* ADDRESS: GOLDTL 0x00441f10 */
-/* ADDRESS: GOLDDE 0x0043a890 */
+/* ADDRESS: GOLDDETL 0x0043a890 */
 int d3_GetFloorWaterType(int* floor, int x, int y)
 {
 	D3_WATER_TYPE_RUN* water_run;

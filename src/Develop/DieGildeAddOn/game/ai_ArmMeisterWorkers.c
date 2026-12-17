@@ -19,7 +19,7 @@ extern int g_100e724;
 extern int g_100e764;
 extern char* lpObjektePROT;
 /* ADDRESS: GOLDTL 0x00489010 */
-/* ADDRESS: GOLDDE 0x00477ee0 */
+/* ADDRESS: GOLDDETL 0x00477ee0 */
 void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 {
 	char buf[0x400];

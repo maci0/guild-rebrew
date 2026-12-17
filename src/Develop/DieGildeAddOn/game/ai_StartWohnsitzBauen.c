@@ -27,7 +27,7 @@ int ai_PrepareBuildSite(int, short*, int, Cmd*, Cmd*, int);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
 /* ADDRESS: GOLDTL 0x00497ec0 */
-/* ADDRESS: GOLDDE 0x00486940 */
+/* ADDRESS: GOLDDETL 0x00486940 */
 int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 {
 	char _pad_7[4];

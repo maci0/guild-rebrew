@@ -6,7 +6,7 @@ int sprintf(char*, char*, ...);
 extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040c060 */
+/* ADDRESS: GOLDDETL 0x0040c060 */
 int GetCharacterHandle(int* character_name)
 {
 	char error_message[0x80];

@@ -3,7 +3,7 @@
 int cut_RunTurnRound(int a, int b);
 
 /* ADDRESS: GOLDTL 0x004e1920 */
-/* ADDRESS: GOLDDE 0x004ce340 */
+/* ADDRESS: GOLDDETL 0x004ce340 */
 void cut_RunTobyCutscene(int cutscene)
 {
 	cut_StartSceneCutscene("cutscene_toby.ed3");

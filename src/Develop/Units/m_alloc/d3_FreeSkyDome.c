@@ -3,7 +3,7 @@ void d3_RemoveSkyLayer(void*, void*);
 void d3_ReleaseSkyDomeBuffers(void*);
 
 /* ADDRESS: GOLDTL 0x00459b40 */
-/* ADDRESS: GOLDDE 0x0044f300 */
+/* ADDRESS: GOLDDETL 0x0044f300 */
 void d3_FreeSkyDome(char* p)
 {
 	if (p == 0) {

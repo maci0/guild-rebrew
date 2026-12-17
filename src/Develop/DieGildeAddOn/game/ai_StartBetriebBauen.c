@@ -19,7 +19,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x00498670 */
-/* ADDRESS: GOLDDE 0x004870e0 */
+/* ADDRESS: GOLDDETL 0x004870e0 */
 int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
 {
 	Cmd o1;

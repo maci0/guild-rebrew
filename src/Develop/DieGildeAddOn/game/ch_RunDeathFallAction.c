@@ -10,7 +10,7 @@ int d3_CreateSceneModelObject(int, char*, float*, char*);
 int d3_ApplyObjectAnimation(int, char*, int);
 
 /* ADDRESS: GOLDTL 0x004d4700 */
-/* ADDRESS: GOLDDE 0x004c1650 */
+/* ADDRESS: GOLDDETL 0x004c1650 */
 int ch_RunDeathFallAction(char* e)
 {
 	float rot[3];

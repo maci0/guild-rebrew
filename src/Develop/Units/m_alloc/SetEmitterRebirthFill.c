@@ -9,7 +9,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x00410600 */
-/* ADDRESS: GOLDDE 0x0040f400 */
+/* ADDRESS: GOLDDETL 0x0040f400 */
 int SetEmitterRebirthFill(EMITTER_REBIRTH_FILL** emitter, char* value)
 {
 	EMITTER_REBIRTH_FILL* p;

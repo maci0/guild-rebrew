@@ -2,7 +2,7 @@ extern char str_uxuxuxu[];
 
 int sscanf(char*, char*, ...);
 
-/* ADDRESS: GOLDDE 0x004191b0 */
+/* ADDRESS: GOLDDETL 0x004191b0 */
 char d3_ParseDisplayMode(char* str, int* mode)
 {
 	char ok;

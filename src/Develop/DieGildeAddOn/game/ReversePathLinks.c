@@ -13,7 +13,7 @@ typedef struct {
 /* SIZE 0x28 */
 
 /* ADDRESS: GOLDTL 0x00421f10 */
-/* ADDRESS: GOLDDE 0x0041ede0 */
+/* ADDRESS: GOLDDETL 0x0041ede0 */
 void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short start_node_index)
 {
 	int last_node_index;

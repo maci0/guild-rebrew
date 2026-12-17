@@ -1,6 +1,6 @@
 void* gm_QueryEntities(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004fb140 */
+/* ADDRESS: GOLDDETL 0x004fb140 */
 int gm_GetBuildingSlotCapacity(char* p)
 {
 	int r;

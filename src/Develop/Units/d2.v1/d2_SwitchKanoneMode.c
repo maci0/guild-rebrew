@@ -14,7 +14,7 @@ char d3_SetObjectVisible(char*, char);
 #define ADDR_774654 0x6f22a0
 #define ADDR_665F40 0x5eec98
 #define ADDR_662D40 0x5ebb74
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56e3d0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56e3d0: addresses read from its body (D18) */
 #define ADDR_6B7FAC 0x6612cc
 #define ADDR_665F3C 0x618e14
 #define ADDR_774654 0x71d770
@@ -41,7 +41,7 @@ char d3_SetObjectVisible(char*, char);
 #define ADDR_665F30 0x665f30
 #endif
 /* ADDRESS: GOLDTL 0x00588710 */
-/* ADDRESS: GOLDDE 0x0056e3d0 */
+/* ADDRESS: GOLDDETL 0x0056e3d0 */
 void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedIndex, int loopMask)
 {
 	unsigned int start = *(unsigned int*) ADDR_6B7FAC;

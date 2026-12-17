@@ -50,7 +50,7 @@ void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLD 0x005558e0 */
 /* ADDRESS: GOLDTL 0x0055dab0 */
-/* ADDRESS: GOLDDE 0x00543cc0 */
+/* ADDRESS: GOLDDETL 0x00543cc0 */
 void he_StepTransportCarrier(char* e)
 {
 	BUILDING_RECORD* s44;

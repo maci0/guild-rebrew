@@ -13,7 +13,7 @@ int atoi(char* s);
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
 /* ADDRESS: GOLDTL 0x004284d0 */
-/* ADDRESS: GOLDDE 0x00422f30 */
+/* ADDRESS: GOLDDETL 0x00422f30 */
 void evt_RunScriptLine(char* o, char* line)
 {
 	char delim[2];

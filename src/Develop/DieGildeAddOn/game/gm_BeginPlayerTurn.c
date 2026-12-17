@@ -196,7 +196,7 @@ extern char str_renovieren[11];
 #define TURN_ACCEPT_ACTION 2
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x526b30: addresses read from its body (D18) */
 #define ADDR_10161B4 0xfbb614
 #else
 #define ADDR_10161B4 0x10161b4
@@ -204,7 +204,7 @@ extern char str_renovieren[11];
 #endif
 /* ADDRESS: GOLD 0x00538740 */
 /* ADDRESS: GOLDTL 0x00540020 */
-/* ADDRESS: GOLDDE 0x00526b30 */
+/* ADDRESS: GOLDDETL 0x00526b30 */
 void gm_BeginPlayerTurn(void)
 {
 	int i;

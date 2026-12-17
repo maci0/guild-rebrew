@@ -25,7 +25,7 @@ Figure* ch_AllocateCharacterSlot(int);
 
 /* ADDRESS: GOLD 0x0051e780 */
 /* ADDRESS: GOLDTL 0x00523710 */
-/* ADDRESS: GOLDDE 0x0050c9e0 */
+/* ADDRESS: GOLDDETL 0x0050c9e0 */
 Figure* ls_ReadCharacterRecord(void* stream)
 {
 	int slot_index_or_linked_entity_id;

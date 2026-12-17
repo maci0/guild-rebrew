@@ -12,7 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004d1940 */
+/* ADDRESS: GOLDDETL 0x004d1940 */
 int cut_AreAllPlayersDone(unsigned char* cutscene)
 {
 	int i;

@@ -9,7 +9,7 @@ void d3_InvalidateSubTreeFlags(char*, int);
 #define D3_ANIMATION_SLOT_OFFSET 0x484
 #endif
 
-/* ADDRESS: GOLDDE 0x00411820 */
+/* ADDRESS: GOLDDETL 0x00411820 */
 /* ADDRESS: GOLD 0x00411b00 */
 int d3_ClearSlotAnimation(char* sceneObject, int animationName)
 {

@@ -76,13 +76,13 @@ extern char str_KOMMENTARE[11];
 extern char str_Locations_Domizil_kabinett_spy[31];
 void d2_ShowCabinetSpyDialog(char*, char*);
 #define CABINET_CALLBACK ((int) d2_ShowCabinetSpyDialog)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56f5f0: addresses read from its body (D18) */
 #define CABINET_TEXT_TABLE 0x145a300
 #else
 #define CABINET_TEXT_TABLE 0x14b53a0
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
-/* ADDRESS: GOLDDE 0x0056f5f0 */
+/* ADDRESS: GOLDDETL 0x0056f5f0 */
 void d2_ShowCabinetSpyDialog(char* building)
 {
 	struct CABINET_SPY_DIALOG_CONTROLS act;

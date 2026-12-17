@@ -5,7 +5,7 @@ extern void d3_WrapEulerAnglesPi(int* a, int* b, int* c, int* d);
 extern void d3_ComputeSplineTangents(int* a, int* b, int* c);
 
 /* ADDRESS: GOLDTL 0x004337c0 */
-/* ADDRESS: GOLDDE 0x0042cd80 */
+/* ADDRESS: GOLDDETL 0x0042cd80 */
 void d3_BuildAnimSplineTangents(int* state)
 {
 	int i;

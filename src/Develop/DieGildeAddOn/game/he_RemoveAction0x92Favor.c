@@ -24,7 +24,7 @@ unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 void gv_SendSetGraveOwner(int, unsigned char*, int, int);
 char* gm_LookupEntityRecordById(int);
 
-/* ADDRESS: GOLDDE 0x00560fc0 */
+/* ADDRESS: GOLDDETL 0x00560fc0 */
 void he_RemoveAction0x92Favor(char* u)
 {
 	unsigned char* e;

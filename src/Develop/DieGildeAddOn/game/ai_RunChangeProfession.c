@@ -5,7 +5,7 @@ void gm_ModifyHealth(int, int);
 
 /* ADDRESS: GOLD 0x0049f7f0 */
 /* ADDRESS: GOLDTL 0x0049f230 */
-/* ADDRESS: GOLDDE 0x0048dc60 */
+/* ADDRESS: GOLDDETL 0x0048dc60 */
 int ai_RunChangeProfession(char* a, char* b, int c)
 {
 	if (((int (*)(char*, char*, int)) amt_ExecGebaeudeBauen)(a, b, c) != 0) {

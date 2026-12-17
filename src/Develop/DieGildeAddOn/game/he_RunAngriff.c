@@ -32,7 +32,7 @@ int cut_GetBuildingCombatType(char* e);
 void* memset(void*, int, unsigned int);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
-/* ADDRESS: GOLDDE 0x00551fd0 */
+/* ADDRESS: GOLDDETL 0x00551fd0 */
 /* ADDRESS: GOLD 0x00563c60 */
 void he_RunAngriff(char* ent)
 {
@@ -42,7 +42,7 @@ void he_RunAngriff(char* ent)
 #define ANGRIFF_VA_7F4CA2 0x770b82
 #define ANGRIFF_VA_7F4E0C 0x770cec
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define ANGRIFF_VA_6A6AAC 0x650d1c
 #define ANGRIFF_VA_7F4CA0 0x79cd40
 #define ANGRIFF_VA_7F4CA2 0x79cd42

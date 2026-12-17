@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x004f17f0 */
-/* ADDRESS: GOLDDE 0x004dd8e0 */
+/* ADDRESS: GOLDDETL 0x004dd8e0 */
 int gv_MatchEntityGraveyardSlot(char* entity_record, char* grave_slot)
 {
 	unsigned short entity_slot_index;

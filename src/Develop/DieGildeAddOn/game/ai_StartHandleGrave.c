@@ -13,7 +13,7 @@ int gm_RandomMod(int a);
 extern unsigned char* lpGebaeudeINST;
 extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
-/* ADDRESS: GOLDDE 0x0047ed40 */
+/* ADDRESS: GOLDDETL 0x0047ed40 */
 int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
 {
 	int cand[8];

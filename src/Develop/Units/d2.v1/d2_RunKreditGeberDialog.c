@@ -50,7 +50,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #endif
 
 /* ADDRESS: GOLDTL 0x005a4e00 */
-/* ADDRESS: GOLDDE 0x00589b10 */
+/* ADDRESS: GOLDDETL 0x00589b10 */
 void d2_RunKreditGeberDialog(char* building)
 {
 	int items[16][3];

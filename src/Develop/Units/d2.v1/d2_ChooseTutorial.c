@@ -36,7 +36,7 @@ typedef struct {
 } Row_5845e0;
 
 /* ADDRESS: GOLDTL 0x005845e0 */
-/* ADDRESS: GOLDDE 0x0056a350 */
+/* ADDRESS: GOLDDETL 0x0056a350 */
 int d2_ChooseTutorial(void)
 {
 	char* menu;

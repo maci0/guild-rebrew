@@ -21,7 +21,7 @@ int main_RunFrameLoop(void*, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005c5f90 */
+/* ADDRESS: GOLDDETL 0x005c5f90 */
 void d2_RunMessageFilterDialog(void)
 {
 	int h;

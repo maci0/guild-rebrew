@@ -5,7 +5,7 @@ extern int d3_OctreeSqDistCenter[];
 extern unsigned int* d3_OctreeSqDiffTable;
 
 /* ADDRESS: GOLDTL 0x0041bdc0 */
-/* ADDRESS: GOLDDE 0x00419a60 */
+/* ADDRESS: GOLDDETL 0x00419a60 */
 void d3_InitOctreeTables(void)
 {
 	int i;

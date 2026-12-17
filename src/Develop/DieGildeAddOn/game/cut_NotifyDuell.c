@@ -40,7 +40,7 @@ void gm_TryRecordCrime(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004cdd50 */
+/* ADDRESS: GOLDDETL 0x004cdd50 */
 /* ADDRESS: GOLD 0x004dfa20 */
 int cut_NotifyDuell(char* event)
 {

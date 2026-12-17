@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLD 0x004cd610 */
 /* ADDRESS: GOLDTL 0x004ce1d0 */
-/* ADDRESS: GOLDDE 0x004bb970 */
+/* ADDRESS: GOLDDETL 0x004bb970 */
 void cm_RequestClearSceneEntries(void)
 {
 	char buf[0x9c];

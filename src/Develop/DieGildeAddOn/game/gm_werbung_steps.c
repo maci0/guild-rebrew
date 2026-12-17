@@ -15,12 +15,12 @@ int gm_CheckPrivilege(int, char*, int);
 
 /* gm_GetEntityAge: float of short [0x7f4caa + (a&0xffff)*540]. */
 /* ADDRESS: GOLDTL 0x00508e80 */
-/* ADDRESS: GOLDDE 0x004f4000 */
+/* ADDRESS: GOLDDETL 0x004f4000 */
 float gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD
 	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 	return *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
 #else
 	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
@@ -29,7 +29,7 @@ float gm_GetEntityAge(int a)
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x005d2a40 */
-/* ADDRESS: GOLDDE 0x005b42a0 */
+/* ADDRESS: GOLDDETL 0x005b42a0 */
 int gm_CalcWerbungSteps(int sourceId, int targetId)
 {
 	char* p;

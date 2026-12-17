@@ -28,7 +28,7 @@ int cm_EnqueueClientPacket(pkt99*);
 
 /* ADDRESS: GOLD 0x004c52e0 */
 /* ADDRESS: GOLDTL 0x004c5da0 */
-/* ADDRESS: GOLDDE 0x004b3660 */
+/* ADDRESS: GOLDDETL 0x004b3660 */
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text)
 {
 	pkt99 pkt;

@@ -3,7 +3,7 @@ extern char he_EventDispatchHandlers[];
 
 /* ADDRESS: GOLD 0x0053d860 */
 /* ADDRESS: GOLDTL 0x00545580 */
-/* ADDRESS: GOLDDE 0x0052bc30 */
+/* ADDRESS: GOLDDETL 0x0052bc30 */
 int he_RegisterHandler(int index, int create_handler, int dispatch_handler)
 {
 	if (index < 0 || index >= 0xa7) {

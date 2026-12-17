@@ -244,7 +244,7 @@ void evt_GetLoadAndRunGfxScriptFunc(void);
 int main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLDTL 0x00538d00 */
-/* ADDRESS: GOLDDE 0x00520500 */
+/* ADDRESS: GOLDDETL 0x00520500 */
 int main_OpenEngine(void)
 {
 	char ini[0x104];
@@ -274,7 +274,7 @@ int main_OpenEngine(void)
 		((D2_WIN*) d2_Windows)[((Screen*) d2_FormPageWindows)[screen].window].slot
 	);
 	d2_PositionWindow(((Screen*) d2_FormPageWindows)[screen].window, 1);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
 	io_AppendText((char*) 0x73, g_7e25a0);

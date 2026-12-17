@@ -9,7 +9,7 @@ typedef struct {
 } D3_DEVICE_RESET_VTBL;
 /* SIZE 0x3c */
 
-/* ADDRESS: GOLDDE 0x00419490 */
+/* ADDRESS: GOLDDETL 0x00419490 */
 char d3_ResetGraphicsDevice(void)
 {
 	int hr;

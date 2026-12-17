@@ -1,7 +1,7 @@
 int d2_CheckActionBlocker(char*, int);
 void gm_ModifyHealth(int, int);
 
-/* ADDRESS: GOLDDE 0x005bff00 */
+/* ADDRESS: GOLDDETL 0x005bff00 */
 int gm_ObjSpendThreeActionPoints(char* e)
 {
 	if (e[2] == 6) {

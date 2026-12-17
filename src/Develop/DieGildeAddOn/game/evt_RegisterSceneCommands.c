@@ -172,7 +172,7 @@ void evt_RegisterSceneCommands(void)
 
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
-/* ADDRESS: GOLDDE 0x0040f670 */
+/* ADDRESS: GOLDDETL 0x0040f670 */
 void evt_RegisterSceneCommands(void)
 {
 	evt_ImportCommand("CreateObject", (void*) CreateObject, 1, 4, 7, 7, 7, 6);

@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c3850 */
 /* ADDRESS: GOLDTL 0x004c41c0 */
-/* ADDRESS: GOLDDE 0x004b1bd0 */
+/* ADDRESS: GOLDDETL 0x004b1bd0 */
 int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* command)
 {
 	CLIENT_QUEUED_PACKET* candidate_fragment;
@@ -57,7 +57,7 @@ void main_ExitToFrameHandler(int);
 #if defined(REBREW_GOLD)
 #define CM_EXEC_EXIT_HANDLER 0x53bd80
 #define CM_EXEC_DISPATCH_TABLE 0x60bd78
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b2510: addresses read from its body (D18) */
 #define CM_EXEC_EXIT_HANDLER 0x52a150
 #define CM_EXEC_DISPATCH_TABLE 0x635030
 #else
@@ -66,7 +66,7 @@ void main_ExitToFrameHandler(int);
 #endif
 /* ADDRESS: GOLD 0x004c4190 */
 /* ADDRESS: GOLDTL 0x004c4b00 */
-/* ADDRESS: GOLDDE 0x004b2510 */
+/* ADDRESS: GOLDDETL 0x004b2510 */
 int cm_ExecCommand(void)
 {
 	char* node;

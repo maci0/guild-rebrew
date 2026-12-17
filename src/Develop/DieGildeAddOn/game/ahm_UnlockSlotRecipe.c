@@ -19,7 +19,7 @@ int ahm_CheckFlag(char* p);
 int ahm_HasRecipeSlotCapacity(char* p);
 int cm_RequestAhmCommand(Msg18* m);
 
-/* ADDRESS: GOLDDE 0x004dac70 */
+/* ADDRESS: GOLDDETL 0x004dac70 */
 int ahm_UnlockSlotRecipe(char* p, int id)
 {
 	Msg18 m;

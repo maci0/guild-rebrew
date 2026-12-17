@@ -68,7 +68,7 @@ void d3_SetNodePosition(Ent*, Vec3*);
 void d3_SetObjectRotation(Ent*, Vec3*);
 
 /* ADDRESS: GOLDTL 0x00443030 */
-/* ADDRESS: GOLDDE 0x0043b480 */
+/* ADDRESS: GOLDDETL 0x0043b480 */
 char d3_InitSceneLevel(Level* lv)
 {
 	Ent* e;

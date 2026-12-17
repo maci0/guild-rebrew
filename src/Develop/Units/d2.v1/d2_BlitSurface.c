@@ -83,7 +83,7 @@ int d2_BlitSurface(
 
 /* ADDRESS: GOLD 0x00479140 */
 /* ADDRESS: GOLDTL 0x004763e0 */
-/* ADDRESS: GOLDDE 0x00468790 */
+/* ADDRESS: GOLDDETL 0x00468790 */
 int d2_BlitSurface(
 	int src_x,
 	int src_y,

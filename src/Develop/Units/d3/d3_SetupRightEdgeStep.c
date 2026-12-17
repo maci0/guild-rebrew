@@ -3,7 +3,7 @@ extern int d3_RasterVertexY[];
 extern int d3_RasterRightXStep;
 extern int d3_RasterRightX;
 
-/* ADDRESS: GOLDDE 0x0044b450 */
+/* ADDRESS: GOLDDETL 0x0044b450 */
 void d3_SetupRightEdgeStep(int topIdx, int botIdx)
 {
 	int y0;

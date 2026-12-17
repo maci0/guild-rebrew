@@ -9,7 +9,7 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004adf80 */
-/* ADDRESS: GOLDDE 0x0049c2c0 */
+/* ADDRESS: GOLDDETL 0x0049c2c0 */
 void gm_AdvanceRulerHistoricalEntry(void)
 {
 	int i;

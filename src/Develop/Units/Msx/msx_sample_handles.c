@@ -29,7 +29,7 @@ int msx_GetSampleHandleLimit(int* out_limit)
 
 /* ADDRESS: GOLD 0x0042bb40 */
 /* ADDRESS: GOLDTL 0x0042a4d0 */
-/* ADDRESS: GOLDDE 0x00424e30 */
+/* ADDRESS: GOLDDETL 0x00424e30 */
 int msx_SetSampleHandleLimit(int handle_limit)
 {
 	int result = 0;
@@ -51,7 +51,7 @@ int msx_SetSampleHandleLimit(int handle_limit)
 
 /* ADDRESS: GOLD 0x0042bb80 */
 /* ADDRESS: GOLDTL 0x0042a510 */
-/* ADDRESS: GOLDDE 0x00424e70 */
+/* ADDRESS: GOLDDETL 0x00424e70 */
 int msx_AllocateSampleHandle(int* wave_driver, int* out_handle)
 {
 	int result = 0;

@@ -1,6 +1,6 @@
 void d3_SetObjectRotation(char*, void*);
 
-/* ADDRESS: GOLDDE 0x00431eb0 */
+/* ADDRESS: GOLDDETL 0x00431eb0 */
 void d3_SetObjectEulerRotation(int object, int x, int y, int z)
 {
 	int buf[3];

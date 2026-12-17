@@ -16,7 +16,7 @@ typedef long(__stdcall* D3_MESH_UNLOCK_METHOD)(D3_MESH_INTERFACE* m);
 
 long __stdcall D3DXCreateMeshFVF(int nfaces, int nverts, int opts, int fvf, void* dev, D3_MESH_INTERFACE** out);
 
-/* ADDRESS: GOLDDE 0x0042e9d0 */
+/* ADDRESS: GOLDDETL 0x0042e9d0 */
 D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e)
 {
 	D3_MESH_INTERFACE* m;

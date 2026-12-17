@@ -8,7 +8,7 @@ void d2_SetElementFont(int, int);
 int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004bf000 */
-/* ADDRESS: GOLDDE 0x004acb80 */
+/* ADDRESS: GOLDDETL 0x004acb80 */
 int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
 {
 	int tbl[3][3] = {{0x51, 0, 0}, {0x30, 0x71, 0}, {0x11, 0x52, 0x93}};

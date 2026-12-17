@@ -4,7 +4,7 @@
 
 char* gm_QueryEntities(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00587be0 */
+/* ADDRESS: GOLDDETL 0x00587be0 */
 void d2_OpenDunkleEcke(char* building, char* context)
 {
 	char* entry;

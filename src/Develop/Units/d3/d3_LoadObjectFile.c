@@ -13,7 +13,7 @@ void d3_AttachSceneNode(char* object, char* child);
 /* Reads one object, or a list of objects, and attaches them under the parent. */
 extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x004488e0 */
-/* ADDRESS: GOLDDE 0x00440060 */
+/* ADDRESS: GOLDDETL 0x00440060 */
 int d3_LoadObjectFile(char* path, void* stream, char* parent)
 {
 	int magic;

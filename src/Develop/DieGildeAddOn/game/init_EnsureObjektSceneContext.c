@@ -19,7 +19,7 @@ int d3_FindFreeSceneContext(void);
 void init_LoadObjektScene(int object_type);
 
 /* ADDRESS: GOLDTL 0x00515540 */
-/* ADDRESS: GOLDDE 0x004fffb0 */
+/* ADDRESS: GOLDDETL 0x004fffb0 */
 int init_EnsureObjektSceneContext(char* object)
 {
 	int index;

@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-/* ADDRESS: GOLDDE 0x00556330 */
+/* ADDRESS: GOLDDETL 0x00556330 */
 void he_StartEvent0x85(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);

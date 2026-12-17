@@ -5,7 +5,7 @@
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_LookupSpecialObject(unsigned int);
 
-/* ADDRESS: GOLDDE 0x005a8540 */
+/* ADDRESS: GOLDDETL 0x005a8540 */
 int gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
 {
 	OBJECT_INSTANCE* obj;

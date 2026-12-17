@@ -19,7 +19,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004cd650 */
 /* ADDRESS: GOLDTL 0x004ce210 */
-/* ADDRESS: GOLDDE 0x004bb9b0 */
+/* ADDRESS: GOLDDETL 0x004bb9b0 */
 int lb_RequestToggleReady(int ready)
 {
 	LB_TOGGLE_READY_INFO info;

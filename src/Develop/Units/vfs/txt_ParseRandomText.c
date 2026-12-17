@@ -8,7 +8,7 @@ int strncmp(const char* a, const char* b, unsigned int n);
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00425c40 */
+/* ADDRESS: GOLDDETL 0x00425c40 */
 void txt_ParseRandomText(char* s)
 {
 	int kind;

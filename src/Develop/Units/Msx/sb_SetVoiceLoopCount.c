@@ -2,7 +2,7 @@
 
 void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
 
-/* ADDRESS: GOLDDE 0x00420680 */
+/* ADDRESS: GOLDDETL 0x00420680 */
 /* ADDRESS: GOLD 0x00427390 */
 /* ADDRESS: GOLDTL 0x004238f0 */
 void sb_SetVoiceLoopCount(int* voice, int loopCount)

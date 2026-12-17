@@ -9,7 +9,7 @@ void d2_ClearSurface(int);
 /* clang-format on */
 void d2_PositionWindow(int, int);
 
-/* ADDRESS: GOLDDE 0x005121e0 */
+/* ADDRESS: GOLDDETL 0x005121e0 */
 void d2_RestoreHudPanels(void)
 {
 	d2_ClearSurface(d2_ScreenSurface);

@@ -47,7 +47,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDTL 0x00499dc0 */
-/* ADDRESS: GOLDDE 0x00488800 */
+/* ADDRESS: GOLDDETL 0x00488800 */
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
 {
 	Slot slot;

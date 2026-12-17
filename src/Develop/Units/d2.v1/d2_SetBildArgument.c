@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00472770 */
-/* ADDRESS: GOLDDE 0x00465930 */
+/* ADDRESS: GOLDDETL 0x00465930 */
 void d2_SetBildArgument(int i, int v)
 {
 #ifdef REBREW_GOLD

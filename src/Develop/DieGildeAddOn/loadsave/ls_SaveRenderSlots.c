@@ -4,7 +4,7 @@ unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char
 extern int d2_ActiveCannonUiState[8];
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
-/* ADDRESS: GOLDDE 0x004db650 */
+/* ADDRESS: GOLDDETL 0x004db650 */
 int ls_SaveRenderSlots(int stream_handle)
 {
 	char* stream;

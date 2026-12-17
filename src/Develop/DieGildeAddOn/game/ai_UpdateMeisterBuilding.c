@@ -74,7 +74,7 @@ void ai_MeisterTrade(Bld*, int);
 #if defined(REBREW_GOLD)
 #define ENTITY_SCAN_BEGIN 0x770b82
 #define ENTITY_SCAN_END 0x7d5f82
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define ENTITY_SCAN_BEGIN 0x79cd42
 #define ENTITY_SCAN_END 0x802142
 #else
@@ -87,7 +87,7 @@ typedef struct Master47de Master47de;
 /* Starts the production of the current goods if any producer in the building
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047e270 */
-/* ADDRESS: GOLDDE 0x0046d220 */
+/* ADDRESS: GOLDDETL 0x0046d220 */
 void ai_UpdateMeisterBuilding(Master47de* master)
 {
 	Bld* bld;

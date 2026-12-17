@@ -4,7 +4,7 @@ void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
  * runs. Other lines use the Bresenham error accumulator. */
 /* ADDRESS: GOLD 0x004764e0 */
 /* ADDRESS: GOLDTL 0x00472c30 */
-/* ADDRESS: GOLDDE 0x00465df0 */
+/* ADDRESS: GOLDDETL 0x00465df0 */
 void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b)
 {
 	int n;

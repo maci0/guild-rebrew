@@ -17,7 +17,7 @@ int d2_BuildQuadVertices(int x, int y, int w, int h, Vtx47ba20* v);
 void d2_SetQuadVertexColor(Vtx47ba20* v, unsigned char r, unsigned char g, unsigned char b);
 
 /* ADDRESS: GOLDTL 0x0047ba20 */
-/* ADDRESS: GOLDDE 0x0046aa10 */
+/* ADDRESS: GOLDDETL 0x0046aa10 */
 int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 {
 	char* rec;

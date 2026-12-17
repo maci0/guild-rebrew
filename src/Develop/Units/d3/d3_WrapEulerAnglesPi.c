@@ -2,7 +2,7 @@
 #include <math.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00447300 */
+/* ADDRESS: GOLDDETL 0x00447300 */
 void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
 {
 	int k;

@@ -12,7 +12,7 @@ extern int he_HandlungFilterTarget;
 void ReportClientMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x005462a0 */
-/* ADDRESS: GOLDDE 0x0052c920 */
+/* ADDRESS: GOLDDETL 0x0052c920 */
 HE_ACTION* he_fn_Handlung(void)
 {
 	unsigned char _mk_86 = 0xff;

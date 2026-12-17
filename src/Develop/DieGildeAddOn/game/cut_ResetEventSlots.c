@@ -7,7 +7,7 @@
 /* Inferred name and source home; byte views preserve the native strided accesses. */
 /* ADDRESS: GOLD 0x004e36a0 */
 /* ADDRESS: GOLDTL 0x004e4f10 */
-/* ADDRESS: GOLDDE 0x004d1890 */
+/* ADDRESS: GOLDDETL 0x004d1890 */
 void cut_ResetEventSlots(int* event)
 {
 	int* slot;

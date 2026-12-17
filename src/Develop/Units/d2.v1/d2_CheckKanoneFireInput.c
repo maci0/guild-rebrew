@@ -5,7 +5,7 @@
 /* clang-format on */
 extern char d2_KanoneFireKeyPending;
 
-/* ADDRESS: GOLDDE 0x0056dc50 */
+/* ADDRESS: GOLDDETL 0x0056dc50 */
 int d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
 	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {

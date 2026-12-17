@@ -14,7 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00545400 */
+/* ADDRESS: GOLDDETL 0x00545400 */
 void he_StartReparatur(char* action)
 {
 	OBJECT_INSTANCE* subentity;

@@ -11,7 +11,7 @@ int RegisterStatusText(char*, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_RunProductionTradeDialog(int);
 
-/* ADDRESS: GOLDDE 0x00581a00 */
+/* ADDRESS: GOLDDETL 0x00581a00 */
 void d2_RunMineInteriorHud(int a)
 {
 	int x;

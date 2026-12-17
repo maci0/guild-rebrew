@@ -9,7 +9,7 @@ unsigned char* FindSlotEntryFiltered(int a, char* e, unsigned char* prev, void* 
 int gm_IsSlotEntryValid(void);
 #endif
 
-/* ADDRESS: GOLDDE 0x004e0470 */
+/* ADDRESS: GOLDDETL 0x004e0470 */
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
 	unsigned char* best;

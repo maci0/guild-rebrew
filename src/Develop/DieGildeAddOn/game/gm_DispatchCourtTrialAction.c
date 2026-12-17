@@ -6,7 +6,7 @@ void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLD 0x004f75e0 */
 /* ADDRESS: GOLDTL 0x004f99d0 */
-/* ADDRESS: GOLDDE 0x004e57b0 */
+/* ADDRESS: GOLDDETL 0x004e57b0 */
 int gm_DispatchCourtTrialAction(char* e, int* s)
 {
 	char* p;

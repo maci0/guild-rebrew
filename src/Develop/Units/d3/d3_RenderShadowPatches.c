@@ -46,7 +46,7 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 void d3_DrawObjectShadowPatches(Ent*);
 
 /* ADDRESS: GOLDTL 0x00458bf0 */
-/* ADDRESS: GOLDDE 0x0044e3b0 */
+/* ADDRESS: GOLDDETL 0x0044e3b0 */
 void d3_RenderShadowPatches(Ent* n)
 {
 	Mat m;

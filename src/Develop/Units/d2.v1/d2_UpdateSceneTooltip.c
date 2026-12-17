@@ -22,7 +22,7 @@ int d2_ShowPersonTooltip(int*);
 #define D2_FORM_STRIDE 700
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x576320: addresses read from its body (D18) */
 #define ADDR_774A24 0x71db44
 #elif defined(REBREW_GOLD)
 #define ADDR_774A24 0x6f266c
@@ -43,7 +43,7 @@ int d2_ShowPersonTooltip(int*);
 #define ADDR_85A09F 0x85a09f
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
-/* ADDRESS: GOLDDE 0x00576320 */
+/* ADDRESS: GOLDDETL 0x00576320 */
 void d2_UpdateSceneTooltip(void)
 {
 	int latched_hover_id;

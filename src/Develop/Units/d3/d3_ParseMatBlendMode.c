@@ -3,7 +3,7 @@
 extern char str_dquote[];
 
 /* ADDRESS: GOLDTL 0x0044d080 */
-/* ADDRESS: GOLDDE 0x00442e70 */
+/* ADDRESS: GOLDDETL 0x00442e70 */
 void d3_ParseMatBlendMode(int unused, int* material_context)
 {
 	char* blend_mode;

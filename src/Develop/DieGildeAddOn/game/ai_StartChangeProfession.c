@@ -19,7 +19,7 @@ int gm_GetTypeProductValue(int);
 
 /* ADDRESS: GOLD 0x0049f5c0 */
 /* ADDRESS: GOLDTL 0x0049f000 */
-/* ADDRESS: GOLDDE 0x0048da30 */
+/* ADDRESS: GOLDDETL 0x0048da30 */
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
 	int season_treasury;
@@ -106,7 +106,7 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 		entity_entry_or_budget_or_stat_id--;
 	} while (entity_entry_or_budget_or_stat_id != 0);
 	return 0;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef gm_ActiveTownIndex
 #undef lpGebaeudeINST
 #undef lpGebaeudePROT

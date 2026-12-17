@@ -6,7 +6,7 @@
 extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #else
 #endif
 #if !defined(REBREW_GOLD)
@@ -78,7 +78,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #endif
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
-/* ADDRESS: GOLDDE 0x00552fc0 */
+/* ADDRESS: GOLDDETL 0x00552fc0 */
 void he_RunHausbrand(char* action)
 {
 	BUILDING_RECORD* e;

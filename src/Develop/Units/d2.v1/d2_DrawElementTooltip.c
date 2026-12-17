@@ -18,7 +18,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 
 /* ADDRESS: GOLD 0x0046d210 */
 /* ADDRESS: GOLDTL 0x00469fd0 */
-/* ADDRESS: GOLDDE 0x0045d7c0 */
+/* ADDRESS: GOLDDETL 0x0045d7c0 */
 void d2_DrawElementTooltip(char* e)
 {
 #if defined(REBREW_GOLD)

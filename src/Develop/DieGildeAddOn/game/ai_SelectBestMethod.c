@@ -7,7 +7,7 @@
 
 extern AM_METHOD am_Methods[];
 
-/* ADDRESS: GOLDDE 0x00483ec0 */
+/* ADDRESS: GOLDDETL 0x00483ec0 */
 int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 {
 	AM_METHOD_RESULT* out1;
@@ -123,13 +123,13 @@ typedef struct {
 	float value;
 } AI_BEATUP_MSG;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x488080: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x488080: addresses read from its body (D18) */
 #define ADDR_F00500 0x126e900
 #else
 #define ADDR_F00500 0xf00500
 #endif
 /* ADDRESS: GOLDTL 0x00499640 */
-/* ADDRESS: GOLDDE 0x00488080 */
+/* ADDRESS: GOLDDETL 0x00488080 */
 int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
 {
 	int vb;
@@ -279,7 +279,7 @@ typedef struct Blk24 {
 
 /* ADDRESS: GOLDTL 0x0049cd00 */
 /* ADDRESS: GOLD 0x0049d2c0 */
-/* ADDRESS: GOLDDE 0x0048b740 */
+/* ADDRESS: GOLDDETL 0x0048b740 */
 int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24* o1, Blk24* o2)
 {
 	Blk24 b1;

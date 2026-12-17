@@ -6,7 +6,7 @@
 /* clang-format on */
 void cm_SendCopyEntityData(char*);
 
-/* ADDRESS: GOLDDE 0x0052f630 */
+/* ADDRESS: GOLDDETL 0x0052f630 */
 /* ADDRESS: GOLD 0x00541270 */
 void he_PostSimPersonal(void)
 {

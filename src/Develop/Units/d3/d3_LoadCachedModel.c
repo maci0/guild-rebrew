@@ -14,7 +14,7 @@ void m_FreeTracked(int p);
 void d3_ComputeNodeBoundsBox(void);
 
 /* ADDRESS: GOLDTL 0x0044c0e0 */
-/* ADDRESS: GOLDDE 0x00442580 */
+/* ADDRESS: GOLDDETL 0x00442580 */
 char* d3_LoadCachedModel(char* path, char* name)
 {
 	char* r;

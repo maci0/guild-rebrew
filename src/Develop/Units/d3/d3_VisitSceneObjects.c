@@ -6,7 +6,7 @@
 /* Walks a scene subtree and calls cb(node, ctx) for every node whose type
  * matches the flags; stops and returns 0 when cb returns 0. */
 /* ADDRESS: GOLDTL 0x004379a0 */
-/* ADDRESS: GOLDDE 0x00430bf0 */
+/* ADDRESS: GOLDDETL 0x00430bf0 */
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx)
 {
 	char* n;

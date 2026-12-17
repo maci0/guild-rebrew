@@ -13,7 +13,7 @@ void d3_RenderFrame(int pass, int overlay, int mode)
 }
 #else
 /* ADDRESS: GOLDTL 0x0043b320 */
-/* ADDRESS: GOLDDE 0x004340e0 */
+/* ADDRESS: GOLDDETL 0x004340e0 */
 void d3_RenderFrame(void* renderPass, void* overlay, int mode)
 {
 	d3_RenderScene(renderPass, overlay);

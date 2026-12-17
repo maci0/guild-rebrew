@@ -11,7 +11,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x005643e0 */
-/* ADDRESS: GOLDDE 0x0054a590 */
+/* ADDRESS: GOLDDETL 0x0054a590 */
 void he_StartGebaeudeKaufangebot(char* e)
 {
 	BUILDING_RECORD* p;

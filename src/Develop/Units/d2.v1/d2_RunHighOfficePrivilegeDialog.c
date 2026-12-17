@@ -30,7 +30,7 @@ void d2_ShowModalMessageBox(int, int);
 void d2_CheckActionBlocker(char*, int);
 void d2_OpenTargetPicker(Query*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x0058f730 */
+/* ADDRESS: GOLDDETL 0x0058f730 */
 void d2_RunHighOfficePrivilegeDialog(void)
 {
 	Query q;

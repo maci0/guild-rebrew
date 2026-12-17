@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0041f5b0 */
+/* ADDRESS: GOLDDETL 0x0041f5b0 */
 /* ADDRESS: GOLD 0x004262c0 */
 /* ADDRESS: GOLDTL 0x00422730 */
 int* sb_FindBankByPath(int path_fragment)

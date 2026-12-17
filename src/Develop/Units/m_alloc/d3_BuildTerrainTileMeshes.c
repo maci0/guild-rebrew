@@ -87,7 +87,7 @@ extern char str_d3fl_VertexSubMap[18];
 #define MESH_STR_67A5E0 str_d3fl_BlendAttributes
 
 /* ADDRESS: GOLDTL 0x0043c640 */
-/* ADDRESS: GOLDDE 0x00435210 */
+/* ADDRESS: GOLDDETL 0x00435210 */
 void d3_BuildTerrainTileMeshes(Tile* t)
 {
 	int x;

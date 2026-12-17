@@ -11,7 +11,7 @@ extern void sb_StartVoice(void* voice_state, int fadeIn, int loopLimit);
 typedef SOUND_VOICE VOICE_FADE_STATE;
 
 /* ADDRESS: GOLDTL 0x00422150 */
-/* ADDRESS: GOLDDE 0x0041f010 */
+/* ADDRESS: GOLDDETL 0x0041f010 */
 /* ADDRESS: GOLD 0x00425d20 */
 void sb_UpdateVoices(void)
 {

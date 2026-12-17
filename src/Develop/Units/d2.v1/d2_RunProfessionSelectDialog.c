@@ -1,6 +1,6 @@
 extern int d2_WindowMetricsView[1];
 extern int d2_WindowVerticalMetricsView[1];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PROFESSION_FORM (0x656918)
 #define PROFESSION_STAT_FORMAT (0x1451764)
 #define PROFESSION_CALLBACK (0x5bb050)
@@ -51,7 +51,7 @@ void d2_DestroyForm(int);
 /* Build the stat-level button row for the character sheet: lay out the
    fourteen stat gauges, label them from the opposite-stat table, then run
    the modal input loop that adjusts one stat at a time. */
-/* ADDRESS: GOLDDE 0x005bb050 */
+/* ADDRESS: GOLDDETL 0x005bb050 */
 /* ADDRESS: GOLDTL 0x005d97f0 */
 unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 {

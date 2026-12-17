@@ -3,7 +3,7 @@
 int gm_StartFilteredEntitySearch(int, int, int);
 int init_AllocateGebaeudeSceneSlot(int);
 
-/* ADDRESS: GOLDDE 0x005006b0 */
+/* ADDRESS: GOLDDETL 0x005006b0 */
 void init_AllocateKind0bSceneSlot(void)
 {
 	int r;

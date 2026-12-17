@@ -13,7 +13,7 @@ unsigned short gm_RandomMod(unsigned short);
 int ai_ChooseProzessSentence(char*, int*);
 
 /* ADDRESS: GOLDTL 0x004dfba0 */
-/* ADDRESS: GOLDDE 0x004cc670 */
+/* ADDRESS: GOLDDETL 0x004cc670 */
 void cut_HandleProzessEvent(char* context, int* ev)
 {
 	char* e;

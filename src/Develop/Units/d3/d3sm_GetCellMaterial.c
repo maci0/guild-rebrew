@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0044f3a0 */
+/* ADDRESS: GOLDDETL 0x0044f3a0 */
 int d3sm_GetCellMaterial(int x, int y, int* img)
 {
 	int off;

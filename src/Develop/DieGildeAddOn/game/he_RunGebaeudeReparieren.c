@@ -17,7 +17,7 @@ void he_FreeAction(void*);
 
 /* ADDRESS: GOLD 0x0055b780 */
 /* ADDRESS: GOLDTL 0x005639a0 */
-/* ADDRESS: GOLDDE 0x00549b70 */
+/* ADDRESS: GOLDDETL 0x00549b70 */
 void he_RunGebaeudeReparieren(int a)
 {
 	char buf[0x100];

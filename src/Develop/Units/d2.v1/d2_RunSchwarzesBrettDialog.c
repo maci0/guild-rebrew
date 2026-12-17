@@ -43,13 +43,13 @@ extern char str_misc_pamphlet_brett[20];
 extern volatile int gm_GameTicks;
 extern unsigned char d2_WindowElementIdView[];
 #endif
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a3550: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a3550: addresses read from its body (D18) */
 #define ADDR_6811B0 0x68ffec
 #else
 #define ADDR_6811B0 0x6811b0
 #endif
 /* ADDRESS: GOLDTL 0x005c1110 */
-/* ADDRESS: GOLDDE 0x005a3550 */
+/* ADDRESS: GOLDDETL 0x005a3550 */
 void d2_RunSchwarzesBrettDialog(void)
 {
 	volatile int n;

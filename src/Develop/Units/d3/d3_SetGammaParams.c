@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0041b820 */
-/* ADDRESS: GOLDDE 0x004194c0 */
+/* ADDRESS: GOLDDETL 0x004194c0 */
 void d3_SetGammaParams(float* brightness, float* contrast, float* gamma)
 {
 	int i;

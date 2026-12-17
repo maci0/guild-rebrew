@@ -23,7 +23,7 @@ int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char
 void ReportClientMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x00512b40 */
-/* ADDRESS: GOLDDE 0x004fd6e0 */
+/* ADDRESS: GOLDDETL 0x004fd6e0 */
 void init_Betrieb(unsigned char* building)
 {
 	char* geb;

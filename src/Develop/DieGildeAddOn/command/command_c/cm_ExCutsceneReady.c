@@ -7,7 +7,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 /* Rejects an already attached command; else links the record to up to 16 entities. */
 /* ADDRESS: GOLD 0x004cca10 */
 /* ADDRESS: GOLDTL 0x004cd590 */
-/* ADDRESS: GOLDDE 0x004bad70 */
+/* ADDRESS: GOLDDETL 0x004bad70 */
 int cm_ExCutsceneReady(int* a, unsigned char* result)
 {
 	CUTSCENE_RECORD* rec;

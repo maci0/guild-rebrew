@@ -19,7 +19,7 @@ void gm_PosToStatsGrid(char* pos, int* x, int* y);
 
 /* ADDRESS: GOLD 0x004f8590 */
 /* ADDRESS: GOLDTL 0x004fa980 */
-/* ADDRESS: GOLDDE 0x004e6760 */
+/* ADDRESS: GOLDDETL 0x004e6760 */
 void cm_SubtractCrimeGrid(int key, unsigned char kind)
 {
 	int x;

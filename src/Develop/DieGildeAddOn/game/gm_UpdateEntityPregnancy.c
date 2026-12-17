@@ -22,7 +22,7 @@ void cm_RequestChangeAttribute(void);
 void cm_EnqueueStagedPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004ff490 */
-/* ADDRESS: GOLDDE 0x004eaea0 */
+/* ADDRESS: GOLDDETL 0x004eaea0 */
 void gm_UpdateEntityPregnancy(char* entity)
 {
 	ENTITY_SLOT* ent;

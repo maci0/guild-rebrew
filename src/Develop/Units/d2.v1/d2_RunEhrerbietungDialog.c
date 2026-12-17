@@ -2,12 +2,12 @@
 
 /* Entity query */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define EHRE_TEXT_BASE 0x145aa9c
 #else
 #define EHRE_TEXT_BASE 0x14b5b3c
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define g_EhreTexts g_145aa9c
 #else
 #define g_EhreTexts g_14b5b3c
@@ -43,7 +43,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e6360 */
-/* ADDRESS: GOLDDE 0x005c7620 */
+/* ADDRESS: GOLDDETL 0x005c7620 */
 void d2_RunEhrerbietungDialog(char* entity)
 {
 	int ids[2];

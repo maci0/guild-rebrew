@@ -42,7 +42,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_OFFSET_X 0x631068
 #define CH_PATH_OFFSET_Y 0x63106c
 #define CH_PATH_OFFSET_Z 0x631070
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define ch_PathGridMap (*(void**) 0x0065ef7c)
 #define flt_1_0 (*(float*) 0x006157c0)
@@ -61,7 +61,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00408540 */
-/* ADDRESS: GOLDDE 0x004076e0 */
+/* ADDRESS: GOLDDETL 0x004076e0 */
 int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 {
 	float* path_end_position;

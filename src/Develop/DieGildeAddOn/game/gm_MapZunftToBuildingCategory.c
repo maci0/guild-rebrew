@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x00504050 */
 /* ADDRESS: GOLDTL 0x00507080 */
-/* ADDRESS: GOLDDE 0x004f2220 */
+/* ADDRESS: GOLDDETL 0x004f2220 */
 int gm_MapZunftToBuildingCategory(int zunft)
 {
 	switch (zunft) {

@@ -13,7 +13,7 @@ int gm_AccumulateTyped2(ENTITY_RECORD*);
 int cm_RequestMoveCredits(int, int, char, int);
 void cm_StepCommandQueue(void);
 
-/* ADDRESS: GOLDDE 0x0052dbd0 */
+/* ADDRESS: GOLDDETL 0x0052dbd0 */
 void gm_ReplenishPersonFunds(void)
 {
 	int cmd_handle;

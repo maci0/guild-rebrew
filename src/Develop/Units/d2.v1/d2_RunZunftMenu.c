@@ -14,7 +14,7 @@ int RegisterStatusText(char*, int, int);
 int amt_CheckHighOfficeEligibility(char*);
 void d2_RunGildenkasseDialog(char*);
 
-/* ADDRESS: GOLDDE 0x0058f8e0 */
+/* ADDRESS: GOLDDETL 0x0058f8e0 */
 void d2_RunZunftMenu(char* e)
 {
 	int a;

@@ -6,7 +6,7 @@
 #define VA_6AC950 0x6ac950
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TAB_GROUPS 0x656408
 #define TAB_GROUPS_END 0x6564a8
 #else
@@ -16,7 +16,7 @@
 
 /* ADDRESS: GOLD 0x005c0a00 */
 /* ADDRESS: GOLDTL 0x005ccbe0 */
-/* ADDRESS: GOLDDE 0x005ae670 */
+/* ADDRESS: GOLDDETL 0x005ae670 */
 void d2_ClearTabGroups(void)
 {
 	int tab_group_address;

@@ -42,7 +42,7 @@ int sprintf(char*, char*, ...);
 /* Master AI: counts the transports the master already runs, then reports a
    free transporter (job 0x135/0x136) to the server. */
 /* ADDRESS: GOLDTL 0x00489250 */
-/* ADDRESS: GOLDDE 0x00478120 */
+/* ADDRESS: GOLDDETL 0x00478120 */
 /* ADDRESS: GOLD 0x00489ca0 */
 void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 {

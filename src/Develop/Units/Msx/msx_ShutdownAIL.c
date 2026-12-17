@@ -4,7 +4,7 @@ void msx_ReleaseAllWaveSamples(void);
 __declspec(dllimport) void __stdcall AIL_shutdown(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x00424a40 */
+/* ADDRESS: GOLDDETL 0x00424a40 */
 /* ADDRESS: GOLD 0x0042b750 */
 /* ADDRESS: GOLDTL 0x0042a0b0 */
 int msx_ShutdownAIL(void)

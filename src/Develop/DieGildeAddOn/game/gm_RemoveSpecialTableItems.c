@@ -7,7 +7,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x004bbe80 */
+/* ADDRESS: GOLDDETL 0x004bbe80 */
 void gm_RemoveSpecialTableItems(char* entity)
 {
 	OBJECT_INSTANCE* p;

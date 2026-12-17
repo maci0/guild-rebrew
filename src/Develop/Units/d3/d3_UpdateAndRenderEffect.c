@@ -20,7 +20,7 @@ int d3_UpdateAndRenderEffect(void)
 
 #else
 /* ADDRESS: GOLDTL 0x00452740 */
-/* ADDRESS: GOLDDE 0x00447ff0 */
+/* ADDRESS: GOLDDETL 0x00447ff0 */
 void d3_UpdateAndRenderEffect(void* arg)
 {
 	unsigned char* obj;

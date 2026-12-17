@@ -40,7 +40,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 
 #else
 /* ADDRESS: GOLDTL 0x0044c620 */
-/* ADDRESS: GOLDDE 0x00442ac0 */
+/* ADDRESS: GOLDDETL 0x00442ac0 */
 char* d3_LoadAnimStream(char* name, char* a, int b)
 {
 	char buf[0x100];

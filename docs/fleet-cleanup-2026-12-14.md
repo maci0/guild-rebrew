@@ -5,18 +5,18 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-01 (`87be23f9e9`)
 
 - `src/Develop/Units/d2.v1/d2_RenderWrappedText.c` Exact file already in main
-- `src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_ComputeObjectFootprintCorners (65.24% to 65.03%).
+- `src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_ComputeObjectFootprintCorners (65.24% to 65.03%).
 - `src/Develop/Units/d3/d3_shadow_textures.c` Exact file already in main
 - `src/Develop/Units/d3/d3d_SelectDepthPixelFormat.c` Rejected this variant. 1 measured rows fell, including GOLD d3d_SelectDepthPixelFormat (46.75% to 44.16%).
 
 ## measure-recovery
 
 - `src/Develop/Units/d2.v1/d2_RenderWrappedText.c` Exact file already in main
-- `src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_ComputeObjectFootprintCorners (65.24% to 65.03%).
+- `src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_ComputeObjectFootprintCorners (65.24% to 65.03%).
 - `src/Develop/Units/d3/d3_shadow_textures.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/he_fn_Handlung.c` Original patch already present in main
 - `src/Develop/Units/d2.v1/d2_QueueScaledQuad.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_RunCardGameDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunCardGameDialog (85.60% to 81.08%).
+- `src/Develop/Units/d2.v1/d2_RunCardGameDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunCardGameDialog (85.60% to 81.08%).
 - `src/Develop/Units/d3/d3_CreateHardwareTexture.c` Exact file already in main
 - `src/Develop/Units/d3/d3_view_frustum.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
@@ -29,14 +29,14 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/Units/d3/d3_BuildFloorTileTextures.c` Exact file already in main
 - `src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_RenderAllElements.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RenderAllElements (76.97% to 74.56%).
+- `src/Develop/Units/d2.v1/d2_RenderAllElements.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RenderAllElements (76.97% to 74.56%).
 - `src/Develop/Units/d3/d3_CollectPolyScreenCorners.c` Rejected this variant. 1 measured rows fell, including GOLD d3_PickTextureCoordinates (65.66% to 63.77%).
 - `src/Develop/DieGildeAddOn/game/he_RunTransport.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3_InitSurfaceCache.c` Rejected this variant. 2 measured rows fell, including GOLD d3_AllocTextureSurface (100.00% to 89.41%).
 - `src/Develop/Units/d3/d3_UpdateSunRays.c` Exact file already in main
-- `src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c` Rejected this variant. 2 measured rows fell, including GOLDDE he_RunUmlandPatrol (88.42% to 88.42%).
+- `src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c` Rejected this variant. 2 measured rows fell, including GOLDDETL he_RunUmlandPatrol (88.42% to 88.42%).
 - `src/Develop/Units/d3/d3_ResetSelectionBox.c` Exact file already in main
-- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RenderHoverTooltips (81.01% to 78.26%).
+- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RenderHoverTooltips (81.01% to 78.26%).
 - `src/Develop/Units/d3/d3d_DrawTriangleList.c` Rejected this variant. 2 measured rows fell, including GOLD d3d_ApplyRenderOptions (94.66% to 89.38%).
 - `src/Develop/Units/d2.v1/d2_RenderMarkupLine.c` Exact file already in main
 - `src/Develop/Units/d3/d3_CollectObjectPointLighting.c` Exact file already in main
@@ -53,11 +53,11 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/GOLD.ch_ExecuteTurn90.c` Rejected this variant. 1 measured rows fell, including GOLD ch_ExecuteTurn90 (65.22% to 61.72%).
 - `src/Develop/DieGildeAddOn/game/io_AppendText.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c` Integrated the stronger variant for this path from another input.
-- `src/Develop/Units/m_alloc/d2_BuildShapeBank.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_BuildShapeBank (68.53% to 0.00%).
+- `src/Develop/Units/m_alloc/d2_BuildShapeBank.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_BuildShapeBank (68.53% to 0.00%).
 - `src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_CreateSceneTexture.c` Rejected this variant. 1 measured rows fell, including GOLD d3_CreateSceneTexture (58.99% to 55.60%).
 - `src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunFireExtinguishDialog (90.16% to 0.00%).
+- `src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunFireExtinguishDialog (90.16% to 0.00%).
 - `src/Develop/Units/d3/d3_DisplaySetupDlgProc.c` Original patch already present in main
 - `src/Develop/DieGildeAddOn/game/GOLD.he_RunTransport.c` Rejected this variant. 1 measured rows fell, including GOLD he_RunTransport (54.72% to 45.91%).
 - `src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c` Rejected this variant. 3 measured rows fell, including GOLD gm_CalcBuildingProductivity (88.63% to 0.00%).
@@ -73,15 +73,15 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/gm_CreateBuildingEntity.c` Original patch already present in main
 - `src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c` Rejected this variant. The candidate did not improve a measured row.
-- `src/Develop/Units/d3/d3_GetFloorHeight.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_GetFloorHeight (100.00% to 63.78%).
-- `src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunProductionTradeDialog (91.86% to 75.45%).
+- `src/Develop/Units/d3/d3_GetFloorHeight.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_GetFloorHeight (100.00% to 63.78%).
+- `src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunProductionTradeDialog (91.86% to 75.45%).
 - `src/Develop/Units/d3/d3_GetMaxVertexDistance.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_GetShadowPlaneHeight.c` Rejected this variant. The candidate did not improve a measured row.
 - `src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_GetTerrainSurfaceType.c` Original patch already present in main
 - `src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c` Original patch already present in main
 - `src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_SyncProduktionSlotGrid (86.50% to 85.20%).
+- `src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_SyncProduktionSlotGrid (86.50% to 85.20%).
 - `src/Develop/Units/d3/d3_InitFloorTileCache.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c` Rejected this variant. 1 measured rows fell, including GOLD gm_FormatEntityName (87.44% to 0.00%).
 - `src/Develop/Units/Msx/msx_UpdateTracks.c` Integrated the stronger variant for this path from another input.
@@ -95,7 +95,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/Units/d2.v1/d2_AddStatusTextButton.c` Rejected this variant. 1 measured rows fell, including GOLD main_Menue (66.89% to 65.89%).
 - `src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c` Rejected this variant. 2 measured rows fell, including GOLD d2_RunStammbaumDialog (56.19% to 55.32%).
 - `src/Develop/Units/vfs/txt_CompileTextResources.c` Rejected this variant. 1 measured rows fell, including GOLD txt_CompileTextResources (72.46% to 0.00%).
-- `src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c` Rejected this variant. 2 measured rows fell, including GOLDDE ai_MeisterTradeFernEinkauf (91.55% to 0.00%).
+- `src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ai_MeisterTradeFernEinkauf (91.55% to 0.00%).
 - `src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d2.v1/d2_BlitRawShape16.c` Original patch already present in main
 - `src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c` Rejected this variant. 3 measured rows fell, including GOLD ai_RollWirtshausDice (94.52% to 87.52%).
@@ -121,11 +121,11 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/he_RunChildBirth.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c` Integrated the stronger variant for this path from another input.
-- `src/Develop/DieGildeAddOn/game/gm_RefreshEntityChainStats.c` Rejected this variant. 2 measured rows fell, including GOLDDE gm_RefreshEntityChainStats (100.00% to 90.00%).
+- `src/Develop/DieGildeAddOn/game/gm_RefreshEntityChainStats.c` Rejected this variant. 2 measured rows fell, including GOLDDETL gm_RefreshEntityChainStats (100.00% to 90.00%).
 - `src/Develop/Units/d2.v1/d2_ShowGiftDialog.c` Exact file already in main
 - `src/Develop/Units/d3/d3_RebuildFloorLightMask.c` Rejected this variant. 1 measured rows fell, including GOLD d3_RebuildFloorLightMask (37.83% to 36.51%).
 - `src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c` Exact file already in main
-- `src/Develop/Units/d2.v1/d2_ShowLagerOptions.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_ShowLagerOptions (78.86% to 69.37%).
+- `src/Develop/Units/d2.v1/d2_ShowLagerOptions.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_ShowLagerOptions (78.86% to 69.37%).
 - `src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c` Rejected this variant. 2 measured rows fell, including GOLD d2_ConvertShapeBankTo16 (98.34% to 97.24%).
 - `src/Develop/Units/d2.v1/d2_ShowLoanDialog.c` Exact file already in main
@@ -147,7 +147,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c` Rejected this variant. 1 measured rows fell, including GOLD amt_CollectRankedOffices (51.77% to 49.00%).
 - `src/Develop/Units/d2.v1/d2_DrawField.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3_SampleHeightmap.c` Rejected this variant. 1 measured rows fell, including GOLD d3_PickSupermapCell (44.68% to 42.28%).
-- `src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c` Rejected this variant. 2 measured rows fell, including GOLDDE ch_BuildWalkPathBuffer (82.08% to 82.08%).
+- `src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ch_BuildWalkPathBuffer (82.08% to 82.08%).
 - `src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c` Rejected this variant. 3 measured rows fell, including GOLD gm_UpdateOwnerBuildings (84.30% to 70.54%).
 - `src/Develop/Units/d2.v1/d2_DrawOfficeCandidateGrid.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c` Original patch already present in main
@@ -156,11 +156,11 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/Units/d2.v1/d2_DrawPersonCard.c` Original patch already present in main
 - `src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c` Rejected this variant. 3 measured rows fell, including GOLD d2_UpdateBuildingCameraAndUi (89.42% to 79.92%).
 - `src/Develop/Units/d3/d3_ScanMapRowMinMax.c` Rejected this variant. 3 measured rows fell, including GOLD d3_ComputeTriangleHeightRange (68.81% to 68.91%).
-- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDE ch_Move2Universe (94.29% to 87.29%).
+- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ch_Move2Universe (94.29% to 87.29%).
 - `src/Develop/Units/d2.v1/d2_DrawScaledRemappedRleSprite.c` Rejected this variant. 1 measured rows fell, including GOLD d2_DrawScaledRemappedRleSprite (91.24% to 81.14%).
 - `src/Develop/Units/d2.v1/d2_DrawScaledRleSprite.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c` Original patch already present in main
-- `src/Develop/DieGildeAddOn/game/main_RunGameLoop.c` Rejected this variant. 2 measured rows fell, including GOLDDE main_RunGameLoop (91.39% to 89.64%).
+- `src/Develop/DieGildeAddOn/game/main_RunGameLoop.c` Rejected this variant. 2 measured rows fell, including GOLDDETL main_RunGameLoop (91.39% to 89.64%).
 - `src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c` Rejected this variant. 1 measured rows fell, including GOLDTL ch_StartTurn90Animation (51.82% to 50.91%).
 - `src/Develop/Units/d3/d3_Shutdown.c` Rejected this variant. 1 measured rows fell, including GOLD d3_Shutdown (100.00% to 85.79%).
 - `src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c` Original patch already present in main
@@ -183,7 +183,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/gm_EstimateActionCompletion.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_AddRefTexture.c` Exact file already in main
-- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDE evt_AllocScriptEngineBuffers (87.20% to 65.05%).
+- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDETL evt_AllocScriptEngineBuffers (87.20% to 65.05%).
 - `src/Develop/Units/d2.v1/d2_LoadForm.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/he_RunKraeuter.c` Rejected this variant. 3 measured rows fell, including GOLD he_RunKraeuter (86.21% to 0.00%).
 - `src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c` Exact file already in main
@@ -219,7 +219,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-07 (`bd0291504e`)
 
 - `src/Develop/Units/d2.v1/d2_QueueScaledQuad.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_RunCardGameDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunCardGameDialog (85.60% to 81.08%).
+- `src/Develop/Units/d2.v1/d2_RunCardGameDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunCardGameDialog (85.60% to 81.08%).
 - `src/Develop/Units/d3/d3_CreateHardwareTexture.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_view_frustum.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c` Rejected this variant. The candidate did not improve a measured row.
@@ -229,10 +229,10 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/Units/d2.v1/d2_RunCardGameDialog.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_BuildFloorTileAtlasCoordinates.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3_InitSurfaceCache.c` Original patch already present in main
-- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RenderHoverTooltips (81.01% to 78.26%).
+- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RenderHoverTooltips (81.01% to 78.26%).
 - `src/Develop/Units/d3/d3d_DrawTriangleList.c` Original patch already present in main
 - `src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c` Rejected this variant. 1 measured rows fell, including GOLD dd_ExtractDeviceCaps (74.86% to 67.18%).
-- `src/Develop/Units/d3/d3_CollectObjectScreenCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_CollectObjectScreenCorners (58.02% to 56.95%).
+- `src/Develop/Units/d3/d3_CollectObjectScreenCorners.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_CollectObjectScreenCorners (58.02% to 56.95%).
 - `src/Develop/Units/d3/d3snd_PrepareVoiceSample.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_CreateSceneTexture.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c` Integrated the stronger variant for this path from another input.
@@ -247,18 +247,18 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/Units/d3/d3_RebuildFloorLightMask.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c` Rejected this variant. 1 measured rows fell, including GOLD gm_SelectAvailableResidence (90.62% to 84.38%).
 - `src/Develop/Units/d2.v1/d2_ShowLagerOptions.c` Original patch already present in main
-- `src/Develop/Units/d2.v1/d2_CreateElementCore.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_CreateElementCore (92.14% to 91.60%).
+- `src/Develop/Units/d2.v1/d2_CreateElementCore.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_CreateElementCore (92.14% to 91.60%).
 - `src/Develop/Units/d3/d3_RenderFloor.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c` Integrated the stronger variant for this path from another input.
 - `src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c` Kept main. Preserving its named buffers and slot table removed the measured gain.
 - `src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c` Rejected this variant. The candidate did not improve a measured row.
 - `src/Develop/Units/d3/d3_SampleHeightmap.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_ScaleSurface.c` Rejected this variant. The candidate did not improve a measured row.
-- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDE ch_Move2Universe (94.29% to 92.86%).
+- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ch_Move2Universe (94.29% to 92.86%).
 - `src/Develop/Units/d2.v1/d2_UpdateKanoneCamera.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/Units/d3/d3_UpdateCameraFromMouse.c` Original patch already present in main
 - `src/Develop/DieGildeAddOn/game/gm_EstimateActionCompletion.c` Rejected this variant. 1 measured rows fell, including GOLD gm_EstimateActionCompletion (91.98% to 90.37%).
-- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDE evt_AllocScriptEngineBuffers (87.20% to 63.83%).
+- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDETL evt_AllocScriptEngineBuffers (87.20% to 63.83%).
 - `src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c` Rejected this variant. 1 measured rows fell, including GOLD d2_OpenWorkerRosterBook (24.39% to 24.06%).
 - `src/Develop/Units/d3/d3_BlendObjectMorphVertices.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 - `src/Develop/DieGildeAddOn/game/ai_ComputeActionScore.c` Rejected this variant. The candidate did not improve a measured row.
@@ -281,7 +281,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-09 (`963bb3cb22`)
 
 - `src/Develop/DieGildeAddOn/game/aemter.c` Exact file already in main
-- `src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c` Rejected this variant. 2 measured rows fell, including GOLDDE he_RunRohstoffsuchen (88.24% to 81.32%).
+- `src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c` Rejected this variant. 2 measured rows fell, including GOLDDETL he_RunRohstoffsuchen (88.24% to 81.32%).
 - `src/Develop/Units/d2.v1/d2_ProcessMouseInput.c` Rejected this variant. 3 measured rows fell, including GOLD d2_ProcessMouseInput (82.48% to 61.10%).
 - `src/Develop/Units/d3/d3_BuildFloorGeometry.c` Exact function body already in d3_IsFloorBlockUniform.c
 
@@ -290,7 +290,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/sim.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c` Rejected this variant. 3 measured rows fell, including GOLD d2_ReadSurfacePixel (39.77% to 23.08%).
 - `src/Develop/Units/d3/d3_BuildFloorTileAtlasCoordinates.c` Integrated the stronger variant for this path from another input.
-- `src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_UpdateSceneObjectAnimCallback (51.99% to 37.46%).
+- `src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_UpdateSceneObjectAnimCallback (51.99% to 37.46%).
 
 ## fleet100c/shard-11 (`4df010afa5`)
 
@@ -301,7 +301,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-12 (`e828dff8bc`)
 
 - `src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/d2.v1/d2_RenderAllElements.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RenderAllElements (76.97% to 74.56%).
+- `src/Develop/Units/d2.v1/d2_RenderAllElements.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RenderAllElements (76.97% to 74.56%).
 - `src/Develop/Units/d3/d3_CollectPolyScreenCorners.c` Rejected this variant. 1 measured rows fell, including GOLD d3_PickTextureCoordinates (65.66% to 64.33%).
 
 ## fleet100c/shard-13 (`8988a8dd38`)
@@ -312,12 +312,12 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## fleet100c/shard-15 (`0fdabaacfa`)
 
-- `src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c` Rejected this variant. 2 measured rows fell, including GOLDDE he_RunUmlandPatrol (88.42% to 88.42%).
+- `src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c` Rejected this variant. 2 measured rows fell, including GOLDDETL he_RunUmlandPatrol (88.42% to 88.42%).
 - `src/Develop/Units/d3/d3_ResetSelectionBox.c` Exact file already in main
 
 ## fleet100c/shard-16 (`e9bd47e162`)
 
-- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RenderHoverTooltips (81.01% to 78.26%).
+- `src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RenderHoverTooltips (81.01% to 78.26%).
 - `src/Develop/Units/d3/d3d_DrawTriangleList.c` Rejected this variant. 2 measured rows fell, including GOLD d3d_ApplyRenderOptions (94.66% to 89.38%).
 
 ## fleet100c/shard-17 (`ff7ca21b9c`)
@@ -353,7 +353,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/gm_ApplyCannonImpact.c` Rejected this variant. 3 measured rows fell, including GOLD gm_ApplyCannonImpact (65.04% to 62.78%).
 - `src/Develop/DieGildeAddOn/game/io_AppendText.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
-- `src/Develop/Units/m_alloc/d2_BuildShapeBank.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_BuildShapeBank (68.53% to 64.23%).
+- `src/Develop/Units/m_alloc/d2_BuildShapeBank.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_BuildShapeBank (68.53% to 64.23%).
 
 ## fleet100c/shard-25 (`8bde3a59de`)
 
@@ -364,7 +364,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-27 (`f9ef31f373`)
 
 - `src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c` Rejected this variant. 3 measured rows fell, including GOLD io_UpdateMouseClickState (63.42% to 58.44%).
-- `src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunFireExtinguishDialog (90.16% to 86.35%).
+- `src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunFireExtinguishDialog (90.16% to 86.35%).
 - `src/Develop/Units/d3/d3_DisplaySetupDlgProc.c` Original patch already present in main
 
 ## fleet100c/shard-28 (`13abd48603`)
@@ -407,12 +407,12 @@ The review compared shard patches and local edits with main at `e36002040` using
 - `src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c` Exact file already in main
 - `src/Develop/DieGildeAddOn/game/gm_CreateBuildingEntity.c` Original patch already present in main
 - `src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c` Rejected this variant. The candidate did not improve a measured row.
-- `src/Develop/Units/d3/d3_GetFloorHeight.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_GetFloorHeight (100.00% to 63.78%).
+- `src/Develop/Units/d3/d3_GetFloorHeight.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_GetFloorHeight (100.00% to 63.78%).
 
 ## fleet100c/shard-38 (`2d3e3e3ba5`)
 
 - `src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c` Rejected this variant. 1 measured rows fell, including GOLD gm_CreateCharacterEntity (88.21% to 75.62%).
-- `src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_RunProductionTradeDialog (91.86% to 90.00%).
+- `src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_RunProductionTradeDialog (91.86% to 90.00%).
 - `src/Develop/Units/d3/d3_GetMaxVertexDistance.c` Original patch already present in main
 
 ## fleet100c/shard-39 (`0de089db7b`)
@@ -433,7 +433,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-42 (`1e4cf6d304`)
 
 - `src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c` Integrated the stronger variant for this path from another input.
-- `src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_SyncProduktionSlotGrid (86.50% to 85.20%).
+- `src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_SyncProduktionSlotGrid (86.50% to 85.20%).
 - `src/Develop/Units/d3/d3_InitFloorTileCache.c` Integrated the selected variant with main’s declarations and non-overlapping edits.
 
 ## fleet100c/shard-43 (`fb5fda0639`)
@@ -462,7 +462,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## fleet100c/shard-49 (`60fbeb3e6e`)
 
-- `src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c` Rejected this variant. 2 measured rows fell, including GOLDDE ai_MeisterTradeFernEinkauf (91.55% to 85.94%).
+- `src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ai_MeisterTradeFernEinkauf (91.55% to 85.94%).
 
 ## fleet100c/shard-50 (`2efa6a0462`)
 
@@ -477,7 +477,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-52 (`364686edfa`)
 
 - `src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c` Rejected this variant. 3 measured rows fell, including GOLD ai_RollWirtshausDice (94.52% to 87.52%).
-- `src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c` Rejected this variant. 2 measured rows fell, including GOLDDE gm_MatchesTargetFilter (84.42% to 84.06%).
+- `src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c` Rejected this variant. 2 measured rows fell, including GOLDDETL gm_MatchesTargetFilter (84.42% to 84.06%).
 - `src/Develop/Units/d2.v1/d2_BlitRleShape16.c` Rejected this variant. 1 measured rows fell, including GOLD d2_BlitRleShape16 (24.73% to 19.78%).
 - `src/Develop/Units/d2.v1/d2_ScrollWindow.c` Original patch already present in main
 - `src/Develop/Units/d3/d3_PanCameraFromInput.c` Rejected this variant. 3 measured rows fell, including GOLD d3_PanCameraFromInput (89.27% to 79.72%).
@@ -539,7 +539,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-60 (`5fc9990eaf`)
 
 - `src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c` Integrated the stronger variant for this path from another input.
-- `src/Develop/DieGildeAddOn/game/gm_RefreshEntityChainStats.c` Rejected this variant. 2 measured rows fell, including GOLDDE gm_RefreshEntityChainStats (100.00% to 90.00%).
+- `src/Develop/DieGildeAddOn/game/gm_RefreshEntityChainStats.c` Rejected this variant. 2 measured rows fell, including GOLDDETL gm_RefreshEntityChainStats (100.00% to 90.00%).
 - `src/Develop/Units/d2.v1/d2_ShowGiftDialog.c` Rejected this variant. 3 measured rows fell, including GOLD d2_ShowGiftDialog (84.01% to 91.39%).
 
 ## fleet100c/shard-61 (`1bc8d754f6`)
@@ -549,7 +549,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-62 (`0704b5a314`)
 
 - `src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c` Exact file already in main
-- `src/Develop/Units/d2.v1/d2_ShowLagerOptions.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_ShowLagerOptions (78.86% to 69.37%).
+- `src/Develop/Units/d2.v1/d2_ShowLagerOptions.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_ShowLagerOptions (78.86% to 69.37%).
 - `src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c` Exact file already in main
 
 ## fleet100c/shard-64 (`267c6e47ed`)
@@ -569,7 +569,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 - `src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c` Exact file already in main
-- `src/Develop/Units/d3/d3_RenderFloorCellWater.c` Rejected this variant. 2 measured rows fell, including GOLDDE d3_RenderFloorCellWater (47.43% to 41.61%).
+- `src/Develop/Units/d3/d3_RenderFloorCellWater.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d3_RenderFloorCellWater (47.43% to 41.61%).
 
 ## fleet100c/shard-67 (`d8ac06a20f`)
 
@@ -594,7 +594,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 ## fleet100c/shard-72 (`76eed0a3b8`)
 
 - `src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c` Rejected this variant. 3 measured rows fell, including GOLD gm_UpdateDisasterState (87.09% to 81.20%).
-- `src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_ShowTechTreeEffects (78.60% to 71.10%).
+- `src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_ShowTechTreeEffects (78.60% to 71.10%).
 - `src/Develop/Units/d3/d3_ResampleHeightMapRegion.c` Rejected this variant. 1 measured rows fell, including GOLDTL d3_ResampleHeightMapRegion (73.29% to 68.33%).
 
 ## fleet100c/shard-73 (`e8d786bd50`)
@@ -604,7 +604,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## fleet100c/shard-74 (`ea8d6614d8`)
 
-- `src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c` Rejected this variant. 2 measured rows fell, including GOLDDE ch_BuildWalkPathBuffer (82.08% to 82.08%).
+- `src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ch_BuildWalkPathBuffer (82.08% to 82.08%).
 - `src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c` Rejected this variant. 3 measured rows fell, including GOLD gm_UpdateOwnerBuildings (84.30% to 80.61%).
 - `src/Develop/Units/d2.v1/d2_DrawOfficeCandidateGrid.c` Exact file already in main
 - `src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c` Original patch already present in main
@@ -619,7 +619,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## fleet100c/shard-76 (`a3c55ac209`)
 
-- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDE ch_Move2Universe (94.29% to 87.29%).
+- `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c` Rejected this variant. 2 measured rows fell, including GOLDDETL ch_Move2Universe (94.29% to 87.29%).
 - `src/Develop/Units/d2.v1/d2_DrawScaledRemappedRleSprite.c` Rejected this variant. 1 measured rows fell, including GOLD d2_DrawScaledRemappedRleSprite (91.24% to 81.14%).
 
 ## fleet100c/shard-77 (`731fa3d22a`)
@@ -689,8 +689,8 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## fleet100c/shard-95 (`c8876f645c`)
 
-- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDE evt_AllocScriptEngineBuffers (87.20% to 65.05%).
-- `src/Develop/Units/d2.v1/d2_LoadForm.c` Rejected this variant. 2 measured rows fell, including GOLDDE d2_LoadForm (74.80% to 70.63%).
+- `src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c` Rejected this variant. 2 measured rows fell, including GOLDDETL evt_AllocScriptEngineBuffers (87.20% to 65.05%).
+- `src/Develop/Units/d2.v1/d2_LoadForm.c` Rejected this variant. 2 measured rows fell, including GOLDDETL d2_LoadForm (74.80% to 70.63%).
 
 ## fleet100c/shard-99 (`1d3793ce32`)
 
@@ -705,7 +705,7 @@ The review compared shard patches and local edits with main at `e36002040` using
 
 ## measure-first-moved
 
-- `src/Develop/DieGildeAddOn/game/FindStraftatIndexById.c` Rejected this variant. 2 measured rows fell, including GOLDDE gm_CollectFrequentCrimeTargets (92.73% to 98.63%).
+- `src/Develop/DieGildeAddOn/game/FindStraftatIndexById.c` Rejected this variant. 2 measured rows fell, including GOLDDETL gm_CollectFrequentCrimeTargets (92.73% to 98.63%).
 - `src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c` Rejected this variant. 3 measured rows fell, including GOLD ahm_CalcWorkshopOutputScore (100.00% to 99.31%).
 - `src/Develop/DieGildeAddOn/game/evt_ReadToken.c` Rejected this variant. The candidate did not improve a measured row.
 - `src/Develop/Units/d3/d3_NormalizeVector.c` Rejected this variant. 1 measured rows fell, including GOLDTL d3_ExtractBoxCenterAndAngles (100.00% to 62.58%).

@@ -3,7 +3,7 @@
 /* clang-format on */
 extern int* d2_TutorialState;
 
-/* ADDRESS: GOLDDE 0x00565a20 */
+/* ADDRESS: GOLDDETL 0x00565a20 */
 int d2_GetTutCh3SubStep(void)
 {
 	unsigned short* p;

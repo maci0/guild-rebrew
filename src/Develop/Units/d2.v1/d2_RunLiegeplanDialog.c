@@ -13,7 +13,7 @@ void d2_RunGraveyardPickerDialog(
 
 /* ADDRESS: GOLD 0x00587480 */
 /* ADDRESS: GOLDTL 0x0058fa20 */
-/* ADDRESS: GOLDDE 0x005756e0 */
+/* ADDRESS: GOLDDETL 0x005756e0 */
 void d2_RunLiegeplanDialog(int p)
 {
 	d2_RunGraveyardPickerDialog(0, (char*) p, g_14b5730, 0, 0);

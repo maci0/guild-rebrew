@@ -46,7 +46,7 @@ void d2_DestroyForm(int);
 #define SOELDNER_ACCEPT 2
 #endif
 
-/* ADDRESS: GOLDDE 0x00597f50 */
+/* ADDRESS: GOLDDETL 0x00597f50 */
 /* ADDRESS: GOLD 0x005aa0d0 */
 int d2_PromptSoeldnerAmountDialog(void)
 {

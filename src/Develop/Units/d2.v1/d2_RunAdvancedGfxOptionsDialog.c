@@ -41,7 +41,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e2660 */
-/* ADDRESS: GOLDDE 0x005c3bb0 */
+/* ADDRESS: GOLDDETL 0x005c3bb0 */
 void d2_RunAdvancedGfxOptionsDialog(void)
 {
 	int i, flags, dialog, accepted, okBtn, cancelBtn, selection[4];

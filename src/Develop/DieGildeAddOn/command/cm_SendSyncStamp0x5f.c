@@ -8,7 +8,7 @@
 
 /* ADDRESS: GOLD 0x004cd760 */
 /* ADDRESS: GOLDTL 0x004ce320 */
-/* ADDRESS: GOLDDE 0x004bbac0 */
+/* ADDRESS: GOLDDETL 0x004bbac0 */
 void cm_SendSyncStamp0x5f(int* payload)
 {
 	char buf[0x9c];

@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004d1420 */
+/* ADDRESS: GOLDDETL 0x004d1420 */
 char* cut_CreateCharacterAtPosition(char* resource, float* position)
 {
 	if (*&cut_SkipMode != 0) {

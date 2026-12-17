@@ -16,7 +16,7 @@ void d2_ShowPersonalbuch(char*, char*);
 void d2_ShowLagerOptions(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00591640 */
+/* ADDRESS: GOLDDETL 0x00591640 */
 void d2_RunSchreibstubeMenu(char* e)
 {
 	int meister;

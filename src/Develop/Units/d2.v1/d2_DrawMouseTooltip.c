@@ -9,7 +9,7 @@ extern char io_OptShowCursorTxt;
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
-/* ADDRESS: GOLDDE 0x0051c090 */
+/* ADDRESS: GOLDDETL 0x0051c090 */
 void d2_DrawMouseTooltip(void)
 {
 	if (d2_HoverTextBuffer[0] != 0 && io_OptShowCursorTxt != 0) {

@@ -7,7 +7,7 @@ void d2_SetFormVisibility(int, int);
 int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
-/* ADDRESS: GOLDDE 0x00566290 */
+/* ADDRESS: GOLDDETL 0x00566290 */
 void d2_HideTutorialPrompt(void)
 {
 	d2_SetForm(d2_TutorialState[13], 0);

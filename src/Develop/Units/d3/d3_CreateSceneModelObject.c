@@ -36,7 +36,7 @@ void d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
 void d3_RegisterSceneObjectTl(MODEL_SCENE_OBJ* o);
 void d3_DisposeObject(MODEL_SCENE_OBJ* o);
 
-/* ADDRESS: GOLDDE 0x0043ad60 */
+/* ADDRESS: GOLDDETL 0x0043ad60 */
 MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b, int id)
 {
 	MODEL_SCENE_OBJ* o;

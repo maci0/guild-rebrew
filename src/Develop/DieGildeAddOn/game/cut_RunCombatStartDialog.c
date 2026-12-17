@@ -58,7 +58,7 @@ struct item_table {
 #endif
 
 /* ADDRESS: GOLDTL 0x004d5940 */
-/* ADDRESS: GOLDDE 0x004c2890 */
+/* ADDRESS: GOLDDETL 0x004c2890 */
 unsigned int cut_RunCombatStartDialog(int dialogState)
 {
 	char str[1024];

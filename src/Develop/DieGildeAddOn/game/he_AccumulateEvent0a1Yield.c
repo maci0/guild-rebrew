@@ -14,7 +14,7 @@ char* gm_LookupEntityRecordById(int);
 int gm_GetBuildingTechEffect(int, int, int);
 float gm_RandomFloat01(void);
 
-/* ADDRESS: GOLDDE 0x00563660 */
+/* ADDRESS: GOLDDETL 0x00563660 */
 void he_AccumulateEvent0a1Yield(char* u, int count)
 {
 	int found;

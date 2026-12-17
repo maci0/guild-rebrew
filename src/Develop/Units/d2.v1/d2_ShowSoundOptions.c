@@ -44,7 +44,7 @@ enum {
 	SOUND_TEXT_CANCEL
 };
 
-/* ADDRESS: GOLDDE 0x005c46a0 */
+/* ADDRESS: GOLDDETL 0x005c46a0 */
 void d2_ShowSoundOptions(void)
 {
 	int s2;

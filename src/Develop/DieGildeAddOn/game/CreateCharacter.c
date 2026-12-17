@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040b740 */
+/* ADDRESS: GOLDDETL 0x0040b740 */
 char* CreateCharacter(char** resource, float* x, float* y, float* z)
 {
 	float position[4];

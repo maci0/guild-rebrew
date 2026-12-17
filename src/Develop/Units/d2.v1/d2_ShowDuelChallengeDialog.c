@@ -184,7 +184,7 @@ void d2_DestroyForm(int);
 #define DUEL_ACCEPT 2
 #endif
 
-/* ADDRESS: GOLDDE 0x005b75d0 */
+/* ADDRESS: GOLDDETL 0x005b75d0 */
 int d2_ShowDuelChallengeDialog(unsigned char* e)
 {
 	int dlg;

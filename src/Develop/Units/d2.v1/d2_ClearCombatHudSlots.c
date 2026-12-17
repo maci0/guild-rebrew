@@ -21,7 +21,7 @@ void d2_DestroyElement(int slot);
 
 /* ADDRESS: GOLD 0x004cfe70 */
 /* ADDRESS: GOLDTL 0x004d0ec0 */
-/* ADDRESS: GOLDDE 0x004be1b0 */
+/* ADDRESS: GOLDDETL 0x004be1b0 */
 void d2_ClearCombatHudSlots(void)
 {
 	int i;

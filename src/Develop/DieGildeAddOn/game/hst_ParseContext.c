@@ -8,7 +8,7 @@
 typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 
 /* Attested name: hst_ParseContext (log strings at HST_BAD_CONTEXT, HST_WRONG_GROUP, HST_BAD_SLOT) */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define HST_SELECTOR_NAMES 0x62ad88
 #define HST_SELECTOR_END 0x62ad97
 #define HST_BAD_SLOT 0x62afe0
@@ -26,7 +26,7 @@ typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLD 0x004b21c0 */
-/* ADDRESS: GOLDDE 0x004a0620 */
+/* ADDRESS: GOLDDETL 0x004a0620 */
 int hst_ParseContext(char* text, int* arg, int* out)
 {
 	int id;

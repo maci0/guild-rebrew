@@ -8,7 +8,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00404b60 */
-/* ADDRESS: GOLDDE 0x00404090 */
+/* ADDRESS: GOLDDETL 0x00404090 */
 void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 {
 	int zero = 0;

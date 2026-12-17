@@ -7,7 +7,7 @@
 int sprintf(char*, const char*, ...);
 void d3_SetSubtreeVisible(char*, int);
 
-/* ADDRESS: GOLDDE 0x004fb4f0 */
+/* ADDRESS: GOLDDETL 0x004fb4f0 */
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 {
 	unsigned char* t;

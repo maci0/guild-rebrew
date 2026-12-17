@@ -45,13 +45,13 @@ int ai_FindEntityInFavorRange(
 );
 void he_FreeAction(char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
 #define ADDR_6A7E3C 0x6520ac
 #else
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
 /* ADDRESS: GOLDTL 0x00576c90 */
-/* ADDRESS: GOLDDE 0x0055cbc0 */
+/* ADDRESS: GOLDDETL 0x0055cbc0 */
 void he_RunAssassinAction(char* e)
 {
 	char text[0x100];

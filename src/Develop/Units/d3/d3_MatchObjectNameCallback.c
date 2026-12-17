@@ -2,7 +2,7 @@
 
 int strcmpi(int, int);
 
-/* ADDRESS: GOLDDE 0x004115f0 */
+/* ADDRESS: GOLDDETL 0x004115f0 */
 /* ADDRESS: GOLD 0x004118d0 */
 char d3_MatchObjectNameCallback(int scene_object, int search_name)
 {

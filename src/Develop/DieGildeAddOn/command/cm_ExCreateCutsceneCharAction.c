@@ -10,7 +10,7 @@ char* ch_FindCharacterByName(char*);
 int d3_GetContextIndex(int);
 char* ch_CreateAction(char*, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004ba3b0 */
+/* ADDRESS: GOLDDETL 0x004ba3b0 */
 int cm_ExCreateCutsceneCharAction(char* x, char* out)
 {
 	char* a;

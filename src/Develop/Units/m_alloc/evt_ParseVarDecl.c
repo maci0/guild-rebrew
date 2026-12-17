@@ -12,7 +12,7 @@ extern void evt_LogScriptError(int script, int pos, char* text);
 extern int evt_ParseFunctionArgs(int script, void* rec);
 
 /* ADDRESS: GOLDTL 0x00427830 */
-/* ADDRESS: GOLDDE 0x00422290 */
+/* ADDRESS: GOLDDETL 0x00422290 */
 unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 {
 	char name[32];

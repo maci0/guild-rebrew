@@ -24,7 +24,7 @@ LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 #define CREATE_WINDOW_PROC main_WindowProc
 #define WINDOW_FULLSCREEN_MODE 0
 #endif
-/* ADDRESS: GOLDDE 0x00520890 */
+/* ADDRESS: GOLDDETL 0x00520890 */
 /* ADDRESS: GOLD 0x00532560 */
 int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 {

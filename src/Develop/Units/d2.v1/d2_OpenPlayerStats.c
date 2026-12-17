@@ -50,7 +50,7 @@ void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Panel_player_stats[19];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5aaaa0: addresses read from its body (D18) */
 #define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
 #define ADDR_776AA0 0x71f840
 #define ADDR_7F4E18 0x79ceb8
@@ -73,7 +73,7 @@ extern char str_Panel_player_stats[19];
 #define ADDR_778914 0x778914
 #endif
 /* ADDRESS: GOLDTL 0x005c8c40 */
-/* ADDRESS: GOLDDE 0x005aaaa0 */
+/* ADDRESS: GOLDDETL 0x005aaaa0 */
 void d2_OpenPlayerStats(void)
 {
 	int out[3];

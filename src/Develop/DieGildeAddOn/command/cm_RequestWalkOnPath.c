@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004c5100 */
 /* ADDRESS: GOLDTL 0x004c5b50 */
-/* ADDRESS: GOLDDE 0x004b3480 */
+/* ADDRESS: GOLDDETL 0x004b3480 */
 void cm_RequestWalkOnPath(int entity_id, int cell_x, int cell_y, int target_id)
 {
 	char packet[0x9c];

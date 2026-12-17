@@ -8,7 +8,7 @@ extern int main_RunFrameLoop(int handler_fn, int flags);
 #define SOUND_FLAG (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c))
 
 /* ADDRESS: GOLDTL 0x005ad260 */
-/* ADDRESS: GOLDDE 0x00591d70 */
+/* ADDRESS: GOLDDETL 0x00591d70 */
 void d2_RunKerkermeisterMenu(char* obj)
 {
 	int handle;

@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c5010 */
 /* ADDRESS: GOLDTL 0x004c5a60 */
-/* ADDRESS: GOLDDE 0x004b3390 */
+/* ADDRESS: GOLDDETL 0x004b3390 */
 void cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId)
 {
 	char buf[0x9c];

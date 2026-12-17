@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c48e0 */
 /* ADDRESS: GOLDTL 0x004c5250 */
-/* ADDRESS: GOLDDE 0x004b2c60 */
+/* ADDRESS: GOLDDETL 0x004b2c60 */
 int cm_SendProdObjekt(int building_id, unsigned short item_id, int amount)
 {
 	char buf[0x9c];
@@ -19,7 +19,7 @@ int cm_SendProdObjekt(int building_id, unsigned short item_id, int amount)
 
 /* ADDRESS: GOLD 0x004c4960 */
 /* ADDRESS: GOLDTL 0x004c52d0 */
-/* ADDRESS: GOLDDE 0x004b2ce0 */
+/* ADDRESS: GOLDDETL 0x004b2ce0 */
 void cm_RequestClearLagerslot(int entity_id, unsigned short item_id)
 {
 	char buf[0x9c];

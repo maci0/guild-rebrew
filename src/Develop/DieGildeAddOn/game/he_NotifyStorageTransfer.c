@@ -8,7 +8,7 @@ extern char str_empty[];
 void io_FormatTextBuffer(void*, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597850 */
+/* ADDRESS: GOLDDETL 0x00597850 */
 void he_NotifyStorageTransfer(void* entity, void* otherEntity, int count, int tableIndex)
 {
 	char t;

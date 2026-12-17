@@ -8,7 +8,7 @@ extern void** d3_ShadowRenderToSurfaces[];
 
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
-/* ADDRESS: GOLDDE 0x0044c440 */
+/* ADDRESS: GOLDDETL 0x0044c440 */
 void d3_AllocShadowTextures(void)
 {
 	unsigned int s;

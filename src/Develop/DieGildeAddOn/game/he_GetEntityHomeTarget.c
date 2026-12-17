@@ -10,7 +10,7 @@ char* gm_QueryEntities(int, int, int, int);
 char* sim_StartEntityQueryByType(char*);
 
 /* ADDRESS: GOLDTL 0x00567170 */
-/* ADDRESS: GOLDDE 0x0054d1b0 */
+/* ADDRESS: GOLDDETL 0x0054d1b0 */
 int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 {
 	char* q;

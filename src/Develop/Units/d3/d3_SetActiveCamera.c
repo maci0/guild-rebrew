@@ -4,7 +4,7 @@
 
 void d3_InvalidateSceneRenderCache(unsigned char);
 
-/* ADDRESS: GOLDDE 0x00432b70 */
+/* ADDRESS: GOLDDETL 0x00432b70 */
 void d3_SetActiveCamera(char* camera)
 {
 	if (camera == d3_ActiveCamera) {

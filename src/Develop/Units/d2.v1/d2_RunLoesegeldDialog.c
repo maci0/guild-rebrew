@@ -74,7 +74,7 @@ extern double g_5eed10;
 #endif
 
 /* ADDRESS: GOLDTL 0x005aeab0 */
-/* ADDRESS: GOLDDE 0x005934b0 */
+/* ADDRESS: GOLDDETL 0x005934b0 */
 /* ADDRESS: GOLD 0x005a5680 */
 void d2_RunLoesegeldDialog(char* rec)
 {

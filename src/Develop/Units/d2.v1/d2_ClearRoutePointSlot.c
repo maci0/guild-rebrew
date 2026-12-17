@@ -5,7 +5,7 @@
 /* d2_ClearRoutePointSlot -- release the entry's handle and clear the pair. */
 
 /* ADDRESS: GOLDTL 0x004bfc70 */
-/* ADDRESS: GOLDDE 0x004ad7f0 */
+/* ADDRESS: GOLDDETL 0x004ad7f0 */
 void d2_ClearRoutePointSlot(int index)
 {
 	d2_DestroyElement(d2_RadioSlots[index].id);

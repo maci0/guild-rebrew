@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050c7d0 */
-/* ADDRESS: GOLDDE 0x004f7570 */
+/* ADDRESS: GOLDDETL 0x004f7570 */
 int gm_SumBuildingComponentValues(int idx, int type)
 {
 	BUILDING_PROTOTYPE* e;

@@ -33,7 +33,7 @@ char* gm_GetEntityTableEntry(char*);
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0055c740 */
-/* ADDRESS: GOLDDE 0x00542990 */
+/* ADDRESS: GOLDDETL 0x00542990 */
 void he_RunHireWorkerJob(char* ctx)
 {
 	char text[0x400];

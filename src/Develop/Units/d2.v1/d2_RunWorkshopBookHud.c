@@ -9,7 +9,7 @@ int RegisterStatusText(char*, int, int);
 void d2_OpenMeisterbriefDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 
-/* ADDRESS: GOLDDE 0x005803d0 */
+/* ADDRESS: GOLDDETL 0x005803d0 */
 void d2_RunWorkshopBookHud(int a)
 {
 	int x;

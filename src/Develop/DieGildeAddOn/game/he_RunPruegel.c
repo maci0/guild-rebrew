@@ -31,7 +31,7 @@ void he_FreeAction(int action);
 extern char str_NACHRICHTEN_HS_17[19];
 extern char str_Pruegel[7];
 /* ADDRESS: GOLDTL 0x00562ba0 */
-/* ADDRESS: GOLDDE 0x00548d70 */
+/* ADDRESS: GOLDDETL 0x00548d70 */
 /* ADDRESS: GOLD 0x0055a980 */
 void he_RunPruegel(int eventCursor)
 {

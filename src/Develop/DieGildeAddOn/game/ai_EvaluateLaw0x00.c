@@ -8,7 +8,7 @@ int gm_SumStraftatSeverity(int);
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004903c0 */
-/* ADDRESS: GOLDDE 0x0047f270 */
+/* ADDRESS: GOLDDETL 0x0047f270 */
 int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 {
 	float skill;

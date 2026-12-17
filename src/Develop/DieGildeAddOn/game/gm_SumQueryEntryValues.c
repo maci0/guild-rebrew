@@ -5,7 +5,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x0050b810 */
-/* ADDRESS: GOLDDE 0x004f8000 */
+/* ADDRESS: GOLDDETL 0x004f8000 */
 int gm_SumQueryEntryValues(int list)
 {
 	OBJECT_INSTANCE* entry;

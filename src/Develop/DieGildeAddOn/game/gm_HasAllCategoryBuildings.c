@@ -11,7 +11,7 @@ struct BUILDING_OWNERSHIP_STATS {
 /* SIZE 0xc */
 
 /* ADDRESS: GOLDTL 0x004b4dc0 */
-/* ADDRESS: GOLDDE 0x004a30b0 */
+/* ADDRESS: GOLDDETL 0x004a30b0 */
 int gm_HasAllCategoryBuildings(int entity, int holder, char* spec)
 {
 	struct BUILDING_OWNERSHIP_STATS stats;

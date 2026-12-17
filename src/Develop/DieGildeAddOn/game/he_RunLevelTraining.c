@@ -27,7 +27,7 @@ void he_RegisterApEvent(int, char*, int, int);
 
 /* ADDRESS: GOLD 0x00549680 */
 /* ADDRESS: GOLDTL 0x005516e0 */
-/* ADDRESS: GOLDDE 0x00537a90 */
+/* ADDRESS: GOLDDETL 0x00537a90 */
 void he_RunLevelTraining(char* t)
 {
 	char c;

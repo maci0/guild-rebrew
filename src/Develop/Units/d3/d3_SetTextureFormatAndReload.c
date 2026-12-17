@@ -3,7 +3,7 @@
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0045d090 */
-/* ADDRESS: GOLDDE 0x00452040 */
+/* ADDRESS: GOLDDETL 0x00452040 */
 char d3_SetTextureFormatAndReload(char* a, int v)
 {
 	if (a != 0) {

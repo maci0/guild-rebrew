@@ -23,7 +23,7 @@ int d2_FinishHistoryMissionDialog(void);
 
 /* ADDRESS: GOLD 0x004b5ef0 */
 /* ADDRESS: GOLDTL 0x004b60c0 */
-/* ADDRESS: GOLDDE 0x004a4350 */
+/* ADDRESS: GOLDDETL 0x004a4350 */
 int d2_DispatchMissionDialog(void)
 {
 	if (gm_SelectedMissionIndex == 5) {
@@ -34,7 +34,7 @@ int d2_DispatchMissionDialog(void)
 
 /* ADDRESS: GOLD 0x004b60f0 */
 /* ADDRESS: GOLDTL 0x004b62c0 */
-/* ADDRESS: GOLDDE 0x004a4550 */
+/* ADDRESS: GOLDDETL 0x004a4550 */
 int d2_DispatchMissionBriefing(void)
 {
 	if (gm_SelectedMissionIndex == 5) {
@@ -45,7 +45,7 @@ int d2_DispatchMissionBriefing(void)
 
 /* ADDRESS: GOLD 0x004b62a0 */
 /* ADDRESS: GOLDTL 0x004b6470 */
-/* ADDRESS: GOLDDE 0x004a4700 */
+/* ADDRESS: GOLDDETL 0x004a4700 */
 int d2_HandleMissionTurnEnd(void)
 {
 	if (nt_ClientSocket != -1) {

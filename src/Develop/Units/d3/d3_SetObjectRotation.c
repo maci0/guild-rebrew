@@ -7,7 +7,7 @@ void d3_BuildEulerRotationMatrix(float*, char*);
 void d3_TraverseSceneObjects(int, char*, int, void*);
 void d3_ClearAuxSlotState(void);
 
-/* ADDRESS: GOLDDE 0x00431df0 */
+/* ADDRESS: GOLDDETL 0x00431df0 */
 void d3_SetObjectRotation(char* o, int* v)
 {
 	float n[4];

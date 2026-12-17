@@ -20,7 +20,7 @@ void d3_InvalidateFloorChunks(char* obj)
 }
 #else
 /* ADDRESS: GOLDTL 0x0043bf20 */
-/* ADDRESS: GOLDDE 0x00434be0 */
+/* ADDRESS: GOLDDETL 0x00434be0 */
 void d3_InvalidateFloorChunks(char* floor)
 {
 	int i;

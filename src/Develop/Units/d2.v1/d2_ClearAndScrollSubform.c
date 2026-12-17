@@ -36,7 +36,7 @@ int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 extern char g_1016198[];
 extern char s_6811b0[];
 
-/* ADDRESS: GOLDDE 0x005adcd0 */
+/* ADDRESS: GOLDDETL 0x005adcd0 */
 int d2_ClearAndScrollSubform(int dlg, int sel, int alt)
 {
 	int prev;

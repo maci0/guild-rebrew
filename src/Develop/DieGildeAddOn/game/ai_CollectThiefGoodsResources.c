@@ -67,7 +67,7 @@ char* he_fn_Handlung(void);
 char* gm_FindRecordById(int id);
 void gm_CalcEntityInventoryStats(int a, int* out);
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x474920: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x474920: paired native operands (D18) */
 #define ADDR_100B0C0 0xfb2c00
 #define ADDR_100D0C0 0xfb4c00
 #else
@@ -75,7 +75,7 @@ void gm_CalcEntityInventoryStats(int a, int* out);
 #define ADDR_100D0C0 0x100d0c0
 #endif
 /* ADDRESS: GOLDTL 0x00485970 */
-/* ADDRESS: GOLDDE 0x00474920 */
+/* ADDRESS: GOLDDETL 0x00474920 */
 void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
 {
 	int building;

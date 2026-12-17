@@ -20,7 +20,7 @@ void d2_OpenMeisterbriefDialog(int);
 void d2_OpenBlutracheDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 
-/* ADDRESS: GOLDDE 0x005c7cb0 */
+/* ADDRESS: GOLDDETL 0x005c7cb0 */
 void d2_RunZigeunerInteriorHud(int a)
 {
 	int zig;

@@ -13,7 +13,7 @@ int msx_AllocateSampleHandle(int h, char* slot);
 
 /* ADDRESS: GOLD 0x00425bc0 */
 /* ADDRESS: GOLDTL 0x00421fe0 */
-/* ADDRESS: GOLDDE 0x0041eeb0 */
+/* ADDRESS: GOLDDETL 0x0041eeb0 */
 int sb_Init(int id, int count, int channels, int bits, int rate)
 {
 	int r;

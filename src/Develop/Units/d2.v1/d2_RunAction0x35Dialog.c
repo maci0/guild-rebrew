@@ -40,7 +40,7 @@ unsigned short gm_RandomMod(int n);
 void cm_SendCopyEntityData(char* msg);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a31d0 */
+/* ADDRESS: GOLDDETL 0x005a31d0 */
 int d2_RunAction0x35Dialog(unsigned short* obj)
 {
 	int res;

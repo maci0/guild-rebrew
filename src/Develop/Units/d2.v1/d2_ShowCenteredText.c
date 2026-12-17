@@ -15,7 +15,7 @@ void d2_ClearPaintboxRect(int, int, int, int);
 /* clang-format on */
 void d2_SetElementFont(int, int);
 
-/* ADDRESS: GOLDDE 0x005aaef0 */
+/* ADDRESS: GOLDDETL 0x005aaef0 */
 void d2_ShowCenteredText(int text, int x, int y, int w, int font)
 {
 	int r;

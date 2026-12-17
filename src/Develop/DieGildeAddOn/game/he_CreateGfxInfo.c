@@ -12,7 +12,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
-/* ADDRESS: GOLDDE 0x0052cda0 */
+/* ADDRESS: GOLDDETL 0x0052cda0 */
 void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 {
 	char buf[0x200];

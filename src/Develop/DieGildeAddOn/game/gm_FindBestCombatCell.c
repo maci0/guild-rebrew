@@ -5,7 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004d3330 */
-/* ADDRESS: GOLDDE 0x004c0620 */
+/* ADDRESS: GOLDDETL 0x004c0620 */
 int gm_FindBestCombatCell(
 	char* self,
 	int centerCol,

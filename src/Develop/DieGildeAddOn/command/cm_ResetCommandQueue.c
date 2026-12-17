@@ -25,7 +25,7 @@ extern unsigned int cm_NextLocalTickDeadline;
 
 /* ADDRESS: GOLD 0x004c3480 */
 /* ADDRESS: GOLDTL 0x004c3d50 */
-/* ADDRESS: GOLDDE 0x004b1800 */
+/* ADDRESS: GOLDDETL 0x004b1800 */
 void cm_ResetCommandQueue(void)
 {
 	int i;

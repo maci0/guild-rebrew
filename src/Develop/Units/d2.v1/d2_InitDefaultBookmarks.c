@@ -10,7 +10,7 @@ unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
 unsigned char* gm_FindNextFilteredEntity(void);
 
-/* ADDRESS: GOLDDE 0x005782e0 */
+/* ADDRESS: GOLDDETL 0x005782e0 */
 void d2_InitDefaultBookmarks(void)
 {
 	int i;

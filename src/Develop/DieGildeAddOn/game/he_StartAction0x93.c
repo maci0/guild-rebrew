@@ -5,7 +5,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void sim_SetSyncParams(char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00561190 */
+/* ADDRESS: GOLDDETL 0x00561190 */
 void he_StartAction0x93(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);

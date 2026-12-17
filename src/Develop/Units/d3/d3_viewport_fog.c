@@ -45,7 +45,7 @@ extern unsigned char d3_WBufferEnabled;
 /* Sets the viewport and the perspective projection, skipping whichever of
  * the two did not change since the last call. */
 /* ADDRESS: GOLDTL 0x00436df0 */
-/* ADDRESS: GOLDDE 0x00430310 */
+/* ADDRESS: GOLDDETL 0x00430310 */
 void d3_SetViewportAndProjection(
 	float fov,
 	float aspect,
@@ -89,7 +89,7 @@ void d3_SetViewportAndProjection(
 }
 
 /* ADDRESS: GOLDTL 0x00436f70 */
-/* ADDRESS: GOLDDE 0x00430490 */
+/* ADDRESS: GOLDDETL 0x00430490 */
 void d3_SetFogEnabled(char on)
 {
 	if (((void**) d3_Direct3DDevice8) != 0 && (d3d_CapsRasterCaps & 0x40000) != 0 &&

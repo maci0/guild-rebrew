@@ -61,7 +61,7 @@ int cm_SendSetHE(int, Order*);
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_SendTraceEnd(char*);
 
-/* ADDRESS: GOLDDE 0x004f11a0 */
+/* ADDRESS: GOLDDETL 0x004f11a0 */
 void gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
 {
 	BUILDING_PROTOTYPE* office;

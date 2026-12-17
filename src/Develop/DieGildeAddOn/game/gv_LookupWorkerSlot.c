@@ -4,7 +4,7 @@
 
 int FindSlotEntryFiltered(int*, int, int, void*, int);
 
-/* ADDRESS: GOLDDE 0x004ddad0 */
+/* ADDRESS: GOLDDETL 0x004ddad0 */
 int gv_LookupWorkerSlot(int a1, int* a2)
 {
 	if (a2 == 0 || *a2 == -1) {

@@ -14,7 +14,7 @@ char* ch_CreateAction(char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00554170 */
+/* ADDRESS: GOLDDETL 0x00554170 */
 void he_RunDeathAnimation(char* u)
 {
 	char* h;

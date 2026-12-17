@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00564ae0 */
+/* ADDRESS: GOLDDETL 0x00564ae0 */
 int d2_CheckTutMsg1aNotCat12Node74(int* msg)
 {
 	unsigned char* e;

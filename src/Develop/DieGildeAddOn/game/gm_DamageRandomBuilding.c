@@ -111,7 +111,7 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 }
 #else
 /* ADDRESS: GOLDTL 0x004ba9f0 */
-/* ADDRESS: GOLDDE 0x004a8a90 */
+/* ADDRESS: GOLDDETL 0x004a8a90 */
 int gm_DamageRandomBuilding(int* noticeRequest)
 {
 	char buf[0x100];

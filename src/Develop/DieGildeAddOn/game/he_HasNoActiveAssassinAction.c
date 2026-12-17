@@ -5,7 +5,7 @@ extern int he_AssassinActionActiveMessage;
 /* clang-format on */
 void d2_ShowModalMessageBox(int, int);
 
-/* ADDRESS: GOLDDE 0x0056f5b0 */
+/* ADDRESS: GOLDDETL 0x0056f5b0 */
 int he_HasNoActiveAssassinAction(void* entry)
 {
 	void* match;

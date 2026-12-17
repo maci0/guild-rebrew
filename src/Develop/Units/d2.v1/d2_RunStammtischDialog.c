@@ -27,7 +27,7 @@ typedef struct PersonCard {
 	int unknown_34;
 } PersonCard;
 
-/* ADDRESS: GOLDDE 0x00586cc0 */
+/* ADDRESS: GOLDDETL 0x00586cc0 */
 /* ADDRESS: GOLDTL 0x005a1e40 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
 {

@@ -4,7 +4,7 @@
 #if defined(REBREW_GOLD)
 #define DEALS_FIRST 0x74e1e4
 #define DEALS_END 0x7585e4
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define DEALS_FIRST 0x77a3a4
 #define DEALS_END 0x7847a4
 #else
@@ -14,7 +14,7 @@
 
 /* ADDRESS: GOLD 0x0053f100 */
 /* ADDRESS: GOLDTL 0x00546ed0 */
-/* ADDRESS: GOLDDE 0x0052d4c0 */
+/* ADDRESS: GOLDDETL 0x0052d4c0 */
 void he_TickEventDeals(void)
 {
 	int p;

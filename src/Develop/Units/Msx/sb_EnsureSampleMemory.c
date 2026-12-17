@@ -3,7 +3,7 @@
 #include "Develop/Units/Msx/sb_bank_sample_slot.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* ADDRESS: GOLDDE 0x0041f790 */
+/* ADDRESS: GOLDDETL 0x0041f790 */
 /* ADDRESS: GOLD 0x004264a0 */
 /* ADDRESS: GOLDTL 0x00422910 */
 int sb_EnsureSampleMemory(int required_bytes)

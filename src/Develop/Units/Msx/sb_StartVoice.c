@@ -9,7 +9,7 @@ void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
 void msx_StartSample(int sampleHandle);
 
 /* ADDRESS: GOLDTL 0x00423670 */
-/* ADDRESS: GOLDDE 0x00420400 */
+/* ADDRESS: GOLDDETL 0x00420400 */
 int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 {
 	SOUND_VOICE* voice_state;

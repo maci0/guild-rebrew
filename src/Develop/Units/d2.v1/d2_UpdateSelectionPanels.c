@@ -38,7 +38,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent);
 void d2_ShowGebaeudeOptions(char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
-/* Selection snapshot globals; each has a GOLDTL, GOLD and GOLDDE data row. */
+/* Selection snapshot globals; each has a GOLDTL, GOLD and GOLDDETL data row. */
 extern char* d2_LastFocusedEntityObject;
 extern void* d2_PrevVisitedBuilding;
 extern void* d2_PrevInteriorBuilding;
@@ -47,7 +47,7 @@ extern void* d2_PrevSelectedBuilding;
 extern unsigned short* d2_LastSelectedItem;
 extern int d2_PrevSelectedPerson;
 extern int d2_PrevSelectedCount;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130 (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518130 (D18) */
 #define ADDR_774790 0x71d8ac
 #elif defined(REBREW_GOLD) /* GOLD native operand */
 #define ADDR_774790 0x6f23d4
@@ -55,7 +55,7 @@ extern int d2_PrevSelectedCount;
 #define ADDR_774790 0x774790
 #endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
-/* ADDRESS: GOLDDE 0x00518130 */
+/* ADDRESS: GOLDDETL 0x00518130 */
 void d2_UpdateSelectionPanels(void)
 {
 	int _dummy_87;

@@ -26,7 +26,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00559200 */
-/* ADDRESS: GOLDDE 0x0053f560 */
+/* ADDRESS: GOLDDETL 0x0053f560 */
 void he_BroadcastLeaderboard(char* o)
 {
 	int n;

@@ -7,7 +7,7 @@ unsigned short gm_RandomMod(int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00597020 */
+/* ADDRESS: GOLDDETL 0x00597020 */
 void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 {
 	char buf[0x200];

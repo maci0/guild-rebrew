@@ -23,7 +23,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int (*cb)(void), Hits*
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SetSubtreeVisible(int id, int on);
 
-/* ADDRESS: GOLDDE 0x004f0c30 */
+/* ADDRESS: GOLDDETL 0x004f0c30 */
 void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 {
 	int want[5];

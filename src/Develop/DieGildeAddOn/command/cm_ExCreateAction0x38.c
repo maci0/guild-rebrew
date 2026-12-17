@@ -9,7 +9,7 @@ int ch_CreateAction(char*, int, ...);
 
 /* ADDRESS: GOLD 0x004c9d00 */
 /* ADDRESS: GOLDTL 0x004ca8b0 */
-/* ADDRESS: GOLDDE 0x004b8090 */
+/* ADDRESS: GOLDDETL 0x004b8090 */
 int cm_ExCreateAction0x38(char* x, char* out)
 {
 	char buf[0x80];

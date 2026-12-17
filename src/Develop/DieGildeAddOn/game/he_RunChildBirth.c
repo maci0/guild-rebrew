@@ -16,7 +16,7 @@ int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005513d0 */
-/* ADDRESS: GOLDDE 0x00537780 */
+/* ADDRESS: GOLDDETL 0x00537780 */
 void he_RunChildBirth(char* action)
 {
 	int _dummy_15;

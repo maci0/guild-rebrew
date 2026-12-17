@@ -3,7 +3,7 @@ extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00566740 */
+/* ADDRESS: GOLDDETL 0x00566740 */
 int d2_BindTutorialAction(int action)
 {
 	int* p;

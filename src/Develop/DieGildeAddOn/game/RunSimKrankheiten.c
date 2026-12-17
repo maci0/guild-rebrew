@@ -46,7 +46,7 @@ void he_FreeAction(char*);
 
 /* One step of the disease simulation: walks twelve towns in a pseudo-random
  * order and rolls an illness for each one. */
-/* ADDRESS: GOLDDE 0x0053d230 */
+/* ADDRESS: GOLDDETL 0x0053d230 */
 /* ADDRESS: GOLDTL 0x00556ed0 */
 void RunSimKrankheiten(char* s)
 {

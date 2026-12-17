@@ -6,7 +6,7 @@ void d3_WrapEulerAnglesPi(float* out, char* base, float* a, float* b);
 char* ch_CreateAction(char* e, int kind, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040cad0 */
+/* ADDRESS: GOLDDETL 0x0040cad0 */
 int LookAtCharacter(char** character, char** target_character)
 {
 	float yaw_radians;

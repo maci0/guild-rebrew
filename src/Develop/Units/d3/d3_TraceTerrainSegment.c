@@ -21,7 +21,7 @@ extern float flt_1_0;
 
 void d3sm_3D2SuperMap(void*, D3_TERRAIN_VECTOR3*, int*, int*, float*);
 
-/* ADDRESS: GOLDDE 0x005cadf0 */
+/* ADDRESS: GOLDDETL 0x005cadf0 */
 int d3_TraceTerrainSegment(
 	void* map,
 	D3_TERRAIN_VECTOR3* from,

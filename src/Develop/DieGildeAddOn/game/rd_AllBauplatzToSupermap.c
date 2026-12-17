@@ -6,7 +6,7 @@
 int sprintf(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x004bdda0 */
-/* ADDRESS: GOLDDE 0x004ab920 */
+/* ADDRESS: GOLDDETL 0x004ab920 */
 void rd_AllBauplatzToSupermap(char** context, char* object)
 {
 	char msg[0x40];

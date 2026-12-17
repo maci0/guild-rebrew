@@ -1,7 +1,7 @@
 /* d3_IsPowerOfTwo: popcount32(value) == 1. */
 
 /* ADDRESS: GOLDTL 0x0044cba0 */
-/* ADDRESS: GOLDDE 0x00442b90 */
+/* ADDRESS: GOLDDETL 0x00442b90 */
 unsigned char d3_IsPowerOfTwo(int value)
 {
 	int i;
@@ -24,7 +24,7 @@ unsigned char d3_IsPowerOfTwo(int value)
 char* d3_ResolveTexturePath(int tex);
 unsigned char vfs_ReadBmpInfo(char* name, int* w, int* h, int z);
 
-/* ADDRESS: GOLDDE 0x00442bc0 */
+/* ADDRESS: GOLDDETL 0x00442bc0 */
 int d3_ValidateTextureDimensions(int tex, char verbose)
 {
 	char* name;

@@ -22,7 +22,7 @@ extern unsigned char g_entity_base[];
 #define ADDR_85A0A0 ((int) g_entity_base)
 #define ADDR_85A0A2 ((int) (g_entity_base + 2))
 /* ADDRESS: GOLDTL 0x004ff8f0 */
-/* ADDRESS: GOLDDE 0x004eb300 */
+/* ADDRESS: GOLDDETL 0x004eb300 */
 void gm_MaintainNpcPopulation(void)
 {
 	unsigned short _mk_97 = 0xffff;

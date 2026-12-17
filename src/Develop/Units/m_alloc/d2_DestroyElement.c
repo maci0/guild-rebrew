@@ -20,7 +20,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
 /* Releases one entity slot: runs the state-specific teardown, detaches it from
  * its window list and panel, then clears the slot record. */
 /* ADDRESS: GOLDTL 0x0046b2b0 */
-/* ADDRESS: GOLDDE 0x0045e930 */
+/* ADDRESS: GOLDDETL 0x0045e930 */
 void d2_DestroyElement(int id)
 {
 	char* e;

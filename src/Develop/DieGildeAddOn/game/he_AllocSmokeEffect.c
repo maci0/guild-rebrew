@@ -10,7 +10,7 @@ extern pos14_7f4c00 gm_GameTime;
 char* gm_LookupSpecialObject(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0053e1b0 */
+/* ADDRESS: GOLDDETL 0x0053e1b0 */
 void he_AllocSmokeEffect(char* o)
 {
 	BUILDING_RECORD* e;

@@ -31,7 +31,7 @@ void cm_StepCommandQueue(void);
 void main_ExitToFrameHandler(int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
 #define ADDR_7766A1 0x71f7c1
 #define ADDR_14AC490 0x14513f0
@@ -47,7 +47,7 @@ void d2_DestroyForm(int);
 #define ADDR_14AC4A8 0x14ac4a8
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
-/* ADDRESS: GOLDDE 0x005c5800 */
+/* ADDRESS: GOLDDETL 0x005c5800 */
 void d2_RunPauseOptionsMenu(void)
 {
 	char message[0x200], preview[0x9600];

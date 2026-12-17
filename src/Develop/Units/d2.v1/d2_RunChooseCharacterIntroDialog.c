@@ -36,7 +36,7 @@ void d2_FreeWindowSlot(int);
 #define CHARACTER_INTRO_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLD 0x00536fe0 */
-/* ADDRESS: GOLDDE 0x005253c0 */
+/* ADDRESS: GOLDDETL 0x005253c0 */
 int d2_RunChooseCharacterIntroDialog(void)
 {
 	int result;

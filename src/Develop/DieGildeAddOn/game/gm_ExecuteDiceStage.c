@@ -4,7 +4,7 @@ void ai_RollWirtshausDice(void*, void*, int);
 void gm_AdvanceDiceStage(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x00492d60 */
-/* ADDRESS: GOLDDE 0x00481c10 */
+/* ADDRESS: GOLDDETL 0x00481c10 */
 int gm_ExecuteDiceStage(int* p, char* q, int kind)
 {
 	if (!gm_IsDiceStageValid((char*) p, q, kind)) {

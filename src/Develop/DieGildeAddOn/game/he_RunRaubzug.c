@@ -60,7 +60,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 int gm_GetMsgField(int, int*);
 
 /* ADDRESS: GOLDTL 0x0056ee80 */
-/* ADDRESS: GOLDDE 0x00554e40 */
+/* ADDRESS: GOLDDETL 0x00554e40 */
 void he_RunRaubzug(char* actionRecord)
 {
 	char msg[0x400];

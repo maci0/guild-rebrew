@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004c58a0 */
 /* ADDRESS: GOLDTL 0x004c6360 */
-/* ADDRESS: GOLDDE 0x004b3c20 */
+/* ADDRESS: GOLDDETL 0x004b3c20 */
 void cm_SendAssignOffice(CM_ASSIGN_OFFICE_BODY* body)
 {
 	char buf[0x9c];

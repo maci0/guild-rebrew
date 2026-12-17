@@ -42,7 +42,7 @@ int cm_SendSetHE(int, Order_54f0c0*);
 void he_FreeAction(Order_54f0c0*);
 
 /* ADDRESS: GOLDTL 0x0054f0c0 */
-/* ADDRESS: GOLDDE 0x00535560 */
+/* ADDRESS: GOLDDETL 0x00535560 */
 void he_RunDuellChallenge(Order_54f0c0* o)
 {
 	char buf[0x100];

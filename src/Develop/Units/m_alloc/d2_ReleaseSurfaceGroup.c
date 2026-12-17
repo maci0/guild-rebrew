@@ -21,7 +21,7 @@ void d2_ReleaseSurface(Item* p);
 void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0047ac60 */
-/* ADDRESS: GOLDDE 0x00469c50 */
+/* ADDRESS: GOLDDETL 0x00469c50 */
 void d2_ReleaseSurfaceGroup(Group* surfaceGroup)
 {
 	int itemIndex;

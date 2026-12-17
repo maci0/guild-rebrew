@@ -9,7 +9,7 @@ extern int d2_DefaultFontSpacing;
 D2_SHAPE_ENTRY* d2_GetBankEntry(char* p, int i);
 
 /* ADDRESS: GOLDTL 0x0046b520 */
-/* ADDRESS: GOLDDE 0x0045eba0 */
+/* ADDRESS: GOLDDETL 0x0045eba0 */
 int d2_MeasureTextWidth(char* inputText, int fontId)
 {
 	int len;

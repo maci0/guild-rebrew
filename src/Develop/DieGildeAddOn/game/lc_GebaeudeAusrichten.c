@@ -122,7 +122,7 @@ int main_RunFrameLoop(int, int);
 extern char str_sgebaeude_s_c_ogr[];
 #define ADDR_67F0C0 ((int) str_sgebaeude_s_c_ogr)
 /* ADDRESS: GOLDTL 0x005988b0 */
-/* ADDRESS: GOLDDE 0x0057e060 */
+/* ADDRESS: GOLDDETL 0x0057e060 */
 int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 {
 	LC_GEBAEUDE_FRAME f;

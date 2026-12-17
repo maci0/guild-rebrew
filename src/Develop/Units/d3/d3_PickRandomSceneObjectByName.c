@@ -14,7 +14,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*,
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 unsigned short gm_RandomMod(int);
 
-/* ADDRESS: GOLDDE 0x004aa980 */
+/* ADDRESS: GOLDDETL 0x004aa980 */
 char* d3_PickRandomSceneObjectByName(char* name)
 {
 	pickctx c;

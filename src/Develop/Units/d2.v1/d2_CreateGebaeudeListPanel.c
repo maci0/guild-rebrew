@@ -13,7 +13,7 @@ int d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 
 /* ADDRESS: GOLDTL 0x005c86b0 */
-/* ADDRESS: GOLDDE 0x005aa510 */
+/* ADDRESS: GOLDDETL 0x005aa510 */
 int d2_CreateGebaeudeListPanel(void)
 {
 	int count_label_id;
@@ -33,7 +33,7 @@ int d2_CreateGebaeudeListPanel(void)
 #if defined(REBREW_GOLD)
 	d2_PlayerStatsBuildingCount =
 		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x1d60));
-#elif defined(REBREW_GOLDDE) /* GOLDDE body pushes 0x720ea0 = &d2_PlayerStatsBuildingCount (0x71e458) + 0x2a48 */
+#elif defined(REBREW_GOLDDETL) /* GOLDDETL body pushes 0x720ea0 = &d2_PlayerStatsBuildingCount (0x71e458) + 0x2a48 */
 	d2_PlayerStatsBuildingCount =
 		d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x2a48));
 #else

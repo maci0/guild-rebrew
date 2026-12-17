@@ -22,7 +22,7 @@ typedef struct BLD_PRODUCER_PROTO {
 /* SIZE 0x24d */
 #pragma pack(pop)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4ec550: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4ec550: addresses read from its body (D18) */
 #define ADDR_8F9480 0x8a1520
 #define ADDR_99E0A0 0x946140
 #else
@@ -30,7 +30,7 @@ typedef struct BLD_PRODUCER_PROTO {
 #define ADDR_99E0A0 0x99e0a0
 #endif
 /* ADDRESS: GOLDTL 0x00500e40 */
-/* ADDRESS: GOLDDE 0x004ec550 */
+/* ADDRESS: GOLDDETL 0x004ec550 */
 void init_BuildObjectProducerTables(void)
 {
 	int kind;

@@ -11,7 +11,7 @@ char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
-/* ADDRESS: GOLDDE 0x00431ca0 */
+/* ADDRESS: GOLDDETL 0x00431ca0 */
 void d3_InvalidateSubTreeFlags(int node, int clearBit)
 {
 	d3_VisitSceneObjects(*(int*) CAMERA_HELPER_LIST, node, 0x1ff, CAMERA_HELPER_CALLBACK, clearBit & 0xff);

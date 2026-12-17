@@ -13,7 +13,7 @@ extern char evt_KeywordIf[];
 extern void* evt_ScriptErrorLog;
 extern char str_and[3];
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424340: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x424340: addresses read from its body (D18) */
 #define EVT_COMMAND_LINE_ARGS_ADDRESS 0x6611c0
 #define EVT_DELIMITER_SLOT_SPACE 0x1470842
 #define EVT_LITERAL_MINUS 0x62449c
@@ -52,7 +52,7 @@ extern char str_and[3];
 #define EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE_BYTES_4_TO_7 0x14cb414
 #define EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE_NUL 0x14cb3f8
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x424340: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x424340: paired native operands (D18) */
 #define EVT_LITERAL_DOT 0x623de8
 #define EVT_LITERAL_MULTISTEP_DIRECTIVE 0x6243f0
 #define EVT_LITERAL_MULTISTEP_DIRECTIVE_BYTES_4_TO_7 0x6243f4
@@ -266,7 +266,7 @@ extern char str_and[3];
 #define EVT_GLOBAL_VARIABLE_CAPACITY_ADDRESS 0x14cb8e8
 #endif
 /* ADDRESS: GOLDTL 0x00429920 */
-/* ADDRESS: GOLDDE 0x00424340 */
+/* ADDRESS: GOLDDETL 0x00424340 */
 int evt_AllocScriptEngineBuffers(void)
 {
 	unsigned long* p;

@@ -12,7 +12,7 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 int he_RegisterHandler(int, void*, void*);
 
-/* ADDRESS: GOLDDE 0x0052bae0 */
+/* ADDRESS: GOLDDETL 0x0052bae0 */
 int he_InitEventSystem(void)
 {
 	if (he_RegisterHandler(0, (void*) he_AllocNone, (void*) he_RunNone) != 0) {

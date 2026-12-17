@@ -11,7 +11,7 @@ OBJECT_INSTANCE* gm_AllocObjekt(int, int, int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 unsigned short gm_RandomMod(int);
 
-/* ADDRESS: GOLDDE 0x004fd220 */
+/* ADDRESS: GOLDDETL 0x004fd220 */
 void gm_InitChurchAndGuildStocks(void)
 {
 	int kinds[4];

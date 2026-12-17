@@ -54,7 +54,7 @@ int gm_GetMsgField(int a, int b);
 int sprintf(char* buf, char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /* ADDRESS: GOLDTL 0x0052ea30 */
-/* ADDRESS: GOLDDE 0x005173c0 */
+/* ADDRESS: GOLDDETL 0x005173c0 */
 void d2_UpdateSelectionPanel(void)
 {
 	char name[256];

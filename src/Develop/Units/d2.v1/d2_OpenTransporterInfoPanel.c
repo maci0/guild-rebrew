@@ -55,7 +55,7 @@ typedef struct D2_CONTROL_TL {
 #define FORM_BASE_X d2_ViewportWidth
 #endif
 
-/* ADDRESS: GOLDDE 0x00516de0 */
+/* ADDRESS: GOLDDETL 0x00516de0 */
 void d2_OpenTransporterInfoPanel(unsigned short* e)
 {
 	unsigned short* parent;

@@ -50,7 +50,7 @@ extern int d3_NextTextureId;
 Tex* d3_AllocTextureSlot(int, int);
 
 /* ADDRESS: GOLDTL 0x0045d1e0 */
-/* ADDRESS: GOLDDE 0x00452190 */
+/* ADDRESS: GOLDDETL 0x00452190 */
 Tex* d3_CloneTexture(Tex* source, int style_key, char clone_animation_frames)
 {
 	Tex* clone;

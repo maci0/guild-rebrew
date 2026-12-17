@@ -7,7 +7,7 @@ int d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4);
 #endif
 
 /* ADDRESS: GOLDTL 0x005d0460 */
-/* ADDRESS: GOLDDE 0x005b1e70 */
+/* ADDRESS: GOLDDETL 0x005b1e70 */
 int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
 {
 	char* p;
@@ -28,7 +28,7 @@ int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
 	return d2_RunLawTargetSelectDialog(s, a2, a3, a4);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE) && !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x005d04b0 */
 void d2_IgnoreLawTargetEvent(void)
 {

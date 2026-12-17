@@ -43,7 +43,7 @@ int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int
 
 /* ADDRESS: GOLD 0x005970d0 */
 /* ADDRESS: GOLDTL 0x005a02b0 */
-/* ADDRESS: GOLDDE 0x00585130 */
+/* ADDRESS: GOLDDETL 0x00585130 */
 int d2_RunMeisterpruefungDialog(void)
 {
 	float grade;

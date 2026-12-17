@@ -10,7 +10,7 @@
 #define VA_6B5C58 0x6b5c58
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define GRID_CACHE_X 0x620284
 #define GRID_CACHE_Y 0x620288
 #define UNIVERSE_CACHE_A 0x65ef74
@@ -24,7 +24,7 @@
 
 /* ADDRESS: GOLD 0x0040af90 */
 /* ADDRESS: GOLDTL 0x0040bdc0 */
-/* ADDRESS: GOLDDE 0x0040acc0 */
+/* ADDRESS: GOLDDETL 0x0040acc0 */
 void ch_ResetGridAndUniverseCache(void)
 {
 	*(int*) GRID_CACHE_X = -1;

@@ -2,7 +2,7 @@
 #define D2_POPUP_WINDOW_VALUE_ADDRESS 0x00f8f39c
 #define D2_POPUP_WINDOW_STRIDE 0x3c4
 #define D2_POPUP_WINDOW_VALUE_TYPE short
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define D2_POPUP_WINDOW_VALUE_ADDRESS 0x00fbb62c
 #define D2_POPUP_WINDOW_STRIDE 0x3cc
 #define D2_POPUP_WINDOW_VALUE_TYPE int
@@ -30,7 +30,7 @@ typedef struct {
 } Ent21c;
 
 /* ADDRESS: GOLDTL 0x004cfab0 */
-/* ADDRESS: GOLDDE 0x004bcf90 */
+/* ADDRESS: GOLDDETL 0x004bcf90 */
 void d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 {
 	int rect[4];

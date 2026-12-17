@@ -47,7 +47,7 @@ __inline static void fill0_5dc5e0(char* dst, int size)
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x005dc5e0 */
-/* ADDRESS: GOLDDE 0x005bdb80 */
+/* ADDRESS: GOLDDETL 0x005bdb80 */
 int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 {
 	char buf[0xf8];

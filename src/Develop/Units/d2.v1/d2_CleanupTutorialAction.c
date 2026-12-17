@@ -2,7 +2,7 @@ extern int* d2_TutorialState;
 
 void d2_CloseActionPopup(void*);
 
-/* ADDRESS: GOLDDE 0x00565e50 */
+/* ADDRESS: GOLDDETL 0x00565e50 */
 int d2_CleanupTutorialAction(void)
 {
 	char* p;

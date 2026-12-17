@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x00410160 */
-/* ADDRESS: GOLDDE 0x0040ef60 */
+/* ADDRESS: GOLDDETL 0x0040ef60 */
 int SetEmitterDirection(char** a, int* x, int* y, int* z)
 {
 	char* e;

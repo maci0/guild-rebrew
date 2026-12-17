@@ -80,7 +80,7 @@ void d3_SetSnowEffectOptions(int*, int, ...);
 void d3_SetRainEffectOptions(int*, int, ...);
 
 /* ADDRESS: GOLDTL 0x0052a3a0 */
-/* ADDRESS: GOLDDE 0x005135b0 */
+/* ADDRESS: GOLDDETL 0x005135b0 */
 void gm_UpdateWeatherAndSky(void* now, int flag)
 {
 	char buf[12];

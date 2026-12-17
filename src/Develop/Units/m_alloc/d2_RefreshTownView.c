@@ -114,7 +114,7 @@ struct town_frame {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_GameTime;
 extern int d2_HudTopBarXOffsets[];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define REFRESH_ADDR_14AD034 0x1451f94
 #define REFRESH_ADDR_14AD040 0x1451fa0
 #define REFRESH_ADDR_14AD030 0x1451f90
@@ -168,7 +168,7 @@ extern int d2_HudTopBarXOffsets[];
 #define REFRESH_ADDR_10161BC 0x10161bc
 #endif
 /* ADDRESS: GOLDTL 0x00527f60 */
-/* ADDRESS: GOLDDE 0x00511170 */
+/* ADDRESS: GOLDDETL 0x00511170 */
 void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 {
 	struct town_frame fr;

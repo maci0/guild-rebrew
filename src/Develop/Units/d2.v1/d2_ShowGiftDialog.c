@@ -28,7 +28,7 @@ extern char str_gift[5];
 extern char str_misc_geschenck[15];
 
 /* ADDRESS: GOLDTL 0x005d2470 */
-/* ADDRESS: GOLDDE 0x005b3cd0 */
+/* ADDRESS: GOLDDETL 0x005b3cd0 */
 int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 {
 	unsigned char _mk_26 = -1;

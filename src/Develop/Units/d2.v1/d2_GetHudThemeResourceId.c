@@ -10,7 +10,7 @@ extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005102b0 */
+/* ADDRESS: GOLDDETL 0x005102b0 */
 int d2_GetHudThemeResourceId(void)
 {
 	int r;

@@ -3,7 +3,7 @@
 unsigned short* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
-/* ADDRESS: GOLDDE 0x004faaf0 */
+/* ADDRESS: GOLDDETL 0x004faaf0 */
 float gm_CalcAvgEntityFavor(int entityIdx, int count, int* ids)
 {
 	float sum;

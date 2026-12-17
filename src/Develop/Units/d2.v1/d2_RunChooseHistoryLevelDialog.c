@@ -16,7 +16,7 @@ void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004b43f0 */
-/* ADDRESS: GOLDDE 0x004a26e0 */
+/* ADDRESS: GOLDDETL 0x004a26e0 */
 int d2_RunChooseHistoryLevelDialog(int n)
 {
 	int b0;

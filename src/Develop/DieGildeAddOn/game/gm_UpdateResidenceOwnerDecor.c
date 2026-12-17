@@ -5,7 +5,7 @@ void* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word
 void* gm_NextEntityQueryMatch(void);
 void d3_UpdateEntityStageMeshes(unsigned char* e, void* q, int k);
 
-/* ADDRESS: GOLDDE 0x004f1000 */
+/* ADDRESS: GOLDDETL 0x004f1000 */
 void gm_UpdateResidenceOwnerDecor(unsigned char* e)
 {
 	void* list[32];

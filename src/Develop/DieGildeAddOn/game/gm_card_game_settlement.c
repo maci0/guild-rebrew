@@ -34,7 +34,7 @@ typedef struct {
 extern slot_1007ce8 g_1007ce8[];
 
 /* ADDRESS: GOLDTL 0x004a8770 */
-/* ADDRESS: GOLDDE 0x00496ac0 */
+/* ADDRESS: GOLDDETL 0x00496ac0 */
 void gm_CollectCardGameAnte(void)
 {
 	((CARD_GAME_ANTE_CTX*) gm_CardGameState)->fa0 = ((CARD_GAME_ANTE_CTX*) gm_CardGameState)->fac * 3;
@@ -47,7 +47,7 @@ void gm_CollectCardGameAnte(void)
 }
 
 /* ADDRESS: GOLDTL 0x004a87b0 */
-/* ADDRESS: GOLDDE 0x00496b00 */
+/* ADDRESS: GOLDDETL 0x00496b00 */
 void gm_SettleCardGameRound(void)
 {
 	int i;

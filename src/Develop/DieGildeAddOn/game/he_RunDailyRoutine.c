@@ -33,14 +33,14 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54d5d0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x54d5d0: addresses read from its body (D18) */
 #define ADDR_85A20C 0x8022ac
 #elif defined(REBREW_GOLD)
 #define ADDR_85A20C 0x7d60ec
 #else
 #define ADDR_85A20C 0x85a20c
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DAILY_7F4E0C 0x79ceac
 #define DAILY_7F4E04 0x79cea4
 #define DAILY_7F4E24 0x79cec4
@@ -64,7 +64,7 @@ int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00567590 */
-/* ADDRESS: GOLDDE 0x0054d5d0 */
+/* ADDRESS: GOLDDETL 0x0054d5d0 */
 void he_RunDailyRoutine(char* action)
 {
 	char* p;

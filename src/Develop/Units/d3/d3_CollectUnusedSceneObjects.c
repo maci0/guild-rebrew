@@ -72,7 +72,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 }
 #else
 /* ADDRESS: GOLDTL 0x00598150 */
-/* ADDRESS: GOLDDE 0x0057d900 */
+/* ADDRESS: GOLDDETL 0x0057d900 */
 void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 {
 	float pa[4];

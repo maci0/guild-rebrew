@@ -27,7 +27,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb
 char* d3_FindSceneObject(char* rootObj, int flags, char* ptr, char* name);
 char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
 /* ADDRESS: GOLDTL 0x004bd4e0 */
-/* ADDRESS: GOLDDE 0x004ab060 */
+/* ADDRESS: GOLDDETL 0x004ab060 */
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 {
 	char name[0x40];

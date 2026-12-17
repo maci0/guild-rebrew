@@ -12,7 +12,7 @@ extern pos14_7f4c00 gm_GameTime;
 void he_FreeAction(char* p);
 void gm_AddTime(pos14_7f4c00* s, int a, int b, int c);
 
-/* ADDRESS: GOLDDE 0x00538d50 */
+/* ADDRESS: GOLDDETL 0x00538d50 */
 void he_StartTaschendieb(char* p)
 {
 	int i;

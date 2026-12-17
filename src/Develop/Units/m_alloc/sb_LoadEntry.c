@@ -153,7 +153,7 @@ int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 }
 #else
 /* ADDRESS: GOLDTL 0x00422ad0 */
-/* ADDRESS: GOLDDE 0x0041f950 */
+/* ADDRESS: GOLDDETL 0x0041f950 */
 int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 {
 	FILE* bank_file;

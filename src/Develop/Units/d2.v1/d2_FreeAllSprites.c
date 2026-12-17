@@ -4,7 +4,7 @@
 
 void d2_ReleaseOverlaySprite(int);
 
-/* ADDRESS: GOLDDE 0x00466300 */
+/* ADDRESS: GOLDDETL 0x00466300 */
 void d2_FreeAllSprites(void)
 {
 	int a;

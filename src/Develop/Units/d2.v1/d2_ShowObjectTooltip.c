@@ -20,7 +20,7 @@ typedef struct D2_WIN {
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x576830: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x576830: paired native operands (D18) */
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_699058 0x6435d8
 #define ADDR_699059 0x6435d9
@@ -61,7 +61,7 @@ int gm_FindBuildingOwner(int);
 float gm_CalcBuildingProductivity(int, int, int*);
 
 /* ADDRESS: GOLDTL 0x00590b80 */
-/* ADDRESS: GOLDDE 0x00576830 */
+/* ADDRESS: GOLDDETL 0x00576830 */
 int d2_ShowObjectTooltip(int itemId)
 {
 	int arr[32];

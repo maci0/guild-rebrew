@@ -73,7 +73,7 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 }
 #else
 /* ADDRESS: GOLDTL 0x004382e0 */
-/* ADDRESS: GOLDDE 0x00431530 */
+/* ADDRESS: GOLDDETL 0x00431530 */
 int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 {
 	int count;

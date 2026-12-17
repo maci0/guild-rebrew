@@ -8,7 +8,7 @@ int sprintf(char*, const char*, ...);
 void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597280 */
+/* ADDRESS: GOLDDETL 0x00597280 */
 void he_BroadcastReaperEvent(void)
 {
 	char buf[0x40];

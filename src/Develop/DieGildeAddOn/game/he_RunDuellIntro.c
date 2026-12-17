@@ -64,7 +64,7 @@ typedef struct {
 #define DUELL_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
 #endif
 /* ADDRESS: GOLDTL 0x0054f600 */
-/* ADDRESS: GOLDDE 0x00535aa0 */
+/* ADDRESS: GOLDDETL 0x00535aa0 */
 void he_RunDuellIntro(char* o)
 {
 	char* duel_action;

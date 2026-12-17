@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x004bbd20 */
-/* ADDRESS: GOLDDE 0x004a9c70 */
+/* ADDRESS: GOLDDETL 0x004a9c70 */
 void gm_AllocAmbientAnimals(void)
 {
 	void* p;

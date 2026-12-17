@@ -5,7 +5,7 @@
 
 void io_FormatTextBuffer(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e3240 */
+/* ADDRESS: GOLDDETL 0x004e3240 */
 int he_HandleMedicusRequest(void* entity, void* request)
 {
 	int mode;

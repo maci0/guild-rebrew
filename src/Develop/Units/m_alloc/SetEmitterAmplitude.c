@@ -9,7 +9,7 @@
 #define EMITTER_AMPLITUDE_OFFSET 0x48
 #endif
 
-/* ADDRESS: GOLDDE 0x0040ee20 */
+/* ADDRESS: GOLDDETL 0x0040ee20 */
 /* ADDRESS: GOLD 0x0040f110 */
 /* ADDRESS: GOLDTL 0x00410020 */
 int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v)

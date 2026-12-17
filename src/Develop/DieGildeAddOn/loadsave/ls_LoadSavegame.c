@@ -74,7 +74,7 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 int m_FreeTracked(int ptr);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
-/* ADDRESS: GOLDDE 0x0050abf0 */
+/* ADDRESS: GOLDDETL 0x0050abf0 */
 int ls_LoadSavegame(char* savegamePath)
 {
 	void* stream;

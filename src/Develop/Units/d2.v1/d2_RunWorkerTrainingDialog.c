@@ -96,7 +96,7 @@ int sv_ClearObjectSelection(void);
 void d2_DrawPanelFrame(int, int, int);
 
 /* ADDRESS: GOLDTL 0x005c79a0 */
-/* ADDRESS: GOLDDE 0x005a9840 */
+/* ADDRESS: GOLDDETL 0x005a9840 */
 void d2_RunWorkerTrainingDialog(unsigned char* obj)
 {
 	unsigned char _mk_53 = 0x6c;

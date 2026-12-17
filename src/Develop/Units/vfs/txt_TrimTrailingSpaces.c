@@ -2,7 +2,7 @@
 
 #pragma intrinsic(strlen)
 
-/* ADDRESS: GOLDDE 0x00425770 */
+/* ADDRESS: GOLDDETL 0x00425770 */
 void txt_TrimTrailingSpaces(char* s)
 {
 	int n;

@@ -38,7 +38,7 @@ int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00566470 */
+/* ADDRESS: GOLDDETL 0x00566470 */
 int d2_ShowTutorialStep(void)
 {
 	int k;

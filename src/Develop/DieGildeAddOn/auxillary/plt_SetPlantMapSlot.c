@@ -16,7 +16,7 @@ typedef struct PLANT_SLOT {
 } PLANT_SLOT;
 
 /* ADDRESS: GOLDTL 0x004bcda0 */
-/* ADDRESS: GOLDDE 0x004aac20 */
+/* ADDRESS: GOLDDETL 0x004aac20 */
 char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
 {
 	PLANT_SLOT* table;

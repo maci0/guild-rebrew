@@ -8,7 +8,7 @@ int gm_CalcBuildingRepairCost(char*, int);
 /* The inventory entry also holds a second function at 0x4978d0 (180 bytes). */
 /* ADDRESS: GOLD 0x00497ce0 */
 /* ADDRESS: GOLDTL 0x004976e0 */
-/* ADDRESS: GOLDDE 0x00486160 */
+/* ADDRESS: GOLDDETL 0x00486160 */
 int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_request, char* treasury_request)
 {
 	int minv;

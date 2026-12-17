@@ -5,7 +5,7 @@
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
-/* ADDRESS: GOLDDE 0x00442f80 */
+/* ADDRESS: GOLDDETL 0x00442f80 */
 /* ADDRESS: GOLD 0x0044e960 */
 void d3_ParseMatNoMipMap(int unused, char* ctx)
 {

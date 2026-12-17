@@ -46,7 +46,7 @@ void cm_SendCopyEntityData(CITIZENSHIP_MSG*);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x0049a090 */
-/* ADDRESS: GOLDDE 0x00488510 */
+/* ADDRESS: GOLDDETL 0x00488510 */
 int ai_RunBuergerrecht(char* entity)
 {
 	CITIZENSHIP_MSG m;

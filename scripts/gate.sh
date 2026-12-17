@@ -409,10 +409,10 @@ fi
 # m_AllocTracked before this). Library-attributed rows are separate from
 # game recovery. This screen is skipped when the ignored SDK archive is
 # absent; supply it as documented in docs/directx-inputs.md to run it.
-echo "== lib-match d3dx8 (GOLDTL, GOLDDE)"
+echo "== lib-match d3dx8 (GOLDTL, GOLDDETL)"
 step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
-    for d3dx_spec in "Europa1400Gold_TL.exe:GOLDTL" "GildeGold_TL.exe:GOLDDE"; do
+    for d3dx_spec in "Europa1400Gold_TL.exe:GOLDTL" "GildeGold_TL.exe:GOLDDETL"; do
         d3dx_target="${d3dx_spec%%:*}"
         d3dx_module="${d3dx_spec##*:}"
         lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target "$d3dx_target" --allow scripts/library-match-allow.txt --json 2>&1)

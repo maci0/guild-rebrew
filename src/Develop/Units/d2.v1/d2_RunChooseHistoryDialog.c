@@ -54,7 +54,7 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define HISTORY_ENTER_SCRIPT 0x62512c
 #define HISTORY_LEAVE_SCRIPT 0x625110
 #define HISTORY_ACCEPT_ACTION 0
-#elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x524ec0: paired native operands (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x524ec0: paired native operands (D18) */
 extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
@@ -88,7 +88,7 @@ int d2_RunChooseHistoryDialog(void);
 #define HISTORY_CALLBACK ((int) d2_RunChooseHistoryDialog)
 #define ADDR_68116C ((int) str_Menu_CHOOSEHISTORY)
 /* ADDRESS: GOLDTL 0x0053dc20 */
-/* ADDRESS: GOLDDE 0x00524ec0 */
+/* ADDRESS: GOLDDETL 0x00524ec0 */
 int d2_RunChooseHistoryDialog(void)
 {
 #if defined(REBREW_GOLD)

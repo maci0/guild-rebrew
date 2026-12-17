@@ -20,7 +20,7 @@ void m_FreeTracked(void*);
 /* Registers a named script variable bound to a C variable. */
 /* ADDRESS: GOLD 0x00427570 */
 /* ADDRESS: GOLDTL 0x00425d90 */
-/* ADDRESS: GOLDDE 0x00420860 */
+/* ADDRESS: GOLDDETL 0x00420860 */
 struct var_425d90* evt_RegisterVariable(char* name, void* ptr, int type)
 {
 	struct var_425d90* vars;

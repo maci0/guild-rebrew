@@ -18,7 +18,7 @@ int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x00536bd0 */
+/* ADDRESS: GOLDDETL 0x00536bd0 */
 void he_RunMeisterpruefungPrompt(char* u)
 {
 	int v;

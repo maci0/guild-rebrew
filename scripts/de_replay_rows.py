@@ -1,12 +1,13 @@
-"""Replay the German rows (GOLDDE, SERVERDE) of an earlier branch state onto the current tree.
+"""Replay the German rows (GOLDDETL, SERVERDE) of an earlier branch state onto the current tree.
 
 usage: uv run --frozen python scripts/de_replay_rows.py <rows.json> [--apply]
 
 rows.json lists the earlier rows (module, va, name, symbol, kind, size, cflags, toolchain, blocker)
-with `new_file`: the file of the current English row with the same object symbol (GOLDDE -> GOLDTL,
-SERVERDE -> SERVER), as `rebrew` names it after upstream moves and merges. For each row an
-ADDRESS anchor is added above that definition (`add_address_anchor`) and, with
-``--apply``, the row is written through the locked writers; without it, nothing is written.
+with `new_file`: the file of the current English row with the same object symbol
+(GOLDDETL -> GOLDTL, SERVERDE -> SERVER), as `rebrew` names it after upstream moves and
+merges. For each row an ADDRESS anchor is added above that definition (`add_address_anchor`)
+and, with ``--apply``, the row is written through the locked writers; without it, nothing is
+written.
 Verdicts are measured afterwards with ``rebrew test``/``verify``.
 Run scripts/de_dedupe_anchors.py --apply next (alternative #if definitions).
 """
@@ -53,7 +54,7 @@ for r in missing[:10]:
 if apply:
     for p, t in changed.items():
         p.write_text(t, encoding="latin-1", newline="")
-    for target, mod in (("GildeGold_TL.exe", "GOLDDE"), ("server_de.dll", "SERVERDE")):
+    for target, mod in (("GildeGold_TL.exe", "GOLDDETL"), ("server_de.dll", "SERVERDE")):
         cfg = require_config(target=target, json_mode=True)
         sel = [r for r in done if r["module"] == mod]
         record_function_rows(

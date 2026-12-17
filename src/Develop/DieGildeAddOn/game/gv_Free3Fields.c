@@ -7,7 +7,7 @@
 /* Frees a 3-field slot: releases the two tracked pointers at
  * +0x24 and +0x28 (if set), then the slot itself. */
 
-/* ADDRESS: GOLDDE 0x00450850 */
+/* ADDRESS: GOLDDETL 0x00450850 */
 void gv_Free3Fields(int* slot)
 {
 	if (slot == 0) {

@@ -73,7 +73,7 @@ extern int g_623870;    /* GOLD 0x00623870: the panel's value gauge */
 extern char* g_144adb0; /* GOLD 0x0144adb0: text shown after the person count */
 #endif
 
-/* ADDRESS: GOLDDE 0x00517140 */
+/* ADDRESS: GOLDDETL 0x00517140 */
 /* ADDRESS: GOLD 0x00529130 */
 void d2_OpenPersonInfoPanel(char* e)
 {

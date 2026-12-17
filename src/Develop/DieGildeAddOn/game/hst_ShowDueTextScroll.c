@@ -22,7 +22,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x004b3490 */
-/* ADDRESS: GOLDDE 0x004a17b0 */
+/* ADDRESS: GOLDDETL 0x004a17b0 */
 void hst_ShowDueTextScroll(void)
 {
 	char text[0x1fb8];

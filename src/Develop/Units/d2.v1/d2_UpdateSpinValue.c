@@ -19,7 +19,7 @@ typedef struct Spin {
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x00473f50 */
-/* ADDRESS: GOLDDE 0x00466c50 */
+/* ADDRESS: GOLDDETL 0x00466c50 */
 void d2_UpdateSpinValue(Spin* p, int v, int a3, int a4)
 {
 	int step;

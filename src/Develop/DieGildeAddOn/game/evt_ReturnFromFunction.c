@@ -6,7 +6,7 @@ extern int evt_ReturnValue;
 int evt_EvaluateExpression(int);
 void evt_RequestScriptExit(int);
 
-/* ADDRESS: GOLDDE 0x00421f90 */
+/* ADDRESS: GOLDDETL 0x00421f90 */
 void evt_ReturnFromFunction(void)
 {
 	int x;

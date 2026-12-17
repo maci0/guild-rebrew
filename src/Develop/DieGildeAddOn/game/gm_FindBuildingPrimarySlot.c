@@ -12,7 +12,7 @@ void* gm_QueryEntities(int, int, int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x005049a0 */
-/* ADDRESS: GOLDDE 0x004efd20 */
+/* ADDRESS: GOLDDETL 0x004efd20 */
 void* gm_FindBuildingPrimarySlot(unsigned char* building)
 {
 	BUILDING_PROTOTYPE* type;

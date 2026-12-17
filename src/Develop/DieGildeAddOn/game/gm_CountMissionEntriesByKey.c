@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x004b3b40 */
 /* ADDRESS: GOLDTL 0x004b3cb0 */
-/* ADDRESS: GOLDDE 0x004a1fa0 */
+/* ADDRESS: GOLDDETL 0x004a1fa0 */
 int gm_CountMissionEntriesByKey(int key)
 {
 	int count;

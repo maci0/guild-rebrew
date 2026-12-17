@@ -72,7 +72,7 @@ float eval_ObjektPreis2Credits(int, unsigned char);
 char* gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0050cf50 */
-/* ADDRESS: GOLDDE 0x004f7ce0 */
+/* ADDRESS: GOLDDETL 0x004f7ce0 */
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent)
 {
 	char* record;

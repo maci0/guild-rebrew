@@ -7,7 +7,7 @@ extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
 int strcmpi(char*, char*);
 int sprintf(char*, char*, ...);
 
-/* ADDRESS: GOLDDE 0x004abac0 */
+/* ADDRESS: GOLDDETL 0x004abac0 */
 char* rd_GetBKSize(char* name)
 {
 	char buf[0x40];

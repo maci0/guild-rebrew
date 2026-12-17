@@ -44,7 +44,7 @@ int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
 void d2_ShowModalMessageBox(char*, int);
 
-/* ADDRESS: GOLDDE 0x005b81b0 */
+/* ADDRESS: GOLDDETL 0x005b81b0 */
 int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 {
 	Info x;

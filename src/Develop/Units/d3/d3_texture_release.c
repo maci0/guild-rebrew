@@ -22,7 +22,7 @@ extern unsigned int d3_ShadowMaxTextureSize;
 extern void** d3_ShadowRenderToSurfaces[];
 
 /* ADDRESS: GOLDTL 0x00456b10 */
-/* ADDRESS: GOLDDE 0x0044c2d0 */
+/* ADDRESS: GOLDDETL 0x0044c2d0 */
 void d3_ReleaseMeshSlotTextures(char* s)
 {
 	int* p;
@@ -51,7 +51,7 @@ void d3_ReleaseMeshSlotTextures(char* s)
 }
 
 /* ADDRESS: GOLDTL 0x00456c10 */
-/* ADDRESS: GOLDDE 0x0044c3d0 */
+/* ADDRESS: GOLDDETL 0x0044c3d0 */
 void d3_ReleaseAllShadowTextures(void)
 {
 	unsigned int i;

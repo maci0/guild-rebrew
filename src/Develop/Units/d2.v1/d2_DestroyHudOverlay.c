@@ -10,7 +10,7 @@ void d2_SetFormVisibility(int h, int v);
 void d2_DestroyElement(int h);
 void d2_SetSlotVisibility(int h, int v);
 
-/* ADDRESS: GOLDDE 0x005104f0 */
+/* ADDRESS: GOLDDETL 0x005104f0 */
 void d2_DestroyHudOverlay(void)
 {
 	if (d2_InfoPanelFormId != -1) {

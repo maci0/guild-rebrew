@@ -4,7 +4,7 @@
 #pragma intrinsic(memset)
 
 /* ADDRESS: GOLDTL 0x00591c30 */
-/* ADDRESS: GOLDDE 0x005778e0 */
+/* ADDRESS: GOLDDETL 0x005778e0 */
 void d2_ClearBookmarkSlot(char* bookmark)
 {
 	*(int*) (bookmark + 4) = -1;
@@ -23,7 +23,7 @@ typedef struct {
 extern Slot_779d00 main_CameraBookmarks[];
 
 /* ADDRESS: GOLDTL 0x00591c40 */
-/* ADDRESS: GOLDDE 0x005778f0 */
+/* ADDRESS: GOLDDETL 0x005778f0 */
 void d2_ResetBookmarkSlots(void)
 {
 	int i;
@@ -92,7 +92,7 @@ extern char io_LastKeyScancode;
 #define BOOKMARK_SAVE_TEXT_SLOT 0x144236c
 #define BOOKMARK_CLEAR_TEXT_SLOT 0x1442368
 #define BOOKMARK_EMPTY_TEXT_SLOT 0x1442334
-#elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x577b50, paired with GOLDTL operands (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x577b50, paired with GOLDTL operands (D18) */
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define BOOKMARK_FORM_NAME 0x653cf8
 #define BOOKMARK_BUILDING_FORMAT 0x653cec
@@ -110,7 +110,7 @@ extern char io_LastKeyScancode;
 #define BOOKMARK_EMPTY_TEXT_SLOT 0x14ad494
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
-/* ADDRESS: GOLDDE 0x00577b50 */
+/* ADDRESS: GOLDDETL 0x00577b50 */
 void d2_RunGebHotkeysDialog(void)
 {
 	int action_buttons[2];
@@ -131,7 +131,7 @@ void d2_RunGebHotkeysDialog(void)
 	int scroll_text_id;
 	char label_text[0x100];
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	previous_selection = -1;
 	radio_group_id = -1;
 #else

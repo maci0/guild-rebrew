@@ -29,7 +29,7 @@ typedef struct Cell {
 
 extern unsigned long d3_LastReleaseRefCount;
 
-/* ADDRESS: GOLDDE 0x004346a0 */
+/* ADDRESS: GOLDDETL 0x004346a0 */
 void d3_ReleaseTerrainSurfaces(char* o)
 {
 	Cell(*cells)[8];

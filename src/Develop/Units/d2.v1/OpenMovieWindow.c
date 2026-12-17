@@ -86,7 +86,7 @@ extern const GUID CLSID_FilterGraph;
 #define ADDR_66F960 ((int) &IID_IMediaControl)
 #define ADDR_6707A0 ((int) &CLSID_FilterGraph)
 /* ADDRESS: GOLDTL 0x0041e680 */
-/* ADDRESS: GOLDDE 0x0041c0b0 */
+/* ADDRESS: GOLDDETL 0x0041c0b0 */
 int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int h, int flags)
 {
 	int result;

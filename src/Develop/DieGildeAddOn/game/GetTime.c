@@ -8,7 +8,7 @@
 extern volatile int gm_GameTicks;
 #endif
 
-/* ADDRESS: GOLDDE 0x0040b2d0 */
+/* ADDRESS: GOLDDETL 0x0040b2d0 */
 int GetTime(void)
 {
 	return gm_GameTicks * tb_TimerDelay;

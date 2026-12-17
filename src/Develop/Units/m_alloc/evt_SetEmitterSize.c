@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x004101d0 */
-/* ADDRESS: GOLDDE 0x0040efd0 */
+/* ADDRESS: GOLDDETL 0x0040efd0 */
 int evt_SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
 {
 	char* allocation;

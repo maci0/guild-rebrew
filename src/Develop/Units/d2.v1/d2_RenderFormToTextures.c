@@ -39,7 +39,7 @@ void d2_RenderFormToTextures(int slot)
 }
 #else
 /* ADDRESS: GOLDTL 0x00471490 */
-/* ADDRESS: GOLDDE 0x00464990 */
+/* ADDRESS: GOLDDETL 0x00464990 */
 void d2_RenderFormToTextures(int k)
 {
 	char* base;

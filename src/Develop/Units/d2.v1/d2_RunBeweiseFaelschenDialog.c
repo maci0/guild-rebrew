@@ -111,7 +111,7 @@ typedef struct FORGE_BUILDING {
 #pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00589d00 */
-/* ADDRESS: GOLDDE 0x0056f9c0 */
+/* ADDRESS: GOLDDETL 0x0056f9c0 */
 /* ADDRESS: GOLD 0x005816c0 */
 void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {

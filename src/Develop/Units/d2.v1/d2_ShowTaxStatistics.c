@@ -14,7 +14,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
-/* ADDRESS: GOLDDE 0x004e8000 */
+/* ADDRESS: GOLDDETL 0x004e8000 */
 void d2_ShowTaxStatistics(void)
 {
 	int h;

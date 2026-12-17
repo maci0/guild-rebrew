@@ -12,7 +12,7 @@ extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLD 0x004a8520 */
 /* ADDRESS: GOLDTL 0x004a8640 */
-/* ADDRESS: GOLDDE 0x00496990 */
+/* ADDRESS: GOLDDETL 0x00496990 */
 void gm_DealInitialCards(void)
 {
 	int j;

@@ -1,10 +1,10 @@
-"""Bind German v2.06 twins (GOLDDE client, SERVERDE server) to the shared English definitions.
+"""Bind German v2.06 twins (GOLDDETL client, SERVERDE server) to the shared English definitions.
 
 usage: uv run --frozen python scripts/de_bind_twins.py [client|server] [--apply]
 
 For every EN->DE pair in the mode's maps (docs/de/) whose English row (GOLDTL or SERVER)
 has a C definition (status EXACT, RELOC, NEAR_MATCHING or SIZE_MISMATCH) and whose German
-identity is still unbound, add `/* ADDRESS: GOLDDE|SERVERDE 0x... */` above that definition in
+identity is still unbound, add `/* ADDRESS: GOLDDETL|SERVERDE 0x... */` above that definition in
 the shared source. The German rows (same file, name and symbol) and their SIZE (plus any
 per-function compiler options, both taken from the English twin) are written through
 Rebrew's locked metadata writers. No STATUS is written:
@@ -40,7 +40,7 @@ MODES: dict[str, Mode] = {
     "client": Mode(
         target="GildeGold_TL.exe",
         en="GOLDTL",
-        de="GOLDDE",
+        de="GOLDDETL",
         maps=[
             "docs/de/map-en-de.csv",
             "docs/de/map-en-de-aligned.csv",

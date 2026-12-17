@@ -5,7 +5,7 @@
 
 void ch_DestroyCharacter(void*);
 
-/* ADDRESS: GOLDDE 0x004030c0 */
+/* ADDRESS: GOLDDETL 0x004030c0 */
 char* ch_CreateAtPosition(char* resource, float* position)
 {
 	char* p;

@@ -7,7 +7,7 @@ int he_HasNoActiveAction0x9a(int, char*);
 void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005776a0 */
-/* ADDRESS: GOLDDE 0x0055d5d0 */
+/* ADDRESS: GOLDDETL 0x0055d5d0 */
 int he_StartAction0x9a(unsigned char* e)
 {
 	int r;

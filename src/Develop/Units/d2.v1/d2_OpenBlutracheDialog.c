@@ -58,7 +58,7 @@ void cm_SendCopyEntityData(struct msg*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005c7910 */
+/* ADDRESS: GOLDDETL 0x005c7910 */
 void d2_OpenBlutracheDialog(char* e)
 {
 	int ids[2];

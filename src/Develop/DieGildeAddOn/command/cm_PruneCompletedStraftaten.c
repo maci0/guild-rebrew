@@ -6,7 +6,7 @@ void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLD 0x004f3700 */
 /* ADDRESS: GOLDTL 0x004f5830 */
-/* ADDRESS: GOLDDE 0x004e18d0 */
+/* ADDRESS: GOLDDETL 0x004e18d0 */
 void cm_PruneCompletedStraftaten(void)
 {
 	int i;

@@ -29,7 +29,7 @@ extern float d3_CameraHeightStep;
 
 void d3_SetNodePosition(View* v, Vec4* p);
 
-/* ADDRESS: GOLDDE 0x00513f80 */
+/* ADDRESS: GOLDDETL 0x00513f80 */
 void d3_AdjustCameraHeight(void)
 {
 	float step;

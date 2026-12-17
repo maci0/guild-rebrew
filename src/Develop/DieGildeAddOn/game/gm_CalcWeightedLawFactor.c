@@ -5,7 +5,7 @@
    pointer; the product goes through a float temporary, so its load issues
    before the out store. */
 /* ADDRESS: GOLD 0x4f9d40 */
-/* ADDRESS: GOLDDE 0x004e7f10 */
+/* ADDRESS: GOLDDETL 0x004e7f10 */
 /* ADDRESS: GOLD 0x004f9d40 */
 float gm_CalcWeightedLawFactor(int* out)
 {

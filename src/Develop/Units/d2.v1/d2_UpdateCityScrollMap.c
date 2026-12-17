@@ -58,7 +58,7 @@ void d2_DestroyGuiElement(int);
 #define MAP_CLIP_TOP (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_top)
 #define MAP_CLIP_BOTTOM (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_bottom)
 #define MAP_FORM (*(char**) &((D2_CONTROL_GOLD*) d2_Controls)[*slot].value_040)
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x595bf0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x595bf0: addresses read from its body (D18) */
 #define ADDR_86834C 0x8103ec
 #define ADDR_868350 0x8103f0
 #define ADDR_1015F40 0xfbb3a0
@@ -101,7 +101,7 @@ void d2_DestroyGuiElement(int);
 #define MAP_FORM (*(char**) &((D2_CONTROL_TL*) d2_Controls)[*slot].value_050)
 #endif
 /* ADDRESS: GOLDTL 0x005b11f0 */
-/* ADDRESS: GOLDDE 0x00595bf0 */
+/* ADDRESS: GOLDDETL 0x00595bf0 */
 /* ADDRESS: GOLD 0x005a7e20 */
 void d2_UpdateCityScrollMap(int* state)
 {

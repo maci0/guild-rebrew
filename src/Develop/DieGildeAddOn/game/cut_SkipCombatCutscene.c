@@ -3,7 +3,7 @@ void cut_ResolveSimpleCombat(void*);
 void cut_RunTacticalCombat(void*, void*);
 
 /* ADDRESS: GOLDTL 0x004da170 */
-/* ADDRESS: GOLDDE 0x004c6e60 */
+/* ADDRESS: GOLDDETL 0x004c6e60 */
 void cut_SkipCombatCutscene(void* p, void* q)
 {
 	if (cut_DuelTurnCounter == 0) {

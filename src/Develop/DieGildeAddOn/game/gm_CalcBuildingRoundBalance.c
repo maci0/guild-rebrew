@@ -32,7 +32,7 @@ int gm_SumQueryEntryValues(int, unsigned char b);
 
 /* ADDRESS: GOLD 0x00508db0 */
 /* ADDRESS: GOLDTL 0x0050c1b0 */
-/* ADDRESS: GOLDDE 0x004f6f50 */
+/* ADDRESS: GOLDDETL 0x004f6f50 */
 int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 {
 	unsigned char* row;

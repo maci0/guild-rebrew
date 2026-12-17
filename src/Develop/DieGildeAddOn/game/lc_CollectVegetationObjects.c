@@ -4,7 +4,7 @@ extern char str_vg[];
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0057da80 */
+/* ADDRESS: GOLDDETL 0x0057da80 */
 /* ADDRESS: GOLD 0x0058fa00 */
 char lc_CollectVegetationObjects(char* obj, void* list)
 {

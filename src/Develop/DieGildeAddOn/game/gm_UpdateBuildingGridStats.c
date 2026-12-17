@@ -16,7 +16,7 @@ int gm_PosToStatsGrid(char* pos, int* x, int* y);
 int gm_CalculateGebaeudeValue(void* e, int k);
 
 /* ADDRESS: GOLDTL 0x004fa750 */
-/* ADDRESS: GOLDDE 0x004e6530 */
+/* ADDRESS: GOLDDETL 0x004e6530 */
 void gm_UpdateBuildingGridStats(void)
 {
 	float values[64];

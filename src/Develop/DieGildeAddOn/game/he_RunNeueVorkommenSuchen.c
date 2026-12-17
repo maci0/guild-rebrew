@@ -12,7 +12,7 @@ void he_FreeAction(char*);
 #define NEW_RESOURCE_DISMISS 2
 #endif
 
-/* ADDRESS: GOLDDE 0x00558d20 */
+/* ADDRESS: GOLDDETL 0x00558d20 */
 void he_RunNeueVorkommenSuchen(char* e)
 {
 	int id;

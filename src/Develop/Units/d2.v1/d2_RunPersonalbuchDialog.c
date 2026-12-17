@@ -115,7 +115,7 @@ extern char* txt_NoEntityName;
 extern int io_RightButtonReleased;
 void d2_RunPersonalbuchDialog(char* building, char* winCtx);
 #define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ADDR_14ABBB0 0x1450b10
 #define ADDR_14ABBD4 0x1450b34
 #else
@@ -123,7 +123,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx);
 #define ADDR_14ABBD4 0x14abbd4
 #endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
-/* ADDRESS: GOLDDE 0x0059b0b0 */
+/* ADDRESS: GOLDDETL 0x0059b0b0 */
 void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 {
 	int cnt;

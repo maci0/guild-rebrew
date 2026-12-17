@@ -18,14 +18,14 @@ void gm_KillAllSpieler(void);
 /* Inferred 32-slot entity lookup. */
 #ifdef REBREW_GOLD
 #define gm_SMALL_ENTITY_BASE ((int) gm_SmallEntityTable)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define gm_SMALL_ENTITY_BASE 0x95c7c0
 #else
 #define gm_SMALL_ENTITY_BASE 0x9b4a40
 #endif
 
 /* ADDRESS: GOLDTL 0x004cef30 */
-/* ADDRESS: GOLDDE 0x004bc490 */
+/* ADDRESS: GOLDDETL 0x004bc490 */
 int gm_LookupEntityRecordIn32SlotTable(int search_id)
 {
 	char* base_cursor;
@@ -55,7 +55,7 @@ char d3_GridPointToWorld(void*, int, int, float*);
 
 /* ADDRESS: GOLD 0x004d2010 */
 /* ADDRESS: GOLDTL 0x004d3070 */
-/* ADDRESS: GOLDDE 0x004c0360 */
+/* ADDRESS: GOLDDETL 0x004c0360 */
 float gm_ScorePositionBalance(char* self, int x, int z, float range)
 {
 	ENTITY_SLOT* e;
@@ -137,7 +137,7 @@ void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLD 0x004d2c00 */
 /* ADDRESS: GOLDTL 0x004d3c60 */
-/* ADDRESS: GOLDDE 0x004c0f50 */
+/* ADDRESS: GOLDDETL 0x004c0f50 */
 int cut_GetCombatActionWeights(int id)
 {
 	char* e;

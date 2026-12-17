@@ -36,7 +36,7 @@ void d3snd_QueueSound(int, int, char*, int, int);
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00554f00 */
-/* ADDRESS: GOLDDE 0x0053b2b0 */
+/* ADDRESS: GOLDDETL 0x0053b2b0 */
 void he_RunTitleGrantEvent(char* obj)
 {
 	ENTITY_RECORD_VIEW* p;

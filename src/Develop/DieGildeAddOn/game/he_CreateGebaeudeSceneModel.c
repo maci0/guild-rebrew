@@ -29,7 +29,7 @@ void d3_UpdateObjectHierarchyLighting(char*);
 #endif
 void d3_UpdateBuildStageMeshes(char*);
 
-/* ADDRESS: GOLDDE 0x0055a260 */
+/* ADDRESS: GOLDDETL 0x0055a260 */
 char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* kind, char* model, char* u)
 {
 	int saved;

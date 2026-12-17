@@ -7,7 +7,7 @@ float d3_ComputeYawToTarget(int h, float* pos);
 char* ch_CreateAction(char* e, int kind, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040cbc0 */
+/* ADDRESS: GOLDDETL 0x0040cbc0 */
 int LookAtObject(char** character, char** target_object)
 {
 	float target_position[4];

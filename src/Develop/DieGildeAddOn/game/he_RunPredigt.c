@@ -31,7 +31,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 int ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 
 /* ADDRESS: GOLDTL 0x0054a6a0 */
-/* ADDRESS: GOLDDE 0x00530b80 */
+/* ADDRESS: GOLDDETL 0x00530b80 */
 void he_RunPredigt(int action)
 {
 	int action_id;

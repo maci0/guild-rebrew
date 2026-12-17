@@ -92,7 +92,7 @@ typedef D2_CONTROL_TL SliderControl;
 #define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x)
 #endif
 
-/* ADDRESS: GOLDDE 0x00466d40 */
+/* ADDRESS: GOLDDETL 0x00466d40 */
 void d2_HandleSliderInput(void)
 {
 	int flags;

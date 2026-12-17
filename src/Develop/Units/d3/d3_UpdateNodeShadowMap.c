@@ -110,7 +110,7 @@ int d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00457290 */
-/* ADDRESS: GOLDDE 0x0044ca50 */
+/* ADDRESS: GOLDDETL 0x0044ca50 */
 char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2, char* a3)
 {
 	D3_SHADOW_MAP_MASTER* m;

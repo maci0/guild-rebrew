@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x004c5970 */
 /* ADDRESS: GOLDTL 0x004c6430 */
-/* ADDRESS: GOLDDE 0x004b3cf0 */
+/* ADDRESS: GOLDDETL 0x004b3cf0 */
 void cm_RequestChangePlayerHe(int entity_id, int kind, int unused)
 {
 	char buf[0x9c];

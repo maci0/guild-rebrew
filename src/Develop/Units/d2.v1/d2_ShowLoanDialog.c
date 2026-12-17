@@ -35,7 +35,7 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);
 
 /* Inferred name and source home; the native registry selects this callback. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5891a0: addresses read from its body */
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
 #define ADDR_10162F0 0xfbb750
@@ -51,7 +51,7 @@ int main_RunFrameLoop(void*, int);
 #define ADDR_1015F58 0x1015f58
 #endif
 /* ADDRESS: GOLDTL 0x005a4490 */
-/* ADDRESS: GOLDDE 0x005891a0 */
+/* ADDRESS: GOLDDETL 0x005891a0 */
 void d2_ShowLoanDialog(char* p)
 {
 	struct loan_offer rows[9];

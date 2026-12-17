@@ -23,7 +23,7 @@ void d3_SelectSceneContext(int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00559b80 */
+/* ADDRESS: GOLDDETL 0x00559b80 */
 void he_AllocGebaeudeBauen(char* u)
 {
 	char text[0x80];

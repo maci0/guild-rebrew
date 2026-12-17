@@ -38,7 +38,7 @@ typedef struct GOLDTL_TileUv {
 extern unsigned char d3_WBufferEnabled;
 
 /* ADDRESS: GOLDTL 0x00457f40 */
-/* ADDRESS: GOLDDE 0x0044d700 */
+/* ADDRESS: GOLDDETL 0x0044d700 */
 int d3_BuildShadowPatchFromHeightGrid(
 	void* vb,
 	void* ib,

@@ -11,7 +11,7 @@ unsigned short* gm_QueryEntities(int, int, ...);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00546f00 */
+/* ADDRESS: GOLDDETL 0x00546f00 */
 void he_InitTrainieren(char* u)
 {
 	ENTITY_SLOT* h;

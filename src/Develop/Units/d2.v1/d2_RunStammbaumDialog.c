@@ -67,7 +67,7 @@ typedef struct TreeRec {
 
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 extern char str_Special_Stammbaum[18];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define d2_WindowMetricsView ((s_1015f4c*) 0xfbb3ac)
 #define TREE_ADDRESS(tl, de, gold) (de)
 #elif defined(REBREW_GOLD)
@@ -77,7 +77,7 @@ extern char str_Special_Stammbaum[18];
 #endif
 
 /* ADDRESS: GOLDTL 0x005d0660 */
-/* ADDRESS: GOLDDE 0x005b1ec0 */
+/* ADDRESS: GOLDDETL 0x005b1ec0 */
 void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleTextToken, int frameLoopFlags)
 {
 	char buf[768];
@@ -709,7 +709,7 @@ void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleText
 }
 
 #undef TREE_ADDRESS
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef io_RightButtonReleased
 #undef d2_CurrentElementId

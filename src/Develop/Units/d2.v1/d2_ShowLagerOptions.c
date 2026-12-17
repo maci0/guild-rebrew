@@ -89,13 +89,13 @@ extern int gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a05a0: addresses read from its body (D18) */
 #define LAGER_ADDR(tl, de) (de)
 #else
 #define LAGER_ADDR(tl, de) (tl)
 #endif
 /* ADDRESS: GOLDTL 0x005be140 */
-/* ADDRESS: GOLDDE 0x005a05a0 */
+/* ADDRESS: GOLDDETL 0x005a05a0 */
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 {
 	unsigned int* prototype_or_next_word;

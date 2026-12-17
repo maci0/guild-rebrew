@@ -19,7 +19,7 @@ void d3_SetObjectRotation(void* object, void* rotation);
 
 #if defined(REBREW_GOLD)
 #define D3_ANIMATION_ADDRESS(tl, de, gold) gold
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4113a0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4113a0: addresses read from its body (D18) */
 #define D3_ANIMATION_ADDRESS(tl, de, gold) de
 #else
 #define D3_ANIMATION_ADDRESS(tl, de, gold) tl
@@ -40,7 +40,7 @@ typedef struct D3_ANIM_OPTS_BITS {
 } D3_ANIM_OPTS_BITS;
 
 /* ADDRESS: GOLDTL 0x00412b10 */
-/* ADDRESS: GOLDDE 0x004113a0 */
+/* ADDRESS: GOLDDETL 0x004113a0 */
 /* ADDRESS: GOLD 0x00411680 */
 unsigned int d3_AnimateObjectToTransform(
 	char* object,

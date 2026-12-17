@@ -1,7 +1,7 @@
 void io_FormatTextBuffer(void*, int, ...);
 int d2_ShowModalMessageBox(void*, int);
 
-/* ADDRESS: GOLDDE 0x0050f220 */
+/* ADDRESS: GOLDDETL 0x0050f220 */
 int d2_CheckActionBlocker(void* obj, int value)
 {
 	char buf[0x80];

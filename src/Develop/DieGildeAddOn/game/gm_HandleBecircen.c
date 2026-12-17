@@ -21,7 +21,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 int d2_OpenTargetPicker(Query*, char*, int, void*);
 
-/* ADDRESS: GOLDDE 0x005b8920 */
+/* ADDRESS: GOLDDETL 0x005b8920 */
 int gm_HandleBecircen(char* e, char* o)
 {
 	int r;

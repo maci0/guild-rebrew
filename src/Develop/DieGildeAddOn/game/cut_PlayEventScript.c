@@ -5,7 +5,7 @@ EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 int evt_RunScript(void* script);
 
 /* ADDRESS: GOLDTL 0x004e4470 */
-/* ADDRESS: GOLDDE 0x004d0e60 */
+/* ADDRESS: GOLDDETL 0x004d0e60 */
 int cut_PlayEventScript(int a)
 {
 	EVT_SCRIPT_RECORD* p;

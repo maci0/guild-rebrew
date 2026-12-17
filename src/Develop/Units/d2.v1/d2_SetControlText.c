@@ -61,7 +61,7 @@ D2_SHAPE_ENTRY* d2_GetBankEntry(int p, int i);
 int d2_MeasureTextWidth(char* s, int font);
 int d2_GetElementResourceSize(int slot, int* w, int* h);
 /* ADDRESS: GOLDTL 0x0046f9b0 */
-/* ADDRESS: GOLDDE 0x00462f10 */
+/* ADDRESS: GOLDDETL 0x00462f10 */
 void d2_SetControlText(int idx, char* text)
 {
 	D2_CTRL_TEXT_ENT* e;

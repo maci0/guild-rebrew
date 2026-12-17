@@ -82,7 +82,7 @@ void d3_UpdateSceneDetailLevel(int, int);
 #include "Develop/Units/d3/d3_d3d.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x005019d0 */
+/* ADDRESS: GOLDDETL 0x005019d0 */
 void d3_ResetWorldSceneState(void)
 {
 	int mode;

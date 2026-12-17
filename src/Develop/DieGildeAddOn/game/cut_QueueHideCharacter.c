@@ -11,7 +11,7 @@ char* gm_LookupEntityRecordIn32SlotTable(int);
 char* ch_CreateQueuedAction(int, void*, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
-/* ADDRESS: GOLDDE 0x004c52e0 */
+/* ADDRESS: GOLDDETL 0x004c52e0 */
 void cut_QueueHideCharacter(int* a)
 {
 	char* e;

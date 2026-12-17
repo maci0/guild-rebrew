@@ -22,13 +22,13 @@ extern void gm_AddTime(pos14_7f4c00*, int, int, int);
 extern int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 extern pos14_7f4c00 gm_GameTime;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x53a520: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x53a520: addresses read from its body (D18) */
 #define ADDR_6A5C7C 0x64feec
 #else
 #define ADDR_6A5C7C 0x6a5c7c
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
-/* ADDRESS: GOLDDE 0x0053a520 */
+/* ADDRESS: GOLDDETL 0x0053a520 */
 void he_RunUmlandPatrol(char* obj)
 {
 	int _dummy_1;

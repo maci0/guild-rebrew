@@ -8,7 +8,7 @@ float gm_GetSeasonPrice(int id, unsigned char k);
 
 /* ADDRESS: GOLD 0x0049c780 */
 /* ADDRESS: GOLDTL 0x0049c1c0 */
-/* ADDRESS: GOLDDE 0x0048ac00 */
+/* ADDRESS: GOLDDETL 0x0048ac00 */
 int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
 {
 	char* g;

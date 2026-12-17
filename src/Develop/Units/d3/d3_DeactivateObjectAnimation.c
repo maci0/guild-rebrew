@@ -36,7 +36,7 @@ void d3_DeactivateObjectAnimation(char* sceneObject, char* animationName)
 }
 #else
 /* ADDRESS: GOLDTL 0x004355d0 */
-/* ADDRESS: GOLDDE 0x0042eb90 */
+/* ADDRESS: GOLDDETL 0x0042eb90 */
 void d3_DeactivateObjectAnimation(char* sceneObject, const char* animationName)
 {
 	int slotIndex;

@@ -11,7 +11,7 @@ extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 OBJECT_INSTANCE* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, ...);
 
-/* ADDRESS: GOLDDE 0x004ef5d0 */
+/* ADDRESS: GOLDDETL 0x004ef5d0 */
 void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 {
 	OBJECT_INSTANCE* o;

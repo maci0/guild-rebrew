@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #define TRANSPORT_GAME_TIME (gm_GameTime)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
 #define TRANSPORT_VOICE_HANDLE ((*(int*) 0x71d8ec))
 #define TRANSPORT_VISITED_BUILDING ((*(char**) 0x71d7e0))
@@ -89,7 +89,7 @@ void d2_CloseWindow(int);
 int gm_IsGebaeudeOpen(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x0055ea30 */
-/* ADDRESS: GOLDDE 0x00544c40 */
+/* ADDRESS: GOLDDETL 0x00544c40 */
 void he_RunTransport(char* action)
 {
 	BUILDING_RECORD* transit_building;

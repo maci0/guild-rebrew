@@ -43,7 +43,7 @@ int cm_SendSetHE(int, char*);
 
 /* `close` is set in two if arms: one combined condition keeps it in a
  * register, three arms give it more slot weight than `o`. */
-/* ADDRESS: GOLDDE 0x00548360 */
+/* ADDRESS: GOLDDETL 0x00548360 */
 /* ADDRESS: GOLD 0x00559f70 */
 void he_InitSpionage(char* u)
 {

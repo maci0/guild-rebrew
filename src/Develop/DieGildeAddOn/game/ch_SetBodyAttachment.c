@@ -5,7 +5,7 @@ char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_StartChildAnimByName(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLDTL 0x00407800 */
-/* ADDRESS: GOLDDE 0x004069a0 */
+/* ADDRESS: GOLDDETL 0x004069a0 */
 void ch_SetBodyAttachment(char* e, int mode, char* name)
 {
 	char** slot = 0;

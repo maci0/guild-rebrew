@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0041f9d0 */
-/* ADDRESS: GOLDDE 0x0041ca30 */
+/* ADDRESS: GOLDDETL 0x0041ca30 */
 char* FindVideoByWindow(void* hwnd)
 {
 	char* node;

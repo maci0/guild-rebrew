@@ -24,7 +24,7 @@ extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
 
 /* ADDRESS: GOLDTL 0x00465ba0 */
-/* ADDRESS: GOLDDE 0x004597d0 */
+/* ADDRESS: GOLDDETL 0x004597d0 */
 char* d2_LoadObj(int resourceIndex, const char* path)
 {
 	char* resourceData;

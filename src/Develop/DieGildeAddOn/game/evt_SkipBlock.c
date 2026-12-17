@@ -5,7 +5,7 @@ extern char* evt_CurrentScript;
 #define BASE (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_basis.p)
 #define LEN (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge)
 
-/* ADDRESS: GOLDDE 0x00420e80 */
+/* ADDRESS: GOLDDETL 0x00420e80 */
 int evt_SkipBlock(char dir)
 {
 	int depth;

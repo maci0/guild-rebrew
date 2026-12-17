@@ -8,7 +8,7 @@ typedef struct D3_MESH_LINK {
 } D3_MESH_LINK;
 
 /* ADDRESS: GOLDTL 0x004545c0 */
-/* ADDRESS: GOLDDE 0x00449e70 */
+/* ADDRESS: GOLDDETL 0x00449e70 */
 char d3_CollectActiveMeshObjects(char* e, char* ctx)
 {
 	char* d;

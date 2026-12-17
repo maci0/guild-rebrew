@@ -10,7 +10,7 @@ extern volatile int gm_GameTicks;
 #endif
 /* ADDRESS: GOLDTL 0x005a0cd0 */
 /* ADDRESS: GOLD 0x00597af0 */
-/* ADDRESS: GOLDDE 0x00585b50 */
+/* ADDRESS: GOLDDETL 0x00585b50 */
 void d2_ShowWirtshausDiceStep(
 	unsigned char* a0,
 	unsigned char* a1,

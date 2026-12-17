@@ -8,7 +8,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLD 0x005bf450 */
 /* ADDRESS: GOLDTL 0x005cb670 */
-/* ADDRESS: GOLDDE 0x005ad100 */
+/* ADDRESS: GOLDDETL 0x005ad100 */
 int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3)
 {
 	char* h;

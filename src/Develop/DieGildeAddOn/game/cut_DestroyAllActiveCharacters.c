@@ -2,7 +2,7 @@ extern char* cut_CutsceneSpectators[];
 
 void cut_DestroyActiveCharacter(int);
 
-/* ADDRESS: GOLDDE 0x004c6f70 */
+/* ADDRESS: GOLDDETL 0x004c6f70 */
 void cut_DestroyAllActiveCharacters(void)
 {
 	int a;

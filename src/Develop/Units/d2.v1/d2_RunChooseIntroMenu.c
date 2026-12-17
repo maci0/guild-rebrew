@@ -30,7 +30,7 @@ void d2_FreeWindowSlot(int);
 #define INTRO_MENU_ACCEPT_ACTION 2
 #endif
 
-/* ADDRESS: GOLDDE 0x005254c0 */
+/* ADDRESS: GOLDDETL 0x005254c0 */
 int d2_RunChooseIntroMenu(void)
 {
 	int option1;

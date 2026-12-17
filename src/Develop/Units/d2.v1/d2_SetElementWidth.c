@@ -23,7 +23,7 @@ void d2_SetElementWidth(int element, int breite)
 extern char* d2_Controls;
 
 /* ADDRESS: GOLDTL 0x00469110 */
-/* ADDRESS: GOLDDE 0x0045ca90 */
+/* ADDRESS: GOLDDETL 0x0045ca90 */
 void d2_SetElementWidth(int index, int width)
 {
 	((D2_CONTROL_TL*) d2_Controls)[index].width = width;

@@ -20,7 +20,7 @@ void d2_RunTalenteDialog(char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00585640 */
+/* ADDRESS: GOLDDETL 0x00585640 */
 void d2_RunCharacterActionsHud(char* e, int mode)
 {
 	int handwerk;

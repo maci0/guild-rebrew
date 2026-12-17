@@ -42,7 +42,7 @@ int amt_fio_LoadAemter(void* stream, int version);
 /* clang-format on */
 unsigned int gm_RebuildLoadedReferences(void);
 
-/* ADDRESS: GOLDDE 0x0050ee10 */
+/* ADDRESS: GOLDDETL 0x0050ee10 */
 int ls_WaitAndLoadNetSave(void)
 {
 	int hdr[0x3f];

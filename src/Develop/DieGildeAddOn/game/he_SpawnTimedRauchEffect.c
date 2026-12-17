@@ -25,7 +25,7 @@ void d3_CreateObjectParticleEffect(
 );
 
 /* ADDRESS: GOLDTL 0x00557f00 */
-/* ADDRESS: GOLDDE 0x0053e260 */
+/* ADDRESS: GOLDDETL 0x0053e260 */
 void he_SpawnTimedRauchEffect(BUILDING_RECORD* o)
 {
 	struct RGBA_COLOR c;

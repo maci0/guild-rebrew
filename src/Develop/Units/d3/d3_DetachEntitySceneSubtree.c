@@ -5,7 +5,7 @@
 void d3_RemoveSubTreeFromCellTree(int, int);
 
 /* ADDRESS: GOLDTL 0x005107f0 */
-/* ADDRESS: GOLDDE 0x004fb4c0 */
+/* ADDRESS: GOLDDETL 0x004fb4c0 */
 void d3_DetachEntitySceneSubtree(int sceneSlotId)
 {
 	int handle;

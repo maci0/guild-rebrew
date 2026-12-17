@@ -7,7 +7,7 @@ int d2_ClearWindowChildren(int, int);
 int io_AppendText(char*, ...);
 void d2_AddElementToWindow(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00585a60 */
+/* ADDRESS: GOLDDETL 0x00585a60 */
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player)
 {
 	int i;

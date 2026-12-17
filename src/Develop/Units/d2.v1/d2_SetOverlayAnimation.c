@@ -7,7 +7,7 @@ extern int d2_OverlayAnimSlotId;
 int d2_AllocAnimationSlot(short x, short y, void* img, int a4);
 
 /* ADDRESS: GOLDTL 0x00473a90 */
-/* ADDRESS: GOLDDE 0x00466790 */
+/* ADDRESS: GOLDDETL 0x00466790 */
 void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 {
 	if (resource_id) {

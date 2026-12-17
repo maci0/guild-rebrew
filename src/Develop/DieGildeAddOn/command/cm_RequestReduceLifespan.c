@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c5d00 */
 /* ADDRESS: GOLDTL 0x004c6880 */
-/* ADDRESS: GOLDDE 0x004b4080 */
+/* ADDRESS: GOLDDETL 0x004b4080 */
 void cm_RequestReduceLifespan(int entityId, int amount, int flag)
 {
 	char buf[0x9c];

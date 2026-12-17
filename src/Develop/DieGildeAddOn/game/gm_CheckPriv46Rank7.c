@@ -3,7 +3,7 @@
 int d2_ShowPrivilegMessage(void*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 
-/* ADDRESS: GOLDDE 0x004e59a0 */
+/* ADDRESS: GOLDDETL 0x004e59a0 */
 int gm_CheckPriv46Rank7(unsigned char* obj, int* request)
 {
 	char buf[0x100];

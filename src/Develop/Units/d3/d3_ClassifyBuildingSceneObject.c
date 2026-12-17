@@ -6,7 +6,7 @@
 #include <string.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004ff8f0 */
+/* ADDRESS: GOLDDETL 0x004ff8f0 */
 char d3_ClassifyBuildingSceneObject(char* o)
 {
 	unsigned char* t;

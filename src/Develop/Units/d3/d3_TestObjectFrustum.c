@@ -49,7 +49,7 @@ typedef int (*D3_BBOX_QUERY_FN)(char*, char*, int);
 
 Res d3_TestBoxAgainstFrustum(int, char*, char*);
 
-/* ADDRESS: GOLDDE 0x004314c0 */
+/* ADDRESS: GOLDDETL 0x004314c0 */
 Res d3_TestObjectFrustum(char* a, char* b, int c)
 {
 	Res r;

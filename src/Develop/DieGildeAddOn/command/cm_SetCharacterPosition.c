@@ -7,7 +7,7 @@ char* ch_FindCharacterByName(char*);
 
 /* ADDRESS: GOLD 0x004c9c80 */
 /* ADDRESS: GOLDTL 0x004ca830 */
-/* ADDRESS: GOLDDE 0x004b8010 */
+/* ADDRESS: GOLDDETL 0x004b8010 */
 int cm_SetCharacterPosition(char* packet, char* result)
 {
 	char character_name[0x80];

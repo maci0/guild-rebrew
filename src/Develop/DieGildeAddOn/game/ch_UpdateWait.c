@@ -4,7 +4,7 @@ extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040ac80 */
+/* ADDRESS: GOLDDETL 0x0040ac80 */
 void ch_UpdateWait(char* entry)
 {
 	if (*(int*) (entry + 0xc) == 0) {

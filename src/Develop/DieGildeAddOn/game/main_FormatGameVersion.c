@@ -4,7 +4,7 @@
 #include <string.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0051fd50 */
+/* ADDRESS: GOLDDETL 0x0051fd50 */
 void main_FormatGameVersion(char* out)
 {
 	char sep[2] = " ";
@@ -30,7 +30,7 @@ void main_FormatGameVersion(char* out)
 			break;
 		}
 	}
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	/* The German build has no language switch here. */
 	sprintf(out, "Die Gilde - Gold Edition - 2.06");
 #else

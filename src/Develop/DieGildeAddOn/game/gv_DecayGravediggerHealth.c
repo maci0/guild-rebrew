@@ -11,7 +11,7 @@ extern float flt_0_0;
 
 void cm_RequestChangeFloat(int id, int kind, float v);
 
-/* ADDRESS: GOLDDE 0x004df830 */
+/* ADDRESS: GOLDDETL 0x004df830 */
 int gm_DecayServantHealth(char* entity)
 {
 	char* graveyard;

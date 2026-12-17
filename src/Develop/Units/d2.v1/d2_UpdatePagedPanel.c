@@ -15,7 +15,7 @@ extern int d2_PagedPanelParityToggle;
 void d2_TurnBookPagesBack(Panel*);
 void d2_TurnBookPagesForward(Panel*);
 
-/* ADDRESS: GOLDDE 0x0051d9c0 */
+/* ADDRESS: GOLDDETL 0x0051d9c0 */
 void d2_UpdatePagedPanel(Panel* panel)
 {
 	int i;

@@ -17,7 +17,7 @@ extern int g_77e0a8;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00555fc0 */
+/* ADDRESS: GOLDDETL 0x00555fc0 */
 void he_OpenProfessionHelpEvents(char* o)
 {
 	int k;

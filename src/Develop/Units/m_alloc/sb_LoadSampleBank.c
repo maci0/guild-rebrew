@@ -9,7 +9,7 @@ void sb_LoadEntry(SB_SAMPLE_BANK* bank, SB_BANK_SAMPLE_SLOT* sample);
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00422dc0 */
-/* ADDRESS: GOLDDE 0x0041fc40 */
+/* ADDRESS: GOLDDETL 0x0041fc40 */
 SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 {
 	SB_SAMPLE_BANK* bank;

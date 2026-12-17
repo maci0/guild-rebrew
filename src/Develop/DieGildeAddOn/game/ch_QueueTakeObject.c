@@ -16,7 +16,7 @@ void ch_TakingObject(CH_ACTION* t);
 #define TAKE_SOURCE_MODEL_NAME 0x40c
 #endif
 
-/* ADDRESS: GOLDDE 0x00405bb0 */
+/* ADDRESS: GOLDDETL 0x00405bb0 */
 int ch_QueueTakeObject(char* e, const char* name, char* src, int param)
 {
 	CH_ACTION* t;

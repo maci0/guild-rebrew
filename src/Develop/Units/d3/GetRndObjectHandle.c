@@ -14,7 +14,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Quer
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_CollectMatchingSubObjects(void);
 
-/* ADDRESS: GOLDDE 0x0040d460 */
+/* ADDRESS: GOLDDETL 0x0040d460 */
 int GetRndObjectHandle(char** name)
 {
 	Query q;

@@ -3,7 +3,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00555c30 */
+/* ADDRESS: GOLDDETL 0x00555c30 */
 void he_InitAction0x7c(char* action)
 {
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;

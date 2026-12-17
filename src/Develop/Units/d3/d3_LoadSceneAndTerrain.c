@@ -69,7 +69,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	return 1;
 }
 #else
-/* ADDRESS: GOLDDE 0x0050b570 */
+/* ADDRESS: GOLDDETL 0x0050b570 */
 int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;

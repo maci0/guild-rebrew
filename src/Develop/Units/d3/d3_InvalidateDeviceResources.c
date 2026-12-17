@@ -1,5 +1,5 @@
 extern unsigned long d3_LastReleaseRefCount;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define D3_FONT_PTR 0x65f104
 #define D3_VB_PTR 0x65f114
 #else
@@ -10,7 +10,7 @@ extern unsigned long d3_LastReleaseRefCount;
 typedef void(__stdcall* D3_FONT_LOST_FN)(void*);
 typedef int(__stdcall* D3_COM_RELEASE_FN)(void*);
 
-/* ADDRESS: GOLDDE 0x00419460 */
+/* ADDRESS: GOLDDETL 0x00419460 */
 void d3_InvalidateDeviceResources(void)
 {
 	void* p;

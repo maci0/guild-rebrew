@@ -115,7 +115,7 @@ extern char str_Familienname[13];
 #if defined(REBREW_GOLD)
 #define PLAYER_RADIO_SELECTED 0xfa5aa8
 #define PLAYER_RADIO_IDS 0xfa5aac
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define PLAYER_WINDOW_HEIGHT 0xfbb3ac
 #define PLAYER_RADIO_SELECTED 0xfd2028
 #define PLAYER_RADIO_IDS 0xfd202c
@@ -125,7 +125,7 @@ extern char str_Familienname[13];
 #define PLAYER_RADIO_IDS 0x102cbcc
 #endif
 /* ADDRESS: GOLDTL 0x0053d490 */
-/* ADDRESS: GOLDDE 0x00524730 */
+/* ADDRESS: GOLDDETL 0x00524730 */
 int d2_RunChoosePlayerDialog(int a0, int a1)
 {
 	int list;

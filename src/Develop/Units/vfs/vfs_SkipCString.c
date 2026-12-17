@@ -1,6 +1,6 @@
 char* vfs_ReadCString(void* stream, char* text);
 
-/* ADDRESS: GOLDDE 0x00443d80 */
+/* ADDRESS: GOLDDETL 0x00443d80 */
 void vfs_SkipCString(void* inputStream)
 {
 	char buf[0x100];

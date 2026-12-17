@@ -36,7 +36,7 @@ void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005bca00 */
+/* ADDRESS: GOLDDETL 0x005bca00 */
 int d2_OpenVerhoerDialog(char* e, char* o)
 {
 	Query q;

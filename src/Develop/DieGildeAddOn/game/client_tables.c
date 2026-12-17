@@ -8,7 +8,7 @@
 
 /* ADDRESS: GOLDTL 0x0068e020 */
 /* ADDRESS: GOLD 0x0060f2f0 */
-/* ADDRESS: GOLDDE 0x006385a0 */
+/* ADDRESS: GOLDDETL 0x006385a0 */
 GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32] = {
 	{/* mVen */
 	 0x6d56656e,
@@ -814,7 +814,7 @@ GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32] = {
 
 /* ADDRESS: GOLDTL 0x00690648 */
 /* ADDRESS: GOLD 0x00611918 */
-/* ADDRESS: GOLDDE 0x0063abc8 */
+/* ADDRESS: GOLDDETL 0x0063abc8 */
 HEAD_SET gm_WorkerMaleHeadSets[35] = {
 	{12, "bergmann3_MANN", {255, 255, 255, 255}},
 	{10, "bergmann2_MANN", {255, 255, 255, 255}},
@@ -853,7 +853,7 @@ HEAD_SET gm_WorkerMaleHeadSets[35] = {
 
 /* ADDRESS: GOLDTL 0x00690f98 */
 /* ADDRESS: GOLD 0x00612268 */
-/* ADDRESS: GOLDDE 0x0063b518 */
+/* ADDRESS: GOLDDETL 0x0063b518 */
 HEAD_SET gm_WorkerFemaleHeadSets[35] = {
 	{14, "buergerin_FRAU", {255, 255, 255, 255}},
 	{13, "handwerkerin2_FRAU", {255, 255, 255, 255}},
@@ -872,7 +872,7 @@ HEAD_SET gm_WorkerFemaleHeadSets[35] = {
 
 /* ADDRESS: GOLDTL 0x006918e8 */
 /* ADDRESS: GOLD 0x00612bb8 */
-/* ADDRESS: GOLDDE 0x0063be68 */
+/* ADDRESS: GOLDDETL 0x0063be68 */
 HEAD_SET gm_MaleHeadSets[95] = {
 	{33, "feldarbeiter_SOLDAT", {255, 255, 255, 255}},
 	{32, "feldarbeiter_SOLDAT", {255, 255, 255, 255}},
@@ -973,7 +973,7 @@ HEAD_SET gm_MaleHeadSets[95] = {
 
 /* ADDRESS: GOLDTL 0x00693228 */
 /* ADDRESS: GOLD 0x006144f8 */
-/* ADDRESS: GOLDDE 0x0063d7a8 */
+/* ADDRESS: GOLDDETL 0x0063d7a8 */
 HEAD_SET gm_FemaleHeadSets[95] = {
 	{33, "feldarbeiterin_FRAU", {255, 255, 255, 255}}, {32, "feldarbeiterin_FRAU", {255, 255, 255, 255}},
 	{31, "holzfaellerin_FRAU", {255, 255, 255, 255}},  {46, "handwerkerin3_FRAU", {255, 255, 255, 255}},
@@ -1017,7 +1017,7 @@ HEAD_SET gm_FemaleHeadSets[95] = {
 
 /* ADDRESS: GOLDTL 0x00680bd0 */
 /* ADDRESS: GOLD 0x00601f68 */
-/* ADDRESS: GOLDDE 0x0062b220 */
+/* ADDRESS: GOLDDETL 0x0062b220 */
 GM_MISSION_SPEC gm_MissionSpecs[48] = {
 	{0, -1, {-1, -1, -1, -1, -1}},       {1, 0, {6913, 3, 3, 10000, -1}},     {2, 0, {6916, 4, 4, 4, -1}},
 	{3, 0, {6919, 17, 2, 3, 2880}},      {4, 0, {6922, 1, 1, 3, 4}},          {5, 1, {6925, 0, 14, 40000, -1}},
@@ -1047,7 +1047,7 @@ GM_MISSION_SPEC gm_MissionSpecs[48] = {
 
 /* ADDRESS: GOLDTL 0x00699398 */
 /* ADDRESS: GOLD 0x0061a668 */
-/* ADDRESS: GOLDDE 0x00643918 */
+/* ADDRESS: GOLDDETL 0x00643918 */
 CharacterStatRecord gm_CharacterStatRecords[95] = {
 	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00), STAT_RECORD(0x69, 0x69, 0xe7, 0xe7, 0x69, 0x04),
 	STAT_RECORD(0x3f, 0x3f, 0xbd, 0xbd, 0x3f, 0x03), STAT_RECORD(0x3f, 0x3f, 0x7e, 0x7e, 0x2a, 0x02),
@@ -1101,7 +1101,7 @@ CharacterStatRecord gm_CharacterStatRecords[95] = {
 
 /* ADDRESS: GOLDTL 0x006995d8 */
 /* ADDRESS: GOLD 0x0061a8a8 */
-/* ADDRESS: GOLDDE 0x00643b58 */
+/* ADDRESS: GOLDDETL 0x00643b58 */
 CharacterStatRecord gm_CategoryStatTemplates[35] = {
 	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00), STAT_RECORD(0x2a, 0x00, 0x7e, 0x7e, 0x15, 0x00),
 	STAT_RECORD(0x15, 0x00, 0x54, 0x54, 0x00, 0x00), STAT_RECORD(0x54, 0x54, 0x00, 0x00, 0x54, 0x00),
@@ -1127,7 +1127,7 @@ CharacterStatRecord gm_CategoryStatTemplates[35] = {
 
 /* ADDRESS: GOLDTL 0x006a4770 */
 /* ADDRESS: GOLD 0x00625720 */
-/* ADDRESS: GOLDDE 0x0064e9e0 */
+/* ADDRESS: GOLDDETL 0x0064e9e0 */
 char g_AmbushLocationNames[8][32] = {
 	"sp_AUFLAUERLEGEN_NORDEN",
 	"sp_AUFLAUERLEGEN_OSTEN",
@@ -1141,7 +1141,7 @@ char g_AmbushLocationNames[8][32] = {
 
 /* ADDRESS: GOLDTL 0x006a4870 */
 /* ADDRESS: GOLD 0x00625820 */
-/* ADDRESS: GOLDDE 0x0064eae0 */
+/* ADDRESS: GOLDDETL 0x0064eae0 */
 char he_ActionNames[115][32] = {
 	"HE_NULL",
 	"HE_HISTORIE",
@@ -1262,7 +1262,7 @@ char he_ActionNames[115][32] = {
 
 /* ADDRESS: GOLDTL 0x0067fcb8 */
 /* ADDRESS: GOLD 0x00601050 */
-/* ADDRESS: GOLDDE 0x0062a308 */
+/* ADDRESS: GOLDDETL 0x0062a308 */
 char hst_CommandNames[27][64] = {
 	"FEST",
 	"BELAGERUNG_START",
@@ -1295,7 +1295,7 @@ char hst_CommandNames[27][64] = {
 
 /* ADDRESS: GOLDTL 0x00680378 */
 /* ADDRESS: GOLD 0x00601710 */
-/* ADDRESS: GOLDDE 0x0062a9c8 */
+/* ADDRESS: GOLDDETL 0x0062a9c8 */
 char hst_ContextNames[15][64] = {
 	"BUERGERMEISTER",
 	"BISCHOF",
@@ -1316,7 +1316,7 @@ char hst_ContextNames[15][64] = {
 
 /* ADDRESS: GOLDTL 0x00699b18 */
 /* ADDRESS: GOLD 0x0061ade8 */
-/* ADDRESS: GOLDDE 0x00644098 */
+/* ADDRESS: GOLDDETL 0x00644098 */
 BuildingMotionSet ch_BuildingMotionSets[19] = {
 	{20,
 	 {"bewegung/dreh_90_links",
@@ -1594,7 +1594,7 @@ BuildingMotionSet ch_BuildingMotionSets[19] = {
 
 /* ADDRESS: GOLDTL 0x006819b8 */
 /* ADDRESS: GOLD 0x00602d50 */
-/* ADDRESS: GOLDDE 0x0062c008 */
+/* ADDRESS: GOLDDETL 0x0062c008 */
 MSX_LOCATION_TRACK_MAP msx_LocationTrackTable[45] = {
 	{7, 0, -1, {"cd1\\LichtUndGnade.mp3", "cd1\\Moenchsgesang.mp3", "cd1\\Sakral.mp3", "cd2\\AmKuehlenGrabe.mp3"}},
 	{2, 23, -1, {"cd1\\AufDemBall.mp3"}},
@@ -1688,7 +1688,7 @@ MSX_LOCATION_TRACK_MAP msx_LocationTrackTable[45] = {
 
 /* ADDRESS: GOLDTL 0x00688118 */
 /* ADDRESS: GOLD 0x006094b0 */
-/* ADDRESS: GOLDDE 0x00632768 */
+/* ADDRESS: GOLDDETL 0x00632768 */
 IdGroup msx_LocationTrackGroups[26] = {
 	{{7, 0, 0, 0}, "", -20, 0, 0},    {{2, 0, 0, 0}, "", -20, 0, 0},  {{22, 0, 0, 0}, "", -20, 0, 0},
 	{{19, 0, 0, 0}, "", -20, 0, 0},   {{4, 0, 0, 0}, "", -20, 0, 0},  {{16, 0, 0, 0}, "", -20, 0, 0},
@@ -1703,7 +1703,7 @@ IdGroup msx_LocationTrackGroups[26] = {
 
 /* ADDRESS: GOLDTL 0x006aa0b0 */
 /* ADDRESS: GOLD 0x0062afa0 */
-/* ADDRESS: GOLDDE 0x00654258 */
+/* ADDRESS: GOLDDETL 0x00654258 */
 BuildingHours gm_BuildingHoursTable[19] = {
 	{5, 9, 20, 0},  {6, 7, 22, 0},  {8, 9, 20, 0},  {9, 9, 20, 0},   {14, 9, 20, 0}, {15, 6, 22, 0}, {18, 9, 20, 0},
 	{19, 9, 20, 0}, {20, 9, 20, 0}, {21, 9, 20, 0}, {22, 12, 23, 0}, {23, 7, 22, 0}, {24, 7, 22, 0}, {25, 7, 22, 0},
@@ -1712,7 +1712,7 @@ BuildingHours gm_BuildingHoursTable[19] = {
 
 /* ADDRESS: GOLDTL 0x006960a8 */
 /* ADDRESS: GOLD 0x00617378 */
-/* ADDRESS: GOLDDE 0x00640628 */
+/* ADDRESS: GOLDDETL 0x00640628 */
 HEAD_SET gm_SpyHeadSets[3] = {
 	{0, "spion_MEDIUM", {255, 255, 255, 255}},
 	{0, "spion2_MEDIUM", {255, 255, 255, 255}},
@@ -1721,7 +1721,7 @@ HEAD_SET gm_SpyHeadSets[3] = {
 
 /* ADDRESS: GOLDTL 0x00696540 */
 /* ADDRESS: GOLD 0x00617810 */
-/* ADDRESS: GOLDDE 0x00640ac0 */
+/* ADDRESS: GOLDDETL 0x00640ac0 */
 float gm_BuildingOpenHours[4] = {
 	8.0f,
 	7.0f,
@@ -1731,7 +1731,7 @@ float gm_BuildingOpenHours[4] = {
 
 /* ADDRESS: GOLDTL 0x00696550 */
 /* ADDRESS: GOLD 0x00617820 */
-/* ADDRESS: GOLDDE 0x00640ad0 */
+/* ADDRESS: GOLDDETL 0x00640ad0 */
 float gm_BuildingCloseHours[4] = {
 	20.0f,
 	21.0f,
@@ -1741,7 +1741,7 @@ float gm_BuildingCloseHours[4] = {
 
 /* ADDRESS: GOLDTL 0x00696560 */
 /* ADDRESS: GOLD 0x00617830 */
-/* ADDRESS: GOLDDE 0x00640ae0 */
+/* ADDRESS: GOLDDETL 0x00640ae0 */
 SeasonKindRecord gm_SeasonKindRecords[10] = {
 	{0, 0.0f, 0x1},
 	{1, 40.0f, 0x10},
@@ -1757,7 +1757,7 @@ SeasonKindRecord gm_SeasonKindRecords[10] = {
 
 /* ADDRESS: GOLDTL 0x006a2528 */
 /* ADDRESS: GOLD 0x006237d8 */
-/* ADDRESS: GOLDDE 0x0064ca60 */
+/* ADDRESS: GOLDDETL 0x0064ca60 */
 CameraPreset d3_CameraPosPresets[3] = {
 	{1200.0f, -0.9f},
 	{650.0f, -0.4712389f},
@@ -1766,7 +1766,7 @@ CameraPreset d3_CameraPosPresets[3] = {
 
 /* ADDRESS: GOLDTL 0x006a2540 */
 /* ADDRESS: GOLD 0x006237f0 */
-/* ADDRESS: GOLDDE 0x0064ca78 */
+/* ADDRESS: GOLDDETL 0x0064ca78 */
 CameraPreset d3_CameraDirPresets[3] = {
 	{1200.0f, -0.9f},
 	{1800.0f, -1.0821041f},

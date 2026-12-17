@@ -89,7 +89,7 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 }
 #else
 /* ADDRESS: GOLDTL 0x00471170 */
-/* ADDRESS: GOLDDE 0x00464670 */
+/* ADDRESS: GOLDDETL 0x00464670 */
 int d2_CreateRenderableForm(int x, int y, char* formName)
 {
 	int id;

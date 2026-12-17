@@ -48,13 +48,13 @@ typedef struct Msg578 {
 extern char str_PAKT_MIT_DEM_TOD[17];
 /* Death-pact action state machine; resolves the target entity and reports the
  * chosen announcement to the message queue. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55eda0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55eda0: addresses read from its body (D18) */
 #define ADDR_7F4E6C 0x79cf0c
 #else
 #define ADDR_7F4E6C 0x7f4e6c
 #endif
 /* ADDRESS: GOLDTL 0x00578ed0 */
-/* ADDRESS: GOLDDE 0x0055eda0 */
+/* ADDRESS: GOLDDETL 0x0055eda0 */
 void he_RunDeathPact(char* event)
 {
 	Msg578 msg;

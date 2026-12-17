@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0048d180 */
+/* ADDRESS: GOLDDETL 0x0048d180 */
 int ai_StartDunkleEcke(
 	int action,
 	unsigned short* actor,

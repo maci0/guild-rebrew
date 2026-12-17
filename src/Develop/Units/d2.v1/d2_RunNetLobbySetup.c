@@ -43,7 +43,7 @@ extern char io_LastKeyScancode;
 extern char str_empty[];
 extern int tp_d2_SelectedControl;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5783a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5783a0: addresses read from its body (D18) */
 #define ADDR_779C60 0x721fe0
 #define ADDR_6A3FF4 0x64c398
 #define ADDR_6A1E4C 0x721ff0
@@ -88,7 +88,7 @@ extern int tp_d2_SelectedControl;
 #define ADDR_6A81D8 0x6a81d8
 #endif
 /* ADDRESS: GOLDTL 0x005926f0 */
-/* ADDRESS: GOLDDE 0x005783a0 */
+/* ADDRESS: GOLDDETL 0x005783a0 */
 int d2_RunNetLobbySetup(void)
 {
 	char v11[0x100];

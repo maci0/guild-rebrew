@@ -41,7 +41,7 @@ void d2_EnterBuildingObjekt(char*, int, char*);
 void io_ClearInputState(void);
 
 /* ADDRESS: GOLDTL 0x0055f590 */
-/* ADDRESS: GOLDDE 0x005457a0 */
+/* ADDRESS: GOLDDETL 0x005457a0 */
 void he_StartEventMessagebox(char* e)
 {
 	((HE_ACTION_RECORD*) e)->action_state = 0;
@@ -54,7 +54,7 @@ void he_StartEventMessagebox(char* e)
 
 /* One stage of the event message-box tick; state lives at +0x70. */
 /* ADDRESS: GOLDTL 0x0055f5c0 */
-/* ADDRESS: GOLDDE 0x005457d0 */
+/* ADDRESS: GOLDDETL 0x005457d0 */
 void he_RunEventMessagebox(char* e)
 {
 	char text[0x80];

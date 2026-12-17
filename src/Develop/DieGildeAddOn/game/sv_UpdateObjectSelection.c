@@ -61,7 +61,7 @@ int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 
 /* ADDRESS: GOLDTL 0x00531620 */
-/* ADDRESS: GOLDDE 0x00519fa0 */
+/* ADDRESS: GOLDDETL 0x00519fa0 */
 void sv_UpdateObjectSelection(void)
 {
 	SELECTION_SCENE_MAP* volatile map;

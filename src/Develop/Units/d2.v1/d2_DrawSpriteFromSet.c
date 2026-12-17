@@ -7,7 +7,7 @@ typedef struct {
 int d2_DrawTintedSprite(int, int, int, float, unsigned char, unsigned char, unsigned char);
 
 /* ADDRESS: GOLDTL 0x0047cba0 */
-/* ADDRESS: GOLDDE 0x0046bb70 */
+/* ADDRESS: GOLDDETL 0x0046bb70 */
 int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
 {
 	if (set == 0) {

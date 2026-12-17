@@ -8,7 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLD 0x004f7fc0 */
 /* ADDRESS: GOLDTL 0x004fa3b0 */
-/* ADDRESS: GOLDDE 0x004e6190 */
+/* ADDRESS: GOLDDETL 0x004e6190 */
 int gm_HandleVerhoerMode2Privilege(void* obj, void* request)
 {
 	int r;

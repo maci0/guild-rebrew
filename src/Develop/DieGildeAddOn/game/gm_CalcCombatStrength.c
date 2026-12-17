@@ -5,7 +5,7 @@
 int* gm_GetEquippedCombatGear(char*);
 
 /* ADDRESS: GOLDTL 0x004ce8b0 */
-/* ADDRESS: GOLDDE 0x004bc050 */
+/* ADDRESS: GOLDDETL 0x004bc050 */
 float gm_CalcCombatStrength(char* e)
 {
 	float mult;

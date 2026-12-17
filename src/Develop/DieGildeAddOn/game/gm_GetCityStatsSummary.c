@@ -9,7 +9,7 @@ extern float flt_0_0;
 
 #pragma intrinsic(memcpy, memset)
 
-/* ADDRESS: GOLDDE 0x004e7fd0 */
+/* ADDRESS: GOLDDETL 0x004e7fd0 */
 float gm_GetCityStatsSummary(char* p)
 {
 	float v;

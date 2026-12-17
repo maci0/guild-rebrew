@@ -27,7 +27,7 @@ void d3_CreateSkyDomeBuffers(char* p);
 void d3_ResetSkyDomeNormals(char* p, int a);
 
 /* ADDRESS: GOLDTL 0x00459ae0 */
-/* ADDRESS: GOLDDE 0x0044f2a0 */
+/* ADDRESS: GOLDDETL 0x0044f2a0 */
 char* d3_CreateSky(int a, int b, int c)
 {
 	D3_SKY_RECORD* p;

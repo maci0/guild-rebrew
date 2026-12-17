@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-/* ADDRESS: GOLDDE 0x00404b70 */
+/* ADDRESS: GOLDDETL 0x00404b70 */
 int ch_RandomIndex(unsigned short si)
 {
 	int r;

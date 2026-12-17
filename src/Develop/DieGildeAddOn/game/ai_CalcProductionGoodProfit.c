@@ -25,7 +25,7 @@ float gm_GetSeasonPrice(int id, unsigned char k);
 
 /* ADDRESS: GOLD 0x00487030 */
 /* ADDRESS: GOLDTL 0x00486500 */
-/* ADDRESS: GOLDDE 0x004754b0 */
+/* ADDRESS: GOLDDETL 0x004754b0 */
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good)
 {
 	GOODS_PLAN_ENTRY* ingredient;

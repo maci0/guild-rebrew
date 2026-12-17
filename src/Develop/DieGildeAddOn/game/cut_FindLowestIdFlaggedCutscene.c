@@ -20,7 +20,7 @@ typedef struct {
 
 void* cut_FindCutsceneById(unsigned int);
 
-/* ADDRESS: GOLDDE 0x004d3120 */
+/* ADDRESS: GOLDDETL 0x004d3120 */
 void* cut_FindLowestIdFlaggedCutscene(void)
 {
 	unsigned int best;

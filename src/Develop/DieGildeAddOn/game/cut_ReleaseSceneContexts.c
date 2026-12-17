@@ -14,7 +14,7 @@ void evt_StopScriptIfActive(int);
 int evt_StartGfxScript(char*, char*);
 void cut_WaitForScript(int);
 
-/* ADDRESS: GOLDDE 0x004cea00 */
+/* ADDRESS: GOLDDETL 0x004cea00 */
 int cut_ReleaseSceneContexts(int* scene)
 {
 	cut_FadeToBlack();

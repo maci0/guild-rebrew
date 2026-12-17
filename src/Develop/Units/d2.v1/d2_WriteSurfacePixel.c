@@ -62,7 +62,7 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 }
 #else
 /* ADDRESS: GOLDTL 0x00476b10 */
-/* ADDRESS: GOLDDE 0x00468ce0 */
+/* ADDRESS: GOLDDETL 0x00468ce0 */
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s)
 {
 	short c;

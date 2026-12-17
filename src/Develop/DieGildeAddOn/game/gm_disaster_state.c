@@ -8,7 +8,7 @@ void cm_SendRandomEventState(void* msg);
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x004fb650 */
-/* ADDRESS: GOLDDE 0x004e7360 */
+/* ADDRESS: GOLDDETL 0x004e7360 */
 void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 {
 	int buf[10];
@@ -128,7 +128,7 @@ void gm_DisableDisasterState(void)
 }
 
 /* ADDRESS: GOLDTL 0x004fbc90 */
-/* ADDRESS: GOLDDE 0x004e78e0 */
+/* ADDRESS: GOLDDETL 0x004e78e0 */
 int gm_DispatchDisasterCommand(unsigned int* msg)
 {
 	int len;

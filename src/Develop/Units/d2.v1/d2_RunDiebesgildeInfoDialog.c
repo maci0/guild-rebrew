@@ -61,7 +61,7 @@ void d2_DestroyForm(int);
 #define GUILD_SELECTION(i) (g_102cbc4[i].sel)
 #endif
 
-/* ADDRESS: GOLDDE 0x00592540 */
+/* ADDRESS: GOLDDETL 0x00592540 */
 /* ADDRESS: GOLD 0x005a4710 */
 void d2_RunDiebesgildeInfoDialog(char* p)
 {

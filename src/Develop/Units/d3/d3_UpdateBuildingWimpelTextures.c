@@ -23,7 +23,7 @@ void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, char
 int d3_GetContextIndex(int);
 void SelectTextureSet(char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00516400 */
+/* ADDRESS: GOLDDETL 0x00516400 */
 void d3_UpdateBuildingWimpelTextures(int idx)
 {
 	int save;

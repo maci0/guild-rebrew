@@ -18,7 +18,7 @@ extern char str_project_game[];
 int txt_FindEntryIndex(char*);
 int atoi(const char*);
 
-/* ADDRESS: GOLDDE 0x00555e20 */
+/* ADDRESS: GOLDDETL 0x00555e20 */
 void he_OpenHelpEvents(char* name)
 {
 	char delim[2] = ":";

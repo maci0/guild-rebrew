@@ -10,7 +10,7 @@ void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMa
 void he_FreeAction(void* p);
 
 /* ADDRESS: GOLDTL 0x00563e90 */
-/* ADDRESS: GOLDDE 0x0054a040 */
+/* ADDRESS: GOLDDETL 0x0054a040 */
 void he_StartSellGebaeudeObjekt(char* action)
 {
 	BUILDING_RECORD* rec;

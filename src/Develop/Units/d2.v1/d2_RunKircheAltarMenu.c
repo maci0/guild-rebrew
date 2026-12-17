@@ -8,7 +8,7 @@ extern char str_contact_ABLASS[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x00591930 */
+/* ADDRESS: GOLDDETL 0x00591930 */
 void d2_RunKircheAltarMenu(int building, int msg)
 {
 	int x;

@@ -7,7 +7,7 @@ extern char io_LastKeyScancode;
 int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
-/* ADDRESS: GOLDDE 0x00566030 */
+/* ADDRESS: GOLDDETL 0x00566030 */
 int d2_PollTutorialVoiceDone(void)
 {
 	int o;

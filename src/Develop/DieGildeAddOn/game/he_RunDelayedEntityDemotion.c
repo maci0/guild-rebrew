@@ -25,7 +25,7 @@ void cm_SendCopyEntityData(struct msg*);
 void cm_RequestSetEntityLevel(int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0054b140 */
+/* ADDRESS: GOLDDETL 0x0054b140 */
 void he_RunMeisterpruefungFinish(char* action)
 {
 	struct msg msg;

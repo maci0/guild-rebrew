@@ -9,7 +9,7 @@ void io_FormatTextBuffer(void*, int, void*, void*, int);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLD 0x5a9d80 */
-/* ADDRESS: GOLDDE 0x00597c00 */
+/* ADDRESS: GOLDDETL 0x00597c00 */
 /* ADDRESS: GOLD 0x005a9d80 */
 void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId)
 {

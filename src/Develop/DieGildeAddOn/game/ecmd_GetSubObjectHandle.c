@@ -5,7 +5,7 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040d590 */
+/* ADDRESS: GOLDDETL 0x0040d590 */
 int ecmd_GetSubObjectHandle(int* parent, char** name)
 {
 	char buf[0x200];

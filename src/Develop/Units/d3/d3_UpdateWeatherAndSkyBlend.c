@@ -40,7 +40,7 @@ void d3_SetRainEffectOptions(int, ...);
 void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51e570: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51e570: addresses read from its body (D18) */
 #define ADDR_6A2600 0x64cb38
 #define ADDR_6A2730 0x64cc68
 #define ADDR_6A2818 0x64cd50
@@ -58,7 +58,7 @@ void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 #endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
 /* ADDRESS: GOLD 0x005301d0 */
-/* ADDRESS: GOLDDE 0x0051e570 */
+/* ADDRESS: GOLDDETL 0x0051e570 */
 void d3_UpdateWeatherAndSkyBlend(void)
 {
 	float f1;

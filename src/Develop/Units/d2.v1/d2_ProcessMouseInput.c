@@ -116,7 +116,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_FORM_ID (he_ActivePromptActorId)
 #define MOUSE_SOUND_BANK (d2_MouseSoundBank)
 #define MOUSE_CLICK_SOUND (str_MausclickLinks_s_01)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x467b80 pushes 0x6280a4 (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x467b80 pushes 0x6280a4 (D18) */
 #define MOUSE_ALTERNATE_SOUND ((char*) 0x6280a4)
 #else
 #define MOUSE_ALTERNATE_SOUND ((char*) 0x67d8f0)
@@ -130,7 +130,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #endif
 
 /* ADDRESS: GOLDTL 0x00474e80 */
-/* ADDRESS: GOLDDE 0x00467b80 */
+/* ADDRESS: GOLDDETL 0x00467b80 */
 void d2_ProcessMouseInput(void)
 {
 	int v4;

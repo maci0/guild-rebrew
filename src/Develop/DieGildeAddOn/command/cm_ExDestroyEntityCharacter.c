@@ -4,7 +4,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLD 0x004cc920 */
 /* ADDRESS: GOLDTL 0x004cd4a0 */
-/* ADDRESS: GOLDDE 0x004bac80 */
+/* ADDRESS: GOLDDETL 0x004bac80 */
 int cm_ExDestroyEntityCharacter(char* packet, char* reply)
 {
 	ENTITY_SLOT* entity_slot;

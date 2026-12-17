@@ -1,14 +1,14 @@
 typedef int(__stdcall* INPUT_ACQUIRE_FN)(int*);
 
 extern int io_MouseDevice;
-/* ADDRESS: GOLDDE 0x00410420 */
+/* ADDRESS: GOLDDETL 0x00410420 */
 int io_AcquireKeyboard(int acquire)
 {
 	int* obj;
 
 #ifdef REBREW_GOLD
 	obj = *(int**) &io_MouseDevice;
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 	obj = *(int**) &io_MouseDevice;
 #else
 	obj = *(int**) &io_MouseDevice;

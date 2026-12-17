@@ -4,7 +4,7 @@
 void d3_TransformPoint(int, int, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
-/* ADDRESS: GOLDDE 0x0059c820 */
+/* ADDRESS: GOLDDETL 0x0059c820 */
 int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 {
 	char* s;

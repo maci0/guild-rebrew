@@ -38,7 +38,7 @@ void d2_ShowStatusBanner(char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x004d15c0 */
-/* ADDRESS: GOLDDE 0x004be8b0 */
+/* ADDRESS: GOLDDETL 0x004be8b0 */
 char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 {
 	TACTICAL_SLOT_PKT slot_update;

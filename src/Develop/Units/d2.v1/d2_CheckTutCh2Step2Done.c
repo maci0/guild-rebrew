@@ -7,7 +7,7 @@ extern int* d2_TutorialState;
 #pragma check_stack(off)
 
 /* ADDRESS: GOLDTL 0x0057f090 */
-/* ADDRESS: GOLDDE 0x00564e60 */
+/* ADDRESS: GOLDDETL 0x00564e60 */
 int d2_CheckTutCh2Step2Done(register int* p)
 {
 	if (*p == 0x17) {

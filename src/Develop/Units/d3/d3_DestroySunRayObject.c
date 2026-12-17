@@ -10,7 +10,7 @@ extern int SonnenstrahlenAktiv;
 int d3_GetContextIndex(int);
 void d3_SelectSceneContext(int, int);
 
-/* ADDRESS: GOLDDE 0x004168e0 */
+/* ADDRESS: GOLDDETL 0x004168e0 */
 void d3_DestroySunRayObject(char* p)
 {
 	int k;

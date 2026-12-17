@@ -41,7 +41,7 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004a75e0 */
+/* ADDRESS: GOLDDETL 0x004a75e0 */
 /* ADDRESS: GOLD 0x004b9180 */
 int gm_HandleMsg24FineWorkshop(Cmd* cmd)
 {

@@ -5,7 +5,7 @@
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
-/* ADDRESS: GOLDDE 0x00442f40 */
+/* ADDRESS: GOLDDETL 0x00442f40 */
 /* ADDRESS: GOLD 0x0044e920 */
 void d3_ParseMatColorKeying(int unused, char* ctx)
 {

@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c4b70 */
 /* ADDRESS: GOLDTL 0x004c5530 */
-/* ADDRESS: GOLDDE 0x004b2ef0 */
+/* ADDRESS: GOLDDETL 0x004b2ef0 */
 void cm_SendCopyEntityData(char* packet)
 {
 	char buf[0x9c];

@@ -53,14 +53,14 @@ extern char str_VERSTEIGERUNG_INTRO_s_00[27];
 extern char str_VERSTEIGERUNG_INTRO_s[24];
 #if defined(REBREW_GOLD)
 #define AUCTION_ADDR(tl, gold, de) (gold)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define AUCTION_ADDR(tl, gold, de) (de)
 #else
 #define AUCTION_ADDR(tl, gold, de) (tl)
 #endif
 
 /* ADDRESS: GOLDTL 0x004e33a0 */
-/* ADDRESS: GOLDDE 0x004cfdb0 */
+/* ADDRESS: GOLDDETL 0x004cfdb0 */
 void cut_RunAuction(int* arg)
 {
 	char temp[0x200];

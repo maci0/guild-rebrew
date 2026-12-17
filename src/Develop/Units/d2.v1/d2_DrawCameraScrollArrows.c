@@ -28,7 +28,7 @@ extern void d2_SetClipRect(int left, int top, int right, int bottom);
 extern void d2_DrawSpriteFromSet(int x, int y, int surface, int sprite_set, int sprite_index);
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
-/* ADDRESS: GOLDDE 0x0051b4c0 */
+/* ADDRESS: GOLDDETL 0x0051b4c0 */
 void d2_DrawCameraScrollArrows(void)
 {
 	int rightState = 0;

@@ -4,7 +4,7 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern int d3_OctreePaletteCount;
 void* calloc(int n, int size);
 
-/* ADDRESS: GOLDDE 0x00419b10 */
+/* ADDRESS: GOLDDETL 0x00419b10 */
 int d3_AllocOctreeNodes(void)
 {
 	COLOR_OCTREE_NODE** p;

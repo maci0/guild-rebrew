@@ -3,7 +3,7 @@ void gm_UpdateCityEconomyStats(void*);
 
 /* ADDRESS: GOLD 0x004cb7c0 */
 /* ADDRESS: GOLDTL 0x004cc340 */
-/* ADDRESS: GOLDDE 0x004b9b20 */
+/* ADDRESS: GOLDDETL 0x004b9b20 */
 int cm_ExUpdateCityEconomy(char* p, char* out)
 {
 	gm_UpdateCityEconomyStats(p + 0x10);

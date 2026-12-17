@@ -44,7 +44,7 @@ int rand(void);
 #define flt_inv32768 (1.0f / 32767.0f)
 
 /* Wind gust sample names: three 50-byte slots directly before the wind
- * probability/volume/interval rows (GoldTL 0x681758, GOLDDE 0x62bda8, Gold 0x602af0). */
+ * probability/volume/interval rows (GoldTL 0x681758, GOLDDETL 0x62bda8, Gold 0x602af0). */
 char d3snd_WindNames[3][50] = {"Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_s"};
 
 /* The native probability and interval slots straddle the bound volume symbol. */
@@ -52,7 +52,7 @@ char d3snd_WindNames[3][50] = {"Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_
 #define d3snd_WIND_VOL (&d3snd_WindSoundVol)
 #define d3snd_WIND_INT ((int*) ((unsigned int) &d3snd_WindSoundVol + 4))
 
-/* ADDRESS: GOLDDE 0x004ae7f0 */
+/* ADDRESS: GOLDDETL 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
 void d3snd_UpdateRainSoundTier(void)
 {

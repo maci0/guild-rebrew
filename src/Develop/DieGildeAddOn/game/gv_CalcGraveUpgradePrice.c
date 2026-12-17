@@ -4,7 +4,7 @@ extern float gv_GraveOwnerShare[];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #endif
 
-/* ADDRESS: GOLDDE 0x004e0610 */
+/* ADDRESS: GOLDDETL 0x004e0610 */
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut)
 {
 	int first;

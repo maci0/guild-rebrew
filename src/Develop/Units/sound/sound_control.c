@@ -10,7 +10,7 @@ void d3snd_StopSourceVoice(int);
 
 /* ADDRESS: GOLD 0x004c30e0 */
 /* ADDRESS: GOLDTL 0x004c39b0 */
-/* ADDRESS: GOLDDE 0x004b1460 */
+/* ADDRESS: GOLDDETL 0x004b1460 */
 void snd_PlayMarketAmbient(void)
 {
 	int h;
@@ -31,7 +31,7 @@ void snd_PlayMarketAmbient(void)
 
 /* ADDRESS: GOLD 0x004c3140 */
 /* ADDRESS: GOLDTL 0x004c3a10 */
-/* ADDRESS: GOLDDE 0x004b14c0 */
+/* ADDRESS: GOLDDETL 0x004b14c0 */
 void snd_StopMarketAmbient(void)
 {
 	if (snd_MarketAmbientVoice != 0) {

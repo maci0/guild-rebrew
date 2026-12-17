@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x0049c0c0 */
 /* ADDRESS: GOLDTL 0x0049bb00 */
-/* ADDRESS: GOLDDE 0x0048a540 */
+/* ADDRESS: GOLDDETL 0x0048a540 */
 int ai_ScoreUseParfuem(
 	float* first_score,
 	float* second_score,

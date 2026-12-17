@@ -2,7 +2,7 @@ unsigned short* gm_QueryEntities(int, int, int);
 unsigned short* gm_NextEntityQueryMatch(void);
 char* gm_LookupWeaponSpec(int);
 
-/* ADDRESS: GOLDDE 0x004bbdb0 */
+/* ADDRESS: GOLDDETL 0x004bbdb0 */
 char* gm_GetEquippedCombatGear(char* x)
 {
 	unsigned short* e;

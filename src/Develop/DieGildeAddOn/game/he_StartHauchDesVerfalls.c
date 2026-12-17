@@ -16,7 +16,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void gm_ModifyHealth(int, int);
 void gm_TryRecordCrime(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0055e730 */
+/* ADDRESS: GOLDDETL 0x0055e730 */
 void he_StartHauchDesVerfalls(char* e)
 {
 	char buf[0x400];

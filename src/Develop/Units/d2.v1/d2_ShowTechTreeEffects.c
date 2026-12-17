@@ -23,13 +23,13 @@ void d2_SetGroupVisibility(int, int);
 void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a5c60: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5a5c60: paired native operands (D18) */
 #define ADDR_14A9180 0x144e0e0
 #else
 #define ADDR_14A9180 0x14a9180
 #endif
 /* ADDRESS: GOLDTL 0x005c3820 */
-/* ADDRESS: GOLDDE 0x005a5c60 */
+/* ADDRESS: GOLDDETL 0x005a5c60 */
 void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 {
 	int table[37] = {1, 2, 0xb, 0xc, 9, 5, 6, 3, 4, 0xa, 0xd, 0xe, 0xf, 0x10, 0x11, 7, 8, 0};

@@ -7,7 +7,7 @@ typedef int(__stdcall* Fn1)(void* self);
 extern unsigned long d3_LastReleaseRefCount;
 
 /* ADDRESS: GOLDTL 0x00452300 */
-/* ADDRESS: GOLDDE 0x00447bb0 */
+/* ADDRESS: GOLDDETL 0x00447bb0 */
 void d3_ReleaseRenderVertexBuffer(void)
 {
 	while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {

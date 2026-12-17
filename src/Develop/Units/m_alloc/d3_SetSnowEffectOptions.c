@@ -62,7 +62,7 @@ enum {
 };
 
 /* ADDRESS: GOLDTL 0x00416300 */
-/* ADDRESS: GOLDDE 0x00414700 */
+/* ADDRESS: GOLDDETL 0x00414700 */
 void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* snowEffect, int optionCount, ...)
 {
 	D3_SNOW_FLAKE* flake;

@@ -76,7 +76,7 @@ extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
 extern char d3_GroupsPath[256];
 /* ADDRESS: GOLDTL 0x005c5310 */
-/* ADDRESS: GOLDDE 0x005a7590 */
+/* ADDRESS: GOLDDETL 0x005a7590 */
 void ob_HandleBepflanzung(char* building)
 {
 	int can_plant_here;

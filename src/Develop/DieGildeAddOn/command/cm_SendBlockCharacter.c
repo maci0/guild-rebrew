@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c5fa0 */
 /* ADDRESS: GOLDTL 0x004c6b20 */
-/* ADDRESS: GOLDDE 0x004b4320 */
+/* ADDRESS: GOLDDETL 0x004b4320 */
 void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
 {
 	char buf[0x9c];

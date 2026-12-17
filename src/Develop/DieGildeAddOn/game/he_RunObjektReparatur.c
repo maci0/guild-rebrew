@@ -19,7 +19,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* One stage of the message-box tick; state lives at +0x70 of the caller's record. */
 /* ADDRESS: GOLDTL 0x0055f300 */
-/* ADDRESS: GOLDDE 0x00545510 */
+/* ADDRESS: GOLDDETL 0x00545510 */
 void he_RunObjektReparatur(char* e)
 {
 	void* item;

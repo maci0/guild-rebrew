@@ -5,7 +5,7 @@
 void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
 char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
 
-/* ADDRESS: GOLDDE 0x00411990 */
+/* ADDRESS: GOLDDETL 0x00411990 */
 int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi)
 {
 	float* q;

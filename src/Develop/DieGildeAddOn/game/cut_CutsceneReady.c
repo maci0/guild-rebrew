@@ -25,7 +25,7 @@ void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLD 0x004e4b50 */
 /* ADDRESS: GOLDTL 0x004e64e0 */
-/* ADDRESS: GOLDDE 0x004d2d30 */
+/* ADDRESS: GOLDDETL 0x004d2d30 */
 int cut_CutsceneReady(int* cutscene)
 {
 	CUTSCENE_READY_PACKET packet;

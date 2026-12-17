@@ -77,7 +77,7 @@ void d2_DestroyForm(int);
 #define USEOBJ_CONFIRM_ACTION 2
 #endif
 
-/* ADDRESS: GOLDDE 0x005a87c0 */
+/* ADDRESS: GOLDDETL 0x005a87c0 */
 int d2_ConfirmUseObjekt(unsigned short* item)
 {
 	Req r = {0};

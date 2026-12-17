@@ -4,7 +4,7 @@ extern char str_WARE_[];
 
 int strncmp(char*, char*, int);
 
-/* ADDRESS: GOLDDE 0x004c08a0 */
+/* ADDRESS: GOLDDETL 0x004c08a0 */
 char d3_CollectEnemyWareNode(char* node, char* entity)
 {
 	unsigned short* w;

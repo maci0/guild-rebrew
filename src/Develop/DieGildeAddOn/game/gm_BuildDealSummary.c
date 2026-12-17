@@ -37,7 +37,7 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 void gm_CollectBuildingObjectSlots(char* obj, Sorted* out);
 
-/* ADDRESS: GOLDDE 0x004f90d0 */
+/* ADDRESS: GOLDDETL 0x004f90d0 */
 int gm_BuildDealSummary(int owner, Summary* out)
 {
 	Sorted sorted;

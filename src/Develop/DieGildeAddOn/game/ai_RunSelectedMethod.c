@@ -12,7 +12,7 @@ void cm_AppendDesireDelta(int, float);
 void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00495690 */
-/* ADDRESS: GOLDDE 0x00484150 */
+/* ADDRESS: GOLDDETL 0x00484150 */
 int ai_RunSelectedMethod(int entity_idx)
 {
 	ENTITY_RECORD* entity;

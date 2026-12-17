@@ -7,7 +7,7 @@ int d2_DrawMouseCursor(int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00526b70 */
-/* ADDRESS: GOLDDE 0x0050fe20 */
+/* ADDRESS: GOLDDETL 0x0050fe20 */
 void d2_UpdateMouseCursorOffset(void)
 {
 	int hotspot_x_offset;

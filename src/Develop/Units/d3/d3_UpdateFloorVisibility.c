@@ -24,7 +24,7 @@ typedef int(__stdcall* D3_MESH_QUERY_FN)(void*);
 /* Recomputes the two cached shadow boxes of an entity from the eight
  * surrounding placements and sums the visibility/occupancy callbacks of the
  * 8x8 cell grid. Returns the number of lit cells. */
-/* ADDRESS: GOLDDE 0x00439a10 */
+/* ADDRESS: GOLDDETL 0x00439a10 */
 int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 {
 	float* m;

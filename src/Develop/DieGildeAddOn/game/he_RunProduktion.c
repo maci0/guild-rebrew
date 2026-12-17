@@ -56,7 +56,7 @@ int he_MessageBoxQuickjump(
 
 /* Field offsets and names below are inferred from the complete native body.
  * The original event type and its complete allocation remain unresolved. */
-/* ADDRESS: GOLDDE 0x00557820 */
+/* ADDRESS: GOLDDETL 0x00557820 */
 void he_RunProduktion(char* e)
 {
 	BUILDING_RECORD* gebaeude;

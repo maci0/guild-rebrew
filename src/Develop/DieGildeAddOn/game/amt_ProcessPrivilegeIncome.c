@@ -41,7 +41,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x004fcda0 */
-/* ADDRESS: GOLDDE 0x004e88d0 */
+/* ADDRESS: GOLDDETL 0x004e88d0 */
 int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
 	PRIVILEGE_INCOME_INFO* out = out_ptr;

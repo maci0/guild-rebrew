@@ -5,7 +5,7 @@ typedef DISPLAY_COUNTER Pair0c;
 /* SIZE 0xc */
 
 /* ADDRESS: GOLDTL 0x00473690 */
-/* ADDRESS: GOLDDE 0x004663e0 */
+/* ADDRESS: GOLDDETL 0x004663e0 */
 void d2_AddDisplayCounter(int key, int amt)
 {
 	int i;

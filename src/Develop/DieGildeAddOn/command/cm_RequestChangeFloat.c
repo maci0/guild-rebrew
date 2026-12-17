@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x004c5480 */
 /* ADDRESS: GOLD 0x004c4ac0 */
-/* ADDRESS: GOLDDE 0x004b2e40 */
+/* ADDRESS: GOLDDETL 0x004b2e40 */
 void cm_RequestChangeFloat(int entity_id, int offset, int delta)
 {
 	char buf[0x9c];

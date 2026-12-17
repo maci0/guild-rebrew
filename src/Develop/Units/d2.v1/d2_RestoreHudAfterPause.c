@@ -17,7 +17,7 @@ unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_ReleaseOverlaySprite(unsigned char*);
 
-/* ADDRESS: GOLDDE 0x005c5190 */
+/* ADDRESS: GOLDDETL 0x005c5190 */
 void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* p;
@@ -29,7 +29,7 @@ void d2_RestoreHudAfterPause(void)
 	if (main_ExitGameLoopFlag != 0) {
 		d2_ClearScreen();
 		d2_ReleaseOverlaySprite(p);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 		d2_SceneOverlayModalCount = 3; /* the German v2.06 client stores 3 here (frame-loop counter start value) */
 #else
 		d2_SceneOverlayModalCount = 6;

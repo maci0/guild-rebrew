@@ -57,7 +57,7 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, c
  * up, reports it to the action handler and advances the entity's queue. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0055c270 */
-/* ADDRESS: GOLDDE 0x005424c0 */
+/* ADDRESS: GOLDDETL 0x005424c0 */
 void he_RunUpgradeDummy(char* o)
 {
 	unsigned char* rec;

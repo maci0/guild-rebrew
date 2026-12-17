@@ -5,7 +5,7 @@ char* gm_GetGuildHall(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x004fa650 */
+/* ADDRESS: GOLDDETL 0x004fa650 */
 void gm_DebitCityTreasury(int amount)
 {
 	char* e;

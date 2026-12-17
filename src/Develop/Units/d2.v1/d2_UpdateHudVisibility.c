@@ -23,7 +23,7 @@ extern int d2_HudTreasuryLabelId;
 void d2_SetFormVisibility(int h, int v);
 void d2_SetSlotVisibility(int h, int v);
 
-/* ADDRESS: GOLDDE 0x00510370 */
+/* ADDRESS: GOLDDETL 0x00510370 */
 void d2_UpdateHudVisibility(int show)
 {
 	int i;

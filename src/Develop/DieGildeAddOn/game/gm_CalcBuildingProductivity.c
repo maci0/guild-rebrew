@@ -8,7 +8,7 @@ float gm_GetEntityHealthRatio(char* e);
 float gm_CalcAvgEntityFavor(int k, int n, int* ids);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x00510260 */
-/* ADDRESS: GOLDDE 0x004faf30 */
+/* ADDRESS: GOLDDETL 0x004faf30 */
 float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
 {
 	float a;

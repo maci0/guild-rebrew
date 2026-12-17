@@ -6,12 +6,12 @@ extern unsigned char gm_EntityOccupationCode[1];
 int gm_RandomMod(unsigned short n);
 void gm_ResolveHeadSetIcons(HEAD_SET* hs);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e9560: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e9560: addresses read from its body (D18) */
 #define ADDR_7F4E94 0x79cf34
 #else
 #define ADDR_7F4E94 0x7f4e94
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define HEAD_GENDER 0x79cd49
 #define HEAD_PORTRAIT 0x79cecc
 #define HEAD_SPECIAL 0x79cea5
@@ -22,7 +22,7 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs);
 #endif
 
 /* ADDRESS: GOLDTL 0x004fda30 */
-/* ADDRESS: GOLDDE 0x004e9560 */
+/* ADDRESS: GOLDDETL 0x004e9560 */
 HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 {
 	HEAD_SET* headSet;

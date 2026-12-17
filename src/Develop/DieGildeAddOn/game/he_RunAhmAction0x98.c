@@ -16,7 +16,7 @@ int cm_SendSetHE(int, char*);
 int he_GetActionProgress(char*, int*, float*, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0055c420 */
+/* ADDRESS: GOLDDETL 0x0055c420 */
 void he_RunAhmAction0x98(char* e)
 {
 	int a;

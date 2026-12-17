@@ -50,7 +50,7 @@ void m_FreeTracked(void*);
 /* Loads a texture file through the VFS into a managed Direct3D texture,
  * scaled down by the texture detail shift. */
 /* ADDRESS: GOLDTL 0x00436ff0 */
-/* ADDRESS: GOLDDE 0x004304f0 */
+/* ADDRESS: GOLDDETL 0x004304f0 */
 void d3_LoadTextureFromFile(
 	char* name,
 	int format,

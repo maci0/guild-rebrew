@@ -8,7 +8,7 @@ int main_RunFrameLoop(void*, int);
 void d2_SetFormVisibility(int, int);
 int d2_OpenSeanceDialog(int, char*, int);
 
-/* ADDRESS: GOLDDE 0x00574a80 */
+/* ADDRESS: GOLDDETL 0x00574a80 */
 int d2_RunSeanceMenu(int entity, char* s, int resultOut)
 {
 	int r;

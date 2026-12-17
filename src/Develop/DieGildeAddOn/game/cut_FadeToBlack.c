@@ -6,7 +6,7 @@ extern unsigned char* cut_BlackFadeOverlay;
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(int, int);
 
-/* ADDRESS: GOLDDE 0x004d1250 */
+/* ADDRESS: GOLDDETL 0x004d1250 */
 void cut_FadeToBlack(void)
 {
 	if (cut_SkipMode == 0) {

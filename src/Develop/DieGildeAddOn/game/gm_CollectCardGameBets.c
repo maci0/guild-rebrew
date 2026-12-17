@@ -12,7 +12,7 @@ typedef Card_1007ce0 Card;
 
 /* ADDRESS: GOLD 0x004a7a20 */
 /* ADDRESS: GOLDTL 0x004a7b40 */
-/* ADDRESS: GOLDDE 0x00495e90 */
+/* ADDRESS: GOLDDETL 0x00495e90 */
 void gm_CollectCardGameBets(void)
 {
 	int i;

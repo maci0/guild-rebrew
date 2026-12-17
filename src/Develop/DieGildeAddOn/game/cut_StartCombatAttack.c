@@ -42,7 +42,7 @@ extern int d2_SharedTempY;
    entity, picks the dialog page by order kind and entity state, and creates the
    message task. */
 /* ADDRESS: GOLDTL 0x004d8200 */
-/* ADDRESS: GOLDDE 0x004c4ef0 */
+/* ADDRESS: GOLDDETL 0x004c4ef0 */
 void cut_StartCombatAttack(int* p)
 {
 	float height;

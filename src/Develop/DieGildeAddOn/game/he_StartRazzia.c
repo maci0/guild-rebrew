@@ -23,7 +23,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x00534770 */
+/* ADDRESS: GOLDDETL 0x00534770 */
 void he_StartRazzia(char* o)
 {
 	if (o[0x78] & 2) {

@@ -8,7 +8,7 @@ extern int d2_BuildingUiRefreshNeeded;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004f2960 */
+/* ADDRESS: GOLDDETL 0x004f2960 */
 void gm_SetEntityLevel(int id, int nk)
 {
 	unsigned char* o;

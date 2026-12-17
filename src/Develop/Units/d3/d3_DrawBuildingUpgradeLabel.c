@@ -21,7 +21,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h);
 #define UPGRADE_14A5530 0x143a3d0
 #define UPGRADE_TYPE_NAMES 0x143c860
 #define UPGRADE_BUILDING_NAMES ((char*) d2_ObjektNameTable - 0x1468)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define UPGRADE_14A5530 0x144a490
 #define UPGRADE_TYPE_NAMES 0x144c920
 #define UPGRADE_BUILDING_NAMES 0x144b4b8
@@ -36,7 +36,7 @@ typedef struct UpgradeWareRecord {
 	char name[0x40];
 } UpgradeWareRecord;
 /* ADDRESS: GOLDTL 0x00532750 */
-/* ADDRESS: GOLDDE 0x0051b0d0 */
+/* ADDRESS: GOLDDETL 0x0051b0d0 */
 void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 {
 	int rc[4];

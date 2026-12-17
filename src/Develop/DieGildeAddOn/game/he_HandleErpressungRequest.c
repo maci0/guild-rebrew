@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 void io_FormatTextBuffer(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e3360 */
+/* ADDRESS: GOLDDETL 0x004e3360 */
 int he_HandleErpressungRequest(void* entity, void* request)
 {
 	int mode;

@@ -10,7 +10,7 @@
 void* FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
 #endif
 
-/* ADDRESS: GOLDDE 0x004e0710 */
+/* ADDRESS: GOLDDETL 0x004e0710 */
 int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 {
 	unsigned char* rec;

@@ -36,7 +36,7 @@ extern int g_14b55f8;
 #if defined(REBREW_GOLD)
 #define ADDR_6A9780 0x62a664
 #define ADDR_6A9768 0x62a64c
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5738a0: addresses read from its body (D18) */
 #define ADDR_6A9780 0x653924
 #define ADDR_6A9768 0x65390c
 #else
@@ -54,7 +54,7 @@ extern int g_14b55f8;
 #define FOG_14B5634 0x144a4d4
 #define FOG_14B5638 0x144a4d8
 #define FOG_58DBE0 0x585640
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define FOG_14B55F8 0x145a558
 #define FOG_14B561C 0x145a57c
 #define FOG_14B5620 0x145a580
@@ -78,7 +78,7 @@ extern int g_14b55f8;
 #define FOG_58DBE0 0x58dbe0
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
-/* ADDRESS: GOLDDE 0x005738a0 */
+/* ADDRESS: GOLDDETL 0x005738a0 */
 void d2_OpenFriedhofFogDialog(int building)
 {
 	int query[0x14];

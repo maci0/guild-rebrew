@@ -52,7 +52,7 @@ provenance; W031: unchecked/stale type bindings).
    example `he_AssignActionSlot`, 55 callers; `gm_GetEntityUiFlags`, 19;
    `gm_MatchesTargetFilter`, which callers declare with `unsigned short`
    arguments). Align a caller prototype only after comparing that caller
-   before and after on GoldTL, GoldDE and Gold; `ai_CalcMeisterLager` lost
+   before and after on GoldTL, GoldDETL and Gold; `ai_CalcMeisterLager` lost
    5 bytes this way. [Provenance](provenance.md)
 3. Recheck shared-source candidates against all affected targets. Prior
    regressions involved `gm_SubObjekt`, `gm_AllocBuildingDefaults`,

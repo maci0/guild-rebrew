@@ -17,7 +17,7 @@ extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 void d2_CloseActionPopup(int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0052bfe0 */
+/* ADDRESS: GOLDDETL 0x0052bfe0 */
 void d2_ClearActionPopupSlots(void)
 {
 	int i;

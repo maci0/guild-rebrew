@@ -9,7 +9,7 @@ extern int d2_MaxTextureSize;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047a570 */
-/* ADDRESS: GOLDDE 0x00469560 */
+/* ADDRESS: GOLDDETL 0x00469560 */
 int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOut, int* sizesOut, int allowSplit)
 {
 	int tmp[8];

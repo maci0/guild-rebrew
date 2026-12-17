@@ -21,7 +21,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 
-/* ADDRESS: GOLDDE 0x00588400 */
+/* ADDRESS: GOLDDETL 0x00588400 */
 void d3_SelectTavernCardTableCity(void)
 {
 	char* items[4];

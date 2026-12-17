@@ -4,7 +4,7 @@ typedef void(__stdcall* MSX_RELEASE_SAMPLE_HANDLE_FN)(int);
 #include "Develop/Units/Msx/msx_dig_driver.h"
 extern MSX_RELEASE_SAMPLE_HANDLE_FN imp_AIL_release_sample_handle;
 
-/* ADDRESS: GOLDDE 0x00424f30 */
+/* ADDRESS: GOLDDETL 0x00424f30 */
 /* ADDRESS: GOLD 0x0042bc40 */
 /* ADDRESS: GOLDTL 0x0042a6a0 */
 int msx_ReleaseSampleHandle(int sample_handle)

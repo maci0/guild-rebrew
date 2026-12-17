@@ -58,7 +58,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 void io_FormatTextBuffer(char*, char*, ...);
 Item* gm_NextEntityQueryMatch(void);
 
-/* ADDRESS: GOLDDE 0x004c23e0 */
+/* ADDRESS: GOLDDETL 0x004c23e0 */
 int d2_DrawPartyStoreItems(int x, int y, int mode)
 {
 	int n;

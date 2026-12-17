@@ -47,7 +47,7 @@ int main_RunFrameLoop();
 int gm_ApplyHourlyEntityUpdates();
 void gm_UpdateOwnerBuildings(unsigned int arg);
 int CheckGameDisc();
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 /* The German round check calls the return-one body at 0x529e60. */
 int ai_PrivilegeAction33AlwaysAllowed(void);
 #define gm_CheckRoundDisc ai_PrivilegeAction33AlwaysAllowed
@@ -86,7 +86,7 @@ extern double dbl_2_5;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 /* ADDRESS: GOLDTL 0x00543080 */
-/* ADDRESS: GOLDDE 0x00529910 */
+/* ADDRESS: GOLDDETL 0x00529910 */
 void gm_RunRoundUpdate(void)
 {
 	int savedSpeed;

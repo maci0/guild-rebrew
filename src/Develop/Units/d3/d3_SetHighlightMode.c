@@ -7,7 +7,7 @@ void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, char)
 
 /* ADDRESS: GOLD 0x0043e180 */
 /* ADDRESS: GOLDTL 0x0043ace0 */
-/* ADDRESS: GOLDDE 0x00433aa0 */
+/* ADDRESS: GOLDDETL 0x00433aa0 */
 void d3_SetHighlightMode(unsigned char a)
 {
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleObjectHighlightCallback, a);

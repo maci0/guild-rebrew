@@ -8,7 +8,7 @@ extern int* d2_TutorialState;
 
 /* ADDRESS: GOLD 0x00576680 */
 /* ADDRESS: GOLDTL 0x0057ec20 */
-/* ADDRESS: GOLDDE 0x005649f0 */
+/* ADDRESS: GOLDDETL 0x005649f0 */
 int d2_TutorialAllowsFlag(int a1)
 {
 	int* p;

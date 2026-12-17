@@ -1,5 +1,5 @@
 extern char gm_CharacterStatRecords[];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define GM_UNIT_DESC_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define GM_UNIT_DESC_BASE 0x7e3f94
@@ -8,7 +8,7 @@ extern char gm_CharacterStatRecords[];
 #endif
 
 /* ADDRESS: GOLDTL 0x0050b750 */
-/* ADDRESS: GOLDDE 0x004f67c0 */
+/* ADDRESS: GOLDDETL 0x004f67c0 */
 /* ADDRESS: GOLD 0x005085f0 */
 int gm_ConvertUnitsToAmount(int value, int index)
 {

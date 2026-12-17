@@ -8,7 +8,7 @@ char* gm_FindCityItemHolder(int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x00565860 */
+/* ADDRESS: GOLDDETL 0x00565860 */
 void d2_GrantTutorialLumber(int a)
 {
 	char* e;

@@ -4,7 +4,7 @@ __declspec(dllimport) int __stdcall AIL_set_stream_ms_position(int, int);
 int msx_FindStreamIndex(int);
 typedef int(__stdcall* f)(int, int);
 
-/* ADDRESS: GOLDDE 0x004253c0 */
+/* ADDRESS: GOLDDETL 0x004253c0 */
 /* ADDRESS: GOLDTL 0x0042aed0 */
 int msx_SetStreamMsPosition(int streamHandle, int msPos)
 {

@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004c9110 */
 /* ADDRESS: GOLDTL 0x004c9cb0 */
-/* ADDRESS: GOLDDE 0x004b7490 */
+/* ADDRESS: GOLDDETL 0x004b7490 */
 int cm_ExClearEvidenceLink(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
 {
 	int i;

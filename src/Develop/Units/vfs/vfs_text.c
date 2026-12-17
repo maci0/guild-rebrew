@@ -35,7 +35,7 @@ void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x0042e2e0 */
 /* ADDRESS: GOLDTL 0x0042d630 */
-/* ADDRESS: GOLDDE 0x004275d0 */
+/* ADDRESS: GOLDDETL 0x004275d0 */
 int txt_FindTextBank(const char* name)
 {
 	int i;
@@ -51,7 +51,7 @@ int txt_FindTextBank(const char* name)
 /* Reloads a text bank from its language resource file. */
 /* ADDRESS: GOLD 0x0042e360 */
 /* ADDRESS: GOLDTL 0x0042d6b0 */
-/* ADDRESS: GOLDDE 0x00427650 */
+/* ADDRESS: GOLDDETL 0x00427650 */
 int txt_ReloadTextFile(const char* name)
 {
 	int idx;

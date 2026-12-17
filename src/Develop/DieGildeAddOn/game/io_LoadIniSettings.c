@@ -14,7 +14,7 @@ extern char str_Game[5];
 extern char str_Gfx[4];
 extern char str_Sound[6];
 extern char str_cur_res[8];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define INI_CFG(off) (0x71f780 + (off))
 #define INI_KEY(off) ((char*) (0x656b34 + (off)))
 #define INI_PATH io_GameIniPath
@@ -36,7 +36,7 @@ extern char str_cur_res[8];
 #define INI_DEF_STR str_ini_default_city
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define d3_OptTextureScale (*(unsigned char*) INI_CFG(0x05))
 #define io_IniGfxDetails (*(unsigned char*) INI_CFG(0x04))
 #define d3_OptLodHandling (*(unsigned char*) INI_CFG(0x06))
@@ -245,14 +245,14 @@ extern char str_ini_opponent_f[];
 extern char str_ini_opponent_g[];
 extern char io_IniCityName[64];
 #endif
-/* Named in every edition: GOLDDE raw-address stores here kept loads and pushes in English order. */
+/* Named in every edition: GOLDDETL raw-address stores here kept loads and pushes in English order. */
 extern unsigned char io_IniInvertMouse;
 extern unsigned char io_IniShowBuildingInfo;
 extern unsigned int io_IniResolutionDimensions[6];
 extern unsigned int io_IniScreenWidth;
 extern unsigned int io_IniScreenHeight;
 
-/* ADDRESS: GOLDDE 0x005c3200 */
+/* ADDRESS: GOLDDETL 0x005c3200 */
 /* ADDRESS: GOLDTL 0x005e1ca0 */
 /* ADDRESS: GOLD 0x005d5790 */
 void io_LoadIniSettings(void)

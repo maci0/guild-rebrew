@@ -6,7 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0045a3a0 */
-/* ADDRESS: GOLDDE 0x0044f460 */
+/* ADDRESS: GOLDDETL 0x0044f460 */
 void d3sm_BuildFromTerrain(int* text, int* fmt)
 {
 	unsigned int width;

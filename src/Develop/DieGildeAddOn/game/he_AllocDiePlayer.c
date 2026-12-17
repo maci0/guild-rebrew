@@ -12,7 +12,7 @@ char* gm_LookupEntityRecordById(int);
 /* clang-format on */
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00554110 */
+/* ADDRESS: GOLDDETL 0x00554110 */
 void he_AllocDiePlayer(char* e)
 {
 	char* p;

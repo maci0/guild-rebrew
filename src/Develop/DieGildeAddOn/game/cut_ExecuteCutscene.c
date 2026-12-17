@@ -29,10 +29,10 @@ void cm_BeginPacketFieldDelta(int a, int b);
 void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
 
 /* ADDRESS: GOLDTL 0x004e5a00 */
-/* ADDRESS: GOLDDE 0x004d2250 */
+/* ADDRESS: GOLDDETL 0x004d2250 */
 void cut_ExecuteCutscene(int* event)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CUT_SCENE_VA_4E4A60 0x4d1400
 #define CUT_SCENE_VA_66291C 0x61583c
 #define CUT_SCENE_VA_662D98 0x615c98

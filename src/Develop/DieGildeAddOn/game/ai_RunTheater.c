@@ -13,7 +13,7 @@ void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004abc60 */
 /* ADDRESS: GOLDTL 0x004abd80 */
-/* ADDRESS: GOLDDE 0x0049a0c0 */
+/* ADDRESS: GOLDDETL 0x0049a0c0 */
 int ai_RunTheater(char* actor, char* x)
 {
 	char msg[0xf8];

@@ -16,7 +16,7 @@ void d3_GetObjectEulerRotation(void* obj, int out_angles)
 void d3_ComposeObserverMatrix(void*, char*, int, void*);
 void d3_MatrixToEulerAngles(void*, int);
 
-/* ADDRESS: GOLDDE 0x0044aaf0 */
+/* ADDRESS: GOLDDETL 0x0044aaf0 */
 void d3_GetObjectEulerRotation(void* obj, int out_angles)
 {
 	char view_matrix[0x40];

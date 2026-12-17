@@ -72,7 +72,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
-/* ADDRESS: GOLDDE 0x00402570 */
+/* ADDRESS: GOLDDETL 0x00402570 */
 void ch_UpdatePendingPositions(void)
 {
 	char** p;

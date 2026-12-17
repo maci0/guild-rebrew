@@ -9,7 +9,7 @@ extern char str_empty[];
 void io_FormatTextBuffer(void*, int, int, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00596b50 */
+/* ADDRESS: GOLDDETL 0x00596b50 */
 void he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, int payout, int cost)
 {
 	char t;

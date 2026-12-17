@@ -13,7 +13,7 @@ extern int cm_NextCrimeId;
 
 /* ADDRESS: GOLD 0x004c4e40 */
 /* ADDRESS: GOLDTL 0x004c5820 */
-/* ADDRESS: GOLDDE 0x004b31c0 */
+/* ADDRESS: GOLDDETL 0x004b31c0 */
 int cm_SendAddStraftat(void* crimeRecord)
 {
 	char buf[0x9c];

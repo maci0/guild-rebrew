@@ -33,7 +33,7 @@ typedef struct LightIter {
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0043ef20 */
-/* ADDRESS: GOLDDE 0x00437af0 */
+/* ADDRESS: GOLDDETL 0x00437af0 */
 void d3_UpdateFloorLighting(char* floor_data)
 {
 	char* lum;

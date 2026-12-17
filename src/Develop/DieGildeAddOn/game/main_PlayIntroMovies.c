@@ -10,7 +10,7 @@ int OpenMovieWindow(char*, int, int, int, int, int, int, int);
 int PlayVideo(int id);
 void main_PumpWindowMessages(void);
 
-/* ADDRESS: GOLDDE 0x0052afe0 */
+/* ADDRESS: GOLDDETL 0x0052afe0 */
 void main_PlayIntroMovies(void)
 {
 	char path[0x104];

@@ -10,7 +10,7 @@ int gm_FindRecordById(int);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d2_ClearBookmarkSlot(Slot*);
 
-/* ADDRESS: GOLDDE 0x00577930 */
+/* ADDRESS: GOLDDETL 0x00577930 */
 void d2_PruneBookmarkSlots(void)
 {
 	int i;

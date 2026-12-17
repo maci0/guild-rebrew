@@ -4,7 +4,7 @@ int amt_GetEffectiveRoleLevel(unsigned short, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void gm_RandomizeIntArray(int, int*);
 
-/* ADDRESS: GOLDDE 0x00532bc0 */
+/* ADDRESS: GOLDDETL 0x00532bc0 */
 void he_RollTripletEventScores(char* action, unsigned short* first_ent, unsigned short* second_ent)
 {
 	int arr[12];

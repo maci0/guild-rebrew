@@ -4,7 +4,7 @@
 int d2_RunProfessionSelectDialog(void*, void*);
 void io_FormatTextBuffer(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e31c0 */
+/* ADDRESS: GOLDDETL 0x004e31c0 */
 int gm_HandleChooseProfessionCommand(void* entity, void* context)
 {
 	int result;

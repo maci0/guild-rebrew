@@ -7,7 +7,7 @@ int d3_StartCameraFlight(int duration, int count, ...);
 /* Script command: forwards its seven arguments to d3_StartCameraFlight, the first
  * divided by 14; while the script is suspended it re-arms itself. */
 /* ADDRESS: GOLDTL 0x0040f720 */
-/* ADDRESS: GOLDDE 0x0040e520 */
+/* ADDRESS: GOLDDETL 0x0040e520 */
 /* ADDRESS: GOLD 0x0040e810 */
 int NewCameraFlight(
 	int* script_duration,

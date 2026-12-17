@@ -33,7 +33,7 @@ extern char str_privillegien_werbung2[22];
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x005d3120 */
-/* ADDRESS: GOLDDE 0x005b4980 */
+/* ADDRESS: GOLDDETL 0x005b4980 */
 int d2_RunCourtshipDialog(int entity, int* request)
 {
 	register int mode;

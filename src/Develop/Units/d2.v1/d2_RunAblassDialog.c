@@ -48,7 +48,7 @@ void d2_UpdateWindowSpriteBounds(int);
  * player and, once bought, continues with the results screen. */
 /* ADDRESS: GOLD 0x005a20c0 */
 /* ADDRESS: GOLDTL 0x005ab3e0 */
-/* ADDRESS: GOLDDE 0x0058fef0 */
+/* ADDRESS: GOLDDETL 0x0058fef0 */
 void d2_RunAblassDialog(int churchBuilding, int message)
 {
 	char text[0x200];

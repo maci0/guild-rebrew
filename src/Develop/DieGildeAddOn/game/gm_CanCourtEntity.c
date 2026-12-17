@@ -4,7 +4,7 @@ int abs(int);
 #pragma intrinsic(abs)
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
-/* ADDRESS: GOLDDE 0x005b41b0 */
+/* ADDRESS: GOLDDETL 0x005b41b0 */
 int gm_CanCourtEntity(int actorId, int targetId)
 {
 	ENTITY_SLOT* actor;

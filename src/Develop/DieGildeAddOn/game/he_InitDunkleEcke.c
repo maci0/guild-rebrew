@@ -22,7 +22,7 @@ void cm_SendTraceEnd(char* s);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 int cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x0053d5d0 */
+/* ADDRESS: GOLDDETL 0x0053d5d0 */
 void he_InitDunkleEcke(char* u)
 {
 	char* e;

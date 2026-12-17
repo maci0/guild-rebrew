@@ -8,7 +8,7 @@ void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00566fa0 */
 /* Timed action 0x3a (HE_SIM_PERSONAL) START: start = now, due = today 06:15:00. */
-/* ADDRESS: GOLDDE 0x0054cfe0 */
+/* ADDRESS: GOLDDETL 0x0054cfe0 */
 void he_StartSimPersonal(char* h)
 {
 	*(int*) (h + 0xb0) = 3;
@@ -23,7 +23,7 @@ int gm_CheckEntityType(char*);
 char* gm_FindBuildingPrimarySlot(char*);
 char* gm_QueryEntities(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0054d070 */
+/* ADDRESS: GOLDDETL 0x0054d070 */
 int he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 {
 	int id;

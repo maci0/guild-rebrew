@@ -6,7 +6,7 @@ extern unsigned int d3_DisplayAdapterCount;
 extern BOOL CALLBACK d3_DisplaySetupDlgProc(HWND, UINT, WPARAM, LPARAM);
 
 /* ADDRESS: GOLDTL 0x0041ad80 */
-/* ADDRESS: GOLDDE 0x00418ac0 */
+/* ADDRESS: GOLDDETL 0x00418ac0 */
 char d3_ShowDisplaySetupDialog(int unused, HWND owner)
 {
 	HINSTANCE library;

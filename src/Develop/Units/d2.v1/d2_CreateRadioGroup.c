@@ -24,7 +24,7 @@ extern char s_67d4b0[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x004693b0 */
-/* ADDRESS: GOLDDE 0x0045cd30 */
+/* ADDRESS: GOLDDETL 0x0045cd30 */
 int d2_CreateRadioGroup(int n, ...)
 {
 	int i;

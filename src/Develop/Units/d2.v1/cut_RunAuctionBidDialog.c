@@ -28,7 +28,7 @@ void d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x004e3de0 */
 /* ADDRESS: GOLD 0x004e24c0 */
-/* ADDRESS: GOLDDE 0x004d07f0 */
+/* ADDRESS: GOLDDETL 0x004d07f0 */
 void cut_RunAuctionBidDialog(char* a, int* b)
 {
 	int i;

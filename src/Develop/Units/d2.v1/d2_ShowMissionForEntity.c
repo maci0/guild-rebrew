@@ -9,7 +9,7 @@ typedef struct {
 	char pad[0x1c];
 } Entry24;
 
-/* ADDRESS: GOLDDE 0x004a3770 */
+/* ADDRESS: GOLDDETL 0x004a3770 */
 void d2_ShowMissionForEntity(int key)
 {
 	int i;

@@ -6,7 +6,7 @@ unsigned short* gm_ff_Objekt(int container, int count, int first, ...);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 #endif
 
-/* ADDRESS: GOLDDE 0x004e0830 */
+/* ADDRESS: GOLDDETL 0x004e0830 */
 float gv_CalcSeanceBonus(char* p)
 {
 	float v;

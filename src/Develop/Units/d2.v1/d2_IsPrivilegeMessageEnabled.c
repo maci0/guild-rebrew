@@ -1,6 +1,6 @@
 extern int g_7749f4;
 
-/* ADDRESS: GOLDDE 0x00563c70 */
+/* ADDRESS: GOLDDETL 0x00563c70 */
 /* ADDRESS: GOLDTL 0x0057de80 */
 int d2_IsPrivilegeMessageEnabled(unsigned int message)
 {

@@ -20,7 +20,7 @@ CLIENT_QUEUED_PACKET* cm_ClientPacketQueueHead;
 
 /* ADDRESS: GOLD 0x004c39c0 */
 /* ADDRESS: GOLDTL 0x004c4330 */
-/* ADDRESS: GOLDDE 0x004b1d40 */
+/* ADDRESS: GOLDDETL 0x004b1d40 */
 int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 {
 	CLIENT_QUEUED_PACKET* packet;
@@ -82,7 +82,7 @@ int gm_FindAndReserveEntity(int a, int b, int c);
 void* gm_FindAvailableResidence(int a, int b);
 
 /* ADDRESS: GOLDTL 0x004c6090 */
-/* ADDRESS: GOLDDE 0x004b3950 */
+/* ADDRESS: GOLDDETL 0x004b3950 */
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind)
 {
 	char buf[0x9c];
@@ -131,7 +131,7 @@ extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 
 /* ADDRESS: GOLD 0x004c5dc0 */
 /* ADDRESS: GOLDTL 0x004c6940 */
-/* ADDRESS: GOLDDE 0x004b4140 */
+/* ADDRESS: GOLDDETL 0x004b4140 */
 int cm_SendCutCommand55(void* entity, int kind, void* data)
 {
 	char buf[0x9c];

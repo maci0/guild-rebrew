@@ -19,7 +19,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004ac200 */
 /* ADDRESS: GOLDTL 0x004ac320 */
-/* ADDRESS: GOLDDE 0x0049a660 */
+/* ADDRESS: GOLDDETL 0x0049a660 */
 int gm_CalcBardPoemCost(unsigned short* e)
 {
 	short s;
@@ -35,7 +35,7 @@ int gm_CalcBardPoemCost(unsigned short* e)
 
 /* ADDRESS: GOLD 0x004ac2f0 */
 /* ADDRESS: GOLDTL 0x004ac410 */
-/* ADDRESS: GOLDDE 0x0049a750 */
+/* ADDRESS: GOLDDETL 0x0049a750 */
 void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 {
 	BARD_EVENT* p;

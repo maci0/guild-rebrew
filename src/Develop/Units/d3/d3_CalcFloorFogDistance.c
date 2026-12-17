@@ -103,7 +103,7 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
  * literals. */
 
 /* ADDRESS: GOLDTL 0x004424c0 */
-/* ADDRESS: GOLDDE 0x0043a910 */
+/* ADDRESS: GOLDDETL 0x0043a910 */
 float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 {
 	float* tp;

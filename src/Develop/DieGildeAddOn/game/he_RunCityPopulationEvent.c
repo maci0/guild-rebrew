@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 
 #include <math.h>
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CITY_EVENT_SLOT_008 0x79cd48
 #define CITY_EVENT_SLOT_16C 0x79ceac
 #define CITY_EVENT_SLOT_170 0x79ceb0
@@ -49,7 +49,7 @@ extern int gm_SlotTableKindView[768];
 #define COPY_UI(q) *(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
 
 /* ADDRESS: GOLDTL 0x00556170 */
-/* ADDRESS: GOLDDE 0x0053c520 */
+/* ADDRESS: GOLDDETL 0x0053c520 */
 void he_RunCityPopulationEvent(char* p)
 {
 	float ts[0xa];

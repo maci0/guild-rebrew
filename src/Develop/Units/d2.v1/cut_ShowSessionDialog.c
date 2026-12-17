@@ -19,7 +19,7 @@ int d2_AddWindowValueGauge(int x, int y, int len, int val, int max, int res, int
 int main_RunFrameLoop(void* callback, int flags);
 void d2_DestroyForm(int form);
 /* ADDRESS: GOLDTL 0x004dc3a0 */
-/* ADDRESS: GOLDDE 0x004c8e70 */
+/* ADDRESS: GOLDDETL 0x004c8e70 */
 int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entityIds, int* out)
 {
 	char officeSlot[0x18];

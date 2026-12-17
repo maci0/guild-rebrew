@@ -51,7 +51,7 @@ extern char gm_CrimeGrid[];
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x004823c0 */
-/* ADDRESS: GOLDDE 0x00471370 */
+/* ADDRESS: GOLDDETL 0x00471370 */
 void ai_CalcMeisterRaeuber(Master47de* master)
 {
 	ENTITY_SLOT* meister;

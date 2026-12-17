@@ -5,7 +5,7 @@ extern int lb_ChatLogWriteIndex;
 extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
 
 /* ADDRESS: GOLD 0x004cd4c0 */
-/* ADDRESS: GOLDDE 0x004bb820 */
+/* ADDRESS: GOLDDETL 0x004bb820 */
 char* d2_NextTextLogRecord(void)
 {
 	int n;

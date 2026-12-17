@@ -12,7 +12,7 @@ typedef struct {
 int cm_GetBuildingStatCount(unsigned char* e);
 int gm_RandomMod(unsigned short n);
 
-/* ADDRESS: GOLDDE 0x004ddb00 */
+/* ADDRESS: GOLDDETL 0x004ddb00 */
 Rec44* gv_PickRandomFieldEntry(unsigned char* e)
 {
 	BUILDING_PROTOTYPE* ent;

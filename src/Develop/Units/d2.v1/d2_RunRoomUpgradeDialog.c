@@ -74,7 +74,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define UPGRADE_TYPE_NAMES 0x144c920
 #define ROOM_LIMIT_MESSAGE 0x14501c0
 #define ROOM_IN_PROGRESS_LABEL 0x14501c4
@@ -87,7 +87,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 /* ADDRESS: GOLDTL 0x005c2a40 */
-/* ADDRESS: GOLDDE 0x005a4e80 */
+/* ADDRESS: GOLDDETL 0x005a4e80 */
 void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 {
 	int room_slots[96];

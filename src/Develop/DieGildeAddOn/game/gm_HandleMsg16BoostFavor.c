@@ -9,7 +9,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004a5e20 */
+/* ADDRESS: GOLDDETL 0x004a5e20 */
 int gm_HandleMsg16BoostFavor(void* request)
 {
 	char buf[0x400];

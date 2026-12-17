@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047cc80 */
-/* ADDRESS: GOLDDE 0x0046bc50 */
+/* ADDRESS: GOLDDETL 0x0046bc50 */
 int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint)
 {
 	int result;

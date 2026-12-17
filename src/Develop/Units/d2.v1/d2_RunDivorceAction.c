@@ -45,7 +45,7 @@ typedef struct {
 #endif
 
 /* ADDRESS: GOLDTL 0x005d52d0 */
-/* ADDRESS: GOLDDE 0x005b6b30 */
+/* ADDRESS: GOLDDETL 0x005b6b30 */
 int d2_RunDivorceAction(char* p)
 {
 	float w;

@@ -19,7 +19,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
-/* ADDRESS: GOLDDE 0x0048b560 */
+/* ADDRESS: GOLDDETL 0x0048b560 */
 int ai_StartPamphlete(int unused_method, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;

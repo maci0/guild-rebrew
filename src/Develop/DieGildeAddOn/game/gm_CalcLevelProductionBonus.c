@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050bbb0 */
-/* ADDRESS: GOLDDE 0x004f6bf0 */
+/* ADDRESS: GOLDDETL 0x004f6bf0 */
 float gm_CalcLevelProductionBonus(int idx)
 {
 	char* p;

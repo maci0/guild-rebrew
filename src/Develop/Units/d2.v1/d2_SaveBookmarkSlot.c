@@ -21,7 +21,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowStatusBanner(char*);
 
-/* ADDRESS: GOLDDE 0x00577a50 */
+/* ADDRESS: GOLDDETL 0x00577a50 */
 void d2_SaveBookmarkSlot(int index)
 {
 	char buf[0x100];

@@ -16,7 +16,7 @@ typedef struct {
 /* clang-format on */
 void d2_SetElementFont(int, int);
 
-/* ADDRESS: GOLDDE 0x005aafc0 */
+/* ADDRESS: GOLDDETL 0x005aafc0 */
 void d2_CreateRightAlignedText(int text, int b, int c, int d, int e)
 {
 	int idx;

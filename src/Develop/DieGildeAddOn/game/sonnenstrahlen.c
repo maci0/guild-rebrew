@@ -13,7 +13,7 @@ int SonnenstrahlenStartZeit = 0xffffffff;
 int SonnenstrahlenPhase = 0;
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);
-/* ADDRESS: GOLDDE 0x004164d0 */
+/* ADDRESS: GOLDDETL 0x004164d0 */
 void StopSonnenstrahlen(char* objekt, int phase)
 {
 	SonnenstrahlenAktiv = -1;
@@ -24,7 +24,7 @@ void StopSonnenstrahlen(char* objekt, int phase)
 #include "../../Units/d3/d3_camera.h"
 char* SonnenstrahlenObjekt = 0;
 
-/* ADDRESS: GOLDDE 0x004164f0 */
+/* ADDRESS: GOLDDETL 0x004164f0 */
 void StartSonnenstrahlen(char* unused)
 {
 	int value;
@@ -34,7 +34,7 @@ void StartSonnenstrahlen(char* unused)
 	SonnenstrahlenPhase = 0;
 }
 
-/* ADDRESS: GOLDDE 0x00416510 */
+/* ADDRESS: GOLDDETL 0x00416510 */
 char* CreateSonnenstrahlen(void)
 {
 	float rotation[3];

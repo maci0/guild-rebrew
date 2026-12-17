@@ -11,7 +11,7 @@
  * return, and a separate copy of the -1 epilogue. */
 
 /* ADDRESS: GOLDTL 0x00404f60 */
-/* ADDRESS: GOLDDE 0x00404370 */
+/* ADDRESS: GOLDDETL 0x00404370 */
 int ch_FinishAnimation(char* ev)
 {
 	char* obj;

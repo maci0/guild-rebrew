@@ -21,7 +21,7 @@ extern char gm_EntitySlotTable[];
 char* gm_LookupEntityRecordById(int id);
 void he_NotifyStraftatExpired(char* o, char* p);
 
-/* ADDRESS: GOLDDE 0x004e1c00 */
+/* ADDRESS: GOLDDETL 0x004e1c00 */
 int gs_ClearTargetStraftaten(int target, int max)
 {
 	int n;

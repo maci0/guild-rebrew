@@ -30,7 +30,7 @@ void* ch_Create(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x00403200 */
-/* ADDRESS: GOLDDE 0x00402730 */
+/* ADDRESS: GOLDDETL 0x00402730 */
 void* ch_Create(void)
 {
 	int i = 0;

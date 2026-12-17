@@ -132,7 +132,7 @@ int d2_HitTestRenderableForm(int x, int y);
 #endif
 
 /* ADDRESS: GOLDTL 0x0046aee0 */
-/* ADDRESS: GOLDDE 0x0045e6d0 */
+/* ADDRESS: GOLDDETL 0x0045e6d0 */
 /* ADDRESS: GOLD 0x0046e450 */
 int d2_HitTestGui(int x, int y)
 {

@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x0047dd60 */
 /* ADDRESS: GOLDTL 0x0047d220 */
-/* ADDRESS: GOLDDE 0x0046c1e0 */
+/* ADDRESS: GOLDDETL 0x0046c1e0 */
 int gm_IsNpcEntityState(char* a)
 {
 	return a[2] == 2 || a[2] == 5 || a[2] == 4 || a[2] == 3;
@@ -15,7 +15,7 @@ int gm_IsNpcEntityState(char* a)
 
 /* Both TL clients keep the entity pointer in ECX across the adjacent helper. */
 /* ADDRESS: GOLDTL 0x0047d240 */
-/* ADDRESS: GOLDDE 0x0046c200 */
+/* ADDRESS: GOLDDETL 0x0046c200 */
 int ai_IsEntityTurnActive(char* entity)
 {
 	int client_socket;

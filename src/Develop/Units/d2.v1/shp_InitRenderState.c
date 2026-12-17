@@ -21,7 +21,7 @@ int shp_BuildLightTable(signed char bias);
 #endif
 
 /* ADDRESS: GOLDTL 0x00477520 */
-/* ADDRESS: GOLDDE 0x00469280 */
+/* ADDRESS: GOLDDETL 0x00469280 */
 /* ADDRESS: GOLD 0x00479de0 */
 int shp_InitRenderState(int suppressDraw, int blendMode)
 {
@@ -46,7 +46,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	wideMask = g_f8a11c;
 	g_f8a640 = (wideMask << 16) | wideMask;
 	sprintf(message, g_5fed80, (int) wideMask, redShift, greenShift, blueShift);
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x71b914 = 1;
 	shp_SuppressDraw = suppressDraw;

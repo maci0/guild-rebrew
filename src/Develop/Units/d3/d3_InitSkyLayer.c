@@ -22,7 +22,7 @@ void d3_SetSkyLayerTransition(int h, int s, int a, float b);
 
 /* ADDRESS: GOLD 0x004e32f0 */
 /* ADDRESS: GOLDTL 0x004e4b60 */
-/* ADDRESS: GOLDDE 0x004d14e0 */
+/* ADDRESS: GOLDDETL 0x004d14e0 */
 void d3_InitSkyLayer(int textureName)
 {
 	D3_SKY_COLOR c;

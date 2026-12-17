@@ -50,7 +50,7 @@ CL, LINK, LIB, and the GoldTL resource compiler in the pinned images.
 
 The scaffold's `/OPT:NOREF` retains selected contributions. Gold's `WinMain`
 in `src/Develop/DieGildeAddOn/game/WinMain.c` is a stub returning 0; GoldTL
-and GoldDE have reconstructed bodies in the same file. Retention does not
+and GoldDETL have reconstructed bodies in the same file. Retention does not
 establish original providers or successful gameplay.
 
 ## Compare
@@ -92,7 +92,7 @@ uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLD \
 
 For GoldTL use `stubs/goldtl/`, target `europa1400gold_tl`, `--module GOLDTL`
 and `--reference original/Europa1400Gold_TL.exe`. For the [German client](../docs/build.md#link-the-german-client),
-use `stubs/goldde/`, `build/goldde`, target `gildegold_tl`, `--module GOLDDE`
+use `stubs/golddetl/`, `build/golddetl`, target `gildegold_tl`, `--module GOLDDETL`
 and `--reference original/de/GildeGold_TL.exe`. Keep the first log line per
 decorated symbol for the German scaffold (`awk '!seen[$NF]++'`).
 Run clang-format on the generated C file and relink.

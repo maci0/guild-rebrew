@@ -16,7 +16,7 @@ extern float ai_DifficultyRate;
 
 /* ADDRESS: GOLD 0x004c4b00 */
 /* ADDRESS: GOLDTL 0x004c54c0 */
-/* ADDRESS: GOLDDE 0x004b2e80 */
+/* ADDRESS: GOLDDETL 0x004b2e80 */
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
 {
 	char buf[0x9c];

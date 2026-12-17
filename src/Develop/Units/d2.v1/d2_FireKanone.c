@@ -3,7 +3,7 @@ typedef struct {
 } CANNON_ROW_588AA0;
 #if defined(REBREW_GOLD)
 #define CANNON_PARAMETER_TABLE 0x5edfe0
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define CANNON_PARAMETER_TABLE 0x618170
 #else
 #define CANNON_PARAMETER_TABLE 0x665288
@@ -84,7 +84,7 @@ int evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
 int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, int pan, int vol, int a);
 
 /* ADDRESS: GOLDTL 0x00588aa0 */
-/* ADDRESS: GOLDDE 0x0056e760 */
+/* ADDRESS: GOLDDETL 0x0056e760 */
 int d2_FireKanone(Emitter* emitter, char* building)
 {
 #if defined(REBREW_GOLD)

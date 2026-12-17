@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* ADDRESS: GOLDDE 0x0053d1e0 */
+/* ADDRESS: GOLDDETL 0x0053d1e0 */
 int he_IsEntityEligibleForIllness(unsigned short* e)
 {
 	if (*e == 0xffff) {

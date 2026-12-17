@@ -38,7 +38,7 @@ void d3_SetIdentityMatrix4x4(float* m);
 #endif
 
 /* ADDRESS: GOLDTL 0x00513d40 */
-/* ADDRESS: GOLDDE 0x004fe8e0 */
+/* ADDRESS: GOLDDETL 0x004fe8e0 */
 void d3_PlaceBuildingProxyBoxes(char* name)
 {
 	char* c;

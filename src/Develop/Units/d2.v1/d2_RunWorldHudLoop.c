@@ -59,7 +59,7 @@ void sv_ResetSelectionState(void);
 void io_SetMouseCursorPos(int x, int y);
 
 /* ADDRESS: GOLDTL 0x0059a340 */
-/* ADDRESS: GOLDDE 0x0057f660 */
+/* ADDRESS: GOLDDETL 0x0057f660 */
 void d2_RunWorldHudLoop(void)
 {
 	int season;

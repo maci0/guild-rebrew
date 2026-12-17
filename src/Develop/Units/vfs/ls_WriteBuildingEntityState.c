@@ -13,7 +13,7 @@ int ahm_fio_SaveAhmInfo(char* stream, char* rec);
 int gv_SaveGraveyardField(char* stream, char* rec);
 
 /* ADDRESS: GOLDTL 0x0051ecf0 */
-/* ADDRESS: GOLDDE 0x00507fc0 */
+/* ADDRESS: GOLDDETL 0x00507fc0 */
 int ls_WriteBuildingEntityState(char* file)
 {
 	int count;

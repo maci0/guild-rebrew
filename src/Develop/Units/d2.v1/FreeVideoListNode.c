@@ -11,7 +11,7 @@ struct Node {
 /* clang-format on */
 void free(void* p);
 
-/* ADDRESS: GOLDDE 0x0041c9a0 */
+/* ADDRESS: GOLDDETL 0x0041c9a0 */
 void FreeVideoListNode(Node* node)
 {
 	if (node == 0) {

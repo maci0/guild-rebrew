@@ -46,7 +46,7 @@ int cm_SendCopyEntityData(char* msg);
 void d2_ShowModalMessageBox(int, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00588da0 */
+/* ADDRESS: GOLDDETL 0x00588da0 */
 void d2_ChooseNewLoan(char* p)
 {
 	struct line list[3];

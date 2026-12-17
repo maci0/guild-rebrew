@@ -15,7 +15,7 @@ void d2_DestroyForm(int h);
 void d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLDTL 0x00545780 */
-/* ADDRESS: GOLDDE 0x0052be30 */
+/* ADDRESS: GOLDDETL 0x0052be30 */
 void d2_CloseActionPopup(char* obj)
 {
 	int i;

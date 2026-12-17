@@ -9,7 +9,7 @@ void d3_UpdateObjectLodMesh(void*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00413480 */
-/* ADDRESS: GOLDDE 0x00411a30 */
+/* ADDRESS: GOLDDETL 0x00411a30 */
 /* ADDRESS: GOLD 0x00411d10 */
 int d3_ComputeObjectFootprintCorners(
 	char* obj,

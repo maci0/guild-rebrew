@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_Sim_Politicians[16];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define POLITICIAN_RAIN_EFFECT ((*(int*) 0x78c7d8))
 #define POLITICIAN_SNOW_EFFECT ((*(int*) 0x78c7dc))
 #define POLITICIAN_CHANCE ((*(float*) 0x6157ec))
@@ -62,7 +62,7 @@ extern void gm_SearchTable67(int value);
 extern void ch_PlayRandomGesture(char* entity);
 
 /* ADDRESS: GOLDTL 0x00559aa0 */
-/* ADDRESS: GOLDDE 0x0053fe00 */
+/* ADDRESS: GOLDDETL 0x0053fe00 */
 void gm_SimulatePoliticians(struct job* job)
 {
 	ENTITY_SLOT* entity;

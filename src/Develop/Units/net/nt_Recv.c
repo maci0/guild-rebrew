@@ -20,7 +20,7 @@ void nt_RecordPacketStats(char* buf, int len, int flag);
 #define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
 
 /* ADDRESS: GOLDTL 0x004210a0 */
-/* ADDRESS: GOLDDE 0x0041df70 */
+/* ADDRESS: GOLDDETL 0x0041df70 */
 int nt_Recv(void)
 {
 	int(__stdcall * receiveBytes)(unsigned int, char*, int, int);

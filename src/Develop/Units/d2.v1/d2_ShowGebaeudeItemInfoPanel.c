@@ -67,7 +67,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 #define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
 #endif
 
-/* ADDRESS: GOLDDE 0x00516be0 */
+/* ADDRESS: GOLDDETL 0x00516be0 */
 void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 {
 	unsigned char* store;

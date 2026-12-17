@@ -16,7 +16,7 @@ typedef struct {
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x004b64b0 */
-/* ADDRESS: GOLDDE 0x004a4740 */
+/* ADDRESS: GOLDDETL 0x004a4740 */
 int ls_SaveMissionJobs(char* file)
 {
 	int i;

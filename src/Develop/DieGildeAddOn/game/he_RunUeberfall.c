@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_Ueberfall[9];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define UEBERFALL_DOOR_TAG (0x64c290)
 #elif defined(REBREW_GOLD)
 #define UEBERFALL_DOOR_TAG (0x622fe0)
@@ -63,7 +63,7 @@ extern int gm_AllEntitiesControllable;
 #if defined(REBREW_GOLD)
 #endif
 /* ADDRESS: GOLDTL 0x0056b700 */
-/* ADDRESS: GOLDDE 0x00551700 */
+/* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
 void he_RunUeberfall(char* obj)
 {

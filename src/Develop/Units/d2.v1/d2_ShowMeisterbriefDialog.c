@@ -11,7 +11,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x5c2880 */
 
-/* ADDRESS: GOLDDE 0x005b04c0 */
+/* ADDRESS: GOLDDETL 0x005b04c0 */
 /* ADDRESS: GOLD 0x005c2880 */
 void d2_ShowMeisterbriefDialog(void)
 {

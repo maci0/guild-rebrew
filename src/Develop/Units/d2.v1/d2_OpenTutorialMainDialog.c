@@ -13,7 +13,7 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 
-/* ADDRESS: GOLDDE 0x00565d70 */
+/* ADDRESS: GOLDDETL 0x00565d70 */
 int d2_OpenTutorialMainDialog(void)
 {
 	int o;

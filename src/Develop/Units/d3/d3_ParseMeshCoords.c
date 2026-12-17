@@ -8,7 +8,7 @@ extern double atof(const char* s);
 extern char str_space;
 
 /* ADDRESS: GOLDTL 0x0044d480 */
-/* ADDRESS: GOLDDE 0x00443220 */
+/* ADDRESS: GOLDDETL 0x00443220 */
 void d3_ParseMeshCoords(int unused, char* obj)
 {
 	int i;

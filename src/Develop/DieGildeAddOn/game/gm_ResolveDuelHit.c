@@ -25,7 +25,7 @@ int io_FormatTextBuffer(void*, ...);
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDTL 0x004d4950 */
-/* ADDRESS: GOLDDE 0x004c18a0 */
+/* ADDRESS: GOLDDETL 0x004c18a0 */
 void gm_ResolveDuelHit(int action_context)
 {
 	char* attacker;

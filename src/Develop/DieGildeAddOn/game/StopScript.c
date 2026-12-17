@@ -1,6 +1,6 @@
 int evt_RequestScriptExit(int);
 
-/* ADDRESS: GOLDDE 0x0040b420 */
+/* ADDRESS: GOLDDETL 0x0040b420 */
 int StopScript(int* p)
 {
 	evt_RequestScriptExit(*p);

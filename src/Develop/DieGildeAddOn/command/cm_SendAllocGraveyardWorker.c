@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLD 0x004c6130 */
 /* ADDRESS: GOLDTL 0x004c6cb0 */
-/* ADDRESS: GOLDDE 0x004b44b0 */
+/* ADDRESS: GOLDDETL 0x004b44b0 */
 void cm_SendAllocGraveyardWorker(char* source)
 {
 	char buf[0x9c];

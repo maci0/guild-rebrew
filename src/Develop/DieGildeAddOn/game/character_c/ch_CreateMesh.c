@@ -58,7 +58,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLD 0x00403070 */
 /* ADDRESS: GOLDTL 0x00403880 */
-/* ADDRESS: GOLDDE 0x00402db0 */
+/* ADDRESS: GOLDDETL 0x00402db0 */
 int ch_CreateMesh(char* model, char* resource, float* position)
 {
 	float rotation[4];

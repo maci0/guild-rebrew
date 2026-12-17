@@ -27,7 +27,7 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00508280 */
-/* ADDRESS: GOLDDE 0x004f3400 */
+/* ADDRESS: GOLDDETL 0x004f3400 */
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut)
 {
 	DISEASE_FLAGS flags;

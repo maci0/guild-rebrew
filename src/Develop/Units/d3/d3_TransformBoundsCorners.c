@@ -15,7 +15,7 @@ typedef struct Corner {
 
 extern Corner d3_TransformedBoundsCorners[8];
 
-/* ADDRESS: GOLDDE 0x0044a540 */
+/* ADDRESS: GOLDDETL 0x0044a540 */
 Corner* d3_TransformBoundsCorners(D3_AXIS_ALIGNED_BOUNDS* b, float* o, float* m)
 {
 	float x0;

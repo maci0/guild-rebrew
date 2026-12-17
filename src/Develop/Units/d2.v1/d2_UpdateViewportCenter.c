@@ -18,7 +18,7 @@ extern float d3_ViewportY;
 #endif
 
 /* ADDRESS: GOLDTL 0x00537320 */
-/* ADDRESS: GOLDDE 0x0051ecd0 */
+/* ADDRESS: GOLDDETL 0x0051ecd0 */
 void d2_UpdateViewportCenter(int flags)
 {
 	if (flags & 0x40) {

@@ -19,7 +19,7 @@ extern int d3_ShadowLightCount;
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 
-/* ADDRESS: GOLDDE 0x00446890 */
+/* ADDRESS: GOLDDETL 0x00446890 */
 void d3_CollectSceneLights(int ctx, unsigned char mask)
 {
 	int i;

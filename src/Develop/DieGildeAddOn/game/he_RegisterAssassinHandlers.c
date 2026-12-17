@@ -8,7 +8,7 @@ void he_StartAssassinAction(void);
 void he_RunAssassinAction(void);
 void he_StartAction0x9a(void);
 
-/* ADDRESS: GOLDDE 0x0055ca10 */
+/* ADDRESS: GOLDDETL 0x0055ca10 */
 int he_RegisterAssassinHandlers(void)
 {
 	if (he_RegisterHandler(0x99, he_StartAssassinAction, he_RunAssassinAction) ||

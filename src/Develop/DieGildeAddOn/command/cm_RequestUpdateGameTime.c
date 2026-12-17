@@ -12,7 +12,7 @@ int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 
 /* ADDRESS: GOLD 0x004c4d40 */
 /* ADDRESS: GOLDTL 0x004c5700 */
-/* ADDRESS: GOLDDE 0x004b30c0 */
+/* ADDRESS: GOLDDETL 0x004b30c0 */
 int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
 {
 	char buf[0x9c];

@@ -56,7 +56,7 @@ void d3_LoadAnimatedTextureFrames(D3_TEXTURE_REUSE_RECORD*, unsigned int, unsign
 unsigned char vfs_ReadBmpInfo(int, unsigned int*, int*, unsigned int*);
 
 /* ADDRESS: GOLDTL 0x0045c5b0 */
-/* ADDRESS: GOLDDE 0x00451560 */
+/* ADDRESS: GOLDDETL 0x00451560 */
 D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 	char* name,
 	D3_TEXTURE_STYLE style,

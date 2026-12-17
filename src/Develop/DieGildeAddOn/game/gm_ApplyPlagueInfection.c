@@ -18,7 +18,7 @@ unsigned short gm_RandomMod(unsigned short n);
 void cm_AppendPacketFieldDelta(int a, int b, int c, int* v);
 void cm_RequestChangeAttribute(void);
 
-/* ADDRESS: GOLDDE 0x004f3610 */
+/* ADDRESS: GOLDDETL 0x004f3610 */
 float gm_ApplyPlagueInfection(char* p)
 {
 	S0c s;

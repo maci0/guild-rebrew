@@ -4,7 +4,7 @@ int d2_OpenEntityPicker(char* unused, char* title);
 int gm_LookupEntityRecordById(int value);
 
 /* ADDRESS: GOLDTL 0x005dd130 */
-/* ADDRESS: GOLDDE 0x005be6d0 */
+/* ADDRESS: GOLDDETL 0x005be6d0 */
 int gm_BoostEntitySkill4(char* entity, int* request)
 {
 	char buf[0x100];

@@ -21,7 +21,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestElectionOrTrade(Msg* msg);
 
-/* ADDRESS: GOLDDE 0x0052db20 */
+/* ADDRESS: GOLDDETL 0x0052db20 */
 void he_ClearDunkleEcke(void)
 {
 	BUILDING_RECORD* e;

@@ -4,7 +4,7 @@ extern int d3_RenderPixelFormat;
 
 long __stdcall D3DXCreateRenderToSurface(int, int, int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00469210 */
+/* ADDRESS: GOLDDETL 0x00469210 */
 int d2_CreateRenderToSurface(void)
 {
 	D3DXCreateRenderToSurface(

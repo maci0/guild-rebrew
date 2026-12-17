@@ -19,7 +19,7 @@ typedef struct {
 /* SIZE 0x50 */
 
 /* ADDRESS: GOLDTL 0x00492e50 */
-/* ADDRESS: GOLDDE 0x00481d00 */
+/* ADDRESS: GOLDDETL 0x00481d00 */
 int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 {
 	int hand_total;

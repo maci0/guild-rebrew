@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define CARDGAME_CHANCE_SCALE (0x617068)
 #define CARDGAME_SELECTED_ACTION (0x627b78)
 #define CARDGAME_CONTROLS (0x657070)
@@ -57,7 +57,7 @@ int d2_SetForm(int, int);
 int d2_GetControlValue(int);
 
 /* ADDRESS: GOLDTL 0x005e6e00 */
-/* ADDRESS: GOLDDE 0x005c80b0 */
+/* ADDRESS: GOLDDETL 0x005c80b0 */
 int d2_RunCardGameDialog(void)
 {
 	char text[256], prompt[256];

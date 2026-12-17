@@ -29,7 +29,7 @@ enum {
 extern AM_METHOD am_Methods[];
 extern const float flt_0_0;
 
-/* ADDRESS: GOLDDE 0x00483c40 */
+/* ADDRESS: GOLDDETL 0x00483c40 */
 /* ADDRESS: GOLDTL 0x00495180 */
 int ai_SelectEntityMethod(int entityId)
 {

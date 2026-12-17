@@ -28,7 +28,7 @@ void d2_ReleaseSurface(void* p);
 
 /* ADDRESS: GOLD 0x00477410 */
 /* ADDRESS: GOLDTL 0x00473ed0 */
-/* ADDRESS: GOLDDE 0x00466bd0 */
+/* ADDRESS: GOLDDETL 0x00466bd0 */
 void d2_ShutdownOverlayState(void)
 {
 	int i;

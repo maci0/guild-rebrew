@@ -8,7 +8,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 double gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x00563ba0 */
+/* ADDRESS: GOLDDETL 0x00563ba0 */
 void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 {
 	float v;

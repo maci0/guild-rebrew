@@ -28,7 +28,7 @@ int d2_MeasureTextWidth(char* s, int font);
 void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 
 /* ADDRESS: GOLDTL 0x0046fdf0 */
-/* ADDRESS: GOLDDE 0x00463350 */
+/* ADDRESS: GOLDDETL 0x00463350 */
 int d2_AddWindowText(int x, int y, char* text, int win)
 {
 	D2_WIN* w;

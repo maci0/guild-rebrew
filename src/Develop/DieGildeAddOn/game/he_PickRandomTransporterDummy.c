@@ -21,7 +21,7 @@ unsigned short gm_RandomMod(int);
 #define TRANSP_FILTER_OFF 0x1f4
 #endif
 
-/* ADDRESS: GOLDDE 0x00543840 */
+/* ADDRESS: GOLDDETL 0x00543840 */
 char* he_PickRandomTransporterDummy(char* o)
 {
 	struct list_55d630 l;

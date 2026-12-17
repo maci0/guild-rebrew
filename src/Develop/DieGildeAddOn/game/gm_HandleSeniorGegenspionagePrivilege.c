@@ -7,7 +7,7 @@ void d2_RunGegenspionageDialog(char*, int*);
 
 /* ADDRESS: GOLD 0x004f6e00 */
 /* ADDRESS: GOLDTL 0x004f91f0 */
-/* ADDRESS: GOLDDE 0x004e4fd0 */
+/* ADDRESS: GOLDDETL 0x004e4fd0 */
 int gm_HandleSeniorGegenspionagePrivilege(char* e, int* s)
 {
 	char* p;

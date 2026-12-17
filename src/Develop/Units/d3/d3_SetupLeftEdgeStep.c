@@ -14,7 +14,7 @@ extern int d3_RasterLeftXStep;
 
 /* ADDRESS: GOLD 0x00459e40 */
 /* ADDRESS: GOLDTL 0x00456400 */
-/* ADDRESS: GOLDDE 0x0044bbc0 */
+/* ADDRESS: GOLDDETL 0x0044bbc0 */
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
 	int dy;

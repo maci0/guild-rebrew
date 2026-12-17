@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* sb_Voices;
 
-/* ADDRESS: GOLDDE 0x0041efd0 */
+/* ADDRESS: GOLDDETL 0x0041efd0 */
 void d3snd_Shutdown(void)
 {
 	snd_ReleaseAllSampleBanks();

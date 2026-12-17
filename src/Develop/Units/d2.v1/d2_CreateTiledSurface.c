@@ -56,7 +56,7 @@ void d2_UpdateTextureBytes(Tex*);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, void*, void*, void*, void*, int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0047b640 */
-/* ADDRESS: GOLDDE 0x0046a630 */
+/* ADDRESS: GOLDDETL 0x0046a630 */
 Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 {
 	TexDesc d;

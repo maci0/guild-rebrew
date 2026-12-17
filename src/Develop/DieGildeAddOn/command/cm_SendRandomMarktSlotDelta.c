@@ -12,7 +12,7 @@ int cm_SendMarktSlotDelta(void* o, unsigned char who);
 
 /* ADDRESS: GOLD 0x004ff450 */
 /* ADDRESS: GOLDTL 0x00501fe0 */
-/* ADDRESS: GOLDDE 0x004ed620 */
+/* ADDRESS: GOLDDETL 0x004ed620 */
 void cm_SendRandomMarktSlotDelta(void)
 {
 	MARKET_STOCK_SLOT copy;

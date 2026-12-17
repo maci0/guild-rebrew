@@ -36,7 +36,7 @@ extern int d3_TextureFramePeriodByRate[];
 unsigned int vfs_CalcCrc32(void* buf, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x0045cbe0 */
-/* ADDRESS: GOLDDE 0x00451b90 */
+/* ADDRESS: GOLDDETL 0x00451b90 */
 char d3_UpdateAnimatedTextures(char* object, unsigned int animation_time)
 {
 #if defined(REBREW_GOLD)

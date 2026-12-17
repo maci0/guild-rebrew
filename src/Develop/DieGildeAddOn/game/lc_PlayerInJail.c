@@ -13,7 +13,7 @@ char* gm_FindNextFilteredEntity(void);
 char* gm_QueryEntities(int, int, int, int);
 void d2_EnterBuildingObjekt(char*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0057fc10 */
+/* ADDRESS: GOLDDETL 0x0057fc10 */
 void lc_PlayerInJail(void)
 {
 	char* p;

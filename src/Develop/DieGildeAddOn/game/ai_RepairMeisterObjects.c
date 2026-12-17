@@ -23,7 +23,7 @@ void cm_SendCopyEntityData(int msg);
 
 /* ADDRESS: GOLD 0x0048a370 */
 /* ADDRESS: GOLDTL 0x00489920 */
-/* ADDRESS: GOLDDE 0x004787f0 */
+/* ADDRESS: GOLDDETL 0x004787f0 */
 void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 {
 	BUILDING_RECORD* o;

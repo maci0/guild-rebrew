@@ -55,7 +55,7 @@ void cm_SendCopyEntityData(Packet*);
 
 /* ADDRESS: GOLD 0x004b9cc0 */
 /* ADDRESS: GOLDTL 0x004ba080 */
-/* ADDRESS: GOLDDE 0x004a8130 */
+/* ADDRESS: GOLDDETL 0x004a8130 */
 int gm_HandleMsg2aSendAction31(Req* r)
 {
 	ENTITY_SLOT* o;

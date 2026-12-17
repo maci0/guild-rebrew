@@ -4,7 +4,7 @@ __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
 int msx_FindStreamIndex(int);
 typedef int(__stdcall* f)(int, int);
 
-/* ADDRESS: GOLDDE 0x00425300 */
+/* ADDRESS: GOLDDETL 0x00425300 */
 /* ADDRESS: GOLDTL 0x0042ad90 */
 int msx_PauseStream(int streamHandle, int paused)
 {

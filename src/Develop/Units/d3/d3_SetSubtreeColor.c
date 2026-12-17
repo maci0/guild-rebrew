@@ -22,7 +22,7 @@ char d3_VisitSceneObjectsUntilStopped(
 #define SUBTREE_COLOR_LINK 0x1f4
 #endif
 
-/* ADDRESS: GOLDDE 0x00413240 */
+/* ADDRESS: GOLDDETL 0x00413240 */
 void d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b)
 {
 	RGB_COLOR c;

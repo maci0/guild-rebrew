@@ -7,7 +7,7 @@ unsigned char* he_StartHandlungSearch(int, int, int);
 unsigned char* he_fn_Handlung(void);
 void cm_SendSetHE(int, unsigned char*);
 
-/* ADDRESS: GOLDDE 0x004d95e0 */
+/* ADDRESS: GOLDDETL 0x004d95e0 */
 void he_CancelErforschenActions(char* object)
 {
 	unsigned char* p;

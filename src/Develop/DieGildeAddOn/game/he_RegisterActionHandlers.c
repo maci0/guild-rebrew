@@ -101,7 +101,7 @@ unsigned int he_RegisterActionMeta(unsigned int, char*, unsigned int, unsigned i
 void gm_GenerateShuffledIndices(unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x00570960 */
-/* ADDRESS: GOLDDE 0x00556920 */
+/* ADDRESS: GOLDDETL 0x00556920 */
 unsigned int he_RegisterActionHandlers(void)
 {
 	if (he_RegisterHandler(2, (int) he_StartUpgradeDummy, (int) he_RunUpgradeDummy)) {

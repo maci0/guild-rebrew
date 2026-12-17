@@ -41,7 +41,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void gm_TryRecordCrime(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 
-/* ADDRESS: GOLDDE 0x005bd4b0 */
+/* ADDRESS: GOLDDETL 0x005bd4b0 */
 int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 {
 	char one;

@@ -58,7 +58,7 @@ Plane* __stdcall D3DXMatrixReflect(void*, Plane*);
 void d3_VisitSceneObjects(int scene, int node, int flags, void (*callback)(void), void* context);
 
 /* ADDRESS: GOLDTL 0x00451df0 */
-/* ADDRESS: GOLDDE 0x004476a0 */
+/* ADDRESS: GOLDDETL 0x004476a0 */
 void d3_RenderPlanarReflections(Ent* e)
 {
 	Plane p;

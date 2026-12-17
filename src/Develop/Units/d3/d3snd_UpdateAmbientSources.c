@@ -114,7 +114,7 @@ void d3_TransposeMatrix4x4(int* src, int* dst);
 #endif
 
 /* ADDRESS: GOLDTL 0x00419990 */
-/* ADDRESS: GOLDDE 0x004176d0 */
+/* ADDRESS: GOLDDETL 0x004176d0 */
 void d3snd_UpdateAmbientSources(void)
 {
 	int slot_or_entry_index;

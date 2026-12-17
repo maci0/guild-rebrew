@@ -10,7 +10,7 @@ void d2_InitPlayerBar(char*, int);
 void d2_RunCityScrollMapDialog(int, void*, int, void*, int);
 void sv_ClearObjectSelection(void);
 
-/* ADDRESS: GOLDDE 0x005822c0 */
+/* ADDRESS: GOLDDETL 0x005822c0 */
 void d2_OpenUeberfallDialog(char* a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {

@@ -100,7 +100,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
     src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
-  # Shared d3e_ReadSceneEvents now lives in Units/m_alloc (its TL/GOLDDE home);
+  # Shared d3e_ReadSceneEvents now lives in Units/m_alloc (its TL/GOLDDETL home);
   # keep its Gold contribution at the former Units/d3 slot.
   rebrew_gold_source_before(src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Build.c)
@@ -320,7 +320,7 @@ if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDETL_SOURCES goldde symbol_stubs.c)
+  rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   target_link_libraries(gildegold_tl PRIVATE ${GOLDDETL_EXTERNAL_LIBS} DXGUID.lib)
 endif()
@@ -351,7 +351,7 @@ foreach(_client europa1400gold europa1400gold_tl gildegold_tl)
         set(_client_stub_dir goldtl)
       else()
         set(_client_reference_target "GildeGold_TL.exe")
-        set(_client_stub_dir goldde)
+        set(_client_stub_dir golddetl)
       endif()
       if(NOT _client STREQUAL "gildegold_tl")
         # Bind native addresses without allocating duplicate storage.

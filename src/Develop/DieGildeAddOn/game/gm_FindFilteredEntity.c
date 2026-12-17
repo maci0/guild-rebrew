@@ -23,7 +23,7 @@ unsigned short gm_RandomMod(int);
 float gm_CalcEntityFavor(int, int, int);
 
 /* ADDRESS: GOLDTL 0x004a57a0 */
-/* ADDRESS: GOLDDE 0x004941a0 */
+/* ADDRESS: GOLDDETL 0x004941a0 */
 unsigned int gm_FindFilteredEntity(
 	unsigned short* entity,
 	int filterFlags,

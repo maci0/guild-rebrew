@@ -20,7 +20,7 @@ void d2_DispatchTutorialInput(int, int, int, int);
 /* clang-format on */
 void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
-/* ADDRESS: GOLDDE 0x0057f5c0 */
+/* ADDRESS: GOLDDETL 0x0057f5c0 */
 void d3_HandleCameraLevelKey(void)
 {
 	float v[3];

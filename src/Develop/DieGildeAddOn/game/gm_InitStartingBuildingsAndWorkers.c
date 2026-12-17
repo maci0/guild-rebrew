@@ -37,7 +37,7 @@ void cm_SendSetGebBesitzer(int, int, int);
 int cm_RequestAssignWorker(Player*, int, int, int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x004ffe60 */
+/* ADDRESS: GOLDDETL 0x004ffe60 */
 void gm_InitStartingBuildingsAndWorkers(void)
 {
 	int i;

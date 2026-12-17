@@ -5,7 +5,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int mode, int kind, int type);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
-/* ADDRESS: GOLDDE 0x004e68d0 */
+/* ADDRESS: GOLDDETL 0x004e68d0 */
 int gm_SelectRandomEntityCandidate(ENTITY_SLOT* o)
 {
 	int types[20];

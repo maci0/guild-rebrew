@@ -12,7 +12,7 @@ void d2_SetMouseTooltip(char* text)
 #else
 
 /* ADDRESS: GOLDTL 0x00475220 */
-/* ADDRESS: GOLDDE 0x00467f20 */
+/* ADDRESS: GOLDDETL 0x00467f20 */
 void d2_SetMouseTooltip(char* text)
 {
 	strcpy(d2_HoverTextBuffer, text);

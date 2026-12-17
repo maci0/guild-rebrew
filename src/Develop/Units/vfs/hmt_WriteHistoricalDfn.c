@@ -20,7 +20,7 @@ struct hist_4ac9c0 {
 
 /* ADDRESS: GOLD 0x004ac8a0 */
 /* ADDRESS: GOLDTL 0x004ac9c0 */
-/* ADDRESS: GOLDDE 0x0049ad00 */
+/* ADDRESS: GOLDDETL 0x0049ad00 */
 int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
 {
 	int magic;

@@ -7,7 +7,7 @@ int RegisterStatusText(void*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00575bc0 */
+/* ADDRESS: GOLDDETL 0x00575bc0 */
 void d2_RunFriedhofSeanceMenu(int a)
 {
 	int v;

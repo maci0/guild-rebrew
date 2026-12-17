@@ -23,7 +23,7 @@ void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
  * outcome packet and tear the slot down. Native body: 869 bytes. */
 extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x005dc270 */
-/* ADDRESS: GOLDDE 0x005bd810 */
+/* ADDRESS: GOLDDETL 0x005bd810 */
 /* ADDRESS: GOLD 0x005cfd50 */
 int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 {

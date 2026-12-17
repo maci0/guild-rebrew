@@ -18,7 +18,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_ki
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x004ab010 */
-/* ADDRESS: GOLDDE 0x00499350 */
+/* ADDRESS: GOLDDETL 0x00499350 */
 int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, AM_METHOD_RESULT* second_out)
 {
 	BUILDING_RECORD* building;

@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004f3e60 */
-/* ADDRESS: GOLDDE 0x004dff20 */
+/* ADDRESS: GOLDDETL 0x004dff20 */
 int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 {
 	BUILDING_PROTOTYPE* proto;

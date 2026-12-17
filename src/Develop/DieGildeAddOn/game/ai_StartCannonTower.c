@@ -38,7 +38,7 @@ void gm_ResolveEntityById(void**, int, int, int);
 
 /* ADDRESS: GOLD 0x0048f000 */
 /* ADDRESS: GOLDTL 0x0048e5b0 */
-/* ADDRESS: GOLDDE 0x0047d480 */
+/* ADDRESS: GOLDDETL 0x0047d480 */
 int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 {
 	char* p;

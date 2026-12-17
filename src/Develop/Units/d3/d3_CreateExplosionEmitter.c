@@ -36,7 +36,7 @@ void d3_SetEffectPosition(int* effect, float* position);
 void d3_UpdateExplosionParticles(void);
 
 /* ADDRESS: GOLDTL 0x00417d00 */
-/* ADDRESS: GOLDDE 0x00415b00 */
+/* ADDRESS: GOLDDETL 0x00415b00 */
 /* ADDRESS: GOLD 0x00416040 */
 int* d3_CreateExplosionEmitter(
 	char* attached_scene_object,

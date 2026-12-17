@@ -9,7 +9,7 @@ void d3_ChangeObjectTransparency(char* a, char* e, int v);
 #endif
 
 /* ADDRESS: GOLDTL 0x0043a540 */
-/* ADDRESS: GOLDDE 0x00433450 */
+/* ADDRESS: GOLDDETL 0x00433450 */
 char d3_SetObjectColorCallback(char* a, int* v)
 {
 	unsigned int i;

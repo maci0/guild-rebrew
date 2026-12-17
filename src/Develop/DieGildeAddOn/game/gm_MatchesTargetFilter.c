@@ -7,7 +7,7 @@ int gm_IsNpcEntityState(void*);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDTL 0x005cf720 */
-/* ADDRESS: GOLDDE 0x005b1140 */
+/* ADDRESS: GOLDDETL 0x005b1140 */
 int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned char* p, int unused)
 {
 	unsigned int off;

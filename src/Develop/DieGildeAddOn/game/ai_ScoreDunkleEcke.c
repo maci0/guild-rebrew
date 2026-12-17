@@ -5,7 +5,7 @@
 extern unsigned short gm_GameTimeHour;
 #endif
 
-/* ADDRESS: GOLDDE 0x0048d080 */
+/* ADDRESS: GOLDDETL 0x0048d080 */
 int ai_ScoreDunkleEcke(
 	float* firstScore,
 	float* secondScore,

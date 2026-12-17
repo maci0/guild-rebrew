@@ -6,7 +6,7 @@ extern int d3_CameraAnimating;
 
 void d3_FreeObjectAnimation(void*);
 
-/* ADDRESS: GOLDDE 0x0040ebb0 */
+/* ADDRESS: GOLDDETL 0x0040ebb0 */
 void d3_RemoveCameraAnim(void)
 {
 	d3_FreeObjectAnimation(d3_ActiveCamera);

@@ -37,7 +37,7 @@ extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
 #endif
 /* ADDRESS: GOLDTL 0x00527540 */
-/* ADDRESS: GOLDDE 0x00510750 */
+/* ADDRESS: GOLDDETL 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
 {
 #define GROUNDPLAN_VISITED_BUILDING ((int) &d2_VisitedBuilding)
@@ -50,7 +50,7 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_MARKER_COLORS_END 0x6237c9
 #define GROUNDPLAN_MASK_SURFACE 0x6f22c4
 #define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define GROUNDPLAN_MARKER_COLORS_BEGIN 0x64ca24
 #define GROUNDPLAN_MARKER_COLORS_END 0x64ca51
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)

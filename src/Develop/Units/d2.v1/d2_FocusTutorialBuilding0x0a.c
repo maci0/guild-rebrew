@@ -5,7 +5,7 @@ void* gm_StartFilteredEntitySearch(int, int, int);
 void d2_EnterBuildingObjekt(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x0057f3b0 */
-/* ADDRESS: GOLDDE 0x005650b0 */
+/* ADDRESS: GOLDDETL 0x005650b0 */
 void d2_FocusTutorialBuilding0x0a(int step)
 {
 	void* entry;

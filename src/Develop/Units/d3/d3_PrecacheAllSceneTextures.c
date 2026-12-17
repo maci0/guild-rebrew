@@ -16,7 +16,7 @@ void d3_TraverseSceneObjects(int, int, int, void*);
 #include "Develop/Units/d3/d3_d3d.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0043b680 */
+/* ADDRESS: GOLDDETL 0x0043b680 */
 void d3_PrecacheAllSceneTextures(int flag)
 {
 	unsigned int i;

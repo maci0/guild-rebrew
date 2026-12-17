@@ -3,7 +3,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004ad790 */
+/* ADDRESS: GOLDDETL 0x004ad790 */
 void d2_UpdateAllRoutePointImages(void)
 {
 	D2_RADIO_SLOT* slot;

@@ -12,7 +12,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short* gm_QueryEntities(int, int, ...);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0055bfa0 */
+/* ADDRESS: GOLDDETL 0x0055bfa0 */
 void he_StartAhmBoostEssence(char* u)
 {
 	ENTITY_SLOT* h;

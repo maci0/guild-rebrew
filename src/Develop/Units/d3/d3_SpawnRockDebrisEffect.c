@@ -13,7 +13,7 @@ typedef struct {
 int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (*cb)(void));
 void d3_SetEffectPosition(int* s, float* pos);
 
-/* ADDRESS: GOLDDE 0x004163a0 */
+/* ADDRESS: GOLDDETL 0x004163a0 */
 int* d3_SpawnRockDebrisEffect(
 	int attached_scene_object,
 	float* emitter_position,

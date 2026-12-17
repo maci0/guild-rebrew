@@ -13,7 +13,7 @@ void io_FormatTextBuffer(void*, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
-/* GOLDDE 0x004a5b10 is the folded German body of both handlers; bound to gm_ApplyWealthPercentCredit (O14, decisions.md D17). */
+/* GOLDDETL 0x004a5b10 is the folded German body of both handlers; bound to gm_ApplyWealthPercentCredit (O14, decisions.md D17). */
 int gm_ApplyWealthPercentDebit(void* noticeRequest)
 {
 	char buf[0x400];

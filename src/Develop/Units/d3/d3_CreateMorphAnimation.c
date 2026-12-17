@@ -20,7 +20,7 @@ extern char str_d3_anim_CreateMorphAnimWPoints1[32];
  * it here instead of overriding the locked CFLAGS. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00433be0 */
-/* ADDRESS: GOLDDE 0x0042d1a0 */
+/* ADDRESS: GOLDDETL 0x0042d1a0 */
 char* d3_CreateMorphAnimation(
 	char* source_model,
 	char* source_animation,

@@ -9,7 +9,7 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/Units/d3/client_scene_transform.h"
 
-/* ADDRESS: GOLDDE 0x0057db80 */
+/* ADDRESS: GOLDDETL 0x0057db80 */
 void lc_UpdateBuildingVegetation(char* e)
 {
 	float pa[4];

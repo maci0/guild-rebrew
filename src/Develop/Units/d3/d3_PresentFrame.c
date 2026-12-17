@@ -3,13 +3,13 @@
 /* clang-format on */
 typedef void(__stdcall* D3_PRESENT_FN)(void*, int, int, int, int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PRESENT_SURFACE 0x1473630
 #else
 #define PRESENT_SURFACE 0x14ce730
 #endif
 
-/* ADDRESS: GOLDDE 0x00419950 */
+/* ADDRESS: GOLDDETL 0x00419950 */
 void d3_PresentFrame(void)
 {
 	void* obj;

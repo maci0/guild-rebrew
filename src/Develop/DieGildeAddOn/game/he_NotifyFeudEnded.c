@@ -7,7 +7,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 
-/* ADDRESS: GOLDDE 0x00596eb0 */
+/* ADDRESS: GOLDDETL 0x00596eb0 */
 void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 {
 	char t;

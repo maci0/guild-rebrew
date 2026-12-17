@@ -47,7 +47,7 @@ void d2_DestroyForm(int);
 /* Residence ("Wohnsitz") dialog: lists the player's lovers' residences as
  * buttons and runs the dialog loop until it closes. */
 /* ADDRESS: GOLDTL 0x0059fe60 */
-/* ADDRESS: GOLDDE 0x00584ce0 */
+/* ADDRESS: GOLDDETL 0x00584ce0 */
 void d2_ShowGeliebteDialog(char* building)
 {
 	int item;

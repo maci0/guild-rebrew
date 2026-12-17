@@ -2,14 +2,14 @@
 #include "Develop/DieGildeAddOn/game/client_input.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00410450 */
+/* ADDRESS: GOLDDETL 0x00410450 */
 int io_AcquireMouse(int enable)
 {
 	INPUT_DEVICE* obj;
 
 #ifdef REBREW_GOLD
 	obj = io_KeyboardDevice;
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 	obj = io_KeyboardDevice;
 #else
 	obj = io_KeyboardDevice;

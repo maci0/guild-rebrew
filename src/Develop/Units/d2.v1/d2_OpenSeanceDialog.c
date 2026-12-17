@@ -47,7 +47,7 @@ int d2_CheckActionBlocker(struct house*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x00573c70 */
+/* ADDRESS: GOLDDETL 0x00573c70 */
 int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 {
 	int b8;

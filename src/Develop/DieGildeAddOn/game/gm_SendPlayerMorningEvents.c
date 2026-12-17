@@ -18,7 +18,7 @@ extern char gm_EntitySlotTableEnd[];
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1a90 */
-/* ADDRESS: GOLDDE 0x0049fdb0 */
+/* ADDRESS: GOLDDETL 0x0049fdb0 */
 int gm_SendPlayerMorningEvents(void)
 {
 	char msg[0xf8];

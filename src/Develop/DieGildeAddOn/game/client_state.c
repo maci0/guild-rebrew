@@ -21,7 +21,7 @@ struct IO_CURSOR_STATE {
 
 /* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */
-/* ADDRESS: GOLDDE 0x00411110 */
+/* ADDRESS: GOLDDETL 0x00411110 */
 void io_SetMouseCursorPos(int x, int y)
 {
 	((short*) io_PolledCursorState)[0] = x;
@@ -47,7 +47,7 @@ void io_ResetInputToCursor(void)
 #if defined(REBREW_GOLD)
 #define IO_QUEUED_PENDING_BASE 0x1467488
 #define IO_QUEUED_COORD_BASE 0x1467446
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define IO_QUEUED_PENDING_BASE 0x14738c8
 #define IO_QUEUED_COORD_BASE 0x1473886
 #else
@@ -56,7 +56,7 @@ void io_ResetInputToCursor(void)
 #endif
 
 /* ADDRESS: GOLDTL 0x00412630 */
-/* ADDRESS: GOLDDE 0x00411160 */
+/* ADDRESS: GOLDDETL 0x00411160 */
 void io_PopQueuedInputState(void)
 {
 	int i;

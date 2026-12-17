@@ -7,7 +7,7 @@ typedef struct CM_LOAD_CHUNK_BODY {
 
 /* ADDRESS: GOLD 0x004c4500 */
 /* ADDRESS: GOLDTL 0x004c4e70 */
-/* ADDRESS: GOLDDE 0x004b2880 */
+/* ADDRESS: GOLDDETL 0x004b2880 */
 void cm_SendLoadChunk(CM_LOAD_CHUNK_BODY* data)
 {
 	char buf[0x9c];

@@ -16,7 +16,7 @@ void he_FreeAction(int action);
 
 /* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */
-/* ADDRESS: GOLDDE 0x0054c220 */
+/* ADDRESS: GOLDDETL 0x0054c220 */
 void he_HandleEntlassen(int event)
 {
 	ENTITY_SLOT* ent;

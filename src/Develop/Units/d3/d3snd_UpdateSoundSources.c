@@ -22,7 +22,7 @@ enum {
 
 /* Updates the positional sound sources: silences the ones outside the
  * current room, pans the others and releases finished voices. */
-/* ADDRESS: GOLDDE 0x00416b40 */
+/* ADDRESS: GOLDDETL 0x00416b40 */
 void d3snd_UpdateSoundSources(void)
 {
 	int i;

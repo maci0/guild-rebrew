@@ -8,7 +8,7 @@ int gm_RandomMod(int);
 void io_FormatTextBuffer(void*, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597960 */
+/* ADDRESS: GOLDDETL 0x00597960 */
 void he_NotifyFriedhof12(ENTITY_SLOT* recipient)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40a8, (gm_RandomMod(3) & 0xffff) + 0x40a9);

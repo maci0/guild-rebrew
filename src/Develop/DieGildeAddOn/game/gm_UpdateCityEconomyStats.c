@@ -14,7 +14,7 @@ extern unsigned char gm_CitySkillAverages[16];
 #define ECO_SLOT_END ((int) (gm_EntitySlotTable + 2 + 0x65400))
 
 /* ADDRESS: GOLDTL 0x004fb4e0 */
-/* ADDRESS: GOLDDE 0x004e71f0 */
+/* ADDRESS: GOLDDETL 0x004e71f0 */
 void gm_UpdateCityEconomyStats(char* a)
 {
 	int count;

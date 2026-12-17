@@ -35,7 +35,7 @@ int gm_CalculateGebaeudeValue(char*, int);
 float gm_RandomFloat01(void);
 void cm_SendCopyEntityData(struct msg*);
 
-/* ADDRESS: GOLDDE 0x0052f2b0 */
+/* ADDRESS: GOLDDETL 0x0052f2b0 */
 void he_TriggerLeaseOffer(void)
 {
 	char* cand[3];

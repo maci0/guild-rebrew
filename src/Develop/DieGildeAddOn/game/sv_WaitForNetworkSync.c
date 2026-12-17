@@ -15,7 +15,7 @@ int cm_GetCommandStatus(int);
 void main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0051dfd0 */
+/* ADDRESS: GOLDDETL 0x0051dfd0 */
 void sv_WaitForNetworkSync(int flags)
 {
 	char buf[0x7c];

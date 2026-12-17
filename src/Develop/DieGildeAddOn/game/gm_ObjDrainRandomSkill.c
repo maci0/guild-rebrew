@@ -28,7 +28,7 @@ char* gm_LookupEntityRecordById(int);
 void gm_GenerateShuffledIndices(int, int*);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005bf5b0 */
+/* ADDRESS: GOLDDETL 0x005bf5b0 */
 int gm_ObjDrainRandomSkill(unsigned char* e, char* request)
 {
 	int ids[5];

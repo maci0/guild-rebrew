@@ -52,7 +52,7 @@ extern unsigned short d2_MarkedDialogControlIds[];
 /* clang-format on */
 extern D2_FORM_RECORD d2_Forms[];
 
-/* ADDRESS: GOLDDE 0x0051c5e0 */
+/* ADDRESS: GOLDDETL 0x0051c5e0 */
 /* ADDRESS: GOLD 0x0052e630 */
 void d2_MarkDialogFormControls(int mark)
 {
@@ -66,7 +66,7 @@ void d2_MarkDialogFormControls(int mark)
 		for (i = 0; i < 48; i++) {
 			if (((D2_FORM_GOLD*) d2_Forms)[i].x190 != 0 && ((D2_FORM_GOLD*) d2_Forms)[i].x1a0 != 0) {
 				h = &((D2_FORM_GOLD*) d2_Forms)[i];
-				/* Gold's native compares against 0x300 here, like GOLDDE (d2_capacity.h gives English 0x400) */
+				/* Gold's native compares against 0x300 here, like GOLDDETL (d2_capacity.h gives English 0x400) */
 				for (k = 0; k < 0x300; k++) {
 					if (((D2_CONTROL_GOLD*) d2_Controls)[k].kind != 0 &&
 						((D2_CONTROL_GOLD*) d2_Controls)[k].value_040 == (int) h &&

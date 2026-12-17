@@ -22,7 +22,7 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005b8760 */
-/* ADDRESS: GOLDDE 0x0059af60 */
+/* ADDRESS: GOLDDETL 0x0059af60 */
 int d2_RunBonusAmountDialog(void)
 {
 	int bonus_amount = 0;

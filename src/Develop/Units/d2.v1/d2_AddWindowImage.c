@@ -72,7 +72,7 @@ int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
 }
 #else
 /* ADDRESS: GOLDTL 0x0046f7e0 */
-/* ADDRESS: GOLDDE 0x00462d40 */
+/* ADDRESS: GOLDDETL 0x00462d40 */
 int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 {
 	D2_WIN* w;

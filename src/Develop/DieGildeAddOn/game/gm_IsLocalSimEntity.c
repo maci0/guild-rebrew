@@ -7,7 +7,7 @@ extern unsigned char gm_PlayerCount;
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047dca0 */
-/* ADDRESS: GOLDDE 0x0046cc60 */
+/* ADDRESS: GOLDDETL 0x0046cc60 */
 int gm_IsLocalSimEntity(char* entity)
 {
 	if ((nt_ClientSocket == -1 || entity[2] == 6 ||

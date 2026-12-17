@@ -2,7 +2,7 @@
 #define SCENE_CTX_START 0xfd7f75
 #define SCENE_CTX_END 0xfe7775
 #define SCENE_CTX_STRIDE 0x3e0
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define SCENE_CTX_START 0xfe8595
 #define SCENE_CTX_END 0xff7c95
 #define SCENE_CTX_STRIDE 0x3dc
@@ -13,7 +13,7 @@
 #endif
 
 /* ADDRESS: GOLDTL 0x00413160 */
-/* ADDRESS: GOLDDE 0x004118d0 */
+/* ADDRESS: GOLDDETL 0x004118d0 */
 int d3_FindFreeSceneContext(void)
 {
 	int i;

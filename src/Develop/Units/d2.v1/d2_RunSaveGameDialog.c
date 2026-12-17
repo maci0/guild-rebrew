@@ -105,7 +105,7 @@ void d2_ApplyElementEnabled(int, int);
 #define SAVE_MENU_CONTROL_Y(id) (((Ctl*) d2_Controls)[id].f14)
 #endif
 
-/* ADDRESS: GOLDDE 0x005c21b0 */
+/* ADDRESS: GOLDDETL 0x005c21b0 */
 /* ADDRESS: GOLD 0x005d4720 */
 int d2_RunSaveGameDialog(Blob* src)
 {

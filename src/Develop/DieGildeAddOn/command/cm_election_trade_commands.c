@@ -35,7 +35,7 @@ void gm_HandleAllianceCommand(
 
 /* ADDRESS: GOLD 0x004cc390 */
 /* ADDRESS: GOLDTL 0x004ccf10 */
-/* ADDRESS: GOLDDE 0x004ba6f0 */
+/* ADDRESS: GOLDDETL 0x004ba6f0 */
 int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 {
 	void* entity;
@@ -112,7 +112,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 
 /* ADDRESS: GOLD 0x004cc510 */
 /* ADDRESS: GOLDTL 0x004cd090 */
-/* ADDRESS: GOLDDE 0x004ba870 */
+/* ADDRESS: GOLDDETL 0x004ba870 */
 int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 {
 	int h;

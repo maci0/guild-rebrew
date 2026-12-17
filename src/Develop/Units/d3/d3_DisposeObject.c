@@ -116,7 +116,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 #else
 /* Disposes a scene object and its children, switching to its universe first. */
 /* ADDRESS: GOLDTL 0x004398d0 */
-/* ADDRESS: GOLDDE 0x004327e0 */
+/* ADDRESS: GOLDDETL 0x004327e0 */
 void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 {
 	char* u;

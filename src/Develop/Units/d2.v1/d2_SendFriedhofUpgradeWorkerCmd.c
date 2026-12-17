@@ -40,7 +40,7 @@ int d2_ShowModalMessageBox(char*, int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 void cm_SendCopyEntityData(Packet*);
 
-/* ADDRESS: GOLDDE 0x00575c20 */
+/* ADDRESS: GOLDDETL 0x00575c20 */
 int d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int level)
 {
 	Packet pkt;

@@ -5,7 +5,7 @@
 
 int sb_StartVoice(char* o, int a, int b);
 
-/* ADDRESS: GOLDDE 0x00416ff0 */
+/* ADDRESS: GOLDDETL 0x00416ff0 */
 void d3snd_PlaySource(char* source, int fade_in, int loop_count, int repeat_interval)
 {
 	char diagnostic_text[0x100];

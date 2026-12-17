@@ -19,7 +19,7 @@ void hp_RemoveProdEntry(int h);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004ef4b0 */
+/* ADDRESS: GOLDDETL 0x004ef4b0 */
 int gm_FreeGebaeude(unsigned char* o)
 {
 	int i;

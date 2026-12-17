@@ -30,7 +30,7 @@ typedef struct Master47de Master47de;
    entity is drifting to, then rebalances the building's per-kind stock against
    the entity's total. */
 /* ADDRESS: GOLDTL 0x00482b60 */
-/* ADDRESS: GOLDDE 0x00471b10 */
+/* ADDRESS: GOLDDETL 0x00471b10 */
 /* ADDRESS: GOLD 0x00483690 */
 void ai_CalcMeisterBank(Master47de* master)
 {

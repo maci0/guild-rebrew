@@ -211,7 +211,7 @@ def test_types_store_selects_c89_hygiene() -> None:
     # stubs-only // comment selected nothing at commit time and only
     # the whole-tree gate caught it later.
     assert "c89-hygiene" in _selected("stubs/gold/symbol_stubs.c")
-    assert "c89-hygiene" in _selected("stubs/goldde/symbol_stubs.c")
+    assert "c89-hygiene" in _selected("stubs/golddetl/symbol_stubs.c")
 
 
 def test_gate_covers_every_hook_or_records_why_not() -> None:

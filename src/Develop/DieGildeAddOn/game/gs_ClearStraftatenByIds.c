@@ -31,7 +31,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 char* gm_LookupEntityRecordById(int id);
 void he_NotifyStraftatExpired(char* o, char* p);
 
-/* ADDRESS: GOLDDE 0x004e1d10 */
+/* ADDRESS: GOLDDETL 0x004e1d10 */
 int gs_ClearStraftatenByIds(int target, int count, int* ids)
 {
 	int n;

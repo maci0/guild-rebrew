@@ -24,7 +24,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x005a5a60 */
 /* ADDRESS: GOLDTL 0x005aee90 */
-/* ADDRESS: GOLDDE 0x00593890 */
+/* ADDRESS: GOLDDETL 0x00593890 */
 void d2_AttemptThiefRescue(char* rec)
 {
 	char text[0x400];

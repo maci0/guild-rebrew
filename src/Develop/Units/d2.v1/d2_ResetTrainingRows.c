@@ -5,7 +5,7 @@
 
 /* SIZE 0x40 */
 
-/* ADDRESS: GOLDDE 0x005a8c50 */
+/* ADDRESS: GOLDDETL 0x005a8c50 */
 void d2_ResetTrainingRows(void)
 {
 	int i;

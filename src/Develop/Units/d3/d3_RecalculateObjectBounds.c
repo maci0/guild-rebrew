@@ -129,7 +129,7 @@ void d3_RecalculateObjectBounds(D3_MESH* object)
 }
 #else
 /* ADDRESS: GOLDTL 0x0044a390 */
-/* ADDRESS: GOLDDE 0x00440970 */
+/* ADDRESS: GOLDDETL 0x00440970 */
 void d3_RecalculateObjectBounds(MeshBox* m)
 {
 	Vert* v;

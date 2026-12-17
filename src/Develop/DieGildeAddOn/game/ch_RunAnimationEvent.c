@@ -28,7 +28,7 @@ void d3_SelectSceneContext(int a, int b);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004055b0 */
+/* ADDRESS: GOLDDETL 0x004055b0 */
 void ch_RunAnimationEvent(char* ev)
 {
 	char* obj;

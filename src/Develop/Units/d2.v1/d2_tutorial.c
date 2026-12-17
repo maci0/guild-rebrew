@@ -9,7 +9,7 @@ void d2_DestroyForm(int);
 int d2_StartTutorial();
 
 /* ADDRESS: GOLDTL 0x005803f0 */
-/* ADDRESS: GOLDDE 0x00566190 */
+/* ADDRESS: GOLDDETL 0x00566190 */
 void d2_HideTutorialHint(void)
 {
 	d2_SetForm(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
@@ -18,7 +18,7 @@ void d2_HideTutorialHint(void)
 }
 
 /* ADDRESS: GOLDTL 0x005805e0 */
-/* ADDRESS: GOLDDE 0x00566380 */
+/* ADDRESS: GOLDDETL 0x00566380 */
 void d2_CloseTutorialProgress(void)
 {
 	int dialog;
@@ -30,14 +30,14 @@ void d2_CloseTutorialProgress(void)
 	}
 }
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TUTORIAL_STATE 0x618de0
 #else
 #define TUTORIAL_STATE 0x665f08
 #endif
 
 /* ADDRESS: GOLDTL 0x005809d0 */
-/* ADDRESS: GOLDDE 0x00566770 */
+/* ADDRESS: GOLDDETL 0x00566770 */
 void d2_ResetTutorialStep(void)
 {
 	*(int*) (*(int*) TUTORIAL_STATE + 0x1c) = 0;
@@ -45,7 +45,7 @@ void d2_ResetTutorialStep(void)
 }
 
 /* ADDRESS: GOLDTL 0x005809f0 */
-/* ADDRESS: GOLDDE 0x00566790 */
+/* ADDRESS: GOLDDETL 0x00566790 */
 int d2_IsTutorialInactive(void)
 {
 	return *(int*) &d2_TutorialActive == 0;

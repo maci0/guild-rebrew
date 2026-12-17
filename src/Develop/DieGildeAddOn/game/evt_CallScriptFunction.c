@@ -15,14 +15,14 @@ extern char str_Run_script_s[15];
 extern char str_evt_RunScript_No_entrypoint_main_found_in_script[53];
 extern char str_evt_RunScript_Wrong_parameter_count[39];
 extern char str_main[5];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422da0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x422da0: addresses read from its body (D18) */
 #define ADDR_14CB540 0x14704c0
 #else
 #define ADDR_14CB540 0x14cb540
 #endif
 /* ADDRESS: GOLD 0x00429ab0 */
 /* ADDRESS: GOLDTL 0x00428340 */
-/* ADDRESS: GOLDDE 0x00422da0 */
+/* ADDRESS: GOLDDETL 0x00422da0 */
 int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;

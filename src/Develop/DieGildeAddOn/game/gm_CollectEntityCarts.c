@@ -2,7 +2,7 @@
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
-/* ADDRESS: GOLDDE 0x004f7230 */
+/* ADDRESS: GOLDDETL 0x004f7230 */
 int gm_CollectEntityCarts(char* a, void** out)
 {
 	int n;

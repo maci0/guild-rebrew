@@ -41,7 +41,7 @@ void d2_DestroyGuiElement(int id);
 #define D2_CTL_V1F4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
 #else
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define D2_WIN_FONT(w) (*(int*) (0xfbb62c + (w) * 0x3cc))
 #else
 #define D2_WIN_FONT(w) (*(int*) (0x10161cc + (w) * 0x3cc))
@@ -54,7 +54,7 @@ void d2_DestroyGuiElement(int id);
 #define D2_DESTROY_ELEM d2_DestroyElement
 #endif
 /* ADDRESS: GOLDTL 0x00594de0 */
-/* ADDRESS: GOLDDE 0x0057a8a0 */
+/* ADDRESS: GOLDDETL 0x0057a8a0 */
 void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 {
 	int stock[0xb8 / 4];

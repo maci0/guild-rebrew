@@ -16,7 +16,7 @@ extern unsigned char cm_RawPacketPayloadBuf[1024];
 
 /* ADDRESS: GOLD 0x004c3720 */
 /* ADDRESS: GOLDTL 0x004c4090 */
-/* ADDRESS: GOLDDE 0x004b1aa0 */
+/* ADDRESS: GOLDDETL 0x004b1aa0 */
 int cm_FlushPendingDataPackets(void)
 {
 	CLIENT_QUEUED_PACKET* fragment_packet;

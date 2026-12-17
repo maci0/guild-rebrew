@@ -25,7 +25,7 @@ extern int d3snd_PlaySoundEffect(int, int, char*, int);
 extern char str_Berufe_Messagebox_Meisterpruefung[34];
 extern char str_NACHRICHTEN_HS_28[19];
 /* ADDRESS: GOLDTL 0x0054bc90 */
-/* ADDRESS: GOLDDE 0x00532130 */
+/* ADDRESS: GOLDDETL 0x00532130 */
 void he_RunInvitation(char* action)
 {
 	char text[512];

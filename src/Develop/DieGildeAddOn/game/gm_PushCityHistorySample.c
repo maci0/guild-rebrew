@@ -18,7 +18,7 @@ extern int g_99f604;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x4f88c0 */
 
-/* ADDRESS: GOLDDE 0x004e6a90 */
+/* ADDRESS: GOLDDETL 0x004e6a90 */
 /* ADDRESS: GOLD 0x004f88c0 */
 void gm_PushCityHistorySample(void)
 {

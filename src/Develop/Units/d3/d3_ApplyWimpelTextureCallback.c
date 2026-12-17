@@ -5,7 +5,7 @@
 int strcmpi(const char*, const char*);
 void SelectTextureSet(char*, int, char, int);
 
-/* ADDRESS: GOLDDE 0x00516300 */
+/* ADDRESS: GOLDDETL 0x00516300 */
 char d3_ApplyWimpelTextureCallback(char* obj, char* building)
 {
 	if (strcmpi(obj, "sp_WIMPEL") == 0 && *(unsigned short*) (building + 0x27) != 0xffff) {

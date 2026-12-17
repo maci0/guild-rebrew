@@ -13,7 +13,7 @@ void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
 void d3_TransformPointToRef(char* o, char* a, char* v, char* m);
 
 /* ADDRESS: GOLDTL 0x00450d40 */
-/* ADDRESS: GOLDDE 0x00446920 */
+/* ADDRESS: GOLDDETL 0x00446920 */
 char d3_ClassifySceneLightNode(char* node, char* cam)
 {
 	if (*(int*) (node + 0x218) == 4) {

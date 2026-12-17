@@ -8,7 +8,7 @@
 void d3_SetObjectRotation(char*, void*);
 void d3_SetNodePosition(char*, void*);
 
-/* ADDRESS: GOLDDE 0x00404ab0 */
+/* ADDRESS: GOLDDETL 0x00404ab0 */
 void ch_SetCameraView(char* a1, int a2)
 {
 	float a[3];

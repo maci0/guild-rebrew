@@ -33,7 +33,7 @@
 
 extern float flt_0_007843138;
 extern float flt_128_0;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define F_STEP_BIAS flt_128_0
 #define F_STEP_K flt_0_007843138
 #else
@@ -71,7 +71,7 @@ int* d3_SelectBaseMorphSlot(int entity);
 void d3_CalcMorphFrameWeights(unsigned char* blend, float* w1, float* w0);
 
 /* ADDRESS: GOLDTL 0x00435910 */
-/* ADDRESS: GOLDDE 0x0042ee30 */
+/* ADDRESS: GOLDDETL 0x0042ee30 */
 void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float* bounds)
 {
 	unsigned char* first;

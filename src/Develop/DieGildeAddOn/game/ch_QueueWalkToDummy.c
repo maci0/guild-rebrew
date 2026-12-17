@@ -10,7 +10,7 @@ char d3sm_3D2SuperMap(char* g, float* v, int* a, int* b, int* c);
 int d3_GetContextIndex(char* p);
 char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 
-/* ADDRESS: GOLDDE 0x0040a630 */
+/* ADDRESS: GOLDDETL 0x0040a630 */
 /* ADDRESS: GOLD 0x0040a900 */
 char* ch_QueueWalkToDummy(char* owner, char* target_object)
 {

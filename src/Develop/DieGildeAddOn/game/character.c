@@ -57,7 +57,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #define ch_UNIVERSE_STRIDE 0x3dc
 #endif
 
-/* ADDRESS: GOLDDE 0x00404490 */
+/* ADDRESS: GOLDDETL 0x00404490 */
 CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)
 {
 	int i;
@@ -73,7 +73,7 @@ CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)
 	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[i - 1];
 }
 
-/* ADDRESS: GOLDDE 0x004044d0 */
+/* ADDRESS: GOLDDETL 0x004044d0 */
 int ch_RemoveQueueEntry(char* task)
 {
 	char* next;
@@ -112,7 +112,7 @@ clear:
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* ADDRESS: GOLDDE 0x00404540 */
+/* ADDRESS: GOLDDETL 0x00404540 */
 int ch_ClearActionQueue(void* character)
 {
 	void* e;
@@ -131,7 +131,7 @@ int ch_ClearActionQueue(void* character)
 
 /* Original character.c placement is inferred from the ch_ subsystem. */
 
-/* ADDRESS: GOLDDE 0x004045e0 */
+/* ADDRESS: GOLDDETL 0x004045e0 */
 char* ch_InsertAction(char* object, char* position, int kind, ...)
 {
 	/* Native initializes this fallback value only for an unregistered kind. */
@@ -211,7 +211,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* Drops an object onto the ground of its map cell; returns the cell type. */
-/* ADDRESS: GOLDDE 0x004047b0 */
+/* ADDRESS: GOLDDETL 0x004047b0 */
 int ch_PlaceOnGround(void* object, int force)
 {
 	char* obj;
@@ -255,7 +255,7 @@ int ch_PlaceOnGround(void* object, int force)
 	return result;
 }
 
-/* ADDRESS: GOLDDE 0x004048c0 */
+/* ADDRESS: GOLDDETL 0x004048c0 */
 int ch_ExecuteAction(char* e)
 {
 	CH_ACTION* t;
@@ -282,7 +282,7 @@ int ch_ExecuteAction(char* e)
 
 int ch_QueueStandUpAnimation(char* p, char* s);
 
-/* ADDRESS: GOLDDE 0x00405350 */
+/* ADDRESS: GOLDDETL 0x00405350 */
 int ch_CancelActionQueue(char* e)
 {
 	CH_ACTION* t;

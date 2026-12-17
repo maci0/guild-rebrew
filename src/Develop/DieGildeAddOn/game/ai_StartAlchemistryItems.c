@@ -58,7 +58,7 @@ int ai_FindEntityInFavorRange(
  * picked at random. */
 /* ADDRESS: GOLDTL 0x0048eba0 */
 /* ADDRESS: GOLD 0x0048f5f0 */
-/* ADDRESS: GOLDDE 0x0047da70 */
+/* ADDRESS: GOLDDETL 0x0047da70 */
 int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 {
 	Slot slot[0xf];

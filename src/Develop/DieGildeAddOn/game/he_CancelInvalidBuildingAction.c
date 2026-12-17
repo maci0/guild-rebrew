@@ -30,7 +30,7 @@ struct house {
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
-/* ADDRESS: GOLDDE 0x0052d260 */
+/* ADDRESS: GOLDDETL 0x0052d260 */
 void he_CancelInvalidBuildingAction(struct unit* u)
 {
 	if (u->house == 0xffff) {

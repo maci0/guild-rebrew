@@ -380,7 +380,7 @@ seed_params = [
     "start_production:0",
 ]
 # Files where MSVC 6.0 codegen drifts under the 5-target byte gate:
-# - ai_CalcMeisterLager.c: GoldTL/GoldDE 715->710 register allocation drift
+# - ai_CalcMeisterLager.c: GoldTL/GoldDETL 715->710 register allocation drift
 # - spiel.c: known MSVC 6.0 typedef-sensitive TU across server/client builds
 skip_files = [
     "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
@@ -804,7 +804,7 @@ include = "Develop/Units/d2.v1/d2_control_view_tl.h"
 stride = 0x2f4
 access_views = true
 seed_locals = ["d2_DrawValueGauge:e"]
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = [
     "d2_Controls",
     "CARDGAME_CONTROLS",
@@ -837,7 +837,7 @@ include = "Develop/Units/d2.v1/d2_win_view_tl.h"
 stride = 0x3cc
 access_views = true
 seed_locals = ["d2_DrawWindow:b"]
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = [
     "d2_Windows",
 ]
@@ -929,7 +929,7 @@ struct_name = "D3_OBJECT_VIEW_TL"
 header = "src/Develop/Units/d3/d3_object_view_tl.h"
 include = "Develop/Units/d3/d3_object_view_tl.h"
 stride = 0x228
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = []
 table_addrs = []
 table_struct_types = [
@@ -1122,7 +1122,7 @@ struct_name = "D3_PARTICLE_EMITTER"
 header = "src/Develop/Units/d3/d3_particle_emitter.h"
 include = "Develop/Units/d3/d3_particle_emitter.h"
 stride = 0xe8
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = []
 table_addrs = []
 table_struct_types = []
@@ -1210,7 +1210,7 @@ struct_name = "D3_FLOOR_TL"
 header = "src/Develop/Units/d3/d3_floor_tl.h"
 include = "Develop/Units/d3/d3_floor_tl.h"
 stride = 0x8038
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = []
 table_addrs = []
 table_struct_types = []
@@ -1295,7 +1295,7 @@ struct_name = "D3_FLOOR_CELL"
 header = "src/Develop/Units/d3/d3_floor_cell.h"
 include = "Develop/Units/d3/d3_floor_cell.h"
 stride = 0x1f4
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 tables = []
 table_addrs = []
 table_struct_types = []
@@ -1923,7 +1923,7 @@ stride = 0x70
 producer_functions = ["d3_FindTextureByName"]
 tables = ["d3_TextureBank"]
 seed_locals = []
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 
 [records.d3_texture_tl.byte_span_names]
 "0x1" = "name_tail"
@@ -2179,7 +2179,7 @@ include = "Develop/Units/d3/d3_draw_part_tl.h"
 stride = 0x4a4
 producer_functions = ["d3_SelectObjectLod"]
 seed_locals = []
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 [[records.d3_draw_part_tl.name_sources]]
 type_id = "d3.draw_part"
 
@@ -2343,7 +2343,7 @@ struct_name = "D3_EMITTER_PARTICLE"
 header = "src/Develop/Units/d3/d3_emitter_particle.h"
 include = "Develop/Units/d3/d3_emitter_particle.h"
 stride = 0x54
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 access_views = true
 seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:particle"]
 
@@ -2381,7 +2381,7 @@ struct_name = "D3_SHADOW_PATCH"
 header = "src/Develop/Units/d3/d3_shadow_patch.h"
 include = "Develop/Units/d3/d3_shadow_patch.h"
 stride = 0x9c
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 access_views = true
 seed_locals = ["d3_SubmitShadowPatch:s", "d3_DrawObjectShadowPatches:e"]
 
@@ -2493,7 +2493,7 @@ struct_name = "GAME_TIMESTAMP"
 header = "src/Develop/DieGildeAddOn/game/game_timestamp.h"
 include = "game_timestamp.h"
 existing_header = true
-targets = ["GOLDTL", "GOLDDE"]
+targets = ["GOLDTL", "GOLDDETL"]
 stride = 0xe
 access_views = true
 seed_locals = ["gm_DaytimeMinutesBetween:cur"]

@@ -7,7 +7,7 @@ int gm_ApplyRandomDisease(char*, int*, int*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00561d90 */
+/* ADDRESS: GOLDDETL 0x00561d90 */
 void he_ShowZigeunerMessage(char* a, char* b)
 {
 	int v0;

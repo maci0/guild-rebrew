@@ -11,7 +11,7 @@ void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 #endif
 
-/* ADDRESS: GOLDDE 0x0051c0e0 */
+/* ADDRESS: GOLDDETL 0x0051c0e0 */
 void d2_DrawStatusBannerText(void)
 {
 	int x;

@@ -27,7 +27,7 @@ struct msg {
 /* clang-format on */
 int cm_SendRawEntityPacket(struct msg*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0052c500 */
+/* ADDRESS: GOLDDETL 0x0052c500 */
 int he_MessageBoxQuickjump(
 	int id,
 	int arg,

@@ -25,7 +25,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void cm_RequestChangeAttribute(void);
 
-/* ADDRESS: GOLDDE 0x005be3a0 */
+/* ADDRESS: GOLDDETL 0x005be3a0 */
 int gm_ObjHalveWorkerLevel(char* cmd, char* arg)
 {
 	char val;

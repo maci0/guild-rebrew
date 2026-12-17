@@ -61,7 +61,7 @@ extern D2_WIN_FIELD_TEX g_fa6158[];
 void d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
 #endif
 /* ADDRESS: GOLDTL 0x00466ee0 */
-/* ADDRESS: GOLDDE 0x0045aa60 */
+/* ADDRESS: GOLDDETL 0x0045aa60 */
 /* ADDRESS: GOLD 0x00469ed0 */
 int d2_AddWindowField(int x, int y, int def, int flags, int win)
 {

@@ -11,7 +11,7 @@ void he_FreeAction(char*);
 int cm_RequestAssignWorker(unsigned char*, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00536540 */
+/* ADDRESS: GOLDDETL 0x00536540 */
 void he_AllocRndGeselle(char* o)
 {
 	unsigned char* e;

@@ -22,7 +22,7 @@ extern unsigned char d3_TextureMipSkip;
 void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
-/* ADDRESS: GOLDDE 0x004325a0 */
+/* ADDRESS: GOLDDETL 0x004325a0 */
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,
 	int unused,

@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x00520620 */
 /* ADDRESS: GOLDTL 0x005255b0 */
-/* ADDRESS: GOLDDE 0x0050e880 */
+/* ADDRESS: GOLDDETL 0x0050e880 */
 int ls_LoadTabAndWeatherState(void* stream)
 {
 	int hourIndex;

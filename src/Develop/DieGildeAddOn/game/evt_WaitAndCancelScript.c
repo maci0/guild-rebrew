@@ -8,7 +8,7 @@ int main_RunFrameLoop(int, int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 
-/* ADDRESS: GOLDDE 0x004bcee0 */
+/* ADDRESS: GOLDDETL 0x004bcee0 */
 void evt_WaitAndCancelScript(int id)
 {
 	int r;

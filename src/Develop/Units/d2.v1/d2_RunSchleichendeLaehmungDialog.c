@@ -64,7 +64,7 @@ int main_RunFrameLoop(void*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330
 #elif defined(REBREW_GOLD)
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x144a270
@@ -73,7 +73,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */
-/* ADDRESS: GOLDDE 0x00570370 */
+/* ADDRESS: GOLDDETL 0x00570370 */
 void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 {
 	int tmp;

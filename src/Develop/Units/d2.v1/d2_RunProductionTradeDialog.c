@@ -68,7 +68,7 @@ typedef struct {
 	char pad74[0x88];
 } PRODUCTION_TRADE_REQUEST;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x580ce0: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580ce0: addresses read from its body (D18) */
 #define PROD_ENTITY_BASE 0x79cd40
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
@@ -82,7 +82,7 @@ typedef struct {
 #define ADDR_10162F4 0x10162f4
 #endif
 /* ADDRESS: GOLDTL 0x0059ba40 */
-/* ADDRESS: GOLDDE 0x00580ce0 */
+/* ADDRESS: GOLDDETL 0x00580ce0 */
 int d2_RunProductionTradeDialog(char* building)
 {
 	PRODUCTION_TRADE_REQUEST req;

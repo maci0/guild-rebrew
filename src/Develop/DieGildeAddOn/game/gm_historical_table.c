@@ -14,7 +14,7 @@ int ai_LoadHistoricalDfn(int*);
 extern int hst_HistoricalRulerEntryCount;
 
 /* ADDRESS: GOLDTL 0x004acbb0 */
-/* ADDRESS: GOLDDE 0x0049aef0 */
+/* ADDRESS: GOLDDETL 0x0049aef0 */
 int gm_LoadHistoricalTable(void)
 {
 	int r;
@@ -34,7 +34,7 @@ int gm_LoadHistoricalTable(void)
 
 /* ADDRESS: GOLD 0x004acdc0 */
 /* ADDRESS: GOLDTL 0x004acee0 */
-/* ADDRESS: GOLDDE 0x0049b220 */
+/* ADDRESS: GOLDDETL 0x0049b220 */
 void gm_ResetHistoricalCursors(void)
 {
 	gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries->key;
@@ -43,7 +43,7 @@ void gm_ResetHistoricalCursors(void)
 
 /* ADDRESS: GOLD 0x004ad010 */
 /* ADDRESS: GOLDTL 0x004ad130 */
-/* ADDRESS: GOLDDE 0x0049b470 */
+/* ADDRESS: GOLDDETL 0x0049b470 */
 char* gm_LookupHistoricalEntry(int id, int* kind)
 {
 	int i;

@@ -86,7 +86,7 @@ extern char g_f8f38c[];
 #define LOADING_WINDOW_INDEX (g_fb1024[d2_LoadingScreenFormId].image)
 #endif
 
-/* ADDRESS: GOLDDE 0x00525fd0 */
+/* ADDRESS: GOLDDETL 0x00525fd0 */
 /* ADDRESS: GOLD 0x00537be0 */
 void d2_ShowLoadingScreen(void)
 {

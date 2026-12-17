@@ -7,7 +7,7 @@ int he_fn_Handlung(void);
 struct unit* he_StartHandlungSearch(int n, ...);
 
 /* ADDRESS: GOLDTL 0x00551650 */
-/* ADDRESS: GOLDDE 0x00537a00 */
+/* ADDRESS: GOLDDETL 0x00537a00 */
 void he_AllocLevelTraining(char* e)
 {
 	int entry;

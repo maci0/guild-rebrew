@@ -9,7 +9,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_RunWorkerTrainingDialog(int);
 
-/* ADDRESS: GOLDDE 0x00593000 */
+/* ADDRESS: GOLDDETL 0x00593000 */
 void d2_RunWachstubeRegenMenu(int building)
 {
 	int a;

@@ -107,7 +107,7 @@ int gm_GetEntityRelation(int row, int column);
 #endif
 
 /* ADDRESS: GOLDTL 0x005b58a0 */
-/* ADDRESS: GOLDDE 0x005980a0 */
+/* ADDRESS: GOLDDETL 0x005980a0 */
 /* ADDRESS: GOLD 0x005aa220 */
 void d2_CreateGauge(int x, int y, Gauge* s)
 {
@@ -140,7 +140,7 @@ void d2_CreateGauge(int x, int y, Gauge* s)
 }
 
 /* ADDRESS: GOLDTL 0x005b59c0 */
-/* ADDRESS: GOLDDE 0x005981c0 */
+/* ADDRESS: GOLDDETL 0x005981c0 */
 void d2_UpdateGauge(int eArg, int gArg, int full)
 {
 	char buf[0x80];

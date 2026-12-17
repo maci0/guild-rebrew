@@ -38,7 +38,7 @@ char* m_alloc(int, char*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 void m_FreeTracked(void*);
 
-/* ADDRESS: GOLDDE 0x00421820 */
+/* ADDRESS: GOLDDETL 0x00421820 */
 Script* evt_LoadScript(char* name)
 {
 	void* f;

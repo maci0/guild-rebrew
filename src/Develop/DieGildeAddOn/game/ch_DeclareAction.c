@@ -13,7 +13,7 @@ typedef CH_ACTION_DECLARATION Entry;
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004053b0 */
+/* ADDRESS: GOLDDETL 0x004053b0 */
 int ch_DeclareAction(int idx, int handler, unsigned char kind, const char* name, int param)
 {
 	if (idx > 0x3f) {

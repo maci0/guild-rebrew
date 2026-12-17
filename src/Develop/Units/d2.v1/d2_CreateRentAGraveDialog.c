@@ -9,7 +9,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x005720d0 */
+/* ADDRESS: GOLDDETL 0x005720d0 */
 int d2_CreateRentAGraveDialog(int* dialogState, int locationText)
 {
 	if (dialogState[7] == 0) {

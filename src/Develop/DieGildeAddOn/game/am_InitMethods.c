@@ -38,7 +38,7 @@ unsigned int vfs_ReadData(char* buf, int size, int count, char* f);
 void CloseVfsStream(char* f);
 
 /* ADDRESS: GOLDTL 0x00494820 */
-/* ADDRESS: GOLDDE 0x004832e0 */
+/* ADDRESS: GOLDDETL 0x004832e0 */
 /* ADDRESS: GOLD 0x00494e60 */
 int am_InitMethods(void)
 {

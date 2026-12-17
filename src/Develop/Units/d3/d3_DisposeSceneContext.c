@@ -41,7 +41,7 @@ void d3_DestroySky(char*);
 
 /* ADDRESS: GOLD 0x00447e60 */
 /* ADDRESS: GOLDTL 0x004437a0 */
-/* ADDRESS: GOLDDE 0x0043bbf0 */
+/* ADDRESS: GOLDDETL 0x0043bbf0 */
 char d3_DisposeSceneContext(int idx)
 {
 	int prev;

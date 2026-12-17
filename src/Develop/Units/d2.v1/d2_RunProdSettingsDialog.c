@@ -52,7 +52,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int a);
 
 /* ADDRESS: GOLDTL 0x005ceef0 */
-/* ADDRESS: GOLDDE 0x005b0910 */
+/* ADDRESS: GOLDDETL 0x005b0910 */
 void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 {
 	int share_gauge_ids[7];

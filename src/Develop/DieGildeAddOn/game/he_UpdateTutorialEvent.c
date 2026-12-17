@@ -9,7 +9,7 @@ void main_ExitToFrameHandler(void*);
 void main_RunGameLoop(void);
 int d2_StepTutorialStateMachine(void);
 
-/* ADDRESS: GOLDDE 0x005411f0 */
+/* ADDRESS: GOLDDETL 0x005411f0 */
 void he_UpdateTutorialEvent(char* o)
 {
 	if (gm_InWorldHud != 0) {

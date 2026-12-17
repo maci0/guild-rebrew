@@ -39,7 +39,7 @@ void gm_AddTime(struct pos14*, int, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 float gm_CalcAvgEntityFavor(int, int, char*);
 
-/* ADDRESS: GOLDDE 0x005576d0 */
+/* ADDRESS: GOLDDETL 0x005576d0 */
 void he_AllocProduktion(char* e)
 {
 	char buf[0x200];

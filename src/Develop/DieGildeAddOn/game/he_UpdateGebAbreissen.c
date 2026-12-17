@@ -37,7 +37,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x0054a3c0 */
+/* ADDRESS: GOLDDETL 0x0054a3c0 */
 void he_UpdateGebAbreissen(char* e)
 {
 	int a;

@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x004918a0 */
-/* ADDRESS: GOLDDE 0x00480750 */
+/* ADDRESS: GOLDDETL 0x00480750 */
 int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;

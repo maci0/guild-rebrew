@@ -23,14 +23,14 @@ void cm_SendCopyEntityData(char*);
    entity id list, +0x58 count/length, +0x5a..+0x6c per-type fields. */
 #if defined(REBREW_GOLD)
 #define WORKER_SCAN_BEGIN 0x770ce5
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define WORKER_SCAN_BEGIN 0x79cea5
 #else
 #define WORKER_SCAN_BEGIN 0x7f4e05
 #endif
 
 /* ADDRESS: GOLDTL 0x00487f90 */
-/* ADDRESS: GOLDDE 0x00476e60 */
+/* ADDRESS: GOLDDETL 0x00476e60 */
 void ai_DispatchMeisterAction(int* actionCtx)
 {
 	char m[0xf8];

@@ -26,7 +26,7 @@ void dd_UnlockDrawingBuffer(void);
 char SaveBMP24(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
 #endif
 
-/* ADDRESS: GOLDDE 0x005780b0 */
+/* ADDRESS: GOLDDETL 0x005780b0 */
 /* ADDRESS: GOLD 0x00589e90 */
 void d2_SaveScreenshot(void)
 {

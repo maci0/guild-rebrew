@@ -26,7 +26,7 @@ int atoi(char*);
 unsigned short gm_RandomMod(int);
 
 #pragma optimize("y", off)
-/* ADDRESS: GOLDDE 0x0049db20 */
+/* ADDRESS: GOLDDETL 0x0049db20 */
 int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];

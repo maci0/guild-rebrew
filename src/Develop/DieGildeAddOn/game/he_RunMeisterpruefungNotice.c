@@ -25,7 +25,7 @@ void d2_EnterBuildingObjekt(char*, int, char*);
 #define NOTICE_ACCEPT_ACTION 2
 #endif
 
-/* ADDRESS: GOLDDE 0x0054b250 */
+/* ADDRESS: GOLDDETL 0x0054b250 */
 void he_RunMeisterpruefungNotice(char* u)
 {
 	ENTITY_SLOT* h;

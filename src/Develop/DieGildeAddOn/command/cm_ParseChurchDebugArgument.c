@@ -23,7 +23,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004b0d40 */
 /* ADDRESS: GOLDTL 0x004b0e80 */
-/* ADDRESS: GOLDDE 0x0049f1a0 */
+/* ADDRESS: GOLDDETL 0x0049f1a0 */
 int cm_ParseChurchDebugArgument(int unused_arg1, int unused_arg2, char* argumentText)
 {
 	char message_bytes[0xf8];

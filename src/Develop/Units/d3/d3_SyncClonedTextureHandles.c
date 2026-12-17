@@ -16,7 +16,7 @@ typedef struct D3_TEXTURE_CLONE_RECORD {
 
 extern char* d3_TextureBank;
 
-/* ADDRESS: GOLDDE 0x00451dd0 */
+/* ADDRESS: GOLDDETL 0x00451dd0 */
 void d3_SyncClonedTextureHandles(D3_TEXTURE_CLONE_RECORD* texture)
 {
 	D3_TEXTURE_CLONE_RECORD* texture_bank;

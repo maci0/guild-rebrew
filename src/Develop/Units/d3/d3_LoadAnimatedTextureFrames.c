@@ -133,7 +133,7 @@ int d3_ResolveTexturePath(char*);
 D3_ANIMATED_TEXTURE_RECORD* d3_LoadOrReuseTexture(char* name, Col style, unsigned int flags, unsigned int control);
 
 /* ADDRESS: GOLDTL 0x0045c380 */
-/* ADDRESS: GOLDDE 0x00451330 */
+/* ADDRESS: GOLDDETL 0x00451330 */
 void d3_LoadAnimatedTextureFrames(D3_ANIMATED_TEXTURE_RECORD* texture, Col c, unsigned int flags, unsigned int flags2)
 {
 	char next_frame_path[0x100];

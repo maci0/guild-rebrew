@@ -1,6 +1,6 @@
 float gm_RandomFloat01(void);
 
-/* ADDRESS: GOLDDE 0x005ca290 */
+/* ADDRESS: GOLDDETL 0x005ca290 */
 int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale)
 {
 	float b[3];

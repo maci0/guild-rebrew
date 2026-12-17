@@ -49,7 +49,7 @@ char* d2_GetControlValue(int);
 void cm_RequestSendChat(Chat*);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0051e1d0 */
+/* ADDRESS: GOLDDETL 0x0051e1d0 */
 void d2_RunChatConsole(void)
 {
 	int ids[8];

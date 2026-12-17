@@ -23,7 +23,7 @@ void cm_SendCopyEntityData(char* msg);
  * and the open flag, then runs the cm_SendLogAction/cm_RequestCopyEntityData/cm_SendCopyEntityData chain
  * and returns 0x31. */
 /* ADDRESS: GOLDTL 0x0049dc70 */
-/* ADDRESS: GOLDDE 0x0048c6a0 */
+/* ADDRESS: GOLDDETL 0x0048c6a0 */
 int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];

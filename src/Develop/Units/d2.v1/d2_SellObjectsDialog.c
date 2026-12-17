@@ -11,7 +11,7 @@ void io_FormatTextBuffer(char*, int, ...);
 int d2_ShowModalMessageBox(char*, int);
 void cm_RequestMoveCredits(int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x0059c4b0 */
+/* ADDRESS: GOLDDETL 0x0059c4b0 */
 void d2_SellObjectsDialog(int n, char** items)
 {
 	char buf[0x400];

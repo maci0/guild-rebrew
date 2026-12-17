@@ -15,7 +15,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004bc2e0 */
+/* ADDRESS: GOLDDETL 0x004bc2e0 */
 Slot2c* gm_FindEntitySlot(char* entity)
 {
 	int n;

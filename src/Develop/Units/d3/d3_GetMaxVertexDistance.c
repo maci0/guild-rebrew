@@ -12,7 +12,7 @@ typedef struct {
 	float w;
 } D3_DISTANCE_VERTEX;
 
-/* ADDRESS: GOLDDE 0x0042e970 */
+/* ADDRESS: GOLDDETL 0x0042e970 */
 float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 {
 	float max_distance_squared;

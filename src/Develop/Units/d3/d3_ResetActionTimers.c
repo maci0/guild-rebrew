@@ -6,7 +6,7 @@
 #define VA_9B4A44 0x9b4a44
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ACTION_TIMERS 0x95c684
 #define ACTION_TIMERS_END 0x95c7c4
 #else
@@ -16,7 +16,7 @@
 
 /* ADDRESS: GOLD 0x004cef80 */
 /* ADDRESS: GOLDTL 0x004cfe00 */
-/* ADDRESS: GOLDDE 0x004bd2e0 */
+/* ADDRESS: GOLDDETL 0x004bd2e0 */
 void d3_ResetActionTimers(void)
 {
 	int a;

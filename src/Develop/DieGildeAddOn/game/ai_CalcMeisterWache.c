@@ -48,7 +48,7 @@ extern char gm_CrimeGrid[];
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00480330 */
-/* ADDRESS: GOLDDE 0x0046f2e0 */
+/* ADDRESS: GOLDDETL 0x0046f2e0 */
 void ai_CalcMeisterWache(Master47de* master)
 {
 	char msg[0xf8];

@@ -24,7 +24,7 @@ typedef struct D3_TL_TEXTURE_FRAME {
 
 extern char* d3_TextureBank;
 
-/* ADDRESS: GOLDDE 0x00451ac0 */
+/* ADDRESS: GOLDDETL 0x00451ac0 */
 D3_TL_TEXTURE_FRAME* d3_FindTextureVariant(int texture_index, char animation_frame_index)
 {
 	D3_TL_TEXTURE_FRAME* candidate;

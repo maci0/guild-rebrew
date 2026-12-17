@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x00446ca0 */
-/* ADDRESS: GOLDDE 0x0043e6c0 */
+/* ADDRESS: GOLDDETL 0x0043e6c0 */
 int d3_GetSceneVersionSlotCount(unsigned version)
 {
 	if (version >= 0x3a6c00ba) {

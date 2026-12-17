@@ -5,7 +5,7 @@ __declspec(dllimport) char* __stdcall AIL_last_error(void);
 
 int MSS_auto_cleanup(void);
 
-/* ADDRESS: GOLDDE 0x00424a10 */
+/* ADDRESS: GOLDDETL 0x00424a10 */
 /* ADDRESS: GOLD 0x0042b720 */
 /* ADDRESS: GOLDTL 0x0042a080 */
 int msx_InitAIL(void)

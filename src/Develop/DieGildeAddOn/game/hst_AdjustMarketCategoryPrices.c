@@ -29,7 +29,7 @@ WEAPON_SPEC* gm_LookupWeaponSpec(int);
 float eval_ObjektPreis2Credits(int, int);
 
 /* ADDRESS: GOLDTL 0x004b1320 */
-/* ADDRESS: GOLDDE 0x0049f640 */
+/* ADDRESS: GOLDDETL 0x0049f640 */
 int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 {
 	float f;

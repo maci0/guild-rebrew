@@ -27,7 +27,7 @@ extern int d2_SliderDragStartMouseY;
 /* clang-format on */
 void d2_UpdateSpinValue(Spin* p, int v, int a3, int a4);
 
-/* ADDRESS: GOLDDE 0x00467480 */
+/* ADDRESS: GOLDDETL 0x00467480 */
 int d2_UpdateSelectedControlDrag(void)
 {
 	int step;

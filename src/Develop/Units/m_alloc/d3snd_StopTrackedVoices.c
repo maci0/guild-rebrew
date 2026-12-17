@@ -14,7 +14,7 @@ struct D3SND_VOICE_NODE {
 
 /* ADDRESS: GOLD 0x004c01b0 */
 /* ADDRESS: GOLDTL 0x004c09b0 */
-/* ADDRESS: GOLDDE 0x004ae530 */
+/* ADDRESS: GOLDDETL 0x004ae530 */
 void d3snd_StopTrackedVoices(void)
 {
 	D3SND_VOICE_NODE* next;

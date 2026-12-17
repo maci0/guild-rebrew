@@ -31,7 +31,7 @@ extern char g_7f4ca2[];
 #endif
 
 /* ADDRESS: GOLDTL 0x0050d6d0 */
-/* ADDRESS: GOLDDE 0x004f8420 */
+/* ADDRESS: GOLDDETL 0x004f8420 */
 unsigned int gm_GenerateLoanOffers(
 	BUILDING_RECORD* bank,
 	unsigned short* borrower,

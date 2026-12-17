@@ -70,7 +70,7 @@ extern char d2_MenuPlayerSetup[];
 #if defined(REBREW_GOLD)
 #define ADDR_7E1FD8 0x75e198
 #define ADDR_7E1FC0 0x75e180
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5229b0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5229b0: addresses read from its body (D18) */
 #define ADDR_7E1FD8 0x78a358
 #define ADDR_7E1FC0 0x78a340
 #else
@@ -78,7 +78,7 @@ extern char d2_MenuPlayerSetup[];
 #define ADDR_7E1FC0 0x7e1fc0
 #endif
 /* ADDRESS: GOLDTL 0x0053b1b0 */
-/* ADDRESS: GOLDDE 0x005229b0 */
+/* ADDRESS: GOLDDETL 0x005229b0 */
 int d2_RunChooseTalentDialog(void)
 {
 	int v_len;

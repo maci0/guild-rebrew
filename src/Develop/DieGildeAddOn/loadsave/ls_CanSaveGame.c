@@ -5,7 +5,7 @@ extern char gm_InWorldHud;
 
 /* ADDRESS: GOLD 0x005d7530 */
 /* ADDRESS: GOLDTL 0x005e4060 */
-/* ADDRESS: GOLDDE 0x005c5470 */
+/* ADDRESS: GOLDDETL 0x005c5470 */
 int ls_CanSaveGame(void)
 {
 	unsigned char* entity;

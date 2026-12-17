@@ -4,7 +4,7 @@
 /* clang-format on */
 typedef void(__stdcall* f)(void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004663a0 */
+/* ADDRESS: GOLDDETL 0x004663a0 */
 void d3_AcquireBackBuffer(void)
 {
 	void* obj;

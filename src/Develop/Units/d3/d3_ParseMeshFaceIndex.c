@@ -24,7 +24,7 @@ int atoi(char* s);
 
 /* ADDRESS: GOLD 0x0044eb70 */
 /* ADDRESS: GOLDTL 0x0044d3f0 */
-/* ADDRESS: GOLDDE 0x00443190 */
+/* ADDRESS: GOLDDETL 0x00443190 */
 void d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx)
 {
 	char* tok;

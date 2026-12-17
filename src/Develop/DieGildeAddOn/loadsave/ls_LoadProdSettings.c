@@ -10,7 +10,7 @@ char* m_alloc(int, char*);
  * recorded C memset probes did not emit it (archived docs/codegen-walls.md section 6b). */
 /* ADDRESS: GOLD 0x005a8b70 */
 /* ADDRESS: GOLDTL 0x005b1ff0 */
-/* ADDRESS: GOLDDE 0x005969f0 */
+/* ADDRESS: GOLDDETL 0x005969f0 */
 int ls_LoadProdSettings(void* fh)
 {
 	int listEntryCount;

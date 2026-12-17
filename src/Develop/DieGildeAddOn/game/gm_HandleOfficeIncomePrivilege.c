@@ -19,7 +19,7 @@ void io_FormatTextBuffer(void*, int, ...);
 int d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x004f7e70 */
-/* ADDRESS: GOLDDE 0x004e3c50 */
+/* ADDRESS: GOLDDETL 0x004e3c50 */
 int gm_HandleOfficeIncomePrivilege(unsigned char* entity, int* context)
 {
 	Info info;

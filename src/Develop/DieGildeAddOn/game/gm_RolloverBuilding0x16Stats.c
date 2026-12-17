@@ -14,7 +14,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 
-/* ADDRESS: GOLDDE 0x0052f460 */
+/* ADDRESS: GOLDDETL 0x0052f460 */
 void gm_RolloverBuilding0x16Stats(void)
 {
 	short zero2;

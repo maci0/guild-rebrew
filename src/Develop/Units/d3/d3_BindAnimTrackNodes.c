@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004315c0 */
-/* ADDRESS: GOLDDE 0x0042acd0 */
+/* ADDRESS: GOLDDETL 0x0042acd0 */
 char d3_BindAnimTrackNodes(char* obj)
 {
 	char* child;

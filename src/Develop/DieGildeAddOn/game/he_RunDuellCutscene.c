@@ -52,7 +52,7 @@ int cm_EnqueueStagedPacket(void*);
 int cm_GetCommandStatus(int);
 
 /* ADDRESS: GOLDTL 0x0054fd60 */
-/* ADDRESS: GOLDDE 0x00536200 */
+/* ADDRESS: GOLDDETL 0x00536200 */
 void he_RunDuellCutscene(Order_54fd60* o)
 {
 	char msg[0x114];
@@ -132,7 +132,7 @@ void he_RunDuellCutscene(Order_54fd60* o)
 		he_FreeAction(o);
 		return;
 	}
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef gm_LocalPlayerSlot
 #undef gm_EntityIdField
 #endif

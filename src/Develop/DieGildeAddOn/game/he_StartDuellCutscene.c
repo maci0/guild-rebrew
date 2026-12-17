@@ -21,7 +21,7 @@ int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seco
 int cm_SendCopyEntityData(void* p);
 
 /* ADDRESS: GOLDTL 0x0054f910 */
-/* ADDRESS: GOLDDE 0x00535db0 */
+/* ADDRESS: GOLDDETL 0x00535db0 */
 void he_StartDuellCutscene(char* action)
 {
 	ENTITY_SLOT* challenger;

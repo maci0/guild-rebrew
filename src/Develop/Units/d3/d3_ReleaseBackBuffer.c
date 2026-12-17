@@ -4,7 +4,7 @@
 extern unsigned long d3_LastReleaseRefCount;
 
 /* ADDRESS: GOLDTL 0x00473610 */
-/* ADDRESS: GOLDDE 0x00466370 */
+/* ADDRESS: GOLDDETL 0x00466370 */
 short d3_ReleaseBackBuffer(void)
 {
 	int obj;

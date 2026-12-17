@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004eddc0 */
+/* ADDRESS: GOLDDETL 0x004eddc0 */
 float gm_CalcMarketSlotPriceByObjektId(int a, int id)
 {
 	int i;

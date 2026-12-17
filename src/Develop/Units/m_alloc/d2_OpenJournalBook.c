@@ -15,13 +15,13 @@ extern int d2_CreateRenderableForm(int x, int y, int formName);
 extern void d3_SetFogEnabled(int on);
 extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51d530: addresses read from its body (D18) */
 #define D2_BOOK_FORM_TABLE_BASE 0xfdd744
 #else
 #define D2_BOOK_FORM_TABLE_BASE 0x10382e4
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
-/* ADDRESS: GOLDDE 0x0051d530 */
+/* ADDRESS: GOLDDETL 0x0051d530 */
 int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
 {
 	int v4;

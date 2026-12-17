@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLD 0x004f36b0 */
 /* ADDRESS: GOLDTL 0x004f57e0 */
-/* ADDRESS: GOLDDE 0x004e1880 */
+/* ADDRESS: GOLDDETL 0x004e1880 */
 int cm_FindFreeCrimeSlot(void)
 {
 	int slot;

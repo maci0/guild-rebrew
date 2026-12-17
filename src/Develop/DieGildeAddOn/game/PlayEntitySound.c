@@ -5,7 +5,7 @@
 /* clang-format on */
 SOUND_VOICE* sb_PrepareVoice(int a, int b);
 
-/* ADDRESS: GOLDDE 0x0040bc90 */
+/* ADDRESS: GOLDDETL 0x0040bc90 */
 void PlayEntitySound(char* cmd)
 {
 	char* e;

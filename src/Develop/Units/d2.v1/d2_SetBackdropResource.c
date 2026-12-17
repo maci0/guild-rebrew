@@ -6,7 +6,7 @@ void d2_ClearBackdropResource(void);
 int d2_ResolveResourceEntry(int idx, void** out, int* out_idx);
 
 /* ADDRESS: GOLDTL 0x00469e30 */
-/* ADDRESS: GOLDDE 0x0045d750 */
+/* ADDRESS: GOLDDETL 0x0045d750 */
 void d2_SetBackdropResource(int idx)
 {
 	if (d2_BackdropSurface) {

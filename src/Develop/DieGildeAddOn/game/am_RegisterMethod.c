@@ -12,7 +12,7 @@
 extern char str_empty[];
 extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLDTL 0x00494ed0 */
-/* ADDRESS: GOLDDE 0x00483990 */
+/* ADDRESS: GOLDDETL 0x00483990 */
 int am_RegisterMethod(AM_METHOD* d, char* ini)
 {
 	char key[64];

@@ -1,7 +1,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x0042b790 */
-/* ADDRESS: GOLDDE 0x00425720 */
+/* ADDRESS: GOLDDETL 0x00425720 */
 char* txt_SkipLeadingSpaces(char* s)
 {
 	unsigned int i;

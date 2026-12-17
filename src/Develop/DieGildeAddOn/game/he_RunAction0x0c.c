@@ -13,7 +13,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void d3_BindEntitySceneObject(int, char*, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00559a00 */
+/* ADDRESS: GOLDDETL 0x00559a00 */
 void he_RunAction0x0c(char* u)
 {
 	char* x;

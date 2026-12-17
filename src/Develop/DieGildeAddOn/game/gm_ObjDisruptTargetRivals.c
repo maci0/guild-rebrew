@@ -34,7 +34,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005bfbd0 */
+/* ADDRESS: GOLDDETL 0x005bfbd0 */
 int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 {
 	ENTITY_RECORD* picks[3];

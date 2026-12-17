@@ -40,7 +40,7 @@ CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 TARGET_DEFINES: dict[str, tuple[str, ...]] = {
     "GOLDTL": ("-DREBREW_GOLDTL",),
     "GOLD": ("-DREBREW_GOLD",),
-    "GOLDDE": ("-DREBREW_GOLDDE",),
+    "GOLDDETL": ("-DREBREW_GOLDDETL",),
     "SERVER": ("-DREBREW_SERVER", "-DREBREW_LEGACY_SERVER_LAYOUT"),
     "SERVERDE": ("-DREBREW_SERVER", "-DREBREW_SERVERDE"),
 }
@@ -479,8 +479,8 @@ def needed_target_configs(raw_bytes: bytes) -> list[str]:
     configs = ["GOLDTL"]
     if re.search(rb"\bREBREW_GOLD\b", raw_bytes):
         configs.append("GOLD")
-    if b"REBREW_GOLDDE" in raw_bytes:
-        configs.append("GOLDDE")
+    if b"REBREW_GOLDDETL" in raw_bytes:
+        configs.append("GOLDDETL")
     if re.search(rb"\bREBREW_SERVER\b", raw_bytes):
         configs.append("SERVER")
     if b"REBREW_SERVERDE" in raw_bytes:
@@ -550,7 +550,7 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
     for src in spec.name_sources:
         if src.type_id and src.type_id in types_data:
             t_entry = types_data[src.type_id]
-            for target_key in ("GOLDTL", "GOLD", "GOLDDE", "SERVER", "SERVERDE"):
+            for target_key in ("GOLDTL", "GOLD", "GOLDDETL", "SERVER", "SERVERDE"):
                 if target_key in t_entry:
                     offsets_tbl = t_entry[target_key].get("offsets", {})
                     for fname, off_val in offsets_tbl.items():
@@ -772,7 +772,7 @@ def target_guard_expr(targets: tuple[str, ...]) -> str | None:
     if not targets:
         return None
     tset = set(targets)
-    if tset == {"GOLDTL", "GOLDDE"}:
+    if tset == {"GOLDTL", "GOLDDETL"}:
         return "!defined(REBREW_GOLD) && !defined(REBREW_SERVER)"
     if tset == {"GOLD"}:
         return "defined(REBREW_GOLD)"
@@ -3132,7 +3132,7 @@ def rewrite_one_file(
     if bound_targets:
         bound_valid = [
             t
-            for t in ("GOLDTL", "GOLD", "GOLDDE", "SERVER", "SERVERDE")
+            for t in ("GOLDTL", "GOLD", "GOLDDETL", "SERVER", "SERVERDE")
             if t in bound_targets and t in TARGET_DEFINES
         ]
         if bound_valid:

@@ -39,7 +39,7 @@ void io_FormatTextBuffer(char*, int, ...);
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x005d9000 */
-/* ADDRESS: GOLDDE 0x005ba860 */
+/* ADDRESS: GOLDDETL 0x005ba860 */
 void gm_ApplyMiracleEffect(char* actor, int mode)
 {
 	unsigned char* e = (unsigned char*) actor;

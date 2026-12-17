@@ -22,7 +22,7 @@ void he_RegisterApEvent(int, char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLD 0x005499c0 */
-/* ADDRESS: GOLDDE 0x00537dd0 */
+/* ADDRESS: GOLDDETL 0x00537dd0 */
 void he_RunApTraitAction(char* t)
 {
 	char buf[0x100];

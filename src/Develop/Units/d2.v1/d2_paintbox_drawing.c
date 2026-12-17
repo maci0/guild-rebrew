@@ -108,7 +108,7 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 #else
 /* ADDRESS: GOLDTL 0x00472e50 */
-/* ADDRESS: GOLDDE 0x00466010 */
+/* ADDRESS: GOLDDETL 0x00466010 */
 void d2_ClearPaintbox(void)
 {
 	char* m;
@@ -126,7 +126,7 @@ void d2_ClearPaintbox(void)
 }
 
 /* ADDRESS: GOLDTL 0x00472ea0 */
-/* ADDRESS: GOLDDE 0x00466060 */
+/* ADDRESS: GOLDDETL 0x00466060 */
 void d2_ClearPaintboxRect(int x, int y, int width, int height)
 {
 	Win* w;

@@ -128,7 +128,7 @@ void d2_CenterTopLevelWindows(int);
 #define SCROLL_CREATE_CENTER d2_CenterDialogWindows
 #endif
 /* ADDRESS: GOLDTL 0x00535570 */
-/* ADDRESS: GOLDDE 0x0051ddd0 */
+/* ADDRESS: GOLDDETL 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
 int d2_CreateScrollPerga(void)
 {
@@ -150,7 +150,7 @@ int d2_CreateScrollPerga(void)
 	return SCROLL_CREATE_FORM;
 }
 /* ADDRESS: GOLDTL 0x00535630 */
-/* ADDRESS: GOLDDE 0x0051de90 */
+/* ADDRESS: GOLDDETL 0x0051de90 */
 /* ADDRESS: GOLD 0x0052fb00 */
 void d2_UpdateScrollPerga(void)
 {

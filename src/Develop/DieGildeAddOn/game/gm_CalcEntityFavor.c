@@ -12,7 +12,7 @@ int gm_HasActiveSpecialObject(void*, int);
    plus the material/quality modifiers carried by both slots, scaled by the
    GUI percent constant and clamped to 0..100. */
 /* ADDRESS: GOLDTL 0x0050f980 */
-/* ADDRESS: GOLDDE 0x004fa6c0 */
+/* ADDRESS: GOLDDETL 0x004fa6c0 */
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags)
 {
 	unsigned int owned_building_quality;

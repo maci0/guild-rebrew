@@ -23,7 +23,7 @@ void d2_EnterBuildingObjekt(unsigned char*, int, char*);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_FocusCameraOnEntity();
 
-/* ADDRESS: GOLDDE 0x0057f2b0 */
+/* ADDRESS: GOLDDETL 0x0057f2b0 */
 void d2_HandleEntityChooser(void)
 {
 	Query q;

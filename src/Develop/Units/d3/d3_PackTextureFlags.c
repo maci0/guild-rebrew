@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_texture_tl.h"
 
 /* ADDRESS: GOLDTL 0x0045cab0 */
-/* ADDRESS: GOLDDE 0x00451a60 */
+/* ADDRESS: GOLDDETL 0x00451a60 */
 void d3_PackTextureFlags(unsigned char* texture_bytes, unsigned char* packed_flags, unsigned char* packed_control)
 {
 	D3_TEXTURE_TL* texture = (D3_TEXTURE_TL*) texture_bytes;

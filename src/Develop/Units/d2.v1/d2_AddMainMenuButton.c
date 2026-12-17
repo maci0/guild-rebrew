@@ -2,7 +2,7 @@
 
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 #include "Develop/Units/d2.v1/d2_gui.h"
-/* ADDRESS: GOLDDE 0x00521ba0 */
+/* ADDRESS: GOLDDETL 0x00521ba0 */
 int d2_AddMainMenuButton(int a1, int a2, int a3)
 {
 	int id;

@@ -24,7 +24,7 @@ void d2_ReleaseOverlaySprite(Fade*);
 void d2_UpdateScreenFade(int, int);
 
 /* ADDRESS: GOLDTL 0x00473190 */
-/* ADDRESS: GOLDDE 0x004661a0 */
+/* ADDRESS: GOLDDETL 0x004661a0 */
 void d2_UpdateScreenFade(Fade* t)
 {
 	float elapsed;
@@ -60,7 +60,7 @@ void d2_UpdateScreenFade(Fade* t)
 }
 
 /* ADDRESS: GOLDTL 0x004732c0 */
-/* ADDRESS: GOLDDE 0x004662d0 */
+/* ADDRESS: GOLDDETL 0x004662d0 */
 void d2_UpdateAllScreenFades(void)
 {
 	int a;

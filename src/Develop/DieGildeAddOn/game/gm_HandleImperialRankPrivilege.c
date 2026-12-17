@@ -8,7 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x004f88d0 */
 /* ADDRESS: GOLD 0x004f64e0 */
-/* ADDRESS: GOLDDE 0x004e46b0 */
+/* ADDRESS: GOLDDETL 0x004e46b0 */
 int gm_HandleImperialRankPrivilege(unsigned char* entity, int* request)
 {
 	char buf[0x200];

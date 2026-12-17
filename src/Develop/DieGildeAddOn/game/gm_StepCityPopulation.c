@@ -22,7 +22,7 @@ extern float flt_0_0;
 
 int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 
-/* ADDRESS: GOLDDE 0x004e7dd0 */
+/* ADDRESS: GOLDDETL 0x004e7dd0 */
 void gm_StepCityPopulation(void)
 {
 	int r;

@@ -37,7 +37,7 @@ typedef struct {
 	int v[0x10];
 } MEISTER_COPY_BLK64;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x472430: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x472430: addresses read from its body (D18) */
 #define ADDR_99EC10 0x946cb0
 #define ADDR_100DC40 0xfb5780
 #elif defined(REBREW_GOLD)
@@ -51,14 +51,14 @@ typedef struct Master47de Master47de;
 
 #if defined(REBREW_GOLD)
 #define PLAN_ADDR(tl, gold, de) (gold)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define PLAN_ADDR(tl, gold, de) (de)
 #else
 #define PLAN_ADDR(tl, gold, de) (tl)
 #endif
 
 /* ADDRESS: GOLDTL 0x00483480 */
-/* ADDRESS: GOLDDE 0x00472430 */
+/* ADDRESS: GOLDDETL 0x00472430 */
 void ai_PlanMasterProduction(Master47de* master)
 {
 	int entityRecord;

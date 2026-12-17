@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* Each existing block holds two 0x70-byte lighting presets. */
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define LIGHT_DAY_ALT 0x64cee0
 #define LIGHT_NIGHT_ALT 0x64d030
 #else
@@ -9,7 +9,7 @@
 #define LIGHT_NIGHT_ALT 0x6a2af8
 #endif
 /* ADDRESS: GOLDTL 0x0052a320 */
-/* ADDRESS: GOLDDE 0x00513530 */
+/* ADDRESS: GOLDDETL 0x00513530 */
 char d3_ApplyLightingVectorsToObject(char* e)
 {
 	char* base;

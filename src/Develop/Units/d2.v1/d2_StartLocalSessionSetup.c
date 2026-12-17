@@ -35,7 +35,7 @@ void d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
-/* ADDRESS: GOLDDE 0x00520c90 */
+/* ADDRESS: GOLDDETL 0x00520c90 */
 int d2_StartLocalSessionSetup(void)
 {
 	if (d2_ChoosePlayerCount() != 0) {

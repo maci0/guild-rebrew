@@ -21,7 +21,7 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x004b3810 */
-/* ADDRESS: GOLDDE 0x004a1b30 */
+/* ADDRESS: GOLDDETL 0x004a1b30 */
 void d2_ShowHistoryScrollDialog(int arg)
 {
 	char text[0x1fb8];

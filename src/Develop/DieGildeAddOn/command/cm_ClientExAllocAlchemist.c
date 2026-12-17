@@ -5,7 +5,7 @@
 unsigned int ahm_ExAllocAlchemist(int);
 
 /* ADDRESS: GOLDTL 0x004cdb10 */
-/* ADDRESS: GOLDDE 0x004bb2f0 */
+/* ADDRESS: GOLDDETL 0x004bb2f0 */
 int cm_ClientExAllocAlchemist(int* p, unsigned char* out)
 {
 	int v;

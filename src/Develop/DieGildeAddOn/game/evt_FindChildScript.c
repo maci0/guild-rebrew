@@ -1,6 +1,6 @@
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x00420d10 */
+/* ADDRESS: GOLDDETL 0x00420d10 */
 char* evt_FindChildScript(char* o, const char* name)
 {
 	int i;

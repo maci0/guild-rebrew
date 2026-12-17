@@ -32,7 +32,7 @@ int main_RunFrameLoop(void*, int);
 /* Renovation order dialog of the currently selected building. The handler
  * polls its own dialog until the user closes it and dispatches the order to
  * the owning building or to the local player entity. */
-/* ADDRESS: GOLDDE 0x005a49c0 */
+/* ADDRESS: GOLDDETL 0x005a49c0 */
 /* ADDRESS: GOLDTL 0x005c2580 */
 /* ADDRESS: GOLD 0x005b6c70 */
 void d2_ShowRenovationDialog(unsigned char* eArg)

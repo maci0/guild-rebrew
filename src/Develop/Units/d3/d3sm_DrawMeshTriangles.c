@@ -84,7 +84,7 @@ int d3_RasterizeHeightTriangle(
 );
 
 /* ADDRESS: GOLDTL 0x0045a9d0 */
-/* ADDRESS: GOLDDE 0x0044fa90 */
+/* ADDRESS: GOLDDETL 0x0044fa90 */
 char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 {
 	D3SM_MESH_DESC* mesh;

@@ -9,7 +9,7 @@ char* gm_LookupEntityRecordIn32SlotTable(int);
 double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004d3fe0 */
-/* ADDRESS: GOLDDE 0x004c12d0 */
+/* ADDRESS: GOLDDETL 0x004c12d0 */
 void cut_AssignCombatTeamOrders(char* teamActor)
 {
 	char* rec;

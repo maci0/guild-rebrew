@@ -58,7 +58,7 @@ extern void d2_DestroyForm(int);
  * action's announce/notify path; returns one of the 0x10/0x20/0x60/0x81 codes. */
 /* ADDRESS: GOLD 0x005cbf50 */
 /* ADDRESS: GOLDTL 0x005d81f0 */
-/* ADDRESS: GOLDDE 0x005b9a50 */
+/* ADDRESS: GOLDDETL 0x005b9a50 */
 unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 {
 	ExpelWorkerReq found;
@@ -142,7 +142,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 	found.cd_lo = gm_TargetPersonTypeMask;
 	found.cd_hi = gm_TargetPersonFilter;
 	found.a = 0;
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 	io_FormatTextBuffer(name, 0x1ddc); /* the German v2.06 client has its own text id here */
 #else
 	io_FormatTextBuffer(name, 0x9b);

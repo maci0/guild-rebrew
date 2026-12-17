@@ -66,7 +66,7 @@ int sprintf(char*, char*, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 double sqrt(double);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55a440: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55a440: addresses read from its body (D18) */
 #define ADDR_68149C 0x62baec
 #elif defined(REBREW_GOLD)
 #define ADDR_68149C 0x602834
@@ -74,7 +74,7 @@ extern unsigned char* lpGebaeudeINST;
 #else
 #define ADDR_68149C 0x68149c
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define HAUSBAU_VISITOR 0x57da80
 #define HAUSBAU_SCRIPT_A 0x6a7dd4
 #define HAUSBAU_CALLBACK 0x559d10
@@ -106,7 +106,7 @@ extern unsigned char* lpGebaeudeINST;
 #define HAUSBAU_FINAL 0x6a7d68
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
-/* ADDRESS: GOLDDE 0x0055a440 */
+/* ADDRESS: GOLDDETL 0x0055a440 */
 void gm_HandleHausbau(char* action_record)
 {
 	int buildAction;

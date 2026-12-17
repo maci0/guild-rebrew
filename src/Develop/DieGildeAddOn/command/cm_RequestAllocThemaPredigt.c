@@ -8,7 +8,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x004c50b0 */
 /* ADDRESS: GOLDTL 0x004c5b00 */
-/* ADDRESS: GOLDDE 0x004b3430 */
+/* ADDRESS: GOLDDETL 0x004b3430 */
 int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extra)
 {
 	char buf[0x9c];

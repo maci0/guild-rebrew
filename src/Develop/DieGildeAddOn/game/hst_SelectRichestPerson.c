@@ -26,7 +26,7 @@ int atoi(char*);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x4aef10 */
-/* ADDRESS: GOLDDE 0x0049d370 */
+/* ADDRESS: GOLDDETL 0x0049d370 */
 int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];

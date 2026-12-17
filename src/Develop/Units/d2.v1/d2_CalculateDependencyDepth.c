@@ -5,7 +5,7 @@
 
 /* SIZE 0x34 */
 
-/* ADDRESS: GOLDDE 0x004f94c0 */
+/* ADDRESS: GOLDDETL 0x004f94c0 */
 int d2_CalculateDependencyDepth(int i)
 {
 	int a;

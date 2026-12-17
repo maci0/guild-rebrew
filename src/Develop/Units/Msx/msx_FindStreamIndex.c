@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
 
-/* ADDRESS: GOLDDE 0x004255b0 */
+/* ADDRESS: GOLDDETL 0x004255b0 */
 /* ADDRESS: GOLDTL 0x0042b200 */
 int msx_FindStreamIndex(int stream_handle)
 {

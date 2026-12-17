@@ -64,7 +64,7 @@ extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define WORKER_PERCENT_SCALE 0x615b38
 #else
 #define WORKER_PERCENT_SCALE 0x662c38
@@ -72,7 +72,7 @@ extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #endif
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
 /* ADDRESS: GOLDTL 0x00529890 */
-/* ADDRESS: GOLDDE 0x00512aa0 */
+/* ADDRESS: GOLDDETL 0x00512aa0 */
 void d2_UpdateBuildingWorkerSlots(char* building)
 {
 	register unsigned char* prototype_or_building_record;

@@ -11,7 +11,7 @@ void d3_BuildAnimSplineTangents(void* a0);
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x004339e0 */
-/* ADDRESS: GOLDDE 0x0042cfa0 */
+/* ADDRESS: GOLDDETL 0x0042cfa0 */
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
 	int* animation;

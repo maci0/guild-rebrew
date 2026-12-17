@@ -10,7 +10,7 @@ struct s_7f4ca0 {
 
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, char* context);
 
-/* ADDRESS: GOLDDE 0x00516360 */
+/* ADDRESS: GOLDDETL 0x00516360 */
 void d3_CreateEntityFlagPennant(char* e)
 {
 	char* o;

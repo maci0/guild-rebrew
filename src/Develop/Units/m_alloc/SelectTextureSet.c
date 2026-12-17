@@ -171,7 +171,7 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 
 #else
 /* ADDRESS: GOLDTL 0x00442a30 */
-/* ADDRESS: GOLDDE 0x0043ae80 */
+/* ADDRESS: GOLDDETL 0x0043ae80 */
 char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 {
 	char ok;

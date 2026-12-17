@@ -10,7 +10,7 @@ void he_FreeAction(void*);
 
 /* ADDRESS: GOLD 0x00549230 */
 /* ADDRESS: GOLDTL 0x00551250 */
-/* ADDRESS: GOLDDE 0x00537640 */
+/* ADDRESS: GOLDDETL 0x00537640 */
 void he_RunPeriodicStipend(char* u)
 {
 	switch (((HE_ACTION_RECORD*) u)->action_state) {

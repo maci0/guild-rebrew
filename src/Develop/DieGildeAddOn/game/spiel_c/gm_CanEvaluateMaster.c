@@ -14,7 +14,7 @@ typedef struct Ent {
 extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dd60 */
-/* ADDRESS: GOLDDE 0x0046cd20 */
+/* ADDRESS: GOLDDETL 0x0046cd20 */
 int gm_CanEvaluateMaster(ENTITY_SLOT* e)
 {
 	char* p;

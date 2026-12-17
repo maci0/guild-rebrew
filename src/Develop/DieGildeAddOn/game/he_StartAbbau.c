@@ -19,7 +19,7 @@ int gm_SearchTable67(int);
 void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00571140 */
-/* ADDRESS: GOLDDE 0x005570f0 */
+/* ADDRESS: GOLDDETL 0x005570f0 */
 void he_StartAbbau(char* obj)
 {
 	int value;

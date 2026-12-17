@@ -50,7 +50,7 @@ void d2_UpdateTutCh1FocusStep(void);
 
 /* ADDRESS: GOLD 0x00578830 */
 /* ADDRESS: GOLDTL 0x00580e20 */
-/* ADDRESS: GOLDDE 0x00566b90 */
+/* ADDRESS: GOLDDETL 0x00566b90 */
 int* d2_CreateTutorialChapter1(void)
 {
 	int* first;

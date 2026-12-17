@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/script_value_types.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00426490 */
-/* ADDRESS: GOLDDE 0x00420f60 */
+/* ADDRESS: GOLDDETL 0x00420f60 */
 int evt_ClassifyScriptType(const char* s)
 {
 	char* p;

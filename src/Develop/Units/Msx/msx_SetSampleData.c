@@ -3,7 +3,7 @@
 typedef int(__stdcall* MSX_SET_NAMED_SAMPLE_FILE_FN)(int, int, int, int, int);
 extern MSX_SET_NAMED_SAMPLE_FILE_FN msx_SetNamedSampleFileFn;
 
-/* ADDRESS: GOLDDE 0x00424ee0 */
+/* ADDRESS: GOLDDETL 0x00424ee0 */
 /* ADDRESS: GOLD 0x0042bbf0 */
 /* ADDRESS: GOLDTL 0x0042a5d0 */
 int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size)

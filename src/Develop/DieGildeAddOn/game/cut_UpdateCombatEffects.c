@@ -39,7 +39,7 @@ void d3_SetObjectEulerRotation(char*, int, float, int);
 /* Ages the effect timers of the 32 tracked records, then drives their
    proximity/visibility states against the current selection. */
 /* ADDRESS: GOLDTL 0x004d0070 */
-/* ADDRESS: GOLDDE 0x004bd360 */
+/* ADDRESS: GOLDDETL 0x004bd360 */
 void cut_UpdateCombatEffects(void)
 {
 	V43a3f0 c;

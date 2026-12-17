@@ -43,7 +43,7 @@ typedef struct {
 } PARTICLE_CTX;
 
 /* ADDRESS: GOLDTL 0x0040f9d0 */
-/* ADDRESS: GOLDDE 0x0040e7d0 */
+/* ADDRESS: GOLDDETL 0x0040e7d0 */
 /* ADDRESS: GOLD 0x0040eac0 */
 void d3_UpdateBloodParticles(PARTICLE_CTX* ctx, int current_time)
 {

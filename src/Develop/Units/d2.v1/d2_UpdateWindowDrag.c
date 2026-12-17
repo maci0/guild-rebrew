@@ -100,7 +100,7 @@ extern int g_100f1ec;
 
 void io_SetMouseCursorPos(int x, int y);
 /* ADDRESS: GOLDTL 0x005b0f00 */
-/* ADDRESS: GOLDDE 0x00595900 */
+/* ADDRESS: GOLDDETL 0x00595900 */
 int d2_UpdateWindowDrag(char* w)
 {
 	int dx;

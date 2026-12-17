@@ -23,7 +23,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void gm_TryRecordCrime(int, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0054ab80 */
+/* ADDRESS: GOLDDETL 0x0054ab80 */
 void he_AllocKredit(char* e)
 {
 	ENTITY_SLOT* o;

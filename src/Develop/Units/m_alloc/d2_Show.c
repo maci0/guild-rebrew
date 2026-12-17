@@ -27,7 +27,7 @@ extern char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[];
 /* vfs_EvictOldestCacheEntry and d2_BuildShapeBank: declared in m_alloc.h. */
 
 /* ADDRESS: GOLDTL 0x004659c0 */
-/* ADDRESS: GOLDDE 0x004595f0 */
+/* ADDRESS: GOLDDETL 0x004595f0 */
 int d2_Show(int idx, char* path)
 {
 	int i;

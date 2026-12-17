@@ -8,7 +8,7 @@ extern void* ch_GoldPathGridMap;
 #endif
 
 /* ADDRESS: GOLDTL 0x00408320 */
-/* ADDRESS: GOLDDE 0x004074c0 */
+/* ADDRESS: GOLDDETL 0x004074c0 */
 /* ADDRESS: GOLD 0x00407790 */
 int ch_CollectCharacterOccupiedCells(int scene_supermap, char* character, int* cell_write_cursor)
 {

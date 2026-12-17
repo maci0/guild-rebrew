@@ -27,7 +27,7 @@ int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned 
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004ff0f0 */
-/* ADDRESS: GOLDDE 0x004eab00 */
+/* ADDRESS: GOLDDETL 0x004eab00 */
 void gm_UpdateActiveEntities(void)
 {
 	ENTITY_UPDATE_SLOT* p;

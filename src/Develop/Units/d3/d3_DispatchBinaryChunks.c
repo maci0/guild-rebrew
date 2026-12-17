@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0044d7e0 */
-/* ADDRESS: GOLDDE 0x00443530 */
+/* ADDRESS: GOLDDETL 0x00443530 */
 void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
 {
 	int* rec;

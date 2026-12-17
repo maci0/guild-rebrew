@@ -44,7 +44,7 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node);
 void ReversePathLinks(PathGrid* grid, unsigned short node);
 
 /* ADDRESS: GOLDTL 0x004214c0 */
-/* ADDRESS: GOLDDE 0x0041e390 */
+/* ADDRESS: GOLDDETL 0x0041e390 */
 unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
 {
 	int terrain_type_index;

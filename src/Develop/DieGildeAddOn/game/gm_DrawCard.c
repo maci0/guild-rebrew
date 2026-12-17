@@ -14,7 +14,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x004a7760 */
 /* ADDRESS: GOLDTL 0x004a7880 */
-/* ADDRESS: GOLDDE 0x00495bd0 */
+/* ADDRESS: GOLDDETL 0x00495bd0 */
 int gm_DrawCard(int owner)
 {
 	int i;

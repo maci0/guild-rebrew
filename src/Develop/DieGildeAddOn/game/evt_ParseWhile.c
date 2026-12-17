@@ -42,7 +42,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 /* Parses a while head: evaluates the condition and pushes a loop level. */
 /* ADDRESS: GOLD 0x004287e0 */
 /* ADDRESS: GOLDTL 0x00427070 */
-/* ADDRESS: GOLDDE 0x00421ad0 */
+/* ADDRESS: GOLDDETL 0x00421ad0 */
 int evt_ParseWhile(void)
 {
 	struct tok_427070 t;

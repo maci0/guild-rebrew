@@ -1,6 +1,6 @@
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
-/* ADDRESS: GOLDDE 0x004dd500 */
+/* ADDRESS: GOLDDETL 0x004dd500 */
 float gm_GetCannonPowerScale(char* p)
 {
 	float v;

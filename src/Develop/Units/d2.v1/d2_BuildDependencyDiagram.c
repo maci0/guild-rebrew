@@ -11,7 +11,7 @@ extern unsigned short d2_DepDiagramDepthOffsets[];
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0050e830 */
-/* ADDRESS: GOLDDE 0x004f9570 */
+/* ADDRESS: GOLDDETL 0x004f9570 */
 int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, int height)
 {
 	char* rec;

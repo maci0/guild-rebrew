@@ -4,7 +4,7 @@
 void* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int gm_GetEntityMood(unsigned char* e);
 
-/* ADDRESS: GOLDDE 0x004f74b0 */
+/* ADDRESS: GOLDDETL 0x004f74b0 */
 int gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
 {
 	BUILDING_PROTOTYPE* t;

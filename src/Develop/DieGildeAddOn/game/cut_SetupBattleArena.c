@@ -76,7 +76,7 @@ void cut_ClearBuildingPickMask(void);
 #define CUT_SMALL_ENTITY_TABLE_END 0x934980
 #define CUT_COMBAT_CARD_WINDOW_START 0x930408
 #define CUT_COMBAT_CARD_WINDOW_END 0x9304c8
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
 #define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfe8278
 #define CUT_ACTION_TIMER_TICKS_START 0x95c684
@@ -98,7 +98,7 @@ void cut_ClearBuildingPickMask(void);
 #define CUT_COMBAT_CARD_WINDOW_END 0x9b4908
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
-/* ADDRESS: GOLDDE 0x004bf2e0 */
+/* ADDRESS: GOLDDETL 0x004bf2e0 */
 void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 {
 	register int cur;

@@ -31,7 +31,7 @@ void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_RequestSysMessage(int, struct req*);
 
-/* ADDRESS: GOLDDE 0x0055b440 */
+/* ADDRESS: GOLDDETL 0x0055b440 */
 void he_RunMissionCheck(char* u)
 {
 	struct req q;

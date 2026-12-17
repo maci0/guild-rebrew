@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x0044cf20 */
-/* ADDRESS: GOLDDE 0x00442d10 */
+/* ADDRESS: GOLDDETL 0x00442d10 */
 void* d3_ParseMatDone(void* parserContext, void* materialRecord)
 {
 	(void) parserContext;

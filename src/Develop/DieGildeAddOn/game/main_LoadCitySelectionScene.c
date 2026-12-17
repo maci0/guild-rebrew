@@ -19,7 +19,7 @@ void ls_SaveGame(char*, char*, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00520aa0 */
+/* ADDRESS: GOLDDETL 0x00520aa0 */
 /* ADDRESS: GOLD 0x00532770 */
 void main_LoadCitySelectionScene(char* name, int net)
 {

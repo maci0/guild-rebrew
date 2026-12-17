@@ -399,7 +399,7 @@ void d3_RenderObjectShadowMap(
 }
 #else
 /* ADDRESS: GOLDTL 0x00457140 */
-/* ADDRESS: GOLDDE 0x0044c900 */
+/* ADDRESS: GOLDDETL 0x0044c900 */
 float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 {
 	D3_SHADOW_H_OBJ* p;

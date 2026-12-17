@@ -18,7 +18,7 @@ void cm_SendSetHE(int mode, char* e);
 ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
 
 /* ADDRESS: GOLDTL 0x0054b820 */
-/* ADDRESS: GOLDDE 0x00531cc0 */
+/* ADDRESS: GOLDDETL 0x00531cc0 */
 void he_StartFest(char* e)
 {
 	char buf[0xf8];

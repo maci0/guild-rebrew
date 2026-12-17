@@ -52,7 +52,7 @@ void d2_SetElementEnabled(int i, int flag);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDTL 0x005caaa0 */
-/* ADDRESS: GOLDDE 0x005ac530 */
+/* ADDRESS: GOLDDETL 0x005ac530 */
 int d2_DrawPersonTile(int x, int y, int win, D2_PERSON_TILE_SEL* selection)
 {
 	int cx;

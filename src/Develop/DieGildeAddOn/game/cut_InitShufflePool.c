@@ -6,7 +6,7 @@ extern char cut_ShufflePoolPos[];
 void gm_GenerateShuffledIndices(int, int);
 
 /* ADDRESS: GOLDTL 0x004dfef0 */
-/* ADDRESS: GOLDDE 0x004cc910 */
+/* ADDRESS: GOLDDETL 0x004cc910 */
 void cut_InitShufflePool(int count)
 {
 	gm_GenerateShuffledIndices(count, (int) &g_9afe00);

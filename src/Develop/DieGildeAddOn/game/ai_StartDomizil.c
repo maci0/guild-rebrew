@@ -11,7 +11,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0048d6c0 */
 /* ADDRESS: GOLD 0x0048e110 */
-/* ADDRESS: GOLDDE 0x0047c590 */
+/* ADDRESS: GOLDDETL 0x0047c590 */
 int ai_StartDomizil(
 	int action_code,
 	char* actor_or_home,

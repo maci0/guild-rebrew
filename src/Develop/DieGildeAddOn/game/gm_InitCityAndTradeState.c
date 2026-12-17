@@ -42,7 +42,7 @@ Player* gm_GetGuildHall(int);
 Unit* gm_QueryEntities(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
-/* ADDRESS: GOLDDE 0x004ff5f0 */
+/* ADDRESS: GOLDDETL 0x004ff5f0 */
 int gm_InitCityAndTradeState(int variant)
 {
 	int wares[8];

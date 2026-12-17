@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* ADDRESS: GOLD 0x005a8a50 */
 /* ADDRESS: GOLDTL 0x005b1ed0 */
-/* ADDRESS: GOLDDE 0x005968d0 */
+/* ADDRESS: GOLDDETL 0x005968d0 */
 void hp_SetProdSettingScale(char* entity, int scaleBits)
 {
 	char* setting;

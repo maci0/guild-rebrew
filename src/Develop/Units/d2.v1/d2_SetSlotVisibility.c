@@ -36,7 +36,7 @@ typedef struct Slot {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00472170 */
-/* ADDRESS: GOLDDE 0x00465500 */
+/* ADDRESS: GOLDDETL 0x00465500 */
 void d2_SetSlotVisibility(int slot, int flag)
 {
 	Slot* s;

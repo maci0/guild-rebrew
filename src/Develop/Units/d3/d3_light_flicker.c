@@ -32,7 +32,7 @@ extern char* d3_SceneLightListHead;
 void d3_UpdateLightFlicker(char* p);
 
 /* ADDRESS: GOLDTL 0x004508a0 */
-/* ADDRESS: GOLDDE 0x004464c0 */
+/* ADDRESS: GOLDDETL 0x004464c0 */
 void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 {
 	D3_FLICKER_ANIM* a;
@@ -76,7 +76,7 @@ void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 }
 
 /* ADDRESS: GOLDTL 0x004509c0 */
-/* ADDRESS: GOLDDE 0x004465e0 */
+/* ADDRESS: GOLDDETL 0x004465e0 */
 void d3_UpdateSceneLightFlickers(void)
 {
 	char* p;

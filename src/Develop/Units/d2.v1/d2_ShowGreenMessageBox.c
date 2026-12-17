@@ -46,7 +46,7 @@ void d2_BringFormToFront(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0050f690 */
+/* ADDRESS: GOLDDETL 0x0050f690 */
 int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 {
 	int mode;

@@ -20,7 +20,7 @@ void gv_Free3Fields(int);
 void d3_FreeObjectAnimation(void*);
 
 /* ADDRESS: GOLDTL 0x004e4910 */
-/* ADDRESS: GOLDDE 0x004d12b0 */
+/* ADDRESS: GOLDDETL 0x004d12b0 */
 void cut_CleanupCutscene(void)
 {
 	char* w;

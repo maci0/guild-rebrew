@@ -6,7 +6,7 @@ int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00526140 */
+/* ADDRESS: GOLDDETL 0x00526140 */
 void d2_SetProgressPercent(int a, int pct)
 {
 	int t;

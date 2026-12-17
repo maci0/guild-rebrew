@@ -99,7 +99,7 @@ success:
 }
 #else
 /* ADDRESS: GOLDTL 0x00441720 */
-/* ADDRESS: GOLDDE 0x0043a0a0 */
+/* ADDRESS: GOLDDETL 0x0043a0a0 */
 unsigned char d3_GetFloorHeight(
 	int* floor,
 	float* worldPos,

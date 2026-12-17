@@ -9,7 +9,7 @@ extern char str_DeleteCharacterAnimations_Invalid[];
 extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040c950 */
+/* ADDRESS: GOLDDETL 0x0040c950 */
 int KillCharacterAnimations(char** target)
 {
 	char* p;

@@ -15,7 +15,7 @@ __declspec(dllimport) unsigned int __stdcall timeSetEvent(
 );
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 
-/* ADDRESS: GOLDDE 0x00427bb0 */
+/* ADDRESS: GOLDDETL 0x00427bb0 */
 int tb_StartTimer(unsigned int delay, int oneshot)
 {
 	timeGetDevCaps(tb_TimeCaps, 8);

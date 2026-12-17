@@ -14,7 +14,7 @@ typedef struct {
 } D2_SURFACE_OBJ;
 
 /* ADDRESS: GOLDTL 0x004760c0 */
-/* ADDRESS: GOLDDE 0x00468470 */
+/* ADDRESS: GOLDDETL 0x00468470 */
 int d2_GetSurfaceDesc(D2_SURFACE_OBJ* surface, void* desc)
 {
 	D2_TEX_COM* com;

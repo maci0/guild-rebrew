@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
-/* ADDRESS: GOLDDE 0x004f4650 */
+/* ADDRESS: GOLDDETL 0x004f4650 */
 int gm_CountChildren(char* e, int* out_count)
 {
 	int flag;

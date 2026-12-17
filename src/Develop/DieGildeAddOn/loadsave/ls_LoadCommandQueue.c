@@ -22,7 +22,7 @@ extern unsigned int cm_CommandSyncEnd;
  * absolute addresses. */
 /* ADDRESS: GOLD 0x00520340 */
 /* ADDRESS: GOLDTL 0x005252d0 */
-/* ADDRESS: GOLDDE 0x0050e5a0 */
+/* ADDRESS: GOLDDETL 0x0050e5a0 */
 int ls_LoadCommandQueue(void* queueStream)
 {
 	char* record_cursor;

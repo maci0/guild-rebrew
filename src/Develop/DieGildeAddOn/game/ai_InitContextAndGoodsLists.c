@@ -21,7 +21,7 @@ void sim_SetSyncParams(void* target, int type_id, int field_6, int field_10);
 int am_InitMethods(void);
 
 /* ADDRESS: GOLDTL 0x0047ce90 */
-/* ADDRESS: GOLDDE 0x0046be50 */
+/* ADDRESS: GOLDDETL 0x0046be50 */
 int ai_InitContextAndGoodsLists(void)
 {
 	ai_NextTurnEntityIndex = 0;

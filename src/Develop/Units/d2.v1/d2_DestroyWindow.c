@@ -20,7 +20,7 @@ void m_FreeTracked(int p);
 void d2_ReleaseSurface(int surf);
 
 /* ADDRESS: GOLDTL 0x0046f390 */
-/* ADDRESS: GOLDDE 0x00462920 */
+/* ADDRESS: GOLDDETL 0x00462920 */
 int d2_DestroyWindow(int win)
 {
 	D2_WINDOW_REC* w;

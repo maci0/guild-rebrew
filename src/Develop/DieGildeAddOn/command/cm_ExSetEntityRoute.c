@@ -7,7 +7,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004cdda0 */
-/* ADDRESS: GOLDDE 0x004bb580 */
+/* ADDRESS: GOLDDETL 0x004bb580 */
 int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* unused)
 {
 	char route_buffer[0x240];

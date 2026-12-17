@@ -7,7 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 void gm_AddTime(char*, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00547450 */
+/* ADDRESS: GOLDDETL 0x00547450 */
 void he_RunAction0x17(char* e)
 {
 	switch (((HE_ACTION_RECORD*) e)->action_state) {

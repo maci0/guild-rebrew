@@ -23,7 +23,7 @@ extern float msx_MasterFadeTarget;
 #define EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET 0x1d62
 
 /* ADDRESS: GOLDTL 0x005448e0 */
-/* ADDRESS: GOLDDE 0x0052b170 */
+/* ADDRESS: GOLDDETL 0x0052b170 */
 void main_PlayOutroMovie(void)
 {
 	char movie_path_buffer[0x104];

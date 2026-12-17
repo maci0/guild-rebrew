@@ -23,7 +23,7 @@ void d2_Show(int resource_id, int arg);
 
 /* ADDRESS: GOLD 0x004690a0 */
 /* ADDRESS: GOLDTL 0x00466190 */
-/* ADDRESS: GOLDDE 0x00459d10 */
+/* ADDRESS: GOLDDETL 0x00459d10 */
 void* d2_GetResourceData(int resource_id)
 {
 	int original_resource_id;

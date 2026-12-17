@@ -74,7 +74,7 @@ typedef struct {
 /* Runs the three-step trade window: open it, wait until a scene slot reports
  * the matching partner, then queue the packet for the selected house. */
 /* ADDRESS: GOLDTL 0x00568ed0 */
-/* ADDRESS: GOLDDE 0x0054ef10 */
+/* ADDRESS: GOLDDETL 0x0054ef10 */
 /* ADDRESS: GOLD 0x00560bf0 */
 void he_RunEntfuehren(char* action)
 {

@@ -23,7 +23,7 @@ extern char d2_WindowElementIdView[];
 void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x0046f280 */
-/* ADDRESS: GOLDDE 0x00462810 */
+/* ADDRESS: GOLDDETL 0x00462810 */
 int d2_CloseWindow(int index)
 {
 	char* p;

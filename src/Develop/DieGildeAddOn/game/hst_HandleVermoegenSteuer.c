@@ -9,7 +9,7 @@ int gm_IsSlotActivePerson(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0049e700 */
+/* ADDRESS: GOLDDETL 0x0049e700 */
 int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 {
 	void* city;

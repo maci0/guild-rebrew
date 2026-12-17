@@ -3,7 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004a82b0 */
-/* ADDRESS: GOLDDE 0x00496600 */
+/* ADDRESS: GOLDDETL 0x00496600 */
 short gm_ResolveCardGameWinner(void)
 {
 	int a[3];

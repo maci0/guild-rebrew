@@ -1,6 +1,6 @@
 #include <math.h>
 
-/* ADDRESS: GOLDDE 0x004474e0 */
+/* ADDRESS: GOLDDETL 0x004474e0 */
 void d3_BuildEulerRotationMatrix(float* a, float* m)
 {
 	float sx;

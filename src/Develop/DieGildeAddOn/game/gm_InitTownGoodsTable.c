@@ -7,7 +7,7 @@
 extern char* lpObjektePROT;
 extern float eval_ObjektPreis2Credits(int a, int b);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TOWN_GOODS_DEST_BASE 0x802c60
 #define TOWN_GOODS_TEMPLATE_BASE 0x640b88
 #elif defined(REBREW_GOLD)
@@ -20,7 +20,7 @@ extern float eval_ObjektPreis2Credits(int a, int b);
 
 /* ADDRESS: GOLD 0x004feb60 */
 /* ADDRESS: GOLDTL 0x005016f0 */
-/* ADDRESS: GOLDDE 0x004ecd30 */
+/* ADDRESS: GOLDDETL 0x004ecd30 */
 void gm_InitTownGoodsTable(int which)
 {
 	char* def;

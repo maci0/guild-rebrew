@@ -19,7 +19,7 @@ void d2_ShowLagerOptions(int, int);
 void d2_RunEquipmentDialog(int);
 void d2_OpenTransportPanel(int);
 
-/* ADDRESS: GOLDDE 0x005948a0 */
+/* ADDRESS: GOLDDETL 0x005948a0 */
 void d2_RunRazziaWacheMenu(int building)
 {
 	int a;

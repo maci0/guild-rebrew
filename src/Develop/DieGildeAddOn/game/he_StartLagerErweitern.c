@@ -5,7 +5,7 @@ typedef struct {
 
 void gm_AddTime(char*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00546170 */
+/* ADDRESS: GOLDDETL 0x00546170 */
 void he_StartLagerErweitern(char* e)
 {
 	*(Rec14*) (e + 0x52) = *(Rec14*) (e + 0x44);

@@ -9,7 +9,7 @@ typedef struct {
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-/* ADDRESS: GOLDDE 0x005ae690 */
+/* ADDRESS: GOLDDETL 0x005ae690 */
 void d2_UpdateMatchAttitudeBars(unsigned short* self, unsigned int n, Match* arr)
 {
 	unsigned int i;

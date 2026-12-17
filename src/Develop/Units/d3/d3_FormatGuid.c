@@ -10,7 +10,7 @@ typedef struct {
 	unsigned char d4[8];
 } Guid;
 
-/* ADDRESS: GOLDDE 0x00418f20 */
+/* ADDRESS: GOLDDETL 0x00418f20 */
 char* d3_FormatGuid(Guid* guid, char* out)
 {
 	char* r;

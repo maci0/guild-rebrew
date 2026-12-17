@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00564b30 */
+/* ADDRESS: GOLDDETL 0x00564b30 */
 int d2_CheckTutCh2RathausGate(int* msg)
 {
 	if (msg[0] == 0x19 && msg[1] != 0) {

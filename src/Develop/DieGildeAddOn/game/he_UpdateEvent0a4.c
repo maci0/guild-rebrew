@@ -6,7 +6,7 @@ void he_GrantSmallSkillOrFavor0a4(char*);
 void he_GrantScaledGold0a4(char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x005639d0 */
+/* ADDRESS: GOLDDETL 0x005639d0 */
 void he_UpdateEvent0a4(char* o)
 {
 	char* x;

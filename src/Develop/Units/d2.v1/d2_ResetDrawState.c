@@ -4,7 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0047cdf0 */
-/* ADDRESS: GOLDDE 0x0046bdc0 */
+/* ADDRESS: GOLDDETL 0x0046bdc0 */
 void d2_ResetDrawState(void)
 {
 	d2_DrawDepthIndex = 0;

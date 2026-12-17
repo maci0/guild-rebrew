@@ -58,7 +58,7 @@ extern char str_Schneeflocke[];
 int d3_LoadOrReuseTexture(char* name, LoadFlags style, int flags, int control);
 void d3_LoadTextureSurfaceTl(int texture);
 
-/* ADDRESS: GOLDDE 0x00414460 */
+/* ADDRESS: GOLDDETL 0x00414460 */
 Snow* d3_CreateSnowEffect(int count)
 {
 	Snow* s;

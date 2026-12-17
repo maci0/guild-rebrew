@@ -7,7 +7,7 @@ int amt_HandleOfficeSupport(char*, int*);
 
 /* ADDRESS: GOLD 0x004f7a60 */
 /* ADDRESS: GOLDTL 0x004f9e50 */
-/* ADDRESS: GOLDDE 0x004e5c30 */
+/* ADDRESS: GOLDDETL 0x004e5c30 */
 int gm_HandleOfficeSupportPrivilege(char* e, int* s)
 {
 	int r;

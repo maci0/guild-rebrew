@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005c7270 */
-/* ADDRESS: GOLDDE 0x005a9110 */
+/* ADDRESS: GOLDDETL 0x005a9110 */
 int gm_CheckBuildingCategoryForItem(ENTITY_SLOT* o, int type)
 {
 	unsigned char* p;

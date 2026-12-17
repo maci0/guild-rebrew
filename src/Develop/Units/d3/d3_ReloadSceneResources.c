@@ -4,7 +4,7 @@
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 #include "Develop/Units/d3/client_lighting.h"
 
-/* ADDRESS: GOLDDE 0x004339c0 */
+/* ADDRESS: GOLDDETL 0x004339c0 */
 void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 {
 	SCENE_PROGRESS_CONTEXT s;

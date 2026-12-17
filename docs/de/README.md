@@ -1,10 +1,10 @@
-# German v2.06 target (GildeGold_TL.exe, module GOLDDE)
+# German v2.06 target (GildeGold_TL.exe, module GOLDDETL)
 
 Reference: GOG DE `GildeGold_TL.exe` (D3D8 client, SHA-256 `cd40c06e...`), byte-identical in all sections to the
 Steam DE `Europa1400Gold.exe` after SteamStub removal (`.text` SHA-256 `52877ae2...`). Place it at
 `original/de/GildeGold_TL.exe`.
 
-The German build shares `src/` with the English TL. German twins get a stacked `/* ADDRESS: GOLDDE 0x... */`
+The German build shares `src/` with the English TL. German twins get a stacked `/* ADDRESS: GOLDDETL 0x... */`
 anchor above the shared definition; German-only differences belong in the same source (`#if`) or in their own
 translation units, never in copies.
 
@@ -63,7 +63,7 @@ the previous state stays available as a ref (below: OLD, with BASE its merge bas
    The first write re-initializes it from the TOML of the new branch.
 3. Copy the files OLD added (`git diff --name-status BASE OLD`, status A) and apply OLD's hunks of
    `CMakeLists.txt`, `cmake/server.cmake`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
-4. German rows: list OLD's GOLDDE/SERVERDE rows with the file of the current English row that has
+4. German rows: list OLD's GOLDDETL/SERVERDE rows with the file of the current English row that has
    the same object symbol, then `scripts/de_replay_rows.py rows.json --apply` (anchors + rows through
    the locked writers; LIBRARY rows without anchors) and `scripts/de_dedupe_anchors.py --apply`.
 5. Content edits: `scripts/de_port_edits.py BASE OLD files.txt --apply` ports every changed function

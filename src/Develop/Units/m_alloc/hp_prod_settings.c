@@ -12,7 +12,7 @@ void hp_UpdateProdSetting(char*, char*);
  * from edx after the call. With only a prototype it reloads from the frame. */
 
 /* ADDRESS: GOLDTL 0x005b1b10 */
-/* ADDRESS: GOLDDE 0x00596510 */
+/* ADDRESS: GOLDDETL 0x00596510 */
 char* hp_FindProdSetting(int id)
 {
 	char* p;
@@ -30,7 +30,7 @@ char* hp_FindProdSetting(int id)
 /* Both zero-fills are the original's hand-written block-fill prelude; no
  * msvc6 C memset spelling emits it (archived docs/codegen-walls.md section 6b). */
 /* ADDRESS: GOLDTL 0x005b1b30 */
-/* ADDRESS: GOLDDE 0x00596530 */
+/* ADDRESS: GOLDDETL 0x00596530 */
 char* hp_AddProdSetting(char* a)
 {
 	char* p;
@@ -116,5 +116,5 @@ char* hp_AddProdSetting(char* a)
 }
 /* ADDRESS: GOLDTL 0x00774a78 */
 /* ADDRESS: GOLD 0x006f26c0 */
-/* ADDRESS: GOLDDE 0x0071db98 */
+/* ADDRESS: GOLDDETL 0x0071db98 */
 HP_PROD_ENTRY* hp_ProdEntryList;

@@ -17,7 +17,7 @@ typedef struct Ent {
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0048f450 */
-/* ADDRESS: GOLDDE 0x0047e320 */
+/* ADDRESS: GOLDDETL 0x0047e320 */
 Ent* ai_PickIdleGraveyardWorker(int owner)
 {
 	unsigned short list[8];

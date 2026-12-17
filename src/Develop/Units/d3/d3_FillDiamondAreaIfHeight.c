@@ -8,7 +8,7 @@ typedef struct DiamondCell {
 } DiamondCell;
 
 /* ADDRESS: GOLDTL 0x00455f80 */
-/* ADDRESS: GOLDDE 0x0044b740 */
+/* ADDRESS: GOLDDETL 0x0044b740 */
 void d3_FillDiamondAreaIfHeight(
 	int value,
 	int unused,

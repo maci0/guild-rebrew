@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/client_input.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00410770 */
+/* ADDRESS: GOLDDETL 0x00410770 */
 void io_ShutdownInput(void)
 {
 	io_InputHwnd = 0;

@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x00445d20 */
-/* ADDRESS: GOLDDE 0x0043dab0 */
+/* ADDRESS: GOLDDETL 0x0043dab0 */
 char d3_InterpolateObjectSlotCallback(int obj, float* slotPos)
 {
 	float x;

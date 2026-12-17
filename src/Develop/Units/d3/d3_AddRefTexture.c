@@ -27,7 +27,7 @@ typedef struct D3_TEXTURE_REFERENCE_RECORD {
 
 extern char* d3_TextureBank;
 
-/* ADDRESS: GOLDDE 0x004512c0 */
+/* ADDRESS: GOLDDETL 0x004512c0 */
 void d3_AddRefTexture(D3_TEXTURE_REFERENCE_RECORD* texture, char include_animation_frames)
 {
 	unsigned int texture_index;

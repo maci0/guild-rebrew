@@ -15,7 +15,7 @@ char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00554320 */
+/* ADDRESS: GOLDDETL 0x00554320 */
 void he_AllocKillPlayer(char* e)
 {
 	char* o;

@@ -28,7 +28,7 @@ char* d2_OpenTargetPicker(Req*, char*, int, int);
 char* gm_LookupEntityRecordById(int);
 void cm_SendCopyEntityData(char*);
 
-/* ADDRESS: GOLDDE 0x005c0c50 */
+/* ADDRESS: GOLDDETL 0x005c0c50 */
 int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 {
 	int out;

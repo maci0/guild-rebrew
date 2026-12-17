@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x00413d00 */
 /* ADDRESS: GOLDTL 0x004154e0 */
-/* ADDRESS: GOLDDE 0x004138e0 */
+/* ADDRESS: GOLDDETL 0x004138e0 */
 void d3_DestroyRain(char* rain)
 {
 	if (rain == 0) {

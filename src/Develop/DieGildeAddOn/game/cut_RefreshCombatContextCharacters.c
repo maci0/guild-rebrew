@@ -10,7 +10,7 @@ typedef struct {
 } Ent21c;
 /* SIZE 0x21c */
 
-/* ADDRESS: GOLDDE 0x004bed70 */
+/* ADDRESS: GOLDDETL 0x004bed70 */
 void cut_RefreshCombatContextCharacters(void)
 {
 	int self;

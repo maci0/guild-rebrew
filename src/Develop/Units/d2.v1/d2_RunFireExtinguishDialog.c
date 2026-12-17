@@ -23,7 +23,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendSetHE(int, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define FIRE_SUCCESS_SLOT 0x145025c
 #else
 #define FIRE_SUCCESS_SLOT 0x14ab2fc
@@ -35,7 +35,7 @@ void d2_DestroyForm(int);
 #define FIRE_CONFIRM_ACTION 2
 #endif
 /* ADDRESS: GOLDTL 0x005c3cc0 */
-/* ADDRESS: GOLDDE 0x005a6100 */
+/* ADDRESS: GOLDDETL 0x005a6100 */
 void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
 	int id;

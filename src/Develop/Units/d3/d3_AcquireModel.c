@@ -6,7 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x0044c310 */
-/* ADDRESS: GOLDDE 0x004427b0 */
+/* ADDRESS: GOLDDETL 0x004427b0 */
 char* d3_AcquireModel(int baseName, int altName)
 {
 	int i;

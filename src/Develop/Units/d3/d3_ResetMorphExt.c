@@ -12,7 +12,7 @@ typedef struct D3_MORPH_SLOT_STATE {
 /* SIZE 0x7c */
 
 /* ADDRESS: GOLDTL 0x00439e10 */
-/* ADDRESS: GOLDDE 0x00432d20 */
+/* ADDRESS: GOLDDETL 0x00432d20 */
 void d3_ResetMorphExt(char* a, int v)
 {
 	int i;

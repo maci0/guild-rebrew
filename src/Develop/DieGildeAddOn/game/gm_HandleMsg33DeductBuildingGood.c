@@ -26,7 +26,7 @@ void he_MessageBoxQuickjump(
 );
 
 /* ADDRESS: GOLDTL 0x004bae40 */
-/* ADDRESS: GOLDDE 0x004a8ee0 */
+/* ADDRESS: GOLDDETL 0x004a8ee0 */
 int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 {
 	int n;

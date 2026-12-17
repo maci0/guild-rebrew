@@ -15,7 +15,7 @@ typedef struct {
 	int count;
 } Script;
 
-/* ADDRESS: GOLDDE 0x00420d80 */
+/* ADDRESS: GOLDDETL 0x00420d80 */
 Def* evt_FindDefinition(Script* s, const char* name)
 {
 	Script* o;

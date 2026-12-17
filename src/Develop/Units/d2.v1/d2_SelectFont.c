@@ -22,7 +22,7 @@ extern int d2_DefaultFontSpacing;
 char* d2_GetResourceData(int idx);
 
 /* ADDRESS: GOLDTL 0x00472880 */
-/* ADDRESS: GOLDDE 0x00465a40 */
+/* ADDRESS: GOLDDETL 0x00465a40 */
 char* d2_SelectFont(int idx)
 {
 	if (((VfsEntry*) d2_FileObjTable)[idx].kind != 7) {

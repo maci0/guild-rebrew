@@ -32,7 +32,7 @@ void d3snd_QueueSound(int, int, char*, int, int);
 #define DEATH_PACT_ACCEPT 2
 #endif
 
-/* ADDRESS: GOLDDE 0x0055f2c0 */
+/* ADDRESS: GOLDDETL 0x0055f2c0 */
 void he_HandleDeathPactPrompt(char* u)
 {
 	ENTITY_SLOT* h;

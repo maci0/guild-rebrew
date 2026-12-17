@@ -41,7 +41,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3fe0 */
-/* ADDRESS: GOLDDE 0x004a22d0 */
+/* ADDRESS: GOLDDETL 0x004a22d0 */
 int d2_ChooseMission(int missionKey)
 {
 	int result;

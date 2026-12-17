@@ -7,7 +7,7 @@ extern char str_katze_KATZE[];
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_CreateAction(char*, int, int);
 
-/* ADDRESS: GOLDDE 0x004aa130 */
+/* ADDRESS: GOLDDETL 0x004aa130 */
 void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];

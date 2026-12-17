@@ -79,7 +79,7 @@ char* strcpy(char*, const char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 void d3_ClearAuxSlotState(char*);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define VISIT_MSG 0x71d7ec
 #define VISIT_FLAGS 0xfe8595
 #define VISIT_STRIDE 0x3dc
@@ -93,7 +93,7 @@ void d3_ClearAuxSlotState(char*);
 #define VISIT_STRIDE 0x3dc
 #endif
 /* ADDRESS: GOLDTL 0x005a76b0 */
-/* ADDRESS: GOLDDE 0x0058c3b0 */
+/* ADDRESS: GOLDDETL 0x0058c3b0 */
 int gm_RunGebaeudeVisit(char* o, int p2)
 {
 	int r;

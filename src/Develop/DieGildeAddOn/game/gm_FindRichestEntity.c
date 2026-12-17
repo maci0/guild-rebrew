@@ -1,4 +1,4 @@
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define RICHEST_CACHE 0x71d07c
 #define RICHEST_CACHE_YEAR 0x6409bc
 #define RICHEST_CACHE_VALUE 0x6409c0
@@ -25,7 +25,7 @@ extern pos14_7f4c00 gm_GameTime;
 int gm_CalcPersonWealth(int idx);
 
 /* ADDRESS: GOLDTL 0x004fd400 */
-/* ADDRESS: GOLDDE 0x004e8f30 */
+/* ADDRESS: GOLDDETL 0x004e8f30 */
 int gm_FindRichestEntity(short* out, int* value)
 {
 	int* rec;

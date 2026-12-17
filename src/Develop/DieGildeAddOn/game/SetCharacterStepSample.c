@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-/* ADDRESS: GOLDDE 0x0040cd90 */
+/* ADDRESS: GOLDDETL 0x0040cd90 */
 int SetCharacterStepSample(char** sample_name)
 {
 	strcpy(ch_StepSampleName, *sample_name);

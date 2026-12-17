@@ -39,7 +39,7 @@ void d3_ChangeObjectTransparency(char*, int, Col);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0040a930 */
+/* ADDRESS: GOLDDETL 0x0040a930 */
 void ch_UpdateFade(Fade* f)
 {
 	char* e;

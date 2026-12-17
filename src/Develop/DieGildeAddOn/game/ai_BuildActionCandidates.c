@@ -27,7 +27,7 @@ int gm_RandomMod(int n);
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
 /* ADDRESS: GOLDTL 0x004a3530 */
-/* ADDRESS: GOLDDE 0x00491f60 */
+/* ADDRESS: GOLDDETL 0x00491f60 */
 void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 {
 	ENTITY_SLOT* subjectEnt;

@@ -4,7 +4,7 @@
 
 unsigned int vfs_fwrite(void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x0049bf80 */
+/* ADDRESS: GOLDDETL 0x0049bf80 */
 int ls_SaveHighOfficeTargets(void* stream)
 {
 	if (!(vfs_fwrite(&gm_CurrentHistoricalOfficeId, 4, 1, stream) > 0)) {

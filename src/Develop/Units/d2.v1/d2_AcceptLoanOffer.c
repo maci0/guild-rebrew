@@ -17,7 +17,7 @@ void cm_RequestMoveCredits(int, int, char, int);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00589070 */
+/* ADDRESS: GOLDDETL 0x00589070 */
 void d2_AcceptLoanOffer(char* building, char* offer)
 {
 	char txt[0x200];

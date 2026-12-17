@@ -51,7 +51,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b5f30 */
+/* ADDRESS: GOLDDETL 0x005b5f30 */
 void d2_RunPlayerRankingDialog(void)
 {
 	int count;

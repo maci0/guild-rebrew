@@ -12,7 +12,7 @@ void cut_SpawnBombThrow(char* pos, int a, int b);
 
 /* ADDRESS: GOLD 0x004d3a30 */
 /* ADDRESS: GOLDTL 0x004d4e30 */
-/* ADDRESS: GOLDDE 0x004c1d80 */
+/* ADDRESS: GOLDDETL 0x004c1d80 */
 void cut_FinishPotThrow(char* e)
 {
 	char* o;

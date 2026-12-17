@@ -49,7 +49,7 @@ void d2_FreeOverlaySprite(unsigned char*);
 #define FADE_BLACK_NAME "BLACK"
 #endif
 
-/* ADDRESS: GOLDDE 0x00526230 */
+/* ADDRESS: GOLDDETL 0x00526230 */
 void main_FadeOutToBlack(void)
 {
 	int flags;

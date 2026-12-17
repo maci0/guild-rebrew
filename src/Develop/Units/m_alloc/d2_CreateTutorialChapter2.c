@@ -53,7 +53,7 @@ void d2_UpdateTutCh2Node74Step(void);
 
 /* ADDRESS: GOLD 0x00579100 */
 /* ADDRESS: GOLDTL 0x005816f0 */
-/* ADDRESS: GOLDDE 0x00567460 */
+/* ADDRESS: GOLDDETL 0x00567460 */
 int* d2_CreateTutorialChapter2(void)
 {
 	int* first;
@@ -344,7 +344,7 @@ int* d2_CreateTutorialChapter2(void)
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_AllowTutCh2RathausMsg19;
-#if defined(REBREW_GOLD) || defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	p[0xd] = (int) d2_FocusTutorialBuilding0x0a;
 #else
 	p[0xd] = (int) d2_InitTutCh2GildeStep;

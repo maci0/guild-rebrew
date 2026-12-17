@@ -187,7 +187,7 @@ extern int d3_CurrentFloor, d3_RenderedRootObjectCount, d3_LastRenderedVertexCou
 extern int d3_LastRenderedFaceCount, d3_LastSceneStat, d3_LastFrameFaceCount, d3_LastSceneAuxStat;
 extern int d3_PlanarReflectionTarget, d3_LastFramePolyCount;
 extern char* d3_ActiveCamera;
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x433ae0, paired with GOLDTL operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x433ae0, paired with GOLDTL operands (D18) */
 #define ADDR_6B805C 0x66137c
 #define ADDR_1042A00 0xfe7900
 #define ADDR_1052BB0 0xff7ab0
@@ -197,7 +197,7 @@ extern char* d3_ActiveCamera;
 #define ADDR_1052BB0 0x1052bb0
 #endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
-/* ADDRESS: GOLDDE 0x00433ae0 */
+/* ADDRESS: GOLDDETL 0x00433ae0 */
 void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 {
 	int v3;

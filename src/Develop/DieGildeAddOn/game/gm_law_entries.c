@@ -8,7 +8,7 @@
 #pragma intrinsic(memcpy, memset)
 
 /* ADDRESS: GOLDTL 0x004f4830 */
-/* ADDRESS: GOLDDE 0x004e08f0 */
+/* ADDRESS: GOLDDETL 0x004e08f0 */
 int gm_GetLawEntry(int idx, void* dst)
 {
 	if (idx >= 0x1d) {
@@ -27,7 +27,7 @@ void he_NotifyLawChange(char* o, char* buf);
 
 /* ADDRESS: GOLD 0x004f27d0 */
 /* ADDRESS: GOLDTL 0x004f48e0 */
-/* ADDRESS: GOLDDE 0x004e09a0 */
+/* ADDRESS: GOLDDETL 0x004e09a0 */
 int gm_ApplyLawChange(char* msg)
 {
 	CM_SET_LAW_BODY* body;
@@ -54,7 +54,7 @@ extern char g_9a3825[];
 
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
-/* ADDRESS: GOLDDE 0x004e1bb0 */
+/* ADDRESS: GOLDDETL 0x004e1bb0 */
 int gm_SumStraftatSeverity(int entityId)
 {
 	GM_LAW_ENTRY buf;
@@ -72,7 +72,7 @@ int gm_SumStraftatSeverity(int entityId)
 }
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define EVIDENCE_KIND_FIELD 0x94b8dc
 #define EVIDENCE_ENTITY_FIELD 0x94b8d6
 #else
@@ -82,7 +82,7 @@ int gm_SumStraftatSeverity(int entityId)
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDTL 0x004f7120 */
-/* ADDRESS: GOLDDE 0x004e2f00 */
+/* ADDRESS: GOLDDETL 0x004e2f00 */
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)
 {
 	int _sr_ret;

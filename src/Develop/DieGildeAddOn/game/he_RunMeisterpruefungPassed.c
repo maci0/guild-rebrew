@@ -33,7 +33,7 @@ void d2_CloseActionPopup(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00565350 */
-/* ADDRESS: GOLDDE 0x0054b4a0 */
+/* ADDRESS: GOLDDETL 0x0054b4a0 */
 void he_RunMeisterpruefungPassed(int action)
 {
 	ENTITY_SLOT* ent;

@@ -29,7 +29,7 @@ int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x571c90: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x571c90: addresses read from its body (D18) */
 #define CARD_SCROLL_POSITION_BASE 0xfbb5f8
 #define CARD_WINDOW_HEIGHT_BASE 0xfbb3b0
 #elif defined(REBREW_GOLD)
@@ -52,7 +52,7 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 #endif
 
 /* ADDRESS: GOLDTL 0x0058bfd0 */
-/* ADDRESS: GOLDDE 0x00571c90 */
+/* ADDRESS: GOLDDETL 0x00571c90 */
 void d2_RenderCandidateStatCards(int* ctx)
 {
 	int i;

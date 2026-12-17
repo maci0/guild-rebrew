@@ -5,7 +5,7 @@ char* d3_AppendVfsAssetPath(char*, char*);
 int vfs_ReadDwordTL(void*, void*);
 
 /* ADDRESS: GOLDTL 0x0044b340 */
-/* ADDRESS: GOLDDE 0x004417e0 */
+/* ADDRESS: GOLDDETL 0x004417e0 */
 void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 {
 	void* f;

@@ -50,7 +50,7 @@ float gm_CalcActionCompletionTime(int, int*);
 void cm_SendCopyEntityData(Msg*);
 void gm_ModifyHealth(int, int);
 
-/* ADDRESS: GOLDDE 0x00528880 */
+/* ADDRESS: GOLDDETL 0x00528880 */
 void gm_UpdateEntityAgingAndTraining(int index)
 {
 	float grade;

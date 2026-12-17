@@ -14,7 +14,7 @@ char* gm_NextEntityQueryMatch(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004bac00 */
-/* ADDRESS: GOLDDE 0x004a8ca0 */
+/* ADDRESS: GOLDDETL 0x004a8ca0 */
 int gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, float factor)
 {
 	char* arr[12];

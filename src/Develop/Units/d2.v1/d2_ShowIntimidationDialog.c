@@ -48,7 +48,7 @@ void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005b7a30 */
+/* ADDRESS: GOLDDETL 0x005b7a30 */
 int d2_ShowIntimidationDialog(unsigned short* target)
 {
 	int dlg;

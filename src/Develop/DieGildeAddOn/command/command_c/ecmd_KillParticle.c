@@ -28,7 +28,7 @@ int d3_FreeMeshObject(int);
 int evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDTL 0x0040fcd0 */
-/* ADDRESS: GOLDDE 0x0040ead0 */
+/* ADDRESS: GOLDDETL 0x0040ead0 */
 int ecmd_KillParticle(int cmd)
 {
 	void* e;

@@ -12,13 +12,13 @@ extern int io_MessageBoxClickPending;
 #define io_MouseY CursorY2
 #define io_MessageBoxClickPending (*(int*) 0x6310bc)
 #define IO_CLICK_ADDRESS(tl, gold, de) gold
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define IO_CLICK_ADDRESS(tl, gold, de) de
 #else
 #define IO_CLICK_ADDRESS(tl, gold, de) tl
 #endif
 /* ADDRESS: GOLDTL 0x00411b80 */
-/* ADDRESS: GOLDDE 0x004107e0 */
+/* ADDRESS: GOLDDETL 0x004107e0 */
 /* ADDRESS: GOLD 0x00410ac0 */
 void io_UpdateMouseClickState(void)
 {

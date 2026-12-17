@@ -29,7 +29,7 @@ void d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 #endif
 
 /* ADDRESS: GOLDTL 0x00473a10 */
-/* ADDRESS: GOLDDE 0x00466710 */
+/* ADDRESS: GOLDDETL 0x00466710 */
 int d2_DrawMouseCursor(int x, int y)
 {
 	int px;

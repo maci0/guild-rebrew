@@ -5,7 +5,7 @@
 #define VA_100AF80 0x100af80
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define ACTIVE_METHOD_STACK 0xfb2ac0
 #else
 #define ACTIVE_METHOD_STACK VA_100AF80
@@ -13,7 +13,7 @@
 
 /* ADDRESS: GOLD 0x00495760 */
 /* ADDRESS: GOLDTL 0x00495120 */
-/* ADDRESS: GOLDDE 0x00483be0 */
+/* ADDRESS: GOLDDETL 0x00483be0 */
 void ai_PushActiveMethod(int methodType)
 {
 	int i;

@@ -4,7 +4,7 @@ extern char d2_ShapeUCoordsTag[];
 
 void* m_alloc(int, char*);
 
-/* ADDRESS: GOLDDE 0x00469bc0 */
+/* ADDRESS: GOLDDETL 0x00469bc0 */
 void* d2_AllocShapeBuffer(int wordCount, int entryCount, int unused)
 {
 	void* p;

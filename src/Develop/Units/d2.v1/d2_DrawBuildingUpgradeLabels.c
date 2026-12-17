@@ -20,7 +20,7 @@ extern int d2_LastTextHeight;
 void d2_AddSlotDirtyRect(int x, int y, int w, int h);
 #endif
 
-/* ADDRESS: GOLDDE 0x0051b280 */
+/* ADDRESS: GOLDDETL 0x0051b280 */
 /* ADDRESS: GOLD 0x0052d210 */
 void d2_DrawBuildingUpgradeLabels(void)
 {

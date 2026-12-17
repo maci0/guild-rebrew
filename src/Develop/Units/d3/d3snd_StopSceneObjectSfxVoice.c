@@ -5,7 +5,7 @@ int strncmp(int, int, int);
 void d3snd_StopSourceVoiceSafe(int);
 
 /* ADDRESS: GOLDTL 0x00515f30 */
-/* ADDRESS: GOLDDE 0x005009a0 */
+/* ADDRESS: GOLDDETL 0x005009a0 */
 void d3snd_StopSceneObjectSfxVoice(int record)
 {
 	if (strncmp(record, (int) &str_sfx, 4) != 0) {

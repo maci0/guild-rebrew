@@ -19,7 +19,7 @@ typedef struct {
 
 void cm_SendCopyEntityData(Msg*);
 
-/* ADDRESS: GOLDDE 0x005c0de0 */
+/* ADDRESS: GOLDDETL 0x005c0de0 */
 int gm_ObjAdjustSkills(char* subject)
 {
 	Msg msg;

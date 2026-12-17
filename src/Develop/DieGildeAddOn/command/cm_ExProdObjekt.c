@@ -11,7 +11,7 @@ int gm_eval_SlotVoll(char*, int, int);
 
 /* ADDRESS: GOLD 0x004c78c0 */
 /* ADDRESS: GOLDTL 0x004c8460 */
-/* ADDRESS: GOLDDE 0x004b5c40 */
+/* ADDRESS: GOLDDETL 0x004b5c40 */
 int cm_ExProdObjekt(int msg, char* result)
 {
 	CM_PRODUCTION_ORDER_CMD* packet;

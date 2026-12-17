@@ -21,9 +21,9 @@ import de_dedupe_anchors as dedupe  # noqa: E402 - needs the sys.path insert abo
 
 
 def test_evaluate_defined_forms_and_operators() -> None:
-    assert dedupe.evaluate("defined(REBREW_GOLDDE)", {"REBREW_GOLDDE"}) is True
-    assert dedupe.evaluate("defined REBREW_GOLDDE", {"REBREW_GOLDDE"}) is True
-    assert dedupe.evaluate("defined(REBREW_SERVER)", {"REBREW_GOLDDE"}) is False
+    assert dedupe.evaluate("defined(REBREW_GOLDDETL)", {"REBREW_GOLDDETL"}) is True
+    assert dedupe.evaluate("defined REBREW_GOLDDETL", {"REBREW_GOLDDETL"}) is True
+    assert dedupe.evaluate("defined(REBREW_SERVER)", {"REBREW_GOLDDETL"}) is False
     assert dedupe.evaluate("defined(A) && !defined(B)", {"A"}) is True
     assert dedupe.evaluate("defined(A) || defined(B)", {"B"}) is True
     assert dedupe.evaluate("!defined(A) && defined(B)", {"B"}) is True
@@ -48,8 +48,8 @@ def test_active_lines_if_elif_else_and_nesting() -> None:
     assert dedupe.active_lines(text, {"B"}) == [False, False, True, True, False, False, True, True]
     assert dedupe.active_lines(text, set()) == [False, False, False, False, True, True, True, True]
 
-    nested = "#ifdef REBREW_GOLDDE\n#ifdef FOO\nint a;\n#endif\nint b;\n#endif\n"
-    assert dedupe.active_lines(nested, {"REBREW_GOLDDE"}) == [
+    nested = "#ifdef REBREW_GOLDDETL\n#ifdef FOO\nint a;\n#endif\nint b;\n#endif\n"
+    assert dedupe.active_lines(nested, {"REBREW_GOLDDETL"}) == [
         True,
         False,
         False,
@@ -131,7 +131,7 @@ def test_active_lines_german_target_defines() -> None:
         True,
         True,
     ]
-    assert dedupe.active_lines(text, dedupe.DEFINES["GOLDDE"]) == [
+    assert dedupe.active_lines(text, dedupe.DEFINES["GOLDDETL"]) == [
         True,
         True,
         False,
@@ -147,11 +147,11 @@ def test_cli_removes_only_inactive_anchor_and_dry_run_writes_nothing(tmp_path: P
     src = tmp_path / "src"
     src.mkdir()
     original = (
-        "#if defined(REBREW_GOLDDE)\n"
-        "/* ADDRESS: GOLDDE 0x00400000 */\n"
+        "#if defined(REBREW_GOLDDETL)\n"
+        "/* ADDRESS: GOLDDETL 0x00400000 */\n"
         "int live(void) { return 1; }\n"
         "#else\n"
-        "/* ADDRESS: GOLDDE 0x00400000 */\n"
+        "/* ADDRESS: GOLDDETL 0x00400000 */\n"
         "int dead(void) { return 2; }\n"
         "#endif\n"
     )
@@ -181,8 +181,8 @@ def test_cli_removes_only_inactive_anchor_and_dry_run_writes_nothing(tmp_path: P
     )
     assert applied.returncode == 0, applied.stderr
     assert target.read_text(encoding="latin-1") == (
-        "#if defined(REBREW_GOLDDE)\n"
-        "/* ADDRESS: GOLDDE 0x00400000 */\n"
+        "#if defined(REBREW_GOLDDETL)\n"
+        "/* ADDRESS: GOLDDETL 0x00400000 */\n"
         "int live(void) { return 1; }\n"
         "#else\n"
         "int dead(void) { return 2; }\n"
@@ -206,9 +206,9 @@ def test_cli_leaves_ambiguous_duplicate_anchors_alone(tmp_path: Path) -> None:
     src = tmp_path / "src"
     src.mkdir()
     original = (
-        "/* ADDRESS: GOLDDE 0x00400100 */\n"
+        "/* ADDRESS: GOLDDETL 0x00400100 */\n"
         "int first(void) { return 1; }\n"
-        "/* ADDRESS: GOLDDE 0x00400100 */\n"
+        "/* ADDRESS: GOLDDETL 0x00400100 */\n"
         "int second(void) { return 2; }\n"
     )
     target = src / "fixture.c"

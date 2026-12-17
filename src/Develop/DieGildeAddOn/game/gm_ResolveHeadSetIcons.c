@@ -11,7 +11,7 @@ extern char str_s_HEAD_i_ICON_bmp[19];
 extern char str_s_HEAD_i_s_ICON_bmp[22];
 
 /* ADDRESS: GOLDTL 0x004fdd70 */
-/* ADDRESS: GOLDDE 0x004e97f0 */
+/* ADDRESS: GOLDDETL 0x004e97f0 */
 void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 {
 	char base[0x80];

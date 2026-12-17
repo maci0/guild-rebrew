@@ -80,7 +80,7 @@ void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 extern char g_75e360[];
 #endif
 
-/* ADDRESS: GOLDDE 0x005c1c60 */
+/* ADDRESS: GOLDDETL 0x005c1c60 */
 /* ADDRESS: GOLD 0x005d41d0 */
 int d2_ShowLoadGameMenu(void)
 {

@@ -20,7 +20,7 @@ void d3s_FreeCache(void)
 #else
 
 /* ADDRESS: GOLDTL 0x00456560 */
-/* ADDRESS: GOLDDE 0x0044bd20 */
+/* ADDRESS: GOLDDETL 0x0044bd20 */
 void d3s_FreeCache(void)
 {
 	void* p;

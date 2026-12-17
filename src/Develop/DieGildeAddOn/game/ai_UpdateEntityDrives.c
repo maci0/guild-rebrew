@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x0047daa0 */
 /* ADDRESS: GOLDTL 0x0047cf60 */
-/* ADDRESS: GOLDDE 0x0046bf20 */
+/* ADDRESS: GOLDDETL 0x0046bf20 */
 void ai_UpdateEntityDrives(char* entity_bytes)
 {
 	double weighted_score;

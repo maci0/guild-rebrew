@@ -12,7 +12,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004b04a0 */
 /* ADDRESS: GOLDTL 0x004b05e0 */
-/* ADDRESS: GOLDDE 0x0049e900 */
+/* ADDRESS: GOLDDETL 0x0049e900 */
 int hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 {
 	ENTITY_SLOT* e;

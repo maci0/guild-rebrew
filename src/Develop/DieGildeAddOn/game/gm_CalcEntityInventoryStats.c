@@ -19,7 +19,7 @@ char* gm_NextEntityQueryMatch(void);
 int gm_GetStorageSlotCapacity(char* q, int id);
 float eval_ObjektPreis2Credits(int id, int n);
 
-/* ADDRESS: GOLDDE 0x004f8bd0 */
+/* ADDRESS: GOLDDETL 0x004f8bd0 */
 int gm_CalcEntityInventoryStats(char* e, Stats* s)
 {
 	char* q;

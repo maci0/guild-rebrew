@@ -48,7 +48,7 @@ unsigned int he_PlaceSensenmannCamera(char* e);
 
 void io_FormatTextBuffer(char*, char*, ...);
 
-/* ADDRESS: GOLDDE 0x0053f1e0 */
+/* ADDRESS: GOLDDETL 0x0053f1e0 */
 void EvtSensenmann(char* e)
 {
 	int n;

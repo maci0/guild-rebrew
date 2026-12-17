@@ -3,7 +3,7 @@
 /* clang-format on */
 void cm_RequestChangeFloat(int, int, float);
 
-/* ADDRESS: GOLDDE 0x0055e1c0 */
+/* ADDRESS: GOLDDETL 0x0055e1c0 */
 void gm_IncreaseEntityStat(ENTITY_SLOT* entity, int steps)
 {
 	float f;

@@ -8,7 +8,7 @@
 void io_FormatTextBuffer(void*, int, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00597ac0 */
+/* ADDRESS: GOLDDETL 0x00597ac0 */
 void he_ShowFriedhofMessage(ENTITY_SLOT* recipient, ENTITY_SLOT* a2, ENTITY_SLOT* a3)
 {
 	io_FormatTextBuffer(

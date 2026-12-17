@@ -2,7 +2,7 @@ int sprintf(char*, const char*, ...);
 char* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, char*);
 
-/* ADDRESS: GOLDDE 0x00519570 */
+/* ADDRESS: GOLDDETL 0x00519570 */
 char* ch_AttachEntityGfxScript(char* ent, int script_id)
 {
 	char buf[0x80];

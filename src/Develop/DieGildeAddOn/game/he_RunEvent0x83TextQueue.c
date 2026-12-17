@@ -21,7 +21,7 @@ extern char* txt_TextEntries[];
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDDE 0x00556090 */
+/* ADDRESS: GOLDDETL 0x00556090 */
 void he_RunEvent0x83TextQueue(char* u)
 {
 	int t;

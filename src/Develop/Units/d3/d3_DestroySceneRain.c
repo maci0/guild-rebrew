@@ -4,7 +4,7 @@ extern int d3_ActiveRain;
 void d3_DestroyRain(int);
 
 /* ADDRESS: GOLDTL 0x004e4c60 */
-/* ADDRESS: GOLDDE 0x004d15e0 */
+/* ADDRESS: GOLDDETL 0x004d15e0 */
 void d3_DestroySceneRain(void)
 {
 	if (*&cut_SkipMode == 0) {

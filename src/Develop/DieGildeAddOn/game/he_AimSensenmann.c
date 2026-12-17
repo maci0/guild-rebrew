@@ -24,7 +24,7 @@ float d3_WrapYawDelta(struct vec4*, char*);
 #define SENSEN_MODEL_READY_OFF 0x318
 #endif
 
-/* ADDRESS: GOLDDE 0x0053ed30 */
+/* ADDRESS: GOLDDETL 0x0053ed30 */
 int he_AimSensenmann(HE_ACTION_RECORD* u)
 {
 	BUILDING_RECORD* x;

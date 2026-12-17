@@ -29,10 +29,10 @@ int gm_CalcPersonWealth(unsigned short);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x005505b0 */
-/* ADDRESS: GOLDDE 0x00536a10 */
+/* ADDRESS: GOLDDETL 0x00536a10 */
 void he_RunEvent053(int a)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define gm_CityDisplayNames ((char*) 0x810120)
 #else
 #endif
@@ -84,7 +84,7 @@ void he_RunEvent053(int a)
 		id = 0;
 	} while ((int) q < ((int) g_entity_base + 0x2));
 	he_FreeAction((void*) a);
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef gm_ActiveTownIndex
 #undef gm_CityDisplayNames
 #undef flt_0_01

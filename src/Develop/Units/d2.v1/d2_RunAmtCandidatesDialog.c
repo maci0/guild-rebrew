@@ -52,7 +52,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x005c1650 */
 /* ADDRESS: GOLDTL 0x005cd810 */
-/* ADDRESS: GOLDDE 0x005af2a0 */
+/* ADDRESS: GOLDDETL 0x005af2a0 */
 void d2_RunAmtCandidatesDialog(int office)
 {
 	char officeSlots[0x90];

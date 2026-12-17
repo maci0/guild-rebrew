@@ -28,7 +28,7 @@ void __stdcall D3DXMatrixRotationX(float* out, float angle);
 void __stdcall D3DXMatrixOrthoOffCenterLH(float* out, float l, float r, float b, float t, float zn, float zf);
 
 /* ADDRESS: GOLDTL 0x004582d0 */
-/* ADDRESS: GOLDDE 0x0044da90 */
+/* ADDRESS: GOLDDETL 0x0044da90 */
 void d3_RenderProjectedShadow(
 	char* object,
 	char* subObj,

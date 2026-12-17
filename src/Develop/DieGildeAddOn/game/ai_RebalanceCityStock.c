@@ -80,13 +80,13 @@ extern char ai_ProductionGoodsPlans[];
 #define ADDR_100D10C ((int) (ai_ProductionGoodsPlans + 0x4c))
 #if defined(REBREW_GOLD)
 #define REBALANCE_ADDR(tl, gold, de) (gold)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define REBALANCE_ADDR(tl, gold, de) (de)
 #else
 #define REBALANCE_ADDR(tl, gold, de) (tl)
 #endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
-/* ADDRESS: GOLDDE 0x0047bc80 */
+/* ADDRESS: GOLDDETL 0x0047bc80 */
 void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 {
 	Msg m;

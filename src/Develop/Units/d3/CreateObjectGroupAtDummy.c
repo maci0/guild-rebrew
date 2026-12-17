@@ -10,7 +10,7 @@ void d3_UpdateObjectHierarchyLighting(char* obj);
 #endif
 void d3_SetObjectRotation(char* h, float* v);
 
-/* ADDRESS: GOLDDE 0x0040d6b0 */
+/* ADDRESS: GOLDDETL 0x0040d6b0 */
 /* ADDRESS: GOLD 0x0040d9a0 */
 int CreateObjectGroupAtDummy(char** name, char** a)
 {

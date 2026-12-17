@@ -24,7 +24,7 @@ extern char str_Explosion[];
 #if defined(REBREW_GOLD)
 #define CANNON_FLT_662D34 0x5ee020
 #define CANNON_FLT_66414C 0x5ebb30
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define CANNON_FLT_662D34 0x615c34
 #define CANNON_FLT_66414C 0x61703c
 #else
@@ -108,7 +108,7 @@ void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
-/* ADDRESS: GOLDDE 0x004dc530 */
+/* ADDRESS: GOLDDETL 0x004dc530 */
 void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int* resultOut)
 {
 	CANNON_HIT_RESULT out;

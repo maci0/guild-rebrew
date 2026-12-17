@@ -16,7 +16,7 @@ typedef struct {
 	float w;
 } d3sm_Vec4;
 /* ADDRESS: GOLDTL 0x0045bad0 */
-/* ADDRESS: GOLDDE 0x00450b90 */
+/* ADDRESS: GOLDDETL 0x00450b90 */
 char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 {
 	float m[16];

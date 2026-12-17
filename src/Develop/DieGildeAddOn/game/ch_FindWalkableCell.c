@@ -20,7 +20,7 @@
 char d3_GridPointToWorld(char*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x00407e30 */
-/* ADDRESS: GOLDDE 0x00406fd0 */
+/* ADDRESS: GOLDDETL 0x00406fd0 */
 char ch_FindWalkableCell(
 	char* supermap,
 	float* source_position,

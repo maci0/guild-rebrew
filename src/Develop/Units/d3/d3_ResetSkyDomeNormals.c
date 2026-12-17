@@ -5,7 +5,7 @@
 
 extern float d3_FrustumCornerRays[];
 
-/* ADDRESS: GOLDDE 0x0044eed0 */
+/* ADDRESS: GOLDDETL 0x0044eed0 */
 void d3_ResetSkyDomeNormals(char* sky, char flags)
 {
 	float direction[4];

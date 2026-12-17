@@ -216,7 +216,7 @@ void DispatchLogOutput(const char* msg, int flags, int level)
 #else
 /* ADDRESS: GOLD 0x004214a0 */
 /* ADDRESS: GOLDTL 0x0041caa0 */
-/* ADDRESS: GOLDDE 0x0041a740 */
+/* ADDRESS: GOLDDETL 0x0041a740 */
 void DispatchLogOutput(const char* msg, int flags_arg, int level)
 {
 	char buf[260];
@@ -763,7 +763,7 @@ int WINAPI CrashDumpUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPoint
 /* Client build has no LogMessageInternal error arms, so every failure path
  * shares the single VirtualFree(pDbgBuf) and CloseHandle(hDbgFile) tail. */
 /* ADDRESS: GOLDTL 0x0041cbc0 */
-/* ADDRESS: GOLDDE 0x0041a860 */
+/* ADDRESS: GOLDDETL 0x0041a860 */
 int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers)
 {
 	DWORD nBytesWritten;
@@ -1079,7 +1079,7 @@ int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptio
 /* ADDRESS: SERVER 0x10002fc0 */
 /* ADDRESS: GOLD 0x00421d50 */
 /* ADDRESS: GOLDTL 0x0041d350 */
-/* ADDRESS: GOLDDE 0x0041aff0 */
+/* ADDRESS: GOLDDETL 0x0041aff0 */
 /* ADDRESS: SERVERDE 0x10002ed0 */
 unsigned char EmitCrashModuleLine(int* st)
 {
@@ -1173,7 +1173,7 @@ found:
 /* ADDRESS: SERVER 0x10003140 */
 /* ADDRESS: GOLD 0x00421ed0 */
 /* ADDRESS: GOLDTL 0x0041d4d0 */
-/* ADDRESS: GOLDDE 0x0041b170 */
+/* ADDRESS: GOLDDETL 0x0041b170 */
 /* ADDRESS: SERVERDE 0x10003050 */
 char* GetDebugRecordByIndex(char* arg1, unsigned int arg2)
 {
@@ -1198,7 +1198,7 @@ char* GetDebugRecordByIndex(char* arg1, unsigned int arg2)
 /* ADDRESS: SERVER 0x10003170 */
 /* ADDRESS: GOLD 0x00421f00 */
 /* ADDRESS: GOLDTL 0x0041d500 */
-/* ADDRESS: GOLDDE 0x0041b1a0 */
+/* ADDRESS: GOLDDETL 0x0041b1a0 */
 /* ADDRESS: SERVERDE 0x10003080 */
 char check_memory_protection(unsigned int protect)
 {
@@ -1226,7 +1226,7 @@ char check_memory_protection(unsigned int protect)
 /* ADDRESS: SERVER 0x10003260 */
 /* ADDRESS: GOLD 0x00421ff0 */
 /* ADDRESS: GOLDTL 0x0041d5f0 */
-/* ADDRESS: GOLDDE 0x0041b290 */
+/* ADDRESS: GOLDDETL 0x0041b290 */
 /* ADDRESS: SERVERDE 0x10003170 */
 char AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
 {
@@ -1317,7 +1317,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 #else
 /* ADDRESS: GOLD 0x004220b0 */
 /* ADDRESS: GOLDTL 0x0041d6b0 */
-/* ADDRESS: GOLDDE 0x0041b350 */
+/* ADDRESS: GOLDDETL 0x0041b350 */
 void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 {
 	int now;
@@ -1388,7 +1388,7 @@ void ShutdownLogAndErrorHandler(void)
 }
 #else
 /* ADDRESS: GOLDTL 0x0041d850 */
-/* ADDRESS: GOLDDE 0x0041b4f0 */
+/* ADDRESS: GOLDDETL 0x0041b4f0 */
 void ShutdownClientLogAndErrorHandler(void)
 {
 	int a;
@@ -1494,7 +1494,7 @@ void ReportMessage(char* msg)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004222b0 */
 /* ADDRESS: GOLDTL 0x0041d9e0 */
-/* ADDRESS: GOLDDE 0x0041b550 */
+/* ADDRESS: GOLDDETL 0x0041b550 */
 void ReportClientMessage(const char* msg)
 {
 	if (err_PanicCallback == 0) {
@@ -1523,7 +1523,7 @@ void ReportClientMessage(const char* msg)
 /* ADDRESS: SERVER 0x10003640 */
 /* ADDRESS: GOLD 0x00422330 */
 /* ADDRESS: GOLDTL 0x0041da60 */
-/* ADDRESS: GOLDDE 0x0041b5d0 */
+/* ADDRESS: GOLDDETL 0x0041b5d0 */
 void LogMessageInternal(char* module, unsigned int line, char* msg, int severity)
 {
 	unsigned char flags;

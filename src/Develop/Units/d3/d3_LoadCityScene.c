@@ -9,7 +9,7 @@ int sprintf(char*, const char*, ...);
 /* clang-format on */
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
 
-/* ADDRESS: GOLDDE 0x004fb840 */
+/* ADDRESS: GOLDDETL 0x004fb840 */
 char d3_LoadCityScene(const char* name)
 {
 	char path[256];

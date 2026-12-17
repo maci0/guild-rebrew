@@ -5,7 +5,7 @@ int vfs_ReadByte(void* stream, void* dst);
 int vfs_ReadDwordTL(void* stream, void* dst);
 #include "Develop/Units/vfs/vfs.h"
 
-/* ADDRESS: GOLDDE 0x00444d00 */
+/* ADDRESS: GOLDDETL 0x00444d00 */
 char d3_CheckVfsHeaderFlag(char* name)
 {
 	int v;

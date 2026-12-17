@@ -12,7 +12,7 @@ typedef struct {
 
 extern Timer14 d3_ActionTimers[16];
 
-/* ADDRESS: GOLDDE 0x004bd120 */
+/* ADDRESS: GOLDDETL 0x004bd120 */
 void d3_ScheduleActionTimer(char* owner, int duration, int arg)
 {
 	int i;

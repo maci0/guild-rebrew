@@ -17,7 +17,7 @@ typedef struct {
 void io_FormatTextBuffer(void*, int, ...);
 void d2_OpenTargetPicker(Query*, char*, int, void*);
 
-/* ADDRESS: GOLDDE 0x005854b0 */
+/* ADDRESS: GOLDDETL 0x005854b0 */
 /* ADDRESS: GOLD 0x00597460 */
 void d2_OpenSpionageTargetPicker(void)
 {

@@ -3,7 +3,7 @@ __declspec(dllimport) void __stdcall AIL_resume_sample(int);
 int msx_FindSampleHandleIndex(int sample_handle);
 
 /* ADDRESS: GOLDTL 0x0042a850 */
-/* ADDRESS: GOLDDE 0x00425050 */
+/* ADDRESS: GOLDDETL 0x00425050 */
 int msx_ResumeSample(int sample_handle)
 {
 	int resume_result = 0;

@@ -8,7 +8,7 @@ extern char str_cd2_AmKuehlenGrabe_mp3[23];
 extern int d2_SuppressOverlay;
 extern volatile int gm_GameTicks;
 extern char str_empty[];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DEATH_TIME_WORD 0x79cca4
 #define DEATH_SAMPLE_BANK 0x637900
 #define DEATH_SCRIPT_NAME 0x6378cc
@@ -52,7 +52,7 @@ void d3snd_StopTrackedVoices(void);
 void sb_ReleaseSampleBank(void* h);
 
 /* ADDRESS: GOLDTL 0x004e2b70 */
-/* ADDRESS: GOLDDE 0x004cf580 */
+/* ADDRESS: GOLDDETL 0x004cf580 */
 void cut_PlayDeathCutscene(void* arg)
 {
 	float fog_blend_or_packet_value;
@@ -154,7 +154,7 @@ void cut_PlayDeathCutscene(void* arg)
 			fog_blend_or_packet_value = 100.0f;
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &fog_blend_or_packet_value);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
-#if !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLDDETL)
 			obj->health.c = 100;
 #endif
 			cm_RequestChangeAttribute();
@@ -173,7 +173,7 @@ void cut_PlayDeathCutscene(void* arg)
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &fog_blend_or_packet_value);
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
-#if !defined(REBREW_GOLDDE)
+#if !defined(REBREW_GOLDDETL)
 			obj->health.c = 100;
 #endif
 		}

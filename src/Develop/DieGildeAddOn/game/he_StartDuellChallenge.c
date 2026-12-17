@@ -26,7 +26,7 @@ int cm_SendSetHE(int mode, char* e);
 
 /* ADDRESS: GOLD 0x00546e90 */
 /* ADDRESS: GOLDTL 0x0054ee10 */
-/* ADDRESS: GOLDDE 0x005352b0 */
+/* ADDRESS: GOLDDETL 0x005352b0 */
 void he_StartDuellChallenge(char* t)
 {
 	int impactValue;

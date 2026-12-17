@@ -33,7 +33,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 extern char str_empty[];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598930: addresses read from its body (D18) */
 #define ADDR_777CC4 0x720264
 #define ADDR_777CD0 0x720270
 #define ADDR_777CDC 0x72027c
@@ -43,7 +43,7 @@ extern char str_empty[];
 #define ADDR_777CDC 0x777cdc
 #endif
 /* ADDRESS: GOLDTL 0x005b6130 */
-/* ADDRESS: GOLDDE 0x00598930 */
+/* ADDRESS: GOLDDETL 0x00598930 */
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building)
 {
 	char label[512];

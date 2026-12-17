@@ -43,7 +43,7 @@ void d2_DestroyForm(int a);
 #endif
 
 /* ADDRESS: GOLDTL 0x005a4bb0 */
-/* ADDRESS: GOLDDE 0x005898c0 */
+/* ADDRESS: GOLDDETL 0x005898c0 */
 void d2_RunKreditFreigabeDialog(char* o)
 {
 	char* dlg;

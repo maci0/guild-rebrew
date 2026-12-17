@@ -51,7 +51,7 @@ void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005bc570 */
+/* ADDRESS: GOLDDETL 0x005bc570 */
 int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 {
 	int result;

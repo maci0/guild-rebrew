@@ -8,7 +8,7 @@ extern int d3_SelectionBoxStartY;
 extern int d3_SelectionBoxEndX;
 extern int d3_SelectionBoxEndY;
 
-/* ADDRESS: GOLDDE 0x0051d480 */
+/* ADDRESS: GOLDDETL 0x0051d480 */
 void d3_DrawSelectionBox(void)
 {
 	if (d3_SelectionBoxActive != 0) {

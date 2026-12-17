@@ -6,7 +6,7 @@ unsigned short gm_RandomMod(int);
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00558710 */
+/* ADDRESS: GOLDDETL 0x00558710 */
 void he_StartSuchen(char* o)
 {
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);

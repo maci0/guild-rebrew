@@ -11,7 +11,7 @@ extern int gm_ItemSupplierCount;
 OBJECT_INSTANCE* gm_QueryEntities(void* id, int arg_count, int filter_kind, int filter_word_2);
 
 /* ADDRESS: GOLDTL 0x00486c40 */
-/* ADDRESS: GOLDDE 0x00475bf0 */
+/* ADDRESS: GOLDDETL 0x00475bf0 */
 void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget)
 {
 	OBJECT_INSTANCE* q;

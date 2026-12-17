@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x0041a8d0 */
-/* ADDRESS: GOLDDE 0x00418610 */
+/* ADDRESS: GOLDDETL 0x00418610 */
 int d3_CompareDisplayModes(unsigned int* a, unsigned int* b)
 {
 	unsigned int x;

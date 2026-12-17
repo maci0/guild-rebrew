@@ -21,7 +21,7 @@ void he_NotifyDomizilEvent(char* slot, int a, char* object);
 void he_NotifyDomizilSkillGain(char* slot, int a, char* object, int id);
 
 /* ADDRESS: GOLDTL 0x00576750 */
-/* ADDRESS: GOLDDE 0x0055c680 */
+/* ADDRESS: GOLDDETL 0x0055c680 */
 void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 {
 	int flags[5];

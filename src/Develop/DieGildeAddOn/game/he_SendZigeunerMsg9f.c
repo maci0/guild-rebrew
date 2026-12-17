@@ -30,7 +30,7 @@ void cm_SendCopyEntityData(struct msg*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x00562360 */
+/* ADDRESS: GOLDDETL 0x00562360 */
 void he_SendZigeunerMsg9f(char* a, char* b)
 {
 	struct msg m;

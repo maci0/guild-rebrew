@@ -32,7 +32,7 @@ typedef struct Stock {
 	char* store;            /* 0xb4 */
 } Stock;
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define STOCK_ADDR(tl, de) (de)
 #else
 #define STOCK_ADDR(tl, de) (tl)
@@ -93,7 +93,7 @@ extern char str_C_i_ii_1s_A_1S[20];
 	(*(unsigned short*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[g_row_type(row)] + (ofs)))
 
 /* ADDRESS: GOLDTL 0x00595330 */
-/* ADDRESS: GOLDDE 0x0057adf0 */
+/* ADDRESS: GOLDDETL 0x0057adf0 */
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode)
 {
 	char numbuf[32];

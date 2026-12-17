@@ -37,7 +37,7 @@ int cm_RequestSysMessage(int, void*);
 void cm_StepCommandQueue(void);
 void d2_ShowStatusBanner(char*);
 
-/* ADDRESS: GOLDDE 0x005c55c0 */
+/* ADDRESS: GOLDDETL 0x005c55c0 */
 void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 {
 	unsigned int saveHeaderCrc;

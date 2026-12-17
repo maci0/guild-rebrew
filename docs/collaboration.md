@@ -24,7 +24,7 @@ Each reference binary has an ignored state repository, set by
 | `server.dll` | `binsync/` |
 | `Europa1400Gold_TL.exe` | `binsync-goldtl/` |
 | `Europa1400Gold.exe` | `binsync-gold/` |
-| `GildeGold_TL.exe` | `binsync-goldde/` |
+| `GildeGold_TL.exe` | `binsync-golddetl/` |
 | `server_de.dll` | `binsync-serverde/` |
 
 `binsync-2026-09-22/` is the archived September state. It is bound to a binary that

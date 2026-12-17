@@ -9,7 +9,7 @@ typedef struct Seq {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00495950 */
+/* ADDRESS: GOLDDETL 0x00495950 */
 short gm_StepCardGameRound(void)
 {
 	switch (((Seq*) gm_CardGameState)->state) {

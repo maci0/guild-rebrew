@@ -10,7 +10,7 @@ void* gm_SearchTable67(int);
 void* gm_FindRecordById(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00553b10 */
+/* ADDRESS: GOLDDETL 0x00553b10 */
 void he_StartHeilen(char* u)
 {
 	ENTITY_SLOT* h;

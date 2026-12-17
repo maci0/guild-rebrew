@@ -13,7 +13,7 @@ void gm_GenerateShuffledIndices(int, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
-/* ADDRESS: GOLDDE 0x00533ce0 */
+/* ADDRESS: GOLDDETL 0x00533ce0 */
 void he_InitStreife(char* e)
 {
 	int cand[8];

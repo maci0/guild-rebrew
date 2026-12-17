@@ -24,7 +24,7 @@ int gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
 void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 
-/* ADDRESS: GOLDDE 0x00528a80 */
+/* ADDRESS: GOLDDETL 0x00528a80 */
 void gm_ApplyHourlyEntityUpdates(void)
 {
 	int i;

@@ -203,7 +203,7 @@ extern char str_menu_fileselector[];
 #define s_6acf98 str_menu_fileselector
 #endif
 
-/* ADDRESS: GOLDDE 0x005c10d0 */
+/* ADDRESS: GOLDDETL 0x005c10d0 */
 int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
 {
 	int list;

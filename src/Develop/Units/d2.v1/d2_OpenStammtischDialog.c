@@ -11,7 +11,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 void d2_RunStammtischDialog(char*, char*);
 void d2_RunPlayerStammtischDialog(int building, int table);
 
-/* ADDRESS: GOLDDE 0x00587380 */
+/* ADDRESS: GOLDDETL 0x00587380 */
 void d2_OpenStammtischDialog(char* building, char* room)
 {
 	char* table;

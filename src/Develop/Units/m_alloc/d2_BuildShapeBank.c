@@ -77,7 +77,7 @@ D2_SHAPE_ENTRY* d2_GetBankEntry(char*, int);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0047acf0 */
-/* ADDRESS: GOLDDE 0x00469ce0 */
+/* ADDRESS: GOLDDETL 0x00469ce0 */
 char* d2_BuildShapeBank(char* list)
 {
 	int hdr[0x17];

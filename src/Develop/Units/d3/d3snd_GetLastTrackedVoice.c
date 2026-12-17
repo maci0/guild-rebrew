@@ -4,7 +4,7 @@
 #define VA_772D34 0x772d34
 #endif
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define TRACKED_VOICES 0x71c054
 #else
 #define TRACKED_VOICES VA_772D34
@@ -12,7 +12,7 @@
 
 /* ADDRESS: GOLD 0x004c0210 */
 /* ADDRESS: GOLDTL 0x004c0a60 */
-/* ADDRESS: GOLDDE 0x004ae590 */
+/* ADDRESS: GOLDDETL 0x004ae590 */
 void* d3snd_GetLastTrackedVoice(void)
 {
 	void* result;

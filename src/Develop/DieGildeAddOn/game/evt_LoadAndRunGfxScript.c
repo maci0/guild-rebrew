@@ -4,7 +4,7 @@
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
-/* ADDRESS: GOLDDE 0x004249b0 */
+/* ADDRESS: GOLDDETL 0x004249b0 */
 int evt_LoadAndRunGfxScript(int a1, int a2, int script_name)
 {
 	int result;

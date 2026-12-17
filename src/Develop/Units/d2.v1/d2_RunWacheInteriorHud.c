@@ -11,7 +11,7 @@ int RegisterStatusText(char*, int, int);
 void d2_RunSoeldnerbuchDialog(int, char*);
 void d2_RunEquipmentDialog(int);
 
-/* ADDRESS: GOLDDE 0x00580460 */
+/* ADDRESS: GOLDDETL 0x00580460 */
 void d2_RunWacheInteriorHud(int a)
 {
 	int x;

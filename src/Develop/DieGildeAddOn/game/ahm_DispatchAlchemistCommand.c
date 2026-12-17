@@ -19,7 +19,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 int cm_SendAllocAlchemist(Msg24* m);
 
-/* ADDRESS: GOLDDE 0x004da660 */
+/* ADDRESS: GOLDDETL 0x004da660 */
 int ahm_DispatchAlchemistCommand(char* building, ALCHEMY_DRAW_SLOT* order)
 {
 	Msg24 m;

@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004c4540 */
 /* ADDRESS: GOLDTL 0x004c4eb0 */
-/* ADDRESS: GOLDDE 0x004b28c0 */
+/* ADDRESS: GOLDDETL 0x004b28c0 */
 void cm_SendLogAction(char* source)
 {
 	char buf[0x9c];

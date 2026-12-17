@@ -13,7 +13,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
 #if defined(REBREW_GOLD)
 int ai_PrivilegeAction33AlwaysAllowed(void);
 #define OFFER_017C_CALLBACK ai_PrivilegeAction33AlwaysAllowed
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 int CheckGameDisc(void);
 #define OFFER_017C_CALLBACK CheckGameDisc
 #else
@@ -22,7 +22,7 @@ int CheckGameDisc(void);
 
 /* ADDRESS: GOLDTL 0x006abb08 */
 /* ADDRESS: GOLD 0x0062c420 */
-/* ADDRESS: GOLDDE 0x006556d8 */
+/* ADDRESS: GOLDDETL 0x006556d8 */
 Offer gm_SpecialObjectOffers[66] = {
 	/* Item ID, reuse delay, crime kind, AI weight, entity flags, effect, text ID, level. */
 	{0x0155, 4320, -1, 2.0f, 0x00000000, 0, 0x101a, 1},
@@ -95,5 +95,5 @@ Offer gm_SpecialObjectOffers[66] = {
 
 /* ADDRESS: GOLDTL 0x006ac240 */
 /* ADDRESS: GOLD 0x0062cb58 */
-/* ADDRESS: GOLDDE 0x00655e10 */
+/* ADDRESS: GOLDDETL 0x00655e10 */
 int gm_SpecialObjectOfferCount = sizeof(gm_SpecialObjectOffers) / sizeof(gm_SpecialObjectOffers[0]);

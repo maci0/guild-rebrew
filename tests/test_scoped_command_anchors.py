@@ -1,9 +1,9 @@
 """Scoped command shared definitions carry stacked edition anchors.
 
-Each file binds GOLD, GOLDTL and GOLDDE rows in rebrew-functions.toml to
+Each file binds GOLD, GOLDTL and GOLDDETL rows in rebrew-functions.toml to
 one shared definition. The source must stack all three ADDRESS anchors
-directly above that definition (GOLD, GOLDTL, GOLDDE order as in
-cm_ExSetMarktSlot.c); a GOLDDE-only anchor leaves the English twins
+directly above that definition (GOLD, GOLDTL, GOLDDETL order as in
+cm_ExSetMarktSlot.c); a GOLDDETL-only anchor leaves the English twins
 unanchored in source and the merge invisible to TU tooling.
 """
 
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMMAND = ROOT / "src/Develop/DieGildeAddOn/command"
 
-# file -> (GOLD VA, GOLDTL VA, GOLDDE VA) from rebrew-functions.toml rows.
+# file -> (GOLD VA, GOLDTL VA, GOLDDETL VA) from rebrew-functions.toml rows.
 EXPECTED = {
     "cm_RequestCopyEntityData.c": ("0x004c4b00", "0x004c54c0", "0x004b2e80"),
     "cm_RequestLinkEvidence.c": ("0x004c4ed0", "0x004c58b0", "0x004b3250"),
@@ -36,18 +36,18 @@ EXPECTED = {
     "cm_SendRemoveStraftat.c": ("0x004c4e90", "0x004c5870", "0x004b3210"),
 }
 
-ANCHOR = re.compile(r"/\* ADDRESS: (GOLD|GOLDTL|GOLDDE) (0x[0-9a-fA-F]+) \*/")
+ANCHOR = re.compile(r"/\* ADDRESS: (GOLD|GOLDTL|GOLDDETL) (0x[0-9a-fA-F]+) \*/")
 
 
-def test_scoped_commands_stack_gold_goldtl_goldde_anchors() -> None:
-    for name, (gold, goldtl, goldde) in EXPECTED.items():
+def test_scoped_commands_stack_gold_goldtl_golddetl_anchors() -> None:
+    for name, (gold, goldtl, golddetl) in EXPECTED.items():
         text = (COMMAND / name).read_text(encoding="latin-1")
         found = ANCHOR.findall(text)
-        assert found == [("GOLD", gold), ("GOLDTL", goldtl), ("GOLDDE", goldde)], name
+        assert found == [("GOLD", gold), ("GOLDTL", goldtl), ("GOLDDETL", golddetl)], name
         # Anchors stack directly above the definition: no code between the
-        # GOLDDE anchor and the next non-empty line.
+        # GOLDDETL anchor and the next non-empty line.
         lines = text.splitlines()
-        idx = next(i for i, line in enumerate(lines) if f"ADDRESS: GOLDDE {goldde}" in line)
+        idx = next(i for i, line in enumerate(lines) if f"ADDRESS: GOLDDETL {golddetl}" in line)
         assert lines[idx - 1].strip() == f"/* ADDRESS: GOLDTL {goldtl} */", name
         assert lines[idx - 2].strip() == f"/* ADDRESS: GOLD {gold} */", name
         assert lines[idx + 1].strip(), name

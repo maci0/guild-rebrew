@@ -10,7 +10,7 @@ void he_StartAhmBoostEssence(void);
 /* clang-format on */
 void he_RunAhmAction0x98(void);
 
-/* ADDRESS: GOLDDE 0x0055b830 */
+/* ADDRESS: GOLDDETL 0x0055b830 */
 int he_RegisterAhmHandlers(void)
 {
 	if (he_RegisterHandler(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||

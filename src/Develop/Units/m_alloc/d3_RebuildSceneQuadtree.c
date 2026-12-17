@@ -5,7 +5,7 @@ void d3_MarkSceneObjectForQuadtree(void);
 void d3_FreeQuadtreeNode(int);
 int d3_BuildSceneQuadtree(int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004ffa30 */
+/* ADDRESS: GOLDDETL 0x004ffa30 */
 /* ADDRESS: GOLD 0x00511870 */
 /* ADDRESS: GOLDTL 0x00514fc0 */
 void d3_RebuildSceneQuadtree(void)

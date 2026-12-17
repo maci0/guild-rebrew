@@ -96,7 +96,7 @@ void cut_ResolveDuelShot(void);
 #define DUEL_SPAWN_A ((int) str_dummy_DUELLANT_B_ENTRY)
 #define DUEL_QUEUED ((int) cut_ResolveDuelShot)
 #define DUEL_SNAPSHOT ((int) str_kampf_schiessen_pistole)
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define DUEL_INTRO 0x637348
 #define DUEL_BETRUG 0x637314
 #define DUEL_BOTH 0x6372dc
@@ -113,7 +113,7 @@ void cut_ResolveDuelShot(void);
 #define DUEL_SCAN_END 0x85a0a2
 #endif
 /* ADDRESS: GOLDTL 0x004e0620 */
-/* ADDRESS: GOLDDE 0x004cd040 */
+/* ADDRESS: GOLDDETL 0x004cd040 */
 void cut_MainDuell(char* a0)
 {
 	int keepB;

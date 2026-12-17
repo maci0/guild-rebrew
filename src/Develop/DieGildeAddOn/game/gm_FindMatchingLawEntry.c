@@ -3,7 +3,7 @@ unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-/* ADDRESS: GOLDDE 0x0055d860 */
+/* ADDRESS: GOLDDETL 0x0055d860 */
 int gm_FindMatchingLawEntry(int x)
 {
 	GM_LAW_ENTRY info;

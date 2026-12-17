@@ -14,7 +14,7 @@ char* evt_FindScriptById(int);
 void evt_RequestScriptExit(char*);
 /* ADDRESS: GOLD 0x5136e0 */
 
-/* ADDRESS: GOLDDE 0x00501940 */
+/* ADDRESS: GOLDDETL 0x00501940 */
 /* ADDRESS: GOLD 0x005136e0 */
 void d3_CleanupBuildingScene(void)
 {

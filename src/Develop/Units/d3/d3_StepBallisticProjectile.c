@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
 #if defined(REBREW_GOLD)
 #define PROJECTILE_TIME_STEP (0x5eee00)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define PROJECTILE_TIME_STEP (0x618f7c)
 #else
 #define PROJECTILE_TIME_STEP (0x6660ec)
@@ -34,7 +34,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
 
 /* ADDRESS: GOLDTL 0x005e9870 */
-/* ADDRESS: GOLDDE 0x005ca390 */
+/* ADDRESS: GOLDDETL 0x005ca390 */
 int d3_StepBallisticProjectile(Sefde0Entry* entry)
 {
 	char* obj;

@@ -16,7 +16,7 @@ extern char s_67d420[];
 /* clang-format on */
 
 /* ADDRESS: GOLDTL 0x004677e0 */
-/* ADDRESS: GOLDDE 0x0045b210 */
+/* ADDRESS: GOLDDETL 0x0045b210 */
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win)
 {
 	D2_WIN* window;

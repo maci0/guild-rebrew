@@ -29,7 +29,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x0056c4c0 */
+/* ADDRESS: GOLDDETL 0x0056c4c0 */
 int d2_RunDomizilSkillDialog(char* e, int* unused)
 {
 	int r;

@@ -167,7 +167,7 @@ int d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598b00: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598b00: addresses read from its body (D18) */
 #define ADDR_773D75 0x71d095
 #define LOCAL_PLAYER_SLOT_ADDR 0x71da90
 #define ADDR_14ABBF8 0x1450b58
@@ -182,7 +182,7 @@ int d3_EndCameraAndUiMode(void);
 #define ADDR_7F4C00 0x7f4c00
 #define ADDR_7F4CA4 0x7f4ca4
 #endif
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PERSONAL_ADDR_868050 0x8100f0
 #define PERSONAL_ADDR_14ABC28 0x1450b88
 #define PERSONAL_ADDR_14ABBD8 0x1450b38
@@ -213,13 +213,13 @@ int d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_6AC2B0 0x6ac2b0
 #define PERSONAL_ADDR_7F4C0C 0x7f4c0c
 #endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x598b00: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x598b00: paired native operands (D18) */
 #define ADDR_77255C 0x71b87c
 #else
 #define ADDR_77255C 0x77255c
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
-/* ADDRESS: GOLDDE 0x00598b00 */
+/* ADDRESS: GOLDDETL 0x00598b00 */
 int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 {
 	FRAME f;

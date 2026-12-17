@@ -8,7 +8,7 @@ extern char* lpObjektePROT;
 
 float eval_ObjektPreis2Credits(int k, int n);
 
-/* ADDRESS: GOLDDE 0x004f7f00 */
+/* ADDRESS: GOLDDETL 0x004f7f00 */
 int gm_GetTypeProductValue(int k)
 {
 	unsigned char* t;

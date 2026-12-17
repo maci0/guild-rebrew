@@ -6,7 +6,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 char* gm_FindBuildingPrimarySlot(char*);
 char* gm_SetupEntityQuery(char*);
 
-/* ADDRESS: GOLDDE 0x00578290 */
+/* ADDRESS: GOLDDETL 0x00578290 */
 void d2_SetBookmarkSlotEntity(int idx, char* e)
 {
 	char* r;

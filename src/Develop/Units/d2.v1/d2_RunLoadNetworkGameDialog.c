@@ -46,7 +46,7 @@ void d2_DestroyForm(int);
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
 #endif
 
-/* ADDRESS: GOLDDE 0x005c1e90 */
+/* ADDRESS: GOLDDETL 0x005c1e90 */
 int d2_RunLoadNetworkGameDialog(void)
 {
 	int result;

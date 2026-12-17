@@ -22,7 +22,7 @@ void he_NotifyAction0x35Success(void* recipient);
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x0054c240 */
-/* ADDRESS: GOLDDE 0x005326e0 */
+/* ADDRESS: GOLDDETL 0x005326e0 */
 void he_StartPamphlet(u8* action)
 {
 	char* target;

@@ -27,7 +27,7 @@ void cm_RequestJoinLeaveElection(int*);
 void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDTL 0x0054a210 */
-/* ADDRESS: GOLDDE 0x005306f0 */
+/* ADDRESS: GOLDDETL 0x005306f0 */
 void he_RunElectionCampaign(char* action)
 {
 	char* o;

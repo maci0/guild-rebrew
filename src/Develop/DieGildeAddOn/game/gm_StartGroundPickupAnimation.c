@@ -14,7 +14,7 @@ void d3_ApplyWorldTransformToObject(int, char*, char*);
 void d3_SetObjectVisible(int, int);
 char* ch_CreateAction(int, int, int);
 
-/* ADDRESS: GOLDDE 0x004c53f0 */
+/* ADDRESS: GOLDDETL 0x004c53f0 */
 void gm_StartGroundPickupAnimation(int* a)
 {
 	ENTITY_SLOT* e;

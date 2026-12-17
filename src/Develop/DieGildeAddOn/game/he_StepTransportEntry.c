@@ -54,7 +54,7 @@ int he_MessageBoxQuickjump(
 
 /* ADDRESS: GOLD 0x005562d0 */
 /* ADDRESS: GOLDTL 0x0055e4a0 */
-/* ADDRESS: GOLDDE 0x005446b0 */
+/* ADDRESS: GOLDDETL 0x005446b0 */
 void he_StepTransportEntry(char* ev)
 {
 	char buf[1024];

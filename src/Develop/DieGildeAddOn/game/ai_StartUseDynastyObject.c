@@ -36,7 +36,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 
 /* ADDRESS: GOLDTL 0x0049adb0 */
 /* ADDRESS: GOLD 0x0049b370 */
-/* ADDRESS: GOLDDE 0x004897f0 */
+/* ADDRESS: GOLDDETL 0x004897f0 */
 int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	int result;

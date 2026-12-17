@@ -8,7 +8,7 @@ extern void d2_SetElementValue(int id, ...);
 extern int d2_SetElementEnabled(int element, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ca740 */
-/* ADDRESS: GOLDDE 0x005ac1d0 */
+/* ADDRESS: GOLDDETL 0x005ac1d0 */
 int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 {
 	int card_top_y;

@@ -13,7 +13,7 @@ extern double dbl_127_5;
 extern float d3_GetMaxVertexDistance(float* v, int n);
 
 /* ADDRESS: GOLDTL 0x00434ba0 */
-/* ADDRESS: GOLDDE 0x0042e160 */
+/* ADDRESS: GOLDDETL 0x0042e160 */
 void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;

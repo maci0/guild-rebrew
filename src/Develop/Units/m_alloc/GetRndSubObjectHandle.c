@@ -17,7 +17,7 @@ void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLD 0x0040d7b0 */
 /* ADDRESS: GOLDTL 0x0040e6e0 */
-/* ADDRESS: GOLDDE 0x0040d4e0 */
+/* ADDRESS: GOLDDETL 0x0040d4e0 */
 int GetRndSubObjectHandle(int* a, char** name)
 {
 	Query q;

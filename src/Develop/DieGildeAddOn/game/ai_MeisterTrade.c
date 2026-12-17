@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define MEISTER_TRADE_ADDR_7F4CA2 0x79cd42
 #define MEISTER_TRADE_ADDR_7F4CA0 0x79cd40
 #define MEISTER_TRADE_ADDR_7F4CA4 0x79cd44
@@ -197,7 +197,7 @@ void cm_SendCopyEntityData(int a1);
 char* gm_FindCityItemHolder(int who);
 double gm_RandomFloat01(void);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define PRODUCER_TABLE_BASE 0x00fb2c00
 #define TOWN_STOCK_TABLE_BASE 0x00fb4c00
 #elif defined(REBREW_GOLD)
@@ -208,7 +208,7 @@ double gm_RandomFloat01(void);
 #define TOWN_STOCK_TABLE_BASE 0x0100d0c0
 #endif
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x478940: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x478940: addresses read from its body (D18) */
 #define ADDR_67E4D8 0x628b28
 #elif defined(REBREW_GOLD)
 #define ADDR_67E4D8 0x5ff870
@@ -216,7 +216,7 @@ double gm_RandomFloat01(void);
 #define ADDR_67E4D8 0x67e4d8
 #endif
 /* ADDRESS: GOLDTL 0x00489a70 */
-/* ADDRESS: GOLDDE 0x00478940 */
+/* ADDRESS: GOLDDETL 0x00478940 */
 int ai_MeisterTrade(char* o, char* bld)
 {
 	OBJECT_INSTANCE* q;

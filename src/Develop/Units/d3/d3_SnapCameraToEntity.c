@@ -70,7 +70,7 @@ void d3_SetObjectRotation(View* v, Vec3* r);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00515c40 */
+/* ADDRESS: GOLDDETL 0x00515c40 */
 void d3_SnapCameraToEntity(Ent* entity)
 {
 	Vec4 q;

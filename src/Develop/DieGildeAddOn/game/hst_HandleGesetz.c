@@ -21,7 +21,7 @@ struct HST_LAW_BOUNDS {
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x004b0b30 */
-/* ADDRESS: GOLDDE 0x0049ee50 */
+/* ADDRESS: GOLDDETL 0x0049ee50 */
 int hst_HandleGesetz(int a1, int a2, char* arg)
 {
 	int ids[2];

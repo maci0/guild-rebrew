@@ -9,7 +9,7 @@ extern int main_PreloadedSampleBanks[0x80];
 
 int sb_LoadSampleBank(char*, int);
 
-/* ADDRESS: GOLDDE 0x005262c0 */
+/* ADDRESS: GOLDDETL 0x005262c0 */
 int main_PreloadSound(char* path)
 {
 	char line[0x100];

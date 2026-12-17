@@ -47,7 +47,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00553490 */
-/* ADDRESS: GOLDDE 0x00539840 */
+/* ADDRESS: GOLDDETL 0x00539840 */
 void he_RunSchutzgeld(char* self)
 {
 	Msg553490 msg;

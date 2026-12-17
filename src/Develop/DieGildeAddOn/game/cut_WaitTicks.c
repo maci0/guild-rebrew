@@ -11,7 +11,7 @@ extern int cut_SkipMode;
 int main_RunFrameLoop(void*, int);
 void d2_AppendPendingPlayerNames(int);
 
-/* ADDRESS: GOLDDE 0x004d1610 */
+/* ADDRESS: GOLDDETL 0x004d1610 */
 void cut_WaitTicks(int dur)
 {
 	int end;

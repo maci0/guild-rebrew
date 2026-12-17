@@ -32,7 +32,7 @@ int d2_AddElementToWindow(int x, int y, int kind, int owner);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0051c830 */
+/* ADDRESS: GOLDDETL 0x0051c830 */
 int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3)
 {
 	D2_WIN* s;

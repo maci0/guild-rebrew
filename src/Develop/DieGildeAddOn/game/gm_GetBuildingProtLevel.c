@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050c4e0 */
-/* ADDRESS: GOLDDE 0x004f7280 */
+/* ADDRESS: GOLDDETL 0x004f7280 */
 int gm_GetBuildingProtLevel(unsigned char* arg)
 {
 	BUILDING_PROTOTYPE* p;

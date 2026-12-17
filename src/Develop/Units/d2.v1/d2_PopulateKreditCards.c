@@ -44,7 +44,7 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 void* gm_SearchTable67(int);
 int io_AppendText(char*, ...);
 
-/* ADDRESS: GOLDDE 0x005ab170 */
+/* ADDRESS: GOLDDETL 0x005ab170 */
 void d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int dlg, int n)
 {
 	char* list[9];

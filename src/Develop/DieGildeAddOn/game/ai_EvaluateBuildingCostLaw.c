@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004915e0 */
 /* ADDRESS: GOLDTL 0x00490bb0 */
-/* ADDRESS: GOLDDE 0x0047fa60 */
+/* ADDRESS: GOLDDETL 0x0047fa60 */
 int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

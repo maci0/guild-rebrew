@@ -121,7 +121,7 @@ extern char
 int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x004b20e0 */
-/* ADDRESS: GOLDDE 0x004a0400 */
+/* ADDRESS: GOLDDETL 0x004a0400 */
 int hst_ParseText_Fake_1st_Pass(char* out, int id)
 {
 	char buf[0x17d0];
@@ -217,7 +217,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 #endif
 /* ADDRESS: GOLD 0x004b2380 */
 /* ADDRESS: GOLDTL 0x004b24c0 */
-/* ADDRESS: GOLDDE 0x004a07e0 */
+/* ADDRESS: GOLDDETL 0x004a07e0 */
 Slot* hst_ParseCommandline_1st_Pass(int id)
 {
 	char buf[0x17d0];
@@ -569,10 +569,10 @@ __inline static void fill0(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x004b2670 */
-/* ADDRESS: GOLDDE 0x004a0990 */
+/* ADDRESS: GOLDDETL 0x004a0990 */
 int hst_ParseCommandline_2nd_Pass(int textRef)
 {
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_CommandTagFourcc (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
@@ -700,7 +700,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 	}
 	return 1;
 #undef HST_COMMAND_CALLBACKS
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLDDETL)
 #undef hst_CommandlineErrorFlag
 #undef str_SET_cmd
 #undef hst_CommandTagFourcc

@@ -28,7 +28,7 @@ int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLD 0x004b1d20 */
 /* ADDRESS: GOLDTL 0x004b1e60 */
-/* ADDRESS: GOLDDE 0x004a0180 */
+/* ADDRESS: GOLDDETL 0x004a0180 */
 void hst_LoadHistoryText(void)
 {
 	char buf[0x40];

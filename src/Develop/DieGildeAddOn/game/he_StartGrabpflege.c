@@ -11,7 +11,7 @@ char* gm_QueryEntities(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x0055fb50 */
+/* ADDRESS: GOLDDETL 0x0055fb50 */
 void he_StartGrabpflege(char* o)
 {
 	unsigned short* x;

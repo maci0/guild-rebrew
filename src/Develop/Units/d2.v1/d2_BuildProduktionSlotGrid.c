@@ -114,7 +114,7 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	return found;
 }
 #else
-/* ADDRESS: GOLDDE 0x0057c2d0 */
+/* ADDRESS: GOLDDETL 0x0057c2d0 */
 int d2_BuildProduktionSlotGrid(char* msg, char* src)
 {
 	int tbl[17][4];

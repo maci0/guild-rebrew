@@ -3,7 +3,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, in
 
 /* ADDRESS: GOLD 0x00576b60 */
 /* ADDRESS: GOLDTL 0x0057f100 */
-/* ADDRESS: GOLDDE 0x00564ed0 */
+/* ADDRESS: GOLDDETL 0x00564ed0 */
 void d2_InitTutCh2RathausStep(void* mode)
 {
 	BUILDING_RECORD* r;

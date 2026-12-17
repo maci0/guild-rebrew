@@ -15,7 +15,7 @@ extern char str_d3_ts_InitTextures_tex[];
 
 void* m_alloc(int, void*);
 
-/* ADDRESS: GOLDDE 0x00450f90 */
+/* ADDRESS: GOLDDETL 0x00450f90 */
 void d3_InitTextures(unsigned int texture_slot_count, int default_mip_levels)
 {
 	d3_TextureRootDir = 0;

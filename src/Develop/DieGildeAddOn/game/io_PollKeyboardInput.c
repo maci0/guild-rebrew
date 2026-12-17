@@ -33,7 +33,7 @@ extern int io_RepeatKeyTick;
 #define IO_KEY_DOWN_ADDRESS 0x14681c0
 #define IO_KEY_UP_ADDRESS 0x1468420
 #define IO_REPEAT_KEY_ADDRESS 0x6310e0
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define IO_KEY_DOWN_ADDRESS 0x1474600
 #define IO_KEY_UP_ADDRESS 0x1474860
 #define IO_REPEAT_KEY_ADDRESS 0x65efd0
@@ -48,7 +48,7 @@ extern int io_RepeatKeyTick;
  * once. */
 /* ADDRESS: GOLD 0x004112e0 */
 /* ADDRESS: GOLDTL 0x004124b0 */
-/* ADDRESS: GOLDDE 0x00411000 */
+/* ADDRESS: GOLDDETL 0x00411000 */
 void io_PollKeyboardInput(void)
 {
 	DevData ev;

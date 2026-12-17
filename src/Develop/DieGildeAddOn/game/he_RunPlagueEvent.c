@@ -31,7 +31,7 @@ typedef struct {
 	char unknown[0x24c];
 } BUILDING_PROT_5522;
 /* ADDRESS: GOLDTL 0x005522d0 */
-/* ADDRESS: GOLDDE 0x00538680 */
+/* ADDRESS: GOLDDETL 0x00538680 */
 void he_RunPlagueEvent(char* ev)
 {
 	char buf[512];

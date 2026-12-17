@@ -18,7 +18,7 @@ void d2_ShowLagerOptions(char*, int);
 void d2_RunMetalProduktionDialog(char*);
 void d2_RunWorkerTrainingDialog(char*);
 
-/* ADDRESS: GOLDDE 0x00581c40 */
+/* ADDRESS: GOLDDETL 0x00581c40 */
 void d2_RunHolzfaellerInteriorHud(char* e)
 {
 	int zs;

@@ -10,7 +10,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x0049ce40 */
 /* ADDRESS: GOLDTL 0x0049c880 */
-/* ADDRESS: GOLDDE 0x0048b2c0 */
+/* ADDRESS: GOLDDETL 0x0048b2c0 */
 int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 {
 	int secondary_command[6];

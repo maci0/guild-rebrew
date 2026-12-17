@@ -8,7 +8,7 @@ unsigned short* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x005463b0 */
+/* ADDRESS: GOLDDETL 0x005463b0 */
 void he_StartKraeuter(char* o)
 {
 	int any;

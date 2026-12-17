@@ -10,7 +10,7 @@ void d3_TraverseSceneObjects(int, int, int, void*);
 void d3_ApplyVegetationTextureSet(void);
 void d3_ApplySeasonTextureSet(void);
 
-/* ADDRESS: GOLDDE 0x004d1840 */
+/* ADDRESS: GOLDDETL 0x004d1840 */
 void d3_UpdateSeasonTextures(void)
 {
 	gm_GetSeason(((char*) &gm_GameTime));

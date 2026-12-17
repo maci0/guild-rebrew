@@ -10,7 +10,7 @@ unsigned short gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004aa920 */
-/* ADDRESS: GOLDDE 0x00498c60 */
+/* ADDRESS: GOLDDETL 0x00498c60 */
 int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 {
 	unsigned short dst;

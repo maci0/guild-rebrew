@@ -53,7 +53,7 @@ char* gm_LookupHistoricalEntry(int, int*);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-/* ADDRESS: GOLDDE 0x0049c010 */
+/* ADDRESS: GOLDDETL 0x0049c010 */
 /* ADDRESS: GOLD 0x004adbb0 */
 void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTITY* g)
 {

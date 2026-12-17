@@ -9,7 +9,7 @@ extern char* gm_CityEntity;
 #if defined(REBREW_GOLD)
 #define g_action_class_lo (*(unsigned int*) 0x5eed80)
 #define g_action_class_hi (*(unsigned int*) 0x5eed84)
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 #define g_action_class_lo gm_ActionClassMaskLo
 #define g_action_class_hi gm_ActionClassMaskHi
 #else
@@ -18,7 +18,7 @@ extern char* gm_CityEntity;
 #endif
 
 /* ADDRESS: GOLDTL 0x005cfd00 */
-/* ADDRESS: GOLDDE 0x005b1720 */
+/* ADDRESS: GOLDDETL 0x005b1720 */
 int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
 	BUILDING_PROTOTYPE* row;

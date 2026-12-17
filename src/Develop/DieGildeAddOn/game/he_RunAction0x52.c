@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 int he_FreeAction(int*);
 
-/* ADDRESS: GOLDDE 0x005369a0 */
+/* ADDRESS: GOLDDETL 0x005369a0 */
 int he_RunAction0x52(int* action)
 {
 	int v;

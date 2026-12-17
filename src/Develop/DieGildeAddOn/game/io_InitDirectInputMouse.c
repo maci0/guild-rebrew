@@ -84,7 +84,7 @@ extern char g_5f3254[];
 #define DI_PTR_DFDIKEYBOARD (&c_dfDIKeyboard)
 #endif
 
-/* ADDRESS: GOLDDE 0x00410480 */
+/* ADDRESS: GOLDDETL 0x00410480 */
 /* ADDRESS: GOLD 0x00410770 */
 int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 {

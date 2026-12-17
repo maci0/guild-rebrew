@@ -5,7 +5,7 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040cd00 */
+/* ADDRESS: GOLDDETL 0x0040cd00 */
 int CharacterSitting(char** object)
 {
 	unsigned char* p;
@@ -25,7 +25,7 @@ int CharacterSitting(char** object)
 	return 0;
 }
 
-/* ADDRESS: GOLDDE 0x0040cd40 */
+/* ADDRESS: GOLDDETL 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */
 int GetCharacterSubObjectHandle(char** character, int* selector)
 {

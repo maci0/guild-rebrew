@@ -21,7 +21,7 @@ extern void gm_AddObjekt(int record, int item, int value);
 extern void gm_KillSpieler(int slot, int value);
 
 /* ADDRESS: GOLDTL 0x00509620 */
-/* ADDRESS: GOLDDE 0x004f46a0 */
+/* ADDRESS: GOLDDETL 0x004f46a0 */
 int gm_TransferDynastyEstate(int sourceId, int targetId)
 {
 	int counter;

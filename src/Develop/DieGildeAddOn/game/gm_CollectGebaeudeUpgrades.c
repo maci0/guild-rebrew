@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00511120 */
+/* ADDRESS: GOLDDETL 0x00511120 */
 void gm_CollectGebaeudeUpgrades(unsigned char* e)
 {
 	int t;

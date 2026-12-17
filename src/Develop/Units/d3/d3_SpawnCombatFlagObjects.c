@@ -12,7 +12,7 @@ char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 void d3_TransformPoint(char* object, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x004d1ad0 */
-/* ADDRESS: GOLDDE 0x004bedc0 */
+/* ADDRESS: GOLDDETL 0x004bedc0 */
 char d3_SpawnCombatFlagObjects(char* dummy)
 {
 	float dir[3];

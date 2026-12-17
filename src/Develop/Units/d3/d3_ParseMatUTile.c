@@ -5,7 +5,7 @@
 char* strtok(char* s, const char* delim);
 double atof(const char* s);
 
-/* ADDRESS: GOLDDE 0x00443000 */
+/* ADDRESS: GOLDDETL 0x00443000 */
 /* ADDRESS: GOLD 0x0044e9e0 */
 void d3_ParseMatUTile(int unused, char* ctx)
 {

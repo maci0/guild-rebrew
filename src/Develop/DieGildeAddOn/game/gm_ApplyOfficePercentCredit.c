@@ -14,7 +14,7 @@ void io_FormatTextBuffer(void*, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x004a5890 */
+/* ADDRESS: GOLDDETL 0x004a5890 */
 int gm_ApplyOfficePercentCredit(void* request)
 {
 	char buf[0x100];

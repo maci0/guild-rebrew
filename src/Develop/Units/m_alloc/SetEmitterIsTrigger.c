@@ -10,7 +10,7 @@ typedef struct {
 int evt_LogScriptError(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
-/* ADDRESS: GOLDDE 0x0040f4b0 */
+/* ADDRESS: GOLDDETL 0x0040f4b0 */
 int SetEmitterIsTrigger(int* o, unsigned char* p)
 {
 	H_4106b0* h;

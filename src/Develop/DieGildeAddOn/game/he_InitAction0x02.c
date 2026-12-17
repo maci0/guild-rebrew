@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00542440 */
+/* ADDRESS: GOLDDETL 0x00542440 */
 void he_StartUpgradeDummy(char* o)
 {
 	char* t;

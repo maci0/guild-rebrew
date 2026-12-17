@@ -25,7 +25,7 @@ extern int he_ActiveActionCount;
 
 void d2_CloseActionPopup(HE_ACTION*);
 
-/* ADDRESS: GOLDDE 0x0052c810 */
+/* ADDRESS: GOLDDETL 0x0052c810 */
 void he_FreeAction(HE_ACTION* u)
 {
 	int i;

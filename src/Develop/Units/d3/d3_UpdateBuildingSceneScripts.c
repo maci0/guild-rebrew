@@ -35,7 +35,7 @@ int evt_CallScriptFunction(char*, int, ...);
 void init_GetGebaeudeSceneName(int, char*);
 
 /* ADDRESS: GOLDTL 0x00530c60 */
-/* ADDRESS: GOLDDE 0x005195e0 */
+/* ADDRESS: GOLDDETL 0x005195e0 */
 void d3_UpdateBuildingSceneScripts(unsigned char* building)
 {
 	int mode;

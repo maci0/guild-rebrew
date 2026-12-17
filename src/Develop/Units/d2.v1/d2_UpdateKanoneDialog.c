@@ -175,7 +175,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 int gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00588200 */
-/* ADDRESS: GOLDDE 0x0056dec0 */
+/* ADDRESS: GOLDDETL 0x0056dec0 */
 void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 {
 	int level;

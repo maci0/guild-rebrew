@@ -6,7 +6,7 @@ extern char str_cut_rndfloat_f[];
 int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004e6d20 */
-/* ADDRESS: GOLDDE 0x004d3540 */
+/* ADDRESS: GOLDDETL 0x004d3540 */
 float cut_RandFloat(void)
 {
 	char buf[0x40];

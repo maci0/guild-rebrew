@@ -18,7 +18,7 @@ extern float g_662a98;
 
 int gm_MapEntityStatRange(int stat_id);
 int gm_GetLawEntry(int idx, void* dst);
-/* ADDRESS: GOLDDE 0x0047fac0 */
+/* ADDRESS: GOLDDETL 0x0047fac0 */
 /* ADDRESS: GOLDTL 0x00490c10 */
 int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
 {

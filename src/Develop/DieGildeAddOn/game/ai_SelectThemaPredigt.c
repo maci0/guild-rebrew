@@ -19,7 +19,7 @@ void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00493200 */
-/* ADDRESS: GOLDDE 0x00482050 */
+/* ADDRESS: GOLDDETL 0x00482050 */
 /* ADDRESS: GOLD 0x00493bd0 */
 int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 {

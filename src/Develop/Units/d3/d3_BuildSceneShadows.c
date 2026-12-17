@@ -12,7 +12,7 @@ extern float d3_ProjectionMatrix[16];
 void d3_SetRenderMaterialState(int, int, int, int, int);
 void d3_ProjectNodeShadows(char*);
 
-/* ADDRESS: GOLDDE 0x0044c610 */
+/* ADDRESS: GOLDDETL 0x0044c610 */
 void d3_BuildSceneShadows(void)
 {
 	char* p;

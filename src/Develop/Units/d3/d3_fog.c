@@ -28,7 +28,7 @@ extern float d3_SceneFogEnd;
 
 /* ADDRESS: GOLD 0x0043a610 */
 /* ADDRESS: GOLDTL 0x00438840 */
-/* ADDRESS: GOLDDE 0x00431a90 */
+/* ADDRESS: GOLDDETL 0x00431a90 */
 void d3_SetFogRange(float a, float b)
 {
 	float lim;
@@ -105,7 +105,7 @@ void d3_SetFogParameters(float fog_start, float fog_end, int fog_color)
 #endif
 
 /* ADDRESS: GOLDTL 0x00438920 */
-/* ADDRESS: GOLDDE 0x00431b70 */
+/* ADDRESS: GOLDDETL 0x00431b70 */
 void d3_SetFog(float fog_start, float fog_end, int fog_color)
 {
 	char on;

@@ -3,7 +3,7 @@ extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x00564a90 */
+/* ADDRESS: GOLDDETL 0x00564a90 */
 int d2_CanCloseWindowDuringTutorial(void)
 {
 	int* p;

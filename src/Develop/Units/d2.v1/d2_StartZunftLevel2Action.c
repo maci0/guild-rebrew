@@ -20,7 +20,7 @@ void d2_CheckActionBlocker(ZUNFT_UPGRADE_ENTITY_VIEW* e, int);
 void d2_RunCityScrollMapDialog(int, char*, int, void (*)(void), int);
 
 #pragma optimize("y", off)
-/* ADDRESS: GOLDDE 0x0058eea0 */
+/* ADDRESS: GOLDDETL 0x0058eea0 */
 void d2_StartZunftLevel2Action(void)
 {
 	char buf[0x50];

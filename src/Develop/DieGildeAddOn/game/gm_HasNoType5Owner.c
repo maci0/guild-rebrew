@@ -10,7 +10,7 @@ char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDTL 0x004b5020 */
-/* ADDRESS: GOLDDE 0x004a3310 */
+/* ADDRESS: GOLDDETL 0x004a3310 */
 int gm_HasNoType5Owner(void)
 {
 	BUILDING_RECORD* entity;

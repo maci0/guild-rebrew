@@ -22,7 +22,7 @@ void sv_WaitForNetworkSync(int v);
 
 /* ADDRESS: GOLD 0x00511300 */
 /* ADDRESS: GOLDTL 0x00514a20 */
-/* ADDRESS: GOLDDE 0x004ff4c0 */
+/* ADDRESS: GOLDDETL 0x004ff4c0 */
 int ls_LoadNetworkGame(char* name)
 {
 	Msg msg;
@@ -60,11 +60,11 @@ int ls_LoadNetworkGame(char* name)
 	d2_SuppressOverlay = 0;
 	return 0;
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Reference gap only; the emitted objects inside the span keep their own rows. */
 unsigned char _dpad_774949[3];
 #elif defined(REBREW_GOLD)
 unsigned char _dpad_6f258d[3];
-#elif defined(REBREW_GOLDDE)
+#elif defined(REBREW_GOLDDETL)
 unsigned char _dpad_71da65[3];
 #endif

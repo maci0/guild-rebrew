@@ -17,7 +17,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLD 0x004b9f20 */
 /* ADDRESS: GOLDTL 0x004ba2e0 */
-/* ADDRESS: GOLDDE 0x004a8390 */
+/* ADDRESS: GOLDDETL 0x004a8390 */
 int gm_HandleMsg2cPostWorkerNews(int* input)
 {
 	char* ents[8];

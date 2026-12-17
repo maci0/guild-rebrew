@@ -36,7 +36,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void d3_UpdateObjectCameraTransform(char*, char*, int);
 Vec3* __stdcall D3DXVec3Project(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
 
-/* ADDRESS: GOLDDE 0x0051cea0 */
+/* ADDRESS: GOLDDETL 0x0051cea0 */
 void d3_UpdateCharacterBoxSelection(void)
 {
 	int x0;

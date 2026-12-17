@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void io_FormatTextBuffer(void*, int, int);
 
-/* ADDRESS: GOLDDE 0x004e34b0 */
+/* ADDRESS: GOLDDETL 0x004e34b0 */
 int gm_HandleIntimidationPrivilege(void* entity, void* command)
 {
 	int kind;

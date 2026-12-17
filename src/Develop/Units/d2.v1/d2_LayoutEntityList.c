@@ -11,13 +11,13 @@ void d2_PositionControl(int, int, int);
  * xor eax on any exit); the sole observed caller at 0x005a5744 ignores
  * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
  * limitation, not native-evidenced void. */
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x589ed0: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x589ed0: paired native operands (D18) */
 #define ADDR_8680B4 0x810154
 #else
 #define ADDR_8680B4 0x8680b4
 #endif
 /* ADDRESS: GOLDTL 0x005a51c0 */
-/* ADDRESS: GOLDDE 0x00589ed0 */
+/* ADDRESS: GOLDDETL 0x00589ed0 */
 int d2_LayoutEntityList(unsigned char* entity)
 {
 	int* p;

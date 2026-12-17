@@ -36,7 +36,7 @@ int main_RunFrameLoop(void*, int);
 void cm_SendCopyEntityData(char* msg);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005a2ed0 */
+/* ADDRESS: GOLDDETL 0x005a2ed0 */
 void d2_ShowAnschwaerzenDialog(int selected_obj)
 {
 	int cancel_btn;

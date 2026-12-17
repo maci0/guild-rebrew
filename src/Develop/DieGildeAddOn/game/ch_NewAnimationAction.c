@@ -6,7 +6,7 @@
 /* clang-format on */
 void ch_ExecPlayAnimation(void);
 
-/* ADDRESS: GOLDDE 0x00405550 */
+/* ADDRESS: GOLDDETL 0x00405550 */
 char* ch_NewAnimationAction(int a1, char* s, int a3, float a4)
 {
 	CH_ACTION_RECORD* e;

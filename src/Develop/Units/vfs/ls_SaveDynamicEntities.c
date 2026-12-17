@@ -5,7 +5,7 @@
 
 unsigned int vfs_fwrite(void*, int, int, void*);
 
-/* ADDRESS: GOLDDE 0x00508440 */
+/* ADDRESS: GOLDDETL 0x00508440 */
 int ls_SaveDynamicEntities(void* stream)
 {
 	int i;

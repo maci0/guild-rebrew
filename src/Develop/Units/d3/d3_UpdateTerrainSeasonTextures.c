@@ -16,7 +16,7 @@ int d3_ResolveTexturePath(char*);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDTL 0x00516040 */
-/* ADDRESS: GOLDDE 0x00500ab0 */
+/* ADDRESS: GOLDDETL 0x00500ab0 */
 void d3_UpdateTerrainSeasonTextures(void)
 {
 	char buf[0x80];

@@ -20,7 +20,7 @@ void d3_FreeObjectAnimation(char*);
 void d3_AnimateObjectTransform(char*, int*, int*, int, int);
 
 /* ADDRESS: GOLDTL 0x0052ae80 */
-/* ADDRESS: GOLDDE 0x00514090 */
+/* ADDRESS: GOLDDETL 0x00514090 */
 void d3_UpdateCameraAtScreenEdges(void)
 {
 	int miny;

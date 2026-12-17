@@ -34,7 +34,7 @@ int cm_AppendCommandSyncField(int, int, int, int*);
 int d2_GetControlValue(int);
 
 /* ADDRESS: GOLDTL 0x00595e20 */
-/* ADDRESS: GOLDDE 0x0057b8e0 */
+/* ADDRESS: GOLDDETL 0x0057b8e0 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 {
 	unsigned int tbl1[9][4] = {{2, 0}, {2, 0}, {2, 0}, {3, 0}, {4, 0}, {3, 2}, {4, 2}, {4, 3}, {4, 4}};

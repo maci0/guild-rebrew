@@ -26,7 +26,7 @@ extern float flt_1_5259255em6;
  * expires; the live records are counted and, once the emitter is enabled, the
  * free records up to half its capacity are seeded and the dirty flag cleared. */
 /* ADDRESS: GOLDTL 0x00417870 */
-/* ADDRESS: GOLDDE 0x00415670 */
+/* ADDRESS: GOLDDETL 0x00415670 */
 char d3_UpdateBloodSprayParticles(char* emitter, int timeNow)
 {
 	Rec* rec;

@@ -27,7 +27,7 @@ typedef struct Slot {
 char* d2_GetResourceData(int idx);
 
 /* ADDRESS: GOLDTL 0x00472050 */
-/* ADDRESS: GOLDDE 0x00465450 */
+/* ADDRESS: GOLDDETL 0x00465450 */
 int d2_GetElementResourceSize(int slot, int* w, int* h)
 {
 	Slot* s;

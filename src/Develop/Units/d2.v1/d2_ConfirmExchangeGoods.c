@@ -49,7 +49,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLD 0x0059d560 */
-/* ADDRESS: GOLDDE 0x0058b3c0 */
+/* ADDRESS: GOLDDETL 0x0058b3c0 */
 int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 {
 	int res;

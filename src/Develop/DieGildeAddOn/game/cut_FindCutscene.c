@@ -18,7 +18,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-/* ADDRESS: GOLDDE 0x004d3230 */
+/* ADDRESS: GOLDDETL 0x004d3230 */
 Ent114* cut_FindCutscene(int type, int key)
 {
 	int i;

@@ -5,7 +5,7 @@ extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDDE 0x0040c510 */
+/* ADDRESS: GOLDDETL 0x0040c510 */
 /* ADDRESS: GOLD 0x0040c7e0 */
 int SitDown(char** character, char** animation_name)
 {

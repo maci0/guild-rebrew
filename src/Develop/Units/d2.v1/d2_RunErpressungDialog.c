@@ -77,7 +77,7 @@ void io_FormatTextBuffer(char*, int, ...);
 #define ERPRESSUNG_MESSAGE (*(char**) &g_14ac864)
 #endif
 /* ADDRESS: GOLDTL 0x005d5930 */
-/* ADDRESS: GOLDDE 0x005b7190 */
+/* ADDRESS: GOLDDETL 0x005b7190 */
 /* ADDRESS: GOLD 0x005c96a0 */
 int d2_RunErpressungDialog(void* entity, void* request)
 {

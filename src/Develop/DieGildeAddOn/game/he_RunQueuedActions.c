@@ -4,7 +4,7 @@ extern void (*he_EventDispatchHandlers[])(unsigned char*);
 
 void he_CancelInvalidBuildingAction(unsigned char*);
 
-/* ADDRESS: GOLDDE 0x0052d410 */
+/* ADDRESS: GOLDDETL 0x0052d410 */
 void he_RunQueuedActions(void)
 {
 	int i;

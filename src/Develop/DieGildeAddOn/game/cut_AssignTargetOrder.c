@@ -27,7 +27,7 @@ void d2_ShowStatusBanner(char* a);
 int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 
 /* ADDRESS: GOLDTL 0x004d1020 */
-/* ADDRESS: GOLDDE 0x004be310 */
+/* ADDRESS: GOLDDETL 0x004be310 */
 /* ADDRESS: GOLD 0x004cffd0 */
 int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 {

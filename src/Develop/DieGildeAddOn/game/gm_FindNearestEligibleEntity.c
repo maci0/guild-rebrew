@@ -8,7 +8,7 @@ int gm_CheckEntityType(unsigned char* geb);
 int gm_IsWarehouse(unsigned char* geb);
 
 /* ADDRESS: GOLDTL 0x00504db0 */
-/* ADDRESS: GOLDDE 0x004f0130 */
+/* ADDRESS: GOLDDETL 0x004f0130 */
 unsigned char* gm_FindNearestEligibleEntity(unsigned char* self, int kind)
 {
 	float best;

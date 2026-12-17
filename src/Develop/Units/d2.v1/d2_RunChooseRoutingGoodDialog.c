@@ -45,7 +45,7 @@ typedef struct D2_ROUTE_NODE {
  * dialog closes and returns the picked target. */
 
 /* ADDRESS: GOLDTL 0x004bea00 */
-/* ADDRESS: GOLDDE 0x004ac580 */
+/* ADDRESS: GOLDDETL 0x004ac580 */
 int d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 {
 	D2_ROUTE_NODE* node;

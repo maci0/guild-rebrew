@@ -9,7 +9,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 extern char io_ShiftKeyDown[];
 extern char io_LastKeyScancode;
 
-/* ADDRESS: GOLDDE 0x00578120 */
+/* ADDRESS: GOLDDETL 0x00578120 */
 void main_ProcessGameHotkeys(void)
 {
 	char c;

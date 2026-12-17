@@ -36,7 +36,7 @@ void evt_CallScriptFunction(int, int, char*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-/* ADDRESS: GOLDDE 0x005730b0 */
+/* ADDRESS: GOLDDETL 0x005730b0 */
 int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 {
 	int cancel;

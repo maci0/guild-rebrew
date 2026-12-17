@@ -7,7 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);
 
-/* ADDRESS: GOLDDE 0x00537d50 */
+/* ADDRESS: GOLDDETL 0x00537d50 */
 void he_AllocApTraitAction(char* action)
 {
 	char* existing;

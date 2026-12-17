@@ -13,7 +13,7 @@ unsigned short gm_RandomMod(int);
 int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 
-/* ADDRESS: GOLDDE 0x00553e60 */
+/* ADDRESS: GOLDDETL 0x00553e60 */
 void he_StartInitBetrieb(char* o)
 {
 	int x;

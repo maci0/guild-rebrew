@@ -11,7 +11,7 @@ void d2_SetClipRect(int left, int top, int right, int bottom)
 }
 #else
 /* ADDRESS: GOLDTL 0x0047a040 */
-/* ADDRESS: GOLDDE 0x004692f0 */
+/* ADDRESS: GOLDDETL 0x004692f0 */
 void d2_SetClipRect(int left, int top, int right, int bottom)
 {
 	d2_ClipLeft = left;

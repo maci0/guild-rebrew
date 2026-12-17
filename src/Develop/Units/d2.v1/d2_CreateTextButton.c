@@ -74,7 +74,7 @@ int d2_CreateTextButton(int x, int y, int resourceId, int text)
 }
 #else
 /* ADDRESS: GOLDTL 0x00468cf0 */
-/* ADDRESS: GOLDDE 0x0045c670 */
+/* ADDRESS: GOLDDETL 0x0045c670 */
 int d2_CreateTextButton(int x, int y, int resourceId, int text)
 {
 	int idx;

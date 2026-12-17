@@ -23,7 +23,7 @@ extern char str_dummy_EINGANG[];
 #define MOVE_DEFAULT_NAME ((void*) str_dummy_EINGANG)
 
 /* ADDRESS: GOLDTL 0x00407390 */
-/* ADDRESS: GOLDDE 0x00406530 */
+/* ADDRESS: GOLDDETL 0x00406530 */
 void ch_Move2Universe(char* a0)
 {
 	char* action;
