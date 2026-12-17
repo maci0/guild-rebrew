@@ -7255,11 +7255,31 @@ kind = "LIBRARY"
 name = "?sse2_atan2@@YA_KQBM0@Z"
 
 ["D3DX8.0x00641810"]
+size = 336
+file = "src/library_d3dx8.h"
+symbol = "?sse2_SinCos4@@YAXQBMQAM1@Z"
+name = "sse2_SinCos4_YAXQBMQAM1_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-17T04:09:30+00:00"
+
+[["D3DX8.0x00641810".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxtrigsse2.obj ?sse2_SinCos4 is the unique stock match at GoldTL 0x641810 (336 bytes). ?sse_SinCos4 belongs to d3dxtrigsse.obj and already has its D3DX8 row at 0x641040."
+changed_at = "2026-12-17T04:09:30.322911+00:00"
+counterpart_va = 0
+
+["D3DX8.0x00641810".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?sse_SinCos4@@YAXQBMQAM1@Z"
 kind = "LIBRARY"
 name = "?sse_SinCos4@@YAXQBMQAM1@Z"
 
+["D3DX8.0x00641810".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_SinCos4@@YAXQBMQAM1@Z"
+name = "sse2_SinCos4_YAXQBMQAM1_Z"
+kind = "LIBRARY"
 ["D3DX8.0x00641980"]
 file = "src/library_d3dx8.h"
 symbol = "_a_atan"
@@ -915109,73 +915129,6 @@ kind = "LIBRARY"
 size = 487
 
 ["GOLDTL.0x005ea5c0".binding_history.replacement]
-["GOLDTL.0x005eae41"]
-file = "src/library_d3dx8.h"
-symbol = "?LoadDIB@CD3DXImage@@AAEJPBXK@Z"
-name = "?LoadDIB@CD3DXImage@@AAEJPBXK@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:11:02+00:00"
-size = 212
-
-["GOLDTL.0x005ebb0d"]
-file = "src/library_d3dx8.h"
-symbol = "?LoadTGA@CD3DXImage@@AAEJPBXK@Z"
-name = "?LoadTGA@CD3DXImage@@AAEJPBXK@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005ec28a"]
-file = "src/library_d3dx8.h"
-symbol = "?LoadPNG@CD3DXImage@@AAEJPBXK@Z"
-name = "?LoadPNG@CD3DXImage@@AAEJPBXK@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:13:15+00:00"
-size = 220
-
-["GOLDTL.0x005ec820"]
-file = "src/library_d3dx8.h"
-symbol = "?LoadDDS@CD3DXImage@@AAEJPBXK@Z"
-name = "?LoadDDS@CD3DXImage@@AAEJPBXK@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005ed326"]
-file = "src/library_d3dx8.h"
-symbol = "?TF_SetupTriangle@@YAPAEIIH@Z"
-name = "?TF_SetupTriangle@@YAPAEIIH@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005ed62f"]
-file = "src/library_d3dx8.h"
-symbol = "?BltTriangle3D@CD3DXBlt@@IAEJXZ"
-name = "?BltTriangle3D@CD3DXBlt@@IAEJXZ"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005ede93"]
-file = "src/library_d3dx8.h"
-symbol = "?mmx_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z"
-name = "?mmx_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:16:48+00:00"
-size = 8
-
-["GOLDTL.0x005ef2fe"]
-file = "src/library_d3dx8.h"
-symbol = "?BltBox2D@CD3DXBlt@@IAEJXZ"
-name = "?BltBox2D@CD3DXBlt@@IAEJXZ"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x005efcb3"]
 updated_by = "rehome"
 updated_at = "2026-10-25T10:19:03+00:00"
@@ -915193,59 +915146,10 @@ name = "?BltLinear2D@CD3DXBlt@@IAEJXZ"
 kind = "LIBRARY"
 
 ["GOLDTL.0x005efcb3".binding_history.replacement]
-["GOLDTL.0x005f07ca"]
-file = "src/library_d3dx8.h"
-symbol = "?BltTriangle2D@CD3DXBlt@@IAEJXZ"
-name = "?BltTriangle2D@CD3DXBlt@@IAEJXZ"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:19:10+00:00"
-size = 253
-
-["GOLDTL.0x005f0b6c"]
-file = "src/library_d3dx8.h"
-symbol = "?Blt@CD3DXBlt@@QAEJPAUD3DX_BLT@@0K@Z"
-name = "?Blt@CD3DXBlt@@QAEJPAUD3DX_BLT@@0K@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x005f0d20"]
 file = "src/library_d3dx8.h"
 symbol = "?Lock@CD3DXLockSurface@@QAEJPAUD3DX_BLT@@PAUIDirect3DSurface8@@PBUtagPALETTEENTRY@@PBUtagRECT@@KK@Z"
 name = "?Lock@CD3DXLockSurface@@QAEJPAUD3DX_BLT@@PAUIDirect3DSurface8@@PBUtagPALETTEENTRY@@PBUtagRECT@@KK@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005f1de4"]
-file = "src/library_d3dx8.h"
-symbol = "?ColorKey@CD3DXCodec@@IAEXPAUD3DXCOLOR@@@Z"
-name = "?ColorKey@CD3DXCodec@@IAEXPAUD3DXCOLOR@@@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005f3e56"]
-file = "src/library_d3dx8.h"
-symbol = "?Decode@CD3DXCodec_X1R5G5B5@@UAEXIIPAUD3DXCOLOR@@@Z"
-name = "?Decode@CD3DXCodec_X1R5G5B5@@UAEXIIPAUD3DXCOLOR@@@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005f48ea"]
-file = "src/library_d3dx8.h"
-symbol = "?Decode@CD3DXCodec_V16U16@@UAEXIIPAUD3DXCOLOR@@@Z"
-name = "?Decode@CD3DXCodec_V16U16@@UAEXIIPAUD3DXCOLOR@@@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x005f4a27"]
-file = "src/library_d3dx8.h"
-symbol = "?Decode@CD3DXCodec_A2W10V10U10@@UAEXIIPAUD3DXCOLOR@@@Z"
-name = "?Decode@CD3DXCodec_A2W10V10U10@@UAEXIIPAUD3DXCOLOR@@@Z"
 kind = "LIBRARY"
 updated_by = "match"
 updated_at = "2026-10-24T14:28:50+00:00"
@@ -915267,14 +915171,6 @@ name = "?Create@CD3DXCodec@@SAPAV1@PAUD3DX_BLT@@@Z"
 kind = "LIBRARY"
 
 ["GOLDTL.0x005f62f9".binding_history.replacement]
-["GOLDTL.0x005f764c"]
-file = "src/library_d3dx8.h"
-symbol = "?get_sos@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z"
-name = "?get_sos@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x005fbdb4"]
 updated_by = "rehome"
 updated_at = "2026-10-25T10:19:03+00:00"
@@ -915292,39 +915188,6 @@ name = "?OptimizeAlpha@@YAXPAM0PBMI@Z"
 kind = "LIBRARY"
 
 ["GOLDTL.0x005fbdb4".binding_history.replacement]
-["GOLDTL.0x005fdd69"]
-file = "src/library_d3dx8.h"
-symbol = "?alloc_small@D3DX@@YAPAXPAUjpeg_common_struct@1@HI@Z"
-name = "?alloc_small@D3DX@@YAPAXPAUjpeg_common_struct@1@HI@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:24:59+00:00"
-size = 181
-
-["GOLDTL.0x005fe377"]
-file = "src/library_d3dx8.h"
-symbol = "?access_virt_sarray@D3DX@@YAPAPAEPAUjpeg_common_struct@1@PAUjvirt_sarray_control@1@IIE@Z"
-name = "?access_virt_sarray@D3DX@@YAPAPAEPAUjpeg_common_struct@1@PAUjvirt_sarray_control@1@IIE@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x006018f6"]
-file = "src/library_d3dx8.h"
-symbol = "?decode_mcu@D3DX@@YAEPAUjpeg_decompress_struct@1@PAPAY0EA@F@Z"
-name = "?decode_mcu@D3DX@@YAEPAUjpeg_decompress_struct@1@PAPAY0EA@F@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x00603611"]
-file = "src/library_d3dx8.h"
-symbol = "?ycck_cmyk_convert@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z"
-name = "?ycck_cmyk_convert@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x00604766"]
 updated_by = "rehome"
 updated_at = "2026-10-25T10:19:03+00:00"
@@ -915342,31 +915205,6 @@ name = "?median_cut@D3DX@@YAHPAUjpeg_decompress_struct@1@PAUbox@1@HH@Z"
 kind = "LIBRARY"
 
 ["GOLDTL.0x00604766".binding_history.replacement]
-["GOLDTL.0x006052c3"]
-file = "src/library_d3dx8.h"
-symbol = "?jinit_2pass_quantizer@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
-name = "?jinit_2pass_quantizer@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:27:05+00:00"
-size = 55
-
-["GOLDTL.0x006053d6"]
-file = "src/library_d3dx8.h"
-symbol = "?select_ncolors@D3DX@@YAHPAUjpeg_decompress_struct@1@QAH@Z"
-name = "?select_ncolors@D3DX@@YAHPAUjpeg_decompress_struct@1@QAH@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x00605b4b"]
-file = "src/library_d3dx8.h"
-symbol = "?quantize_fs_dither@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z"
-name = "?quantize_fs_dither@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x00605de4"]
 updated_by = "rehome"
 updated_at = "2026-10-25T10:19:03+00:00"
@@ -915384,55 +915222,6 @@ name = "?jinit_1pass_quantizer@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
 kind = "LIBRARY"
 
 ["GOLDTL.0x00605de4".binding_history.replacement]
-["GOLDTL.0x00605e6b"]
-file = "src/library_d3dx8.h"
-symbol = "?jpeg_idct_4x4@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z"
-name = "?jpeg_idct_4x4@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x00606180"]
-file = "src/library_d3dx8.h"
-symbol = "?jpeg_idct_2x2@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z"
-name = "?jpeg_idct_2x2@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUjpeg_component_info@1@PAFPAPAEI@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x006067f4"]
-file = "src/library_d3dx8.h"
-symbol = "?pidct8x8llm@D3DX@@YAXPAF00PAPAEIPAE@Z"
-name = "?pidct8x8llm@D3DX@@YAXPAF00PAPAEIPAE@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x00606c56"]
-file = "src/library_d3dx8.h"
-symbol = "?midct8x8llm@D3DX@@YAXPAF00PAPAEIPAE@Z"
-name = "?midct8x8llm@D3DX@@YAXPAF00PAPAEIPAE@Z"
-kind = "LIBRARY"
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:27:54+00:00"
-size = 367
-
-["GOLDTL.0x0060730e"]
-file = "src/library_d3dx8.h"
-symbol = "?pidct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z"
-name = "?pidct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
-["GOLDTL.0x00607669"]
-file = "src/library_d3dx8.h"
-symbol = "?midct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z"
-name = "?midct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z"
-kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-10-24T14:28:50+00:00"
-
 ["GOLDTL.0x0060c319"]
 file = "src/library_libcmt.h"
 symbol = "?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z"
@@ -937052,29 +936841,6 @@ size = 265
 file = "src/library_d3dx8.h"
 symbol = "?crc32@D3DX@@YAKKPBEI@Z"
 name = "crc32_D3DX_YAKKPBEI_Z"
-kind = "LIBRARY"
-["GOLDTL.0x00641810"]
-size = 336
-updated_by = "rehome"
-updated_at = "2026-11-21T18:05:45+00:00"
-file = "src/library_d3dx8.h"
-symbol = "?sse2_SinCos4@@YAXQBMQAM1@Z"
-name = "sse2_SinCos4_YAXQBMQAM1_Z"
-kind = "LIBRARY"
-
-[["GOLDTL.0x00641810".binding_history]]
-action = "rebind"
-reason = "d3dx8 d3dxtrigsse2.obj ?sse2_SinCos4@@YAXQBMQAM1@Z: unique masked byte match of the object section at 0x641810 (other symbol)"
-changed_at = "2026-11-21T18:05:45.120930+00:00"
-counterpart_va = 0
-
-["GOLDTL.0x00641810".binding_history.previous]
-size = 336
-
-["GOLDTL.0x00641810".binding_history.replacement]
-file = "src/library_d3dx8.h"
-symbol = "?sse2_SinCos4@@YAXQBMQAM1@Z"
-name = "sse2_SinCos4_YAXQBMQAM1_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0055f590"]
 size = 48
