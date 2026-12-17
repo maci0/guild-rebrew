@@ -1,13 +1,13 @@
-#include <math.h>
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <math.h>
 
 extern float flt_0_0;
 extern double dbl_0_0001f;
 
-void __stdcall thunk_FUN_005ebbac(float* out, float* in);
+float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
 typedef struct {
 	float x;
@@ -40,7 +40,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	o.z = o.z / *(float*) (e + 0x18);
 	uv.x = ((float) gx - d3_ViewportCenterX) / d3_ProjectionDist;
 	uv.y = ((float) gy - d3_ViewportCenterY) / d3_ProjectionScaleY;
-	thunk_FUN_005ebbac(m, (float*) (d3_ActiveCamera + 0x18c));
+	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
 	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
 	p.z = m[6] * uv.y + m[2] * uv.x + m[10];

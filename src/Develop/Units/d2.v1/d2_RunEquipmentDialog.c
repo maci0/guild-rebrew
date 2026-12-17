@@ -57,7 +57,7 @@ int d2_UpdateTrainingRows(int, int);
 int d2_SetLabelText(int, char*);
 int d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
-int __itoa(int, char*, int);
+char* _itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
 /* ADDRESS: GOLDDE 0x005a9190 */
@@ -261,7 +261,7 @@ refresh_equipment_grid:
 			training_row_cursor += 0x10;
 		} while ((int) training_row_cursor < ((int) d2_TrainingRows + 0x800));
 	}
-	__itoa(d2_TrainingRowCount, training_count_text, 10);
+	_itoa(d2_TrainingRowCount, training_count_text, 10);
 	d2_SetLabelText(scroll_count_label, training_count_text);
 	if (io_RightButtonReleased != 0) {
 		if (CountDisplayCounters() == 0) {
