@@ -31,13 +31,14 @@ void he_StartMissionCheck(char*);
 void he_RunMissionCheck(char*);
 void he_FreeActionHandlerThunk(char*);
 
-/* 1-byte ret no-op handler (ICF-folded per edition) pushed at +0x1a8. */
+/* 1-byte ret no-op handler pushed at +0x1a8; Gold and GoldDETL fold it into a shared no-op. */
 #if defined(REBREW_GOLD)
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00541cb0)
 #elif defined(REBREW_GOLDDETL)
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00413700)
 #else
-#define HE_NOOP_RUN_HANDLER ((handler) 0x00575700)
+void he_RunAction0x4dNoop(char*);
+#define HE_NOOP_RUN_HANDLER he_RunAction0x4dNoop
 #endif
 
 /* ADDRESS: GOLDDETL 0x0055b660 */
