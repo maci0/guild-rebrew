@@ -697581,33 +697581,34 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUeberfall.c"
 symbol = "_he_RunUeberfall"
 name = "he_RunUeberfall"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 73.786407
+updated_by = "blocker"
+updated_at = "2026-12-17T08:05:08+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Body compiles at 2180 of 2188 bytes, 79.2% aligned. Remaining: the raid-proximity locals take different stack slots (native count at esp+0x10, door at esp+0x18; candidate swaps them) and the native keeps the building slot in ebx and door in memory, re-testing door before strstr; the native v11 value ladder falls from a failed v11==0 range test into the v11==1 compare, while MSVC threads the known v11==0 to check_r in every if/else-if or goto form tried; the native keeps count in memory and pushes the literal 1 for the second gm_EquipDuelist call."
+similarity = 79.163554
+blocker_delta = 8
 
 ["GOLDTL.0x0056b700".verification]
-source_hash = "030ee6d39fcbeb3f628536d011c2323274ac426c26824bfb3f0c31fabcf7a41e"
+source_hash = "fa4a2b09cdbddb38bbb931b5b6f0d403866c60a78e17b1fbcf4fe14170d4d1a5"
 reference_hash = "395b7fbb99399410624dc01457e17072460be034329b33132fb513c7e318eebc"
 reference_size = "2188"
-headers_hash = "6392d7b031673b677d1f77a8a42ec1e6fc454044a22c76a0c8b5af6480ad13db"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "95ab81668f8fe50d08fec8c430bf66f34c7107d13225fc961b3f6200086e5c1f"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x56b700"
 context_hash = ""
 defines = "(none)"
-input_hash = "8af3788559563c23cd1686811be249bec5b3ea1cf39013af92b7b93392c172cc"
-aligned_pairs = 494
+input_hash = "a851d9aea06b90f44b660d012fcd5f49e0373180185dc5f0cfe762ca96c88748"
+aligned_pairs = 530
 target_instructions = 669
 candidate_instructions = 670
-hunks = 101
-similarity = 73.786407
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:55:28+00:00"
+hunks = 87
+similarity = 79.163554
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:04:46+00:00"
 
 [["GOLDTL.0x0056b700".status_history]]
 old_status = "STUB"
@@ -697620,6 +697621,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-13T12:22:05.108445+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0056b700".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:04:46.077904+00:00"
+updated_by = "test"
 ["GOLDTL.0x00517250"]
 size = 2238
 file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
@@ -873897,29 +873904,29 @@ name = "he_RunUeberfall"
 symbol = "_he_RunUeberfall"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 65.676077
+similarity = 77.893175
 
 ["GOLD.0x005633d0".verification]
-source_hash = "030ee6d39fcbeb3f628536d011c2323274ac426c26824bfb3f0c31fabcf7a41e"
+source_hash = "fa4a2b09cdbddb38bbb931b5b6f0d403866c60a78e17b1fbcf4fe14170d4d1a5"
 reference_hash = "5fc98ea7eb93cff60caa02ea2046cd6889077663aa14e7e2e24a611159036c02"
 reference_size = "2188"
-headers_hash = "6392d7b031673b677d1f77a8a42ec1e6fc454044a22c76a0c8b5af6480ad13db"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "95ab81668f8fe50d08fec8c430bf66f34c7107d13225fc961b3f6200086e5c1f"
+compiler_hash = "e795baeeac04fc06384dae25a42586f661e0caae405a937b183723ae4d7af80e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5633d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1bb45d26e73ea5efc9341548a0fe53e62f0fcba1770f6fbeb30f839645c41445"
-aligned_pairs = 442
+input_hash = "844b35df9f381a00a3182b8c6ecde698d31cdc02e6f18daa9ad73696c4a9791b"
+aligned_pairs = 525
 target_instructions = 670
-candidate_instructions = 676
-hunks = 118
-similarity = 65.676077
-writer = "verify"
+candidate_instructions = 678
+hunks = 100
+similarity = 77.893175
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:05:02+00:00"
 
 [["GOLD.0x005633d0".binding_history]]
 action = "retire"
@@ -1111525,13 +1111532,13 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUeberfall.c"
 name = "he_RunUeberfall"
 kind = "FUNCTION"
 symbol = "_he_RunUeberfall"
-status = "STUB"
-updated_by = "diff"
-updated_at = "2026-12-03T02:22:43+00:00"
+status = "SIZE_MISMATCH"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:05:11+00:00"
 size = 2188
-similarity = 73.566641
-blocker = "comparison direction swap, instruction folding (lea vs mov), jump condition swap, loop rotation / branch layout, zero-extend pattern (xor vs mov)"
-blocker_delta = 1495
+similarity = 78.927773
+blocker = "Body compiles at 2180 of 2188 bytes, 78.9% aligned. Remaining: the raid-proximity locals take different stack slots (native count at esp+0x10, door at esp+0x18; candidate swaps them) and the native keeps the building slot in ebx and door in memory, re-testing door before strstr; the native v11 value ladder falls from a failed v11==0 range test into the v11==1 compare, while MSVC threads the known v11==0 to check_r in every if/else-if or goto form tried; the native keeps count in memory and pushes the literal 1 for the second gm_EquipDuelist call."
+blocker_delta = 8
 
 [["GOLDDETL.0x00551700".status_history]]
 old_status = "MISSING_SIZE"
@@ -1111544,27 +1111551,33 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-02T23:08:53.384712+00:00"
 updated_by = "test"
+
+[["GOLDDETL.0x00551700".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:04:53.670769+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00551700".verification]
-source_hash = "030ee6d39fcbeb3f628536d011c2323274ac426c26824bfb3f0c31fabcf7a41e"
+source_hash = "fa4a2b09cdbddb38bbb931b5b6f0d403866c60a78e17b1fbcf4fe14170d4d1a5"
 reference_hash = "d917202378e1af363480255d7d63778c18b45bc40168f5f3085e1ccdf40e5c20"
 reference_size = "2188"
-headers_hash = "6392d7b031673b677d1f77a8a42ec1e6fc454044a22c76a0c8b5af6480ad13db"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "95ab81668f8fe50d08fec8c430bf66f34c7107d13225fc961b3f6200086e5c1f"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x551700"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "52dcb98f561b07cd0b7d247d0d39de164d620db10ea7de2eb0b3084f3075739c"
-aligned_pairs = 494
+input_hash = "3ec120330b0091b3df9cce3020a26c7139e17da915b88cae974c01bfc43cced0"
+aligned_pairs = 530
 target_instructions = 673
 candidate_instructions = 670
-hunks = 101
-similarity = 73.566641
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:57:40+00:00"
+hunks = 87
+similarity = 78.927773
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:04:53+00:00"
 
 ["GOLDDETL.0x00552af0"]
 file = "src/Develop/DieGildeAddOn/game/he_RunFireEvent.c"
