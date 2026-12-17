@@ -283,13 +283,15 @@ void d3snd_UpdateAmbientSources(void)
 			else {
 				elapsed = (unsigned int) gm_GameTicks * 13 - d3snd_AmbientLastUpdateTick;
 				if (elapsed > 60000 && elapsed < 120000) {
-					volume =
+					int shot_volume;
+
+					shot_volume =
 						(((double) (unsigned int) int_67769c[id] -
 						  (double) ((unsigned int) int_67769c[id] * steps * steps) /
 							  (flt_677684[id] * flt_677684[id])) *
 						 ((2000 - hint) * flt_0_0005));
 					pan = ((sum / volume + flt_1_0) * flt_63_0);
-					sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, volume, 0, 0);
+					sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, shot_volume, 0, 0);
 					d3snd_AmbientLastUpdateTick = (unsigned int) gm_GameTicks * 13;
 				}
 				else if (elapsed > 120000) {
