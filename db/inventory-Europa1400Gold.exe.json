@@ -27742,8 +27742,31 @@
   },
   {
     "va": 5618976,
-    "size": 688,
-    "name": "fcn.0055bd20"
+    "size": 592,
+    "name": "fcn.0055bd20",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 592,
+        "reason": "Gold he_RunSellGebaeudeObjekt and gm_HandleLoesegeld end at their jump tables (0x55bf70, 0x561c40); the next bytes are he_StartGebAbreissen and he_StartEinbruch, byte-identical to GoldTL 0x5641b0 and 0x569f70 modulo relocations",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:39:51.266493+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5619568,
+    "size": 92,
+    "name": "fcn.0055bf70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 92,
+        "reason": "Gold he_RunSellGebaeudeObjekt and gm_HandleLoesegeld end at their jump tables (0x55bf70, 0x561c40); the next bytes are he_StartGebAbreissen and he_StartEinbruch, byte-identical to GoldTL 0x5641b0 and 0x569f70 modulo relocations",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:39:51.266493+00:00"
+      }
+    ]
   },
   {
     "va": 5619664,
@@ -28020,8 +28043,31 @@
   },
   {
     "va": 5642080,
-    "size": 1376,
-    "name": "fcn.00561760"
+    "size": 1248,
+    "name": "fcn.00561760",
+    "extent_history": [
+      {
+        "old_size": 1376,
+        "new_size": 1248,
+        "reason": "Gold he_RunSellGebaeudeObjekt and gm_HandleLoesegeld end at their jump tables (0x55bf70, 0x561c40); the next bytes are he_StartGebAbreissen and he_StartEinbruch, byte-identical to GoldTL 0x5641b0 and 0x569f70 modulo relocations",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:39:51.266493+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5643328,
+    "size": 120,
+    "name": "fcn.00561c40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 120,
+        "reason": "Gold he_RunSellGebaeudeObjekt and gm_HandleLoesegeld end at their jump tables (0x55bf70, 0x561c40); the next bytes are he_StartGebAbreissen and he_StartEinbruch, byte-identical to GoldTL 0x5641b0 and 0x569f70 modulo relocations",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:39:51.266493+00:00"
+      }
+    ]
   },
   {
     "va": 5643456,

@@ -193,15 +193,7 @@ extern int sprintf(char* buf, const char* fmt, ...);
 extern void ls_SaveNetworkGame(char*, char*);
 extern void cm_SaveGameAndWait(int, char*);
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005309d0 */
-int main_RunFrameLoop(int handler_fn, unsigned int flags)
-{
-	/* stub */
-	return 0;
-}
-
-#else
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDETL 0x0051ed60 */
 int main_RunFrameLoop(int handler_fn, unsigned int flags)
@@ -243,6 +235,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			}
 		}
 	}
+#if defined(REBREW_GOLD)
+	if (main_WindowMinimized != 0) {
+		return 1;
+	}
+#endif
 	if (flags & 4) {
 		d2_ProcessMouseInput();
 	}
@@ -623,5 +620,3 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	return result;
 }
-
-#endif
