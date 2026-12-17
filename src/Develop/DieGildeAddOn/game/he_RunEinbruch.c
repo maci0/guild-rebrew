@@ -262,7 +262,7 @@ void he_RunEinbruch(char* action_record)
 					0x5f0,
 					"_NACHRICHTEN_HS_77"
 				);
-				cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), gm_ActiveTownIndex, num);
+				cm_RequestTransferCurrencyNoKill(*(int*) (px + 4), *(int*) (pc + 4), gm_ActiveTownIndex, num);
 			}
 			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_bc);
 			if (q != 0) {
