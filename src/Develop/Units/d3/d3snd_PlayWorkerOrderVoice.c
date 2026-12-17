@@ -23,7 +23,6 @@ void d3snd_PlayWorkerOrderVoice(void)
 	int female_count;
 	register int male_speaker_id;
 	register int female_speaker_id;
-	int sample_bank;
 
 	female_count = 0;
 	male_count = 0;
@@ -101,9 +100,8 @@ void d3snd_PlayWorkerOrderVoice(void)
 	else {
 		if (male_speaker_id == 0xffff) {
 		no_representative:
-			sample_bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
-			d3snd_PlaySoundEffect(male_speaker_id = -5, sample_bank, str_MITTLERE_GUNST, -1);
-			return;
+			male_speaker_id = -5;
+			favor_sum_or_tier = 1;
 		}
 		if (favor_sum_or_tier == 0) {
 			d3snd_PlaySoundEffect(

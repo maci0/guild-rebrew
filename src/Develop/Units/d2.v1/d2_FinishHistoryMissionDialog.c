@@ -80,8 +80,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 	}
 	else if (r == 0xff) {
 		gm_SelectedMissionIndex = -1;
-		m.x10 = 1;
 		m.id = ent->entity_id;
+		m.x10 = 1;
 		h = cm_RequestSysMessage(10, &m);
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();
@@ -90,8 +90,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 	}
 	else {
 		gm_AllocMissionJob(ent->entity_id, r, 1);
-		m.x10 = 0;
 		m.id = ent->entity_id;
+		m.x10 = 0;
 		h = cm_RequestSysMessage(10, &m);
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();

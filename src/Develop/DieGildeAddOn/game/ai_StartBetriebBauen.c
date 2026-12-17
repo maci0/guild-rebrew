@@ -93,12 +93,11 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 		if (other == 0) {
 			diff = 0;
 		}
-		else if (*other != 7) {
+		else if (*other == 7) {
+			diff = -1;
+		} else {
 			diff = (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
 				   (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1;
-		}
-		else {
-			diff = -1;
 		}
 		if (diff >= 0 && (float) diff / (float) sum < 0.33f) {
 			clear_byte_count = 0x18;
@@ -161,8 +160,8 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 				t = gm_CheckStatLevel(*ent, v);
 				if (t != 0) {
 					t = gm_GetOppositeStatIndex(t);
-					type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *p].level;
 					t = t / 2 + t % 2;
+					type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *p].level;
 					if (type < t && v != 7) {
 						tmp = gm_GetTypeProductValue(*p + 1);
 						tmp = ((float) tmp * 0.3f);

@@ -176,7 +176,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		}
 	}
 	else {
-		if (A->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->f_2c && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
+		if (((CH_CHARACTER_RECORD*) o)->f_2c != A->entity_id.s32 && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
 			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
 			if (k < 0) {
 				goto end;
