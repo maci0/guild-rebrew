@@ -32,6 +32,8 @@ void d2_CloseTutorialProgress(void)
 
 #if defined(REBREW_GOLDDETL)
 #define TUTORIAL_STATE 0x618de0
+#elif defined(REBREW_GOLD)
+#define TUTORIAL_STATE 0x5eec60
 #else
 #define TUTORIAL_STATE 0x665f08
 #endif
