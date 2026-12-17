@@ -64,7 +64,6 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 	int horiz;
 	int step;
 	int off;
-	int count;
 	int mode;
 	int surf;
 	char buf[32];
@@ -186,9 +185,9 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 			);
 			step = *(short*) (d2_FileObjTable + 0x1a0 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
 			h = *(short*) (d2_FileObjTable + 0x1a2 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
-			count = (*(int*) (b + 0xc) - horiz * 2) / step;
+			saved = (*(int*) (b + 0xc) - horiz * 2) / step;
 			i = 0;
-			if (i < count) {
+			if (i < saved) {
 				off = 0;
 				do {
 					d2_DrawSpriteFromSet(
@@ -207,13 +206,13 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 					);
 					off += step;
 					i++;
-				} while (i < count);
+				} while (i < saved);
 			}
 			step = *(short*) (d2_FileObjTable + 0x398 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
 			vert = *(short*) (d2_FileObjTable + 0x39a + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
-			count = (*(int*) (b + 0x10) - cornerHeight * 2) / vert;
+			saved = (*(int*) (b + 0x10) - cornerHeight * 2) / vert;
 			i = 0;
-			if (count > 0) {
+			if (saved > 0) {
 				do {
 					if (i == 0) {
 						d2_DrawSpriteFromSet(
@@ -231,7 +230,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 							8
 						);
 					}
-					else if (i == count - 1) {
+					else if (i == saved - 1) {
 						d2_DrawSpriteFromSet(
 							*(int*) (b + 4) + 10,
 							*(int*) (b + 8) + vert * i + cornerHeight,
@@ -264,7 +263,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 						);
 					}
 					i++;
-				} while (i < count);
+				} while (i < saved);
 			}
 		}
 		else {
@@ -284,9 +283,9 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 				surf,
 				3
 			);
-			count = (*(int*) (b + 0xc) - 0x10) >> 3;
+			saved = (*(int*) (b + 0xc) - 0x10) >> 3;
 			i = 0;
-			if (count > 0) {
+			if (saved > 0) {
 				do {
 					d2_DrawSpriteFromSet(*(int*) (b + 4) + 8 + i * 8, *(int*) (b + 8), destinationSurface, surf, 5);
 					d2_DrawSpriteFromSet(
@@ -297,11 +296,11 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 						8
 					);
 					i++;
-				} while (i < count);
+				} while (i < saved);
 			}
-			count = (*(int*) (b + 0x10) - 0x10) >> 3;
+			saved = (*(int*) (b + 0x10) - 0x10) >> 3;
 			i = 0;
-			if (count > 0) {
+			if (saved > 0) {
 				do {
 					d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8) + 8 + i * 8, destinationSurface, surf, 0xb);
 					d2_DrawSpriteFromSet(
@@ -312,7 +311,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 						0xd
 					);
 					i++;
-				} while (i < count);
+				} while (i < saved);
 			}
 			if ((char) (*(unsigned int*) (b + 0x14) >> 8) < 0) {
 				d2_DrawSpriteFromSet(*(int*) (b + 4) - 2, *(int*) (b + 8) - 2, destinationSurface, surf, 0x10);

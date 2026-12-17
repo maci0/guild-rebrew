@@ -132,7 +132,6 @@ void d2_HandleTextInput(void)
 		return;
 	case 15: {
 		ComboList* list;
-		int* p;
 		int i;
 		D2_CTRL_VIEW* controls;
 
@@ -141,9 +140,9 @@ void d2_HandleTextInput(void)
 			if (d2_ComboCycleIndex >= list->count - 1) {
 				d2_ComboCycleIndex = -1;
 			}
-			for (i = d2_ComboCycleIndex + 1, p = list->items + i; i < list->count; i++, p++) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[*p].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[*p].D2_CTRL_HIDDEN == 0) {
+			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -152,9 +151,9 @@ void d2_HandleTextInput(void)
 			if (d2_ComboCycleIndex == 0) {
 				d2_ComboCycleIndex = list->count;
 			}
-			for (i = d2_ComboCycleIndex - 1, p = list->items + i; i >= 0; i--, p--) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[*p].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[*p].D2_CTRL_HIDDEN == 0) {
+			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
+					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -162,13 +161,13 @@ void d2_HandleTextInput(void)
 		goto tail15;
 	found15:
 		d2_ComboCycleIndex = i;
-		*(volatile int*) &(((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG) = 0;
-		controls = *(volatile D2_CTRL_VIEW**) &d2_Controls;
+		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+		controls = (D2_CTRL_VIEW*) d2_Controls;
 		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
 		controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
 		d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
 		d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-		*(volatile int*) &d2_ActiveControlIdleState = 0;
+		d2_ActiveControlIdleState = 0;
 	tail15:
 		if (d2_TextCaretElementId != -1) {
 			d2_DestroyElement(d2_TextCaretElementId);

@@ -84,6 +84,7 @@ int d2_LoadResourceFile(char* path, char* name)
 	int index;
 	int save;
 	int j;
+	int base;
 
 	f = fopen(path, str_rb);
 	fseek(f, 0, 2);
@@ -111,17 +112,18 @@ int d2_LoadResourceFile(char* path, char* name)
 	((VfsEntry*) d2_FileObjTable)[index].flags &= 0xfd;
 	kind = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (kind == 5 || kind == 8) {
-		save = index;
-		for (j = 0; (int) *(unsigned short*) (buf + 4) - 1 > j;) {
+		base = index;
+		for (j = 0; j < (int) *(unsigned short*) (buf + 4) - 1;) {
 			D2_SHAPE_ENTRY* p;
 			index++;
 			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
 			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
-			p = d2_GetBankEntry(buf, ++j);
+			j++;
+			p = d2_GetBankEntry(buf, j);
 			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
 			((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
-			((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[save].kind;
-			((VfsEntry*) d2_FileObjTable)[index].parent = save;
+			((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[base].kind;
+			((VfsEntry*) d2_FileObjTable)[index].parent = base;
 		}
 	}
 	free(buf);

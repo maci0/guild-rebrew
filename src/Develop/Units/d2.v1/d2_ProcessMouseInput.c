@@ -154,19 +154,12 @@ void d2_ProcessMouseInput(void)
 	if (MOUSE_HIT_WINDOW != -1) {
 		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
 		MOUSE_CHILD_INDEX = -1;
-		v4 = 0;
 		v5 = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
-		v7 = MOUSE_FIELD((int) v5, 0x2c, 0x2c);
-		if (v7 > 0) {
-			v5 = (int*) MOUSE_FIELD((int) v5, 0x28, 0x28);
-			do {
-				if (*v5 == MOUSE_CONTROL_ID) {
-					MOUSE_CHILD_INDEX = v4;
-					break;
-				}
-				v4 += 1;
-				v5 = v5 + 1;
-			} while (v4 < v7);
+		for (v4 = 0; v4 < MOUSE_FIELD((int) v5, 0x2c, 0x2c); v4++) {
+			if (((int*) MOUSE_FIELD((int) v5, 0x28, 0x28))[v4] == MOUSE_CONTROL_ID) {
+				MOUSE_CHILD_INDEX = v4;
+				break;
+			}
 		}
 	}
 	else {
@@ -262,11 +255,11 @@ void d2_ProcessMouseInput(void)
 			MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
 			v2 = MOUSE_DIMENSION(v4, 6, 8);
 			if (MOUSE_Y > v2 + 0xa) {
-				v6 = MOUSE_DIMENSION(v4, 0xa, 0x10);
-				if (MOUSE_Y < v2 + v6 - 0xa) {
-					v6 -= 0x18;
-					v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6 + 4;
-					MOUSE_FIELD(v4, 0x248, 0x258) = v7;
+				if (MOUSE_Y < v2 + MOUSE_DIMENSION(v4, 0xa, 0x10) - 0xa) {
+					v6 = MOUSE_DIMENSION(v4, 0xa, 0x10) - 0x18;
+					v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6;
+					MOUSE_FIELD(v4, 0x248, 0x258) = v7 + 4;
+					v7 += 4;
 					v2 = v7 / MOUSE_FONT_HEIGHT;
 					MOUSE_FIELD(v4, 0x238, 0x248) = v2;
 					MOUSE_FIELD(v4, 0x34, 0x44) = MOUSE_FIELD(v4, 0x38 + v2 * 4, 0x48 + v2 * 4);
