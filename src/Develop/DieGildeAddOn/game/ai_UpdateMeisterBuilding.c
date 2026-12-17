@@ -42,6 +42,7 @@ extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 extern int ai_ProductionGoodsCount; /* building count */
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -333,7 +334,7 @@ done:
 	ai_CancelBlockedActions(bld, 4);
 	r = 0;
 	put.eligible_worker_count = r;
-	goods = (char*) gm_EntitySlotTable - 2;
+	goods = (char*) gm_SlotTableKindView;
 	do {
 		if (*(unsigned char*) (goods + 6) <= 0) {
 			continue;
@@ -359,7 +360,7 @@ done:
 		((void (*)(int, int, int, int))
 			 he_AssignActionSlot)(bld->building_context, 0, *(unsigned short*) (goods - 2), 0);
 		put.eligible_worker_count = ++r;
-	} while ((goods += sizeof(ENTITY_RECORD)) < (char*) ENTITY_SCAN_END);
+	} while ((int) (goods += sizeof(ENTITY_RECORD)) < ENTITY_SCAN_END);
 	if (ai_MeisterDebugState.owner == bld->building_context) {
 		ai_MeisterHelperCount = r;
 	}
