@@ -393,7 +393,14 @@ void he_RunEinbruch(char* action_record)
 			num = gm_QueryEntities(searched_building->object_list_head.s32, 2, 6, 0, 0x2a);
 			gm_EvalEntityInventoryValue((char*) searched_building, &c0);
 			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) c0);
-			num = (((float) gm_GetBuildingTechEffect((char*) searched_building, 7, 1) * 0.0025f + 1.0f) * (float) hits);
+			num =
+				(((float) gm_GetBuildingTechEffect(
+					  (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0),
+					  1,
+					  1
+				  ) * 0.0025f +
+				  1.0f) *
+				 (float) hits);
 			num = num < 0 ? 0 : num;
 			io_FormatTextBuffer(loot_summary_buffer, EINBRUCH_AMOUNT_FORMAT, num);
 			strcat(loot_summary_buffer, loot_line_buffer);
