@@ -1755,9 +1755,10 @@ int g_5eb830 = 0;
 int g_5eb8a8 = 0;
 int g_5eb8d8 = 0;
 int g_5eb8e0 = 0;
-int g_5eb8e8 = 0;
+double g_5eb8e8 = 0;
 int g_5eb8f0 = 0;
 int g_5eb8f8 = 0;
+float g_5eb94c = 0;
 unsigned int g_5eed78 = 0;
 unsigned int g_5eed7c = 0;
 char g_5f1084[1] = {0};
@@ -1840,11 +1841,18 @@ int g_6f1c00 = 0;
 int g_6f23fc = 0;
 unsigned short g_6f25b8 = 0;
 int g_6f2618 = 0;
+int g_6f261c = 0;
+int g_6f2620 = 0;
 int g_6f2f68 = 0;
 int g_6f2f6c = 0;
 int g_6f2f70 = 0;
 unsigned short g_6f2f74 = 0;
 int g_6f2f78 = 0;
+int g_6fab40[1] = {0};
+void* g_74db40[1] = {0};
+int g_74e1e0[1] = {0};
+int g_7585e4 = 0;
+int g_758ca4[1] = {0};
 int g_75e130 = 0;
 int g_75e134 = 0;
 int g_75e138 = 0;
@@ -2002,6 +2010,7 @@ int g_9baa08 = 0;
 int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
+short g_a68d2c = 0;
 int g_active_player_count = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -3323,7 +3332,6 @@ char str_evt_script[11] = {0};
 char str_evt_t_funcs[1] = {0};
 char str_evt_t_vars[1] = {0};
 char str_evt_var[8] = {0};
-char str_f3_alwin_t_d[13] = {0};
 char str_f3_init_Gebaeude_des_Typs_s_allokiert[38] = {0};
 char str_f3_sv_OpenBook_b[17] = {0};
 char str_fmt_02i[1] = {0};
@@ -3411,7 +3419,6 @@ char str_menu_options_advance_gfx[25] = {0};
 char str_menu_options_game[18] = {0};
 char str_menu_options_gfx[17] = {0};
 char str_message_filter_mask[20] = {0};
-char str_messagebox[11] = {0};
 char str_minus[2] = {0};
 char str_misc_Messagebox[1] = {0};
 char str_misc_Messagebox_NONE_PERGA[1] = {0};
@@ -4148,6 +4155,15 @@ void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
 int __cdecl evt_PrintStub(void)
 {
 	return 0;
+}
+
+void __cdecl fcn_00505230(char* slot, int a, int b)
+{
+}
+
+char* __cdecl fcn_005b22d0(int a, int* b, char* c, int d, int e)
+{
+	return (void*) 0;
 }
 
 void __cdecl gm_ClearMissionJobs(void)

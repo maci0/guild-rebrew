@@ -1087,6 +1087,9 @@ char* g_143a978[1] = {0};
 char* g_143b3d8[1] = {0};
 char* g_143c860[1] = {0};
 int g_143f030 = 0;
+int g_14400d8 = 0;
+int g_144019c = 0;
+int g_14401a0 = 0;
 int g_14401c4 = 0;
 int g_144089c = 0;
 int g_14408cc = 0;
@@ -1422,10 +1425,11 @@ double g_5eb838 = 0;
 int g_5eb8a8 = 0;
 int g_5eb8d8 = 0;
 int g_5eb8e0 = 0;
-int g_5eb8e8 = 0;
+double g_5eb8e8 = 0;
 int g_5eb8f0 = 0;
 int g_5eb8f8 = 0;
 float g_5eb910 = 0;
+float g_5eb94c = 0;
 float g_5ebaa0 = 0;
 float g_5ebb94 = 0;
 float g_5ebb98 = 0;
@@ -1612,6 +1616,7 @@ int g_6ed9d4 = 0;
 int g_6f0450 = 0;
 int g_6f0458 = 0;
 int g_6f045c = 0;
+unsigned short* g_6f0460 = 0;
 int g_6f0468 = 0;
 int g_6f0720 = 0;
 int g_6f0748 = 0;
@@ -1630,6 +1635,8 @@ int g_6f23fc = 0;
 int g_6f2448 = 0;
 unsigned short g_6f25b8 = 0;
 int g_6f2618 = 0;
+int g_6f261c = 0;
+int g_6f2620 = 0;
 unsigned int g_6f263c = 0;
 int* g_6f267c = 0;
 int* g_6f2f60 = 0;
@@ -1659,6 +1666,11 @@ char g_6f5e42[1] = {0};
 void* g_6f5e78 = 0;
 int g_6f5e80[8] = {0};
 int g_6f5ea0 = 0;
+int g_6fab40[1] = {0};
+void* g_74db40[1] = {0};
+int g_74e1e0[1] = {0};
+int g_7585e4 = 0;
+int g_758ca4[1] = {0};
 int g_75e130 = 0;
 int g_75e134 = 0;
 int g_75e138 = 0;
@@ -1718,7 +1730,7 @@ unsigned char g_7e23e1 = 0;
 unsigned char g_7e23e2 = 0;
 char g_7e2430[5] = {0};
 char* g_7e3f30 = 0;
-char g_7e3f94[1] = {0};
+unsigned short g_7e3f94 = 0;
 int g_7e4408[1] = {0};
 int g_7e4468 = 0;
 int g_7e446c = 0;
@@ -1800,7 +1812,7 @@ int g_9baa08 = 0;
 int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
-int g_a68d2c = 0;
+short g_a68d2c = 0;
 int g_active_player_count = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -3083,7 +3095,6 @@ char str_evt_sc_Vars[1] = {0};
 char str_evt_t_funcs[1] = {0};
 char str_evt_t_vars[1] = {0};
 char str_evt_var[8] = {0};
-char str_f3_alwin_t_d[13] = {0};
 char str_fmt_02i[1] = {0};
 char str_fmt_i[1] = {0};
 char str_fmt_i_pct[5] = {0};
@@ -3191,7 +3202,6 @@ char str_menu_loadgame_new[1] = {0};
 char str_menu_options_game[18] = {0};
 char str_menu_options_gfx[17] = {0};
 char str_message_filter_mask[20] = {0};
-char str_messagebox[11] = {0};
 char str_minus[2] = {0};
 char str_misc_Messagebox[1] = {0};
 char str_misc_advancegame[1] = {0};
@@ -4577,10 +4587,6 @@ void __cdecl d2_RunEquipmentDialog(char* a)
 {
 }
 
-void __cdecl d2_RunFireExtinguishDialog(char* a)
-{
-}
-
 void __cdecl d2_RunFriedhofSeanceMenu(void* a)
 {
 }
@@ -4840,10 +4846,6 @@ int __cdecl d2_ShowModalMessageBox(char* a, int b)
 }
 
 void __cdecl d2_ShowPersonalbuch(char* a, char* b)
-{
-}
-
-void __cdecl d2_ShowSellGebaeudeDialog(char* a)
 {
 }
 
@@ -5453,7 +5455,11 @@ void __cdecl fcn_004fb890(int* a)
 {
 }
 
-void __cdecl fcn_00521180(int a0, int a1)
+void __cdecl fcn_00505230(char* slot, int a, int b)
+{
+}
+
+void __cdecl fcn_00521180(int a, int b)
 {
 }
 
@@ -5475,6 +5481,11 @@ void __cdecl fcn_0058d800(int a0, int a1)
 
 void __cdecl fcn_0058dde0(int a0, int a1, int a2, int a3)
 {
+}
+
+char* __cdecl fcn_005b22d0(int a, int* b, char* c, int d, int e)
+{
+	return (void*) 0;
 }
 
 void __cdecl fcn_005be500(int a, int b, int c, int d, void* e, int f)

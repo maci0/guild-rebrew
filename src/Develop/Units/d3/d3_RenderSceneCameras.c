@@ -22,6 +22,16 @@ extern char d3_RenderSubViewFlag;
 extern char d3_QuadViewEnabled;
 extern char d3_RenderSceneCamerasBusy;
 
+typedef struct {
+	unsigned int w;
+	unsigned int h;
+	char pad8[0x4c - 8];
+	int f4c;
+	int f50;
+	int f54;
+} D3_INIT_CONFIG;
+extern D3_INIT_CONFIG d3_InitConfig;
+
 /* ADDRESS: GOLDTL 0x004441c0 */
 void d3_RenderSceneCameras(void)
 {
@@ -32,59 +42,59 @@ void d3_RenderSceneCameras(void)
 
 	if (!d3_RenderSceneCamerasBusy && d3_Initialized && d3_SceneRenderLock <= 0) {
 		v4 = d3_QuadViewEnabled;
-		displayValue = *(int*) 0x1052a34;
+		displayValue = d3_InitConfig.f54;
 		d3_RenderSceneCamerasBusy = 1;
 		if (v4) {
 			d3_SetViewport(
-				((*(unsigned int*) 0x10529e0 >> 1) - 1),
-				(*(unsigned int*) 0x10529e4 >> 1),
+				((d3_InitConfig.w >> 1) - 1),
+				(d3_InitConfig.h >> 1),
 				0,
 				0,
-				*(int*) 0x1052a2c,
-				*(int*) 0x1052a30,
+				d3_InitConfig.f4c,
+				d3_InitConfig.f50,
 				displayValue,
-				*(int*) 0x10529e0,
-				*(int*) 0x10529e4
+				d3_InitConfig.w,
+				d3_InitConfig.h
 			);
 			d3_SetActiveCamera(d3_TopViewCamera);
 			d3_RenderScene(0x17e, 0);
 			d3_SetViewport(
-				(*(unsigned int*) 0x10529e0 >> 1),
-				(*(unsigned int*) 0x10529e4 >> 1),
-				(*(unsigned int*) 0x10529e0 >> 1),
+				(d3_InitConfig.w >> 1),
+				(d3_InitConfig.h >> 1),
+				(d3_InitConfig.w >> 1),
 				0,
-				*(int*) 0x1052a2c,
-				*(int*) 0x1052a30,
-				*(int*) 0x1052a34,
-				*(int*) 0x10529e0,
-				*(int*) 0x10529e4
+				d3_InitConfig.f4c,
+				d3_InitConfig.f50,
+				d3_InitConfig.f54,
+				d3_InitConfig.w,
+				d3_InitConfig.h
 			);
 			d3_SetActiveCamera(d3_FrontViewCamera);
 			d3_RenderScene(0x17e, 0);
-			displayValue = *(unsigned int*) 0x10529e4 >> 1;
+			displayValue = d3_InitConfig.h >> 1;
 			d3_SetViewport(
-				(*(unsigned int*) 0x10529e0 >> 1),
+				(d3_InitConfig.w >> 1),
 				(displayValue - 1),
 				0,
 				(displayValue + 1),
-				*(int*) 0x1052a2c,
-				*(int*) 0x1052a30,
-				*(int*) 0x1052a34,
-				*(int*) 0x10529e0,
-				*(int*) 0x10529e4
+				d3_InitConfig.f4c,
+				d3_InitConfig.f50,
+				d3_InitConfig.f54,
+				d3_InitConfig.w,
+				d3_InitConfig.h
 			);
 			d3_SetActiveCamera(d3_SideViewCamera);
 			d3_RenderScene(0x17e, 0);
 			d3_SetViewport(
-				(*(unsigned int*) 0x10529e0 >> 1),
-				((*(unsigned int*) 0x10529e4 >> 1) - 1),
-				(*(unsigned int*) 0x10529e0 >> 1),
-				((*(unsigned int*) 0x10529e4 >> 1) + 1),
-				*(int*) 0x1052a2c,
-				*(int*) 0x1052a30,
-				*(int*) 0x1052a34,
-				*(int*) 0x10529e0,
-				*(int*) 0x10529e4
+				(d3_InitConfig.w >> 1),
+				((d3_InitConfig.h >> 1) - 1),
+				(d3_InitConfig.w >> 1),
+				((d3_InitConfig.h >> 1) + 1),
+				d3_InitConfig.f4c,
+				d3_InitConfig.f50,
+				d3_InitConfig.f54,
+				d3_InitConfig.w,
+				d3_InitConfig.h
 			);
 			d3_SetActiveCamera(d3_MegaCamera);
 			((void (*)(int, char)) d3_RenderScene)(0x17e, d3_RenderSubViewFlag);
@@ -92,15 +102,15 @@ void d3_RenderSceneCameras(void)
 		}
 		else {
 			d3_SetViewport(
-				*(unsigned int*) 0x10529e0,
-				*(unsigned int*) 0x10529e4,
+				d3_InitConfig.w,
+				d3_InitConfig.h,
 				0,
 				0,
-				*(int*) 0x1052a2c,
-				*(int*) 0x1052a30,
+				d3_InitConfig.f4c,
+				d3_InitConfig.f50,
 				displayValue,
-				*(int*) 0x10529e0,
-				*(int*) 0x10529e4
+				d3_InitConfig.w,
+				d3_InitConfig.h
 			);
 			if (d3_DebugSelectedNode && *(int*) (d3_DebugSelectedNode + 0x218) == 3) {
 				d3_SetActiveCamera(d3_DebugSelectedNode);
@@ -130,14 +140,13 @@ void d3_RenderSceneCameras(void)
 				return;
 			case 5:
 			case 6:
-				displayValue = *((float*) p + 0x24);
 				sprintf(
 					formatBuffer,
 					str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff,
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),
-					displayValue,
+					(int) *((float*) p + 0x24),
 					(int) *((float*) p + 0x25),
 					(double) *((float*) p + 0x26),
 					p

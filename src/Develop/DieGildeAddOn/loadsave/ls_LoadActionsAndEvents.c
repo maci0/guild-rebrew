@@ -1,169 +1,194 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int he_MaxActiveEventIndex, he_ActiveActionCount;
-#include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_messagebox[11];
-extern char str_f3_alwin_t_d[13];
-extern int he_ActionSlots;
-extern int he_EventDeals;
-
-/* ADDRESS: GOLD 0x0051fbc0 */
+typedef struct HE_ACTION {
+	unsigned char kind;
+	char unk_01[3];
+	int serial;
+	unsigned short house;
+	char unk_0a[2];
+	int owner;
+	int unk_10;
+	int unk_14[12];
+	char position[0x0e];
+	char unk_52[0x0e];
+	char unk_60[0x0e];
+	char unk_6e[2];
+	int unk_70;
+	void *slot;
+	unsigned char flags;
+	char unk_79[3];
+	void *data;
+	int data_size;
+	int unk_84;
+	int unk_88;
+	int unk_8c[8];
+	char unk_ac[0xa0];
+} HE_ACTION;
+typedef struct {
+	int id;
+	char state;
+	char pad5[3];
+	int has_amount;
+	int owner;
+	int amount;
+	char pos[0x0e];
+	char name[0x80];
+} Deal;
+extern int g_6f261c;
+extern int g_6f2620;
+extern int g_7585e4;
+extern int g_623658;
+extern HE_ACTION g_6fab40[];
+extern HE_ACTION *g_74db40[];
+extern Deal g_74e1e0[];
+extern int g_758ca4[];
+void he_FreeAllActions(void);
+int ls_ReadVfsDataChecked(void *outBuffer, int elementSize, int elementCount, void *streamCtx);
+void *m_alloc(unsigned int size, const char *tag);
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDETL 0x0050de20 */
-int ls_LoadActionsAndEvents(void* stream)
+/* ADDRESS: GOLD 0x0051fbc0 */
+int ls_LoadActionsAndEvents(void *S)
 {
-	unsigned char *record_bytes, *message_data;
-	int record_count, action_payload_size, slot_index, entry_index;
+	HE_ACTION *action;
+	Deal *deal;
+	int *p;
+	int cnt;
+	int c2;
+	int i;
+	int j;
 
 	he_FreeAllActions();
-	if (!ls_ReadVfsDataChecked(&record_count, 4, 1, stream)) {
+	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&action_payload_size, 4, 1, stream)) {
+	if (!ls_ReadVfsDataChecked(&c2, 4, 1, S)) {
 		return 0;
 	}
-	slot_index = 0;
-	he_LastEventSlot = 0;
-	he_MaxActiveEventIndex = 0;
-	he_ActiveActionCount = slot_index;
-	if (record_count > 0) {
-		do {
-			record_bytes = (unsigned char*) (&he_ActionSlots + slot_index * 0x53);
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x00, 1, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x04, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x08, 2, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x0c, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x10, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x14, 0x30, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x44, 0x0e, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x52, 0x0e, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x60, 0x0e, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x70, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x78, 1, 1, stream)) {
-				return 0;
-			}
-			if (ls_SaveVersion >= 0x1002f) {
-				for (entry_index = 0; entry_index < 8; entry_index++) {
-					if (!ls_ReadVfsDataChecked(record_bytes + 0x8c + 4 * entry_index, 4, 1, stream)) {
-						return 0;
-					}
-				}
-			}
-			*(int*) (record_bytes + 0x7c) = 0;
-			*(int*) (record_bytes + 0x80) = 0;
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x80, 4, 1, stream)) {
-				return 0;
-			}
-			if (*(int*) (record_bytes + 0x80) != 0) {
-				message_data = m_alloc(0x400, str_messagebox);
-				*(unsigned char**) (record_bytes + 0x7c) = message_data;
-				if (!ls_ReadVfsDataChecked(message_data, *(int*) (record_bytes + 0x80), 1, stream)) {
+	g_6f261c = 0;
+	g_6f2620 = 0;
+	for (g_7585e4 = 0; g_7585e4 < cnt; g_7585e4++) {
+		action = &g_6fab40[g_7585e4];
+		if (!ls_ReadVfsDataChecked(&action->kind, 1, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->serial, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->house, 2, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->owner, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->unk_10, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(action->unk_14, 0x30, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(action->position, 0x0e, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(action->unk_52, 0x0e, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(action->unk_60, 0x0e, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->unk_70, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&action->flags, 1, 1, S)) {
+			return 0;
+		}
+		if (g_623658 >= 0x1002f) {
+			for (j = 0; j < 8; j++) {
+				if (!ls_ReadVfsDataChecked(&action->unk_8c[j], 4, 1, S)) {
 					return 0;
 				}
 			}
-			if (record_bytes[0x00] == 0x0c) {
-				if (!ls_ReadVfsDataChecked(record_bytes + 0xac, action_payload_size, 1, stream)) {
-					return 0;
-				}
-				*(unsigned char**) (record_bytes + 0xbc) = m_alloc(0x58, str_f3_alwin_t_d);
-			}
-			else if (record_bytes[0x00] == 0x0d) {
-				if (!ls_ReadVfsDataChecked(record_bytes + 0xac, action_payload_size, 1, stream)) {
-					return 0;
-				}
-				*(int*) (record_bytes + 0xbc) = -1;
-				if (*(int*) (record_bytes + 0x70) == 6) {
-					record_bytes[0xd0] = 0;
-				}
-			}
-			else {
-				if (!ls_ReadVfsDataChecked(record_bytes + 0xac, action_payload_size, 1, stream)) {
-					return 0;
-				}
-			}
-			if (record_bytes[0x78] & 8) {
-				slot_index = he_MaxActiveEventIndex;
-				*(unsigned char**) (0x7d1980 + 4 * slot_index) = record_bytes;
-				he_MaxActiveEventIndex = slot_index + 1;
-			}
-			slot_index = ++he_ActiveActionCount;
-		} while (slot_index < record_count);
-	}
-	he_LastEventSlot = slot_index;
-	if (!ls_ReadVfsDataChecked(&record_count, 4, 1, stream)) {
-		return 0;
-	}
-	{
-		for (record_bytes = (unsigned char*) &he_EventDeals, slot_index = 0; slot_index < record_count;
-			 slot_index++, record_bytes += 0xa4) {
-			*(int*) record_bytes = 0;
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x00, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x04, 1, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x08, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x0c, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x10, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x14, 0x0e, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x22, 0x80, 1, stream)) {
+		}
+		action->data = 0;
+		action->data_size = 0;
+		if (!ls_ReadVfsDataChecked(&action->data_size, 4, 1, S)) {
+			return 0;
+		}
+		if (action->data_size != 0) {
+			action->data = m_alloc(0x400, "messagebox");
+			if (!ls_ReadVfsDataChecked(action->data, action->data_size, 1, S)) {
 				return 0;
 			}
 		}
+		if (action->kind == 12) {
+			if (!ls_ReadVfsDataChecked(action->unk_ac, c2, 1, S)) {
+				return 0;
+			}
+			*(void **) (action->unk_ac + 0x10) = m_alloc(0x58, "f3_alwin_t:d");
+		}
+		else if (action->kind == 13) {
+			if (!ls_ReadVfsDataChecked(action->unk_ac, c2, 1, S)) {
+				return 0;
+			}
+			*(int *) (action->unk_ac + 0x10) = -1;
+			if (action->unk_70 == 6) {
+				action->unk_ac[0x24] = 0;
+			}
+		}
+		else {
+			if (!ls_ReadVfsDataChecked(action->unk_ac, c2, 1, S)) {
+				return 0;
+			}
+		}
+		if (action->flags & 8) {
+			g_74db40[g_6f2620++] = action;
+		}
 	}
-	if (!ls_ReadVfsDataChecked(&record_count, 4, 1, stream)) {
+	g_6f261c = g_7585e4;
+	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
 		return 0;
 	}
-	if (0 < record_count) {
-		record_bytes = (unsigned char*) 0x7dcae4;
-		entry_index = 0;
-		do {
-			if (!ls_ReadVfsDataChecked(record_bytes - 4, 1, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x00, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x04, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x08, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(record_bytes + 0x0c, 0x40, 1, stream)) {
-				return 0;
-			}
-			record_bytes += 0x50;
-		} while (++entry_index < record_count);
+	for (i = 0; i < cnt; i++) {
+		g_74e1e0[i].id = 0;
+		if (!ls_ReadVfsDataChecked(&g_74e1e0[i].id, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_74e1e0[i].state, 1, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_74e1e0[i].has_amount, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_74e1e0[i].owner, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_74e1e0[i].amount, 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(g_74e1e0[i].pos, 0x0e, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(g_74e1e0[i].name, 0x80, 1, S)) {
+			return 0;
+		}
+	}
+	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
+		return 0;
+	}
+	for (j = 0; j < cnt; j++) {
+		if (!ls_ReadVfsDataChecked(&g_758ca4[j * 0x14 - 1], 1, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_758ca4[j * 0x14], 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_758ca4[j * 0x14 + 1], 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_758ca4[j * 0x14 + 2], 4, 1, S)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_758ca4[j * 0x14 + 3], 0x40, 1, S)) {
+			return 0;
+		}
 	}
 	return 1;
 }
