@@ -632429,14 +632429,15 @@ name = "he_TransportStadtStadt"
 file = "src/Develop/DieGildeAddOn/game/he_TransportStadtStadt.c"
 symbol = "_he_TransportStadtStadt"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T11:56:15+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "4 bytes short (1300/1304). Native pushes the d3_TransformPoint destination (lea ecx,[esp+0x24]; push ecx) before the dummy-or-scene-object select branch and flushes add esp,0xc before gm_IsWarehouse; separate statement, if-assignment, ternary-in-argument and inline-helper spellings all select first and merge the pop into add esp,0x10"
 similarity = 96.634615
+blocker_delta = 4
 
 ["GOLDTL.0x0055df80".verification]
-source_hash = "2e8c2d0882ebdb8f1c348287360020ad1f30ce40e5523d0291ab4362922317b2"
+source_hash = "8309a9d0b77bf3a5519d81d4f246a57f67ebca6277750bb8efb94d3ffe9c9739"
 reference_hash = "7dc5a9c29e014410586cdcc63ef38b5a9f996a8726709a0d96d3e5dd34b535b9"
 reference_size = "1304"
 headers_hash = "0189e249d37e8778bedb3073aa1338f3cb28f9deb5e3049ddb48fd0981086fbd"
@@ -632447,7 +632448,7 @@ module = "GOLDTL"
 va = "0x55df80"
 context_hash = ""
 defines = "(none)"
-input_hash = "b07c32994d00f0b9ac0168904cf0e2e9226f5ed409ec827b1c5db562fe49a994"
+input_hash = "a7b6acd56ca6b1b03b4a4e3cab865d5bd7fefaa389f0014219b2f18545cebfb4"
 aligned_pairs = 402
 target_instructions = 417
 candidate_instructions = 415
@@ -632455,7 +632456,7 @@ hunks = 17
 similarity = 96.634615
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:48:38+00:00"
+measured_at = "2026-12-17T11:55:56+00:00"
 
 [["GOLDTL.0x0055df80".status_history]]
 old_status = "STUB"
@@ -888816,11 +888817,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c"
 name = "he_RunTitleGrantEvent"
 symbol = "_he_RunTitleGrantEvent"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:44:14+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T11:54:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1 byte short (1334/1335). Native computes the house slot pointer before the gm_LocalPlayerSlot compare (mov cx,[edi+8]; mov eax,ecx; cmp with cx). Hoisting the rec assignment above the compare reproduces that prologue but swaps esi/edi for the action record and lookup result in the rest of the body (83.2%); declaration order and register hints do not move it"
 similarity = 92.721164
+blocker_delta = 1
 
 ["GOLDTL.0x00554f00".verification]
 source_hash = "05c4b0567011ba6955215f85a6c7819f5ea611550785fae7cf2acdc04534ffbf"
