@@ -26,22 +26,19 @@ extern unsigned char g_entity_base[];
 void gm_MaintainNpcPopulation(void)
 {
 	ENTITY_SLOT* q;
-	BOOL tmp;
 	unsigned char* s;
 	ENTITY_SLOT* p;
 	unsigned char* e;
-	unsigned char fifteen;
 	int active;
 	int count;
 	int top;
 	int passes;
-	int rnd2;
 	DWORD handle;
 	int val;
 	int syncVal;
 	int initFlag;
 
-	count ^= count;
+	count = 0;
 	top = 0;
 	active = 0;
 	s = g_slot_table;
@@ -51,8 +48,6 @@ void gm_MaintainNpcPopulation(void)
 		}
 		s += 0x21c;
 	}
-	while ((int) s < ADDR_85A0A0)
-		;
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
@@ -72,7 +67,6 @@ void gm_MaintainNpcPopulation(void)
 			s += 0x21c;
 		}
 	} while ((int) s < ADDR_85A0A2);
-	fifteen = 0x0f;
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
@@ -82,7 +76,7 @@ void gm_MaintainNpcPopulation(void)
 		if ((float) active > 652.8f && e[2] == 8) {
 			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((!p || p->entity_state.u8 == fifteen) && (!q || (*q).entity_state.u8 == fifteen)) {
+			if ((!p || p->entity_state.u8 == 0x0f) && (!q || (*q).entity_state.u8 == 0x0f)) {
 				if (gm_IsEntityOrphaned(e)) {
 					val = (-(*(float*) (0x1c + e) + 1.0f));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
@@ -94,7 +88,7 @@ void gm_MaintainNpcPopulation(void)
 		if (e[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) e)) {
 			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p->entity_state.u8 != fifteen) || (q && q->entity_state.u8 != fifteen)) {
+			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f)) {
 				goto cont3;
 			}
 			syncVal = 3;
