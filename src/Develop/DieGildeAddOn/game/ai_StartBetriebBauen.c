@@ -86,20 +86,13 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 		idx += 0xa9;
 	}
 	if (sum != 0) {
-		int diff;
 		unsigned char* other;
 
 		other = *(unsigned char**) ((char*) ent + 0x170);
-		if (other == 0) {
-			diff = 0;
-		}
-		else if (*other == 7) {
-			diff = -1;
-		} else {
-			diff = (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
-				   (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1;
-		}
-		if (diff >= 0 && (float) diff / (float) sum < 0.33f) {
+		if (other == 0 || (*other != 7 && (float) ((int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
+												   (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1) /
+												  (float) sum <
+											  0.33f)) {
 			clear_byte_count = 0x18;
 			clear_destination = &o1;
 			__asm {
