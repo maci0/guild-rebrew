@@ -116,8 +116,12 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 		return 0;
 	}
 	gm_CollectBuildingStock(meister->home_building.p, &st2, 0);
-	for (trade_cart_index = 0; trade_cart_index < ai_TradeCartCount && n <= 3; trade_cart_index++) {
-
+	for (trade_cart_index = 0; trade_cart_index < ai_TradeCartCount; trade_cart_index++) {
+		if (n > 3) {
+			/* clang-format off */
+			__asm { int 3 }
+			/* clang-format on */
+		}
 		trade_cart = ai_TradeCartList[trade_cart_index];
 		if (*(unsigned char*) (trade_cart + 0x12) < 0x21) {
 			memset(&m, 0, 0xf8);
