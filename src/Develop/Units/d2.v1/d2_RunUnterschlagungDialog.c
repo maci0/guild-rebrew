@@ -59,7 +59,7 @@ int d2_RunUnterschlagungDialog(char* entity, int* request)
 	}
 	else if (h == 4) {
 		q = *(u16**) (a1 + 0x21c);
-		if (q == 2) {
+		if (q == 0) {
 			return 0x60;
 		}
 		p = q;
