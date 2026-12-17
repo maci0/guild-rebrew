@@ -48,7 +48,7 @@ void* gm_AddObjekt(int, unsigned int, int);
 #pragma clang diagnostic pop
 #endif
 
-extern unsigned char g_current_season;
+extern unsigned char gm_ActiveTownIndex;
 
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
@@ -3832,13 +3832,13 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	}
 	if (*(int*) (cmd + 0x23) != 0) {
 		if (dest_dynamic_entity == (short*) 0 && resolved_dynamic != (short*) 0 && *resolved_dynamic == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (cmd + 0x18));
+			capacity_check = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) * (ushort*) (cmd + 0x18));
 			if (capacity_check != (char*) 0) {
 				*(int*) (capacity_check + 0x18) = *(int*) (capacity_check + 0x18) + *(int*) (cmd + 0x1f);
 			}
 		}
 		if (source_dynamic_entity != (short*) 0 && *source_dynamic_entity == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (cmd + 0x18));
+			capacity_check = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) * (ushort*) (cmd + 0x18));
 			if (capacity_check != (char*) 0) {
 				*(int*) (capacity_check + 0x1c) = *(int*) (capacity_check + 0x1c) + *(int*) (cmd + 0x1f);
 			}
@@ -4489,7 +4489,7 @@ int cm_ExProdObjekt(int msg, char* result)
 				return 1;
 			}
 			*(uint*) (obj_entry + 7) = *(int*) (obj_entry + 7) - (uint) material_iter[-4] * quantity;
-			recipe = gm_FindSlotById((uint) g_current_season, (uint) *material_iter);
+			recipe = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) *material_iter);
 			if (recipe != (char*) 0) {
 				*(uint*) (recipe + 0x14) = *(int*) (recipe + 0x14) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 			}
@@ -4528,7 +4528,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	if (production_cap != 0) {
 		*(int*) (production_cap + 0x4d) = *(int*) (production_cap + 0x4d) + (int) production_value;
 	}
-	recipe = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (msg + 0x14));
+	recipe = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) * (ushort*) (msg + 0x14));
 	if (recipe != (char*) 0) {
 		*(uint*) (recipe + 0x10) = *(int*) (recipe + 0x10) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 	}
@@ -6521,7 +6521,7 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 		gv_UpgradeField((uchar*) building);
 	}
 
-	gm_ObjectsAvailble((uint) g_current_season);
+	gm_ObjectsAvailble((uint) gm_ActiveTownIndex);
 
 	if (result != (char*) 0) {
 		*result = '\x02';

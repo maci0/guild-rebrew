@@ -2689,11 +2689,6 @@ command.c.obj : error LNK2001: unresolved external symbol _gm_ClientModeFlags
 cm_ExCreateCutsceneEntry.c.obj : error LNK2001: unresolved external symbol _gm_ClientModeFlags
 ai_StepEntityTurns.c.obj : error LNK2001: unresolved external symbol _gm_ClientModeFlags
 cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _gm_ClientModeFlags
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_current_season
-command.c.obj : error LNK2001: unresolved external symbol _g_current_season
-alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _g_current_season
-friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_current_season
-spiel.c.obj : error LNK2001: unresolved external symbol _g_current_season
 d2_UpdateSelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_SelectedBuilding
 d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_SelectedBuilding
 d3_FocusCameraOnEntity.c.obj : error LNK2001: unresolved external symbol _d2_SelectedBuilding

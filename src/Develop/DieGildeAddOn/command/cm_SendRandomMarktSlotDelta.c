@@ -3,7 +3,6 @@
 
 #if defined(REBREW_SERVERDE)
 #define gm_MarketStockTable ((char*) &gm_MarketSlots)
-#define gm_ActiveTownIndex g_current_season
 #else
 unsigned short gm_RandomMod(int n);
 float eval_ObjektPreis2Credits(int id, int pct);
@@ -42,6 +41,5 @@ void cm_SendRandomMarktSlotDelta(void)
 }
 
 #if defined(REBREW_SERVERDE)
-#undef gm_ActiveTownIndex
 #undef gm_MarketStockTable
 #endif

@@ -598,7 +598,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		gm_AddObjekt(*(int*) (found_record + 2), *(int*) (cmd_payload + 0x14), 2);
 	}
 
-	gm_ObjectsAvailble((int) (unsigned char) g_current_season);
+	gm_ObjectsAvailble((int) (unsigned char) gm_ActiveTownIndex);
 	*(int*) (slot + 0x1cc) = *(int*) (slot + 0x1cc) | 4;
 
 	return *(unsigned short*) slot;
@@ -651,7 +651,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 			if (query != 0) {
 				gm_AddObjekt(*(int*) ((char*) query + 2), *(int*) (obj + 8), 2);
 			}
-			gm_ObjectsAvailble(g_current_season);
+			gm_ObjectsAvailble(gm_ActiveTownIndex);
 			return 1;
 		}
 	}
@@ -1247,7 +1247,7 @@ int ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* n
 	*need_rank = level + 2;
 	*need_money = (int) ((percent + percent + 500.0f) * (level * 0.25f + 1.0f) * count * 32.0f);
 	if (*(int*) (entity + 0x194) >= *need_rank &&
-		gm_SumStoreCount(*(int*) (entity + 0x178), g_current_season) >= *need_money) {
+		gm_SumStoreCount(*(int*) (entity + 0x178), gm_ActiveTownIndex) >= *need_money) {
 		return 1;
 	}
 	return 0;

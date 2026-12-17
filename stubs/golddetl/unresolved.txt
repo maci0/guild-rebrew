@@ -89,7 +89,6 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _g_relationship_matri
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
 command.c.obj : error LNK2001: unresolved external symbol _hst_DueHistoryScrollActive
 d2_InitProdSettingControls.c.obj : error LNK2001: unresolved external symbol _g_entity_type_table
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_current_season
 d3_SnapCameraToEntity.c.obj : error LNK2001: unresolved external symbol _d2_SelectedBuilding
 command.c.obj : error LNK2001: unresolved external symbol _g_const_0_0
 command.c.obj : error LNK2001: unresolved external symbol _gm_CharacterStatScale

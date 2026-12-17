@@ -1150,9 +1150,9 @@ int gv_HireProductionWorker(void* req)
 		*(int*) ((char*) *(void**) ((char*) slot + 0x10) + j * 0x44) = -1;
 	}
 	if (*(int*) ((char*) req + 0x13) > 0) {
-		word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
+		word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &gm_ActiveTownIndex * 189];
 		gm_SubObjectNoKill(*(int*) ((char*) entity2 + 4), word1, *(int*) ((char*) req + 0x13));
-		word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
+		word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &gm_ActiveTownIndex * 189];
 		ftol_val = (int) (*(int*) ((char*) req + 0x13) * gv_GraveOwnerShare[*(int*) ((char*) req + 0xc)]);
 		gm_AddObjekt(
 			*(int*) ((char*) &g_entity_id_field + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c),
@@ -1225,11 +1225,11 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 				if (*(int*) ((char*) building + 0x13) > 0) {
 					obj4 = *(int*) ((char*) object + 4);
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-					word1 =
-						(unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
+					word1 = (unsigned short)
+						g_entity_slot_table[(unsigned int) *(unsigned char*) &gm_ActiveTownIndex * 189];
 					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
-					word2 =
-						(unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
+					word2 = (unsigned short)
+						g_entity_slot_table[(unsigned int) *(unsigned char*) &gm_ActiveTownIndex * 189];
 					ftol_val = (int) (*(int*) ((char*) building + 0x13) *
 									  gv_GraveOwnerShare[*(int*) ((char*) building + 0xc)]);
 					gm_AddObjekt(
@@ -1728,7 +1728,7 @@ done:
 	if (count > 0) {
 		gm_SubObjectNoKill(
 			*(int*) ((char*) a + 4),
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
+			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + gm_ActiveTownIndex * 756),
 			count
 		);
 		/* fild re-reads the field (0x10011b7c) instead of the register, and
@@ -1736,7 +1736,7 @@ done:
 		i = (int) ((float) *(int*) ((char*) cmd + 0x11) * gv_GraveOwnerShare[*(int*) ((char*) cmd + 0xd)]);
 		gm_AddObjekt(
 			*(int*) ((int) g_slot_table + 4 + (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
+			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + gm_ActiveTownIndex * 756),
 			i
 		);
 	}
@@ -1839,13 +1839,13 @@ done:
 	if (count > 0) {
 		gm_SubObjectNoKill(
 			*(int*) ((char*) entity + 4),
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
+			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + gm_ActiveTownIndex * 756),
 			count
 		);
 		i = (int) ((float) *(int*) ((char*) a + 0x11) * gv_GraveOwnerShare[*(int*) ((char*) a + 0xd)]);
 		gm_AddObjekt(
 			*(int*) ((int) g_slot_table + 4 + (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
+			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + gm_ActiveTownIndex * 756),
 			i
 		);
 	}
@@ -2322,7 +2322,6 @@ float gv_GetUpgradeBonus(char* graveyard)
 #if defined(REBREW_SERVERDE)
 /* Compile the consecutive client helpers in the German graveyard unit.
  * LINK counts their relocations before discarding their bodies. */
-#define gm_ActiveTownIndex g_current_season
 #define gm_ConvertUnitsToAmount gm_UnitsToAmount
 #define lpGebaeudeINST g_entity_ptr
 #define lpGebaeudePROT g_entity_type_table

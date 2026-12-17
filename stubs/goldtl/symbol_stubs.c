@@ -2034,7 +2034,6 @@ double g_const_half = 0;
 float g_const_neg_1_0 = 0;
 void* g_crash_callback = 0;
 char g_crash_dump_all_frames = 0;
-unsigned char g_current_season = 0;
 double g_dbl_6628f0 = 0;
 double g_dbl_662908 = 0;
 double g_dbl_662950 = 0;

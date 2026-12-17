@@ -25,11 +25,12 @@
 /* Shared prototype-table pointer; declaration only, not a new allocation. */
 extern char* g_item_def_table;
 
-extern int gm_ActiveObjectCount;       /* 0x10035450, src/bss_layout/bss_head2.c */
-extern int gm_NextObjectId;            /* 0x10030b6c, spiel_data.c */
-extern int gm_CurrentYear;             /* 0x10035880, src/bss_layout/bss_late.c */
-extern int gm_ActiveCharacterCount;    /* 0x10035434, src/bss_layout/bss_head2.c */
-extern unsigned char g_current_season; /* 0x10035439 */
+extern int gm_ActiveObjectCount;          /* 0x10035450, src/bss_layout/bss_head2.c */
+extern int gm_NextObjectId;               /* 0x10030b6c, spiel_data.c */
+extern int gm_ItemAmountPerTradeUnit[16]; /* 0x10030eac, spiel_data.c */
+extern int gm_CurrentYear;                /* 0x10035880, src/bss_layout/bss_late.c */
+extern int gm_ActiveCharacterCount;       /* 0x10035434, src/bss_layout/bss_head2.c */
+extern unsigned char gm_ActiveTownIndex;  /* 0x10035439, src/bss_layout/bss_head2.c */
 
 /* ADDRESS: SERVER 0x100256cc */
 extern const float g_const_0_0;
@@ -131,8 +132,6 @@ extern float d3_CameraTargetPos[3];
 extern int d3_ActiveCameraAnimation;
 
 extern int d2_CurrentWindowId;
-
-extern unsigned char gm_ActiveTownIndex;
 
 extern char gm_EntitySlotTable[];
 

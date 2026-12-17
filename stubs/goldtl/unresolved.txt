@@ -7623,11 +7623,6 @@ alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _lpGebaeudeP
 ai_EvaluateMeister.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
 ai_RunResourceMaster.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
 ai_CalcMeisterDiebe.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
-spiel.c.obj : error LNK2001: unresolved external symbol _g_current_season
-alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _g_current_season
-command.c.obj : error LNK2001: unresolved external symbol _g_current_season
-friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_current_season
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_current_season
 spiel.c.obj : error LNK2001: unresolved external symbol _g_relationship_matrix_secondary
 alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _g_relationship_matrix_secondary
 command.c.obj : error LNK2001: unresolved external symbol _g_relationship_matrix_secondary

@@ -1248,7 +1248,7 @@ void gm_ObjectsAvailble(int season)
 	}
 
 	market_slots = (char*) &gm_MarketSlots + season * 0x2a90;
-	if (season != g_current_season) {
+	if (season != gm_ActiveTownIndex) {
 		return;
 	}
 	for (item_index = 0; item_index < 0x55; item_index++) {
@@ -1496,7 +1496,7 @@ float gm_GetSlotPrice(int season, int slot)
 	id = *(unsigned short*) &gm_SEASON_TABLES[season][0x10 + slot * 0x80];
 	def = g_item_def_table + id * 0x40 + id;
 	store = gm_FindTavernServing(id);
-	if (store == 0 && season != g_current_season) {
+	if (store == 0 && season != gm_ActiveTownIndex) {
 		e = (char*) gm_FindKind47ByOwner(season);
 		if (e != 0) {
 			store = (char*) gm_ff_Objekt(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
@@ -3862,7 +3862,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	}
 
 	if ((*(unsigned short*) obj >= 0x92 && *(unsigned short*) obj <= 0x97) || *(unsigned short*) obj == 0x2db) {
-		slot = (char*) &gm_MarketSlots + (unsigned int) g_current_season * 0x2a90;
+		slot = (char*) &gm_MarketSlots + (unsigned int) gm_ActiveTownIndex * 0x2a90;
 		query_result = (char*) gm_ff_Objekt(*(int*) (obj + 0x14), 1, 0, 0x116);
 		if (query_result != NULL) {
 			query_result[0x1c] = 0xc;
@@ -6053,7 +6053,6 @@ draw_tail:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2888, work, 8);
 	return idx;
 }
-extern int gm_ItemAmountPerTradeUnit[16];
 /* Client-only unit conversions (TL 0x50b710, 0x50b750, 0x50b780, 0x50b7a0; discarded). An item's
  * amount per trade unit is gm_ItemAmountPerTradeUnit[id - 61], 16 entries of 32 for item ids 61..76; the
  * client addresses the table as 0x6995bc, 61 dwords below it, and nothing else reads it. */
@@ -6895,11 +6894,9 @@ int gm_SumBuildingProductionValues(char* obj, int production_scale)
 
 #if defined(REBREW_SERVER)
 #define gm_EntitySlotTable ((char (*)[0x21c]) g_slot_table)
-#define gm_ActiveTownIndex g_current_season
 #define gm_QueryEntities gm_ff_Objekt
 #include "gm_CalcOwnerAndStockValue.c"
 #undef gm_QueryEntities
-#undef gm_ActiveTownIndex
 #undef gm_EntitySlotTable
 #endif
 
@@ -6938,7 +6935,7 @@ int gm_AccumulateTyped2(char* entity)
 	int result;
 	unsigned int idx;
 	sum = 0;
-	idx = (unsigned int) (unsigned char) g_current_season * 189;
+	idx = (unsigned int) (unsigned char) gm_ActiveTownIndex * 189;
 	result = (int) gm_ff_Objekt(*(int*) (entity + 0x178), 1, 0, (int) (unsigned short) g_entity_slot_table[idx]);
 	if (result) {
 		do {

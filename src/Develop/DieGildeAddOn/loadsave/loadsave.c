@@ -368,7 +368,7 @@ extern int gm_RandomMod(int n);
 extern void amt_SetType26OfficeHolder(int entity_id);
 extern void amt_SetOfficeType0x27Handle(int entity_id);
 extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
-extern unsigned char g_current_season;
+extern unsigned char gm_ActiveTownIndex;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 
 /* ADDRESS: SERVER 0x100122e0 */
@@ -427,7 +427,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	*(char*) ((char*) entity + 0xd) = 9;
 	gm_AddObjekt(
 		*(int*) ((char*) entity + 4),
-		(unsigned short) g_entity_slot_table[(unsigned int) g_current_season * 189],
+		(unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189],
 		0xf42400
 	);
 	gm_RandomMod(2);
@@ -2838,7 +2838,7 @@ int srv_RecvGame(void)
 	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &cm_NextActionChainId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &gm_ActiveTownIndex, 1, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_NextNonHumanFamilyId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||

@@ -18562,16 +18562,16 @@ measured_at = "2026-12-15T10:48:16+00:00"
 
 ["SERVER.0x10035438"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_citizen_count"
+name = "layout_after_gm_ActiveCharacterCount"
 kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
 storage_kind = "span"
 updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_at = "2026-12-17T05:07:54+00:00"
 link_symbol = "_g_gap_10035438"
-note = "Layout span between g_citizen_count and g_current_season in the English server map; byte offset 4 from g_citizen_count."
+note = "Layout span between gm_ActiveCharacterCount and gm_ActiveTownIndex in the English server map; byte offset 4 from gm_ActiveCharacterCount."
 status = "EXACT"
 
 ["SERVER.0x10035438".verification]
@@ -18585,37 +18585,38 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035439"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_current_season"
+name = "gm_ActiveTownIndex"
 kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_at = "2026-12-17T05:07:54+00:00"
 storage_kind = "object"
+link_symbol = "_gm_ActiveTownIndex"
 status = "EXACT"
 
 ["SERVER.0x10035439".verification]
-writer = "verify"
 status = "EXACT"
-input_hash = "565e4bb3881ae3c7255fc5c5a2e8b3ce67b47aa10480f01978e6e7bd3c3870f9"
-definition_hash = "0ac07c9c459fe9055edd0c61fb781777872018234884ad544226a3bc3cab546a"
+writer = "verify"
+input_hash = "10710bda1f0ce144e0efc857dc11261222a011a6c4a5a70f912e853e9d71dd1e"
+definition_hash = "c264d59a6f06a223aed2b4b44c3fa4647a1205dc1c828016edd6f83399894102"
 built_va = "0x10035439"
 placement_method = "link-symbol"
-measured_at = "2026-12-15T10:53:25+00:00"
+measured_at = "2026-12-17T05:07:54+00:00"
 
 ["SERVER.0x1003543a"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_current_season_at_1"
+name = "layout_after_gm_ActiveTownIndex_at_1"
 kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
 storage_kind = "span"
 updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_at = "2026-12-17T05:07:54+00:00"
 link_symbol = "_g_gap_1003543a"
-note = "Layout span between g_current_season and g_active_player_count in the English server map; byte offset 1 from g_current_season."
+note = "Layout span between gm_ActiveTownIndex and g_active_player_count in the English server map; byte offset 1 from gm_ActiveTownIndex."
 status = "EXACT"
 
 ["SERVER.0x1003543a".verification]
@@ -18629,16 +18630,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003543b"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_current_season_at_2"
+name = "layout_after_gm_ActiveTownIndex_at_2"
 kind = "DATA"
 type = "char"
 size = 1
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_at = "2026-12-17T05:07:54+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_1003543b"
-note = "Layout span between g_current_season and g_active_player_count in the English server map; byte offset 2 from g_current_season."
+note = "Layout span between gm_ActiveTownIndex and g_active_player_count in the English server map; byte offset 2 from gm_ActiveTownIndex."
 status = "EXACT"
 
 ["SERVER.0x1003543b".verification]
