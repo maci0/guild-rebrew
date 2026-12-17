@@ -23,7 +23,7 @@ void he_StartCourtAction(void);
 void he_StartAction0x2e(char* entity);
 void he_HandleAction0x2e(void);
 void he_StartSkillDuelEvent(void);
-void he_RunSkillDuelEvent(void);
+void he_RunSkillDuelEvent(char* action_record);
 void he_StartFreeAction(void);
 void he_UpdateFest(void);
 void he_InitInvitation(void);

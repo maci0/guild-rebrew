@@ -33,6 +33,7 @@ void d2_SetForm(int, int);
 void d2_DestroyForm(int);
 void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
 
+/* ADDRESS: GOLDTL 0x005b5290 */
 void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 {
 	int frame;
@@ -66,20 +67,31 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 						if (type == 0 || type == 10 || type == 13) {
 							v = pal[c].r + 0x20;
 							if (v > 0xff) {
-								v = 0xff;
+								k = 0xff;
 							}
-							d2_Plot(x, y, v, 0, (type == 13) ? 0xff : 0);
+							else {
+								k = v;
+							}
+							if (type != 13) {
+								d2_Plot(x, y, k, 0, 0);
+							}
+							else {
+								d2_Plot(x, y, k, 0, 0xff);
+							}
 						}
 						else if (type == 11 || type == 12) {
 							v = pal[c].r + 0x20;
 							if (v > 0xff) {
-								v = 0xff;
-							}
-							if (type == 12) {
-								d2_Plot(x, y, 0, v, 0);
+								k = 0xff;
 							}
 							else {
-								d2_Plot(x, y, 0x60, v, 0);
+								k = v;
+							}
+							if (type == 12) {
+								d2_Plot(x, y, 0, k, 0);
+							}
+							else {
+								d2_Plot(x, y, 0x60, k, 0);
 							}
 						}
 						else {
@@ -100,3 +112,4 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	tb_TimerPaused = 0;
 	ch_UpdateCharactersEnabled = 1;
 }
+

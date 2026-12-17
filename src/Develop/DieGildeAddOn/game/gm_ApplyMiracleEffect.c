@@ -1,11 +1,6 @@
-/* clang-format off */
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
-/* clang-format on */
-#pragma intrinsic(strcat)
-/* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
-/* clang-format on */
 typedef struct F8 {
 	unsigned int mask;
 	int b;
@@ -16,49 +11,43 @@ typedef struct OfficeRecord {
 	int v[6];
 } OfficeRecord;
 /* SIZE 0x18 */
-int ai_FindEntityInFavorRange(void*, int, F8, float, float, int*);
-int gm_ResolveEntityById(void*, int, int, int);
-/* clang-format off */
+int ai_FindEntityInFavorRange(void *, int, F8, float, float, int *); int gm_ResolveEntityById(void *, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-/* clang-format on */
 extern char gm_TownTable[];
 unsigned short gm_RandomMod(int);
 int gm_CalcPersonWealth(unsigned short);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void cm_BeginPacketFieldDelta(void*, int);
-void cm_AppendPacketFieldDelta(int, int, int, void*);
-void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_BeginPacketFieldDelta(void *, int);
+void cm_AppendPacketFieldDelta(int, int, int, void *);
+void cm_AppendPacketFieldValue(int, int, int, void *);
 void cm_RequestChangeAttribute(void);
-unsigned int gm_FindEntityCandidatesInRange(void*, unsigned int, unsigned int*, float, float, unsigned short*);
-int srv_GetEntityOfficeSlot(void*, void*, void*);
-void amt_SendOfficeCommand(void*, int, int, int, int);
-void he_PostEntityMessage(int, int, char*, int, int, char*);
-void io_FormatTextBuffer(char*, int, ...);
-/* clang-format off */
+unsigned int gm_FindEntityCandidatesInRange(void *, unsigned int, unsigned int *, float, float, unsigned short *);
+int srv_GetEntityOfficeSlot(void *, void *, void *);
+void amt_SendOfficeCommand(void *, int, int, int, int);
+void he_PostEntityMessage(int, int, char *, int, int, char *);
+void io_FormatTextBuffer(char *, int, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
 
 /* ADDRESS: GOLDTL 0x005d9000 */
 /* ADDRESS: GOLDDETL 0x005ba860 */
-void gm_ApplyMiracleEffect(char* actor, int mode)
+void gm_ApplyMiracleEffect(char *actor, int mode)
 {
-	unsigned char* e = (unsigned char*) actor;
+	unsigned char *e = (unsigned char*) actor;
 	char msg[0x400];
 	char t1[0x400];
 	char t2[0x400];
 	char t4[0x400];
 	char t3[0x400];
-	unsigned char* ent;
-	ENTITY_RECORD* best;
+	unsigned char *ent;
+	ENTITY_RECORD *best;
 	int found;
 	char delta;
 	int i;
 	int score;
 
-	if (mode < 0 || mode > 5) {
+	if (mode < 0 || mode > 5)
 		return;
-	}
-	io_FormatTextBuffer(msg, 0x1df7, *(unsigned short*) e);
+	io_FormatTextBuffer(msg, 0x1df7, *(unsigned short *) e);
 	if (mode == 0) {
 		F8 f;
 		int v;
@@ -66,26 +55,18 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 
 		f.mask = 0x80;
 		f.b = 0;
-		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0) {
+		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
-		}
 		gm_ResolveEntityById(&ent, 0, 0, found);
-		best = &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
 		v = gm_CalcPersonWealth(best->entity_index);
 		r = gm_RandomMod(3) + 2;
 		score = ((double) r * ((double) v * 0.01));
 		cm_RequestTransferCurrencyNoKill(best->entity_id, -1, gm_ActiveTownIndex, score);
-		io_FormatTextBuffer(
-			t1,
-			0x1df8,
-			best->entity_index,
-			ent,
-			best->entity_index,
-			score,
-			&gm_TownTable[gm_ActiveTownIndex * 0x2f4 + 0x20]
-		);
-	}
-	else if (mode == 1) {
+		io_FormatTextBuffer(t1, 0x1df8, best->entity_index, ent, best->entity_index, score,
+					 &gm_TownTable[gm_ActiveTownIndex * 0x2f4 + 0x20]);
+		strcat(msg, t1);
+	} else if (mode == 1) {
 		int a;
 
 		io_FormatTextBuffer(t1, 0x1df9);
@@ -95,7 +76,7 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		sprintf(t4, "%s%s", msg, t1, t2);
 		strcat(msg, t1);
 		for (i = 0; i < 768; i++) {
-			best = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
+			best = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			if (best->entity_index != 0xffff) {
 				if (best->unk_024 < -0x14) {
 					if (gm_RandomMod(2) != 0) {
@@ -103,60 +84,51 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 						cm_BeginPacketFieldDelta(best, best->entity_id);
 						cm_AppendPacketFieldDelta(4, 1, 0x24, &a);
 						cm_RequestChangeAttribute();
-						if (best->entity_state == 6 || best->entity_state == 7) {
+						if (best->entity_state == 6 || best->entity_state == 7)
 							he_PostEntityMessage(best->entity_id, -1, t3, 1, 0x601, 0);
-						}
-					}
-					else {
-						if (best->entity_state == 6 || best->entity_state == 7) {
+					} else {
+						if (best->entity_state == 6 || best->entity_state == 7)
 							he_PostEntityMessage(best->entity_id, -1, t4, 1, 0x601, 0);
-						}
 					}
-				}
-				else if (best->entity_state == 6 || best->entity_state == 7) {
+				} else if (best->entity_state == 6 || best->entity_state == 7) {
 					he_PostEntityMessage(best->entity_id, -1, msg, 1, 0x601, 0);
 				}
 			}
 		}
 		return;
-	}
-	else if (mode == 2) {
+	} else if (mode == 2) {
 		F8 f;
 
 		f.mask = 0xa07c43b0;
 		f.b = 1;
-		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0) {
+		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
-		}
 		gm_ResolveEntityById(&ent, 0, 0, found);
-		best = &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
 		delta = (ent[0x5c] - gm_RandomMod(0x10) - 10);
-		if (delta <= 0) {
+		if (delta <= 0)
 			return;
-		}
 		cm_BeginPacketFieldDelta(ent, ((BUILDING_RECORD*) ent)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0x5c, &delta);
 		cm_RequestChangeAttribute();
 		io_FormatTextBuffer(t1, 0x1dfc, best->entity_index, ent);
-	}
-	else if (mode == 3) {
+		strcat(msg, t1);
+	} else if (mode == 3) {
 		OfficeRecord role;
 		OfficeRecord slot;
 		unsigned int a;
 		unsigned short b;
 
 		a = 0x400800;
-		if (gm_FindEntityCandidatesInRange(e, 1, &a, 0.0f, 100.0f, &b) == 0) {
+		if (gm_FindEntityCandidatesInRange(e, 1, &a, 0.0f, 100.0f, &b) == 0)
 			return;
-		}
-		best = &((ENTITY_RECORD*) gm_EntitySlotTable)[b];
-		if (srv_GetEntityOfficeSlot(best, &role, &slot) == 0) {
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[b];
+		if (srv_GetEntityOfficeSlot(best, &role, &slot) == 0)
 			return;
-		}
-		amt_SendOfficeCommand((void*) slot.v[0], 0, 0, 4, 0xff);
+		amt_SendOfficeCommand((void *) slot.v[0], 0, 0, 4, 0xff);
 		io_FormatTextBuffer(t1, 0x1dfd, best->entity_index, best->entity_index, best->entity_index);
-	}
-	else if (mode == 4) {
+		strcat(msg, t1);
+	} else if (mode == 4) {
 		unsigned int a;
 		unsigned short b;
 		int picked;
@@ -164,29 +136,28 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 
 		a = 0x300000;
 		delta = gm_RandomMod(0x15);
-		if (gm_FindEntityCandidatesInRange(e, 1, &a, 0.0f, 100.0f, &b) == 0) {
+		if (gm_FindEntityCandidatesInRange(e, 1, &a, 0.0f, 100.0f, &b) == 0)
 			return;
-		}
-		best = &((ENTITY_RECORD*) gm_EntitySlotTable)[b];
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[b];
 		picked = -1;
 		n = gm_RandomMod(5);
-		for (i = 5; i > 0; i--) {
-			if (*((unsigned char*) best + 0x80 + n) < 0xe7) {
+		for (i = 5; i != 0; ) {
+			if (*((unsigned char *) best + 0x80 + n) < 0xe7) {
 				picked = n;
 				break;
 			}
+			i--;
 			n = (n + 1) % 5;
 		}
-		if (picked == -1) {
+		if (picked == -1)
 			return;
-		}
 		cm_BeginPacketFieldDelta(best, best->entity_id);
 		cm_AppendPacketFieldValue(1, 1, picked + 0x80, &delta);
 		cm_RequestChangeAttribute();
 		io_FormatTextBuffer(t1, 0x1dfe, best->entity_index, best->entity_index, picked + 0x16b7);
-	}
-	else if (mode == 5) {
-		ENTITY_RECORD* slots[8];
+		strcat(msg, t1);
+	} else if (mode == 5) {
+		ENTITY_RECORD *slots[8];
 		F8 f;
 		int id;
 		int n;
@@ -195,10 +166,9 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 
 		n = 0;
 		for (i = 0; i < 768 && n < 8; i++) {
-			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
-				((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7 ||
-				((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 5) {
-				slots[n] = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
+			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7
+				|| ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 5) {
+				slots[n] = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 				n++;
 			}
 		}
@@ -213,23 +183,19 @@ void gm_ApplyMiracleEffect(char* actor, int mode)
 		}
 		f.mask = 0xb07d43b4;
 		f.b = 1;
-		if (ai_FindEntityInFavorRange(best, 4, f, 0.0f, 100.0f, &id) == 0) {
+		if (ai_FindEntityInFavorRange(best, 4, f, 0.0f, 100.0f, &id) == 0)
 			return;
-		}
 		v = gm_RandomMod(5) + 3;
 		score = ((float) v * bv * 0.01f);
 		gm_ResolveEntityById(&ent, 0, 0, id);
 		cm_RequestTransferCurrencyNoKill(best->entity_id, -1, gm_ActiveTownIndex, score);
 		io_FormatTextBuffer(t1, 0x1dff, best->entity_index, ent, best->entity_index, score);
-	}
-	else {
+		strcat(msg, t1);
+	} else {
 		return;
 	}
-	strcat(msg, t1);
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
-			((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7) {
-			he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id, -1, msg, 1, 0x5fe, 0);
-		}
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7)
+			he_PostEntityMessage(((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id, -1, msg, 1, 0x5fe, 0);
 	}
 }

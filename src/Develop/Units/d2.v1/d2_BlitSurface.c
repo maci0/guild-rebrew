@@ -67,34 +67,14 @@ int d3_UnlockSurfaceHandle(void* s);
 #else
 int d2_LockSurface(BlitSurf* s);
 int d2_UnlockSurface(BlitSurf* s);
-int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, BlitSurf* src, int dst_x, int dst_y, BlitSurf* dst);
+int d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
 #endif
-int d2_BlitSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	BlitSurf* src,
-	int dst_x,
-	int dst_y,
-	BlitSurf* dst,
-	int flags
-);
+int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags);
 
 /* ADDRESS: GOLD 0x00479140 */
 /* ADDRESS: GOLDTL 0x004763e0 */
 /* ADDRESS: GOLDDETL 0x00468790 */
-int d2_BlitSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	BlitSurf* src,
-	int dst_x,
-	int dst_y,
-	BlitSurf* dst,
-	int flags
-)
+int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags)
 {
 #if defined(REBREW_GOLD)
 	BlitRect destination;
@@ -108,45 +88,44 @@ int d2_BlitSurface(
 	int sbase;
 	int dbase;
 
-	if (dst_y < dst->top) {
-		src_y += dst->top - dst_y;
-		height -= dst->top - dst_y;
-		dst_y = dst->top;
+	if (sy < dst->top) {
+		y += dst->top - sy;
+		h -= dst->top - sy;
+		sy = dst->top;
 	}
-	if (dst_x < dst->left) {
-		src_x += dst->left - dst_x;
-		width -= dst->left - dst_x;
-		dst_x = dst->left;
+	if (sx < dst->left) {
+		x += dst->left - sx;
+		w -= dst->left - sx;
+		sx = dst->left;
 	}
-	if (src_y < src->top) {
-		height -= src->top - src_y;
-		src_y = src->top;
+	if (y < src->top) {
+		h -= src->top - y;
+		y = src->top;
 	}
-	if (src_x < src->left) {
-		width -= src->left - src_x;
-		src_x = src->left;
+	if (x < src->left) {
+		w -= src->left - x;
+		x = src->left;
 	}
-	if (dst_y + height > dst->bottom) {
-		height = dst->bottom - dst_y;
+	if (sy + h > dst->bottom) {
+		h = dst->bottom - sy;
 	}
-	if (src_y + height > src->bottom) {
-		height = src->bottom - src_y;
+	if (y + h > src->bottom) {
+		h = src->bottom - y;
 	}
-	if (dst_x + width > dst->right) {
-		width = dst->right - dst_x;
+	if (sx + w > dst->right) {
+		w = dst->right - sx;
 	}
-	if (src_x + width > src->right) {
-		width = src->right - src_x;
+	if (x + w > src->right) {
+		w = src->right - x;
 	}
-	if (height <= 0 || width <= 0) {
+	if (h <= 0 || w <= 0) {
 		return 0;
 	}
 #if defined(REBREW_GOLD)
-	sbase = src->pitch * src_y + (src->bpp >> 3) * src_x;
-	srcLocked = src->locked;
-	dbase = dst->pitch * dst_y + (dst->bpp >> 3) * dst_x;
+	sbase = src->pitch * y + (src->bpp >> 3) * x;
+	dbase = dst->pitch * sy + (dst->bpp >> 3) * sx;
 	dstLocked = dst->locked;
-	if (dst->a != 0 && src->a != 0 && dst->flag == 0 && src->flag == 0) {
+	if ((srcLocked = src->locked, dst->a != 0) && src->a != 0 && dst->flag == 0 && src->flag == 0) {
 		if (dstLocked) {
 			d3_UnlockSurfaceHandle(dst);
 		}
@@ -154,14 +133,14 @@ int d2_BlitSurface(
 			d3_UnlockSurfaceHandle(src);
 		}
 
-		source.top = src_y;
-		source.bottom = src_y + height;
-		source.left = src_x;
-		source.right = src_x + width;
-		destination.right = dst_x + width;
-		destination.bottom = dst_y + height;
-		destination.left = dst_x;
-		destination.top = dst_y;
+		source.top = y;
+		source.bottom = y + h;
+		source.left = x;
+		source.right = x + w;
+		destination.right = sx + w;
+		destination.bottom = sy + h;
+		destination.left = sx;
+		destination.top = sy;
 		blit_flags = 0x1000000UL;
 		if (flags & 1) {
 			blit_flags = 0x1008000UL;
@@ -176,19 +155,15 @@ int d2_BlitSurface(
 		src->flag = 1;
 		d2_LockSurface((char*) dst);
 		d2_LockSurface((char*) src);
-		for (src_y = 0; src_y < height; src_y++) {
-			memcpy(
-				dst->bits + dst->pitch * src_y + dbase,
-				src->bits + src->pitch * src_y + sbase,
-				(src->bpp >> 3) * width
-			);
+		for (y = 0; y < h; y++) {
+			memcpy(dst->bits + dst->pitch * y + dbase, src->bits + src->pitch * y + sbase, (src->bpp >> 3) * w);
 		}
 		goto restore_locks;
 	}
 	d2_LockSurface((char*) dst);
 	d2_LockSurface((char*) src);
-	for (src_y = 0; src_y < height; src_y++) {
-		memcpy(dst->bits + dst->pitch * src_y + dbase, src->bits + src->pitch * src_y + sbase, (src->bpp >> 3) * width);
+	for (y = 0; y < h; y++) {
+		memcpy(dst->bits + dst->pitch * y + dbase, src->bits + src->pitch * y + sbase, (src->bpp >> 3) * w);
 	}
 restore_locks:
 	if (dstLocked) {
@@ -206,22 +181,18 @@ restore_locks:
 #else
 	dstLocked = dst->locked;
 	srcLocked = src->locked;
-	sbase = src->pitch * src_y + (src->bpp >> 3) * src_x;
-	dbase = dst->pitch * dst_y + (dst->bpp >> 3) * dst_x;
+	sbase = src->pitch * y + (src->bpp >> 3) * x;
+	dbase = dst->pitch * sy + (dst->bpp >> 3) * sx;
 	if (((dst->a != 0 && src->a != 0) || (dst->b != 0 && src->b != 0)) && dst->flag == 0 && src->flag == 0) {
-		if (d2_BlitSurfaceCore(src_x, src_y, width, height, src, dst_x, dst_y, dst) == 0) {
+		if (d2_BlitSurfaceCore(x, y, w, h, src, sx, sy, dst) == 0) {
 			return 0;
 		}
 	}
 	else if (d2_LockSurface(dst) != 0 && d2_LockSurface(src) != 0) {
-		sbase = src->pitch * src_y + (src->bpp >> 3) * src_x;
-		dbase = dst->pitch * dst_y + (dst->bpp >> shift) * dst_x;
-		for (src_y = 0; src_y < height; src_y++) {
-			memcpy(
-				dst->bits + dst->pitch * src_y + dbase,
-				src->pitch * src_y + sbase + src->bits,
-				(src->bpp >> 3) * width
-			);
+		sbase = src->pitch * y + (src->bpp >> 3) * x;
+		dbase = dst->pitch * sy + (dst->bpp >> shift) * sx;
+		for (y = 0; y < h; y++) {
+			memcpy(dst->bits + dst->pitch * y + dbase, src->pitch * y + sbase + src->bits, (src->bpp >> 3) * w);
 		}
 	}
 	if (dstLocked) {

@@ -35,6 +35,9 @@ extern Slot d2_WareProdSlots[16];
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 
+extern char g_7f4e1c[];
+extern char g_7f4e28[];
+extern int g_10162e0[][243];
 /* ADDRESS: GOLDDETL 0x00579e00 */
 void d2_ResetBuildingUiSlots(void)
 {
@@ -263,13 +266,11 @@ int d2_RunMetalProduktionDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
-	sel = d2_CurrentWindowId;
-	p = (int*) (sel * 0x3cc);
-	*(int*) (ADDR_10162E8 + (int) p) = 0xe;
-	*(int*) (ADDR_10162E8 + (int) p + 4) = 0xe;
-	*(int*) (ADDR_10162E8 + (int) p + 8) = 0xe;
-	*(int*) (ADDR_10162E8 + (int) p + 12) = 0xe;
-	d2_DrawPanelFrame(sel, 0x70b, 0x742);
+	g_10162e0[d2_CurrentWindowId][2] = 0xe;
+	g_10162e0[d2_CurrentWindowId][3] = 0xe;
+	g_10162e0[d2_CurrentWindowId][4] = 0xe;
+	g_10162e0[d2_CurrentWindowId][5] = 0xe;
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,
 		0x15e,
@@ -306,30 +307,25 @@ int d2_RunMetalProduktionDialog(char* building)
 				}
 				p += 10;
 			} while (!has_selected_worker);
-			if (panel_count > 0) {
-				sel = panel_count;
-				i = d2_CurrentElementId;
-				k = 0;
-				action_product_row = (int*) METAL_ACTION_PRODUCTS;
-				do {
-					if (i == *(int*) (PROD_ROW_CONTROL + k)) {
+			for (k = 0; k < panel_count; k++) {
+					if (d2_CurrentElementId == d2_ProductionPanels[k].element_ids[2]) {
 						if (has_selected_worker == 0) {
 							p = (int*) PROD_WORKER_IDS;
 							do {
 								if (*p == 0xffff) {
 									break;
 								}
-								row = *(char**) (*p * 0x21c + PROD_ENTITY_ACTION_BASE);
+								row = *(char**) (g_7f4e1c + *p * 0x21c);
 								if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
-									(*(unsigned short*) (row + 0xac) == *(unsigned int*) (PROD_ROWS + k))) {
-									*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 1;
+									(*(unsigned short*) (row + 0xac) == d2_ProductionPanels[k].product_id)) {
+									g_7f4e28[*p * 0x21c] = 1;
 								}
 								p += 10;
 							} while ((int) p < PROD_WORKER_END);
 						}
 						else {
 							found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (building + 1));
-							ep = action_product_row;
+							ep = &d2_WareProdSlots[k].x0;
 							while (found) {
 								if (*(unsigned short*) (found + 0xac) == *ep) {
 									goto located;
@@ -348,17 +344,17 @@ int d2_RunMetalProduktionDialog(char* building)
 									*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID_BASE);
 							}
 							m = *(unsigned int*) (building + 1);
-							req.game_time_slice_dword = gm_GameTimeSliceDword;
-							req.f12 = m;
 							req.game_time = gm_GameTime;
-							req.f16 = 0;
 							req.game_time_hour = gm_GameTimeHour;
+							req.game_time_slice_dword = gm_GameTimeSliceDword;
 							req.game_time_tail_word = gm_GameTimeTailWord;
+							req.id = d2_ProductionPanels[k].product_id;
+							req.f12 = m;
+							req.f16 = 0;
 							req.f20 = 0;
-							req.id = *(unsigned short*) (PROD_ROWS + k);
-							req.f68 = m;
 							req.flag36 = 1;
 							req.neg5c = -1;
+							req.f68 = m;
 							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m)) {
@@ -383,26 +379,19 @@ int d2_RunMetalProduktionDialog(char* building)
 							} while ((int) p < PROD_WORKER_END);
 							if (!*(int*) (found + 0x70)) {
 								*(int*) (found + 0x70) = 1;
-								i = d2_CurrentElementId;
-							}
-							else {
-								i = d2_CurrentElementId;
 							}
 						}
 					}
 					for (j = 0; j < 4; j++) {
-						if (i == *(int*) (PROD_ROW_INGREDIENT_IDS + k + j * 4 + 0x38)) {
-							if (*(int*) (PROD_ROW_FILTER_INDEX + k) == j) {
+						if (d2_CurrentElementId == d2_ProductionPanels[k].ingredient_image_ids[j]) {
+							if (d2_ProductionPanels[k].element_ids[0] == j) {
 								d2_ProduktionCategoryFilter = 0;
 							}
 							else {
-								d2_ProduktionCategoryFilter = *(int*) (PROD_ROW_INGREDIENT_IDS + k + j * 4);
+								d2_ProduktionCategoryFilter = d2_ProductionPanels[k].ingredient_item_ids[j];
 							}
 						}
 					}
-					k += 0x58;
-					action_product_row += 0x0e;
-				} while (--sel);
 			}
 		}
 		if (io_RightButtonReleased) {
@@ -501,40 +490,39 @@ int d2_RunMetalProduktionDialog(char* building)
 					}
 				}
 			nextcand:
-				p++;
 				i++;
+				p++;
 			} while ((int) acc < (PROD_ROW_LAST + 1));
 		}
-		if (panel_count > 0) {
-			acc = (int*) PROD_ROW_STOCK;
-			sel = panel_count;
-			do {
-				*acc = 0x7fffffff;
-				for (j = 0; j < 4; j++) {
-					acc[-19 + j] = (unsigned short) ((OBJECT_PROTOTYPE*) lpObjektePROT)[acc[-20]].ingredient_ids[j];
-					acc[-15 + j] = (unsigned short) ((OBJECT_PROTOTYPE*) lpObjektePROT)[acc[-20]].ingredient_amounts[j];
-					if (!acc[-19 + j]) {
-						continue;
-					}
-					m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, acc[-19 + j]);
+		for (k = 0; k < panel_count; k++) {
+			d2_ProductionPanels[k].x50 = 0x7fffffff;
+			for (j = 0; j < 4; j++) {
+				d2_ProductionPanels[k].ingredient_item_ids[j] =
+					((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[k].product_id].ingredient_ids[j];
+				d2_ProductionPanels[k].ingredient_quantities[j] =
+					((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[k].product_id].ingredient_amounts[j];
+				if (d2_ProductionPanels[k].ingredient_item_ids[j]) {
+					m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, d2_ProductionPanels[k].ingredient_item_ids[j]);
 					if (m == 0) {
-						*acc = 0;
+						d2_ProductionPanels[k].x50 = 0;
 					}
 					else {
-						*acc =
-							(*acc < gm_GetMsgField(q, m) / acc[-15 + j]) ? *acc : gm_GetMsgField(q, m) / acc[-15 + j];
+						d2_ProductionPanels[k].x50 =
+							(d2_ProductionPanels[k].x50 < gm_GetMsgField(q, m) / d2_ProductionPanels[k].ingredient_quantities[j])
+								? d2_ProductionPanels[k].x50
+								: gm_GetMsgField(q, m) / d2_ProductionPanels[k].ingredient_quantities[j];
 					}
 				}
-				*acc = ((OBJECT_PROTOTYPE*) lpObjektePROT)[acc[-20]].value_036 * *acc;
-				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, acc[-20]);
-				if (m) {
-					acc[1] = gm_GetMsgField(q, m);
-				}
-				else {
-					acc[1] = 0;
-				}
-				acc += 0x16;
-			} while (--sel);
+			}
+			d2_ProductionPanels[k].x50 =
+				((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[k].product_id].value_036 * d2_ProductionPanels[k].x50;
+			m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, d2_ProductionPanels[k].product_id);
+			if (m) {
+				d2_ProductionPanels[k].x54 = gm_GetMsgField(q, m);
+			}
+			else {
+				d2_ProductionPanels[k].x54 = 0;
+			}
 		}
 		itoa(panel_count, count_text, 10);
 		d2_SetLabelText(count_label_id, count_text);
