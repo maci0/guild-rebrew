@@ -1,110 +1,92 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
+
+#include <math.h>
+
+float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
+unsigned char d3_CalcBoxFrustumMask(float* box, float* pmin, float* pmax);
+unsigned char d3_SelectFloorChunkLod(char* floor, char* cell, float meanRadius, int count);
+
 /* ADDRESS: GOLD 0x004437f0 */
-int d3_UpdateFloorChunkLods(void)
+unsigned char d3_UpdateFloorChunkLods(char* floor)
 {
-	typedef int(__cdecl * F1)(char*, char*, int, int);
-	typedef int(__cdecl * F2)(char*, char*, char*);
-	typedef int(__cdecl * F3)(char*, char*, int, int);
-	volatile int stackDummy;
-	char* base;
-	char* p;
-	char* q;
-	unsigned int i;
-	unsigned int j;
+	char* cell;
+	float* box;
+	unsigned int y;
+	unsigned int x;
 	int count;
-	unsigned char flag;
+	unsigned char changed;
 	float sum;
-	float a;
-	float b;
-	float c;
-	float t;
-	float u;
-	float v;
-	float s0;
-	float s1;
-	float s2;
+	float cx;
+	float cy;
+	float cz;
 	int k;
-	unsigned char al;
-	int prev;
-	stackDummy = 0;
-	base = *(char**) ((char*) &stackDummy + 36);
-	count = 0;
+	int minLod;
+
+	cell = floor + 0x130;
+	changed = 0;
 	sum = 0.0f;
-	p = base + 0x130;
-	for (i = 0; i < 8; i++) {
-		j = 0;
-		do {
-			q = ((F1) 0x00442b00)(base, p - 0x50, j, i);
-			al = ((F2) 0x0043a3a0)(q, p, p + 4);
-			p[0x12] = (char) al;
-			if ((al & 0x40) != 0) {
-				p[0x0e] = 0;
+	count = 0;
+	for (y = 0; y < 8; y++) {
+		for (x = 0; x < 8; x++) {
+			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);
+			cell[0x12] = d3_CalcBoxFrustumMask(box, (float*) cell, (float*) (cell + 4));
+			if (cell[0x12] & 0x40) {
+				cell[0x0e] = 0;
 			}
 			else {
-				*(float*) p += *(float*) 0x005ebb18;
-				p[0x0e] = 1;
-				*(float*) (p + 4) += *(float*) 0x005ebb18;
-				q += 0x58;
-				s0 = *(float*) (q - 0x58);
-				s1 = *(float*) (q - 0x54);
-				s2 = *(float*) (q - 0x50);
-				for (k = 7; k != 0; k--) {
-					s0 += *(float*) (q - 8);
-					s1 += *(float*) (q - 4);
-					s2 += *(float*) q;
-					q += 0x50;
+				*(float*) cell += 16.0f;
+				cell[0x0e] = 1;
+				*(float*) (cell + 4) += 16.0f;
+				cx = box[0];
+				cy = box[1];
+				cz = box[2];
+				for (k = 1; k < 8; k++) {
+					cx += box[k * 20 + 0];
+					cy += box[k * 20 + 1];
+					cz += box[k * 20 + 2];
 				}
-				t = s2;
-				a = s0 * 0.125f;
+				cx *= 0.125f;
 				count++;
-				b = s1 * 0.125f;
-				c = t * 0.125f;
-				*(float*) (p - 0x50) = a;
-				*(float*) (p - 0x4c) = b;
-				*(float*) (p - 0x48) = c;
-				u = c * c + b * b + a * a;
-				v = u;
-				*(float*) (p - 4) = v;
-				sum += *(float*) (p - 4);
+				cy *= 0.125f;
+				cz *= 0.125f;
+				*(float*) (cell - 0x50) = cx;
+				*(float*) (cell - 0x4c) = cy;
+				*(float*) (cell - 0x48) = cz;
+				*(float*) (cell - 4) = (float) sqrt(cz * cz + cy * cy + cx * cx);
+				sum += *(float*) (cell - 4);
 			}
-			p += 0x64;
-			j++;
-		} while (j < 8);
+			cell += 0x64;
+		}
 	}
-	flag = 0;
-	p = base + 0x13e;
-	for (i = 0; i < 8; i++) {
-		j = 0;
-		do {
-			if ((unsigned char) p[0] > 0) {
-				al = ((F3) 0x0043d030)(base, p - 0x5e, *(int*) &sum, count);
-				p[0] = (char) al;
-				if (al > 0) {
-					if (j > 0) {
-						if ((al == 4 && (unsigned char) p[-0x64] == 1) || (al == 1 && (unsigned char) p[-0x64] == 4)) {
-							p[0] = 2;
+	cell = floor + 0x13e;
+	for (y = 0; y < 8; y++) {
+		for (x = 0; x < 8;) {
+			if ((unsigned char) cell[0] > 0) {
+				cell[0] = d3_SelectFloorChunkLod(floor, cell - 0x5e, sum, count);
+				if ((unsigned char) cell[0] > 0) {
+					if (x > 0) {
+						if ((cell[0] == 4 && cell[-0x64] == 1) || (cell[0] == 1 && cell[-0x64] == 4)) {
+							cell[0] = 2;
 						}
 					}
-					if (i > 0) {
-						al = (unsigned char) p[0];
-						if ((al == 4 && (unsigned char) p[-0x320] == 1) ||
-							(al == 1 && (unsigned char) p[-0x320] == 4)) {
-							p[0] = 2;
+					if (y > 0) {
+						if ((cell[0] == 4 && cell[-0x320] == 1) || (cell[0] == 1 && cell[-0x320] == 4)) {
+							cell[0] = 2;
 						}
 					}
-					prev = 1 << ((unsigned char) ((D3_FLOOR_GOLD*) base)->chunkRenderModeFlags & 0xf);
-					if (prev <= (unsigned char) p[0]) {
-						prev = (unsigned char) p[0];
+					minLod = 1 << (((D3_FLOOR_GOLD*) floor)->chunkRenderModeFlags & 0xf);
+					if (minLod <= (unsigned char) cell[0]) {
+						minLod = (unsigned char) cell[0];
 					}
-					p[0] = (char) prev;
+					cell[0] = (char) minLod;
 				}
 			}
-			if ((unsigned char) p[0] != (unsigned char) p[1]) {
-				flag = 1;
+			if (cell[0] != cell[1]) {
+				changed = 1;
 			}
-			j++;
-			p += 0x64;
-		} while (j < 8);
+			x++;
+			cell += 0x64;
+		}
 	}
-	return flag;
+	return changed;
 }

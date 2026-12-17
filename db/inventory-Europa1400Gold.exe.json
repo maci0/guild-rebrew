@@ -9630,8 +9630,17 @@
   },
   {
     "va": 4639504,
-    "size": 608,
-    "name": "fcn.0046cb10"
+    "size": 597,
+    "name": "fcn.0046cb10",
+    "extent_history": [
+      {
+        "old_size": 608,
+        "new_size": 597,
+        "reason": "Gold d2_CreateGuiElement code and its switch tables end at 0x46cd65; 0x46cd65-0x46cd6f is 11 bytes of 0x90 fill before the next function at 0x46cd70",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T18:49:01.487664+00:00"
+      }
+    ]
   },
   {
     "va": 4640112,
