@@ -415,6 +415,7 @@ int evt_AllocScriptEngineBuffers(void)
 	single_tail = *(unsigned long*) EVT_LITERAL_NORMALSTEP_DIRECTIVE_BYTES_8_TO_11;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE = single_head;
 	single_head = *(unsigned long*) EVT_LITERAL_MULTISTEP_DIRECTIVE;
+	la = 0;
 	*(unsigned long*) &evt_GlobalVariables = la;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE_BYTES_8_TO_11 = single_tail;
 	wa = *(unsigned short*) EVT_LITERAL_MULTISTEP_DIRECTIVE_BYTES_8_TO_9;
