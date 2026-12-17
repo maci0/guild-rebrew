@@ -659039,33 +659039,33 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c"
 symbol = "_he_RunUnkendunk"
 name = "he_RunUnkendunk"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
-blocker = "frame 0x184c is 4 mod 8; aligned-aggregate prologue needs a multiple of 8, so the native chkstk immediate is unreachable from C with this toolchain"
-similarity = 75.0
+updated_by = "blocker"
+updated_at = "2026-12-17T07:50:43+00:00"
+status = "SIZE_MISMATCH"
+blocker = "loop pointer bias: native keeps esi at the slot's entity_id field (gm_EntityIdField) and ends with a signed cmp esi, 0x85a0a4; MSVC rebiases the pointer to the character_instance field (+0x184) to fold cmp [esi], 0, saving 6 bytes. Index, slot-pointer, int-pointer, integer and do/while loop forms and literal or symbol bounds all keep the rebias; the pointer-compare forms add an lea for the bound."
+similarity = 89.447236
 
 ["GOLDTL.0x00558220".verification]
-source_hash = "9ed9e73c518ddca50b2166c6eeb4ccbeac76513a423667807ac6dae2cd884796"
+source_hash = "187cdb3b114fdf947a10377e2eb2e89a405b59af1408c7295502cdfd4acdfb7d"
 reference_hash = "7c86c2ff6086f10b352159709b510a580231964a14fe07fe5049697b58c4f8d3"
 reference_size = "332"
-headers_hash = "1c6853035bb47eb5c26dde2ab3ba107f04caaaaf523aad31742cad45b966452a"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+headers_hash = "66cdd025824a060a97fe52684a2e4e10066f2ede951828f98f85e240f1df4202"
+compiler_hash = "a48b3a371f504ca7d755c74d901f40dc456ba10aaf4d1572db846cf54a5691fc"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x558220"
 context_hash = ""
-defines = "[]"
-input_hash = "fac92147f4fb1c9b056a92f4832f9d35d31da8b3653c3b9f9d81614e1b161eb3"
-aligned_pairs = 75
+defines = "(none)"
+input_hash = "0273f23d6f85526ce899680380672a4269ea79d9e1b1d178e29fb317269ac269"
+aligned_pairs = 89
 target_instructions = 100
-candidate_instructions = 100
-hunks = 17
-similarity = 75.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-13T12:22:05+00:00"
+candidate_instructions = 99
+hunks = 10
+similarity = 89.447236
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T07:50:38+00:00"
 
 [["GOLDTL.0x00558220".status_history]]
 old_status = "STUB"
@@ -659138,6 +659138,12 @@ old_status = "PROVEN"
 new_status = "STUB"
 changed_at = "2026-10-25T10:53:53.788030+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00558220".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T07:50:38.062994+00:00"
+updated_by = "test"
 ["GOLDTL.0x00414960"]
 size = 332
 file = "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c"
@@ -1110300,7 +1110306,7 @@ status = "SIZE_MISMATCH"
 updated_by = "test"
 updated_at = "2026-12-01T06:41:26+00:00"
 size = 332
-similarity = 65.0
+similarity = 89.447236
 
 [["GOLDDETL.0x0053e580".status_history]]
 old_status = "MISSING_SIZE"
@@ -1110309,26 +1110315,26 @@ changed_at = "2026-12-01T06:41:26.724585+00:00"
 updated_by = "test"
 
 ["GOLDDETL.0x0053e580".verification]
-source_hash = "7258b39cbd651e841cb2870f74a2d65031ae991d7fe6638e0dd1126945b74176"
+source_hash = "187cdb3b114fdf947a10377e2eb2e89a405b59af1408c7295502cdfd4acdfb7d"
 reference_hash = "3dbcb54dc1c06f4a55eb0342946458bfa15249f3c71f542a291e63bee0852b2a"
 reference_size = "332"
-headers_hash = "66f082b83a242ad782193522e218985316c9ba33b99edc1ca4888e83b85ef275"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "66cdd025824a060a97fe52684a2e4e10066f2ede951828f98f85e240f1df4202"
+compiler_hash = "a48b3a371f504ca7d755c74d901f40dc456ba10aaf4d1572db846cf54a5691fc"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x53e580"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f41c684b75507b7b0aaaaf85a6b3e41f7f895a8fb8db7540ce61d8a1cea63c54"
-aligned_pairs = 65
+input_hash = "6585918d2b1447b987f9a66b5c53268961a6b023bb4531277e3634d2c73480af"
+aligned_pairs = 89
 target_instructions = 100
-candidate_instructions = 100
-hunks = 27
-similarity = 65.0
-writer = "verify"
+candidate_instructions = 99
+hunks = 10
+similarity = 89.447236
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:16:17+00:00"
 
 ["GOLDDETL.0x00455ca0"]
 file = "references/zlib/inflate.c"

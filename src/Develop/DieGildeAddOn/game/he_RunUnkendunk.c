@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#define UNKENDUNK_ENTITY_IDS (gm_EntityIdField)
 
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* gm_SearchTable67(int id);
@@ -19,7 +19,7 @@ void he_FreeAction(char* u);
 /* ADDRESS: GOLDDETL 0x0053e580 */
 void he_RunUnkendunk(char* obj)
 {
-	char* rec;
+	ENTITY_SLOT* slot;
 	char* e;
 	void* q;
 	int v;
@@ -42,15 +42,16 @@ void he_RunUnkendunk(char* obj)
 		return;
 	}
 	for (i = 0; i < 768; i++) {
-		rec = UNKENDUNK_ENTITY_IDS + i * 0x21c;
-		if (*(unsigned char*) (rec + 4) > 0 && *(int*) (rec + 0x180) != 0 && *(void**) (rec + 0x168) == q &&
-			*(int*) (rec + 0x16c) != 0 && gm_RandomFloat01() > 0.5 &&
-			*(int*) (*(int*) (rec + 0x180) + 0x2c) == ((HE_ACTION_RECORD*) obj)->f_ac.s32) {
-			e = (char*) sim_StartEntityQueryByType((unsigned char*) *(int*) (rec + 0x16c));
-			cm_RequestChangePlayerHe(*(int*) rec, 0, 0);
-			cm_RequestCancelEntityEvent(*(int*) rec);
+		slot = &((ENTITY_SLOT*) gm_EntitySlotTable)[i];
+		if (slot->health.u8 > 0 && slot->character_instance.s32 != 0 && slot->home_building.vp == q &&
+			slot->current_building.s32 != 0 && gm_RandomFloat01() > 0.5 &&
+			*(int*) (slot->character_instance.p + 0x2c) == ((HE_ACTION_RECORD*) obj)->f_ac.s32) {
+			e = (char*) sim_StartEntityQueryByType(slot->current_building.up);
+			cm_RequestChangePlayerHe(slot->entity_id.s32, 0, 0);
+			cm_RequestCancelEntityEvent(slot->entity_id.s32);
 			if (e != 0) {
-				ch_StartMovement(*(int*) rec, *(int*) (*(int*) (rec + 0x16c) + 1), *(int*) (e + 2), 0, 0, "Unkendunk");
+				ch_StartMovement(slot->entity_id.s32, *(int*) (slot->current_building.p + 1), *(int*) (e + 2), 0, 0,
+								 "Unkendunk");
 			}
 		}
 	}
