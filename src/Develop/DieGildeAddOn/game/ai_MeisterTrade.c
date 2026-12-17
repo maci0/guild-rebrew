@@ -599,7 +599,7 @@ next_request:
 			if (v.s2.vals[i] == 0) {
 				v.s2.ids[i] = 0;
 			}
-			v.s1.ids[j] = id;
+			v.s1.ids[j] = v.s2.ids[i];
 			v.s1.vals[j] += tmp;
 			found = 1;
 		}
