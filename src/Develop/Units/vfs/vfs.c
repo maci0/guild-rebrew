@@ -1947,8 +1947,6 @@ int CloseVfsStream(void* stream)
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int vfs_FlushAndClose(int);
-
 /* ADDRESS: GOLDTL 0x00430580 */
 /* ADDRESS: GOLDDE 0x00429d90 */
 int CloseVfsStream(void* stream)
@@ -2002,7 +2000,7 @@ int CloseVfsStream(void* stream)
 					unzClose(*(void**) ((char*) stream + 0x100));
 				}
 				else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-					vfs_FlushAndClose((int) *(void**) ((char*) stream + 0x100));
+					gzclose(*(void**) ((char*) stream + 0x100));
 				}
 				else {
 					fclose(*(void**) ((char*) stream + 0x100));
