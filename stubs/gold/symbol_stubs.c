@@ -573,6 +573,7 @@ int d3_DaylightLightingFrozen = 0;
 int d3_DaylightNightStartSec = 0;
 float d3_DaylightPhaseFraction = 0;
 int d3_DaylightPhaseIndex = 0;
+int d3_DefaultEffectMaterial = 0;
 int d3_DefaultMipLevels = 0;
 float d3_DefaultParticleColor = 0;
 int d3_Direct3DDevice8 = 0;
@@ -5298,6 +5299,11 @@ void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d)
 
 void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
+}
+
+char __cdecl dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags)
+{
+	return 0;
 }
 
 int __cdecl ecmd_Dummy(void)
