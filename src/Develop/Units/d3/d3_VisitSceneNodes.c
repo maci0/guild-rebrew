@@ -62,7 +62,6 @@ void d3_ProjectObjectVertices(char* object)
 	char* mesh;
 	char* vertex;
 	char* face;
-	char* a;
 	char* b;
 	char* c;
 	unsigned int count;
@@ -153,15 +152,17 @@ void d3_ProjectObjectVertices(char* object)
 	for (; i > 0; --i, face += 0x28) {
 		flags = face[0x24];
 		if (flags & 0x80) {
-			a = *(char**) face;
+			vertex = *(char**) face;
 			b = *(char**) (face + 4);
 			c = *(char**) (face + 8);
 			if (flags & 0x10) {
 				flags |= 0x40;
 			}
 			else {
-				if (!((*(float*) (a + 0x14) - *(float*) (c + 0x14)) * (*(float*) (a + 0x10) - *(float*) (b + 0x10)) <
-					  (*(float*) (a + 0x10) - *(float*) (c + 0x10)) * (*(float*) (a + 0x14) - *(float*) (b + 0x14))) ||
+				if (!((*(float*) (vertex + 0x14) - *(float*) (c + 0x14)) *
+						  (*(float*) (vertex + 0x10) - *(float*) (b + 0x10)) <
+					  (*(float*) (vertex + 0x10) - *(float*) (c + 0x10)) *
+						  (*(float*) (vertex + 0x14) - *(float*) (b + 0x14))) ||
 					(face[0x26] & 4)) {
 					continue;
 				}

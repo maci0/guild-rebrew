@@ -1,65 +1,79 @@
-#include <string.h>
-
 void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette);
 void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source);
 
+/* Copies source rows into destination when both surfaces have the same size,
+ * converting 8-bit indexed or 24-bit source pixels to 16-bit when the formats
+ * differ. Other format pairs are left unchanged. */
 /* ADDRESS: GOLD 0x004205c0 */
-void d3_ConvertSurfaceFormat(void* destination, void* dstPalette, void* source, void* srcPalette)
+void d3_ConvertSurfaceFormat(unsigned int* destination, void* dstPalette, unsigned int* source, unsigned char* srcPalette)
 {
-	unsigned int w;
-	unsigned int src_bpp;
-	unsigned int dst_bpp;
+	unsigned int width;
+	unsigned int srcBpp;
+	unsigned int dstBpp;
+	unsigned int indexed;
 	unsigned int y;
-	char* dst_ptr;
+	char* d;
+	char* s;
+	int n;
 
-	w = ((unsigned int*) destination)[3];
-	if (w != ((unsigned int*) source)[3]) {
+	width = source[3];
+	if (width != destination[3]) {
 		return;
 	}
-	if (((unsigned int*) source)[2] != ((unsigned int*) destination)[2]) {
+	if (source[2] != destination[2]) {
 		return;
 	}
-	src_bpp = ((unsigned int*) source)[0x15];
-	dst_bpp = ((unsigned int*) destination)[0x15];
-	if (src_bpp != dst_bpp) {
-		if ((((unsigned int*) source)[0x13] & 0x20) == 0 || (((unsigned char*) destination)[0x4c] & 0x20) == 0) {
-			if ((((unsigned int*) source)[0x13] & 0x20) != 0 && dst_bpp == 16) {
-				d3_ExpandIndexedSurface16(
-					(unsigned int*) destination,
-					(unsigned int*) source,
-					(unsigned char*) srcPalette
-				);
+	srcBpp = source[0x15];
+	dstBpp = destination[0x15];
+	if (srcBpp != dstBpp) {
+		indexed = source[0x13] & 0x20;
+		if (!indexed || !(((unsigned char*) destination)[0x4c] & 0x20)) {
+			if (dstBpp == 16 && indexed) {
+				d3_ExpandIndexedSurface16(destination, source, srcPalette);
 				return;
 			}
-			if (src_bpp == 24 && dst_bpp == 16) {
-				d3_ConvertSurface24To16((unsigned int*) destination, (unsigned int*) source);
-				return;
+			if (srcBpp == 24 && dstBpp == 16) {
+				d3_ConvertSurface24To16(destination, source);
 			}
 			return;
 		}
 	}
 	if (((unsigned char*) source)[0x4c] & 0x20) {
-		source = (void*) w;
+		n = width;
 	}
-	else if (src_bpp == 16) {
-		source = (void*) (w * 2);
+	else if (srcBpp == 16) {
+		n = width * 2;
 	}
-	else if (src_bpp == 24) {
-		source = (void*) (w * 3);
+	else if (srcBpp == 24) {
+		n = width * 3;
 	}
-	else if (src_bpp == 32) {
-		source = (void*) (w * 4);
+	else if (srcBpp == 32) {
+		n = width * 4;
 	}
 	else {
 		return;
 	}
-	y = 0;
-	if (y < ((unsigned int*) source)[2]) {
-		do {
-			srcPalette = (char*) ((unsigned int*) source)[9] + ((unsigned int*) source)[4] * y;
-			dst_ptr = *(char**) ((char*) destination + 0x24) + ((unsigned int*) destination)[4] * y;
-			memcpy(dst_ptr, srcPalette, (unsigned int) source);
-			y++;
-		} while (y < ((unsigned int*) source)[2]);
+	for (y = 0; y < source[2]; y++) {
+		s = (char*) source[9] + source[4] * y;
+		d = (char*) destination[9] + destination[4] * y;
+		/* clang-format off */
+		__asm {
+			mov edi, d
+			mov esi, s
+			mov ebx, n
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short tail
+			rep movsb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep movsd
+		tail:
+			add ecx, ebx
+			rep movsb
+		}
+		/* clang-format on */
 	}
 }

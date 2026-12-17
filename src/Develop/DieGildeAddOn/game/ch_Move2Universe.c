@@ -22,6 +22,12 @@ void ch_SetVisible(char* obj, int shown);
 extern char str_dummy_EINGANG[];
 #define MOVE_DEFAULT_NAME ((void*) str_dummy_EINGANG)
 
+#ifdef REBREW_GOLD
+#define ch_UNIVERSE_STRIDE 0x3e0
+#else
+#define ch_UNIVERSE_STRIDE 0x3dc
+#endif
+
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
 void ch_Move2Universe(char* a0)
@@ -52,7 +58,7 @@ void ch_Move2Universe(char* a0)
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * 0x3dc]);
+	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]);
 	if (move_result == 0) {
 		ReportClientMessage(str_ch_Move2Universe_Could_not_change_universe);
 		ch_RemoveQueueEntry(action);

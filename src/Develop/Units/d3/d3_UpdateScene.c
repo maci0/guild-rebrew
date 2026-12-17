@@ -3,8 +3,24 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern char d3_AnimListSentinel[];
+#if defined(REBREW_GOLD)
+#define SCENE_CONTEXT_START 0xfd7c20
+#define SCENE_CONTEXT_END 0xfe7420
+#define SCENE_LAST_FRAME_TICK 0x6334a8
+#define SCENE_FRAME_COUNT 0x6334ac
+#define SCENE_FRAME_RATE 0x63348c
+#define SCENE_LAST_SHORT_TICK 0x6334b0
+#define SCENE_SHORT_COUNT 0x6334b4
+#define SCENE_SHORT_RATE 0x633490
+#define SCENE_NODE_NEXT 0x1f0
+#define d3_SceneObjectSentinel d3_SceneRootSentinel
+#define d3_VisitSceneObjects d3_VisitSceneObjectsUntilStopped
+#define d3_UpdateSceneObjectAnimCallback d3_AdvanceSceneObjectAnimation
+#define d3_IncrementScenePass d3_ResetSceneState
+#define SCENE_CONTEXT_SIZE 0x3e0
+char d3_AdvanceSceneObjectAnimation(char* object, void* ctx);
+#elif defined(REBREW_GOLDDETL)
 #define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
-#if defined(REBREW_GOLDDETL)
 #define SCENE_CONTEXT_START 0xfe8240
 #define SCENE_LAST_FRAME_TICK 0x66138c
 #define SCENE_FRAME_COUNT 0x661390
@@ -12,7 +28,10 @@ extern char d3_AnimListSentinel[];
 #define SCENE_LAST_SHORT_TICK 0x661394
 #define SCENE_SHORT_COUNT 0x661398
 #define SCENE_SHORT_RATE 0x66136c
+#define SCENE_NODE_NEXT 0x1f4
+#define SCENE_CONTEXT_SIZE 0x3dc
 #else
+#define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
 #define SCENE_CONTEXT_START 0x1043340
 #define SCENE_LAST_FRAME_TICK 0x6b806c
 #define SCENE_FRAME_COUNT 0x6b8070
@@ -20,6 +39,8 @@ extern char d3_AnimListSentinel[];
 #define SCENE_LAST_SHORT_TICK 0x6b8074
 #define SCENE_SHORT_COUNT 0x6b8078
 #define SCENE_SHORT_RATE 0x6b804c
+#define SCENE_NODE_NEXT 0x1f4
+#define SCENE_CONTEXT_SIZE 0x3dc
 #endif
 
 extern int d3_ActiveScene;
@@ -33,20 +54,12 @@ void d3_IncrementScenePass(int mode);
 
 typedef struct {
 	char* node;
-	char pad[0x3d8];
+	char pad[SCENE_CONTEXT_SIZE - 4];
 } D3_SCENE_CTX_ENTRY;
-/* SIZE 0x3dc */
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0043e4d0 */
-int d3_UpdateScene(void)
-{
-	/* stub */
-	return 0;
-}
-#else
 /* Flushes cached timing and walks the scene tree, then refreshes both
  * frame-rate counters. Re-entrant calls return before the mode hook. */
+/* ADDRESS: GOLD 0x0043e4d0 */
 /* ADDRESS: GOLDTL 0x0043b170 */
 /* ADDRESS: GOLDDETL 0x00433f30 */
 void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep)
@@ -87,7 +100,7 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 								d3_UpdateSceneObjectAnimCallback,
 								(void*) (now | 0x80000000)
 							);
-							node = *(char**) (node + 0x1f4);
+							node = *(char**) (node + SCENE_NODE_NEXT);
 						} while (node != d3_SceneObjectSentinel);
 					}
 				}
@@ -114,4 +127,3 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 	d3_IncrementScenePass(mode);
 	d3_SceneRenderLock--;
 }
-#endif
