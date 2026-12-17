@@ -295,7 +295,7 @@ void cut_RunAuction(int* arg)
 	} while (start > 5);
 	if (besti > -1) {
 		table = &states[besti];
-		price = *table;
+		done = *table;
 		cur = gm_GameTime.a;
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
