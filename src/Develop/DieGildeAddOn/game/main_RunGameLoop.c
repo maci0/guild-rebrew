@@ -733,7 +733,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		dummy = 0;
 		(void) dummy;
 	}
-	if (!(gm_ClientModeFlags & 4)) {
+	if (gm_ClientModeFlags & 4) {
 		if (!(cm_SessionQuitEntityId == -1)) {
 			if (cm_SessionQuitEntityId !=
 				*(int*) ((0xffff & (*(int*) &gm_LocalPlayerSlot)) * 0x21c + ((int) (gm_SlotTableKindView + 2)))) {
