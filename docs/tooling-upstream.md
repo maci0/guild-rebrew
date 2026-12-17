@@ -48,7 +48,7 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 | `scripts/gate.sh` | Server acceptance checks |
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
 | `scripts/de_*.py` | Reviewed German-to-English address, source and replay maps |
-| `scripts/consolidate_decls.py`, `scripts/drop_*decls.py`, `scripts/drop_unused_externs.py` | Local header-placement decisions and declaration cleanup. Prefer `types contracts` and `source check-readability` for new audits |
+| `scripts/consolidate_decls.py`, `scripts/drop_*decls.py`, `scripts/drop_unused_externs.py`, `scripts/drop_unused_locals.py` | Local header-placement decisions and declaration cleanup. Prefer `types contracts` and `source check-readability` for new audits |
 | `scripts/type_records.py`, `scripts/type_messages.py` | Guild record and packet layouts, selectors and verified rewrite inputs |
 | `scripts/check_c89_hygiene.py`, `scripts/drop_default_callconv.py` | Guild C89 and `/Gd` cleanup. Review target flags and type evidence before applying |
 

@@ -360,3 +360,28 @@ uv run --frozen rebrew verify --target server_de.dll \
 For an exact build, `cmp` exits 0 and the 266,240-byte DLL has SHA-256
 `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06`.
 See [how discarded functions determined the relocation section size](de/decisions.md#german-server-file-identity).
+
+## Remove unused locals
+
+MSVC reports unreferenced locals as C4101, but no check enforces it. Rebrew's
+matcher can add unused locals to change a stack frame, so a removal must keep
+the function bytes. `scripts/drop_unused_locals.py` reads C4101 warnings from
+build logs, removes one declarator per warning on its declaration line, and keeps
+the removal only when `rebrew test <file> --source-targets --no-promote` reports
+the same status, similarity and match count for every row. It reverts the rest
+and lists them as frame-affecting. It skips headers, `static` locals,
+initializers that may have side effects and declarations spanning lines.
+Each trial restores `rebrew-functions.toml`. Tests run one at a time.
+
+Capture the logs from clean builds of every tree in the [build trees](#build-trees)
+table, then preview and apply:
+
+```sh
+uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --clean-first > .scratch/clients.log 2>&1
+uv run --frozen python scripts/drop_unused_locals.py .scratch/clients.log
+uv run --frozen python scripts/drop_unused_locals.py --apply .scratch/clients.log
+```
+
+`--skip-list FILE` leaves the listed repository paths alone; `--json` prints the
+report. Rebuild every tree and run the [server gate](#run-the-server-gate) after
+applying, since functions without metadata rows are not byte-checked.
