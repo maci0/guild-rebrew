@@ -30,6 +30,11 @@
 # The ten bugprone checks added below probed clean on 60- and 80-file
 # random spreads (with -Isrc parsing) alongside the named probes; the
 # six checks above still fire on those spreads, so they stay off.
+# readability-duplicate-include is off: under -fms-compatibility, which the
+# hook needs to parse MSVC headers, clang-tidy 23.1.7 reports every include
+# after the third in a file as a duplicate, even five distinct one-line
+# headers. clang-format's include sorting still drops identical includes
+# within a block.
 Checks: >
   -*,
   bugprone-assert-side-effect,
@@ -47,7 +52,6 @@ Checks: >
   bugprone-unhandled-self-assignment,
   bugprone-unused-return-value,
   misc-redundant-expression,
-  readability-duplicate-include,
   readability-redundant-inline-specifier,
   readability-simplify-boolean-expr
 WarningsAsErrors: >
@@ -66,7 +70,6 @@ WarningsAsErrors: >
   bugprone-unhandled-self-assignment,
   bugprone-unused-return-value,
   misc-redundant-expression,
-  readability-duplicate-include,
   readability-redundant-inline-specifier,
   readability-simplify-boolean-expr
 # Project headers only: system/SDK headers matched by the old catch-all
