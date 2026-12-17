@@ -273,10 +273,10 @@ void cut_RunAuction(int* arg)
 		else if (start > 6) {
 			n = ((unsigned) n >> 1);
 			if (bidCount < n) {
-				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(4) + 2, 500);
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(4) + 2, 250);
 			}
 			else {
-				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(2), 500);
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(2), 250);
 			}
 			price += 0x20;
 			d2_SetForm(dlg, 0);
