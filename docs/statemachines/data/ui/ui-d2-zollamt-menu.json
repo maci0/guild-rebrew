@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 1536,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+      "doc": "d2_SelectedEntityUiFlags. Mask 0x200 gates both the registration of all hotspots and the click test; mask 0x400 is not read here."
     },
     {
       "name": "hasKasse",

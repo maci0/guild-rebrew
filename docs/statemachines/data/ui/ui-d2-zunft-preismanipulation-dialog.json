@@ -159,7 +159,7 @@
         "d2_CheckActionBlocker"
       ],
       "src": "d2_RunZunftPreismanipulationDialog.c:82",
-      "doc": "The player lacks the 3 action points; the standard not enough points notice is raised."
+      "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so for result 0 with enough points the call returns with nothing shown."
     },
     {
       "from": "entry",

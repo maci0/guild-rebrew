@@ -69,10 +69,7 @@
       "from": "idle",
       "to": "menu",
       "event": "open",
-      "calls": [
-        "d2_ClearStatusTextSlots"
-      ],
-      "doc": "The game calls the function, which starts this dialog.",
+      "doc": "The game calls the function, which starts this dialog. The status text slots are not cleared first.",
       "src": "d2_RunGeliebteHud.c:14"
     },
     {

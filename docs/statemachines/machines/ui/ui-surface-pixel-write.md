@@ -12,7 +12,7 @@ Writes one RGB pixel into a software surface. The call is rejected outside the s
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 7 | `s->bpp (surface +0x14)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Surface pixel write by bit depth](../../svg/ui/ui-surface-pixel-write.svg)
 

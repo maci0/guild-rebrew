@@ -93,7 +93,9 @@
       "calls": [
         "d2_SetForm",
         "d2_AddWindowField",
-        "d2_SetElementValue"
+        "d2_SetElementValue",
+        "d2_GetControlValue",
+        "d2_AddDisplayCounter"
       ],
       "doc": "A held item type without a button takes the first free slot of the row.",
       "src": "d2_UpdateTrainingRows.c:117"

@@ -12,7 +12,7 @@ Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNF
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zunft (guild) menu](../../svg/ui/ui-d2-zunft-menu.svg)
 

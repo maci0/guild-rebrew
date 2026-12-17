@@ -106,7 +106,7 @@
       "from": "attempt",
       "to": "cooldown",
       "calls": ["gm_RandomMod", "evt_LoadGfxScript", "evt_CallScriptFunction(s, 3, object, va, vb)"],
-      "doc": "One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists.",
+      "doc": "One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. When evt_LoadGfxScript returns 0 the speakers are still drawn but no script function runs.",
       "src": "d3_TriggerFriedhofChatScript.c:78"
     }
   ],

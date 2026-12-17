@@ -71,7 +71,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Money transfer and bit 0x400000 in field 0x1c8 were requested."
+      "doc": "Money transfer to the actor (source -1) and mask 0x400000 in field 0x1c8 were requested. The mask goes to the office holder the request names: the actor for kind 3, the person at request +0x21c for kind 4 (0x005d6d22, 0x005d6dd6)."
     },
     {
       "name": "result",
@@ -197,6 +197,8 @@
         "result = 0"
       ],
       "calls": [
+        "amt_ProcessPrivilegeIncome",
+        "gm_RandomMod",
         "cm_RequestTransferCurrencyNoKill",
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits"

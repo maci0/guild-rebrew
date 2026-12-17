@@ -43,7 +43,7 @@
   {
    "id": "select-row",
    "label": "A training row is ticked",
-   "doc": "The player ticks a row; d2_UpdateTrainingRows raises a display counter, so CountDisplayCounters is above 0."
+   "doc": "An item field of a row (one object the person carries) holds a nonzero value; d2_UpdateTrainingRows then adds that value to the display counter keyed by object type + 0xdf, so CountDisplayCounters is above 0."
   },
   {
    "id": "click-reset",
@@ -73,7 +73,7 @@
    "id": "blocked",
    "label": "Not opened",
    "kind": "final",
-   "doc": "The owner may not act right now, so no dialog appears."
+   "doc": "The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead."
   },
   {
    "id": "clean",
@@ -83,7 +83,7 @@
   {
    "id": "marked",
    "label": "Rows selected",
-   "doc": "At least one row is ticked. A right click or the reset button only clears the ticks."
+   "doc": "At least one display counter is in use. A right click or the reset button only clears the row element values and the counters."
   },
   {
    "id": "closed",
@@ -107,7 +107,11 @@
    "from": "c-owner",
    "to": "blocked",
    "guard": "owner_blocked",
-   "doc": "The owner is blocked, for example by a running action.",
+   "calls": [
+    "gm_FindBuildingOwner",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it.",
    "src": "d2_RunDiebesgildeTraining.c:32"
   },
   {
@@ -189,6 +193,7 @@
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog.c:32 to 61).",
-  "The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7."
+  "The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7.",
+  "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows.c:165 to 176), so the machine's return to clean lasts only while no item field is set."
  ]
 }

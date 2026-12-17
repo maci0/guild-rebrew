@@ -75,7 +75,7 @@
     {
       "id": "menu",
       "label": "Menu loop",
-      "doc": "The three social action hotspots are offered and the game waits for a click. Frame mask 0x67fff. Status text slot widths are 0x16, 0xc and 0xc."
+      "doc": "The three social action hotspots are offered and the game waits for a click. Frame mask 0x67fff. The third RegisterStatusText arguments are 0x16, 0xc and 0xc."
     },
     {
       "id": "closed",
@@ -123,7 +123,7 @@
       "calls": [
         "d2_RunTalenteDialog"
       ],
-      "doc": "The player picks a fight with this person; the Talente (talents) dialog opens in its mode 3."
+      "doc": "The Talente (talents) dialog opens on its page 3 for this person, which this menu uses for the Kampf (fight) talents. The click itself starts no fight."
     },
     {
       "from": "menu",

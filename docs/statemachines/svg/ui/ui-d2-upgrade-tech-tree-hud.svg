@@ -52,7 +52,7 @@
 <circle class="fa-dot" cx="390" cy="136" r="6"/>
 <g class="fa-state fa-initial" data-id="idle">
 <rect x="442" y="59" width="291" height="44" rx="22"/>
-<text x="587.5" y="86" text-anchor="middle">Frame loop: hotspots registered</text>
+<text x="587.5" y="86" text-anchor="middle">Frame loop: waiting for UPGRADE</text>
 </g>
 <g class="fa-state" data-id="in-upgrade">
 <rect x="24" y="24" width="229" height="44" rx="22"/>

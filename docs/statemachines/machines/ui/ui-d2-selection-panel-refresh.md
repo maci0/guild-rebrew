@@ -12,7 +12,7 @@ Routes the per frame content refresh of the open info panel by what is selected:
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 36 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selection info panel content refresh](../../svg/ui/ui-d2-selection-panel-refresh.svg)
 
@@ -141,7 +141,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Building panel work icon](ui-d2-building-panel-work-icon.md): The work marker (element 0x4ff) on the building info panel shows that the selected building is being renovated, built or upgraded, or that one of its rooms is. It is created when one of four work bits is set and a matching Handlung (action) record exists, and destroyed when no bit is set.
+- [Building panel work icon](ui-d2-building-panel-work-icon.md): The work marker (element 0x4ff) on the building info panel shows that the selected building is being renovated, built or upgraded, or that one of its rooms is. It is created when one of four work flags is set and a matching Handlung (action) record exists, and destroyed when no flag is set.
 
 ## Notes
 

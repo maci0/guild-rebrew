@@ -12,7 +12,7 @@ Developer view that plots the terrain grid of a map as a grey image with coloure
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Supermap debug view](../../svg/ui/ui-d2-supermap-dialog.svg)
 
@@ -39,8 +39,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | View closed | open |  | Map shown | The form is loaded and the game clock and character updates are stopped. | `drawn = 0` | `d2_LoadForm` `d2_CenterForm` | `0x005b52a0` |
-| 1 | Map shown | frame | `has_map && !drawn` | Map shown | First frame: every grid cell is plotted. Types 0, 10 and 13 are red tones (13 with blue), 11 and 12 green tones, others grey. The two points are plotted white. | `drawn = 1` | `d2_Plot` | `0x005b530e` |
-| 2 | Map shown | frame |  | Map shown | Later frames plot nothing, because the frame counter only advances inside the plot branch. |  |  | `0x005b5465` |
+| 1 | Map shown | frame | `has_map && !drawn` | Map shown | First frame: every grid cell is plotted. Types 0, 10 and 13 are red tones (13 with blue), 11 and 12 green tones, others grey. The two points are plotted white. | `drawn = 1` | `d2_SetForm` `d2_Plot` | `0x005b530e` |
+| 2 | Map shown | frame |  | Map shown | Later frames plot nothing, because the frame counter only advances inside the plot branch. |  | `d2_SetForm` | `0x005b5465` |
 | 3 | Map shown | right-click |  | View closed | The form is destroyed and clock and character updates resume. |  | `d2_DestroyForm` | `0x005b5470` |
 
 ## Events

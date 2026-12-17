@@ -12,7 +12,7 @@ Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 2 | `d2_AnimationSlots[control.value_088].running` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Control animation run flag](../../svg/ui/ui-d2-control-animation-state.svg)
 
@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | mode0 | `slotOk` | running = 0 | Game code resets an animated UI control, for example when a dialog is rebuilt. | `frame = 0` |  | `d2_SetControlAnimationState.c:33` |
-| 1 | any state | mode1 | `slotOk` | running = 1 | Game code switches an animated UI control to its end position and marks it active. | `frame = lastFrame` |  | `d2_SetControlAnimationState.c:37` |
+| 0 | any state | mode0 | `slotOk` | running = 0 | A caller resets an animated UI control to its first frame and stops it. No caller of this function is present in the recovered C. | `frame = 0` |  | `d2_SetControlAnimationState.c:33` |
+| 1 | any state | mode1 | `slotOk` | running = 1 | A caller puts an animated UI control on its last frame and marks it running. | `frame = lastFrame` |  | `d2_SetControlAnimationState.c:37` |
 
 ## Events
 

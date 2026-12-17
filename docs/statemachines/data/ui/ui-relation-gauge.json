@@ -5,8 +5,8 @@
   "parent": "map-ui-widgets",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player.",
-  "stateVar": "g->state (gauge +0x20)",
+  "summary": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player. d2_ClearGauge removes the portrait, the bar and the id arrays again.",
+  "stateVar": "g->x1c (portrait element, gauge +0x1c; -1 while no person is bound)",
   "sources": [
     {
       "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
@@ -20,6 +20,13 @@
       "function": "d2_UpdateGauge",
       "module": "GOLDTL",
       "va": "0x005b59c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ClearGauge.c",
+      "function": "d2_ClearGauge",
+      "module": "GOLDTL",
+      "va": "0x005b5c70",
       "basis": "source"
     }
   ],
@@ -107,6 +114,11 @@
       "id": "update",
       "label": "d2_UpdateGauge(person, gauge, full)",
       "doc": "The screen assigns a person to the place."
+    },
+    {
+      "id": "clear",
+      "label": "d2_ClearGauge(gauge)",
+      "doc": "The screen removes the person from the place, for example when a building has no foreign owner any more (d2_RunPersonalbuchDialog) or a row of d2_ShowPersonalbuch is emptied."
     }
   ],
   "initial": "unbuilt",
@@ -118,9 +130,9 @@
     },
     {
       "id": "empty",
-      "label": "0 Frame without person",
-      "value": "0",
-      "doc": "Icon element 0x5db, name label with the 'no entity' text, empty status label. Bar id (+0x10) and portrait id (+0x1c) are -1, both 6 entry id arrays are -1."
+      "label": "-1 Frame without person",
+      "value": "-1",
+      "doc": "Icon element 0x5db, name label with the 'no entity' text, empty status label. Bar id (+0x10) and portrait id (+0x1c) are -1, both 6 entry id arrays are -1. d2_CreateGauge sets +0x8 and +0x24 to 0 but does not write the flag byte +0x20."
     },
     {
       "id": "status-text",
@@ -130,9 +142,8 @@
     },
     {
       "id": "bound",
-      "label": "1 Person bound",
-      "value": "1",
-      "doc": "Portrait, name, relation bar and status text are set. The icon element's associated object points to the person."
+      "label": "Person bound",
+      "doc": "Portrait, name, relation bar and status text are set, and byte +0x20 is 1. The icon element's associated object points to the person. Callers store the person at gauge +0x8 before the update; the role and relation are read from that pointer."
     }
   ],
   "transitions": [
@@ -284,11 +295,21 @@
       ],
       "doc": "The person is marked (byte +0x164), so no status line is written.",
       "src": "d2_gauge_controls.c:187"
+    },
+    {
+      "from": "bound",
+      "to": "empty",
+      "event": "clear",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "The portrait, the relation bar and every element in the two 6 entry id arrays are destroyed and their ids set to -1. The name and status labels keep their last text and byte +0x20 stays 1.",
+      "src": "d2_ClearGauge.c:11"
     }
   ],
   "notes": [
     "Texts 0x1a39 to 0x1a3c are 'Years as apprentice', 'Years as journeyman', 'Apprentice' and 'Journeyman' in the game's text data (key _MN_PERSONALBUCH_QUARTALE). In the building prototype data (A_Geb.dat) role_22f holds the journeyman job and role_230 the apprentice job of each building type, for example Journeyman Blacksmith 0x11 and Apprentice Blacksmith 0x12, Journeyman Thief 1 and Apprentice Thief 2. Person byte +0x164 is still unnamed.",
     "With full set, the two segmented bars show person bytes +0x83 and +0x82 with resource 0x4df at y + 0x64 and y + 0x74.",
-    "d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c."
+    "d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c. d2_ClearGauge is RELOC in all three editions."
   ]
 }

@@ -55,7 +55,7 @@
     {
       "id": "pick-hinrichtung",
       "label": "Entry [Hinrichtung (execution)]",
-      "doc": "Staged record type 5 with entity slot 5 and the first slots of type 0xd, 0xf and 0xe, due 30 minutes from now."
+      "doc": "Staged record type 5 with the player, the entity id of slot 5 and the first persons whose office byte +0x166 is 0xd, 0xf and 0xe (scan at slot +0x166, not the type byte), a random value 0 to 4 at +0x7c, due 30 minutes from now."
     },
     {
       "id": "pick-pacht",
@@ -93,7 +93,7 @@
     {
       "id": "open",
       "label": "Form open with ten entries",
-      "doc": "Loop flags 0x657c7."
+      "doc": "The tester sees the ten test entries and can pick one or right click to close. Loop flags 0x657c7."
     },
     {
       "id": "closed",

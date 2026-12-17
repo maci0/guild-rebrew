@@ -78,7 +78,7 @@
         "frame = 0"
       ],
       "src": "d2_SetControlAnimationState.c:33",
-      "doc": "Game code resets an animated UI control, for example when a dialog is rebuilt."
+      "doc": "A caller resets an animated UI control to its first frame and stops it. No caller of this function is present in the recovered C."
     },
     {
       "from": "*",
@@ -89,7 +89,7 @@
         "frame = lastFrame"
       ],
       "src": "d2_SetControlAnimationState.c:37",
-      "doc": "Game code switches an animated UI control to its end position and marks it active."
+      "doc": "A caller puts an animated UI control on its last frame and marks it running."
     }
   ],
   "notes": [

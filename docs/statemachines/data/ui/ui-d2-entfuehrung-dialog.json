@@ -69,7 +69,7 @@
   {
    "id": "click-cancel",
    "label": "Second item of text 0x19b9",
-   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+   "doc": "The player presses the cancel entry; the code compares d2_CurrentElementId with the second list item, not the action code."
   },
   {
    "id": "right-click",
@@ -131,13 +131,29 @@
   {
    "from": "c-pre",
    "to": "refused",
-   "guard": "!allowed || protected || !hideout",
+   "guard": "!allowed",
+   "doc": "No target, too few action points, or the target is inside a building it owns; the function returns without a message.",
+   "src": "d2_RunEntfuehrungDialog.c:60"
+  },
+  {
+   "from": "c-pre",
+   "to": "refused",
+   "guard": "protected",
    "calls": [
-    "d2_ShowModalMessageBox",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The target is protected; message 0x19ba with the target's name says so.",
+   "src": "d2_RunEntfuehrungDialog.c:66"
+  },
+  {
+   "from": "c-pre",
+   "to": "refused",
+   "guard": "!hideout",
+   "calls": [
     "ai_FindEntityInFavorRange"
    ],
-   "doc": "One of the entry checks failed.",
-   "src": "d2_RunEntfuehrungDialog.c:66"
+   "doc": "The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message.",
+   "src": "d2_RunEntfuehrungDialog.c:71"
   },
   {
    "from": "c-pre",

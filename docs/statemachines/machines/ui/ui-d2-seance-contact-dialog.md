@@ -12,7 +12,7 @@ Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a c
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance contact menu loop (GOLD)](../../svg/ui/ui-d2-seance-contact-dialog.svg)
 

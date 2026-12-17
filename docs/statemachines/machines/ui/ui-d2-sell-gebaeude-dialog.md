@@ -12,7 +12,7 @@ Modal dialog on form Panel\Gebaeude_Verkaufen_pergament that lets the local play
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gebaeude purchase offer dialog](../../svg/ui/ui-d2-sell-gebaeude-dialog.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | Permission check | automatic |  | Dialog loop | The offer parchment opens with the building's value as the suggested price. One frame runs with a null handler at 0x5c36b5 before the loop. |  | `d2_LoadForm` `d2_CenterDialogWindows` `gm_CalculateGebaeudeValue` `gm_AmountToUnits` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_SetElementValue` `d2_SetOverlayAnimation` `main_RunFrameLoop` | `0x005c3625` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `0x005c36ef` |
 | 4 | Dialog loop | ok | `can_pay` | Dialog loop | The player can pay the bid: the offer goes to the owner and the building is marked as having an open offer (bit 0x200, meaning inferred from this use). Message type 0x21, sub type 9, owner entity, building id, bid, bidder entity (0x5c37ba). Then cm_RequestChangeBits(building, 0x5a, 2, 0x200, 0) at 0x5c37ce. | `sent = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_SendCopyEntityData` `cm_RequestChangeBits` | `0x005c3744` |
-| 5 | Dialog loop | ok |  | Dialog loop | The player cannot pay the bid. The dialog closes without an offer and without a message. Without enough funds the dialog closes and nothing is sent. | `close_requested = 1` |  | `0x005c3744` |
+| 5 | Dialog loop | ok |  | Dialog loop | The player cannot pay the bid. gm_CheckEntityStock shows its not enough money message (text 0x75), nothing is sent and the dialog closes. | `close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `0x005c3744` |
 | 6 | Dialog loop | cancel |  | Dialog loop | The player withdraws without bidding. | `close_requested = 1` |  | `0x005c37e4` |
 | 7 | Dialog loop | frame | `close_requested \|\| building_gone` | Closed | The dialog ends, either on the player's decision or because the building was flagged or removed while the dialog was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass. |  | `d2_DestroyForm` | `0x005c3800` |
 | 8 | Dialog loop | frame |  | Dialog loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `0x005c37f6` |

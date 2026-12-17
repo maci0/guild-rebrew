@@ -12,7 +12,7 @@ The slider with which the player sets a bet in the tavern card game. It is creat
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_CardGameBetGaugeId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Card game bet gauge](../../svg/ui/ui-d2-card-game-bet-gauge.svg)
 

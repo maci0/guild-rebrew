@@ -12,7 +12,7 @@ A panel that shows two pages of a book at a time. Pages outside the open pair ar
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `d2_PagedPanelParityToggle` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Book style paged panel](../../svg/ui/ui-d2-paged-panel.svg)
 
@@ -24,9 +24,9 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: update
     s1 --> s0: update
-    any_state --> any_state: click-back [first - 2 ≥ 0 && !turning]
+    any_state --> any_state: click-back [first - 2 ≥ 0 && !turning_forward]
     any_state --> any_state: click-back
-    any_state --> any_state: click-forward [first + 2 ＜ count && !turning]
+    any_state --> any_state: click-forward [first + 2 ＜ count && !turning_forward && !turni…]
     any_state --> any_state: click-forward
 ```
 
@@ -43,10 +43,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Render left page next | update |  | 1 Render right page next | The left page is rendered to its texture and the toggle flips. |  | `d2_SetGroupVisibility` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel.c:41` |
 | 1 | 1 Render right page next | update |  | 0 Render left page next | The right page is rendered, if it exists, and the toggle flips. |  | `d2_SetGroupVisibility` `d2_RenderFormToTextures` | `d2_UpdatePagedPanel.c:41` |
-| 2 | any state | click-back | `first - 2 >= 0 && !turning` | same state | The player leafs back: the page turns with its sound and the previous pair is shown. | `first -= 2` | `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages.c:188` |
-| 3 | any state | click-back |  | same state | The book is at its first pair or a page is still turning, so the click does nothing. |  |  | `d2_TurnBookPages.c:143` |
-| 4 | any state | click-forward | `first + 2 < count && !turning` | same state | The player leafs forward: the page turns with its sound and the next pair is shown. | `first += 2` | `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages.c:188` |
-| 5 | any state | click-forward |  | same state | The book is at its last pair or a page is still turning, so the click does nothing. |  |  | `d2_TurnBookPages.c:139` |
+| 2 | any state | click-back | `first - 2 >= 0 && !turning_forward` | same state | The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short. | `first -= 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages.c:158` |
+| 3 | any state | click-back |  | same state | The book is at its first pair or a forward turn is still playing, so the click does nothing. |  |  | `d2_TurnBookPages.c:143` |
+| 4 | any state | click-forward | `first + 2 < count && !turning_forward && !turning_back` | same state | The player leafs forward: the page turns with its sound and the next pair is shown. | `first += 2` | `d3_RemoveObjectAnimation` `d2_SetFormTextures` `d3_ApplyObjectAnimation` `d2_HandleBookPageButton` `sb_PlayVoice` | `d2_TurnBookPages.c:188` |
+| 5 | any state | click-forward |  | same state | The book is at its last pair or a turn in either direction is still playing, so the click does nothing. |  |  | `d2_TurnBookPages.c:139` |
 
 ## Events
 
@@ -62,7 +62,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `first` | internal | int | 0 |  | Index of the left visible page. |
 | `count` | input | int | 6 | 0..16 | Number of pages. |
-| `turning` | input | bool | 0 |  | A page turn animation is still playing on the book model. |
+| `turning_forward` | input | bool | 0 |  | A forward page turn animation (Buch_vorblaettern) is still playing on the book model (its entry lacks flag mask 0x20). |
+| `turning_back` | input | bool | 0 |  | A backward page turn animation (Buch_zurueckblaettern) is still playing on the book model. |
 
 ## Sources
 
@@ -75,4 +76,4 @@ stateDiagram-v2
 
 - The page turn clicks are handled inside the same update call and do not change the render toggle.
 - The toggle is one global byte shared by all paged panels.
-- An unfinished animation blocks any turn (d2_TurnBookPages.c:165). While turning, up to five neighbouring pages keep their textures bound.
+- An unfinished turn animation blocks a forward turn (d2_TurnBookPages.c:150-153, 159-160, 165-168) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (line 158-162) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.

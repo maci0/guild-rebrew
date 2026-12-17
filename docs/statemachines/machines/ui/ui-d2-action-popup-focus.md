@@ -12,7 +12,7 @@ Up to 16 action popups (event notices, tutorial pages and similar) sit as button
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 | `tp_d2_ActiveHudSlot` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action popup focus](../../svg/ui/ui-d2-action-popup-focus.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `enabled` | input | bool | 1 |  | d2_ActionPopupSelectedIndex is not -1. |
 | `active_deselected` | input | bool | 0 |  | The open popup's button is no longer selected (control field +0x38 is 0). |
 | `other_selected` | input | bool | 0 |  | Another popup slot's button is selected. |
-| `pausing_kind` | input | bool | 0 |  | The popup's record is of type 0x11 with bit 0x40 at +0xf0, or of type 0x87 (tutorial page), and gm_ClientModeFlags bit 4 is clear. |
+| `pausing_kind` | input | bool | 0 |  | The popup's record is of type 0x11 with mask 0x40 of byte +0xf0 set, or of type 0x87 (tutorial page), and mask 4 of gm_ClientModeFlags is clear. |
 | `timer_paused` | output | bool | 0 |  | tb_TimerPaused as written by this function. |
 
 ## Sources
@@ -75,5 +75,6 @@ stateDiagram-v2
 ## Notes
 
 - d2_UpdateHoverSlotDialogs is the GOLD build of the same function (control size 0x2ec, selected flag at +0x28, active slot at 0x6f262c).
-- Record type 0x11 with bit 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.
+- Record type 0x11 with mask 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.
 - The unpause on closing only happens for pausing kinds; timer_paused = 0 in the model is exact only then.
+- The 16 slots are scanned in one pass. If several other buttons are selected in the same frame, each one in turn becomes the open popup, deselecting the one before, so the highest selected slot ends up open and the clock follows its kind.

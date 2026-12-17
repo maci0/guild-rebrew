@@ -199,7 +199,7 @@
         "d2_AddRoutePointMarker",
         "d2_SelectRadioGroup"
       ],
-      "doc": "No route yet: field +0x33 is set and a first point is created from the cart fields +0x1c (target) and +2 (owner).",
+      "doc": "No route yet: field +0x33 is set and a first point is created with target cart field +0x1c and the cart id (+2) in its first field.",
       "src": "0x004bfed2"
     },
     {
@@ -349,6 +349,7 @@
         "rt_CountRoutePoints",
         "cm_SendSetObjektRoute",
         "d2_DestroyMapDialog",
+        "d2_ClearRadioGroup",
         "rt_FreeRoutePoints"
       ],
       "src": "0x004c01be",
@@ -366,6 +367,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute",
         "d2_DestroyMapDialog",
+        "d2_ClearRadioGroup",
         "rt_FreeRoutePoints"
       ],
       "doc": "A route with fewer than 2 points is cleared and field +0x33 reset.",

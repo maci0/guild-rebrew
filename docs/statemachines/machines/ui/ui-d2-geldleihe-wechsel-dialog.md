@@ -12,7 +12,7 @@ Wechsel (bill of exchange) desk of the Geldleihe (money lender). The player pick
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 9 | 19 | `running Handlung 0x27 and the two list selections` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geldleihe Wechsel dialog](../../svg/ui/ui-d2-geldleihe-wechsel-dialog.svg)
 

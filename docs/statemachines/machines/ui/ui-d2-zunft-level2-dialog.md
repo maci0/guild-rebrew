@@ -12,7 +12,7 @@ Guild action against a target building for a price of 1 percent of the player's 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zunft (guild) level 2 Aufruhr dialog](../../svg/ui/ui-d2-zunft-level2-dialog.svg)
 

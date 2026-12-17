@@ -261,7 +261,7 @@
         "cm_RequestMoveCredits",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one hour from now. Byte +0xba is cleared and the reaction text 0x1cf9 is shown.",
+      "doc": "Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one minute from now (gm_AddTime(time, 0, 1, 0)). Byte +0xba is cleared, the gift price is paid by the suitor and the reaction text 0x1cf9 is shown.",
       "src": "0x005d34da"
     },
     {

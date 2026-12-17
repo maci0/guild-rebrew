@@ -12,7 +12,7 @@ Modal dialog on the parchment form misc\perga_rolle that lets the local player p
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Payment to a person dialog](../../svg/ui/ui-d2-payment-target-dialog.svg)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 1 | Argument check | automatic | `!entity_valid` | Rejected | Without a recipient the function returns at once. |  |  | `0x005c02b8` |
 | 2 | Argument check | automatic |  | Dialog loop | The parchment opens with the recipient's name and a pre-filled amount derived from both fortunes. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `io_AppendText` `gm_CalcPersonWealth` `gm_AccumulateTyped2` `d2_ClampAmountToRange` `d2_SetElementValue` `d2_DrawLawCandidateStatus` | `0x005c02d0` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player dismisses the parchment with the right mouse button; nothing is paid. | `close_requested = 1` |  | `0x005c0432` |
-| 4 | Dialog loop | accept | `can_afford` | Dialog loop | The player pays the bribe. The money moves from the player to the recipient, a second command raises the relationship matrix entry payer to recipient by a value that grows with the amount relative to both fortunes, recipients of kind 6 or 7 get a message, and the act is recorded as crime type 0x10 by the player against the recipient. | `message_posted = target_kind == 6 \|\| target_kind == 7`<br>`result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `gm_GetEntityTableEntry` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_GetCommandStatus` `cm_StepCommandQueue` `he_PostEntityMessage` `gm_TryRecordCrime` | `0x005c049e` |
+| 4 | Dialog loop | accept | `can_afford` | Dialog loop | The player pays the bribe. The amount is added to field +0x28 of the player's gm_GetEntityTableEntry record (meaning of the field not established), the money moves from the player to the recipient, a second command raises the relationship matrix entry payer to recipient by a value that grows with the amount relative to both fortunes, recipients of kind 6 or 7 get a message, and the act is recorded as crime type 0x10 by the player against the recipient. | `message_posted = target_kind == 6 \|\| target_kind == 7`<br>`result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `gm_GetEntityTableEntry` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_GetCommandStatus` `cm_StepCommandQueue` `he_PostEntityMessage` `gm_TryRecordCrime` | `0x005c049e` |
 | 5 | Dialog loop | accept |  | Dialog loop | The player cannot afford the amount: nothing happens and the parchment stays open so the amount can be lowered. |  | `gm_CheckEntityStock` | `0x005c049e` |
 | 6 | Dialog loop | cancel |  | Dialog loop | The player cancels; nothing is paid. | `close_requested = 1` |  | `0x005c062d` |
 | 7 | Dialog loop | frame | `close_requested` | Closed | The parchment is removed and the result is returned to the caller. |  | `d2_DestroyForm` | `0x005c064b` |

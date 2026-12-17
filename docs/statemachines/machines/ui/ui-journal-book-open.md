@@ -12,7 +12,7 @@ Creates the state record for a 3D book whose pages are GUI forms rendered to tex
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 12 | `journalBook (0x274 byte record), page loop index` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![3D book open sequence](../../svg/ui/ui-journal-book-open.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | 5 | Find scene object | automatic |  | Page loop test | The book already standing in the scene is used for the pages, without a copy. +0x04 = 0 and bit 0x08 of byte +0x215 is cleared. |  |  | `d2_OpenJournalBook.c:53` |
 | 6 | Page loop test | automatic | `page < pageCount` | Create page form | Create the renderable form for the next page name and store its handle at +0x228 + page * 4. |  | `d2_CreateRenderableForm` | `d2_OpenJournalBook.c:66` |
 | 7 | Page loop test | automatic |  | Fog and sound | All pages of the book are ready, so the opening is finished with fog and sound. |  |  | `d2_OpenJournalBook.c:112` |
-| 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here. |  | `m_FreeTracked` | `d2_OpenJournalBook.c:69` |
+| 8 | Create page form | automatic | `!formOk` | No book record | Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene. |  | `m_FreeTracked` | `d2_OpenJournalBook.c:69` |
 | 9 | Create page form | automatic |  | Page loop test | Texture names use page number index + 1. Each material of the book model whose name equals the top or bottom name has its texture (+0x50) saved into the form record (+0x110 or +0x114, stride 700) and replaced by the form's render texture. The form is rendered. Forms with loop index above 2 are hidden. | `hiddenPages += page > 2`<br>`page++` | `sprintf` `d2_CaptureFormPageTextures` `strcmpi` `d2_RenderFormToTextures` `d2_SetGroupVisibility` | `d2_OpenJournalBook.c:73` |
 | 10 | Fog and sound | automatic | `wBuffer` | Book record ready | W buffer active: remember the flag in byte +0x272, switch fog off, then play the opening sound. | `fogDisabled = 1`<br>`ret = 1` | `d3_SetFogEnabled` `sb_PlayVoice` | `d2_OpenJournalBook.c:113` |
 | 11 | Fog and sound | automatic |  | Book record ready | Plays the sample named by str_Aufklappen_s (Aufklappen: opening) from d3snd_BookSampleBank with pan 0x3f and volume 0x7f. | `ret = 1` | `sb_PlayVoice` | `d2_OpenJournalBook.c:117` |

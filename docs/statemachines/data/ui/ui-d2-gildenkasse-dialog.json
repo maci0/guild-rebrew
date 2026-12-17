@@ -46,7 +46,7 @@
   {
    "id": "click-cancel",
    "label": "Second button below the slider",
-   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+   "doc": "The player presses the cancel button (d2_DialogButtonAction is not -1 and the clicked element is the second button)."
   },
   {
    "id": "right-click",
@@ -75,7 +75,7 @@
   {
    "id": "deposit",
    "label": "Balance and slider",
-   "doc": "Text 0x1a1b adds a slider starting at 0x640, limited by d2_ClampAmountToRange, and two buttons."
+   "doc": "Text 0x1a1b adds a slider from 0x640 to the player's money (gm_AccumulateTyped2), clamped by d2_ClampAmountToRange to 0x640 .. 0x640 + 320000, starting at 0x640, and two buttons."
   },
   {
    "id": "closed",
@@ -92,7 +92,9 @@
    "calls": [
     "gm_QueryEntities",
     "gm_SumQueryEntryValues",
-    "d2_LoadForm"
+    "gm_AccumulateTyped2",
+    "d2_LoadForm",
+    "io_AppendText"
    ],
    "doc": "The player clicks the treasury chest in the guild house.",
    "src": "d2_RunGildenkasseDialog.c:57"
@@ -102,7 +104,9 @@
    "to": "deposit",
    "guard": "is_master",
    "calls": [
+    "io_AppendText",
     "d2_ClampAmountToRange",
+    "gm_AmountToUnits",
     "d2_SetElementValue"
    ],
    "doc": "The guild master gets the amount slider.",
@@ -136,6 +140,7 @@
    "calls": [
     "d2_GetControlValue",
     "gm_ConvertUnitsToAmount",
+    "gm_CheckEntityStock",
     "cm_RequestMoveCredits"
    ],
    "doc": "The chosen amount is taken from the guild master and added to the treasury by network command.",
@@ -145,7 +150,12 @@
    "from": "deposit",
    "to": "deposit",
    "event": "click-pay",
-   "doc": "The stock check failed; nothing happens.",
+   "calls": [
+    "d2_GetControlValue",
+    "gm_ConvertUnitsToAmount",
+    "gm_CheckEntityStock"
+   ],
+   "doc": "The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open.",
    "src": "d2_RunGildenkasseDialog.c:117"
   },
   {

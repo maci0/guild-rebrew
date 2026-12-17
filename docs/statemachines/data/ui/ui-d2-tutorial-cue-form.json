@@ -18,6 +18,20 @@
   ],
   "variables": [
     {
+      "name": "no_lesson",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The tutorial state has no lesson pointer (+0x18 is 0)."
+    },
+    {
+      "name": "no_cues",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The lesson's cue count (+0x50) is 0."
+    },
+    {
       "name": "kind",
       "role": "input",
       "type": "int",
@@ -90,6 +104,63 @@
   "transitions": [
     {
       "from": "*",
+      "to": "*",
+      "event": "show",
+      "guard": "no_lesson",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "No lesson is active, so nothing is shown and the call fails with -4.",
+      "src": "d2_ShowTutorialStep.c:46"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "show",
+      "guard": "no_cues",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The lesson has no cues: nothing is shown, the cue callback does not run and the call returns 0.",
+      "src": "d2_ShowTutorialStep.c:49"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "show",
+      "guard": "past_last && kind == 4",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "Past the last cue with no form open the code does not return: the lesson callback runs, then the cue record at the index past the end is read. If its side value equals the state 4, the same side path writes into form handle -1. What that record holds is not determined by this function.",
+      "src": "d2_ShowTutorialStep.c:54"
+    },
+    {
+      "from": "none",
+      "to": "pick",
+      "event": "show",
+      "guard": "past_last && kind < 4",
+      "doc": "Past the last cue with no form open, the lesson callback runs and the code goes on with the cue record past the end of the array; a side value 0 to 3 there loads a form.",
+      "src": "d2_ShowTutorialStep.c:54"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "show",
+      "guard": "past_last",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "Past the last cue with no form open and a side value above 4 in the record past the end, the call returns -4.",
+      "src": "d2_ShowTutorialStep.c:77"
+    },
+    {
+      "from": "*",
       "to": "none",
       "event": "show",
       "guard": "past_last",
@@ -99,8 +170,24 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "All cues were shown: the lesson's cue callback runs and the cue box is destroyed.",
+      "doc": "All cues were shown and a cue box is open: the lesson's cue callback runs and the cue box is destroyed.",
       "src": "d2_ShowTutorialStep.c:50"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "show",
+      "guard": "kind == 4",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "A cue with side 4 while no form exists matches the state value 4, so the same side path runs and writes the text into form handle -1 instead of failing.",
+      "src": "d2_ShowTutorialStep.c:62"
     },
     {
       "from": "left",
@@ -108,11 +195,18 @@
       "event": "show",
       "guard": "kind == 0",
       "calls": [
+        "d2_SetForm",
         "io_AppendText",
+        "d2_GetWindowListItem",
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
-      "src": "d2_ShowTutorialStep.c:62"
+      "src": "d2_ShowTutorialStep.c:62",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "right",
@@ -120,11 +214,18 @@
       "event": "show",
       "guard": "kind == 1",
       "calls": [
+        "d2_SetForm",
         "io_AppendText",
+        "d2_GetWindowListItem",
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
-      "src": "d2_ShowTutorialStep.c:62"
+      "src": "d2_ShowTutorialStep.c:62",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "top",
@@ -132,11 +233,18 @@
       "event": "show",
       "guard": "kind == 2",
       "calls": [
+        "d2_SetForm",
         "io_AppendText",
+        "d2_GetWindowListItem",
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
-      "src": "d2_ShowTutorialStep.c:62"
+      "src": "d2_ShowTutorialStep.c:62",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "bottom",
@@ -144,11 +252,18 @@
       "event": "show",
       "guard": "kind == 3",
       "calls": [
+        "d2_SetForm",
         "io_AppendText",
+        "d2_GetWindowListItem",
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice",
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
-      "src": "d2_ShowTutorialStep.c:62"
+      "src": "d2_ShowTutorialStep.c:62",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "*",
@@ -180,10 +295,17 @@
       "guard": "kind == 0",
       "calls": [
         "d2_LoadForm",
-        "d2_CenterForm"
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d3snd_PlaySoundEffect"
       ],
       "doc": "Side 0: the box is placed at the left edge.",
-      "src": "d2_ShowTutorialStep.c:82"
+      "src": "d2_ShowTutorialStep.c:82",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "pick",
@@ -191,10 +313,17 @@
       "guard": "kind == 1",
       "calls": [
         "d2_LoadForm",
-        "d2_CenterForm"
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d3snd_PlaySoundEffect"
       ],
       "doc": "Side 1: the box is placed at the right edge.",
-      "src": "d2_ShowTutorialStep.c:85"
+      "src": "d2_ShowTutorialStep.c:85",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "pick",
@@ -202,20 +331,34 @@
       "guard": "kind == 2",
       "calls": [
         "d2_LoadForm",
-        "d2_CenterForm"
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d3snd_PlaySoundEffect"
       ],
       "doc": "Side 2: the box is placed at the top edge.",
-      "src": "d2_ShowTutorialStep.c:88"
+      "src": "d2_ShowTutorialStep.c:88",
+      "actions": [
+        "ret = 0"
+      ]
     },
     {
       "from": "pick",
       "to": "bottom",
       "calls": [
         "d2_LoadForm",
-        "d2_CenterForm"
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d3snd_PlaySoundEffect"
       ],
       "doc": "Side 3: the box is placed at the bottom edge.",
-      "src": "d2_ShowTutorialStep.c:91"
+      "src": "d2_ShowTutorialStep.c:91",
+      "actions": [
+        "ret = 0"
+      ]
     }
   ],
   "notes": [

@@ -87,7 +87,7 @@
    "id": "open",
    "label": "Box open",
    "value": "1",
-   "doc": "Loop flags are main_LoopFlags without bits 0x38, or 0x717c6 with flag 8. d2_UpdateRadioGroup runs every frame."
+   "doc": "Loop flags are main_LoopFlags without mask 0x38, or 0x717c6 with flag 8. d2_UpdateRadioGroup runs every frame."
   },
   {
    "id": "refused",
@@ -107,10 +107,13 @@
    ],
    "calls": [
     "d2_LoadForm",
+    "d2_SetForm",
     "io_AppendText",
     "d2_CenterDialogWindows",
     "d2_CreateRadioGroup",
-    "d2_SelectRadioGroup"
+    "d2_AddToRadioGroup",
+    "d2_SelectRadioGroup",
+    "d2_AddWindowValueGauge"
    ],
    "src": "d2_ShowModalMessageBox.c:84",
    "doc": "A message or question is put in front of the player and the game waits for the answer."
@@ -185,6 +188,6 @@
  ],
  "notes": [
   "Button actions count only while d2_HoveredWindow is the text window of the box; the Escape key works regardless.",
-  "Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Bit 1 is not tested inside this function; the buttons come from the text markup."
+  "Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Mask 1 is not tested inside this function; the buttons come from the text markup."
  ]
 }

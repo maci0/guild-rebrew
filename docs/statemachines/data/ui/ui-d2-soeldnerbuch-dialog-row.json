@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A type 6 action for the building has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row."
+      "doc": "The first type 6 action that he_StartHandlungSearch(2, 0, 6, 3, building id) returns has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row. Later type 6 actions of the building are not looked at."
     },
     {
       "name": "widgets",
@@ -109,7 +109,16 @@
         "widgets = 1"
       ],
       "src": "0x005b7fee",
-      "doc": "The hiring succeeded and the new mercenary appears."
+      "doc": "The hiring succeeded and the new mercenary appears.",
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText",
+        "d2_AddWindowValueGauge",
+        "gm_GetEntityRelation",
+        "d2_SetElementValue"
+      ]
     },
     {
       "from": "pending",

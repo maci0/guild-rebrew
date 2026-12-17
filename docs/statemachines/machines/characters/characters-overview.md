@@ -138,7 +138,7 @@ stateDiagram-v2
 | `ch_Update` | C source | RELOC | GOLDTL `0x00405e20` | [`ch_Update.c`](../../../../src/Develop/DieGildeAddOn/game/ch_Update.c) |
 | `ch_Create` | C source | RELOC | GOLDTL `0x00403200` | [`ch_Create.c`](../../../../src/Develop/Units/m_alloc/ch_Create.c) |
 | `rd_ConnectBuildingToSupermap` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004bd4e0` | [`rd_ConnectBuildingToSupermap.c`](../../../../src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c) |
-| `ch_UpdateContextCharacters` | native disassembly | STUB | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
+| `ch_UpdateContextCharacters` | native disassembly | SIZE_MISMATCH | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
 | `ch_CreateCharacterAtSceneObject` | C source | RELOC | GOLDTL `0x0053b090` | [`ch_CreateCharacterAtSceneObject.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c) |
 | `gm_SelectEntityHeadSet` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |
 | `ch_UpdateHeldObjectAttachment` | C source | RELOC | GOLDTL `0x004ce9e0` | [`ch_UpdateHeldObjectAttachment.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c) |

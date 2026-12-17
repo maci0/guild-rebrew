@@ -46,7 +46,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value. Nonzero also sets bit 8 of gm_ClientModeFlags; zero clears the whole flag word."
+      "doc": "Return value: the last d2_RunChoosePlayerDialog result kept in again. Nonzero also sets mask 8 in gm_ClientModeFlags; zero clears the whole flag word."
     }
   ],
   "events": [
@@ -74,6 +74,11 @@
       "id": "right-click",
       "label": "Right mouse button released",
       "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One more pass of the frame loop without player input."
     },
     {
       "id": "mission-set",
@@ -174,7 +179,7 @@
     {
       "id": "resume",
       "label": "Speed options, resume pending",
-      "doc": "Local v2 is 1. Accept skips the mission dialog and reopens the player wizard. The cancel button is ignored."
+      "doc": "Local v2 is 1. The speed form is shown for one frame, then the loop goes straight back to the player wizard without waiting for input and without a script. An Esc or right click in that frame only sets the close request before the wizard opens."
     },
     {
       "id": "c-close",
@@ -384,27 +389,13 @@
     {
       "from": "resume",
       "to": "player",
-      "event": "accept",
+      "event": "frame",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunChoosePlayerDialog"
       ],
-      "doc": "No script plays on this path.",
-      "src": "0x0053dde1"
-    },
-    {
-      "from": "resume",
-      "to": "c-close",
-      "event": "key-esc",
-      "doc": "The player presses Esc to leave the dialog.",
-      "src": "0x0053dd9f"
-    },
-    {
-      "from": "resume",
-      "to": "c-close",
-      "event": "right-click",
-      "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "0x0053dd9f"
+      "doc": "In the next frame the wizard reopens the player data dialog on its own, whatever the player did; the mission value is kept and no script plays. again then takes the new player result.",
+      "src": "0x0053ddbc"
     },
     {
       "from": "c-close",
@@ -429,9 +420,12 @@
   "notes": [
     "The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.",
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "Quirk kept from the code: after a failed parent selection the local again is still nonzero, so Esc or a right click in the resume state returns nonzero and sets bit 8 of gm_ClientModeFlags (0x0053df2d, 0x0053dfea).",
+    "After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in main_RunFrameLoop.",
     "The retry paths read d2_CurrentElementId again before the mission dialog opens, so the speed flag is set from whatever control was clicked last.",
     "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global (C lines 36 to 77).",
     "Loop flags 0xc6."
+  ],
+  "findings": [
+    "d2_RunChooseHistoryDialog.c:153-243 runs apply_mission_selection for v2 only when accept, Enter or retry is set, and closes on the cancel button only while v2 is 0; native GOLDTL 0x0053ddbc-0x0053ddc2 jumps to apply_mission_selection (0x0053de5c) whenever v2 is set, also in a frame without accept, so the player wizard reopens at once. The function is SIZE_MISMATCH."
   ]
 }

@@ -40,6 +40,13 @@
       "doc": "The slot record exists after the add command was processed."
     },
     {
+      "name": "cmd_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendSlotAddNCta returned -1, so no command was queued and there is nothing to wait for."
+    },
+    {
       "name": "busy",
       "role": "input",
       "type": "bool",
@@ -201,10 +208,25 @@
       "guard": "slot_found",
       "calls": [
         "gm_SetSlotCallback",
+        "d2_SetOverlayAnimation",
+        "sv_ClearObjectSelection",
+        "ResetDisplayCounters",
+        "d2_ResetUiInputAndBounds",
         "d2_StartScreenFade"
       ],
-      "doc": "The cannon is known; a slot callback is installed and the fade starts.",
+      "doc": "The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts.",
       "src": "d2_RunKanoneUI.c:171"
+    },
+    {
+      "from": "c-scene",
+      "to": "c-slot",
+      "guard": "cmd_failed",
+      "calls": [
+        "cm_SendSlotAddNCta",
+        "gm_LookupSlot170ByKey"
+      ],
+      "doc": "The slot request could not be queued; the game skips the wait and looks the slot record up again at once.",
+      "src": "d2_RunKanoneUI.c:157"
     },
     {
       "from": "c-scene",
@@ -255,6 +277,9 @@
         "d3_CreateSceneModelObject",
         "d2_CreateCannonControls",
         "d2_UpdateKanoneDialog",
+        "d3_SetObjectVisible",
+        "d3_SetSubtreeVisible",
+        "he_SetGfxInfoEnabledByKey",
         "d3_UpdateCannonAimMatrices"
       ],
       "doc": "The view becomes a band with 75 pixel bars above and below, the base, three barrel models and the pennant are created, the real cannon is hidden and the controls appear. The model starts at barrel 0; the game restores the last choice for the same cannon.",

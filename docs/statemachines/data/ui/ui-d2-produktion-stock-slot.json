@@ -39,6 +39,13 @@
       "doc": "The storage query (container ep+0x14, filter 5) returns an item of this slot's type, or for a free slot a type that has no slot yet."
     },
     {
+      "name": "ware_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Sync only: the stored type's Objekt prototype kind is 0x17, or 0x25 when gm_GetBuildingTypeCategory of the building is not 2. Other types go to the trade cart grid d2_TradeCartUiSlots instead."
+    },
+    {
       "name": "slider",
       "role": "input",
       "type": "int",
@@ -64,7 +71,7 @@
     {
       "id": "sync",
       "label": "d2_SyncWareProduktionSlotGrid()",
-      "doc": "The ware grid sync, which also releases slots."
+      "doc": "The ware grid sync, which claims and refreshes slots for ware types and releases slots whose type left the storage."
     },
     {
       "id": "reset",
@@ -119,6 +126,22 @@
       "src": "d2_UpdateProduktionSlotGrid.c:70"
     },
     {
+      "from": "free",
+      "to": "claimed",
+      "event": "sync",
+      "guard": "stored && ware_kind",
+      "actions": [
+        "pending = slider != 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetStorageSlotCapacity",
+        "gm_GetMsgField"
+      ],
+      "doc": "The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once.",
+      "src": "d2_SyncWareProduktionSlotGrid.c:73"
+    },
+    {
       "from": "claimed",
       "to": "free",
       "event": "sync",
@@ -131,6 +154,22 @@
       ],
       "doc": "The type is no longer in storage: x0 is cleared.",
       "src": "d2_SyncWareProduktionSlotGrid.c:119"
+    },
+    {
+      "from": "claimed",
+      "to": "claimed",
+      "event": "sync",
+      "guard": "stored",
+      "actions": [
+        "pending = slider != 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetStorageSlotCapacity",
+        "gm_GetMsgField"
+      ],
+      "doc": "The type is still stored: the sync refreshes x2c, x30 and x34.",
+      "src": "d2_SyncWareProduktionSlotGrid.c:81"
     },
     {
       "from": "claimed",

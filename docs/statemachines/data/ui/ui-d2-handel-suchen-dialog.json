@@ -115,7 +115,11 @@
       "from": "c-owner",
       "to": "closed",
       "guard": "owner_blocked",
-      "doc": "The owner of the trading building is blocked at the moment, so no search for trade can be ordered.",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns before any form is loaded.",
       "src": "0x0059ed06"
     },
     {

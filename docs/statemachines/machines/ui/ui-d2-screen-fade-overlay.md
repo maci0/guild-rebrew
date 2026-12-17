@@ -12,7 +12,7 @@ A textured rectangle that fades in or out over the picture, normally a black scr
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 11 | `overlay->fade_flags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Full screen fade overlay](../../svg/ui/ui-d2-screen-fade-overlay.svg)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 1 | No overlay | start |  | Fading | The overlay is created with its texture (often BLACK) and starts to fade. | `finished = 0` | `m_alloc` `d3_LoadTextureWithDefaultTint` | `d2_StartScreenFade.c:44` |
 | 2 | Fading | draw | `time_up && (flags & 3)` | Fade finished | The overlay reached its end value. Waiting screens now see that they may continue. | `finished = 1` | `d2_DrawTexturedQuad` | `d2_screen_fades.c:56` |
 | 3 | Fading | draw |  | Fading | The next step of the fade is drawn. A long frame advances the fade by at most 3 ticks so it never jumps. |  | `d2_DrawTexturedQuad` | `d2_screen_fades.c:43` |
-| 4 | Fade finished | draw | `flags & 8` | No overlay | A self removing fade is drawn once more and then freed. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_screen_fades.c:52` |
+| 4 | Fade finished | draw | `flags & 8` | No overlay | A self removing fade is drawn once more and then freed. | `finished = 0` | `d2_DrawTexturedQuad` `d2_ReleaseOverlaySprite` | `d2_screen_fades.c:52` |
 | 5 | Fade finished | draw |  | Fade finished | The overlay stays at its final opacity, for example as a black cover while the next screen loads. |  | `d2_DrawTexturedQuad` | `d2_screen_fades.c:47` |
 | 6 | Fading | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade is dropped without playing to its end. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
 | 7 | Fade finished | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade that just ended is removed. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | `slot_free` | input | bool | 1 |  | One of the 32 overlay slots is unused. |
 | `flags` | input | int | 2 | 1 = fade to covered, 2 = fade to clear, 9 = fade to covered, then remove, 10 = fade to clear, then remove | Fade flags given by the caller. |
 | `time_up` | input | bool | 0 |  | The fade's duration in timer ticks has passed, so the overlay reached full or zero opacity. |
-| `finished` | output | bool | 0 |  | Flag bit 4. Screens wait for it before they swap the view behind the overlay. |
+| `finished` | output | bool | 0 |  | Flag mask 4. Screens wait for it before they swap the view behind the overlay. |
 
 ## Sources
 

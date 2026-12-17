@@ -48,7 +48,7 @@
     {
       "id": "running",
       "label": "Turn running",
-      "doc": "The timer gauge shows cut_ClockDeadline minus cut_CurrentTick out of cut_TurnDurationTicks. The player can select and order units."
+      "doc": "The timer gauge shows cut_ClockDeadline minus cut_CurrentTick plus 1 out of cut_TurnDurationTicks. The player can select and order units."
     },
     {
       "id": "closing",
@@ -63,8 +63,20 @@
       "to": "closing",
       "event": "frame",
       "guard": "clock_expired || cancelled",
-      "doc": "Time is up or a side gave up, so the turn screen is closed.",
-      "src": "d2_UpdateCombatFrame.c:51"
+      "doc": "Time is up or a side gave up, so the turn screen is closed. The overlays of this frame are still drawn first.",
+      "src": "d2_UpdateCombatFrame.c:51",
+      "calls": [
+        "d2_SetElementValue",
+        "d3_UpdateCameraAtScreenEdges",
+        "d2_UpdateCombatUnitHud",
+        "cut_UpdateCombatHoverTarget",
+        "d2_SelectClickedCombatWorker",
+        "cut_UpdateCombatSelectionBox",
+        "cut_UpdateCombatEffects",
+        "d2_UpdateEntityOverlays",
+        "cut_UpdateActiveBombs",
+        "d3_UpdateMineExplosions"
+      ]
     },
     {
       "from": "running",
@@ -90,10 +102,20 @@
       "to": "running",
       "event": "special-click",
       "calls": [
+        "d2_SetElementValue",
+        "d3_UpdateCameraAtScreenEdges",
+        "d2_UpdateCombatUnitHud",
+        "cut_UpdateCombatHoverTarget",
+        "d2_SelectClickedCombatWorker",
+        "cut_UpdateCombatSelectionBox",
+        "cut_UpdateCombatEffects",
+        "d2_UpdateEntityOverlays",
+        "cut_UpdateActiveBombs",
+        "d3_UpdateMineExplosions",
         "gm_FindOrCreateEntitySlot",
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender.",
+      "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. The overlays of this frame are drawn first; a frame that ends the turn sends nothing.",
       "src": "d2_UpdateCombatFrame.c:58"
     }
   ],

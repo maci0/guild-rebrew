@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 512" width="492" height="512" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-ch1-focus-filter" data-body="0 74 492 438">
-<title id="t">Tutorial chapter 1 focus lesson filter</title><desc id="d">Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.</desc>
+<title id="t">Tutorial chapter 1 focus lesson filter</title><desc id="d">Event filter of one chapter 1 lesson. It follows the player opening the player ranking dialog (event 10 with flag 0), showing the tooltip of a person whose entity state byte is 5 (event 7) and closing the ranking dialog again (event 10 with flag 1), and writes the lesson state for each.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

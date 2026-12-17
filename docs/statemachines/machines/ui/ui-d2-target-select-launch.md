@@ -12,7 +12,7 @@ Entry points of building actions that first need a target. Each one refuses when
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building action target pickers](../../svg/ui/ui-d2-target-select-launch.svg)
 
@@ -52,10 +52,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No picker | start |  | Owner check and routing | An action entry point is called for a building. |  |  | `d2_StartEinbruchTargetSelect.c:33` |
 | 1 | Owner check and routing | automatic | `blocked \|\| !has_building` | No picker | The owner is blocked or no building was given, so nothing opens. |  |  | `d2_StartEinbruchTargetSelect.c:33` |
-| 2 | Owner check and routing | automatic | `action == 0` | City map picker | Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch. |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_ConfirmEinbruch` | `d2_StartEinbruchTargetSelect.c:47` |
-| 3 | Owner check and routing | automatic | `action == 1` | City map picker | Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog. |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_OpenRaubzugDialog` | `d2_StartRaubzugTargetSelect.c:43` |
-| 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:41` |
-| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:45` |
+| 2 | Owner check and routing | automatic | `action == 0` | City map picker | Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ConfirmEinbruch` | `d2_StartEinbruchTargetSelect.c:47` |
+| 3 | Owner check and routing | automatic | `action == 1` | City map picker | Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_OpenRaubzugDialog` | `d2_StartRaubzugTargetSelect.c:43` |
+| 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:41` |
+| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:45` |
 | 6 | Owner check and routing | automatic | `action == 3` | City map picker | Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_SelectBetriebsPruefungTarget` | `d2_StartZollkasseTargetSelect.c:33` |
 | 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege.c:21` |
 | 8 | Owner check and routing | automatic |  | No picker | Unknown action value: nothing opens. |  |  | `d2_StartEinbruchTargetSelect.c:33` |

@@ -22,7 +22,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_AccumulateTyped2(local player) >= 0x3e80."
+   "doc": "gm_AccumulateTyped2(local player) >= 0x3e80: the summed amount of the player's currency objects for the active town reaches the price."
   },
   {
    "name": "can_pay",
@@ -157,19 +157,28 @@
     "granted = 1"
    ],
    "calls": [
+    "gm_CheckEntityStock",
+    "d2_IsTutorialInactive",
+    "gm_AddTime",
+    "gm_RandomMod",
     "cm_SendCopyEntityData",
     "cm_RequestTransferCurrencyNoKill",
     "cm_RequestChangeBits",
+    "io_FormatTextBuffer",
     "d2_DispatchTutorialInput",
     "d2_ShowModalMessageBox"
    ],
-   "doc": "Sends message type 0x69 for the buyer and for every other entity of type 6 or 7, moves 0x3e80 to the town hall entity and sets bit 0x4000 at offset 0x1c8. Confirmation text 0x19ff.",
+   "doc": "Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow.",
    "src": "d2_RunBuergerrechtDialog.c:87"
   },
   {
    "from": "pay",
    "to": "closed",
-   "doc": "The money is missing after all, so the dialog just closes.",
+   "calls": [
+    "gm_CheckEntityStock",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase.",
    "src": "d2_RunBuergerrechtDialog.c:181"
   },
   {
@@ -193,7 +202,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The message time is game time plus 5 hours while the tutorial is active, otherwise plus 1 to 3 days (lines 123 to 128).",
+  "The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), lines 123 to 128).",
   "The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call."
  ]
 }

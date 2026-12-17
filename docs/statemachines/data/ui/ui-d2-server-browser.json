@@ -160,10 +160,18 @@
       "calls": [
         "d2_DestroyForm",
         "d2_ClearWindowChildren",
+        "d2_ClearRadioGroup",
         "d2_CreateRadioGroup",
+        "vfs_Tfopen",
         "ls_LoadSavegameHeader",
+        "CloseVfsStream",
+        "d2_FindResourceByName",
         "d2_AddElementToWindow",
-        "d2_AddToRadioGroup"
+        "d2_SetElementEnabled",
+        "d2_AddToRadioGroup",
+        "d2_CreateChildWindow",
+        "d2_SetElementFont",
+        "io_AppendText"
       ],
       "doc": "The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\\network\\<name>.SAV exists and its player ids match the announcement.",
       "src": "0x00539a84"
@@ -176,7 +184,7 @@
         "refresh = 1"
       ],
       "doc": "The player asks for a fresh scan, which runs on the next frame.",
-      "src": "0x00539d8b"
+      "src": "0x00539f96"
     },
     {
       "from": "list",
@@ -188,7 +196,9 @@
       ],
       "calls": [
         "WritePrivateProfileStringA",
+        "vfs_Tfopen",
         "ls_LoadSavegameHeader",
+        "CloseVfsStream",
         "d2_ClearRadioGroup",
         "d2_DestroyForm"
       ],

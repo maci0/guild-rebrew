@@ -12,7 +12,7 @@ Modal view of the Stammtisch (regulars' table) in the Wirtshaus (tavern). Every 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stammtisch dialog](../../svg/ui/ui-d2-stammtisch-dialog.svg)
 

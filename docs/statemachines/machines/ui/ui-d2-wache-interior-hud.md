@@ -12,7 +12,7 @@ Frame loop of the guard house interior. With UI flag 0x200 it offers the mercena
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wache (guard house) interior HUD](../../svg/ui/ui-d2-wache-interior-hud.svg)
 
@@ -45,9 +45,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-soeldner | `(uiFlags & 0x200) != 0` | In d2_RunSoeldnerbuchDialog | The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view. | `opened = 1` | `d2_RunSoeldnerbuchDialog` | `d2_RunWacheInteriorHud.c:30` |
+| 0 | Frame loop: hotspots registered | click-soeldner | `(uiFlags & 0x200) != 0` | In d2_RunSoeldnerbuchDialog | The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_RunSoeldnerbuchDialog` | `d2_RunWacheInteriorHud.c:30` |
 | 1 | In d2_RunSoeldnerbuchDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:30` |
-| 2 | Frame loop: hotspots registered | click-waffen | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 2` | `d2_RunEquipmentDialog` | `d2_RunWacheInteriorHud.c:33` |
+| 2 | Frame loop: hotspots registered | click-waffen | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunEquipmentDialog` | `d2_RunWacheInteriorHud.c:33` |
 | 3 | In d2_RunEquipmentDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:33` |
 | 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWacheInteriorHud.c:23` |
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame. |
+| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 gates both contact hotspots registered each frame; mask 0x400 is not tested here. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

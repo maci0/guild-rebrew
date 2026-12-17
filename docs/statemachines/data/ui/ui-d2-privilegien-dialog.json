@@ -36,7 +36,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "An action 0x45 targets the local player, giving access to another person's privileges (ptr != 0)."
+   "doc": "An action 0x45 whose field +0xac is the local player's id names another person (field +0xb0) whose privileges the player may use (ptr != 0). The search for that action runs only while mask 0x100 of the player's word +0x1c8 is set or a person was already found on the previous check."
   },
   {
    "name": "mode",

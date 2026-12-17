@@ -73,12 +73,12 @@
     {
       "id": "click-row",
       "label": "Borrower row pressed",
-      "doc": "d2_CurrentElementId is one of the listed row items."
+      "doc": "d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is one of the listed row items."
     },
     {
       "id": "frame",
       "label": "main_RunFrameLoop returns",
-      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
   "initial": "idle",

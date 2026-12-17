@@ -10,9 +10,9 @@ Result of seance kind 1. After the formula playback it either links up to 4 piec
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 5 | 8 |  |
+| sequence | 4 (Micro) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance result dialog: evidence](../../svg/ui/ui-d2-seance-dialog.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     s2 --> s3: [target_found]
     s2 --> s3
     s3 --> s3: right-click
+    s3 --> s4: frame [close_requested && script_running]
     s3 --> s4: frame [close_requested]
     s3 --> s3: frame
     s4 --> [*]
@@ -55,8 +56,9 @@ stateDiagram-v2
 | 3 | Outcome roll | automatic | `target_found` | Result shown | The spirit reveals evidence: up to 4 pieces of evidence against the target are linked to the player. gm_IncreaseEntityStat(local slot, 1). | `outcome = 0` | `cm_RequestLinkEvidence` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog.c:62` |
 | 4 | Outcome roll | automatic |  | Result shown | The spirit comes but there is nobody to accuse, so it leaves a money gift instead. Amount (gm_RandomMod(0x200) + 0x200) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_QueueSound` | `d2_RunSeanceDialog.c:70` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceDialog.c:85` |
-| 6 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceDialog.c:89` |
-| 7 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceDialog.c:88` |
+| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceDialog.c:89` |
+| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop. |  | `d2_DestroyForm` | `d2_RunSeanceDialog.c:89` |
+| 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceDialog.c:88` |
 
 ## Events
 

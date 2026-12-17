@@ -78,17 +78,28 @@
       "event": "set",
       "guard": "show",
       "doc": "The visibility is applied again to all parts.",
-      "src": "d2_UpdateHudVisibility.c:31"
+      "src": "d2_UpdateHudVisibility.c:31",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SetEventLeisteVisibility",
+        "d2_SetSlotVisibility"
+      ]
     },
     {
       "from": "hidden",
       "to": "hidden",
       "event": "set",
       "doc": "The hidden state is applied again to all parts.",
-      "src": "d2_UpdateHudVisibility.c:31"
+      "src": "d2_UpdateHudVisibility.c:31",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SetEventLeisteVisibility",
+        "d2_SetSlotVisibility"
+      ]
     }
   ],
   "notes": [
-    "The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title."
+    "The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.",
+    "GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:28): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_ApplyElementEnabled for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide."
   ]
 }

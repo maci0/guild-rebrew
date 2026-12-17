@@ -38,7 +38,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "d2_DialogCloseRequested. The clear button writes 2."
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop treats it as the number of nested frame loops to end, one per call. The clear button writes 2."
     },
     {
       "name": "route_cleared",
@@ -180,7 +180,7 @@
         "d2_AddRoutePointMarker",
         "d2_SelectRadioGroup"
       ],
-      "doc": "All planned stops of the route are thrown away and the route starts again from its first point. The dialog closes with the special close code 2 so the caller can react. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2."
+      "doc": "All planned stops of the route are thrown away and the route starts again from its first point. The close count 2 ends this dialog and then the enclosing trade route editor loop (d2_RunTradeRouteEditor), so the player lands back outside the route editor. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2."
     },
     {
       "from": "open",

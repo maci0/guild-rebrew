@@ -197,7 +197,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = param+1, x5c = d2_VisitedBuilding+1, ids = first 6 selected entity ids."
+      "doc": "The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = the id read at param+1 (the target), x5c = the id read at d2_VisitedBuilding+1, ids = first 6 selected entity ids."
     },
     {
       "from": "open",

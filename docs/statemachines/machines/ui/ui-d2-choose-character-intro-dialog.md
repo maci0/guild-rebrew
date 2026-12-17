@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-choose-character-intro-dialog.json`](../../data/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [New game: choose city](ui-d2-choose-city-dialog.md) / [New game: history wizard](ui-d2-choose-history-dialog.md)
 
-New game step that offers two radio options for how the character is created. Returns 1 on accept, 0 on the cancel button and -1 on Esc or right click.
+New game step that shows two radio options for how the character is created. The radio choice is never read: the result depends only on the button, 1 on accept or Enter, 0 on the cancel button and -1 on Esc or right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-choose-character-intro-dialog)
 
@@ -12,7 +12,7 @@ New game step that offers two radio options for how the character is created. Re
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character creation mode dialog](../../svg/ui/ui-d2-choose-character-intro-dialog.svg)
 
@@ -41,8 +41,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Options shown |  | normal | Texts 0x1adf, 0x1ae0 when a mission is selected, and 0x1ae1 with a two item radio group. |  |
-| Returned 1 |  | final | The player chose the guided creation with parents. |  |
-| Returned 0 |  | final | The player chose the cancel button, which the wizard reads as the quick profession choice. |  |
+| Returned 1 |  | final | The player pressed accept or Enter, whatever radio item is selected. The wizard then opens the parent profession selection. |  |
+| Returned 0 |  | final | The player pressed the cancel button, whatever radio item is selected. The wizard reads it as the direct profession choice. |  |
 | Returned -1 |  | final | The player wants to go one step back in the wizard. |  |
 
 ## Transitions
@@ -84,4 +84,6 @@ stateDiagram-v2
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - GOLD tests the accept action against 0 (line 34).
 - Loop flags 0xc6.
+- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (lines 60 to 78).
+- Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.
 - The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back.

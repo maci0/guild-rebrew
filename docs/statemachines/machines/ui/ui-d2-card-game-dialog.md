@@ -12,7 +12,7 @@ Entry point of the tavern card game. A random roll, the time of day and the play
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 10 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tavern card game dialog](../../svg/ui/ui-d2-card-game-dialog.svg)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Player entry? |  | choice | Looks up the local player's table entry. |  |
-| Host willing? |  | choice | Decides whether the host is in the mood for a game. |  |
+| Host willing? |  | choice | Decides whether a game takes place: a random roll against the chance stored in the local player's table entry (f_60), the hour and the player's wealth. |  |
 | Form and game set up? |  | choice | The card table is being set up. |  |
 | Refusal box |  | normal | Form Misc\Messagebox with texts 0x4239 and 0x4238. |  |
 | Round in progress |  | normal | Each frame enables the bet, quit and continue buttons from the flag word that gm_StepCardGameRound returned, then handles the current round state. See card-game-dialog-round and, for the rules side, card-game-round in game-rules. | [Card game dialog: per round state handling](ui-d2-card-game-dialog-round.md) |
@@ -70,9 +70,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Player entry? | The player asks the tavern host for a game of cards. | `ret = 0` | `gm_GetEntityTableEntry` | `0x005e6e2a` |
 | 1 | Player entry? | automatic | `!entry_ok` | Returned 0 | The player has no table entry, so nothing happens. |  |  | `0x005e6e38` |
-| 2 | Player entry? | automatic |  | Host willing? | The player's wealth and the host's mood are looked up. |  | `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_RandomFloat01` | `0x005e6e4c` |
-| 3 | Host willing? | automatic | `roll_ok && hour > 11 && money >= 10000` | Form and game set up? | entry->f_60 is scaled by the float at 0x664178 and reduced by 0.1 first. |  | `d2_OpenPokerDialog` `gm_InitCardGame` | `0x005e6e8f` |
-| 4 | Host willing? | automatic |  | Refusal box | The host refuses: wrong time of day, too poor a guest, or simply no luck. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `0x005e7aa4` |
+| 2 | Player entry? | automatic |  | Host willing? | The player's wealth is converted to units and the chance roll is made. |  | `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_RandomFloat01` | `0x005e6e4c` |
+| 3 | Host willing? | automatic | `roll_ok && hour > 11 && money >= 10000` | Form and game set up? | All three checks pass and a game starts. Before the table opens, the chance entry->f_60 is multiplied by the float at 0x664178 and reduced by 0.1, and the key byte 0x14cf71e is cleared. |  | `d2_OpenPokerDialog` `gm_InitCardGame` | `0x005e6e8f` |
+| 4 | Host willing? | automatic |  | Refusal box | No game: the roll failed, the hour is 11 or earlier, or the player is worth less than 10000 units. If d2_LoadForm fails here the function returns 0 without a box (0x005e7ab7). |  | `d2_LoadForm` `d2_CenterDialogWindows` | `0x005e7aa4` |
 | 5 | Form and game set up? | automatic | `!form_ok` | Returned 0 | d2_DestroyCardGameForm runs only when gm_InitCardGame failed after the form was opened. |  | `d2_DestroyCardGameForm` | `0x005e6eab` |
 | 6 | Form and game set up? | automatic |  | Round in progress | The first step moves the round state from 0 to 1. d2_DialogButtonAction is reset to -1. |  | `gm_StepCardGameRound` | `0x005e6eed` |
 | 7 | Refusal box | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `0x005e7af9` |

@@ -12,7 +12,7 @@ The town HUD shows the action popup icons in a bar at the bottom right. With mor
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `d2_EventBarExpanded` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Event bar expand toggle](../../svg/ui/ui-d2-event-bar-toggle.svg)
 
@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Collapsed | refresh | `selected >= 0 && toggle_clicked` | Expanded | A click on the toggle flips the flag and relays the bar out to the left. | `last_count = count` | `d2_SetForm` `d2_PositionControl` | `d2_RefreshTownView.c:515` |
-| 1 | Expanded | refresh | `selected >= 0 && count > 3 && toggle_clicked` | Collapsed | A second click collapses the bar back to its default position. | `last_count = count` | `d2_SetForm` `d2_PositionControl` | `d2_RefreshTownView.c:516` |
-| 2 | Expanded | refresh | `selected >= 0 && count <= 3 && !toggle_clicked` | Collapsed | With three icons or fewer the toggle button is hidden and the flag is cleared. | `last_count = count` | `d2_SetSlotVisibility` | `d2_RefreshTownView.c:511` |
-| 3 | Expanded | refresh | `selected >= 0 && count <= 3 && toggle_clicked` | Expanded | The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded. | `last_count = count` |  | `d2_RefreshTownView.c:513` |
-| 4 | Expanded | refresh | `selected >= 0 && count > 3 && !toggle_clicked` | Expanded | The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count. | `last_count = count` | `d2_SetForm` `d2_PositionControl` | `d2_RefreshTownView.c:523` |
-| 5 | Collapsed | refresh | `selected >= 0 && !toggle_clicked` | Collapsed | Without a click the bar stays collapsed; the toggle button is shown or hidden by count > 3 and the collapsed layout is reapplied only when the count changed. | `last_count = count` |  | `d2_RefreshTownView.c:506` |
+| 0 | Collapsed | refresh | `selected >= 0 && toggle_clicked` | Expanded | A click on the toggle flips the flag and relays the bar out to the left. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
+| 1 | Expanded | refresh | `selected >= 0 && count > 3 && toggle_clicked` | Collapsed | A second click collapses the bar back to its default position. | `last_count = count` | `d2_SetForm` `d2_PositionControl` | `0x00528e38` |
+| 2 | Expanded | refresh | `selected >= 0 && count <= 3 && !toggle_clicked` | Collapsed | With three icons or fewer the toggle button is hidden and the flag is cleared. | `last_count = count` | `d2_SetSlotVisibility` | `0x00528e07` |
+| 3 | Expanded | refresh | `selected >= 0 && count <= 3 && toggle_clicked` | Expanded | The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded. | `last_count = count` | `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e38` |
+| 4 | Expanded | refresh | `selected >= 0 && count > 3 && !toggle_clicked` | Expanded | The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count. | `last_count = count` | `d2_SetForm` `d2_PositionControl` `d2_SetClipRect` `d2_GetResourceData` `d2_DrawSpriteFromSet` | `0x00528e46` |
+| 5 | Collapsed | refresh | `selected >= 0 && !toggle_clicked` | Collapsed | Without a click the bar stays collapsed; the toggle button is shown or hidden by count > 3 and the collapsed layout is reapplied only when the count changed. | `last_count = count` |  | `0x00528de8` |
 
 ## Events
 
@@ -66,10 +66,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RefreshTownView` | C source | SIZE_MISMATCH | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/m_alloc/d2_RefreshTownView.c) |
+| `d2_RefreshTownView` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/m_alloc/d2_RefreshTownView.c) |
 
 ## Notes
 
-- When selected < 0 the function returns before the event bar block, so neither the flag nor last_count changes (d2_RefreshTownView.c:503).
+- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView.c:503), so neither the flag nor last_count changes.
 - No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.
-- Native GOLDTL 0x00528ddb-0x00528fb8 matches this logic (d2_RefreshTownView is a size mismatch overall).
+- d2_RefreshTownView is SIZE_MISMATCH, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView.c:503-552 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.

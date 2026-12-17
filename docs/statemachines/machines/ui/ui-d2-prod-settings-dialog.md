@@ -12,7 +12,7 @@ Modal dialog (form berufe\_meisterbrief_2) with two pages selected by the global
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 17 | `d2_ProdSettingsFocusMode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Production settings dialog](../../svg/ui/ui-d2-prod-settings-dialog.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Setup | The player opens the production settings of a workshop from its Meisterbrief (master certificate). The settings record of the building is looked up or created. | `budget_sent = 0`<br>`close_requested = 0` | `hp_FindProdSetting` `hp_AddProdSetting` `hp_SyncProdSetting` `d2_LoadForm` | `d2_RunProdSettingsDialog.c:85` |
-| 1 | Setup | automatic | `!has_settings` | Page 0: general settings | The building has no settings record, so only the general page can be shown and the page buttons are left out. | `mode = 0` |  | `d2_RunProdSettingsDialog.c:91` |
+| 1 | Setup | automatic | `!has_settings` | Page 0: general settings | The building has no settings record, so only the general page can be shown and the page buttons are left out. | `mode = 0` | `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:91` |
 | 2 | Setup | automatic | `mode == 0` | Page 0: general settings | The dialog reopens on the general page, the page the player used last. |  | `d2_InitProdSettingControls` `d2_CreateButtonRow` | `d2_RunProdSettingsDialog.c:106` |
 | 3 | Setup | automatic |  | Page 1: production shares | The dialog reopens on the share page, the page the player used last. |  | `d2_PopulateProdSettingBars` `d2_CreateButtonRow` | `d2_RunProdSettingsDialog.c:119` |
 | 4 | Page 0: general settings | right-click |  | Page 0: general settings | The player backs out with the right mouse button. The budget is still saved when the dialog closes. | `close_requested = 1` |  | `d2_RunProdSettingsDialog.c:130` |

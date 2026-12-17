@@ -5,7 +5,7 @@
  "parent": "ui-d2-choose-history-dialog",
  "subsystem": "ui",
  "kind": "sequence",
- "summary": "New game step that offers two radio options for how the character is created. Returns 1 on accept, 0 on the cancel button and -1 on Esc or right click.",
+ "summary": "New game step that shows two radio options for how the character is created. The radio choice is never read: the result depends only on the button, 1 on accept or Enter, 0 on the cancel button and -1 on Esc or right click.",
  "sources": [
   {
    "function": "d2_RunChooseCharacterIntroDialog",
@@ -78,13 +78,13 @@
    "id": "accepted",
    "label": "Returned 1",
    "kind": "final",
-   "doc": "The player chose the guided creation with parents."
+   "doc": "The player pressed accept or Enter, whatever radio item is selected. The wizard then opens the parent profession selection."
   },
   {
    "id": "cancelled",
    "label": "Returned 0",
    "kind": "final",
-   "doc": "The player chose the cancel button, which the wizard reads as the quick profession choice."
+   "doc": "The player pressed the cancel button, whatever radio item is selected. The wizard reads it as the direct profession choice."
   },
   {
    "id": "backed",
@@ -160,6 +160,8 @@
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "GOLD tests the accept action against 0 (line 34).",
   "Loop flags 0xc6.",
+  "d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (lines 60 to 78).",
+  "Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.",
   "The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back."
  ]
 }

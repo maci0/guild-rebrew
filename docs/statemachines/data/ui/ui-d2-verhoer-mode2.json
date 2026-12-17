@@ -135,8 +135,11 @@
       "actions": [
         "ret = 0x60"
       ],
-      "doc": "Computer actor without a usable target.",
-      "src": "gm_HandleVerhoerMode2.c:60"
+      "doc": "Computer actor without a usable target: the holder of the office (office +0x214) has no record or its byte +0x166 is 0.",
+      "src": "gm_HandleVerhoerMode2.c:60",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "route",
@@ -146,9 +149,10 @@
         "ret = 0x10"
       ],
       "calls": [
-        "amt_SendAction0x45"
+        "amt_SendAction0x45",
+        "gm_LookupEntityRecordById"
       ],
-      "doc": "Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent for the target at once.",
+      "doc": "Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent at once against the holder of the office.",
       "src": "gm_HandleVerhoerMode2.c:66"
     },
     {
@@ -189,7 +193,11 @@
       "event": "target-picked",
       "calls": [
         "d2_LoadForm",
-        "io_AppendText"
+        "io_AppendText",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_GetWindowListItem"
       ],
       "doc": "The confirm dialog is loaded for the chosen person.",
       "src": "gm_HandleVerhoerMode2.c:82"
@@ -205,6 +213,7 @@
       "calls": [
         "d2_CheckActionBlocker",
         "amt_SendAction0x45",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "d2_DestroyForm"
       ],

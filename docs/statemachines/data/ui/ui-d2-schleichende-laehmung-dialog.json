@@ -236,6 +236,9 @@
       ],
       "src": "0x0058a8ac",
       "calls": [
+        "gm_CheckEntityStock",
+        "d2_CheckActionBlocker",
+        "he_HasNoActiveAssassinAction",
         "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ModifyHealth",
@@ -249,7 +252,13 @@
       "to": "open",
       "event": "confirm",
       "src": "0x0058a86f",
-      "doc": "The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing happens and no reason is shown. A failed check leaves the dialog open without any message."
+      "calls": [
+        "gm_CheckEntityStock",
+        "d2_CheckActionBlocker",
+        "he_HasNoActiveAssassinAction",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage."
     },
     {
       "from": "open",

@@ -12,7 +12,7 @@ Which info panel form the in-world HUD shows for the current selection. Every fr
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 10 | 26 | `d2_InfoPanelFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selection info panel](../../svg/ui/ui-d2-selection-info-panel.svg)
 

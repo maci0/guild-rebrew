@@ -35,10 +35,10 @@
       "init": 0,
       "values": {
         "0": "keep open",
-        "1": "cancelled",
-        "3": "accepted"
+        "1": "close this dialog",
+        "3": "close this dialog and the two frame-loop levels below it"
       },
-      "doc": "d2_DialogCloseRequested."
+      "doc": "d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it)."
     },
     {
       "name": "sent",
@@ -91,7 +91,7 @@
       "id": "closed",
       "label": "Closed",
       "kind": "final",
-      "doc": "The confirmation is gone. The caller can read d2_DialogCloseRequested to see whether the player accepted. d2_DestroyForm."
+      "doc": "The confirmation is gone (d2_DestroyForm) and the function returns sent. After an accept d2_DialogCloseRequested is still 2, so the two dialog loops below close as well; after a cancel the player is back in the target picker."
     }
   ],
   "transitions": [
@@ -136,7 +136,7 @@
       "calls": [
         "amt_HandleOfficeAction"
       ],
-      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success. The caller only learns that the player confirmed."
+      "doc": "The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too."
     },
     {
       "from": "open",
@@ -158,7 +158,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "An answer was given, so the dialog window is removed."
+      "doc": "An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one."
     },
     {
       "from": "open",

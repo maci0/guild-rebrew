@@ -455,7 +455,7 @@
         "cm_RequestCopyEntityData",
         "cm_SendTraceEnd"
       ],
-      "doc": "The player pays a bonus that is split evenly among all staff; each share goes to a mercenary and the total leaves the player's money. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35."
+      "doc": "The player pays a bonus that is split evenly among all staff; each share goes to a mercenary and the total leaves the player's money. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35. When the player cannot pay, gm_CheckEntityStock shows its not enough money message (text 0x75) and nothing is paid; a cancelled prompt (amount 0) also pays nothing."
     },
     {
       "from": "sel-empty",

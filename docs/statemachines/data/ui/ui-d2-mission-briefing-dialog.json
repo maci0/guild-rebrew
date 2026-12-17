@@ -147,7 +147,7 @@
         "page = 2"
       ],
       "src": "d2_RunMissionBriefingDialog.c:43",
-      "doc": "Sound is on but the narration for page 1 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+      "doc": "Sound is on but the narration for page 1 did not start, so the page is passed over at once."
     },
     {
       "from": "p1-start",
@@ -203,7 +203,7 @@
         "page = 3"
       ],
       "src": "d2_RunMissionBriefingDialog.c:71",
-      "doc": "Sound is on but the narration for page 2 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+      "doc": "Sound is on but the narration for page 2 did not start, so the page is passed over at once."
     },
     {
       "from": "p2-start",
@@ -259,7 +259,7 @@
         "page = 4"
       ],
       "src": "d2_RunMissionBriefingDialog.c:99",
-      "doc": "Sound is on but the narration for page 3 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+      "doc": "Sound is on but the narration for page 3 did not start, so the page is passed over at once."
     },
     {
       "from": "p3-start",

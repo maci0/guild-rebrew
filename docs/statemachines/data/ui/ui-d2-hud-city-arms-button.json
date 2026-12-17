@@ -13,7 +13,7 @@
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
-      "basis": "source"
+      "basis": "native"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_DestroyHudOverlay.c",
@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_FindResourceByName found STADTWAPPEN_<town name in upper case> for gm_ActiveTownIndex."
+      "doc": "d2_FindResourceByName found _STADTWAPPEN_<town name in upper case> (format \"_STADTWAPPEN_%s\" at 0x6a2e38) for gm_ActiveTownIndex."
     }
   ],
   "events": [
@@ -82,7 +82,7 @@
         "d2_CreateElement"
       ],
       "doc": "The button is created from the town's own coat of arms resource.",
-      "src": "d2_RefreshTownView.c:440"
+      "src": "0x00528b08"
     },
     {
       "from": "absent",
@@ -94,7 +94,7 @@
         "d2_CreateElement"
       ],
       "doc": "Without a town specific resource the button uses resource 0x5b1.",
-      "src": "d2_RefreshTownView.c:443"
+      "src": "0x00528b1a"
     },
     {
       "from": "shown",
@@ -102,7 +102,7 @@
       "event": "refresh",
       "guard": "!rebuild && !in_building",
       "doc": "The help text at +0xcc is copied from the help string table when io_OptPanelHelp is on and cleared otherwise.",
-      "src": "d2_RefreshTownView.c:448"
+      "src": "0x00528b74"
     },
     {
       "from": "shown",
@@ -113,7 +113,7 @@
         "d2_DestroyElement"
       ],
       "doc": "Opening a building removes the button.",
-      "src": "d2_RefreshTownView.c:427"
+      "src": "0x00528c3f"
     },
     {
       "from": "shown",
@@ -125,7 +125,7 @@
         "d2_CreateElement"
       ],
       "doc": "A rebuild refresh destroys the button with the other HUD buttons and creates it again in the same call.",
-      "src": "d2_RefreshTownView.c:203"
+      "src": "0x0052806c"
     },
     {
       "from": "shown",
@@ -141,6 +141,6 @@
   "notes": [
     "The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:549), see app-hud-button-dispatch.",
     "d2_SetHudVisibility and d2_UpdateHudVisibility enable or hide the existing button without changing its id.",
-    "Native GOLDTL 0x00528a66-0x00528b06 matches the create and destroy logic."
+    "d2_RefreshTownView is SIZE_MISMATCH, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:203, 427-455) has the same logic."
   ]
 }

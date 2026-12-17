@@ -12,7 +12,7 @@ Modal Stammbaum (family tree) view around one person: two records on the top row
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stammbaum dialog](../../svg/ui/ui-d2-stammbaum-dialog.svg)
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 | `tutorial_allows` | input | bool | 1 |  | d2_TutorialAllowsFlag(1) is nonzero. |
 | `person_found` | input | bool | 1 |  | gm_LookupEntityRecordById(first argument) found the record. |
 | `mode` | input | int | 17 | 10 = 0xa death cutscene, choose from the family, 17 = 0x11 HUD family tree button | Second argument, a flag byte. |
-| `hit_portrait` | input | bool | 1 |  | d2_CurrentElementId is one of the eleven portrait frames and its entity record resolves. |
+| `hit_portrait` | input | bool | 1 |  | d2_CurrentElementId is one of the thirteen portrait frames (six middle, two top, five bottom) and its entity record resolves. |
 | `hit_self` | input | bool | 0 |  | The clicked record is the dialog's own person. |
 | `heir_confirmed` | input | bool | 0 |  | In the info sheet opened with read_only 1 the player picks "Continue playing with ..." (text 0x1f50) and answers yes to the question 0x1f51 ("Change character"). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |

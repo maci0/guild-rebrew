@@ -12,7 +12,7 @@ Asks whether to hire a graveyard helper. Yes sends the allocation command, pumps
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof Gehilfe (graveyard helper) hire dialog](../../svg/ui/ui-d2-friedhof-gehilfen-dialog.svg)
 

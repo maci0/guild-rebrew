@@ -12,7 +12,7 @@ Modal dialog of a Stammtisch (regulars' table in the Wirtshaus) with up to four 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 16 | `state (stack local, recomputed each frame)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player Stammtisch dialog](../../svg/ui/ui-d2-player-stammtisch-dialog.svg)
 
@@ -32,7 +32,7 @@ stateDiagram-v2
     s1 --> s3: [seated == 4]
     s1 --> s5: [at_other_table]
     s1 --> s4
-    s4 --> s4: button-2
+    s4 --> s4: button-2 [join_button]
     s4 --> s4: button-other
     any_state --> s6: frame [close_requested]
     s2 --> s2: right-click
@@ -54,7 +54,7 @@ stateDiagram-v2
 | Classify relation |  | choice | Works out how the player relates to this table: member, shut out because it is full, free to join, or already seated elsewhere. The portrait cards and the lower line are redrawn only when a seat changed. |  |
 | 1 Local player seated | `1` | normal | The player is a member of this table. A line with text 0x1890 is shown as a button, but this function does not react to it (the handler requires relation 3). Whether leaving is handled elsewhere is unknown. |  |
 | 2 Table full | `2` | normal | All four seats are taken by other persons; the player only sees the members and text 0x1892. |  |
-| 3 Can join | `3` | normal | A seat is free and the player sits at no table. The join button (text 0x188f) is offered. |  |
+| 3 Can join | `3` | normal | A seat is free and the player sits at no table. The join button (text 0x188f) is offered if the lower line was last redrawn in this relation; at an always empty table it never is. |  |
 | 4 Seated at another table | `4` | normal | The player already belongs to another Stammtisch and sees text 0x1891 instead of a join button. |  |
 | Closed |  | final | The dialog was dismissed and its form destroyed. |  |
 
@@ -63,11 +63,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Classify relation | The player looks at a Stammtisch in the tavern and the dialog opens. | `close_requested = 0`<br>`join_sent = 0`<br>`result_text = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_SetOverlayAnimation` | `0x005a2080` |
-| 1 | Classify relation | automatic | `local_seated && seated > 0` | 1 Local player seated | One of the seated persons is the player's own character, so the player is a member of this table. | `has_button = 1`<br>`info_text = 0x1890` | `gm_LookupEntityRecordById` | `0x005a2141` |
-| 2 | Classify relation | automatic | `seated == 4` | 2 Table full | All four seats are taken by others; the player is told the table is full. | `has_button = 0`<br>`info_text = 0x1892` |  | `0x005a2168` |
-| 3 | Classify relation | automatic | `at_other_table` | 4 Seated at another table | A seat is free here, but a search through all taverns (building type 0x37) finds the player seated at another Stammtisch, so joining is refused. | `has_button = 0`<br>`info_text = 0x1891` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindNextFilteredEntity` | `0x005a21e3` |
-| 4 | Classify relation | automatic |  | 3 Can join | A seat is free and the player sits at no table, so the join button is offered. | `has_button = 1`<br>`info_text = 0x188f` |  | `0x005a2189` |
-| 5 | 3 Can join | button-2 |  | 3 Can join | The player asks to join the table. A join request for the player's character and this tavern is sent, the game keeps rendering until the server answers, and a message box reports success (text 0x189e) or refusal (text 0x189f). A granted seat shows up through the next relation check. | `join_sent = 1`<br>`result_text = join_status == 1 ? 0x189e : 0x189f` | `cm_SendLogAction` `cm_RequestJoinLeaveElection` `cm_SendTraceEnd` `cm_GetCommandStatus` `main_RunFrameLoop` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005a2410` |
+| 1 | Classify relation | automatic | `local_seated && seated > 0` | 1 Local player seated | One of the seated persons is the player's own character, so the player is a member of this table. | `has_button = seats_changed ? 1 : has_button`<br>`info_text = seats_changed ? 0x1890 : info_text`<br>`join_button = seats_changed ? 0 : join_button` | `gm_LookupEntityRecordById` | `0x005a2141` |
+| 2 | Classify relation | automatic | `seated == 4` | 2 Table full | All four seats are taken by others; the player is told the table is full. | `has_button = seats_changed ? 0 : has_button`<br>`info_text = seats_changed ? 0x1892 : info_text`<br>`join_button = seats_changed ? 0 : join_button` |  | `0x005a2168` |
+| 3 | Classify relation | automatic | `at_other_table` | 4 Seated at another table | A seat is free here, but a search through all taverns (building type 0x37) finds the player seated at another Stammtisch, so joining is refused. | `has_button = seats_changed ? 0 : has_button`<br>`info_text = seats_changed ? 0x1891 : info_text`<br>`join_button = seats_changed ? 0 : join_button` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindNextFilteredEntity` | `0x005a21e3` |
+| 4 | Classify relation | automatic |  | 3 Can join | A seat is free and the player sits at no table. The join line (text 0x188f) is drawn only when a seat changed this frame; at a table that has been empty since the dialog opened nothing is drawn, so no join line appears. | `has_button = seats_changed ? 1 : has_button`<br>`info_text = seats_changed ? 0x188f : info_text`<br>`join_button = seats_changed ? 1 : join_button` |  | `0x005a2189` |
+| 5 | 3 Can join | button-2 | `join_button` | 3 Can join | The player asks to join the table. A join request for the player's character and this tavern is sent, the game keeps rendering until the server answers, and a message box reports success (text 0x189e) or refusal (text 0x189f). A granted seat shows up through the next relation check. | `join_sent = 1`<br>`result_text = join_status == 1 ? 0x189e : 0x189f` | `cm_SendLogAction` `cm_RequestJoinLeaveElection` `cm_SendTraceEnd` `cm_GetCommandStatus` `main_RunFrameLoop` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005a2410` |
 | 6 | 3 Can join | button-other |  | 3 Can join | The join button fired with an action code other than 2. Nothing is sent and no message appears. Which input produces such a code is unknown. |  |  | `0x005a2410` |
 | 7 | any state | frame | `close_requested` | Closed | The dialog closes after the player dismissed it. |  | `d2_DestroyForm` | `0x005a24e2` |
 | 8 | 1 Local player seated | right-click |  | 1 Local player seated | The player dismisses the dialog with the right mouse button at their own table; nothing is sent. | `close_requested = 1` |  | `0x005a23b6` |
@@ -97,6 +97,8 @@ stateDiagram-v2
 | `local_seated` | input | bool | 0 |  | The player's own character sits at this table. |
 | `at_other_table` | input | bool | 0 |  | The player's character sits at a Stammtisch in some tavern (found by scanning buildings of type 0x37 for table objects of type 0x12d). |
 | `join_status` | input | int | 1 | 1..2 | Server answer to the join request: 1 means accepted, any other nonzero value means refused. |
+| `seats_changed` | input | bool | 1 |  | At least one of the four seat lookups differs from the record stored at the same position of the compacted member list (0x005a210d). Only then are the cards and the lower line redrawn and the button handle replaced. The stored list starts zeroed, so at a table that has had no member since the dialog opened this stays 0. |
+| `join_button` | internal | bool | 0 |  | The button handle at esp+0x14 belongs to a join line (text 0x188f). It is -1 until the first redraw and is replaced only on a redraw. |
 | `close_requested` | internal | bool | 0 |  | The dialog was asked to close (d2_DialogCloseRequested). |
 | `has_button` | output | bool | 0 |  | The lower window shows a clickable line (member view and join view). |
 | `info_text` | output | int | 0 | 0 = none, 6287 = 0x188f join button, 6288 = 0x1890 button for a seated player, 6289 = 0x1891 seated at another table, 6290 = 0x1892 table full | Which line the lower window shows. |
@@ -115,4 +117,4 @@ stateDiagram-v2
 - GOLD (0x00598ea0, RELOC) tests d2_DialogButtonAction == 0 instead of 2 for the join, and reads the window width as a short at +8 instead of an int at +0xc, according to the REBREW_GOLD branch of the C file.
 - A right click takes priority: in the same frame the button is not evaluated (0x005a23c0).
 - Value 0 of state exists only inside the classification pass and is never visible to the button code.
-- The simulator re-enters classify on every frame; in the game the windows are only redrawn when a seat pointer changed since the last frame (0x005a2213).
+- The windows and the button handle are only rewritten when a seat pointer changed since the last frame (0x005a2213, modelled by seats_changed). The stored member list starts zeroed and is compacted, so an empty table never triggers a redraw: nothing is drawn, the handle stays -1 and the player cannot join it from this dialog. A table with a gap before an occupied seat triggers a redraw every frame. A relation change without a seat change (the player sits down at or leaves another table) keeps the old line and handle; the join code also requires relation 3.

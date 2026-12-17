@@ -12,7 +12,7 @@ Church dialog that changes the confession byte (+0xc) of the local player. In th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Taufe (baptism, change of confession) dialog](../../svg/ui/ui-d2-taufe-dialog.svg)
 
@@ -49,8 +49,8 @@ stateDiagram-v2
 | Entry checks |  | initial | The player visits a church to change confession and the game checks who owns the church. |  |
 | Returned without a form |  | final | No conversion is possible here, so no dialog is shown. |  |
 | Message 0x1970: same confession already |  | normal | The player is told that they already share the confession of this church. |  |
-| Own church: offer to flip confession |  | normal | Text 0x1976, entries 0x1977. Price is wealth * 0.01 * 15. |  |
-| Foreign church: offer to convert |  | normal | Text 0x1971, entries 0x1972. Price is wealth * 0.01. |  |
+| Own church: offer to flip confession |  | normal | Text 0x1976, entries 0x1977. Price is (int)(wealth * 0.01) * 15, so the 1 percent is truncated before it is multiplied. |  |
+| Foreign church: offer to convert |  | normal | Text 0x1971, entries 0x1972. Price is (int)(wealth * 0.01). |  |
 | Confirmation message box |  | normal | Text 0x1979 in the own church, 0x1973 in a foreign church. |  |
 | Form destroyed |  | final | The dialog for the Taufe (baptism, change of confession) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | 2 | Entry checks | call | `same` | Message 0x1970: same confession already | The player already has the confession of this church. | `textId = 0x1970` | `d2_ShowModalMessageBox` | `d2_RunTaufeDialog.c:156` |
 | 3 | Entry checks | call |  | Foreign church: offer to convert | The church belongs to someone of the other confession, so the offer is to convert to it. | `pricePercent = 1` | `d2_LoadForm` | `d2_RunTaufeDialog.c:161` |
 | 4 | Message 0x1970: same confession already | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunTaufeDialog.c:159` |
-| 5 | Own church: offer to flip confession | pick-yes | `canPay` | Confirmation message box | Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7. | `confession = 1 - confession`<br>`textId = 0x1979` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `d2_RunTaufeDialog.c:115` |
+| 5 | Own church: offer to flip confession | pick-yes | `canPay` | Confirmation message box | The price is paid to nobody (transfer target -1). Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7. | `confession = 1 - confession`<br>`textId = 0x1979` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `d2_RunTaufeDialog.c:115` |
 | 6 | Foreign church: offer to convert | pick-yes | `canPay` | Confirmation message box | The price goes to the owner. An owner of type 6 or 7 gets message 0x1974. | `confession = ownerConfession`<br>`textId = 0x1973` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `d2_RunTaufeDialog.c:184` |
 | 7 | Own church: offer to flip confession | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog.c:145` |
 | 8 | Foreign church: offer to convert | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunTaufeDialog.c:202` |

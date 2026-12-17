@@ -51,6 +51,20 @@
       "doc": "Server answer to the join request: 1 means accepted, any other nonzero value means refused."
     },
     {
+      "name": "seats_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one of the four seat lookups differs from the record stored at the same position of the compacted member list (0x005a210d). Only then are the cards and the lower line redrawn and the button handle replaced. The stored list starts zeroed, so at a table that has had no member since the dialog opened this stays 0."
+    },
+    {
+      "name": "join_button",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The button handle at esp+0x14 belongs to a join line (text 0x188f). It is -1 until the first redraw and is replaced only on a redraw."
+    },
+    {
       "name": "close_requested",
       "role": "internal",
       "type": "bool",
@@ -154,7 +168,7 @@
       "id": "s3",
       "label": "3 Can join",
       "value": "3",
-      "doc": "A seat is free and the player sits at no table. The join button (text 0x188f) is offered."
+      "doc": "A seat is free and the player sits at no table. The join button (text 0x188f) is offered if the lower line was last redrawn in this relation; at an always empty table it never is."
     },
     {
       "id": "s4",
@@ -194,8 +208,9 @@
       "to": "s1",
       "guard": "local_seated && seated > 0",
       "actions": [
-        "has_button = 1",
-        "info_text = 0x1890"
+        "has_button = seats_changed ? 1 : has_button",
+        "info_text = seats_changed ? 0x1890 : info_text",
+        "join_button = seats_changed ? 0 : join_button"
       ],
       "src": "0x005a2141",
       "calls": [
@@ -208,8 +223,9 @@
       "to": "s2",
       "guard": "seated == 4",
       "actions": [
-        "has_button = 0",
-        "info_text = 0x1892"
+        "has_button = seats_changed ? 0 : has_button",
+        "info_text = seats_changed ? 0x1892 : info_text",
+        "join_button = seats_changed ? 0 : join_button"
       ],
       "src": "0x005a2168",
       "doc": "All four seats are taken by others; the player is told the table is full."
@@ -219,8 +235,9 @@
       "to": "s4",
       "guard": "at_other_table",
       "actions": [
-        "has_button = 0",
-        "info_text = 0x1891"
+        "has_button = seats_changed ? 0 : has_button",
+        "info_text = seats_changed ? 0x1891 : info_text",
+        "join_button = seats_changed ? 0 : join_button"
       ],
       "src": "0x005a21e3",
       "calls": [
@@ -234,16 +251,18 @@
       "from": "classify",
       "to": "s3",
       "actions": [
-        "has_button = 1",
-        "info_text = 0x188f"
+        "has_button = seats_changed ? 1 : has_button",
+        "info_text = seats_changed ? 0x188f : info_text",
+        "join_button = seats_changed ? 1 : join_button"
       ],
       "src": "0x005a2189",
-      "doc": "A seat is free and the player sits at no table, so the join button is offered."
+      "doc": "A seat is free and the player sits at no table. The join line (text 0x188f) is drawn only when a seat changed this frame; at a table that has been empty since the dialog opened nothing is drawn, so no join line appears."
     },
     {
       "from": "s3",
       "to": "s3",
       "event": "button-2",
+      "guard": "join_button",
       "actions": [
         "join_sent = 1",
         "result_text = join_status == 1 ? 0x189e : 0x189f"
@@ -352,6 +371,6 @@
     "GOLD (0x00598ea0, RELOC) tests d2_DialogButtonAction == 0 instead of 2 for the join, and reads the window width as a short at +8 instead of an int at +0xc, according to the REBREW_GOLD branch of the C file.",
     "A right click takes priority: in the same frame the button is not evaluated (0x005a23c0).",
     "Value 0 of state exists only inside the classification pass and is never visible to the button code.",
-    "The simulator re-enters classify on every frame; in the game the windows are only redrawn when a seat pointer changed since the last frame (0x005a2213)."
+    "The windows and the button handle are only rewritten when a seat pointer changed since the last frame (0x005a2213, modelled by seats_changed). The stored member list starts zeroed and is compacted, so an empty table never triggers a redraw: nothing is drawn, the handle stays -1 and the player cannot join it from this dialog. A table with a gap before an occupied seat triggers a redraw every frame. A relation change without a seat change (the player sits down at or leaves another table) keeps the old line and handle; the join code also requires relation 3."
   ]
 }

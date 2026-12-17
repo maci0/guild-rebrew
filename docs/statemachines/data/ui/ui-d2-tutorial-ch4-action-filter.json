@@ -95,7 +95,7 @@
       "id": "started",
       "label": "10 Action started",
       "value": "10",
-      "doc": "Lesson state 10: the player started a listed action, the countdown runs."
+      "doc": "Lesson state 10: the player bought a listed upgrade, the countdown runs."
     },
     {
       "id": "finished",
@@ -114,29 +114,29 @@
         "started = 1",
         "ret = 3"
       ],
-      "doc": "The player started one of the listed actions on an own building of the right category. This is remembered in the flag.",
+      "doc": "The player bought one of the listed upgrades for an own building of the right category. This is remembered in the flag.",
       "src": "d2_UpdateTutCh4Cat02Msg10Step.c:46"
     },
     {
-      "from": "waiting",
+      "from": "*",
       "to": "panel",
       "event": "panel-open",
       "guard": "own_building && !started",
       "actions": [
         "ret = 1"
       ],
-      "doc": "The player opened the building panel before starting the action.",
+      "doc": "The player opened the building panel before buying a listed upgrade. An open while the lesson is already in state 9 writes 9 again and restarts the timer.",
       "src": "d2_UpdateTutCh4Cat02Msg10Step.c:55"
     },
     {
-      "from": "panel",
+      "from": "*",
       "to": "waiting",
       "event": "panel-close",
       "guard": "own_building && !started",
       "actions": [
         "ret = 1"
       ],
-      "doc": "The panel was closed without starting the action, so the lesson waits again.",
+      "doc": "The panel was closed without buying a listed upgrade, so the lesson waits again. A close in state 4 writes 4 again and restarts the timer.",
       "src": "d2_UpdateTutCh4Cat02Msg10Step.c:62"
     },
     {

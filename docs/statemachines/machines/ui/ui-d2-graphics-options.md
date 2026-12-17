@@ -12,7 +12,7 @@ Options page for resolution, detail levels, shadows, fog distance and camera lim
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graphics options screen](../../svg/ui/ui-d2-graphics-options.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Graphics page open |  | initial | The player sees step controls for resolution (hidden when the resolution is locked), scene detail, texture detail, terrain detail, floor mip mapping, level of detail, shadow quality and camera limits, and a fog slider from 50 to 100. Loop flags are main_LoopFlags without bit 0x2000. |  |
+| Graphics page open |  | initial | The player sees step controls for resolution (hidden when the resolution is locked), scene detail, texture detail, floor mip mapping, level of detail, shadow quality and camera limits, and a fog slider from 50 to 100. The terrain detail control exists but GOLDTL hides it right after creating it (0x005e2c32); the GOLD C body does not hide it. Loop flags are main_LoopFlags without bit 0x2000. |  |
 | In d2_RunAdvancedGfxOptionsDialog (page hidden) |  | normal | The player edits the advanced graphics settings in a separate dialog. |  |
 | Accepted: store settings |  | choice | The page was closed with accept; the eight values are packed into the option words and saved. |  |
 | Page closed |  | final | The graphics page is gone and the previous screen continues. |  |

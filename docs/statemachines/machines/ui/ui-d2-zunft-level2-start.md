@@ -12,7 +12,7 @@ Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgra
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Guild level 2 action start](../../svg/ui/ui-d2-zunft-level2-start.svg)
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not started |  | initial | No picker is open. |  |
 | Permission check |  | choice | The guild rule is evaluated. |  |
-| City map picker |  | normal | The city map shows buildings matching the filter at g_7d4190; the title is the text at g_14aac9c. | [City scroll map dialog](ui-d2-city-scroll-map-dialog.md) |
+| City map picker |  | normal | The city map shows buildings owned by someone else (request kind 6, any size) whose category is in mask 0x007d4190 plus extra word 1; the title is the text at g_14aac9c. | [City scroll map dialog](ui-d2-city-scroll-map-dialog.md) |
 
 ## Transitions
 
@@ -66,6 +66,13 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_StartZunftLevel2Action` | C source | RELOC | GOLDTL `0x005aa390` | [`d2_StartZunftLevel2Action.c`](../../../../src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_StartZunftLevel2Action.c:64 stores the address of g_7d4190 at request +8; native code in all three editions (GOLDTL 0x005aa456) stores the immediate 0x7d4190, which gm_IsActionAllowedForEntity reads as a category mask. The C only matches while the symbol is placed at that address.
+
 ## Notes
 
 - The follow up dialog is documented in ui-d2-zunft-level2-dialog.
+- The request word +8 is the immediate 0x007d4190 in GOLDTL (0x005aa456), GOLDDETL (0x0058ef66) and GOLD (0x005a1126), a building category mask, not the address of a filter table. Read with the rule in ui-d2-target-select-launch (bit n = category n, +0xc = 1 adds category 0x20) it selects categories 4, 7, 8, 0xe, 0x10, 0x12, 0x13, 0x14, 0x15, 0x16 and 0x20.

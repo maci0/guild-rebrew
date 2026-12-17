@@ -72,7 +72,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of cart byte +0x20: the cart is on the road or otherwise occupied."
+      "doc": "Mask 1 of cart byte +0x20: the cart is on the road or otherwise occupied."
     },
     {
       "name": "yes",
@@ -231,7 +231,7 @@
     {
       "id": "confirm-repair",
       "label": "Yes/no box: repair price",
-      "doc": "Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the time is 4 units per point of wear of the worst cart."
+      "doc": "Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the finishing time is now plus 4 minutes per point of wear of the worst cart (gm_AddTime(time, 0, worst * 4, 0) at 0x005bd375)."
     },
     {
       "id": "new-cart",

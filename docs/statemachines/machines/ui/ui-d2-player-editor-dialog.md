@@ -12,7 +12,7 @@ Network player setup wizard (form Menu\CHOOSEPLAYER). The local step counter sel
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 27 | `sel` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player editor wizard](../../svg/ui/ui-d2-player-editor-dialog.svg)
 

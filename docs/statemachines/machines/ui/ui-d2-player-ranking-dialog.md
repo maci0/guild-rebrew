@@ -12,7 +12,7 @@ Modal read only ranking of the players from gm_RankPlayers. It needs at least on
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player ranking dialog](../../svg/ui/ui-d2-player-ranking-dialog.svg)
 

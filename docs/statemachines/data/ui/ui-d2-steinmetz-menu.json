@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 1536,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+      "doc": "d2_SelectedEntityUiFlags. Mask 0x200 gates the production hotspot, mask 0x400 the master certificate, storage, transport and staff book hotspots, each frame."
     },
     {
       "name": "opened",
@@ -118,6 +118,8 @@
         "opened = 1"
       ],
       "calls": [
+        "d2_OpenContactEinkaufPanel",
+        "RegisterStatusText",
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
@@ -139,6 +141,8 @@
         "opened = 2"
       ],
       "calls": [
+        "d2_OpenContactEinkaufPanel",
+        "RegisterStatusText",
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
@@ -160,6 +164,8 @@
         "opened = 3"
       ],
       "calls": [
+        "d2_OpenContactEinkaufPanel",
+        "RegisterStatusText",
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
@@ -181,6 +187,8 @@
         "opened = 4"
       ],
       "calls": [
+        "d2_OpenContactEinkaufPanel",
+        "RegisterStatusText",
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
@@ -202,6 +210,8 @@
         "opened = 5"
       ],
       "calls": [
+        "d2_OpenContactEinkaufPanel",
+        "RegisterStatusText",
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",

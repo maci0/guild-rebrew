@@ -81,6 +81,9 @@
       "actions": [
         "swap_enabled = 1"
       ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
       "doc": "The player marks the first card.",
       "src": "0x005e74d4"
     },
@@ -90,6 +93,9 @@
       "event": "pick-card1",
       "actions": [
         "swap_enabled = 0"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
       ],
       "doc": "The player unmarks the first card.",
       "src": "0x005e74d4"
@@ -101,6 +107,9 @@
       "actions": [
         "swap_enabled = 1"
       ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
       "doc": "The player switches the mark to the first card.",
       "src": "0x005e74d4"
     },
@@ -110,6 +119,9 @@
       "event": "pick-card2",
       "actions": [
         "swap_enabled = 1"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
       ],
       "doc": "The player marks the second card.",
       "src": "0x005e751d"
@@ -121,6 +133,9 @@
       "actions": [
         "swap_enabled = 0"
       ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
       "doc": "The player unmarks the second card.",
       "src": "0x005e751d"
     },
@@ -130,6 +145,9 @@
       "event": "pick-card2",
       "actions": [
         "swap_enabled = 1"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
       ],
       "doc": "The player switches the mark to the second card.",
       "src": "0x005e751d"
@@ -142,8 +160,10 @@
         "swap_enabled = 0"
       ],
       "calls": [
+        "d2_SetElementEnabled",
         "gm_ReplaceActivePlayerCardSlot",
-        "gm_StepCardGameRound"
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
       ],
       "doc": "The player swaps the first card for a new one.",
       "src": "0x005e75ac"
@@ -156,8 +176,10 @@
         "swap_enabled = 0"
       ],
       "calls": [
+        "d2_SetElementEnabled",
         "gm_ReplaceActivePlayerCardSlot",
-        "gm_StepCardGameRound"
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
       ],
       "doc": "The player swaps the second card for a new one.",
       "src": "0x005e75ac"
@@ -170,7 +192,9 @@
         "swap_enabled = 0"
       ],
       "calls": [
-        "gm_StepCardGameRound"
+        "d2_SetElementEnabled",
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
       ],
       "doc": "The player keeps the hand and moves on.",
       "src": "0x005e7635"

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-meister-liste-dialog.json`](../../data/ui/ui-d2-m
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Books and lists](map-ui-books.md)
 
-Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.
+Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-meister-liste-dialog)
 
@@ -12,7 +12,7 @@ Builds the Meisterliste (list of masters) panel: one row with a wage slider per 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterliste form builder](../../svg/ui/ui-d2-meister-liste-dialog.svg)
 
@@ -36,14 +36,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No form |  | initial | The Meisterliste panel does not exist. |  |
 | Form built |  | choice | The panel was created and filled with one row per employed master. Form loaded, 128 row records reset to -1, scrollbar created, rows appended. |  |
-| Handle returned |  | final | The panel is on screen and its handle goes back to the caller, which runs the input handling. Each row has a button, name text, value text and a slider from 0x3e8 to 0x2328 with the building's ai_budget_allowance. |  |
+| Handle returned |  | final | The panel is on screen and its handle goes back to the caller, which runs the input handling. Each row has a button, name text, value text (the manager's entity field +0x1b8) and a slider from 0x3e8 to 0x2328 set to the building's ai_budget_allowance (+0x39) in town currency units. |  |
 | Destroyed, returns -1 |  | final | The player employs no masters, so the panel was removed again and the caller gets -1. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No form | build |  | Form built | The caller asks for the list of masters. Every business of the player that is run by a hired manager gets a row with its wage slider. | `rows = masters`<br>`ret_valid = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindNextFilteredEntity` | `d2_RunMeisterListeDialog.c:60` |
+| 0 | No form | build |  | Form built | The caller asks for the list of masters. Every business of the player whose owner lookup (gm_FindBuildingOwner) finds a person other than the player gets a row with its purchase budget slider. | `rows = masters`<br>`ret_valid = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindNextFilteredEntity` | `d2_RunMeisterListeDialog.c:60` |
 | 1 | Form built | automatic | `rows == 0` | Destroyed, returns -1 | No business has a hired master. There is nothing to show. |  | `d2_DestroyForm` | `d2_RunMeisterListeDialog.c:117` |
 | 2 | Form built | automatic |  | Handle returned | At least one master is listed and the panel stays open. | `ret_valid = 1` |  | `d2_RunMeisterListeDialog.c:121` |
 

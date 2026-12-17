@@ -29,9 +29,9 @@
       "role": "input",
       "type": "int",
       "init": 10,
-      "min": 0,
+      "min": 10,
       "max": 150,
-      "doc": "Value of the slider control. Its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32."
+      "doc": "Value of the slider control. It starts at 10, its lowest value is 10 and its range ends at min(gm_AccumulateTyped2, 0x12c0) / 32."
     },
     {
       "name": "ret",
@@ -117,7 +117,7 @@
       "from": "check",
       "to": "cancelled",
       "guard": "!can_pay",
-      "doc": "The player has too little money to pay a bonus, so the dialog does not appear. No form is created.",
+      "doc": "The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned.",
       "src": "d2_RunBonusAmountDialog.c:40"
     },
     {
@@ -170,7 +170,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "doc": "The byte at io_RightButtonReleased + 0x1070 is the last key scancode.",
+      "doc": "The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid.",
       "src": "d2_RunBonusAmountDialog.c:72"
     },
     {

@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 1536,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+      "doc": "d2_SelectedEntityUiFlags. Only mask 0x200 is tested; it gates the stage play hotspot. The card game hotspot is registered every frame."
     },
     {
       "name": "opened",
@@ -88,6 +88,7 @@
         "opened = 1"
       ],
       "calls": [
+        "RegisterStatusText",
         "d2_ShowBlutracheDialog"
       ],
       "doc": "The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view.",
@@ -108,6 +109,7 @@
         "opened = 2"
       ],
       "calls": [
+        "RegisterStatusText",
         "d2_RunCardGameDialog"
       ],
       "doc": "The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view.",

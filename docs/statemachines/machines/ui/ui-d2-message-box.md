@@ -12,7 +12,7 @@ Generic modal message box. The flag word picks the form, the frame mask, an opti
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Modal message box](../../svg/ui/ui-d2-message-box.svg)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `button-no` | Button action 1 | The player presses the rejecting button. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `timeout` | gm_GameTicks passes start + 0x1f4 | Only acts with flag 4. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

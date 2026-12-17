@@ -46,8 +46,8 @@
   "states": [
     {
       "id": "idle",
-      "label": "Frame loop: hotspots registered",
-      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+      "label": "Frame loop: waiting for UPGRADE",
+      "doc": "The player is in the room and can click the object named UPGRADE. Each frame compares the name in sv_ClickedObjekt with \"UPGRADE\" using strcmpi; no status text hotspots are registered. Loop flags 0x67fff."
     },
     {
       "id": "in-upgrade",
@@ -57,7 +57,7 @@
     {
       "id": "closed",
       "label": "HUD loop ended",
-      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "doc": "The player has left this room view.",
       "kind": "final"
     }
   ],

@@ -12,7 +12,7 @@ Entry point at the Friedhof (cemetery) for the family grave: a dynasty that alre
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard grave entry](../../svg/ui/ui-d2-graveyard-dialog.svg)
 
@@ -50,12 +50,12 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not called | open |  | Which grave situation? | The player clicks the grave object. |  | `FindSlotEntryFiltered` | `d2_RunGraveyardDialog.c:41` |
-| 1 | Which grave situation? | automatic | `has_grave_here && form_ok` | d2_RunRentAGraveMenu | The dynasty rents a grave in this cemetery. |  | `d2_CreateRentAGraveDialog` `d2_RunRentAGraveMenu` | `d2_RunGraveyardDialog.c:54` |
-| 2 | Which grave situation? | automatic | `has_grave_here` | Returned | The grave form could not be created. |  |  | `d2_RunGraveyardDialog.c:59` |
-| 3 | Which grave situation? | automatic | `!has_grave_elsewhere` | d2_OpenRentAGraveDialog | The dynasty has no grave yet. |  | `d2_OpenRentAGraveDialog` | `d2_RunGraveyardDialog.c:66` |
-| 4 | Which grave situation? | automatic |  | Returned | The dynasty already has a grave in another cemetery; a message says so. |  | `d2_ShowModalMessageBox` | `d2_RunGraveyardDialog.c:70` |
-| 5 | d2_RunRentAGraveMenu | sub-closed |  | Returned | The nested dialog has ended and the menu reacts to clicks again. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunGraveyardDialog.c:55` |
-| 6 | d2_OpenRentAGraveDialog | sub-closed |  | Returned | The nested dialog has ended and the menu reacts to clicks again. |  | `d3_EndCameraAndUiMode` | `d2_RunGraveyardDialog.c:67` |
+| 1 | Which grave situation? | automatic | `has_grave_here && form_ok` | d2_RunRentAGraveMenu | The dynasty rents a grave in this cemetery. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` `d2_RunRentAGraveMenu` | `d2_RunGraveyardDialog.c:54` |
+| 2 | Which grave situation? | automatic | `has_grave_here` | Returned | The grave form could not be created; the function returns without ending camera and UI mode. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` | `d2_RunGraveyardDialog.c:59` |
+| 3 | Which grave situation? | automatic | `!has_grave_elsewhere` | d2_OpenRentAGraveDialog | The dynasty has no grave yet. |  | `gv_FindEntityGraveSlot` `d2_OpenRentAGraveDialog` | `d2_RunGraveyardDialog.c:66` |
+| 4 | Which grave situation? | automatic |  | Returned | The dynasty already has a grave in another cemetery; a message says so. |  | `gv_FindEntityGraveSlot` `d2_ShowModalMessageBox` | `d2_RunGraveyardDialog.c:70` |
+| 5 | d2_RunRentAGraveMenu | sub-closed |  | Returned | The grave menu has ended; the grave form is destroyed, camera and UI mode end and the function returns. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunGraveyardDialog.c:55` |
+| 6 | d2_OpenRentAGraveDialog | sub-closed |  | Returned | The rent offer has ended; camera and UI mode end and the function returns. |  | `d3_EndCameraAndUiMode` | `d2_RunGraveyardDialog.c:67` |
 
 ## Events
 

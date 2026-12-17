@@ -5,7 +5,7 @@
   "parent": "ui-d2-seance-action",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the collection is complete or the inventory is full, or reports that the spirit did not come.",
+  "summary": "Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the player carries 6 objects and none of them is a seance object usable now, or when all 15 seance objects count as blocked, or reports that the spirit did not come.",
   "sources": [
     {
       "function": "d2_RunSeanceItemsDialog",
@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckEntityObjectSlots reports (n == 6 and x == 0) or total == 15."
+      "doc": "gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked."
     },
     {
       "name": "outcome",
@@ -200,13 +200,24 @@
       "from": "shown",
       "to": "closed",
       "event": "frame",
-      "guard": "close_requested",
+      "guard": "close_requested && script_running",
       "src": "d2_RunSeanceItemsDialog.c:144",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
       ],
-      "doc": "The close request takes effect: the form is removed and the caller continues."
+      "doc": "The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit."
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSeanceItemsDialog.c:144",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop."
     },
     {
       "from": "shown",

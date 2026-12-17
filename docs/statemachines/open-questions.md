@@ -27,7 +27,13 @@ instruction, and edition differences.
 - [Queued animal models](machines/engine3d/anm-queued-animal-models.md): gv_SpawnIfPending.c:12 calls gv_SpawnEntities (a SERVER function), but GOLDTL native 0x0044c456 jumps to d3_ReleaseAGFMesh (0x0044a120); the RELOC status hides the wrong call target.
 - [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md): d3snd_UpdateAmbientSources.c:291 divides the sine sum by the just computed volume when it builds the one-shot pan; native GoldTL 0x0041a052 divides by the merged direction count (stack slot written at 0x00419f02, the same divisor the looped path uses at 0x00419f81).
 - [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md): d2_BuildDependencyDiagram.c:42-54 starts the search for the item in the building's production list at index *a0 (the building type); native GoldTL starts at 0 (xor ecx,ecx at 0x0050e851). The function is SIZE_MISMATCH.
+- [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md): d2_ShowFestInvitation.c:303-305 disables element action_record_or_list_value (the loop counter, 0x10 at that point) when four guests are chosen; native GoldTL 0x005c1e8a-0x005c1e96 disables the party summary line (esi, the d2_GetWindowListItem result), so no fifth guest can be added.
+- [Guild level 2 action start](machines/ui/ui-d2-zunft-level2-start.md): d2_StartZunftLevel2Action.c:64 stores the address of g_7d4190 at request +8; native code in all three editions (GOLDTL 0x005aa456) stores the immediate 0x7d4190, which gm_IsActionAllowedForEntity reads as a category mask. The C only matches while the symbol is placed at that address.
+- [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md): d2_RunLawTargetSelectDialog.c:271 passes the uninitialized register variable chosen as the first callback argument; native GOLDTL 0x005d03dd..0x005d03f3 passes the picked slot pointer (gm_EntitySlotTable + id * 0x21c), the same value it stores as the result.
+- [New game: history wizard](machines/ui/ui-d2-choose-history-dialog.md): d2_RunChooseHistoryDialog.c:153-243 runs apply_mission_selection for v2 only when accept, Enter or retry is set, and closes on the cancel button only while v2 is 0; native GOLDTL 0x0053ddbc-0x0053ddc2 jumps to apply_mission_selection (0x0053de5c) whenever v2 is set, also in a frame without accept, so the player wizard reopens at once. The function is SIZE_MISMATCH.
+- [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md): d2_RunTradeInventoryPanel.c:1452 skips the inventory to cart transfer when f.v3c (the deliver flag, only ever 0 or 1) is -1; native GOLDTL 0x005bc700 compares esi, which holds d2_DialogButtonAction loaded at 0x005bc182, with -1, so the transfer needs a dialog button action on the cart. The function is SIZE_MISMATCH.
 - [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md): d2_RenderAllElements.c:710-717 (kinds 5 and 8) sets +0x3c to 0 when the control is not under the mouse and +0x38 is set, otherwise 1; native GOLDTL 0x0046a583..0x0046a5a9 sets it to 1 when the control is under the mouse or +0x38 is set and to 0 only when neither holds (both only with flag mask 1 in +0x1d0).
+- [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md): d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count.
 
 ## Notes and unverified parts
 
@@ -6207,9 +6213,10 @@ instruction, and edition differences.
 
 - tick adds the elapsed animation ticks, at least 1 per call; the model adds 1.
 - End mode 2 has no branch: a forward animation then runs past its last frame, and only the shown frame is clamped to count minus 1.
-- GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop, stop and free rules are the same.
+- GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.
 - An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.
 - How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).
+- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations.c:149, 165). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.
 
 ### [2D resource cache entry](machines/ui/ui-d2-resource-cache.md)
 
@@ -6262,8 +6269,9 @@ instruction, and edition differences.
 ### [Action popup focus](machines/ui/ui-d2-action-popup-focus.md)
 
 - d2_UpdateHoverSlotDialogs is the GOLD build of the same function (control size 0x2ec, selected flag at +0x28, active slot at 0x6f262c).
-- Record type 0x11 with bit 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.
+- Record type 0x11 with mask 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.
 - The unpause on closing only happens for pausing kinds; timer_paused = 0 in the model is exact only then.
+- The 16 slots are scanned in one pass. If several other buttons are selected in the same frame, each one in turn becomes the open popup, deselecting the one before, so the highest selected slot ends up open and the clock follows its kind.
 
 ### [Advanced graphics options dialog](machines/ui/ui-d2-advanced-gfx-options-dialog.md)
 
@@ -6367,11 +6375,11 @@ instruction, and edition differences.
 
 ### [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md)
 
-- End of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) the loop would not end on that escape.
+- In d2_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. vfs_LoadBmpBuffer uses abs(biHeight) there and ends.
 - The decoder does not bound col or row against the buffer size.
 - The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode "rb" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.
 - The function has a GOLDTL address only.
-- vfs_LoadBmpBuffer is SIZE_MISMATCH. The code dispatch was checked in the native code at the addresses cited. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.
+- vfs_LoadBmpBuffer is SIZE_MISMATCH. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.
 - The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.
 - Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_low.c:341 to vfs_low.c:347). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.
 - GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function.
@@ -6390,7 +6398,7 @@ instruction, and edition differences.
 
 - The page turn clicks are handled inside the same update call and do not change the render toggle.
 - The toggle is one global byte shared by all paged panels.
-- An unfinished animation blocks any turn (d2_TurnBookPages.c:165). While turning, up to five neighbouring pages keep their textures bound.
+- An unfinished turn animation blocks a forward turn (d2_TurnBookPages.c:150-153, 159-160, 165-168) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (line 158-162) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound.
 
 ### [Books and lists](machines/ui/map-ui-books.md)
 
@@ -6401,11 +6409,12 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Status NEAR_MATCHING in GoldTL and GoldDETL. The transitions were read from GoldTL 0x005a4960 and agree with the C body.
 - Nothing sets the refresh flag again after the first frame, so the list is never rebuilt while the dialog is open.
+- If the first main_RunFrameLoop call already returns 0 (0x005a4a12), the form is destroyed without any row being built; the machine does not model that exit.
 
 ### [Brauerei contact menu](machines/ui/ui-d2-brauen-menu.md)
 
-- d2_OpenContactEinkaufPanel runs every frame before the click test (line 142).
-- A contact that is not registered keeps handle 0, so a click cannot match it.
+- d2_OpenContactEinkaufPanel runs every frame before the click test (line 44).
+- A contact that was never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask later clears; the guards model only the current flags.
 
 ### [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md)
 
@@ -6414,7 +6423,7 @@ instruction, and edition differences.
 ### [Buergerrecht purchase dialog](machines/ui/ui-d2-buergerrecht-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The message time is game time plus 5 hours while the tutorial is active, otherwise plus 1 to 3 days (lines 123 to 128).
+- The message time is game time plus 5 minutes while the tutorial is active, otherwise plus 1 to 3 hours (gm_AddTime(time, hours, minutes, seconds), lines 123 to 128).
 - The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call.
 
 ### [Building action target pickers](machines/ui/ui-d2-target-select-launch.md)
@@ -6461,7 +6470,7 @@ instruction, and edition differences.
 ### [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md)
 
 - Read from the GOLDTL bytes (0x0052eb5e to 0x0052eeb6); the C body is SIZE_MISMATCH.
-- A set bit without a record leaves the marker as it is. For bits 4, 0x40 and 0x80 the function returns before touching the progress field. For bit 1 the progress field is written 0.05 without a record; with a record in phase (+0x70) 4 or later it is +0xc8 / +0xc4, never below 0.01.
+- A set flag without a record leaves the marker as it is. For masks 4, 0x40 and 0x80 the function returns before touching the progress field. For mask 1 the progress field is written 0.05 without a record and with a record in phase (+0x70) below 4; from phase 4 on it is +0xc8 / +0xc4, never below 0.01 (floats 0x662b10 and 0x6640e8 read from the binary).
 - For the renovation (0x1c) and the upgrades (0x1e, 0x1f) the progress is elapsed minutes from +0x44 to now over the minutes from +0x44 to +0xb8 (kind 0x1c) or +0x52 (kinds 0x1e and 0x1f).
 - The meaning of the four bits of building+0x5a follows from the Handlung kind searched for each bit and its name in he_ActionNames.
 - The same array slot holds the first gear icon in the person branch and the first cargo image in the Transporter branch.
@@ -6472,6 +6481,8 @@ instruction, and edition differences.
 - Gear icons, read from 0x00529db5 to 0x00529fe2: each refresh first destroys both icon elements of a bound row and sets them to -1, then asks d2_GetEntityGearIcons for up to two picture ids and creates the icons again (ids 0xdf to 0x3bb as image elements with d2_AddWindowImage, others with d2_AddElementToWindow). The keep-if-unchanged branches at 0x00529ee6 and 0x00529f8e follow the same pattern as the C body but cannot run, because the elements were just reset to -1, so the icons are rebuilt every refresh.
 - List filter (native 0x005299b7 to 0x00529a17, same as d2_UpdateBuildingWorkerSlots.c:131 to 151): mode 0 shows workers whose job byte (entity +0x165) equals building prototype byte +0x22f or +0x230 and whose byte +0x164 (profession and its level in one byte) is zero; mode 1 (set only by d2_ShowTrainingDialog through d2_InitPlayerBar(obj, 1)) shows workers whose job byte maps through gm_MapEntityToCategorySlot to slot 0xa (job 19 Mercenary or 20 Town Bailiff), 0xb (job 1 Journeyman Thief or 2 Apprentice Thief) or 0xc (job 15 Companion or 16 Apprentice Robber), the fighting staff that can be trained. Job names were read from the game's text data: job n is text 0x20d + n (male) or 0x230 + n (female), the formula used in gm_HandleMsg1eDamageWorker.c:83. Byte +0x164 holds the person's own profession and its level, 0 for none, so mode 0 lists only workers without a profession of their own.
 - d2_SelectedPerson is cleared at the end when the selected person is no longer marked (0x0052a0ad).
+- Byte +0x188 has other writers (the world selection and sv_ClearObjectSelection). The refresh loop at 0x00529d57 copies it into the toggle on every update, so a worker selected or deselected elsewhere moves its row between listed and picked on the next update; the model shows only the panel's own writers.
+- The free-row search (0x00529a38 to 0x00529a55) gives up only when its index is above 0x20. With all 32 rows bound the index is exactly 0x20, so a 33rd new worker is written to row 32, past the end of the table at 0x7e35c0.
 
 ### [Building placement (lc_GebaeudeAusrichten)](machines/ui/ui-lc-building-placement.md)
 
@@ -6507,33 +6518,38 @@ instruction, and edition differences.
 
 - The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x005e6e00 and agree with the C body. The switch is the jump table at 0x005e7b40 over state - 1, eleven entries.
 - The state value belongs to card-game-round (game-rules). This machine shows which input lets the dialog call gm_StepCardGameRound again.
-- The buttons are enabled from the flag word of the last step: bit 0x1 bet, bit 0x8 quit, bit 0x10 continue, bits 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
+- The buttons are enabled from the flag word of the last step: mask 0x1 bet, mask 0x8 quit, mask 0x10 continue, masks 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
 - In state 6 a swap click with no toggle set still steps the round natively (0x005e75e7 falls through to 0x005e75f2); the button is disabled in that case, so the guard models the reachable path.
 - In states 3, 5, 6 and 9 the quit button closes directly, after the confirmation box of the outer loop and whatever its answer was.
+- State 10 calls gm_StepCardGameRound without storing the returned 0x10 (0x005e7998, C line 348), so in state 11 the flag word is the 0 returned by the state 9 step and d2_SetElementEnabled disables the bet, quit and continue buttons. Whether the click dispatch ignores a disabled button was not traced; the right click of the outer loop closes the dialog in any case.
 
 ### [Character actions HUD](machines/ui/ui-d2-character-actions-hud.md)
 
 - The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (lines 64 to 69); either the handle variables or the callee names are swapped in the reconstruction.
-- The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value.
+- The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state.
 
 ### [Character creation mode dialog](machines/ui/ui-d2-choose-character-intro-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - GOLD tests the accept action against 0 (line 34).
 - Loop flags 0xc6.
+- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (lines 60 to 78).
+- Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.
 - The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back.
 
 ### [Character debug dialog](machines/ui/ui-d2-character-debug-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The function table binds GOLD 0x0043bc20 to this file, but that function is the GOLD 3D engine start, not this dialog (see d3-engine-init). No GOLD copy of this dialog was identified; this machine follows the GoldTL body (RELOC).
-- The loop flags are main_LoopFlags with bits 0x38 cleared (line 56).
+- The loop flags are main_LoopFlags with mask 0x38 cleared (line 56).
 
 ### [Chat console](machines/ui/ui-d2-chat-console.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (line 106).
 - Loop flags 0x657c7.
+- The receiver array chat.names[8] is a stack local that is never cleared: only entries of ticked checkboxes are written (lines 101 to 105), the others keep whatever the stack held. How the server treats those entries was not traced.
+- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (lines 76 to 84).
 
 ### [Church sermon dialog](machines/ui/ui-d2-church-sermon-dialog.md)
 
@@ -6563,7 +6579,7 @@ instruction, and edition differences.
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The queue item loop runs in the same frame as the special and object tests, so one click can match in both.
-- A queue item click with neither bit 1 nor bit 2 set only resets v to 0 (line 109).
+- A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (line 109).
 - Loop flags 0x677c7. GoldTL and GoldDETL only.
 
 ### [Combat command popup form](machines/ui/ui-d2-combat-command-form.md)
@@ -6576,7 +6592,7 @@ instruction, and edition differences.
 - Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
 - The global names cut_CombatAttackerEntity and cut_CombatDefenderEntity are not reliable role names: the "defender" is the party that receives a conquered building. The machine calls them party A and party D.
 - All pages use the frame loop flags 0x7d6c6 and wait for a right click or dialog button action 2.
-- For building types 0x1e, 0x1f and 0x20 the choice box has three lines and the answer is raised by one, so the first line means plunder.
+- For building types 0x1e, 0x1f and 0x20 the choice box has three lines and the answer is raised by one, so the first line means plunder, the third (spare) gives 4 and settles nothing, and a cancel gives 1 and takes the building over.
 - Unverified: the exact address of the frame loop that serves the final wait after plunder and payout (the C labels it sync; 0x004d681a is the last frame loop call in the function), and how flags values with several bits set are ordered beyond the tests bit 1, then bit 2, then bit 4.
 - GOLD (0x004d4d70, 4915 bytes) is 8 bytes shorter than GOLDTL and GOLDDETL (0x004c30c0); the difference was not located.
 
@@ -6593,6 +6609,7 @@ instruction, and edition differences.
 - Six cards in g_9b4840 (GOLDTL name, d2_CombatUnitCards in the GOLD body), 0x20 bytes each. Line numbers refer to the GOLDTL and GOLDDETL body in the second half of the file.
 - GOLD keeps the same logic with other control offsets (selection at +0x28) and window stride 0x3c4. The GOLD twin is NEAR_MATCHING, the GOLDTL and GOLDDETL bodies are RELOC.
 - The cards are built by d2_InitCombatUnitCards and closed by d2_ClearCombatHudSlots. Those functions were not modelled here.
+- Byte +0x188 has other writers in a fight: d2_SelectClickedCombatWorker sets it for a unit clicked in the scene (d2_SelectClickedCombatWorker.c:53) and cut_UpdateCombatSelectionBox clears and sets it for the drag box (cut_UpdateCombatSelectionBox.c:76). The card follows those changes on the next frame; the model shows only the card's own click.
 
 ### [Combat unit card weapon icon](machines/ui/ui-d2-combat-unit-weapon-icon.md)
 
@@ -6673,6 +6690,7 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog.c:32 to 61).
 - The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7.
+- The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows.c:165 to 176), so the machine's return to clean lasts only while no item field is set.
 
 ### [Divorce action](machines/ui/ui-d2-divorce-action.md)
 
@@ -6729,20 +6747,20 @@ instruction, and edition differences.
 ### [Erpressung (blackmail) confirmation dialog](machines/ui/ui-d2-erpressung-victim-dialog.md)
 
 - The roles follow from the packet: sender and +0x58 are the first argument, +0x5c the second, and he_StartDuellChallenge gives the first one the blackmailer's flag 0x100.
-- Entities whose kind byte +2 is not 6 or 7 return 0 without a dialog.
+- A null argument, or a blackmailer (first argument) whose entity state byte +2 is not 6 or 7, returns 0 without a dialog (lines 70 to 75).
 - ui-d2-erpressung-dialog is the victim list that opens this dialog (d2_RunErpressungDialog).
 - GOLD uses button action 0 for the first answer and a literal form name address.
 
 ### [Erpressung (blackmail) dialog](machines/ui/ui-d2-erpressung-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Bit 0x200 at +0x1c8 marks a person who is already being blackmailed (set by he_StartDuellChallenge). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.
+- Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:141). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.
 
 ### [Event bar expand toggle](machines/ui/ui-d2-event-bar-toggle.md)
 
-- When selected < 0 the function returns before the event bar block, so neither the flag nor last_count changes (d2_RefreshTownView.c:503).
+- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView.c:503), so neither the flag nor last_count changes.
 - No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.
-- Native GOLDTL 0x00528ddb-0x00528fb8 matches this logic (d2_RefreshTownView is a size mismatch overall).
+- d2_RefreshTownView is SIZE_MISMATCH, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView.c:503-552 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
 
 ### [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md)
 
@@ -6769,15 +6787,15 @@ instruction, and edition differences.
 ### [Floating stat text over a character](machines/ui/ui-floating-stat-text.md)
 
 - The machine shows one slot. The speed field is a float. The model keeps it as an integer count of half units.
-- If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update. The model does not show that failure.
+- If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (line 66). The model does not show that failure.
 - d3_ScheduleActionTimer does nothing when all 16 slots are in use.
 - The ADDRESS comments in the two d3 files name GOLDDETL only. The GOLDTL addresses come from functions.tsv (both RELOC). GOLDDETL: d2_UpdateFloatingStatTexts 0x004bd180.
 - d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
-- d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
+- d3_ScheduleActionTimer does not write the handle; it relies on the -1 left by expiry or d3_ClearActionTimers. When duration / (owner +0x1c * 0.01) truncates to 0 the slot keeps ticks 0 and stays free although owner, speed and arg were written.
 
 ### [Fluch (curse) contact menu](machines/ui/ui-d2-curse-contact-dialog.md)
 
-- Only the GOLD edition has this function (0x005d9c70). he_ApplyFluchEffect is not a dialog; the loop continues after it returns.
+- GOLD 0x005d9c70 is the GOLD edition of d2_RunFortuneTellerHud (GoldTL 0x005e68e0, machine ui-d2-fortune-teller-hud): same 100 bytes, same contact and loop flags. Its callee, named he_ApplyFluchEffect here, is GOLD 0x005d8de0 (1103 bytes, no source), the GOLD twin of d2_RunBlutracheDialog: it loads the form Locations\zigeuner\blutrache, so it is a dialog. The loop continues after it returns.
 - Loop flags 0x67fff.
 
 ### [Form slot](machines/ui/ui-d2-form-slot.md)
@@ -6792,6 +6810,7 @@ instruction, and edition differences.
 
 - The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.
 - Loop flags 0x67fff.
+- GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function.
 
 ### [Friedhof (graveyard) fog order dialog](machines/ui/ui-d2-friedhof-fog-dialog.md)
 
@@ -6799,7 +6818,7 @@ instruction, and edition differences.
 
 ### [Friedhof action menu](machines/ui/ui-d2-friedhof-actions.md)
 
-- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs before an owner contact is dispatched (line 63).
+- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (line 63).
 - The VERSICHERUNG (insurance) contact opens the death pact dialog.
 - Loop flags 0x67fff.
 
@@ -6864,6 +6883,7 @@ instruction, and edition differences.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.
 - The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.
+- A stranger gets the purchase request item (0x17ad) for a category 2 building only when its prototype kind is 0x10 (0x17aa is offered instead whenever a sale Handlung exists). The fire Handlung is looked up only when the local player is the user (+0x27), so the extinguish item never appears for an owner who is not the user (0x005c40b9).
 - The scan listed this file for a state write; no persistent dialog state exists besides the rebuilt handle set.
 - Loop flags 0x657c7. Tutorial input 0x10 is dispatched on open and close for an own building.
 
@@ -6881,6 +6901,7 @@ instruction, and edition differences.
 - Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.
 - Both buttons react only to button action 2.
 - GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv.
+- With more than 3 credits no radio group is created and the radio handle is -1, yet the second button's enable test still reads the radio selection at index -1 (0x005a4868) and a press indexes the rows with that value (0x005a48ee). Whether a player can reach 4 or more credits with one lender is not shown here, since this dialog stops offering loans at 3.
 
 ### [Geldleihe Wechsel dialog](machines/ui/ui-d2-geldleihe-wechsel-dialog.md)
 
@@ -6985,6 +7006,7 @@ instruction, and edition differences.
 ### [GUI element destroy by control kind](machines/ui/ui-element-destroy.md)
 
 - The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.
+- The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (lines 80 to 88). When the id is found, the memmove copies (n - i) entries, one more than remain after it.
 - The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.
 - Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyGuiElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_DestroySurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same.
 
@@ -7000,6 +7022,7 @@ instruction, and edition differences.
 ### [Guild level 2 action start](machines/ui/ui-d2-zunft-level2-start.md)
 
 - The follow up dialog is documented in ui-d2-zunft-level2-dialog.
+- The request word +8 is the immediate 0x007d4190 in GOLDTL (0x005aa456), GOLDDETL (0x0058ef66) and GOLD (0x005a1126), a building category mask, not the address of a filter table. Read with the rule in ui-d2-target-select-launch (bit n = category n, +0xc = 1 adds category 0x20) it selects categories 4, 7, 8, 0xe, 0x10, 0x12, 0x13, 0x14, 0x15, 0x16 and 0x20.
 
 ### [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md)
 
@@ -7056,6 +7079,7 @@ instruction, and edition differences.
 - The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.
 - Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.
 - d2_DealSummaryDirty is set while a pending row is processed and cleared before every return.
+- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate.c:20), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI.c:318-320 and 349-351), so results not yet shown are dropped when the player fires again.
 
 ### [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md)
 
@@ -7072,17 +7096,18 @@ instruction, and edition differences.
 
 - The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:549), see app-hud-button-dispatch.
 - d2_SetHudVisibility and d2_UpdateHudVisibility enable or hide the existing button without changing its id.
-- Native GOLDTL 0x00528a66-0x00528b06 matches the create and destroy logic.
+- d2_RefreshTownView is SIZE_MISMATCH, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:203, 427-455) has the same logic.
 
 ### [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md)
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput.c:240 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- d2_ProcessMouseInput.c:245 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
 - The allocator writes the new count into sv_ActiveSceneDialogId (d2_hud_rect_slots.c:43). What that global means at this point is not established.
 
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)
 
 - The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.
+- GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:28): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_ApplyElementEnabled for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.
 
 ### [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md)
 
@@ -7232,7 +7257,7 @@ instruction, and edition differences.
 
 - The slot pointer is stored at 0x005d03e4 before the callback test, so the function also returns the last picked slot when a callback is used and the dialog is later closed by a right click.
 - Candidate collection read from native: word rec+0x25 (0x005cff5e), word rec+0x27 if different (0x005cff7c), category 1 or 2 slots with field +0x170 equal to rec (0x005cffde), categories 4 to 9, 11 to 14, 16 and 18 to 22 slots with field +0x16c equal to rec (0x005d004d). The row construction between 0x005d0158 and 0x005d036d was checked by its calls and branches, not every operand.
-- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (line 231). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
+- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (d2_RunLawTargetSelectDialog.c:229). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
 - GOLDDETL 0x005b1930 was read: its 413 instructions equal GOLDTL after masking addresses. GOLD has the same dialog at 0x005c3d00 (1357 bytes, no inventory entry; called from d2_DispatchLawTargetDialog at 0x005c4291) with the same call order, using the GOLD counterparts d2_CenterTopLevelWindows, d2_AddWindowSlider, d2_SetElementEnabledVisibility, d2_MoveElement and d2_FreeWindowSlot.
 
 ### [Load network game dialog](machines/ui/ui-d2-load-network-game-dialog.md)
@@ -7242,9 +7267,10 @@ instruction, and edition differences.
 
 ### [Loading progress overlay](machines/ui/ui-d2-progress-overlay.md)
 
-- GOLD keeps a copy of the screen and blits it back instead of clearing through Direct3D, and it has no fade; the gauge logic is the same.
+- GOLD keeps a copy of the screen and blits it back instead of clearing through Direct3D, has no fade, and neither hides nor restores the HUD or the dialog controls (no d2_UpdateHudVisibility or d2_MarkDialogFormControls calls, d2_UpdateProgressOverlay.c:55-101); on finish it redraws the HUD theme resource and the town view. The gauge values are the same.
 - d2_UpdateSceneLoadProgress is a second, simpler reporter for d2_SetProgressPercent: mode 0 maps a * 70 / (b * 2) + 10, mode 1 maps the same plus 0x2d and skips the call when the percent did not change (d2_SceneLoadProgressLastPct).
 - If the gauge cannot be created the call only counts the step.
+- A first call with phase 1 and cur >= max - 1 creates the gauge and removes it again in the same call, so the overlay ends where it began.
 
 ### [Loading screen form](machines/ui/ui-d2-loading-screen.md)
 
@@ -7272,7 +7298,7 @@ instruction, and edition differences.
 - The teardown test reads main_MenuMusicTrack, not the local roll. With music disabled the global keeps whatever value it had before the call. The model treats it as 0 in that case.
 - The click tests run in a fixed if/else order: New Game, Tutorial, Create Save with INI, Create Save for Network, Load Game, Network, Graphics Options, Sound Options, Game Options, Quit, Check Textfile, Credits. Button ids that were not created stay -1 and never match because the dispatch requires d2_CurrentElementId != -1.
 - In save tool mode the Game Options button (slot 4) is still created first and the Create Save with INI button is added on the same slot. The radio group then lists New Game, Load Game, Tutorial, Network, Game Options, both Create Save buttons, Credits and Quit, so Check Textfile is clickable but not in the group. d2_AddMainMenuButton (GOLDTL 0x0053a3a0, RELOC) places slot n at x 0x20, y n * 0x2b + 10 with resource 0xbf and width 0x12c, so the two slot 4 buttons occupy exactly the same rectangle. The later Create Save with INI button is on top: d2_AddWindowTextButton (0x00468df0) allocates through d2_AllocateElement (above the highest used z-order entry) and d2_AddWindowChild then calls d2_InsertControlAfterWindow (0x00465efb), which places it right after the window's last child in d2_ZOrderStack. d2_RenderAllElements draws the stack from index 0 upward and d2_HitTestGui tests it from 0x2ff downward, so Create Save with INI hides Game Options and takes the clicks on that rectangle.
-- Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). The function exists in GOLDTL (0x0053a400) and GOLDDETL (0x00521c00) only.
+- Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). The C body covers GOLDTL (0x0053a400) and GOLDDETL (0x00521c00); functions.tsv also lists GOLD main_Menue at 0x005338c0 as SIZE_MISMATCH under d2_AddStatusTextButton.c, which was not compared here.
 
 ### [Market square object clicks](machines/ui/ui-d2-market-square-objects.md)
 
@@ -7282,7 +7308,7 @@ instruction, and edition differences.
 
 ### [Market square object clicks](machines/ui/ui-d2-marktplatz-click-dispatch.md)
 
-- functions.tsv lists this function for GOLD only; no GOLDTL or GOLDDETL row exists under this file.
+- functions.tsv lists this file for GOLD only. The GOLDTL and GOLDDETL twin is d2_HandleMarketSquareObjects (GOLDTL 0x005a3b30, RELOC, d2_HandleMarketSquareObjects.c:22) with the same logic and the Nuernberg spot fields at +0x1fc and +0x204 instead of +0x1f8 and +0x200; machine ui-d2-market-square-objects models that twin.
 - The three contact_MARKTFLECKEN objects are registered only when the active town is named Nuernberg.
 - The clicked variable stands for the string compares against sv_ClickedObjekt.
 
@@ -7302,7 +7328,7 @@ instruction, and edition differences.
 
 ### [Meisterpruefung dialog](machines/ui/ui-d2-meisterpruefung-dialog.md)
 
-- The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26.
+- The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26; the same holds on the top rank page (rank 7 or more) when the grade is at least 1.0.
 - GOLD 0x005970d0 was read (the function ends at 0x0059745f, 912 bytes; the 1296 byte inventory extent runs past it). Its 36 calls come in the same order as GOLDTL 0x005a02b0, with the GOLD counterparts d2_CenterTopLevelWindows, d2_UpdateWindowSpriteBounds, d2_ResetScreenInputState, gm_EstimateActionCompletion, d2_AddWindowSlider and d2_FreeWindowSlot. The confirm test is action 0 in GOLD (test ecx, ecx at 0x0059734d) and 2 in GOLDTL (0x005a052b), as MEISTER_CONFIRM_ACTION says. The machine holds for all three editions.
 
 ### [Message box dialog](machines/ui/ui-message-box.md)
@@ -7318,7 +7344,7 @@ instruction, and edition differences.
 
 ### [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md)
 
-- d2_TestTutorialFlag exists only in the GOLD list (0x00575900) and reads g_6f263c, the GOLD address of the same mask. The name is the project's; the function is the reader of the filter bits.
+- The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_TestTutorialFlag (0x00575900), reading g_6f263c, the GOLD address of the mask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
 - The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (he_NotifyLawChange); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunSetGebUpgrade); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebaeudeReparieren, he_RunSetGebUpgrade, he_RunLagerErweitern, he_RunUpgradeDummy, gm_TryAutoUpgradeBuildingSlots); 0x60c worker hiring (he_RunHireWorkerJob); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog.
 
 ### [Mine interior HUD loop](machines/ui/ui-d2-mine-interior-hud.md)
@@ -7364,7 +7390,7 @@ instruction, and edition differences.
 ### [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md)
 
 - The frame loop condition is main_RunFrameLoop.c:592: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
-- d2_WaitHistoryMissionDialog clears bits 0 and 3 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).
+- d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).
 - In GOLD the dispatch functions exist (0x004b5ef0, 0x004b60f0, 0x004b62a0) but d2_WaitHistoryMissionDialog has no GOLD address in the source; which GOLD function the briefing dispatch reaches for index 5 is not checked here.
 
 ### [Modal dialog run loop](machines/ui/ui-dialog-loop.md)
@@ -7384,7 +7410,7 @@ instruction, and edition differences.
 ### [Modal message box](machines/ui/ui-d2-modal-message-box.md)
 
 - Button actions count only while d2_HoveredWindow is the text window of the box; the Escape key works regardless.
-- Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Bit 1 is not tested inside this function; the buttons come from the text markup.
+- Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Mask 1 is not tested inside this function; the buttons come from the text markup.
 
 ### [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md)
 
@@ -7417,6 +7443,7 @@ instruction, and edition differences.
 - The host handler lb_ExPlayerReadyStatus (SERVER 0x100146c0, EXACT; lobby command 0x5f subcommand 1 through lb_ExLobbyServerCommand) stores the requested value and sets or clears connection bit 0x800, then forwards the message to every lobby connection. It refuses with status 2 and changes nothing when the connection state has bit 0x2000 or 0x4000, when the client id does not match, or when the value is above 1. The client copies entry field +4 after the command finished without checking the status, so ready = !ready holds for an accepted request; after a refusal the field and the button keep the old value.
 - The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.
+- The error box after a missing local scene entry (0x005929d5) is reached after the host accepted the sync stamp and after d2_SetBackdropResource(0x7d6); that path returns 0 without a leave request and without d2_ClearBackdropResource. The -1 exits after the sync stamp (0x00592992, 0x00592980) do not send a leave request either.
 - GOLDDETL 0x005783a0 was read: equal to GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 was read: the same calls in the same order with GOLD names (d2_CenterTopLevelWindows, d2_FreeWindowSlot, d2_DrawSpritesWithSurfaceRestore), the same branches and constants; the remaining differences are the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions.
 
 ### [New cart purchase dialog](machines/ui/ui-d2-new-cart-dialog.md)
@@ -7461,7 +7488,7 @@ instruction, and edition differences.
 
 - The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Quirk kept from the code: after a failed parent selection the local again is still nonzero, so Esc or a right click in the resume state returns nonzero and sets bit 8 of gm_ClientModeFlags (0x0053df2d, 0x0053dfea).
+- After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in main_RunFrameLoop.
 - The retry paths read d2_CurrentElementId again before the mission dialog opens, so the speed flag is set from whatever control was clicked last.
 - GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global (C lines 36 to 77).
 - Loop flags 0xc6.
@@ -7486,6 +7513,8 @@ instruction, and edition differences.
 - On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).
 - A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.
 - Callers: d2_RunChooseHistoryDialog and d2_RunChooseHistoryMenu, both with a1 = 0.
+- In step 4, Enter sets the step to 5 and a coat of arms click then increments it (0x0053da26, 0x0053da92). Both in one frame give step 6, which has no handler and no redraw; only a back input (to step 5) leaves it. The machine does not model step 6.
+- Step 5 commits in the frame after step 4 was left, so a back input in that frame returns to step 4 first (0x0053d84d runs before the step handlers).
 
 ### [New storage slot dialog](machines/ui/ui-d2-room-slot-dialog.md)
 
@@ -7498,6 +7527,7 @@ instruction, and edition differences.
 - No right click, Esc or cancel handling exists in this loop.
 - The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (lines 70 and 107).
 - The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.
+- GOLD body GOLD.d2_RunChooseHistoryLevelDialog.c (GOLD 0x004b4280, no match status) was compared with GOLD native code: the same flow, with accept action 0 (test eax, eax at 0x004b43f4), d2_SetElementEnabledVisibility instead of d2_SetElementEnabled, d2_FreeWindowSlot instead of d2_DestroyForm and the loop key 0x4b4040 (d2_RunChooseMissionDialogGold).
 
 ### [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md)
 
@@ -7577,7 +7607,7 @@ instruction, and edition differences.
 
 - GOLDTL 0x0053c560 and GOLDDETL 0x00523d60 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing.
 - Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.
-- The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A pick cannot be undone inside this function.
+- The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.
 - In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.
 - Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop.c:255-286): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (line 240), which closes this dialog without a button.
 - The four grandparent dummy names in the local table (slots 0 to 3) are never used by this function.
@@ -7585,7 +7615,7 @@ instruction, and edition differences.
 ### [Pause options menu](machines/ui/ui-d2-pause-options-menu.md)
 
 - main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (lines 175 to 186) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.
-- GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv.
+- GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv, but GOLD.d2_RunPauseOptionsMenu.c holds the GOLD body: the same control flow, buttons, flag tests and exits, with GOLD names for the helpers (d2_AddDialogChoiceButton, d2_SetElementEnabledVisibility, d2_ClearFlag0x6f2660 and d2_SetFlag0x6f2660 for the tutorial pause, main_ExitToFrameHandler(0x53bd80)). Its status is not recorded, so it is unproven.
 - Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.
 - Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup (GOLD name d2_HostNetworkGame, RELOC), which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host.
 
@@ -7606,12 +7636,13 @@ instruction, and edition differences.
 - World coordinates are stretched outward by up to 51 pixels toward the map edge before they are used.
 - The emblem picture is the owner's field +0x54 minus 0x53.
 - GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyGuiElement and other field offsets; the logic is the same.
+- No marker is created when the character has no related object (+0x204 is 0), when the employer slot is 0xffff, or when d2_CreateElement returns -1; the slot then stays free and is tried again next frame.
 
 ### [Person relation gauge widget](machines/ui/ui-relation-gauge.md)
 
 - Texts 0x1a39 to 0x1a3c are 'Years as apprentice', 'Years as journeyman', 'Apprentice' and 'Journeyman' in the game's text data (key _MN_PERSONALBUCH_QUARTALE). In the building prototype data (A_Geb.dat) role_22f holds the journeyman job and role_230 the apprentice job of each building type, for example Journeyman Blacksmith 0x11 and Apprentice Blacksmith 0x12, Journeyman Thief 1 and Apprentice Thief 2. Person byte +0x164 is still unnamed.
 - With full set, the two segmented bars show person bytes +0x83 and +0x82 with resource 0x4df at y + 0x64 and y + 0x74.
-- d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c.
+- d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c. d2_ClearGauge is RELOC in all three editions.
 
 ### [Person tooltip dialog](machines/ui/ui-d2-person-dialog.md)
 
@@ -7629,10 +7660,11 @@ instruction, and edition differences.
 
 ### [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md)
 
-- The overlay is never destroyed here, also not when the worker returns to the current building. The slots are set up by d2_InitWorkerOverlaySlots, which was not modelled.
+- The overlay is never destroyed here, also not when the worker returns to the current building. d2_InitWorkerOverlaySlots resets the ids on every book open without destroying old elements; it formats both label kinds with text 0x1a3e, while the refresh uses 0x1a3f for the unassigned kind.
 - Place resolution (lines 62 to 77): a worker with an assignment (+0x24) uses gm_StartFilteredEntitySearch(1, 1, assignment+0xb4) and text id 0x1a3e; otherwise gm_EntityAccumulate(worker) with text id 0x1a3f, replaced by gm_MarketEntity when its first byte is 0x44.
 - When the assignment search returns nothing the label buffer is not formatted but still written to the label (line 81).
 - GOLDTL is RELOC. The GOLDDETL twin (0x00598930) is NEAR_MATCHING and uses the addresses 0x720264, 0x720270 and 0x72027c for the three arrays.
+- When the assignment search returns nothing, the place pointer is 0, which differs from the building, so an overlay is created with associated object 0 (lines 82 to 88; same in d2_InitWorkerOverlaySlots).
 
 ### [Personalbuch worker row state](machines/ui/ui-d2-personalbuch-dialog-row-state.md)
 
@@ -7681,7 +7713,7 @@ instruction, and edition differences.
 - GOLD (0x00598ea0, RELOC) tests d2_DialogButtonAction == 0 instead of 2 for the join, and reads the window width as a short at +8 instead of an int at +0xc, according to the REBREW_GOLD branch of the C file.
 - A right click takes priority: in the same frame the button is not evaluated (0x005a23c0).
 - Value 0 of state exists only inside the classification pass and is never visible to the button code.
-- The simulator re-enters classify on every frame; in the game the windows are only redrawn when a seat pointer changed since the last frame (0x005a2213).
+- The windows and the button handle are only rewritten when a seat pointer changed since the last frame (0x005a2213, modelled by seats_changed). The stored member list starts zeroed and is compacted, so an empty table never triggers a redraw: nothing is drawn, the handle stays -1 and the player cannot join it from this dialog. A table with a gap before an occupied seat triggers a redraw every frame. A relation change without a seat change (the player sits down at or leaves another table) keeps the old line and handle; the join code also requires relation 3.
 
 ### [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md)
 
@@ -7744,8 +7776,8 @@ instruction, and edition differences.
 ### [Produktion slot tile elements](machines/ui/ui-d2-produktion-slot-tile.md)
 
 - The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (lines 220 to 249).
-- First price (mode bit 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode bit 1): season price times 0.9, or the same town price for type 0x47.
-- Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has bit 0x200. Control field +0x60 is 1 when the quantity is 0.
+- First price (mode mask 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode mask 1): season price times 0.9, or the same town price for type 0x47.
+- Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has mask 0x200. For both icon kinds, control field +0x60 is 1 when the quantity is 0.
 - GOLD uses d2_AddWindowSlider, d2_DestroyGuiElement and the 0x3c4 window stride for the same steps. GOLD has no row in functions.tsv; GOLDTL and GOLDDETL are RELOC.
 
 ### [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md)
@@ -7776,6 +7808,7 @@ instruction, and edition differences.
 
 - GOLD frees the window slot with d2_FreeWindowSlot instead of d2_DestroyForm.
 - d2_QuickChatLastTick starts at -1 (never).
+- Writers of d2_QuickChatLastTick: cm_ex_handlers.c:69 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:71 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
 
 ### [Radio group selection update](machines/ui/ui-radio-group-update.md)
 
@@ -7836,10 +7869,12 @@ instruction, and edition differences.
 ### [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md)
 
 - GOLDTL 0x00533090 (1798 bytes) is SIZE_MISMATCH in all three editions. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.
-- Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when position or rotation differ from the stored transform by more than 0.1, the camera only flies back. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.
+- Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when both the rotation and the position differ from the stored transform by more than 0.1, the camera only flies back; if either is within 0.1 the leave logic runs. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.
 - Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).
 - After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.
 - The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD.
+- The leave logic at 0x00533548 ends by placing the camera on the stored transform and jumps to the panel refresh at 0x005336bf; it does not call sv_ResetSelectionState or d3_AnimateCameraToStoredTransform.
+- While an action popup is open the handler returns at 0x00533792 after the popup branch, so the selection panels, edge scrolling and UI flag refresh are skipped in those frames.
 
 ### [Right click dismiss loop](machines/ui/ui-d2-right-click-dismiss-loop.md)
 
@@ -7853,6 +7888,7 @@ instruction, and edition differences.
 - The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.
 - The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.
 - GOLDDETL 0x005732b0 (1510 bytes) has the same instruction sequence as GOLDTL apart from absolute addresses. In GOLD the same dialog (form HANDEL\HANDEL_SUCHEN, string 0x62a634) is d2_OpenTradeSearch at 0x00585030 (RELOC, src/Develop/Units/d2.v1/d2_OpenTradeSearch.c). Its listing has the same calls and conditional branches in the same order; only the GOLD names of the helpers and the control record offsets differ.
+- The label count treats every worker slot other than -1 as a worker (0x0058d907), so a 0 left by the stride 2 padding (0x0058db0c to 0x0058db19) would count too if the action record keeps the packet list as sent. Whether the server copies it unchanged was not checked.
 
 ### [Room upgrade dialog](machines/ui/ui-d2-room-upgrade-dialog.md)
 
@@ -7865,6 +7901,7 @@ instruction, and edition differences.
 
 - Nothing in this function sets the button field +0x5c back to 1 or restores the price label, so a row cannot return to Available while the dialog is open.
 - When the action record disappears before the room is found by the query, the row keeps the in progress label and its gauge is reset to 0 at 0x005c2f5c on the next pass with any running action.
+- Each action record walks the rows from the first one and zeroes the gauge of every row it passes before its match (0x005c2f47 to 0x005c2f78). With two rooms under construction, the gauge of the room listed earlier is zeroed again whenever the record of the later listed room is visited after its own, so that progress bar can show 0 although its room is being built.
 
 ### [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md)
 
@@ -7996,9 +8033,10 @@ instruction, and edition differences.
 
 - d2_UpdateSelectedControl has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. Its transitions were read from the GOLDTL bytes at 0x004748b0 and agree with the C text. The drag start and the selection clear come from the RELOC C of d2_UpdateSelectedControlDrag and d2_ClearSelectedControl.
 - The native call order inside one frame is fixed: drag reset, latch clear, caret cleanup, selection change, latch set, repeat step, right release, idle and text input, drag, cycle step, slider input, tooltip. The model picks one transition per frame, so a frame that both repeats and cycles is shown as the first matching one.
-- d2_HandleTextInput (0x00474300, SIZE_MISMATCH) and d2_HandleSliderInput are called here but belong to other machines. In the GOLDTL listing d2_HandleTextInput writes tp_d2_SelectedControl (0x7725d0) twice: Enter (scancode 28) clears it to 0 together with 0x7725e4 and the field's +0x3c (0x00474386), and Tab (scancode 15) moves it to the next or, with Shift (0x14cf736 or 0x14cf72a), the previous kind 0x41 field with nonzero +0x48 in the same window's child list, wrapping around (0x00474426 to 0x00474537). d2_HandleSliderInput (0x00474040, RELOC) does not write it.
+- d2_HandleTextInput (0x00474300, SIZE_MISMATCH) and d2_HandleSliderInput are called here but belong to other machines. In the GOLDTL listing d2_HandleTextInput writes tp_d2_SelectedControl (0x7725d0) twice: Enter (scancode 28) clears it to 0 together with 0x7725e4 and the field's +0x3c (0x00474386), and Tab (scancode 15) moves it to the next or, with Shift (0x14cf736 or 0x14cf72a), the previous kind 0x41 control whose field +0x48 is 0 in the same window's child list (0x00474426 to 0x00474537). The search starts over from the first (or last) child only when the current field is the last (or first); otherwise it stops at the end of the list and the selection stays. d2_HandleSliderInput (0x00474040, RELOC) does not write it.
 - The tooltip at the end is independent of the selection: any hovered control with bit 0x40 in byte +0x1d0 shows its text at +0xcc.
 - GOLD (0x00477ec0): the control stride and offsets differ (kind at +0x18, mark at +0x2c, tooltip flag +0x1c0, text +0xbc), the caret Y offset and image come from globals 0x5febac and 0x5fe758 instead of 7 and d2_ExtraSymbolsResourceId + 8, and d2_HandleSliderDrag is called without the early return 1. Read from the C text only.
+- A right button release while a spin drag runs deselects the field (0x00474bbb) but leaves d2_ActiveDragState at 1; the next frame takes the drag reset path (0x004748df) because no field is selected. The drag only starts while the field value is not -1 (d2_UpdateSelectedControlDrag.c:43); the model's drag start guard omits that test.
 
 ### [Selection info panel](machines/ui/ui-d2-selection-info-panel.md)
 
@@ -8012,7 +8050,7 @@ instruction, and edition differences.
 
 ### [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md)
 
-- Read from the GOLDTL bytes (0x0052f7d7 to 0x0052fb18); the C body is SIZE_MISMATCH. The native test order is: bit 0x2000 and top button first, then inventory button, then picker button, each also requiring d2_DialogButtonAction != -1.
+- Read from the GOLDTL bytes (0x0052f7d7 to 0x0052fb18); the C body is SIZE_MISMATCH. The native test order is top button, then inventory button, then picker button; each needs mask 0x2000 in main_LoopFlags and d2_DialogButtonAction != -1.
 - flag10 stands for one value per branch. Natively the top button path computes the flags for the visited building, the interior building (or its Objekt record when sv_SelectedBuilding is set) or the selected building, and recomputes them for the selected building before the category test at 0x0052f97d.
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.
@@ -8154,7 +8192,7 @@ instruction, and edition differences.
 ### [Stammbaum portrait click enable](machines/ui/ui-d2-stammbaum-dialog-clickable.md)
 
 - Read from the GOLDTL decompile. With mode 0x11 every frame is clickable. With mode 0xa only bottom row records with word +0xa above 10 are clickable.
-- The GOLDTL listing has only three +0x5c writes, all in the bottom row loops (0x005d13c4, 0x005d1484, 0x005d157d). The frames of the person and the partner (frame image 0x5db, created at 0x005d0907 and after) keep the value set at creation: d2_DestroyElement (RELOC) clears a freed record to 0, and d2_CreateElementCore sets +0x5c to 1 only for element kind 8 (0x00469a98). Which kind the frame image's resource has is set by the resource table, which was not read.
+- The GOLDTL listing has three +0x5c writes, one in each name text loop at the end of the rebuild: 0x005d13c4 for the six middle row entries, 0x005d1484 for the two top row entries, 0x005d157d for the five bottom row entries. Each write goes to the frame handle stored beside every non-empty entry. The person is middle entry 2 (id stored at 0x005d07a7, frame handle at 0x005d0acf) and the partner middle entry 3 (0x005d07dd, 0x005d0b8b), so their frames follow middle_row as well.
 
 ### [Stammtisch dialog](machines/ui/ui-d2-stammtisch-dialog.md)
 
@@ -8201,6 +8239,7 @@ instruction, and edition differences.
 - After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local) at 0x00478f06. Slot +0x74 is method 29 of the IDirectDrawSurface interfaces, SetColorKey; 8 is DDCKEY_SRCBLT, and the local DDCOLORKEY is zeroed at 0x00478cc3, so colour 0 (black) becomes the transparent source colour for blits. The slot +0x58 call is GetSurfaceDesc (method 22), which fits the same layout.
 - The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.
 - The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
+- The CreateSurface HRESULT is stored in 0x14661a4 and logged (GFX.C line 0x43f) whenever it is nonzero, independent of whether a surface pointer came back (0x00478ebe..0x00478ed6).
 
 ### [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md)
 
@@ -8259,6 +8298,7 @@ instruction, and edition differences.
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.
 - The log markers around a purchase use the string "upgrade".
+- For the visited building, tutorial input 0x11 with phase 0 is sent at 0x0059aa4a before the root query. The exits for a missing root object (0x0059aaa6) and a failed diagram (0x0059aade) return without the phase 1 input and without clearing d2_HudTreasuryCitySlot.
 - GOLD (0x00591cd0) and GOLDDETL (0x0057fd30) were compared instruction by instruction with GOLDTL: all three listings have the same instructions apart from absolute addresses, so the machine holds for every edition.
 
 ### [Text caret element](machines/ui/ui-text-caret-element.md)
@@ -8355,7 +8395,7 @@ instruction, and edition differences.
 ### [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md)
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- At most 10 entry ids fit the local array; the code does not bound the count (lines 52 and 82).
+- At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (lines 52 and 82).
 - GOLD loads the form from an absolute address and uses other control field offsets (lines 15 to 29).
 - Loop flags 0x657c7.
 
@@ -8370,7 +8410,7 @@ instruction, and edition differences.
 - The removal path at lines 63 to 76 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.
 - A listed entity gets no row when all 32 rows are taken (line 145).
 - The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).
-- GOLDTL and GOLDDETL are RELOC. GOLD has no row in functions.tsv. The C names only the GOLDDETL address of d2_ResetTrainingRows; functions.tsv lists it as RELOC on GOLDTL at 0x005c69d0.
+- GOLDTL and GOLDDETL are RELOC. The C names only the GOLDDETL address of d2_ResetTrainingRows; functions.tsv lists it as RELOC on GOLDTL at 0x005c69d0 and on GOLD at 0x005baf60. d2_UpdateTrainingRows has no GOLD row in functions.tsv; GOLD.d2_UpdateTrainingRows.c (GOLD 0x005bafa0) has the same control flow with the entity list at 0x7603a0, the health format at 0x62d034 and a window element stride of 0x3c4.
 
 ### [Training row item button](machines/ui/ui-d2-training-row-item-button.md)
 
@@ -8408,6 +8448,7 @@ instruction, and edition differences.
 
 - Read from the native body of d2_StepTutorialStateMachine (NEAR_MATCHING). The 0x238 constant is at the add in case 4.
 - The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists.
+- When lesson field +0x40 is 3, state 4 only dispatches tutorial input 0 and returns (0x0057e31f), so the hint timer is neither tested nor restarted in that lesson kind.
 
 ### [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md)
 
@@ -8420,6 +8461,9 @@ instruction, and edition differences.
 - d2_ShutdownTutorial (GOLDTL 0x00580c20) has two callers: d2_StartTutorial when building the records fails (0x00580ac6), and main_RunGameLoop at 0x00544738 when the game loop ends and gm_ClientModeFlags bit 0x80 is set. Nothing calls it after the last lesson, so the tutorial data stays allocated until the game session ends.
 - State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.
 - No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv.
+- The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.
+- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput.c:65, 95); the input transitions here model lessons without it.
+- The refocus test at 0x0057e0dd runs before the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; can_run in the guard of that transition is stricter than the code.
 
 ### [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md)
 
@@ -8438,7 +8482,7 @@ instruction, and edition differences.
 ### [Tutorial pointer arrow animation](machines/ui/ui-d2-tutorial-arrow.md)
 
 - State word is d2_TutorialState +0x58, path index +0x54, phase start tick +0x5c, element handle +0x60, owning frame loop depth +0x64.
-- The function does nothing when the lesson has no path table (lesson +0x64 is 0 or lesson +0x5c is below 1).
+- The function does nothing when d2_TutorialActive is 0 or the lesson has no path table (lesson +0x64 is 0 or lesson +0x5c is below 1).
 - GOLD 0x0057bb60 is SIZE_MISMATCH against this C. The GOLDTL and GOLDDETL bodies match.
 
 ### [Tutorial Schmiede (smithy) HUD](machines/ui/ui-d2-tutorial-schmiede-hud.md)
@@ -8572,7 +8616,7 @@ instruction, and edition differences.
 - The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).
 - The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (lines 174 to 206).
 - Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (lines 118 to 127).
-- Loop flags are 0x7d6c6 when bit 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only.
+- Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only.
 
 ### [Worker roster book (GOLD)](machines/ui/ui-d2-worker-roster-book.md)
 
@@ -8627,6 +8671,7 @@ instruction, and edition differences.
 ### [Zigeuner contact menu](machines/ui/ui-d2-contact-menu.md)
 
 - GoldTL and GoldDETL only. Loop flags 0x67fff.
+- The two contact handles (x, y) start at 0 and keep their last value when mask 0x200 is cleared, so a click on a contact registered in an earlier frame still opens its dialog (lines 15 to 25). The ui_flags guard on the click transitions models only the usual case.
 
 ### [Zollamt (customs office) menu](machines/ui/ui-d2-zollamt-menu.md)
 

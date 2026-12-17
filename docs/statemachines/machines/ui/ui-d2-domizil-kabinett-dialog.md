@@ -12,7 +12,7 @@ Shown instead of the cabinet contacts while the cabinet record has a pending ent
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Domizil cabinet busy dialog](../../svg/ui/ui-d2-domizil-kabinett-dialog.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunDomizilKabinettDialog(unused, p) | The game calls this function. |
 | `click-ok` | First item of text 0x407e | The player presses the OK entry. |
-| `click-cancel` | Second item of text 0x407e | The player presses the cancel button. d2_DialogButtonAction is 1. |
+| `click-cancel` | Second item of text 0x407e | The player presses the cancel entry; the code compares d2_CurrentElementId with the second list item, not the action code. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
 ## Variables

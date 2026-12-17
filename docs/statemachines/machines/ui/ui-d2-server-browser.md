@@ -12,7 +12,7 @@ Multiplayer screen that lists games announced on the local network. The list is 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![LAN server browser (multiplayer join)](../../svg/ui/ui-d2-server-browser.svg)
 
@@ -51,9 +51,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Server list shown | frame | `refresh` | Scanning the network | A scan is due, at entry or after a refresh request, so the game listens for server announcements. |  | `d2_OpenMessageBox` `nt_ListenForServerAnnouncements` | `0x00539a47` |
 | 1 | Server list shown | ticks1500 |  | Scanning the network | The list is older than 1500 game ticks and is refreshed automatically. |  | `d2_OpenMessageBox` `nt_ListenForServerAnnouncements` | `0x00539a47` |
-| 2 | Scanning the network | frame |  | Server list shown | The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\network\<name>.SAV exists and its player ids match the announcement. | `refresh = 0`<br>`scans++` | `d2_DestroyForm` `d2_ClearWindowChildren` `d2_CreateRadioGroup` `ls_LoadSavegameHeader` `d2_AddElementToWindow` `d2_AddToRadioGroup` | `0x00539a84` |
-| 3 | Server list shown | btn-refresh |  | Server list shown | The player asks for a fresh scan, which runs on the next frame. | `refresh = 1` |  | `0x00539d8b` |
-| 4 | Server list shown | btn-join | `selected` | Browser closed | The player joins the selected server. Its address is written to the ini file as [Network] Host and copied for the connect step. In load mode with a saved game the save name is remembered, game flag 0x40 is set and town and player data are taken from the local savegame header. | `result = 1` | `WritePrivateProfileStringA` `ls_LoadSavegameHeader` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539e0e` |
+| 2 | Scanning the network | frame |  | Server list shown | The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\network\<name>.SAV exists and its player ids match the announcement. | `refresh = 0`<br>`scans++` | `d2_DestroyForm` `d2_ClearWindowChildren` `d2_ClearRadioGroup` `d2_CreateRadioGroup` `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `d2_FindResourceByName` `d2_AddElementToWindow` `d2_SetElementEnabled` `d2_AddToRadioGroup` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` | `0x00539a84` |
+| 3 | Server list shown | btn-refresh |  | Server list shown | The player asks for a fresh scan, which runs on the next frame. | `refresh = 1` |  | `0x00539f96` |
+| 4 | Server list shown | btn-join | `selected` | Browser closed | The player joins the selected server. Its address is written to the ini file as [Network] Host and copied for the connect step. In load mode with a saved game the save name is remembered, game flag 0x40 is set and town and player data are taken from the local savegame header. | `result = 1` | `WritePrivateProfileStringA` `vfs_Tfopen` `ls_LoadSavegameHeader` `CloseVfsStream` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539e0e` |
 | 5 | Server list shown | btn-host |  | In d2_PromptNetworkHost (browser hidden) | The player chooses to enter a host address by hand. |  | `d2_SetFormVisibility` `d2_PromptNetworkHost` | `0x00539fad` |
 | 6 | In d2_PromptNetworkHost (browser hidden) | returned | `hostEntered` | Browser closed | An address was entered, so the browser closes and reports a chosen host. | `result = 1` | `d2_SetFormVisibility` `d2_ClearRadioGroup` `d2_DestroyForm` | `0x00539fb6` |
 | 7 | In d2_PromptNetworkHost (browser hidden) | returned | `!hostEntered` | Server list shown | The prompt was cancelled and the server list is shown again. |  | `d2_SetFormVisibility` | `0x00539fc2` |

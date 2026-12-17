@@ -12,7 +12,7 @@ Plans a feast at the player's residence in three steps: pick the menu, pick a mu
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fest (feast at the residence) invitation](../../svg/ui/ui-d2-fest-invitation.svg)
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | 10 | Guest list | remove-guest | `guests > 0` | Guest list | The clicked guest is taken off the list and the forecast is recalculated. | `guests--` | `gm_ResolveDinnerParty` | `0x005c1e53` |
 | 11 | Guest list | btn-invite | `guests > 0` | Feast summary | The feast is scheduled (action 0x37 on the residence) and every guest gets an invitation (action 0x36 with the feast time). Guests that are player families (type 6 or 7) get the invitation as a decision (flag 9), others accept by rule (flag 1). Unused guest slots are cleared, then the summary is shown. | `invited = 1` | `cm_SendCopyEntityData` `cm_RequestChangeAttribute` `d2_DestroyForm` `d2_LoadForm` | `0x005c2041` |
 | 12 | Guest list | btn-cancel |  | Dialog closed | The player drops the guest list; no feast is scheduled, although the option choices were already stored. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c2174` |
-| 13 | Guest list | rmb |  | Dialog closed | A right click closes the guest list without scheduling a feast. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c1f49` |
+| 13 | Guest list | rmb |  | Dialog closed | A right click closes the guest list without scheduling a feast, but only in a frame where a dialog button action is also pending: the right button test sits inside that branch (0x005c1f2e). |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c1f49` |
 | 14 | Feast summary | rmb |  | Dialog closed | The player right clicks to put the feast summary away. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c2369` |
 
 ## Events
@@ -107,6 +107,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_ShowFestInvitation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c18e0` | [`d2_ShowFestInvitation.c`](../../../../src/Develop/Units/d2.v1/d2_ShowFestInvitation.c) |
+
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_ShowFestInvitation.c:303-305 disables element action_record_or_list_value (the loop counter, 0x10 at that point) when four guests are chosen; native GoldTL 0x005c1e8a-0x005c1e96 disables the party summary line (esi, the d2_GetWindowListItem result), so no fifth guest can be added.
 
 ## Notes
 

@@ -351,7 +351,7 @@
     {
       "id": "ui-d2-friedhof-actions",
       "label": "Friedhof action menu",
-      "doc": "Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with bit 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.",
+      "doc": "Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with mask 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.",
       "machine": "ui-d2-friedhof-actions"
     },
     {

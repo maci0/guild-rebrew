@@ -12,7 +12,7 @@ Shows the most recent chat line in a small box for 0x23a ticks after it arrived,
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_QuickChatFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Quick chat line overlay](../../svg/ui/ui-d2-quick-chat-overlay.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No box | update | `recent && !console_open` | Chat line shown | A fresh chat line exists: the box is loaded and filled. |  | `d2_LoadForm` `d2_CenterForm` `io_AppendText` | `d2_UpdateQuickChatOverlay.c:45` |
+| 0 | No box | update | `recent && !console_open` | Chat line shown | A fresh chat line exists: the box is loaded and filled. |  | `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` | `d2_UpdateQuickChatOverlay.c:45` |
 | 1 | Chat line shown | update | `recent && !console_open` | Chat line shown | The box is refilled with the current buffer. |  | `d2_SetForm` `io_AppendText` | `d2_UpdateQuickChatOverlay.c:51` |
 | 2 | Chat line shown | update |  | No box | The line is old or the console was opened: the box is destroyed. |  | `d2_DestroyForm` | `d2_UpdateQuickChatOverlay.c:59` |
 | 3 | No box | update |  | No box | No chat line arrived in the last moments or the full chat console is open, so no box appears. |  |  | `d2_UpdateQuickChatOverlay.c:56` |
@@ -66,3 +66,4 @@ stateDiagram-v2
 
 - GOLD frees the window slot with d2_FreeWindowSlot instead of d2_DestroyForm.
 - d2_QuickChatLastTick starts at -1 (never).
+- Writers of d2_QuickChatLastTick: cm_ex_handlers.c:69 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:71 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.

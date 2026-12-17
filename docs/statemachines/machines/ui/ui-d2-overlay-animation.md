@@ -12,7 +12,7 @@ Owns the single animation slot that follows the mouse. A nonzero resource id rep
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_OverlayAnimSlotId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mouse overlay animation slot](../../svg/ui/ui-d2-overlay-animation.svg)
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No overlay (slot id -1) | `-1` | initial | Nothing is attached to the mouse pointer. |  |
-| Overlay slot allocated |  | normal | A small animation follows the mouse pointer, for example while the player carries something. |  |
+| Overlay slot allocated |  | normal | An animation slot created at the mouse position holds the resource picture. Every call found in the recovered C passes resource 0, so no caller that sets an overlay is known. |  |
 
 ## Transitions
 

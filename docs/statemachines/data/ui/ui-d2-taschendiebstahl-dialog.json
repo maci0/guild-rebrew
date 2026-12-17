@@ -88,7 +88,7 @@
     {
       "id": "open",
       "label": "Form open (text 0x19ee)",
-      "doc": "Loop flags 0x677c7."
+      "doc": "The player is asked whether the selected men should attack the named target (text 0x19ee with the building owner and the target). Loop flags 0x677c7."
     },
     {
       "id": "msg-nobody",
@@ -132,6 +132,8 @@
         "closeCode = 2"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "he_AssignActionSlot",
         "d2_DestroyForm"
       ],
@@ -144,6 +146,8 @@
       "event": "pick-yes",
       "guard": "selected == 0",
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "d2_ShowModalMessageBox"
       ],
       "src": "d2_RunTaschendiebstahlDialog.c:130",
@@ -160,6 +164,8 @@
         "closeCode = 2"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
         "d2_ShowModalMessageBox"
@@ -177,6 +183,8 @@
         "closeCode = 2"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
         "d2_DestroyForm"

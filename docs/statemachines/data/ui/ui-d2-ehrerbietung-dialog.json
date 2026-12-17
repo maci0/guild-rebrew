@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x20 of the local player's entity flags."
+      "doc": "Mask 0x20 of the local player's entity flags (+0x1cc): the player has paid homage already."
     },
     {
       "name": "target_picked",
@@ -76,7 +76,7 @@
     {
       "id": "click-cancel",
       "label": "Second row button",
-      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+      "doc": "The player presses the second button of the row; the code compares d2_CurrentElementId with ids[1], not the action code."
     },
     {
       "id": "right-click",
@@ -135,11 +135,21 @@
     {
       "from": "c-pre",
       "to": "refused",
-      "guard": "!has_owner || already_done",
+      "guard": "!has_owner",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The building has no owner, so the action ends silently and the camera mode ends.",
+      "src": "d2_RunEhrerbietungDialog.c:66"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "already_done",
       "calls": [
         "d2_ShowGreenMessageBox"
       ],
-      "doc": "The action is not available right now.",
+      "doc": "The player has paid homage already; a green message box says so. The camera mode is not ended on this path.",
       "src": "d2_RunEhrerbietungDialog.c:70"
     },
     {

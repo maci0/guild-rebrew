@@ -210,7 +210,7 @@
     {
       "id": "ui-d2-divorce-action",
       "label": "Divorce action",
-      "doc": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.",
+      "doc": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog and pays a settlement of 8 percent of the wealth to the spouse.",
       "machine": "ui-d2-divorce-action"
     },
     {

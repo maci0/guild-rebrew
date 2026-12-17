@@ -12,7 +12,7 @@ Shows seven goods icons, one selected, and three buttons: raise the price, lower
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zunft Preismanipulation (guild price manipulation) dialog](../../svg/ui/ui-d2-zunft-preismanipulation-dialog.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Eligibility check | call | `check == -1` | Message box: check returned -1 | The guild rule check reports a hard refusal. |  | `d2_ShowModalMessageBox` | `d2_RunZunftPreismanipulationDialog.c:78` |
 | 1 | Message box: check returned -1 | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZunftPreismanipulationDialog.c:80` |
-| 2 | Eligibility check | call | `check != 1` | d2_CheckActionBlocker(player, 3) shown | The player lacks the 3 action points; the standard not enough points notice is raised. |  | `d2_CheckActionBlocker` | `d2_RunZunftPreismanipulationDialog.c:82` |
+| 2 | Eligibility check | call | `check != 1` | d2_CheckActionBlocker(player, 3) shown | The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so for result 0 with enough points the call returns with nothing shown. |  | `d2_CheckActionBlocker` | `d2_RunZunftPreismanipulationDialog.c:82` |
 | 3 | Eligibility check | call |  | Form open | The player may manipulate a price and sees the seven goods. | `cur = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonRow` | `d2_RunZunftPreismanipulationDialog.c:85` |
 | 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:115` |
 | 5 | Form open | btn-cancel |  | Form destroyed | The player cancels, so no price is changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:120` |

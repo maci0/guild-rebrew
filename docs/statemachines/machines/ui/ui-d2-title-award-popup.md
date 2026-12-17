@@ -12,7 +12,7 @@ Announces that a person received a title of the realm (Reichsamt). The action re
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `HE_ACTION_RECORD.action_state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Title award popup](../../svg/ui/ui-d2-title-award-popup.svg)
 
@@ -45,8 +45,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Waiting for its time | poll | `for_local_player && due && !valid` | Record freed | The house or the person vanished before the award was shown, so the record is dropped. |  | `he_FreeAction` | `d2_ShowTitleAward.c:49` |
 | 1 | 0 Waiting for its time | poll | `for_local_player && due && !popup_ok` | Record freed | No popup slot was free. The award is dropped without being shown. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `d2_ShowTitleAward.c:94` |
-| 2 | 0 Waiting for its time | poll | `for_local_player && due && is_self` | 1 Popup shown | The player's own award: a long fanfare, a spoken form of address by sex and rank, and the spoken title line are queued, and the popup text names the title. |  | `d2_CreateActionPopupSlot` `d3snd_QueueSound` `io_AppendText` | `d2_ShowTitleAward.c:100` |
-| 3 | 0 Waiting for its time | poll | `for_local_player && due` | 1 Popup shown | Another person's award: the popup names the person and the title, without sound. |  | `d2_CreateActionPopupSlot` `io_AppendText` | `d2_ShowTitleAward.c:174` |
+| 2 | 0 Waiting for its time | poll | `for_local_player && due && is_self` | 1 Popup shown | The player's own award: a long fanfare, a spoken form of address by sex and rank, and the spoken title line are queued, and the popup text names the title. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `d3snd_QueueSound` `io_AppendText` | `d2_ShowTitleAward.c:100` |
+| 3 | 0 Waiting for its time | poll | `for_local_player && due` | 1 Popup shown | Another person's award: the popup names the person and the title, without sound. |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `d2_ShowTitleAward.c:174` |
 | 4 | 1 Popup shown | poll | `for_local_player && due && !valid` | Record freed | The person or house vanished while the popup was open. Popup and record are removed. |  | `d2_CloseActionPopup` `he_FreeAction` | `d2_ShowTitleAward.c:49` |
 | 5 | 1 Popup shown | poll | `for_local_player && due && confirmed` | Record freed | The player confirmed the popup. It is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `d2_ShowTitleAward.c:68` |
 

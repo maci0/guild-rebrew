@@ -10,9 +10,9 @@ Coat of arms marker that follows one character of the town on the Landkarte (cit
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 2 | 5 | `map->marker[i] (state + 0x637)` |
+| lifecycle | 3 (Component) | 2 | 6 | `map->marker[i] (state + 0x637)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Person marker on the city map](../../svg/ui/ui-d2-city-map-person-marker.svg)
 
@@ -21,7 +21,8 @@ stateDiagram-v2
     state "No marker" as s0
     state "Marker shown" as s1
     [*] --> s0
-    s0 --> s1: frame [in_town && (!hidden || in_vehicle) && house_kin…]
+    s0 --> s1: frame [in_town && !hidden && !in_vehicle && house_kind…]
+    s0 --> s1: frame [in_town && in_vehicle && house_kind ≥ 5 && hou…]
     s1 --> s0: frame [(hidden || !in_town) && !in_vehicle]
     s1 --> s1: frame [in_town]
     s1 --> s1: frame
@@ -39,11 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No marker | frame | `in_town && (!hidden \|\| in_vehicle) && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character of a relevant house is in town, so its emblem appears on the map. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap.c:212` |
-| 1 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap.c:265` |
-| 2 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap.c:257` |
-| 3 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap.c:168` |
-| 4 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap.c:170` |
+| 0 | No marker | frame | `in_town && !hidden && !in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map. |  | `d3_TransformPoint` `d2_CreateElement` | `d2_UpdateCityScrollMap.c:212` |
+| 1 | No marker | frame | `in_town && in_vehicle && house_kind >= 5 && house_kind <= 7` | Marker shown | A figure that stands for something else (field +0x124 set) is shown, hidden or not, when gm_ResolveParentEntity finds an owner of kind 5, 6 or 7; that owner's emblem is used. |  | `d3_TransformPoint` `gm_ResolveParentEntity` `d2_CreateElement` | `d2_UpdateCityScrollMap.c:230` |
+| 2 | Marker shown | frame | `(hidden \|\| !in_town) && !in_vehicle` | No marker | The person went into a building or is hidden, so the emblem is removed. |  | `d2_DestroyElement` | `d2_UpdateCityScrollMap.c:265` |
+| 3 | Marker shown | frame | `in_town` | Marker shown | The emblem follows the person and the scrolled map. |  | `d3_TransformPoint` `d2_PositionControl` | `d2_UpdateCityScrollMap.c:257` |
+| 4 | Marker shown | frame |  | Marker shown | The figure's owner left the town scene in a way that keeps the emblem at its last place. |  |  | `d2_UpdateCityScrollMap.c:168` |
+| 5 | No marker | frame |  | No marker | The character is not in town, is hidden or belongs to nobody who is shown. |  |  | `d2_UpdateCityScrollMap.c:170` |
 
 ## Events
 
@@ -72,3 +74,4 @@ stateDiagram-v2
 - World coordinates are stretched outward by up to 51 pixels toward the map edge before they are used.
 - The emblem picture is the owner's field +0x54 minus 0x53.
 - GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyGuiElement and other field offsets; the logic is the same.
+- No marker is created when the character has no related object (+0x204 is 0), when the employer slot is 0xffff, or when d2_CreateElement returns -1; the slot then stays free and is tried again next frame.

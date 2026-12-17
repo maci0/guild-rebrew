@@ -12,7 +12,7 @@ Icon picker for the goods of a trade route. One button per route item with a val
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade route: choose good](../../svg/ui/ui-d2-choose-routing-good-dialog.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Icons shown |  | normal | Form misc\routing_choose_good_enhanced. Icons are laid out four per row, 64 pixels apart. |  |
-| Good picked |  | normal | result is nonzero; the close is requested in the next frame. |  |
+| Good picked |  | normal | result is nonzero; the close is requested in the next frame. A click in that frame is still matched after the close request and overwrites result, so a click on the empty entry then returns 0. |  |
 | Returned |  | final | d2_DestroyForm and io_ClearInputState. |  |
 
 ## Transitions
@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- At most 10 entry ids fit the local array; the code does not bound the count (lines 52 and 82).
+- At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (lines 52 and 82).
 - GOLD loads the form from an absolute address and uses other control field offsets (lines 15 to 29).
 - Loop flags 0x657c7.

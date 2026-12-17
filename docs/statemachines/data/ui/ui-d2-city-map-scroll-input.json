@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The marker under the cursor is a building with an owner whose kind is below 10, and no tooltip form is open."
+      "doc": "The marker under the cursor is a building whose owner word +0x27 is not 0xffff and whose owner's kind byte (+2) is below 10, no tooltip form is open, d2_HoverLatchedFlag is not -1 and the map has at least one marker."
     }
   ],
   "events": [

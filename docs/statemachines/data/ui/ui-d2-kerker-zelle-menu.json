@@ -150,9 +150,10 @@
       "calls": [
         "gm_LookupEntityRecordById",
         "ch_SpawnEntityCharacter",
+        "cm_RequestChrMoveToUniverse",
         "d2_ClearStatusTextSlots"
       ],
-      "doc": "The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning of these states unknown), so a figure is spawned at the cell entrance."
+      "doc": "The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning of these states unknown), so a figure is spawned at the cell entrance. The universe test that follows also runs for the new figure: when its universe (+0x30) differs from the cell's, a move into the cell is requested as well."
     },
     {
       "from": "setup",
@@ -162,7 +163,7 @@
         "cm_RequestChrMoveToUniverse",
         "d2_ClearStatusTextSlots"
       ],
-      "doc": "No figure has to be spawned. A prisoner figure standing elsewhere is asked to walk into this cell, then the menu starts. An existing character in another universe is asked to move into the cell."
+      "doc": "No figure has to be spawned (or there is no prisoner). An existing prisoner figure whose universe (+0x30) differs from the cell's is asked to move into the cell, then the menu starts."
     },
     {
       "from": "menu",

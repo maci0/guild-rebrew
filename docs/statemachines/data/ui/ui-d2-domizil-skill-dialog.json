@@ -53,7 +53,7 @@
     {
       "id": "click-cancel",
       "label": "Second item of text 0x403b",
-      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+      "doc": "The player presses the cancel entry; the code compares d2_CurrentElementId with the second list item, not the action code."
     },
     {
       "id": "right-click",

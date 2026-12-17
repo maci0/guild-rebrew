@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1128 462" width="1128" height="462" role="img" aria-labelledby="t d" data-machine="ui-d2-building-panel-work-icon" data-body="0 74 1128 388">
-<title id="t">Building panel work icon</title><desc id="d">The work marker (element 0x4ff) on the building info panel shows that the selected building is being renovated, built or upgraded, or that one of its rooms is. It is created when one of four work bits is set and a matching Handlung (action) record exists, and destroyed when no bit is set.</desc>
+<title id="t">Building panel work icon</title><desc id="d">The work marker (element 0x4ff) on the building info panel shows that the selected building is being renovated, built or upgraded, or that one of its rooms is. It is created when one of four work flags is set and a matching Handlung (action) record exists, and destroyed when no flag is set.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

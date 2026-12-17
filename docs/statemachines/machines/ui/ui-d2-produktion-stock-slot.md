@@ -10,9 +10,9 @@ Ownership of one of the 16 stock tiles of the Produktion (production) grids. A s
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 2 | 4 | `d2_StockUiSlots[i].x0` |
+| lifecycle | 4 (Micro) | 2 | 6 | `d2_StockUiSlots[i].x0` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion stock grid slot](../../svg/ui/ui-d2-produktion-stock-slot.svg)
 
@@ -23,7 +23,9 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: refresh [stored]
     s1 --> s1: refresh
+    s0 --> s1: sync [stored && ware_kind]
     s1 --> s0: sync [!stored]
+    s1 --> s1: sync [stored]
     s1 --> s0: reset
 ```
 
@@ -40,15 +42,17 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Free | refresh | `stored` | Item type id | x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid.c:54` |
 | 1 | Item type id | refresh |  | Item type id | Refresh the stored amount and the capacity of the claimed type. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid.c:70` |
-| 2 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid.c:119` |
-| 3 | Item type id | reset |  | 0 Free | Dialog setup clears all 16 slots and sets their element ids to -1. | `pending = 0` |  | `d2_ResetBuildingUiSlots.c:88` |
+| 2 | 0 Free | sync | `stored && ware_kind` | Item type id | The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid.c:73` |
+| 3 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid.c:119` |
+| 4 | Item type id | sync | `stored` | Item type id | The type is still stored: the sync refreshes x2c, x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid.c:81` |
+| 5 | Item type id | reset |  | 0 Free | Dialog setup clears all 16 slots and sets their element ids to -1. | `pending = 0` |  | `d2_ResetBuildingUiSlots.c:88` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `refresh` | d2_UpdateProduktionSlotGrid() | One grid refresh. |
-| `sync` | d2_SyncWareProduktionSlotGrid() | The ware grid sync, which also releases slots. |
+| `sync` | d2_SyncWareProduktionSlotGrid() | The ware grid sync, which claims and refreshes slots for ware types and releases slots whose type left the storage. |
 | `reset` | d2_ResetBuildingUiSlots() | Dialog setup. |
 
 ## Variables
@@ -56,6 +60,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `stored` | input | bool | 0 |  | The storage query (container ep+0x14, filter 5) returns an item of this slot's type, or for a free slot a type that has no slot yet. |
+| `ware_kind` | input | bool | 1 |  | Sync only: the stored type's Objekt prototype kind is 0x17, or 0x25 when gm_GetBuildingTypeCategory of the building is not 2. Other types go to the trade cart grid d2_TradeCartUiSlots instead. |
 | `slider` | input | int | 0 | 0..99 | Value of the slot's control (x10) when that control has kind 0x41. |
 | `pending` | output | bool | 0 |  | Return value of d2_UpdateProduktionSlotGrid: some slot has a kind 0x41 control with a nonzero value. |
 

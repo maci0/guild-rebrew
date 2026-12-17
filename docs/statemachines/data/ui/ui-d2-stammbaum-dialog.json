@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CurrentElementId is one of the eleven portrait frames and its entity record resolves."
+      "doc": "d2_CurrentElementId is one of the thirteen portrait frames (six middle, two top, five bottom) and its entity record resolves."
     },
     {
       "name": "hit_self",

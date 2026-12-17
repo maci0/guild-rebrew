@@ -12,7 +12,7 @@ Six step wizard for first name, family name, gender, faith and coat of arms. A l
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 10 | 17 | `local wizard_step` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New game: player data wizard](../../svg/ui/ui-d2-choose-player-dialog.svg)
 
@@ -121,3 +121,5 @@ stateDiagram-v2
 - On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).
 - A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.
 - Callers: d2_RunChooseHistoryDialog and d2_RunChooseHistoryMenu, both with a1 = 0.
+- In step 4, Enter sets the step to 5 and a coat of arms click then increments it (0x0053da26, 0x0053da92). Both in one frame give step 6, which has no handler and no redraw; only a back input (to step 5) leaves it. The machine does not model step 6.
+- Step 5 commits in the frame after step 4 was left, so a back input in that frame returns to step 4 first (0x0053d84d runs before the step handlers).

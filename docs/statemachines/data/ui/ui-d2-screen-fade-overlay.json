@@ -86,7 +86,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Flag bit 4. Screens wait for it before they swap the view behind the overlay."
+      "doc": "Flag mask 4. Screens wait for it before they swap the view behind the overlay."
     }
   ],
   "events": [
@@ -186,6 +186,7 @@
         "finished = 0"
       ],
       "calls": [
+        "d2_DrawTexturedQuad",
         "d2_ReleaseOverlaySprite"
       ],
       "doc": "A self removing fade is drawn once more and then freed.",

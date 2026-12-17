@@ -12,7 +12,7 @@ What one click in the trade panel does with the amounts the player has picked up
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 8 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade panel: moving goods by click](../../svg/ui/ui-d2-trade-inventory-transfer.svg)
 
@@ -71,14 +71,14 @@ stateDiagram-v2
 | 1 | Waiting for a click | click-cart | `storagePicked && !cartPicked && !deliver && !free` | Refused with a message | Banner 0xee with the building name: the player has no right to move goods of this building. |  | `io_FormatTextBuffer` `d2_ShowStatusBanner` | `0x005bc363` |
 | 2 | Waiting for a click | click-cart | `storagePicked && !cartPicked` | Storage to cart | The picked storage goods are loaded on the cart. One time in four the level bonus is passed as multiplier, otherwise 1.0. | `moved++` | `gm_QueryEntities` `d2_ClearSelectedControl` `gm_RandomFloat01` `ob_TransportFromLager` | `0x005bc370` |
 | 3 | Waiting for a click | click-cart | `!storagePicked && !invPicked && !cartPicked` | Waiting for a click | With nothing picked up, clicking a cart marks or unmarks it for the cart buttons. |  |  | `0x005bc3fa` |
-| 4 | Waiting for a click | click-cart | `invPicked` | Inventory to cart | The picked inventory goods are loaded on the cart. Native requires v3c != -1 and a held left button. | `moved++` | `gm_GetSeasonPrice` `gm_eval_SlotVoll` `cm_SendSellObjekt` | `0x005bc700` |
+| 4 | Waiting for a click | click-cart | `invPicked` | Inventory to cart | The picked inventory goods are loaded on the cart, which also becomes marked. Native requires d2_DialogButtonAction != -1 (esi, loaded at 0x005bc182) and a held left button; see findings. | `moved++` | `gm_GetSeasonPrice` `gm_eval_SlotVoll` `cm_SendSellObjekt` | `0x005bc700` |
 | 5 | Waiting for a click | click-storage | `invPicked && free` | Inventory to storage | In the own building the picked inventory goods are stored, if the storage accepts the good and has room. | `moved++` | `gm_GetSeasonPrice` `gm_eval_SlotVoll` `cm_SendSellObjekt` | `0x005bc494` |
 | 6 | Waiting for a click | click-storage | `invPicked` | Refused with a message | Message box 0xef: inventory goods cannot be put into a storage that is not the player's own. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005bc5c1` |
 | 7 | Waiting for a click | click-inventory | `storagePicked && !invPicked && !cartPicked && !deliver && !free` | Refused with a message | Banner 0xee: the player may not take goods out of this building. |  | `io_FormatTextBuffer` `d2_ShowStatusBanner` | `0x005bc625` |
 | 8 | Waiting for a click | click-inventory | `storagePicked && !invPicked && !cartPicked` | Storage to inventory | The picked storage goods go to the character, with the same one in four bonus rule as for carts. | `moved++` | `d2_ClearSelectedControl` `gm_RandomFloat01` `ob_TransportFromLager` `io_ClearInputState` | `0x005bc632` |
 | 9 | Waiting for a click | click-storage | `cartPicked && !priced && !free` | Waiting for a click | The storage neither buys nor belongs to the player, so the picked cart amounts are only reset. |  | `ResetDisplayCounters` `io_ClearInputState` | `0x005bcacf` |
 | 10 | Waiting for a click | click-storage | `cartPicked && !accepted` | Refused with a message | Message box 0xeb with the name of the good: this storage does not take that good. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005bca90` |
-| 11 | Waiting for a click | click-storage | `cartPicked` | Cart to storage | Every free cart unloads its picked cargo, as much as the storage holds. Price per unit: 0 in the own building, 0.9 times the season price at the market, season price times the building factor (float +0x49) elsewhere, and the season price of the counter town for import and export. If the lucky bonus would add at least one currency unit, the price is multiplied, banner 0xed shows the extra gain and a voice plays. The tutorial can veto each good (events 0x28 in stall mode, 0x26 in cart mode). | `moved++` | `gm_GetSeasonPrice` `gm_eval_SlotVoll` `gm_ConvertUnitsToAmount` `d2_DispatchTutorialEvent` `cm_SendSellObjekt` `d2_ShowStatusBanner` `sb_PlayVoice` | `0x005bc240` |
+| 11 | Waiting for a click | click-storage | `cartPicked` | Cart to storage | Every free cart unloads its picked cargo, as much as the storage holds. Price per unit: 0 in the own building, 0.9 times the season price at the market, season price times the building factor (float +0x49) elsewhere, and the season price of the counter town for import and export. If the lucky bonus would add at least one currency unit, the price is multiplied, banner 0xed shows the extra gain and a voice plays. The tutorial can veto each good (events 0x28 in stall mode, 0x26 in cart mode). | `moved++` | `gm_GetSeasonPrice` `gm_eval_SlotVoll` `gm_ConvertUnitsToAmount` `d2_DispatchTutorialEvent` `d2_DispatchTutorialInput` `cm_SendSellObjekt` `d2_ShowStatusBanner` `sb_PlayVoice` | `0x005bc240` |
 | 12 | Waiting for a click | click-inventory | `cartPicked && !invPicked && (priced \|\| free)` | Cart to inventory | Picked cargo of every free cart goes to the character, as much as the character can carry, at price 0. | `moved++` | `gm_CheckInventoryCapacity` `cm_SendSellObjekt` `ResetDisplayCounters` `io_ClearInputState` | `0x005bcb82` |
 | 13 | Storage to cart | done |  | Waiting for a click | The load order is sent; the grid is refreshed next frame. |  |  | `0x005bc1d7` |
 | 14 | Storage to inventory | done |  | Waiting for a click | The inventory counters are zeroed and the click is consumed. |  |  | `0x005bc1d7` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 | `free` | input | bool | 1 |  | The storage is the player's own (v4c). |
 | `deliver` | input | bool | 0 |  | The player may deliver to this storage (v3c). |
 | `priced` | input | bool | 0 |  | Transfers are sales at a price (v40). |
-| `cartBusy` | input | bool | 0 |  | The clicked cart is occupied (cart byte +0x20 bit 1). |
+| `cartBusy` | input | bool | 0 |  | The clicked cart is occupied (cart byte +0x20, mask 1). |
 | `accepted` | input | bool | 1 |  | The storage accepts this good: no filter object 0xff exists or it lists the good. |
 | `lucky` | input | bool | 0 |  | gm_RandomFloat01() < 0.25: this transfer gets the level bonus of the player as a price multiplier. |
 | `moved` | output | int | 0 |  | Transfers started in this visit. |
@@ -117,6 +117,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunTradeInventoryPanel` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005ba910` | [`d2_RunTradeInventoryPanel.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c) |
+
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_RunTradeInventoryPanel.c:1452 skips the inventory to cart transfer when f.v3c (the deliver flag, only ever 0 or 1) is -1; native GOLDTL 0x005bc700 compares esi, which holds d2_DialogButtonAction loaded at 0x005bc182, with -1, so the transfer needs a dialog button action on the cart. The function is SIZE_MISMATCH.
 
 ## Notes
 

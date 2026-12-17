@@ -231,7 +231,7 @@
       "calls": [
         "m_FreeTracked"
       ],
-      "doc": "Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here.",
+      "doc": "Form creation failed: free the record and return null. Forms created for earlier pages are not destroyed here, and with createInstance the original scene object stays hidden and the new model object stays in the scene.",
       "src": "d2_OpenJournalBook.c:69"
     },
     {

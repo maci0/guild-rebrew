@@ -12,7 +12,7 @@ Lets the player move around the city map by dragging, at the window edge or with
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![City map scrolling and person lookup](../../svg/ui/ui-d2-city-map-scroll-input.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `drag_enabled` | input | bool | 1 |  | The owning dialog allows dragging. The trade route editor turns it off while an input field is active. |
 | `rested` | input | bool | 1 |  | More than 0x4b game ticks passed since the last drag, so a hold is not the end of a drag. |
-| `owner_ok` | input | bool | 1 |  | The marker under the cursor is a building with an owner whose kind is below 10, and no tooltip form is open. |
+| `owner_ok` | input | bool | 1 |  | The marker under the cursor is a building whose owner word +0x27 is not 0xffff and whose owner's kind byte (+2) is below 10, no tooltip form is open, d2_HoverLatchedFlag is not -1 and the map has at least one marker. |
 
 ## Sources
 

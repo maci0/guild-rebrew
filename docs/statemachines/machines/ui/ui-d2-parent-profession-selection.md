@@ -10,9 +10,9 @@ Generated from [`data/ui/ui-d2-parent-profession-selection.json`](../../data/ui/
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 9 | 19 | `i (edi): first slot of 0x7e1fc0[4..5] that is -1, or 6` |
+| sequence | 3 (Component) | 9 | 20 | `i (edi): first slot of 0x7e1fc0[4..5] that is -1, or 6` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Parent profession selection scene](../../svg/ui/ui-d2-parent-profession-selection.svg)
 
@@ -35,6 +35,7 @@ stateDiagram-v2
     s2 --> s2: click-figure
     s3 --> s4: click-figure [(figure == 1 || figure == 3 || figure == 6 || f…]
     s3 --> s3: click-figure
+    s5 --> s5: click-figure [(figure == 0 || figure == 2 || figure == 4 || f…]
     s2 --> s6: right-click
     s3 --> s6: right-click
     s5 --> s6: right-click
@@ -75,18 +76,19 @@ stateDiagram-v2
 | 4 | 4 Pick father | click-figure |  | 4 Pick father | The player clicks a female figure while the father is being chosen; it is not accepted. A female figure only sets the redraw flag. |  |  | `0x0053c9d1` |
 | 5 | 5 Pick mother | click-figure | `(figure == 1 \|\| figure == 3 \|\| figure == 6 \|\| figure == 8)` | 6 Talent and profession dialogs | The player clicks a female figure; that profession becomes the mother's and the figure walks to the mother's place. Writes the mode into slot 5. The figure walks to dummy_MUTTER. The next frame finds no free slot, so i becomes 6. | `mother_mode = figure < 2 ? 2 : figure < 4 ? 1 : figure == 4 ? 3 : figure < 7 ? 0 : 4` | `d3_FindSceneObject` `ch_QueueWalkToDummyRotate` | `0x0053ca94` |
 | 6 | 5 Pick mother | click-figure |  | 5 Pick mother | The player clicks a figure that cannot be the mother; it is not accepted. A male figure, or the figure already used as father, only sets the redraw flag. |  |  | `0x0053c9d1` |
-| 7 | 4 Pick father | right-click |  | Close requested | The player cancels with the right mouse button while choosing the father. | `close_requested = 1` |  | `0x0053c9ac` |
-| 8 | 5 Pick mother | right-click |  | Close requested | The player cancels with the right mouse button while choosing the mother. | `close_requested = 1` |  | `0x0053c9ac` |
-| 9 | 6 Chain not finished | right-click |  | Close requested | The player cancels with the right mouse button after backing out of a later dialog. The chain still runs once more in the same frame. That run is not modeled. | `close_requested = 1` |  | `0x0053c9ac` |
-| 10 | 6 Talent and profession dialogs | automatic | `!talent_ok` | Close requested | The player cancelled the talent dialog, so the whole chooser ends without a character. | `close_requested = 1`<br>`ret = 0` | `d2_RunChooseTalentDialog` `d2_SetFormVisibility` | `0x0053cb5c` |
-| 11 | 6 Talent and profession dialogs | automatic | `profession_ok && model_ok` | Close requested | The player finished talents, profession and character model; the character is complete. | `close_requested = 1`<br>`ret = 1` | `d2_RunChooseTalentDialog` `d2_ShowChooseProfessionDialog` `d2_ChooseCharacterModel` | `0x0053cb51` |
-| 12 | 6 Talent and profession dialogs | automatic |  | 6 Chain not finished | The player backed out of the profession or model dialog; the scene is shown again and the talent dialog will reopen. |  | `d2_RunChooseTalentDialog` `d2_ShowChooseProfessionDialog` `d2_ChooseCharacterModel` `d2_SetFormVisibility` | `0x0053cb75` |
-| 13 | 6 Chain not finished | frame |  | 6 Talent and profession dialogs | With both parents chosen the dialog chain starts again. |  |  | `0x0053cac5` |
-| 14 | 4 Pick father | frame |  | 4 Pick father | The player has not chosen the father yet; the scene stays on screen. |  |  | `0x0053cb87` |
-| 15 | 5 Pick mother | frame |  | 5 Pick mother | The player has not chosen the mother yet; the scene stays on screen. |  |  | `0x0053cb87` |
-| 16 | Close requested | frame | `ret == 1` | Fade to black | The character is complete, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0053cbb7` |
-| 17 | Close requested | frame |  | Cleanup and return | The chooser was cancelled, so it is torn down without a fade. |  | `ch_DestroyCharacter` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` | `0x0053cb87` |
-| 18 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_DestroyCharacter` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_ReleaseOverlaySprite` | `0x0053cbc1` |
+| 7 | 6 Chain not finished | click-figure | `(figure == 0 \|\| figure == 2 \|\| figure == 4 \|\| figure == 5 \|\| figure == 7)` | 6 Chain not finished | After backing out of a later dialog the player clicks a male figure that is still free (+0x23c is -1). With i at 6 the parity test treats it as a father pick: slot 4 is overwritten with its profession and it walks to dummy_VATER, while the old father figure stays there. The chain is skipped for this frame and runs again on the next one. | `father_mode = figure < 2 ? 2 : figure < 4 ? 1 : figure == 4 ? 3 : figure < 7 ? 0 : 4` | `d3_FindSceneObject` `ch_QueueWalkToDummyRotate` | `0x0053ca82` |
+| 8 | 4 Pick father | right-click |  | Close requested | The player cancels with the right mouse button while choosing the father. | `close_requested = 1` |  | `0x0053c9ac` |
+| 9 | 5 Pick mother | right-click |  | Close requested | The player cancels with the right mouse button while choosing the mother. | `close_requested = 1` |  | `0x0053c9ac` |
+| 10 | 6 Chain not finished | right-click |  | Close requested | The player cancels with the right mouse button after backing out of a later dialog. The chain still runs once more in the same frame. That run is not modeled. | `close_requested = 1` |  | `0x0053c9ac` |
+| 11 | 6 Talent and profession dialogs | automatic | `!talent_ok` | Close requested | The player cancelled the talent dialog, so the whole chooser ends without a character. | `close_requested = 1`<br>`ret = 0` | `d2_RunChooseTalentDialog` `d2_SetFormVisibility` | `0x0053cb5c` |
+| 12 | 6 Talent and profession dialogs | automatic | `profession_ok && model_ok` | Close requested | The player finished talents, profession and character model; the character is complete. | `close_requested = 1`<br>`ret = 1` | `d2_RunChooseTalentDialog` `d2_ShowChooseProfessionDialog` `d2_ChooseCharacterModel` | `0x0053cb51` |
+| 13 | 6 Talent and profession dialogs | automatic |  | 6 Chain not finished | The player backed out of the profession or model dialog; the scene is shown again and the talent dialog will reopen. |  | `d2_RunChooseTalentDialog` `d2_ShowChooseProfessionDialog` `d2_ChooseCharacterModel` `d2_SetFormVisibility` | `0x0053cb75` |
+| 14 | 6 Chain not finished | frame |  | 6 Talent and profession dialogs | With both parents chosen the dialog chain starts again. |  |  | `0x0053cac5` |
+| 15 | 4 Pick father | frame |  | 4 Pick father | The player has not chosen the father yet; the scene stays on screen. |  |  | `0x0053cb87` |
+| 16 | 5 Pick mother | frame |  | 5 Pick mother | The player has not chosen the mother yet; the scene stays on screen. |  |  | `0x0053cb87` |
+| 17 | Close requested | frame | `ret == 1` | Fade to black | The character is complete, so the screen starts fading to black. |  | `d2_StartScreenFade` | `0x0053cbb7` |
+| 18 | Close requested | frame |  | Cleanup and return | The chooser was cancelled, so it is torn down without a fade. |  | `ch_DestroyCharacter` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` | `0x0053cb87` |
+| 19 | Fade to black | fade-done |  | Cleanup and return | The screen is black; the scene is torn down and success is reported. |  | `ch_DestroyCharacter` `d2_DestroyForm` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DestroySkyLayer` `d2_ReleaseOverlaySprite` | `0x0053cbc1` |
 
 ## Events
 
@@ -122,7 +124,7 @@ stateDiagram-v2
 
 - GOLDTL 0x0053c560 and GOLDDETL 0x00523d60 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing.
 - Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.
-- The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A pick cannot be undone inside this function.
+- The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.
 - In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.
 - Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop.c:255-286): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (line 240), which closes this dialog without a button.
 - The four grandparent dummy names in the local table (slots 0 to 3) are never used by this function.

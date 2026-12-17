@@ -12,7 +12,7 @@ One of 64 labels that show a spoken line above a character for 0x12c game ticks.
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 8 | `d2_HoverTooltipEntries[i].o` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Speech label above a person](../../svg/ui/ui-d2-person-speech-label.svg)
 

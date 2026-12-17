@@ -10,9 +10,9 @@ List dialog panel\geb_liste with eight tabs. Each tab has a function that builds
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 2 (Feature) | 6 | 12 | `state (local)` |
+| fsm | 2 (Feature) | 6 | 13 | `state (local)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tabbed building or person list dialog](../../svg/ui/ui-d2-tabbed-selection-dialog.svg)
 
@@ -35,6 +35,7 @@ stateDiagram-v2
     s2 --> s0: row-click [!has_callback]
     s2 --> s4: row-click [has_callback]
     s2 --> s5: right-hold-row [row_valid]
+    s2 --> s2: right-hold-row [!row_valid]
     s2 --> s5: right-release
     s2 --> s1: refresh-due
     any_state --> s0: right-click
@@ -64,9 +65,10 @@ stateDiagram-v2
 | 6 | 0 Idle | row-click | `!has_callback` | Dialog closed | No callback was given: the picked entity is the result and the dialog closes. | `result = 1` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:272` |
 | 7 | 0 Idle | row-click | `has_callback` | 2 Row picked | The dialog hides while the caller's callback handles the picked entity, then shows again and stays open. | `result = callback_ok` | `d2_SetFormVisibility` | `d2_ShowTabbedSelectionDialog.c:277` |
 | 8 | 0 Idle | right-hold-row | `row_valid` | 4 Update favour bars | The held row's person becomes the reference, so the bars show how everybody stands toward that person. |  |  | `d2_ShowTabbedSelectionDialog.c:238` |
-| 9 | 0 Idle | right-release |  | 4 Update favour bars | The reference returns to the local player and the bars are recomputed. |  |  | `d2_ShowTabbedSelectionDialog.c:251` |
-| 10 | 0 Idle | refresh-due |  | 3 Rebuild all tabs | Time for the periodic rebuild. The next one is due 0xd8 ticks later. |  |  | `d2_ShowTabbedSelectionDialog.c:289` |
-| 11 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:227` |
+| 9 | 0 Idle | right-hold-row | `!row_valid` | 0 Idle | No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference. |  |  | `d2_ShowTabbedSelectionDialog.c:233` |
+| 10 | 0 Idle | right-release |  | 4 Update favour bars | The reference returns to the local player and the bars are recomputed. |  |  | `d2_ShowTabbedSelectionDialog.c:251` |
+| 11 | 0 Idle | refresh-due |  | 3 Rebuild all tabs | Time for the periodic rebuild. The next one is due 0xd8 ticks later. |  |  | `d2_ShowTabbedSelectionDialog.c:289` |
+| 12 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:227` |
 
 ## Events
 

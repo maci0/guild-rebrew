@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The tutorial allows the room (event 0x19 returns 1), the player is not blocked and the room's UI flags have bit 0x4000."
+      "doc": "The room is not the selected room and the tutorial allows it (event 0x19 returns 1), the player is not blocked, and the room's UI flags have mask 0x4000. In an own interior with no selected room (sv_SelectedBuilding is 0) the room compare and the tutorial event are skipped (0x00527e6a)."
     }
   ],
   "events": [

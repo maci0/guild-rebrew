@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CheckPrivilege(0x1b, local slot) has bit 2. The price is halved."
+      "doc": "gm_CheckPrivilege(0x1b, local slot) has mask 2 set. The price is halved."
     },
     {
       "name": "already_ordered",
@@ -193,7 +193,7 @@
         "gm_CheckPrivilege",
         "gm_CheckEntityStock"
       ],
-      "doc": "The player cannot afford the price. The dialog does not open and no message is shown here."
+      "doc": "The player cannot afford the price. The dialog does not open. gm_CheckEntityStock itself shows the not enough money message (text 0x75)."
     },
     {
       "from": "precheck",

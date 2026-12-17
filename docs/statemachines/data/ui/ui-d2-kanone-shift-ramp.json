@@ -104,7 +104,7 @@
         "level = 100"
       ],
       "doc": "Clamp to the float 1.0 at 0x6628a0.",
-      "src": "0x00587640"
+      "src": "0x00587633"
     },
     {
       "from": "partial",
@@ -127,7 +127,7 @@
         "fire_allowed = 1"
       ],
       "doc": "Clamp to the float 0.0 at 0x6628a8.",
-      "src": "0x00587633"
+      "src": "0x00587640"
     },
     {
       "from": "partial",

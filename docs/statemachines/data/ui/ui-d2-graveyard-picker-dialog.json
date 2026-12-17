@@ -102,7 +102,7 @@
   {
    "id": "sub-closed",
    "label": "Callback returns",
-   "doc": "The dialog opened from the menu has returned."
+   "doc": "The caller's callback has returned."
   },
   {
    "id": "right-click",
@@ -146,6 +146,11 @@
    ],
    "calls": [
     "d2_LoadForm",
+    "d2_SetOverlayAnimation",
+    "d2_CenterDialogWindows",
+    "d2_SetForm",
+    "d2_InitWindowBounds",
+    "io_AppendText",
     "d2_InitGraveyardSelectionList",
     "d2_PopulateBuildingSlotList",
     "d2_PopulateHireCandidateRows"
@@ -207,7 +212,7 @@
     "gm_GetEntitySlotIndex",
     "d2_SetFormVisibility"
    ],
-   "doc": "Entry and row are final; the pick goes to the callback.",
+   "doc": "Entry and row are final; the pick goes to the callback, and also into the result record when one was passed.",
    "src": "0x0058be10"
   },
   {
@@ -236,7 +241,7 @@
     "gm_GetEntitySlotIndex",
     "d2_SetFormVisibility"
    ],
-   "doc": "The entry alone is final (row pointer 0, row value -1); the pick goes to the callback.",
+   "doc": "The entry alone is final (row pointer 0, row value -1); the pick goes to the callback, and also into the result record when one was passed.",
    "src": "0x0058bf08"
   },
   {

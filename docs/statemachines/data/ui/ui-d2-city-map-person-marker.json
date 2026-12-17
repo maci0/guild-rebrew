@@ -73,14 +73,26 @@
       "from": "none",
       "to": "shown",
       "event": "frame",
-      "guard": "in_town && (!hidden || in_vehicle) && house_kind >= 5 && house_kind <= 7",
+      "guard": "in_town && !hidden && !in_vehicle && house_kind >= 5 && house_kind <= 7",
+      "calls": [
+        "d3_TransformPoint",
+        "d2_CreateElement"
+      ],
+      "doc": "A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map.",
+      "src": "d2_UpdateCityScrollMap.c:212"
+    },
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "frame",
+      "guard": "in_town && in_vehicle && house_kind >= 5 && house_kind <= 7",
       "calls": [
         "d3_TransformPoint",
         "gm_ResolveParentEntity",
         "d2_CreateElement"
       ],
-      "doc": "A visible character of a relevant house is in town, so its emblem appears on the map.",
-      "src": "d2_UpdateCityScrollMap.c:212"
+      "doc": "A figure that stands for something else (field +0x124 set) is shown, hidden or not, when gm_ResolveParentEntity finds an owner of kind 5, 6 or 7; that owner's emblem is used.",
+      "src": "d2_UpdateCityScrollMap.c:230"
     },
     {
       "from": "shown",
@@ -124,6 +136,7 @@
     "There is one marker slot for each of 0x300 character slots. A slot whose character vanished is skipped, so its marker element is left as it is until the dialog ends.",
     "World coordinates are stretched outward by up to 51 pixels toward the map edge before they are used.",
     "The emblem picture is the owner's field +0x54 minus 0x53.",
-    "GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyGuiElement and other field offsets; the logic is the same."
+    "GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyGuiElement and other field offsets; the logic is the same.",
+    "No marker is created when the character has no related object (+0x204 is 0), when the employer slot is 0xffff, or when d2_CreateElement returns -1; the slot then stays free and is tried again next frame."
   ]
 }

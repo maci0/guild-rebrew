@@ -12,7 +12,7 @@ Dialog locations\wohnsitz\weinkeller (wine cellar of the Wohnsitz, the player's 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wine cellar dialog in the residence](../../svg/ui/ui-d2-wohnsitz-weinkeller-dialog.svg)
 

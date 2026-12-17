@@ -12,7 +12,7 @@ Lifetime of one of the 32 unit rows in the equipment and training dialogs. A row
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 5 | `d2_TrainingRows[i].entity` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Training dialog unit row](../../svg/ui/ui-d2-training-row.svg)
 
@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` | `d2_UpdateTrainingRows.c:148` |
+| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows.c:148` |
 | 1 | Row shown | refresh | `!listed` | 0 Free | Portrait, row element and window are destroyed. The row was already counted for this call. | `rows = 1` | `d2_DestroyElement` | `d2_UpdateTrainingRows.c:63` |
-| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_AppendText` `d2_DrawSegmentedBar` `gm_QueryEntities` | `d2_UpdateTrainingRows.c:92` |
+| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_AppendText` `d2_DrawSegmentedBar` `gm_QueryEntities` `gm_GetEntityHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_NextEntityQueryMatch` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:92` |
 | 3 | Row shown | reset |  | 0 Free | All rows are cleared without destroying elements. | `rows = 0` |  | `d2_ResetTrainingRows.c:17` |
 | 4 | 0 Free | refresh |  | 0 Free | A free row is skipped by the refresh. | `rows = 0` |  | `d2_UpdateTrainingRows.c:52` |
 
@@ -75,4 +75,4 @@ stateDiagram-v2
 - The removal path at lines 63 to 76 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.
 - A listed entity gets no row when all 32 rows are taken (line 145).
 - The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).
-- GOLDTL and GOLDDETL are RELOC. GOLD has no row in functions.tsv. The C names only the GOLDDETL address of d2_ResetTrainingRows; functions.tsv lists it as RELOC on GOLDTL at 0x005c69d0.
+- GOLDTL and GOLDDETL are RELOC. The C names only the GOLDDETL address of d2_ResetTrainingRows; functions.tsv lists it as RELOC on GOLDTL at 0x005c69d0 and on GOLD at 0x005baf60. d2_UpdateTrainingRows has no GOLD row in functions.tsv; GOLD.d2_UpdateTrainingRows.c (GOLD 0x005bafa0) has the same control flow with the entity list at 0x7603a0, the health format at 0x62d034 and a window element stride of 0x3c4.

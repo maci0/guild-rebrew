@@ -13,7 +13,7 @@
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
-      "basis": "source"
+      "basis": "native"
     }
   ],
   "variables": [
@@ -80,10 +80,13 @@
       ],
       "calls": [
         "d2_SetForm",
-        "d2_PositionControl"
+        "d2_PositionControl",
+        "d2_SetClipRect",
+        "d2_GetResourceData",
+        "d2_DrawSpriteFromSet"
       ],
       "doc": "A click on the toggle flips the flag and relays the bar out to the left.",
-      "src": "d2_RefreshTownView.c:515"
+      "src": "0x00528e38"
     },
     {
       "from": "expanded",
@@ -98,7 +101,7 @@
         "d2_PositionControl"
       ],
       "doc": "A second click collapses the bar back to its default position.",
-      "src": "d2_RefreshTownView.c:516"
+      "src": "0x00528e38"
     },
     {
       "from": "expanded",
@@ -112,7 +115,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "With three icons or fewer the toggle button is hidden and the flag is cleared.",
-      "src": "d2_RefreshTownView.c:511"
+      "src": "0x00528e07"
     },
     {
       "from": "expanded",
@@ -123,7 +126,12 @@
         "last_count = count"
       ],
       "doc": "The flag is cleared for the small bar and then flipped back to 1 because the toggle click test runs afterwards, so a click in the same frame leaves the bar expanded.",
-      "src": "d2_RefreshTownView.c:513"
+      "src": "0x00528e38",
+      "calls": [
+        "d2_SetClipRect",
+        "d2_GetResourceData",
+        "d2_DrawSpriteFromSet"
+      ]
     },
     {
       "from": "expanded",
@@ -135,10 +143,13 @@
       ],
       "calls": [
         "d2_SetForm",
-        "d2_PositionControl"
+        "d2_PositionControl",
+        "d2_SetClipRect",
+        "d2_GetResourceData",
+        "d2_DrawSpriteFromSet"
       ],
       "doc": "The bar stays expanded; the expanded layout is recomputed only when the icon count differs from last_count.",
-      "src": "d2_RefreshTownView.c:523"
+      "src": "0x00528e46"
     },
     {
       "from": "collapsed",
@@ -149,12 +160,12 @@
         "last_count = count"
       ],
       "doc": "Without a click the bar stays collapsed; the toggle button is shown or hidden by count > 3 and the collapsed layout is reapplied only when the count changed.",
-      "src": "d2_RefreshTownView.c:506"
+      "src": "0x00528de8"
     }
   ],
   "notes": [
-    "When selected < 0 the function returns before the event bar block, so neither the flag nor last_count changes (d2_RefreshTownView.c:503).",
+    "When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView.c:503), so neither the flag nor last_count changes.",
     "No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.",
-    "Native GOLDTL 0x00528ddb-0x00528fb8 matches this logic (d2_RefreshTownView is a size mismatch overall)."
+    "d2_RefreshTownView is SIZE_MISMATCH, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView.c:503-552 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count."
   ]
 }

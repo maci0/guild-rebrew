@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The building id is no longer found or the owner record has bit 4 at +0x5b set."
+      "doc": "gm_SearchTable67 no longer finds the building id, or mask 4 of byte +0x5b of the second argument (the owner record) is set."
     }
   ],
   "events": [
@@ -76,8 +76,15 @@
       "event": "open",
       "calls": [
         "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "d2_GetWindowListItem",
         "gm_SumBuildingComponentValues",
-        "d2_AddWindowValueGauge"
+        "d2_AddElementToWindow",
+        "io_FormatTextBuffer",
+        "d2_SetControlText",
+        "d2_AddWindowValueGauge",
+        "d2_SetElementValue"
       ],
       "doc": "The form is loaded, the rows are spread evenly over the window height and the button action is reset.",
       "src": "0x005c3903"
@@ -88,6 +95,7 @@
       "event": "frame",
       "guard": "building_gone",
       "calls": [
+        "gm_SearchTable67",
         "d2_DestroyForm"
       ],
       "doc": "The building was removed or its owner record is flagged, so the dialog closes by itself.",
@@ -98,6 +106,8 @@
       "to": "open",
       "event": "frame",
       "calls": [
+        "gm_SearchTable67",
+        "gm_SumBuildingComponentValues",
         "gm_GetBuildingTechEffect",
         "d2_SetElementValue"
       ],
@@ -109,6 +119,7 @@
       "to": "explain",
       "event": "label-click",
       "calls": [
+        "io_FormatTextBuffer",
         "d2_SetGroupVisibility",
         "d2_ShowModalMessageBox"
       ],

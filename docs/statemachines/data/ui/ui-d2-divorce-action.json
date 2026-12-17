@@ -5,7 +5,7 @@
   "parent": "map-ui-intrigue",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.",
+  "summary": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog and pays a settlement of 8 percent of the wealth to the spouse.",
   "sources": [
     {
       "function": "d2_RunDivorceAction",
@@ -96,7 +96,7 @@
     {
       "id": "ask",
       "label": "Confirmation shown",
-      "doc": "The player sees text 0x1d8f with the spouse's name, the cost of 8 action points and the settlement."
+      "doc": "The player sees text 0x1d8f with a title of the character, the cost of 8 action points, the figure s.n - (int)(wealth * -0.04), which is about 12 percent of the wealth (not the 8 percent that is paid), and the spouse's name twice."
     },
     {
       "id": "ai-refused",
@@ -186,10 +186,14 @@
         "d2_CheckActionBlocker",
         "gm_CheckEntityStock",
         "cm_RequestModifyHealth",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
         "cm_SendSetAttribute",
-        "cm_RequestMoveCredits"
+        "cm_RequestMoveCredits",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
       ],
-      "doc": "The player confirms. Each of the three requests is awaited before the next one is sent.",
+      "doc": "The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; these three requests are each awaited before the next one is sent.",
       "src": "d2_RunDivorceAction.c:111"
     },
     {

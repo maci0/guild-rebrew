@@ -12,7 +12,7 @@ Shows the money in the treasury of a Zunfthaus (guild house). The guild master o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gildenkasse (guild treasury) dialog](../../svg/ui/ui-d2-gildenkasse-dialog.svg)
 
@@ -43,20 +43,20 @@ stateDiagram-v2
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Guild master? |  | choice | Only the master of this guild may move money. |  |
 | Balance only |  | normal | Text 0x1a1a shows the treasury balance. |  |
-| Balance and slider |  | normal | Text 0x1a1b adds a slider starting at 0x640, limited by d2_ClampAmountToRange, and two buttons. |  |
+| Balance and slider |  | normal | Text 0x1a1b adds a slider from 0x640 to the player's money (gm_AccumulateTyped2), clamped by d2_ClampAmountToRange to 0x640 .. 0x640 + 320000, starting at 0x640, and two buttons. |  |
 | Closed |  | final | Camera mode ended and form destroyed. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `d2_LoadForm` | `d2_RunGildenkasseDialog.c:57` |
-| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `d2_ClampAmountToRange` `d2_SetElementValue` | `d2_RunGildenkasseDialog.c:91` |
+| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog.c:57` |
+| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_AppendText` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog.c:91` |
 | 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog.c:108` |
 | 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
 | 4 | Balance and slider | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
-| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:122` |
-| 6 | Balance and slider | click-pay |  | Balance and slider | The stock check failed; nothing happens. |  |  | `d2_RunGildenkasseDialog.c:117` |
+| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:122` |
+| 6 | Balance and slider | click-pay |  | Balance and slider | The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` | `d2_RunGildenkasseDialog.c:117` |
 | 7 | Balance and slider | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunGildenkasseDialog.c:132` |
 
 ## Events
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunGildenkasseDialog(building) | The game calls this function. |
 | `click-pay` | First button below the slider | The player clicks this control of the dialog. |
-| `click-cancel` | Second button below the slider | The player presses the cancel button. d2_DialogButtonAction is 1. |
+| `click-cancel` | Second button below the slider | The player presses the cancel button (d2_DialogButtonAction is not -1 and the clicked element is the second button). |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
 ## Variables

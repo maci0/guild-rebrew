@@ -12,7 +12,7 @@ Training rows of the Diebesgilde. A right click first clears pending row selecti
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 6 | 9 | `CountDisplayCounters() != 0` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Diebesgilde training dialog](../../svg/ui/ui-d2-diebesgilde-training-dialog.svg)
 
@@ -44,9 +44,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Owner allowed? |  | choice | The owner check decides whether the dialog opens at all. |  |
-| Not opened |  | final | The owner may not act right now, so no dialog appears. |  |
+| Not opened |  | final | The building's master runs the business, so the training form does not open; d2_CheckOwnerBlocked shows message 0x78 with the master's name instead. |  |
 | No row selected |  | normal | The rows are shown and no selection is pending. A right click now closes the dialog. |  |
-| Rows selected |  | normal | At least one row is ticked. A right click or the reset button only clears the ticks. |  |
+| Rows selected |  | normal | At least one display counter is in use. A right click or the reset button only clears the row element values and the counters. |  |
 | Closed |  | final | The form is destroyed and the camera mode ends. |  |
 
 ## Transitions
@@ -54,7 +54,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Owner allowed? | The player opens the training in the guild. |  | `d2_CheckOwnerBlocked` | `d2_RunDiebesgildeTraining.c:32` |
-| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner is blocked, for example by a running action. |  |  | `d2_RunDiebesgildeTraining.c:32` |
+| 1 | Owner allowed? | automatic | `owner_blocked` | Not opened | The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it. |  | `gm_FindBuildingOwner` `d2_ShowModalMessageBox` | `d2_RunDiebesgildeTraining.c:32` |
 | 2 | Owner allowed? | automatic |  | No row selected | The form locations\diebesgilde\diebesgilde_trainieren appears with fresh rows. |  | `d2_LoadForm` `d2_ResetTrainingRows` `d2_SetOverlayAnimation` | `d2_RunDiebesgildeTraining.c:33` |
 | 3 | No row selected | select-row |  | Rows selected | The player ticks a training row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining.c:37` |
 | 4 | Rows selected | select-row |  | Rows selected | The player ticks another row. |  | `d2_UpdateTrainingRows` | `d2_RunDiebesgildeTraining.c:37` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `open` | d2_RunDiebesgildeTraining(e) | The game calls this function. |
-| `select-row` | A training row is ticked | The player ticks a row; d2_UpdateTrainingRows raises a display counter, so CountDisplayCounters is above 0. |
+| `select-row` | A training row is ticked | An item field of a row (one object the person carries) holds a nonzero value; d2_UpdateTrainingRows then adds that value to the display counter keyed by object type + 0xdf, so CountDisplayCounters is above 0. |
 | `click-reset` | Button action 0x113 | The player presses the reset button of the form. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
@@ -90,3 +90,4 @@ stateDiagram-v2
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog.c:32 to 61).
 - The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7.
+- The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows.c:165 to 176), so the machine's return to clean lasts only while no item field is set.

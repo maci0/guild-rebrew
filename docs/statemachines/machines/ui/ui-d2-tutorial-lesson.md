@@ -10,9 +10,9 @@ Walks the linked list of tutorial lessons. Each lesson shows a page with a voice
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 2 (Feature) | 15 | 51 | `d2_TutorialState[0]` |
+| fsm | 2 (Feature) | 15 | 52 | `d2_TutorialState[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial lesson sequencer](../../svg/ui/ui-d2-tutorial-lesson.svg)
 
@@ -81,6 +81,7 @@ stateDiagram-v2
     s11 --> s11: step [can_run && !popup_focused && !banner_shown && h…]
     s11 --> s11: step [can_run && !popup_focused]
     s11 --> s12: input-release [node_kind == 2 && mode == 3]
+    s11 --> s12: input-release [node_kind != 2]
     s11 --> s5: input-press [node_kind != 2]
     s12 --> s13: step [can_run && !popup_focused && timer_elapsed]
     s12 --> s12: step [can_run && !popup_focused && !banner_shown && h…]
@@ -136,7 +137,7 @@ stateDiagram-v2
 | 20 | Lesson defined next state | automatic |  | 11 Linger | The lesson names 11 (or a value not modelled) as its follow up: linger, then advance. | `resume = 11` |  | `d2_DispatchTutorialInput.c:83` |
 | 21 | any state | step | `popup_focused && can_run` | 3 Page reopened | The tutorial page popup has focus again outside state 2 and no camera flight is running: the mouse overlay is cleared and the lesson pauses in state 3. |  | `d2_SetOverlayAnimation` | `0x0057e119` |
 | 22 | 1 Show lesson page | step | `can_run && !popup_focused` | 2 Page open, wait for confirm | The lesson page is shown. Interactive lessons (kind 1 or 2) will wait for the player in state 4, others go to the linger state 11 with the banner marked as shown. The lesson's enter callback runs with 0. | `resume = (node_kind == 1 \|\| node_kind == 2) ? 4 : 11`<br>`banner_shown = (node_kind == 1 \|\| node_kind == 2) ? 0 : 1`<br>`mode = node_kind == 2 ? 1 : 0`<br>`ret = 0` | `d2_ShowTutorialPage` `d2_DispatchTutorialInput` `d2_HighlightSelectedControl` `d2_SetOverlayAnimation` | `0x0057e19a` |
-| 23 | 4 Wait for the player's action | step | `can_run && !popup_focused && node_kind != 2 && input_is_timer && timer_elapsed` | Lesson defined next state | A lesson whose input type is 3 completes by time alone: after lesson +0x44 ticks it moves to the state named by the lesson. |  | `d2_DispatchTutorialInput` | `d2_DispatchTutorialInput.c:72` |
+| 23 | 4 Wait for the player's action | step | `can_run && !popup_focused && node_kind != 2 && input_is_timer && timer_elapsed` | Lesson defined next state | A lesson whose input type is 3 completes by time alone: after lesson +0x44 ticks it moves to the state named by the lesson. The completion flag state[0xb] is set at the same time, so no completion banner or voice line follows. | `banner_shown = 1` | `d2_DispatchTutorialInput` | `d2_DispatchTutorialInput.c:72` |
 | 24 | 4 Wait for the player's action | step | `can_run && !popup_focused && input_is_timer` | 4 Wait for the player's action | Timer type lesson whose wait has not run out: nothing is shown, the step only polls the timer. |  | `d2_DispatchTutorialInput` | `0x0057e31c` |
 | 25 | 4 Wait for the player's action | step | `can_run && !popup_focused` | 4 Wait for the player's action | Still waiting for the player. The hint box is shown or hidden on its timers and kept in front. |  | `d2_ShowTutorialInlineForm` `d2_HideTutorialHint` `d2_BringFormToFront` | `0x0057e31c` |
 | 26 | 4 Wait for the player's action | input-press | `node_kind == 2 && mode == 1` | 5 Start cue boxes | Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step. | `resume = 5` |  | `d2_DispatchTutorialInput.c:102` |
@@ -148,7 +149,7 @@ stateDiagram-v2
 | 32 | 5 Start cue boxes | step | `can_run && !popup_focused` | 7 Cue boxes finished | The lesson has no cue boxes, so the chain is skipped. | `mode = 2`<br>`resume = 7` | `d2_HideTutorialHint` | `0x0057e3c2` |
 | 33 | 6 Cue boxes | step | `can_run && !popup_focused && cue_clicked && cue_index + 1 < cue_count` | 6 Cue boxes | The player clicked the cue's button and more cues remain: the next cue box is shown and its timer restarts. | `cue_index++` | `d2_CheckTutorialCueClicked` `d2_ShowTutorialStep` | `0x0057e41c` |
 | 34 | 6 Cue boxes | step | `can_run && !popup_focused && cue_clicked` | 7 Cue boxes finished | The player clicked the button of the last cue box. | `cue_index++`<br>`resume = 7` | `d2_CheckTutorialCueClicked` | `0x0057e41c` |
-| 35 | 6 Cue boxes | step | `can_run && !popup_focused` | 6 Cue boxes | The cue waits. Its button is enabled and the game clock paused once the cue's own delay has passed. |  | `d2_SetElementEnabled` | `0x0057e41c` |
+| 35 | 6 Cue boxes | step | `can_run && !popup_focused` | 6 Cue boxes | The cue waits. Its button is enabled and the game clock paused once the cue's own delay has passed. |  | `d2_SetElementEnabled` `d2_CheckTutorialCueClicked` | `0x0057e41c` |
 | 36 | 7 Cue boxes finished | step | `can_run && !popup_focused && has_alt_input` | 9 Action in progress | The cue form is closed and the clock resumes. The lesson has a second input, so the player now performs the action with prompt and arrow. | `mode = 3`<br>`resume = 9`<br>`ret = 0` | `d2_ShowTutorialStep` | `0x0057e4b4` |
 | 37 | 7 Cue boxes finished | step | `can_run && !popup_focused` | 10 Completion countdown | The cue form is closed and the clock resumes. With no second input the lesson counts as done and the countdown starts. | `mode = 3`<br>`resume = 10`<br>`banner_shown = !has_banner`<br>`ret = 0` | `d2_ShowTutorialStep` | `0x0057e4b4` |
 | 38 | 9 Action in progress | step | `can_run && !popup_focused` | 9 Action in progress | The step message is shown once, kept in front, and the arrow animation advances. |  | `d2_ShowTutorialStepMessage` `d2_UpdateTutorialArrow` `d2_BringFormToFront` | `0x0057e52c` |
@@ -158,12 +159,13 @@ stateDiagram-v2
 | 42 | 10 Completion countdown | step | `can_run && !popup_focused && !banner_shown && has_banner` | 10 Completion countdown | First pass with a banner text: the status banner shows the completion text, its voice line plays and the page is rebuilt. | `banner_shown = 1`<br>`ret = 0` | `d2_ShowStatusBanner` `d3snd_PlaySoundEffect` `d2_ShowTutorialPage` | `0x0057e597` |
 | 43 | 10 Completion countdown | step | `can_run && !popup_focused` | 10 Completion countdown | The countdown keeps running. |  |  | `0x0057e597` |
 | 44 | 10 Completion countdown | input-release | `node_kind == 2 && mode == 3` | 11 Linger | The player closed the taught action during the countdown, which ends it early. | `resume = 11` |  | `d2_DispatchTutorialInput.c:147` |
-| 45 | 10 Completion countdown | input-press | `node_kind != 2` | Lesson defined next state | Simple lesson in its countdown: the expected input arrives again and the lesson moves to the state it names. |  |  | `d2_DispatchTutorialInput.c:83` |
-| 46 | 11 Linger | step | `can_run && !popup_focused && timer_elapsed` | 12 Advance to next lesson | The linger time ran out. Camera and UI modes end and open dialogs are asked to close. | `resume = 12` | `d3_EndCameraAndUiMode` | `0x0057e6a8` |
-| 47 | 11 Linger | step | `can_run && !popup_focused && !banner_shown && has_banner` | 11 Linger | First pass with a banner text that was not shown yet: banner, voice line and page are shown. | `banner_shown = 1`<br>`ret = 0` | `d2_ShowStatusBanner` `d3snd_PlaySoundEffect` `d2_ShowTutorialPage` | `0x0057e6a8` |
-| 48 | 11 Linger | step | `can_run && !popup_focused` | 11 Linger | The lesson lingers on screen. |  |  | `0x0057e6a8` |
-| 49 | 12 Advance to next lesson | step | `can_run && !popup_focused && has_next` | 1 Show lesson page | The lesson's leave callback runs with 1, the next lesson becomes current and the status banner is cleared. | `resume = 1`<br>`ret = 0` | `d2_ShowStatusBanner` | `0x0057e7c0` |
-| 50 | 12 Advance to next lesson | step | `can_run && !popup_focused` | 1 with no lesson | The last lesson is left. The lesson pointer becomes 0 and the banner is cleared. | `resume = 1`<br>`ret = 0` | `d2_ShowStatusBanner` | `0x0057e7c0` |
+| 45 | 10 Completion countdown | input-release | `node_kind != 2` | 11 Linger | Simple lesson in its countdown: the expected input arrives with the release flag, which sends the lesson straight to linger. | `resume = 11` |  | `d2_DispatchTutorialInput.c:86` |
+| 46 | 10 Completion countdown | input-press | `node_kind != 2` | Lesson defined next state | Simple lesson in its countdown: the expected input arrives again and the lesson moves to the state it names. |  |  | `d2_DispatchTutorialInput.c:83` |
+| 47 | 11 Linger | step | `can_run && !popup_focused && timer_elapsed` | 12 Advance to next lesson | The linger time ran out. Camera and UI modes end and open dialogs are asked to close. | `resume = 12` | `d3_EndCameraAndUiMode` | `0x0057e6a8` |
+| 48 | 11 Linger | step | `can_run && !popup_focused && !banner_shown && has_banner` | 11 Linger | First pass with a banner text that was not shown yet: banner, voice line and page are shown. | `banner_shown = 1`<br>`ret = 0` | `d2_ShowStatusBanner` `d3snd_PlaySoundEffect` `d2_ShowTutorialPage` | `0x0057e6a8` |
+| 49 | 11 Linger | step | `can_run && !popup_focused` | 11 Linger | The lesson lingers on screen. |  |  | `0x0057e6a8` |
+| 50 | 12 Advance to next lesson | step | `can_run && !popup_focused && has_next` | 1 Show lesson page | The lesson's leave callback runs with 1, the next lesson becomes current and the status banner is cleared. | `resume = 1`<br>`ret = 0` | `d2_ShowStatusBanner` | `0x0057e7c0` |
+| 51 | 12 Advance to next lesson | step | `can_run && !popup_focused` | 1 with no lesson | The last lesson is left. The lesson pointer becomes 0 and the banner is cleared. | `resume = 1`<br>`ret = 0` | `d2_ShowStatusBanner` | `0x0057e7c0` |
 
 ## Events
 
@@ -215,7 +217,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Tutorial chapter 1 focus lesson filter](ui-d2-tutorial-ch1-focus-filter.md): Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.
+- [Tutorial chapter 1 focus lesson filter](ui-d2-tutorial-ch1-focus-filter.md): Event filter of one chapter 1 lesson. It follows the player opening the player ranking dialog (event 10 with flag 0), showing the tooltip of a person whose entity state byte is 5 (event 7) and closing the ranking dialog again (event 10 with flag 1), and writes the lesson state for each.
 - [Tutorial chapter 2 visit lesson filter](ui-d2-tutorial-ch2-visit-filter.md): Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.
 - [Tutorial chapter 4 building action lesson filter](ui-d2-tutorial-ch4-action-filter.md): Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers that the upgrade was bought.
 - [Tutorial completion countdown gauge](ui-d2-tutorial-progress-gauge.md): Shows a shrinking gauge while a finished lesson counts down before the next one starts. It exists only in lesson state 10.
@@ -235,3 +237,6 @@ stateDiagram-v2
 - d2_ShutdownTutorial (GOLDTL 0x00580c20) has two callers: d2_StartTutorial when building the records fails (0x00580ac6), and main_RunGameLoop at 0x00544738 when the game loop ends and gm_ClientModeFlags bit 0x80 is set. Nothing calls it after the last lesson, so the tutorial data stays allocated until the game session ends.
 - State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.
 - No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv.
+- The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.
+- A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput.c:65, 95); the input transitions here model lessons without it.
+- The refocus test at 0x0057e0dd runs before the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; can_run in the guard of that transition is stricter than the code.

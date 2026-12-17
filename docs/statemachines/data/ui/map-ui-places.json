@@ -289,7 +289,7 @@
     {
       "id": "ui-d2-contact-menu",
       "label": "Zigeuner contact menu",
-      "doc": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.",
+      "doc": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.",
       "machine": "ui-d2-contact-menu"
     },
     {

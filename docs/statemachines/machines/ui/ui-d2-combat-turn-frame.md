@@ -12,7 +12,7 @@ Runs once per frame while the player controls a combat turn. It shows the turn t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat turn frame update](../../svg/ui/ui-d2-combat-turn-frame.svg)
 
@@ -31,16 +31,16 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Turn running |  | initial | The timer gauge shows cut_ClockDeadline minus cut_CurrentTick out of cut_TurnDurationTicks. The player can select and order units. |  |
+| Turn running |  | initial | The timer gauge shows cut_ClockDeadline minus cut_CurrentTick plus 1 out of cut_TurnDurationTicks. The player can select and order units. |  |
 | Turn screen closing |  | final | d2_DialogCloseRequested is 1; the combat frame loop ends. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Turn running | frame | `clock_expired \|\| cancelled` | Turn screen closing | Time is up or a side gave up, so the turn screen is closed. |  |  | `d2_UpdateCombatFrame.c:51` |
+| 0 | Turn running | frame | `clock_expired \|\| cancelled` | Turn screen closing | Time is up or a side gave up, so the turn screen is closed. The overlays of this frame are still drawn first. |  | `d2_SetElementValue` `d3_UpdateCameraAtScreenEdges` `d2_UpdateCombatUnitHud` `cut_UpdateCombatHoverTarget` `d2_SelectClickedCombatWorker` `cut_UpdateCombatSelectionBox` `cut_UpdateCombatEffects` `d2_UpdateEntityOverlays` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` | `d2_UpdateCombatFrame.c:51` |
 | 1 | Turn running | frame |  | Turn running | All combat overlays are refreshed for this frame. |  | `d2_SetElementValue` `d3_UpdateCameraAtScreenEdges` `d2_UpdateCombatUnitHud` `cut_UpdateCombatHoverTarget` `d2_SelectClickedCombatWorker` `cut_UpdateCombatSelectionBox` `cut_UpdateCombatEffects` `d2_UpdateEntityOverlays` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` | `d2_UpdateCombatFrame.c:41` |
-| 2 | Turn running | special-click |  | Turn running | The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. |  | `gm_FindOrCreateEntitySlot` `cm_SendUpdateCutsceneEntitySlot` | `d2_UpdateCombatFrame.c:58` |
+| 2 | Turn running | special-click |  | Turn running | The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. The overlays of this frame are drawn first; a frame that ends the turn sends nothing. |  | `d2_SetElementValue` `d3_UpdateCameraAtScreenEdges` `d2_UpdateCombatUnitHud` `cut_UpdateCombatHoverTarget` `d2_SelectClickedCombatWorker` `cut_UpdateCombatSelectionBox` `cut_UpdateCombatEffects` `d2_UpdateEntityOverlays` `cut_UpdateActiveBombs` `d3_UpdateMineExplosions` `gm_FindOrCreateEntitySlot` `cm_SendUpdateCutsceneEntitySlot` | `d2_UpdateCombatFrame.c:58` |
 
 ## Events
 

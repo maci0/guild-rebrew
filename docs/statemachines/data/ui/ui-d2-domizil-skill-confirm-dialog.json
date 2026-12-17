@@ -110,7 +110,7 @@
         "gm_RandomMod",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player starts the action. The work takes 1000 to 2439 minutes: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start.",
+      "doc": "The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first.",
       "src": "d2_RunDomizilSkillConfirmDialog.c:91"
     },
     {

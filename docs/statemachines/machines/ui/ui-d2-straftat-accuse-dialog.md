@@ -12,7 +12,7 @@ Lets the local player accuse another person of a known crime. Five entry checks 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Straftat (crime) accusation dialog](../../svg/ui/ui-d2-straftat-accuse-dialog.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | 5 | Message 0x1756: no evidence | ok |  | Returned 0 without a form | The player closes the notice. | `result = 0` |  | `d2_RunStraftatAccuseDialog.c:79` |
 | 6 | Form misc_perga_rolle open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog.c:102` |
 | 7 | Form misc_perga_rolle open | pick-accuse | `duelWon` | Result message box | Sends command type 0x2e with flag 2 against the target. | `textId = 0x175b`<br>`result = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog.c:109` |
-| 8 | Form misc_perga_rolle open | pick-accuse | `!duelWon` | Result message box | The player accuses but loses the persuasion roll, so the accusation is rejected. The action points are spent anyway. | `textId = 0x175c`<br>`result = 1` | `cm_RequestModifyHealth` `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog.c:120` |
+| 8 | Form misc_perga_rolle open | pick-accuse | `!duelWon` | Result message box | The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway. | `textId = 0x175c`<br>`result = 1` | `cm_RequestModifyHealth` `d2_ShowModalMessageBox` | `d2_RunStraftatAccuseDialog.c:120` |
 | 9 | Form misc_perga_rolle open | pick-cancel |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog.c:127` |
 | 10 | Result message box | ok |  | Form destroyed | The player closes the result message and the scroll disappears. |  | `d2_DestroyForm` | `d2_RunStraftatAccuseDialog.c:123` |
 

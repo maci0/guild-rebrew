@@ -12,7 +12,7 @@ Modal dialog where the player builds a town building for the city (categories 8,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stadt bauen dialog](../../svg/ui/ui-d2-stadt-bauen-dialog.svg)
 

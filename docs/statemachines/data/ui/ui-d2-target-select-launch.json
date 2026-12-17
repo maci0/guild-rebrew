@@ -138,6 +138,7 @@
       "guard": "action == 0",
       "calls": [
         "d2_InitPlayerBar",
+        "io_FormatTextBuffer",
         "d2_RunCityScrollMapDialog",
         "d2_ConfirmEinbruch"
       ],
@@ -150,6 +151,7 @@
       "guard": "action == 1",
       "calls": [
         "d2_InitPlayerBar",
+        "io_FormatTextBuffer",
         "d2_RunCityScrollMapDialog",
         "d2_OpenRaubzugDialog"
       ],
@@ -161,6 +163,8 @@
       "to": "city-map",
       "guard": "action == 2 && is_town_watch",
       "calls": [
+        "d2_InitPlayerBar",
+        "io_FormatTextBuffer",
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],
@@ -172,6 +176,8 @@
       "to": "city-map",
       "guard": "action == 2",
       "calls": [
+        "d2_InitPlayerBar",
+        "io_FormatTextBuffer",
         "d2_RunCityScrollMapDialog",
         "d2_ShowThievesGuildSpyDialog"
       ],

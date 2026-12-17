@@ -12,7 +12,7 @@ Shows a shrinking gauge while a finished lesson counts down before the next one 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_TutorialState[26]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial completion countdown gauge](../../svg/ui/ui-d2-tutorial-progress-gauge.svg)
 

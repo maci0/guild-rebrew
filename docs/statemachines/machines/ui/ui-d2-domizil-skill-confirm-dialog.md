@@ -12,7 +12,7 @@ Yes or no question for one of four Domizil (residence) skill actions. Yes is gre
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Domizil skill confirm dialog](../../svg/ui/ui-d2-domizil-skill-confirm-dialog.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Question shown | The player picked a skill action in the residence. | `sent = 0` | `he_GetActionProgress` `d2_LoadForm` `d2_SetElementEnabled` | `d2_RunDomizilSkillConfirmDialog.c:62` |
-| 1 | Question shown | click-yes | `!in_progress && kind != 3` | Returned 1 | The player starts the action. The work takes 1000 to 2439 minutes: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. | `sent = 1` | `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunDomizilSkillConfirmDialog.c:91` |
+| 1 | Question shown | click-yes | `!in_progress && kind != 3` | Returned 1 | The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first. | `sent = 1` | `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunDomizilSkillConfirmDialog.c:91` |
 | 2 | Question shown | click-no |  | Returned 1 | The player declines, so the action is not started. |  |  | `d2_RunDomizilSkillConfirmDialog.c:103` |
 | 3 | Question shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillConfirmDialog.c:86` |
 

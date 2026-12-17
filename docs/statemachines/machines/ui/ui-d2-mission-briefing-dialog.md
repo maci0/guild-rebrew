@@ -12,7 +12,7 @@ Shows the special mission briefing as four timed pages in the form special_missi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission briefing dialog](../../svg/ui/ui-d2-mission-briefing-dialog.svg)
 
@@ -73,17 +73,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Page 1 start | A special mission starts. Running voices are stopped and the briefing form opens. | `page = 1` | `d3snd_StopTrackedVoices` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` | `d2_RunMissionBriefingDialog.c:33` |
-| 1 | Page 1 start | automatic | `sound_ready && !voice_started` | Page 2 start | Sound is on but the narration for page 1 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on. | `page = 2` |  | `d2_RunMissionBriefingDialog.c:43` |
+| 1 | Page 1 start | automatic | `sound_ready && !voice_started` | Page 2 start | Sound is on but the narration for page 1 did not start, so the page is passed over at once. | `page = 2` |  | `d2_RunMissionBriefingDialog.c:43` |
 | 2 | Page 1 start | automatic |  | Page 1 shown | Page 1 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_RunMissionBriefingDialog.c:41` |
 | 3 | Page 1 shown | skip |  | Page 2 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 2` | `sb_StopVoice` | `d2_RunMissionBriefingDialog.c:46` |
 | 4 | Page 1 shown | voice-end | `sound_ready` | Page 2 start | The narrator has finished page 1 and the next page follows. | `page = 2` |  | `d2_RunMissionBriefingDialog.c:52` |
 | 5 | Page 1 shown | timeout | `!sound_ready` | Page 2 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 2` |  | `d2_RunMissionBriefingDialog.c:64` |
-| 6 | Page 2 start | automatic | `sound_ready && !voice_started` | Page 3 start | Sound is on but the narration for page 2 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on. | `page = 3` |  | `d2_RunMissionBriefingDialog.c:71` |
+| 6 | Page 2 start | automatic | `sound_ready && !voice_started` | Page 3 start | Sound is on but the narration for page 2 did not start, so the page is passed over at once. | `page = 3` |  | `d2_RunMissionBriefingDialog.c:71` |
 | 7 | Page 2 start | automatic |  | Page 2 shown | Page 2 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_RunMissionBriefingDialog.c:69` |
 | 8 | Page 2 shown | skip |  | Page 3 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 3` | `sb_StopVoice` | `d2_RunMissionBriefingDialog.c:74` |
 | 9 | Page 2 shown | voice-end | `sound_ready` | Page 3 start | The narrator has finished page 2 and the next page follows. | `page = 3` |  | `d2_RunMissionBriefingDialog.c:80` |
 | 10 | Page 2 shown | timeout | `!sound_ready` | Page 3 start | Without sound the page was shown for 0xfa game ticks and the next page follows. | `page = 3` |  | `d2_RunMissionBriefingDialog.c:92` |
-| 11 | Page 3 start | automatic | `sound_ready && !voice_started` | Page 4 start | Sound is on but the narration for page 3 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on. | `page = 4` |  | `d2_RunMissionBriefingDialog.c:99` |
+| 11 | Page 3 start | automatic | `sound_ready && !voice_started` | Page 4 start | Sound is on but the narration for page 3 did not start, so the page is passed over at once. | `page = 4` |  | `d2_RunMissionBriefingDialog.c:99` |
 | 12 | Page 3 start | automatic |  | Page 3 shown | Page 3 of the general mission introduction appears and its narration starts. |  | `sbs_IsReady` `d3snd_PlaySoundEffect` `sb_CheckVoicePlaying` | `d2_RunMissionBriefingDialog.c:97` |
 | 13 | Page 3 shown | skip |  | Page 4 start | The player presses the continue button. The narration is cut off and the next page follows. | `page = 4` | `sb_StopVoice` | `d2_RunMissionBriefingDialog.c:102` |
 | 14 | Page 3 shown | voice-end | `sound_ready` | Page 4 start | The narrator has finished page 3 and the next page follows. | `page = 4` |  | `d2_RunMissionBriefingDialog.c:108` |

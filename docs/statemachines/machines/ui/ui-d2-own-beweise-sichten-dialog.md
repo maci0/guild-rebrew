@@ -12,7 +12,7 @@ Modal list of the Beweise (evidence) the local player holds, grouped by accused 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Own Beweise sichten dialog](../../svg/ui/ui-d2-own-beweise-sichten-dialog.svg)
 

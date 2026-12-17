@@ -69,10 +69,10 @@
 </g>
 <g class="fa-edge" data-i="5">
 <path class="fa-line" d="M273.0,112.0 C309.0,112.0 344.0,112.0 373.2,112.0 C402.3,112.0 425.7,112.0 444.6,112.0 C463.5,112.0 478.0,112.0 507.0,161.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M273.0,112.0 C309.0,112.0 344.0,112.0 373.2,112.0 C402.3,112.0 425.7,112.0 444.6,112.0 C463.5,112.0 478.0,112.0 507.0,161.0"/>
-<rect class="fa-lbg" x="357.5" y="87.0" width="79" height="48" rx="4"/>
+<rect class="fa-lbg" x="351.5" y="87.0" width="91" height="48" rx="4"/>
 <text class="fa-ev" x="397.0" y="101.0" text-anchor="middle">frame</text>
 <text class="fa-gd" x="397.0" y="115.0" text-anchor="middle">[own]</text>
-<text class="fa-ac" x="397.0" y="129.0" text-anchor="middle">/ free = 1</text>
+<text class="fa-ac" x="397.0" y="129.0" text-anchor="middle">/ free = 1 …</text>
 </g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M273.0,106.0 C309.0,49.0 327.0,49.0 347.1,49.0 C367.2,49.0 389.3,49.0 417.0,49.0 C444.7,49.0 478.0,49.0 507.0,49.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M273.0,106.0 C309.0,49.0 327.0,49.0 347.1,49.0 C367.2,49.0 389.3,49.0 417.0,49.0 C444.7,49.0 478.0,49.0 507.0,49.0"/>

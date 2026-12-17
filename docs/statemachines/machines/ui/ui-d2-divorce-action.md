@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-divorce-action.json`](../../data/ui/ui-d2-divorce
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Orders and intrigue dialogs](map-ui-intrigue.md)
 
-Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.
+Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog and pays a settlement of 8 percent of the wealth to the spouse.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-divorce-action)
 
@@ -12,7 +12,7 @@ Divorce of a married character. Computer controlled characters decide by two thr
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Divorce action](../../svg/ui/ui-d2-divorce-action.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | Not called |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Player or computer? |  | choice | Players are asked, computer characters decide by rule. |  |
 | Computer decision |  | choice | A computer character checks whether it wants and can afford the divorce. |  |
-| Confirmation shown |  | normal | The player sees text 0x1d8f with the spouse's name, the cost of 8 action points and the settlement. |  |
+| Confirmation shown |  | normal | The player sees text 0x1d8f with a title of the character, the cost of 8 action points, the figure s.n - (int)(wealth * -0.04), which is about 12 percent of the wealth (not the 8 percent that is paid), and the spouse's name twice. |  |
 | Returned 0x22 |  | final | The computer character does not divorce. |  |
 | Returned 0x11 |  | final | The computer character is divorced; the spouse received 8 percent of its wealth. |  |
 | Returned 0x81 |  | final | The player is divorced and has paid the settlement. Text 0x1d90 was written before closing. |  |
@@ -64,7 +64,7 @@ stateDiagram-v2
 | 2 | Player or computer? | automatic |  | Confirmation shown | The character is a player, so the confirmation dialog opens. |  | `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `d2_LoadForm` | `d2_RunDivorceAction.c:86` |
 | 3 | Computer decision | automatic | `!ai_willing` | Returned 0x22 | Too few action points (+0x194) or too little cash. | `ret = 0x22` |  | `d2_RunDivorceAction.c:62` |
 | 4 | Computer decision | automatic |  | Returned 0x11 | The spouse links of both partners are cleared, 8 points are deducted and the settlement is paid. | `ret = 0x11` | `cm_RequestModifyHealth` `cm_RequestChangeAttribute` `cm_RequestMoveCredits` `cm_StepCommandQueue` | `d2_RunDivorceAction.c:71` |
-| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. Each of the three requests is awaited before the next one is sent. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_SendSetAttribute` `cm_RequestMoveCredits` | `d2_RunDivorceAction.c:111` |
+| 5 | Confirmation shown | click-accept | `can_do` | Returned 0x81 | The player confirms. 8 points are deducted (not awaited), then the spouse links of both partners are cleared and 8 percent of the wealth goes to the spouse; these three requests are each awaited before the next one is sent. | `ret = 0x81` | `d2_CheckActionBlocker` `gm_CheckEntityStock` `cm_RequestModifyHealth` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `cm_RequestMoveCredits` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDivorceAction.c:111` |
 | 6 | Confirmation shown | click-accept |  | Confirmation shown | The player lacks the action points or the money, so nothing happens and the dialog stays. |  |  | `d2_RunDivorceAction.c:108` |
 | 7 | Confirmation shown | click-cancel |  | Returned 2 | The player presses the cancel button. | `ret = 2` |  | `d2_RunDivorceAction.c:139` |
 | 8 | Confirmation shown | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` |  | `d2_RunDivorceAction.c:145` |

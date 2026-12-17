@@ -99,7 +99,18 @@
       "calls": [
         "d2_DestroyElement"
       ],
-      "doc": "The lesson says no arrow applies right now, so the arrow element is destroyed.",
+      "doc": "The lesson's path callback returns a negative index on any call, so the call is handled as a hide: the arrow element is destroyed.",
+      "src": "d2_UpdateTutorialArrow.c:46"
+    },
+    {
+      "from": "*",
+      "to": "hidden",
+      "event": "show",
+      "guard": "path_invalid",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "A show call whose path callback returns a negative index is turned into a hide: no arrow is created and an existing one is destroyed.",
       "src": "d2_UpdateTutorialArrow.c:46"
     },
     {
@@ -175,7 +186,7 @@
   ],
   "notes": [
     "State word is d2_TutorialState +0x58, path index +0x54, phase start tick +0x5c, element handle +0x60, owning frame loop depth +0x64.",
-    "The function does nothing when the lesson has no path table (lesson +0x64 is 0 or lesson +0x5c is below 1).",
+    "The function does nothing when d2_TutorialActive is 0 or the lesson has no path table (lesson +0x64 is 0 or lesson +0x5c is below 1).",
     "GOLD 0x0057bb60 is SIZE_MISMATCH against this C. The GOLDTL and GOLDDETL bodies match."
   ]
 }

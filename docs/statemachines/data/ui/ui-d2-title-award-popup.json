@@ -119,6 +119,8 @@
       "guard": "for_local_player && due && is_self",
       "calls": [
         "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
         "d3snd_QueueSound",
         "io_AppendText"
       ],
@@ -132,6 +134,8 @@
       "guard": "for_local_player && due",
       "calls": [
         "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
         "io_AppendText"
       ],
       "doc": "Another person's award: the popup names the person and the title, without sound.",

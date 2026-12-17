@@ -70,7 +70,7 @@
     {
       "id": "open",
       "label": "Form special\\tagesordnung open",
-      "doc": "Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog."
+      "doc": "The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog."
     },
     {
       "id": "closed",
@@ -115,7 +115,7 @@
         "amt_GetSpecialOfficeId",
         "io_AppendText"
       ],
-      "doc": "Special office id 0x24 selects flag 0x8000, 0x25 selects 0x10000, any other nonzero id 0x4000 in entity field +0x1cc.",
+      "doc": "Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d.",
       "src": "d2_RunTagesordnungDialog.c:103"
     },
     {

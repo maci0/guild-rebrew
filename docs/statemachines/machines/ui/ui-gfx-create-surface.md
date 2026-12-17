@@ -12,7 +12,7 @@ Allocates a 0x40 byte surface record from a template and gives it pixel storage.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 14 | `flags argument, surf->external (+0x38), surf->ddSurface (+0x20), surf->bpp (+0x14)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Surface creation by storage flags and pixel format](../../svg/ui/ui-gfx-create-surface.svg)
 
@@ -66,8 +66,8 @@ stateDiagram-v2
 | 8 | Describe DirectDraw surface | automatic | `bpp == 15` | CreateSurface result | 15 bit: RGB 555, masks 0x7c00, 0x3e0, 0x1f, alpha mask 0. | `pfFlags = 0x40`<br>`redMask = 0x7c00`<br>`greenMask = 0x3e0` |  | `0x00478e76` |
 | 9 | Describe DirectDraw surface | automatic | `bpp == 16` | CreateSurface result | 16 bit: RGB 565, masks 0xf800, 0x7e0, 0x1f, alpha mask 0. | `pfFlags = 0x40`<br>`redMask = 0xf800`<br>`greenMask = 0x7e0` |  | `0x00478e55` |
 | 10 | Describe DirectDraw surface | automatic |  | CreateSurface result | Any other depth: only the pixel format size 0x20 and the bit count are set. |  |  | `0x00478e9f` |
-| 11 | CreateSurface result | automatic | `!ddCreated` | Idle | CreateSurface left the pointer null: free the record and return null. A nonzero HRESULT is logged with file GFX.C line 0x43f. | `ret = 0`<br>`storage = 0` | `d3d_LogResultError` `dd_SetSurfaceStringTag` `m_FreeTracked` | `0x00478f0f` |
-| 12 | CreateSurface result | automatic |  | Fill derived fields | The surface is tagged "gfx_CreateSurface", stored at +0x20, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. | `storage = 3` | `dd_SetSurfaceStringTag` | `0x00478f25` |
+| 11 | CreateSurface result | automatic | `!ddCreated` | Idle | CreateSurface left the pointer null. The code still tags it, stores 0 at +0x20 and loads the vtable through the null pointer for the SetColorKey call at 0x00478f00, which faults before the null test at 0x00478f09. The free and return null branch at 0x00478f0f is therefore reached only if that call does not fault. | `ret = 0`<br>`storage = 0` | `d3d_LogResultError` `dd_SetSurfaceStringTag` `m_FreeTracked` | `0x00478f0f` |
+| 12 | CreateSurface result | automatic |  | Fill derived fields | The surface is tagged "gfx_CreateSurface", stored at +0x20, SetColorKey (vtable +0x74) makes colour 0 transparent, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. A nonzero HRESULT from CreateSurface is logged on this path too. | `storage = 3` | `d3d_LogResultError` `dd_SetSurfaceStringTag` | `0x00478f25` |
 | 13 | Fill derived fields | automatic |  | Idle | The new surface is ready to be drawn on and is returned to the caller. The last fields are set: +0x24 = 0, +0x10 = pitch / (bpp >> 3), +0x28 = 0, +0x2c = template +0x04, +0x30 = template +0x08 (clip rectangle 0, 0, width, height). | `ret = 1` |  | `0x00478f6b` |
 
 ## Events
@@ -108,3 +108,4 @@ stateDiagram-v2
 - After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local) at 0x00478f06. Slot +0x74 is method 29 of the IDirectDrawSurface interfaces, SetColorKey; 8 is DDCKEY_SRCBLT, and the local DDCOLORKEY is zeroed at 0x00478cc3, so colour 0 (black) becomes the transparent source colour for blits. The slot +0x58 call is GetSurfaceDesc (method 22), which fits the same layout.
 - The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.
 - The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
+- The CreateSurface HRESULT is stored in 0x14661a4 and logged (GFX.C line 0x43f) whenever it is nonzero, independent of whether a surface pointer came back (0x00478ebe..0x00478ed6).

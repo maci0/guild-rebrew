@@ -12,7 +12,7 @@ Runs the multiplayer lobby. It checks the scene state, loads the player profile 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Network lobby setup screen](../../svg/ui/ui-d2-net-lobby-setup.svg)
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Clear scene entries |  | choice | The game asks the host for a fresh player list and looks up the local player's own lobby entry. cm_RequestClearSceneEntries and wait, d2_SetBackdropResource(0x7d6), d3_GetLocalSceneEntry. |  |
 | Message box 0x87 network error |  | normal | The player sees a plain message box with text 0x87, 'A network error occured!' (key _NET_ERROR in the game's text data), because the lobby cannot be entered. Form misc\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing. |  |
 | Lobby loop |  | normal | The player is in the multiplayer lobby: the player list, the chat and the ready, edit and leave buttons are on screen. Form at 0x6a9ba0, frame mask 0x24087. d2_DialogButtonAction (0x100f1dc) is reset to -1 every frame. | [Lobby chat input toggle](ui-d2-net-lobby-setup-chat-input.md) |
-| Save profile |  | final | The lobby is over. The local player's final name, family and profession are written back to the settings file for next time. d2_DestroyForm, copy the local entry fields to 0x7e23e2 to 0x7e240a (0x7e23e2 = 0x12), six WritePrivateProfileStringA calls, d2_ClearBackdropResource, return ret. |  |
+| Save profile |  | final | The lobby is over. The local player's final name, family name, coat of arms, gender, faith and profession are written back to the [Network] section of the settings file for next time. d2_DestroyForm, copy the local entry fields to 0x7e23e2 to 0x7e240a (0x7e23e2 = 0x12), six WritePrivateProfileStringA calls, d2_ClearBackdropResource, return ret. |  |
 | Returned 0 from message box |  | final | The message box was dismissed and the lobby was never shown. |  |
 | Returned -1 before the lobby |  | final | Joining failed before the lobby appeared, and the caller is told so with -1. |  |
 
@@ -154,4 +154,5 @@ stateDiagram-v2
 - The host handler lb_ExPlayerReadyStatus (SERVER 0x100146c0, EXACT; lobby command 0x5f subcommand 1 through lb_ExLobbyServerCommand) stores the requested value and sets or clears connection bit 0x800, then forwards the message to every lobby connection. It refuses with status 2 and changes nothing when the connection state has bit 0x2000 or 0x4000, when the client id does not match, or when the value is above 1. The client copies entry field +4 after the command finished without checking the status, so ready = !ready holds for an accepted request; after a refusal the field and the button keep the old value.
 - The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.
+- The error box after a missing local scene entry (0x005929d5) is reached after the host accepted the sync stamp and after d2_SetBackdropResource(0x7d6); that path returns 0 without a leave request and without d2_ClearBackdropResource. The -1 exits after the sync stamp (0x00592992, 0x00592980) do not send a leave request either.
 - GOLDDETL 0x005783a0 was read: equal to GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 was read: the same calls in the same order with GOLD names (d2_CenterTopLevelWindows, d2_FreeWindowSlot, d2_DrawSpritesWithSurfaceRestore), the same branches and constants; the remaining differences are the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions.

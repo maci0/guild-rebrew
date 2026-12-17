@@ -12,7 +12,7 @@ Five talent bars with minus and plus buttons and a pool of 126 points in steps o
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 8 | `local v_len` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New game: distribute talent points](../../svg/ui/ui-d2-choose-talent-dialog.svg)
 
@@ -28,8 +28,8 @@ stateDiagram-v2
     s0 --> s1: open
     s1 --> s2: click-plus [pool == 21 && row_value ＜ 126]
     s1 --> s1: click-plus [row_value ＜ 126]
-    s1 --> s1: click-minus [row_value ＞ 0 && pool ＜ 126]
-    s2 --> s1: click-minus [row_value ＞ 0]
+    s1 --> s1: click-minus [row_value ＞ row_min && pool ＜ 126]
+    s2 --> s1: click-minus [row_value ＞ row_min]
     s2 --> s3: click-accept
     any_state --> s4: click-cancel
     any_state --> s4: right-click
@@ -51,11 +51,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Points left | Before the form opens, the two favoured talents (indexes in st[4] and st[5]) get 63 points each and the minimum table is zeroed. | `pool = 126`<br>`accept_enabled = 0`<br>`ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` `main_RunFrameLoop` | `0x0053b1b0` |
+| 0 | Not open | open |  | Points left | Before the form opens, the talent values in the global table at 0x7e1fd8 are zeroed, the two favoured talents (indexes in st[4] and st[5]) get 63 points each, and the result is written back. That written-back table is also the minimum the minus buttons compare with. | `pool = 126`<br>`accept_enabled = 0`<br>`ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` `main_RunFrameLoop` | `0x0053b1b0` |
 | 1 | Points left | click-plus | `pool == 21 && row_value < 126` | Pool empty | The player spends the last points. | `pool = 0`<br>`accept_enabled = 1` |  | `0x0053b5eb` |
 | 2 | Points left | click-plus | `row_value < 126` | Points left | The player raises a talent by one step. | `pool -= 21` |  | `0x0053b5eb` |
-| 3 | Points left | click-minus | `row_value > 0 && pool < 126` | Points left | The player lowers a talent and gets the points back. | `pool += 21` |  | `0x0053b61d` |
-| 4 | Pool empty | click-minus | `row_value > 0` | Points left | The player takes points back, so there is something to spend again. | `pool = 21`<br>`accept_enabled = 0` |  | `0x0053b61d` |
+| 3 | Points left | click-minus | `row_value > row_min && pool < 126` | Points left | The player lowers a talent and gets the points back. | `pool += 21` |  | `0x0053b61d` |
+| 4 | Pool empty | click-minus | `row_value > row_min` | Points left | The player takes points back, so there is something to spend again. | `pool = 21`<br>`accept_enabled = 0` |  | `0x0053b61d` |
 | 5 | Pool empty | click-accept |  | Returned 1 | The player confirms the distribution. | `ret = 1` |  | `0x0053b4e6` |
 | 6 | any state | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `0x0053b4fc` |
 | 7 | any state | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `0x0053b2ab` |
@@ -76,6 +76,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `row_value` | input | int | 63 | 0..126 | Value of the talent whose button was clicked. |
+| `row_min` | input | int | 0 | 0 = other talent, 63 = favoured talent | Starting value of the clicked talent, kept in the global table at 0x7e1fd8: 63 for the two favoured talents (126 if both indexes name the same talent), 0 for the others. Minus cannot take a talent below it. |
 | `pool` | internal | int | 126 | 0..126 | Local v_len: unspent points. |
 | `accept_enabled` | output | bool | 0 |  | d2_SetElementEnabled state of the accept item (text 0x1ae4). |
 | `ret` | output | int | 0 |  | Return value: 1 when accepted. |

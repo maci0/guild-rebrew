@@ -12,7 +12,7 @@ Shows one five step gauge per opponent slot, preset from cm_StartingBonusChoices
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New game: opponent starting bonus](../../svg/ui/ui-d2-choose-opponents-dialog.svg)
 

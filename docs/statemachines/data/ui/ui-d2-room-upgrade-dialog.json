@@ -198,7 +198,7 @@
       "calls": [
         "gm_CheckEntityStock"
       ],
-      "doc": "The player cannot afford the room. Nothing happens. Nothing is sent and no message is shown by this function."
+      "doc": "The player cannot afford the room. Nothing is paid or sent and the dialog stays open. gm_CheckEntityStock itself shows the not enough money message (text 0x75)."
     },
     {
       "from": "order",

@@ -12,7 +12,7 @@ Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlag
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schreibstube menu loop](../../svg/ui/ui-d2-schreibstube-menu.svg)
 

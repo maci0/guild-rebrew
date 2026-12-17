@@ -12,7 +12,7 @@ Entry point for courting a person. The running courtship Handlung (type 0x41) of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 11 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Werbung (courtship) dialog](../../svg/ui/ui-d2-courtship-dialog.svg)
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | 7 | Mode? | automatic |  | Progress or waiting text | A courtship is running; its progress or a waiting text is shown. |  | `d2_LoadForm` | `0x005d32a6` |
 | 8 | d2_RunWerbungSelectDialog | select-closed |  | Returned select result | The choice dialog has ended. |  |  | `0x005d32a5` |
 | 9 | Progress or waiting text | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` | `d2_DestroyForm` | `0x005d3475` |
-| 10 | Gift choice | click-gift | `can_pay` | Returned 2 | Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one hour from now. Byte +0xba is cleared and the reaction text 0x1cf9 is shown. | `ret = 2` | `gm_CheckEntityStock` `gm_RandomMod` `io_FormatTextBuffer` `gm_AddTime` `cm_SendSetHE` `cm_RequestMoveCredits` `d2_ShowModalMessageBox` | `0x005d34da` |
+| 10 | Gift choice | click-gift | `can_pay` | Returned 2 | Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one minute from now (gm_AddTime(time, 0, 1, 0)). Byte +0xba is cleared, the gift price is paid by the suitor and the reaction text 0x1cf9 is shown. | `ret = 2` | `gm_CheckEntityStock` `gm_RandomMod` `io_FormatTextBuffer` `gm_AddTime` `cm_SendSetHE` `cm_RequestMoveCredits` `d2_ShowModalMessageBox` | `0x005d34da` |
 | 11 | Gift choice | click-decline |  | Returned 2 | The player gives no gift, so the courtship makes no progress this time. Clears byte +0xba and shows text 0x1cfa. | `ret = 2` | `cm_SendSetHE` `d2_ShowModalMessageBox` | `0x005d365b` |
 | 12 | Gift choice | right-click |  | Returned 2 | The player right clicks, which dismisses the dialog. | `ret = 2` | `d2_DestroyForm` | `0x005d3475` |
 

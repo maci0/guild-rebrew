@@ -136,7 +136,7 @@
         "d2_SetFormVisibility",
         "d2_ShowGraveyardConfirm"
       ],
-      "doc": "The graveyard form is hidden while the confirm dialog runs. If the player completed it the menu will close, otherwise the form comes back."
+      "doc": "The graveyard form is hidden while the confirm dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame."
     },
     {
       "from": "menu",
@@ -152,7 +152,7 @@
         "d2_SetFormVisibility",
         "d2_RunRentGraveDialog"
       ],
-      "doc": "The graveyard form is hidden while the rent grave dialog runs. If the player completed it the menu will close, otherwise the form comes back."
+      "doc": "The graveyard form is hidden while the rent grave dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame."
     },
     {
       "from": "menu",

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-progress-bar-countdown.json`](../../data/ui/ui-progr
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.
+One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog, auction bids, office candidate election). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-progress-bar-countdown)
 
@@ -12,7 +12,7 @@ One shared countdown used by timed prompts (court choices, council vote, duel tu
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 | `d2_ProgressBarStartTick, d2_ProgressBarTotalDuration` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Countdown progress bar](../../svg/ui/ui-progress-bar-countdown.svg)
 

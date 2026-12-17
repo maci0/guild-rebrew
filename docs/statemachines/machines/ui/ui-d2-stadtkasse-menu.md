@@ -12,7 +12,7 @@ Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stadtkasse menu loop](../../svg/ui/ui-d2-stadtkasse-menu.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The old status texts are cleared and the treasury hotspot loop starts. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunStadtkasseMenu.c:21` |
-| 1 | Menu loop | click-stadtkasse | `slot_166` | Menu loop | An entitled player opens the Gildenkasse (treasury) dialog of this building. | `opened = 1` | `d2_ShowGildenkasseDialog` | `d2_RunStadtkasseMenu.c:30` |
+| 1 | Menu loop | click-stadtkasse | `slot_166` | Menu loop | An entitled player opens the Gildenkasse (treasury) dialog of this building. | `opened = 1` | `RegisterStatusText` `d2_ShowGildenkasseDialog` | `d2_RunStadtkasseMenu.c:30` |
 | 2 | Menu loop | loop-end |  | Closed | The player leaves the treasury spot. |  |  | `d2_RunStadtkasseMenu.c:22` |
 
 ## Events

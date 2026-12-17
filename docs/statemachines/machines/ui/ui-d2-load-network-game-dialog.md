@@ -12,7 +12,7 @@ Modal list of network save games from gamedata/network. A left click on a used s
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Load network game dialog](../../svg/ui/ui-d2-load-network-game-dialog.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | `enter` | d2_RunLoadNetworkGameDialog() | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `click-slot` | Left press on a used save slot | io_LeftButtonPressed and the current element, the hovered window or its parent belongs to one of the 16 items. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

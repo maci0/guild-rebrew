@@ -93,9 +93,9 @@
 </g>
 <g class="fa-edge" data-i="10">
 <path class="fa-line" d="M1190.0,482.0 C1316.0,325.0 1351.5,325.0 1389.7,325.0 C1427.8,325.0 1468.7,325.0 1509.5,325.0 C1550.3,325.0 1591.2,325.0 1618.8,325.0 C1646.5,325.0 1661.0,325.0 1690.0,303.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1190.0,482.0 C1316.0,325.0 1351.5,325.0 1389.7,325.0 C1427.8,325.0 1468.7,325.0 1509.5,325.0 C1550.3,325.0 1591.2,325.0 1618.8,325.0 C1646.5,325.0 1661.0,325.0 1690.0,303.0"/>
-<rect class="fa-lbg" x="1416.0" y="307.0" width="187" height="34" rx="4"/>
+<rect class="fa-lbg" x="1448.0" y="307.0" width="123" height="34" rx="4"/>
 <text class="fa-ev" x="1509.5" y="321.0" text-anchor="middle">click-fire</text>
-<text class="fa-gd" x="1509.5" y="335.0" text-anchor="middle">[(owns || runs) &amp;&amp; burning]</text>
+<text class="fa-gd" x="1509.5" y="335.0" text-anchor="middle">[runs &amp;&amp; burning]</text>
 </g>
 <g class="fa-edge" data-i="11">
 <path class="fa-line" d="M1190.0,513.0 C1316.0,822.0 1351.5,822.0 1389.7,822.0 C1427.8,822.0 1468.7,822.0 1509.5,822.0 C1550.3,822.0 1591.2,822.0 1618.8,822.0 C1646.5,822.0 1661.0,822.0 1690.0,803.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1190.0,513.0 C1316.0,822.0 1351.5,822.0 1389.7,822.0 C1427.8,822.0 1468.7,822.0 1509.5,822.0 C1550.3,822.0 1591.2,822.0 1618.8,822.0 C1646.5,822.0 1661.0,822.0 1690.0,803.0"/>
@@ -124,19 +124,19 @@
 <path class="fa-line" d="M1100.0,472.0 C1100.0,354.0 1111.3,351.0 1122.5,351.0 C1133.8,351.0 1145.0,354.0 1145.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1100.0,472.0 C1100.0,354.0 1111.3,351.0 1122.5,351.0 C1133.8,351.0 1145.0,354.0 1145.0,472.0"/>
 <rect class="fa-lbg" x="1000.0" y="314.0" width="245" height="34" rx="4"/>
 <text class="fa-ev" x="1122.5" y="328.0" text-anchor="middle">click-buy</text>
-<text class="fa-gd" x="1122.5" y="342.0" text-anchor="middle">[!(owns || runs) &amp;&amp; sale_offer &amp;&amp; …]</text>
+<text class="fa-gd" x="1122.5" y="342.0" text-anchor="middle">[!(owns || runs) &amp;&amp; mode != 3 &amp;&amp; m…]</text>
 </g>
 <g class="fa-edge" data-i="16">
 <path class="fa-line" d="M1091.0,472.0 C1091.0,300.0 1106.8,297.0 1122.5,297.0 C1138.3,297.0 1154.0,300.0 1154.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1091.0,472.0 C1091.0,300.0 1106.8,297.0 1122.5,297.0 C1138.3,297.0 1154.0,300.0 1154.0,472.0"/>
 <rect class="fa-lbg" x="1000.0" y="260.0" width="245" height="34" rx="4"/>
 <text class="fa-ev" x="1122.5" y="274.0" text-anchor="middle">click-buy</text>
-<text class="fa-gd" x="1122.5" y="288.0" text-anchor="middle">[!(owns || runs) &amp;&amp; sale_offer &amp;&amp; …]</text>
+<text class="fa-gd" x="1122.5" y="288.0" text-anchor="middle">[!(owns || runs) &amp;&amp; mode != 3 &amp;&amp; m…]</text>
 </g>
 <g class="fa-edge" data-i="17">
 <path class="fa-line" d="M1082.0,472.0 C1082.0,246.0 1102.3,243.0 1122.5,243.0 C1142.8,243.0 1163.0,246.0 1163.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1082.0,472.0 C1082.0,246.0 1102.3,243.0 1122.5,243.0 C1142.8,243.0 1163.0,246.0 1163.0,472.0"/>
 <rect class="fa-lbg" x="1000.0" y="206.0" width="245" height="34" rx="4"/>
 <text class="fa-ev" x="1122.5" y="220.0" text-anchor="middle">click-buy</text>
-<text class="fa-gd" x="1122.5" y="234.0" text-anchor="middle">[!(owns || runs) &amp;&amp; sale_offer &amp;&amp; …]</text>
+<text class="fa-gd" x="1122.5" y="234.0" text-anchor="middle">[!(owns || runs) &amp;&amp; mode != 3 &amp;&amp; m…]</text>
 </g>
 <g class="fa-edge" data-i="18">
 <path class="fa-line" d="M1190.0,500.0 C1316.0,626.0 1351.5,626.0 1389.7,626.0 C1427.8,626.0 1468.7,626.0 1509.5,626.0 C1550.3,626.0 1591.2,626.0 1618.8,626.0 C1646.5,626.0 1661.0,626.0 1690.0,585.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1190.0,500.0 C1316.0,626.0 1351.5,626.0 1389.7,626.0 C1427.8,626.0 1468.7,626.0 1509.5,626.0 C1550.3,626.0 1591.2,626.0 1618.8,626.0 C1646.5,626.0 1661.0,626.0 1690.0,585.0"/>

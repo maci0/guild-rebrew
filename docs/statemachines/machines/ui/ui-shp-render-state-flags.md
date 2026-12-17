@@ -12,7 +12,7 @@ shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode 
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `shp_SuppressDraw, shp_ShapeBlendMode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Shape renderer state flags](../../svg/ui/ui-shp-render-state-flags.svg)
 

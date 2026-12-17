@@ -12,7 +12,7 @@ Read-only list of the active Kredite (loans) of one borrower at the Geldleihe (m
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Borrower loan list dialog](../../svg/ui/ui-d2-borrower-kredite-dialog.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | 0 | Not open | open |  | Rows pending | The game calls the function, which starts this dialog. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` | `0x005a4993` |
 | 1 | Rows pending | frame |  | Rows shown | The first frame fills the list with the borrower's running loans. | `rows = loans` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` | `0x005a4a19` |
 | 2 | Rows shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
-| 3 | Rows pending | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
+| 3 | Rows pending | right-click |  | Closed | The player right clicks during the first frame. The rows are still built in that frame, then the close request ends the loop at the next frame. | `rows = loans` | `he_GetActiveKrediteByBorrower` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005a4b65` |
 
 ## Events
 
@@ -74,3 +74,4 @@ stateDiagram-v2
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Status NEAR_MATCHING in GoldTL and GoldDETL. The transitions were read from GoldTL 0x005a4960 and agree with the C body.
 - Nothing sets the refresh flag again after the first frame, so the list is never rebuilt while the dialog is open.
+- If the first main_RunFrameLoop call already returns 0 (0x005a4a12), the form is destroyed without any row being built; the machine does not model that exit.

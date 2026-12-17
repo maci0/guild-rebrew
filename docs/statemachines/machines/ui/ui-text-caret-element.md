@@ -12,7 +12,7 @@ The caret shown behind the text of a selected text field is one GUI element whos
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 8 | `d2_TextCaretElementId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text caret element](../../svg/ui/ui-text-caret-element.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | 4 | Caret element exists | text-key |  | Caret element exists | After each key the caret is moved to the new text end: x = field x + text width, y = d2_EditCursorPosY - 7. | `moves++` | `d2_MeasureTextWidth` `d2_PositionControl` | `0x00474419` |
 | 5 | Caret element exists | enter-key |  | -1 No caret | Enter ends the input: the caret is destroyed and d2_TextCaretElementId set to -1. |  | `d2_DestroyElement` | `0x0047439f` |
 | 6 | Caret element exists | tab-key | `next_is_text` | Caret element exists | The old caret is destroyed and a new one is created at the next field's text end, then moved again by the common tail. | `moves++` | `d2_DestroyElement` `d2_MeasureTextWidth` `d2_CreateElement` `d2_PositionControl` | `0x004745f5` |
-| 7 | Caret element exists | tab-key | `!next_is_text` | -1 No caret | The next field has no text flag (+0x28 bit 1): the caret is destroyed and not recreated. |  | `d2_DestroyElement` | `0x0047458d` |
+| 7 | Caret element exists | tab-key | `!next_is_text` | -1 No caret | The field Tab lands on has no text flag (+0x28 mask 1): the caret is destroyed and not recreated. |  | `d2_DestroyElement` | `0x0047458d` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `moves` | output | int | 0 |  | Number of d2_PositionControl calls on the existing caret. |
-| `next_is_text` | input | bool | 1 |  | The field Tab moves to has bit 1 of +0x28 (text flag) set. |
+| `next_is_text` | input | bool | 1 |  | The field Tab moves to has mask 1 of +0x28 (text flag) set. When Tab finds no other field, the current field is kept and its flag decides. |
 
 ## Sources
 

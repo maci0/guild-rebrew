@@ -12,7 +12,7 @@ The two card toggle buttons of the exchange step. Clicking one inverts it and cl
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 9 | `control field +0x38 of toggles +0x20 and +0x24` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Card game dialog: exchange toggles](../../svg/ui/ui-d2-card-game-dialog-swap-select.svg)
 
@@ -49,15 +49,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No card picked | pick-card1 |  | Card 1 picked | The player marks the first card. | `swap_enabled = 1` |  | `0x005e74d4` |
-| 1 | Card 1 picked | pick-card1 |  | No card picked | The player unmarks the first card. | `swap_enabled = 0` |  | `0x005e74d4` |
-| 2 | Card 2 picked | pick-card1 |  | Card 1 picked | The player switches the mark to the first card. | `swap_enabled = 1` |  | `0x005e74d4` |
-| 3 | No card picked | pick-card2 |  | Card 2 picked | The player marks the second card. | `swap_enabled = 1` |  | `0x005e751d` |
-| 4 | Card 2 picked | pick-card2 |  | No card picked | The player unmarks the second card. | `swap_enabled = 0` |  | `0x005e751d` |
-| 5 | Card 1 picked | pick-card2 |  | Card 2 picked | The player switches the mark to the second card. | `swap_enabled = 1` |  | `0x005e751d` |
-| 6 | Card 1 picked | click-swap |  | Exchange step left | The player swaps the first card for a new one. | `swap_enabled = 0` | `gm_ReplaceActivePlayerCardSlot` `gm_StepCardGameRound` | `0x005e75ac` |
-| 7 | Card 2 picked | click-swap |  | Exchange step left | The player swaps the second card for a new one. | `swap_enabled = 0` | `gm_ReplaceActivePlayerCardSlot` `gm_StepCardGameRound` | `0x005e75ac` |
-| 8 | any state | click-continue |  | Exchange step left | The player keeps the hand and moves on. | `swap_enabled = 0` | `gm_StepCardGameRound` | `0x005e7635` |
+| 0 | No card picked | pick-card1 |  | Card 1 picked | The player marks the first card. | `swap_enabled = 1` | `d2_SetElementEnabled` | `0x005e74d4` |
+| 1 | Card 1 picked | pick-card1 |  | No card picked | The player unmarks the first card. | `swap_enabled = 0` | `d2_SetElementEnabled` | `0x005e74d4` |
+| 2 | Card 2 picked | pick-card1 |  | Card 1 picked | The player switches the mark to the first card. | `swap_enabled = 1` | `d2_SetElementEnabled` | `0x005e74d4` |
+| 3 | No card picked | pick-card2 |  | Card 2 picked | The player marks the second card. | `swap_enabled = 1` | `d2_SetElementEnabled` | `0x005e751d` |
+| 4 | Card 2 picked | pick-card2 |  | No card picked | The player unmarks the second card. | `swap_enabled = 0` | `d2_SetElementEnabled` | `0x005e751d` |
+| 5 | Card 1 picked | pick-card2 |  | Card 2 picked | The player switches the mark to the second card. | `swap_enabled = 1` | `d2_SetElementEnabled` | `0x005e751d` |
+| 6 | Card 1 picked | click-swap |  | Exchange step left | The player swaps the first card for a new one. | `swap_enabled = 0` | `d2_SetElementEnabled` `gm_ReplaceActivePlayerCardSlot` `gm_StepCardGameRound` `d2_LayoutCardGameRow` | `0x005e75ac` |
+| 7 | Card 2 picked | click-swap |  | Exchange step left | The player swaps the second card for a new one. | `swap_enabled = 0` | `d2_SetElementEnabled` `gm_ReplaceActivePlayerCardSlot` `gm_StepCardGameRound` `d2_LayoutCardGameRow` | `0x005e75ac` |
+| 8 | any state | click-continue |  | Exchange step left | The player keeps the hand and moves on. | `swap_enabled = 0` | `d2_SetElementEnabled` `gm_StepCardGameRound` `d2_LayoutCardGameRow` | `0x005e7635` |
 
 ## Events
 

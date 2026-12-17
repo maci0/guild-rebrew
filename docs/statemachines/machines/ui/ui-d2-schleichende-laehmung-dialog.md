@@ -12,7 +12,7 @@ Orders the cabinet action Schleichende Laehmung (creeping paralysis poison) agai
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schleichende Laehmung dialog](../../svg/ui/ui-d2-schleichende-laehmung-dialog.svg)
 
@@ -64,8 +64,8 @@ stateDiagram-v2
 | 3 | Target checks | automatic | `!target_picked` | Rejected | The player cancelled the picker. |  |  | `0x0058a752` |
 | 4 | Target checks | automatic |  | Dialog loop | The price is worked out from both fortunes and the offer is shown. |  | `gm_CalcPersonWealth` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` `d2_GetWindowListItem` | `0x0058a77e` |
 | 5 | Dialog loop | right-click |  | Dialog loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `0x0058a821` |
-| 6 | Dialog loop | confirm | `can_pay && points_ok && no_assassin` | Waiting for command status | The player accepts and can afford it: the price is paid, the deed costs 16 action points, and the poisoning order is sent for the victim's location. Checks at 0x58a86f, 0x58a89b and 0x58a8ac. Adds the price to field +0x28 of the entity table entry, moves the money (0x58a8fd), lowers the action points by 0x10 (0x58a91d) and sends the message (0x58aa3c). The message target building is the victim's field +0x170, else +0x16c, else an ai_FindEntityInFavorRange result. | `sent = 1` | `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `0x0058a8ac` |
-| 7 | Dialog loop | confirm |  | Dialog loop | The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing happens and no reason is shown. A failed check leaves the dialog open without any message. |  |  | `0x0058a86f` |
+| 6 | Dialog loop | confirm | `can_pay && points_ok && no_assassin` | Waiting for command status | The player accepts and can afford it: the price is paid, the deed costs 16 action points, and the poisoning order is sent for the victim's location. Checks at 0x58a86f, 0x58a89b and 0x58a8ac. Adds the price to field +0x28 of the entity table entry, moves the money (0x58a8fd), lowers the action points by 0x10 (0x58a91d) and sends the message (0x58aa3c). The message target building is the victim's field +0x170, else +0x16c, else an ai_FindEntityInFavorRange result. | `sent = 1` | `gm_CheckEntityStock` `d2_CheckActionBlocker` `he_HasNoActiveAssassinAction` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `0x0058a8ac` |
+| 7 | Dialog loop | confirm |  | Dialog loop | The player accepts but lacks money or action points, or an assassination is already running from this building. Nothing is paid or sent and the dialog stays open. Each failed check shows its own message box from inside the checker: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction the text at he_AssassinActionActiveMessage. |  | `gm_CheckEntityStock` `d2_CheckActionBlocker` `he_HasNoActiveAssassinAction` `d2_ShowModalMessageBox` | `0x0058a86f` |
 | 8 | Dialog loop | cancel |  | Dialog loop | The player declines the offer. | `close_requested = 1` |  | `0x0058aa81` |
 | 9 | Waiting for command status | command-done |  | Dialog loop | The order is confirmed. A comment sound plays and the dialog is marked to close. Plays KOMMENTARE at 0x58aa77 and sets d2_DialogCloseRequested at 0x58aa87. | `close_requested = 1` | `cm_GetCommandStatus` `d3snd_PlaySoundEffect` | `0x0058aa57` |
 | 10 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x0058aaa5` |

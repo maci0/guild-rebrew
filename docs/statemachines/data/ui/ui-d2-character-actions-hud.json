@@ -43,7 +43,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_RunCharacterActionsHud()",
+      "label": "d2_RunCharacterActionsHud(e, mode)",
       "doc": "The menu function is called."
     },
     {
@@ -293,6 +293,6 @@
   ],
   "notes": [
     "The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (lines 64 to 69); either the handle variables or the callee names are swapped in the reconstruction.",
-    "The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value."
+    "The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state."
   ]
 }

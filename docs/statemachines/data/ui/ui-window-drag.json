@@ -175,9 +175,11 @@
         "boundRight = mapWidth - startOffX - 0x200 + startCursorX",
         "boundTop = startCursorY - startOffY",
         "boundBottom = mapHeight - startOffY - 0x168 + startCursorY",
-        "ret = 0"
+        "ret = (offX != startOffX + cursorX - startCursorX) || (offY != startOffY + cursorY - startCursorY)",
+        "offX = startOffX + cursorX - startCursorX",
+        "offY = startOffY + cursorY - startCursorY"
       ],
-      "doc": "The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges.",
+      "doc": "The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges. The press call does not return early: it falls through to the offset update, so the map already follows the polled cursor in this frame.",
       "src": "d2_UpdateWindowDrag.c:111"
     },
     {

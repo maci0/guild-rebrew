@@ -69,7 +69,7 @@
     {
       "id": "active",
       "label": "Overlay slot allocated",
-      "doc": "A small animation follows the mouse pointer, for example while the player carries something."
+      "doc": "An animation slot created at the mouse position holds the resource picture. Every call found in the recovered C passes resource 0, so no caller that sets an overlay is known."
     }
   ],
   "transitions": [

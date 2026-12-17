@@ -4,15 +4,15 @@ Generated from [`data/ui/ui-d2-seance-items-dialog.json`](../../data/ui/ui-d2-se
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Seance action flow](ui-d2-seance-action.md)
 
-Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the collection is complete or the inventory is full, or reports that the spirit did not come.
+Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the player carries 6 objects and none of them is a seance object usable now, or when all 15 seance objects count as blocked, or reports that the spirit did not come.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-seance-items-dialog)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 5 | 8 |  |
+| sequence | 4 (Micro) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance result dialog: item](../../svg/ui/ui-d2-seance-items-dialog.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     s2 --> s3: [!no_item_possible]
     s2 --> s3
     s3 --> s3: right-click
+    s3 --> s4: frame [close_requested && script_running]
     s3 --> s4: frame [close_requested]
     s3 --> s3: frame
     s4 --> [*]
@@ -55,8 +56,9 @@ stateDiagram-v2
 | 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet. The object is the first not yet taken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:112` |
 | 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves a money gift instead. Amount (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:125` |
 | 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog.c:140` |
-| 6 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog.c:144` |
-| 7 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog.c:143` |
+| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog.c:144` |
+| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog.c:144` |
+| 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog.c:143` |
 
 ## Events
 
@@ -74,7 +76,7 @@ stateDiagram-v2
 | `roll_fail` | input | bool | 0 |  | gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.2 < 1.0. The spirit does not come. |
 | `script_running` | input | bool | 1 |  | d2_RunSeance returned a script handle. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `no_item_possible` | input | bool | 0 |  | gm_CheckEntityObjectSlots reports (n == 6 and x == 0) or total == 15. |
+| `no_item_possible` | input | bool | 0 |  | gm_CheckEntityObjectSlots fills the counts {total, blocked, free}, which the C names n, total and x. True when the player carries 6 objects (kind 9 not counted) and none of them is a seance object usable now (free == 0), or when all 15 seance objects count as blocked: owned but active or masked by entity+0x1ec, or not owned but masked. |
 | `outcome` | output | int | -1 | 0 = object granted, text 0x40f2, 1 = money gift, text 0x40f3, 2 = spirit absent, text 0x40d3, -1 = pending | What the spirit did, shown to the player as text and voice. Held in local mode. |
 
 ## Sources

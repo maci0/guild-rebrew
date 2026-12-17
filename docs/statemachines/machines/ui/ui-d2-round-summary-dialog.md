@@ -12,7 +12,7 @@ End of round balance sheet for the local player. With pending cutscenes ready it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round summary scroll](../../svg/ui/ui-d2-round-summary-dialog.svg)
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 3 | Fade to black | frame | `fade_done` | Camera and income | The screen is black and the summary can be built. |  |  | `0x00541690` |
 | 4 | Fade to black | frame |  | Fade to black | The screen is still getting darker, so the summary waits. |  | `main_RunFrameLoop` | `0x00541681` |
 | 5 | Camera and income | automatic | `!cutscenes_ready` | Fold counters | Without the presentation the scroll is skipped. Only the bookkeeping happens. |  | `gm_GetEntityTableEntry` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00541714` |
-| 6 | Camera and income | automatic |  | Scroll open | The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop. | `shown = 1` | `gm_GetEntityTableEntry` `d3_SetNodePosition` `d3_SetObjectRotation` `d2_SetOverlayAnimation` `d2_DestroyHudOverlay` `d2_UpdateViewportCenter` `d2_CreateScrollPerga` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `io_AppendText` `gm_CalcBuildingRoundBalance` `he_GetActiveKrediteByLender` `amt_ProcessPrivilegeIncome` `gm_CalcEntityTaxSlots` `he_GetActiveKrediteByBorrower` `gm_AccumulateTyped2` `d2_SetBackdropResource` `d2_AddWindowScrollButtons` `sb_PlayVoice` | `0x00541e57` |
+| 6 | Camera and income | automatic |  | Scroll open | The balance scroll is filled line by line and shown to the player. Releases the first fade sprite, starts the fade with mode 10 and builds all report lines before the loop. | `shown = 1` | `gm_GetEntityTableEntry` `d3_SetNodePosition` `d3_SetObjectRotation` `d2_SetOverlayAnimation` `d2_DestroyHudOverlay` `d2_UpdateViewportCenter` `d2_CreateScrollPerga` `d2_CenterDialogWindows` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `d2_SetForm` `io_AppendText` `gm_PackGameTime` `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_CalcBuildingRoundBalance` `gm_FindNextFilteredEntity` `he_GetActiveKrediteByLender` `amt_ProcessPrivilegeIncome` `gm_CalcEntityTaxSlots` `he_GetActiveKrediteByBorrower` `gm_AccumulateTyped2` `d2_ToggleActionPopupBar` `d2_ClearSurface` `d2_SetBackdropResource` `d2_AddWindowScrollButtons` `sb_PlayVoice` | `0x00541e57` |
 | 7 | Scroll open | accept |  | Scroll open | The player has read the summary and confirms it. | `close_requested = 1` |  | `0x00541e7b` |
 | 8 | Scroll open | frame | `close_requested` | Fold counters | The scroll is rolled up and destroyed. |  | `d2_DestroyScrollPerga` | `0x00541e95` |
 | 9 | Scroll open | frame |  | Scroll open | The player is still reading. The scroll animation is advanced. |  | `d2_UpdateScrollPerga` | `0x00541e95` |

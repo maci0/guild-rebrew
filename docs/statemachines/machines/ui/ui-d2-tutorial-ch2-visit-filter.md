@@ -12,7 +12,7 @@ Event filter shared in form by two chapter 2 lessons that send the player into a
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 2 | `d2_TutorialState[1]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial chapter 2 visit lesson filter](../../svg/ui/ui-d2-tutorial-ch2-visit-filter.svg)
 

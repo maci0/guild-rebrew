@@ -12,7 +12,7 @@ Shows or hides the whole world HUD at once: info panel, event bar, the row of HU
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `d2_HudVisibleFlag` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![HUD visibility switch](../../svg/ui/ui-d2-hud-visible-flag.svg)
 
@@ -40,8 +40,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | HUD visible | set | `!show` | HUD hidden | Every existing HUD element is hidden, including the event bar toggle button. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:31` |
 | 1 | HUD hidden | set | `show` | HUD visible | Every existing HUD element is shown again. The event bar toggle button is not touched on show. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:31` |
-| 2 | HUD visible | set | `show` | HUD visible | The visibility is applied again to all parts. |  |  | `d2_UpdateHudVisibility.c:31` |
-| 3 | HUD hidden | set |  | HUD hidden | The hidden state is applied again to all parts. |  |  | `d2_UpdateHudVisibility.c:31` |
+| 2 | HUD visible | set | `show` | HUD visible | The visibility is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:31` |
+| 3 | HUD hidden | set |  | HUD hidden | The hidden state is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:31` |
 
 ## Events
 
@@ -64,3 +64,4 @@ stateDiagram-v2
 ## Notes
 
 - The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.
+- GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:28): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_ApplyElementEnabled for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.

@@ -12,7 +12,7 @@ Privilege action that embezzles a random share of the office income. An AI actor
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Unterschlagung (embezzlement) dialog](../../svg/ui/ui-d2-unterschlagung-dialog.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry | call | `(kind != 3 && kind != 4) \|\| (kind == 4 && !haveOther)` | Returned 0x60: bad request | The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. | `result = 0x60` |  | `0x005d6e8f` |
 | 1 | Entry | call | `!human && points < 4` | Returned 0x20: AI lacks action points | A computer controlled office holder lacks the action points this privilege costs, so nothing happens. | `result = 0x20` | `amt_ProcessPrivilegeIncome` `gm_RandomMod` | `0x005d6cf1` |
-| 2 | Entry | call | `!human` | AI path done | A computer controlled office holder takes the money at once and pays 4 action points. | `taken = 1`<br>`result = 0` | `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6d12` |
+| 2 | Entry | call | `!human` | AI path done | A computer controlled office holder takes the money at once and pays 4 action points. | `taken = 1`<br>`result = 0` | `amt_ProcessPrivilegeIncome` `gm_RandomMod` `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6d12` |
 | 3 | Entry | call |  | Form privillegien\unterschlagung open | The player is asked whether to embezzle. |  | `amt_ProcessPrivilegeIncome` `gm_RandomMod` `d2_LoadForm` | `0x005d6d54` |
 | 4 | Form privillegien\unterschlagung open | btn2 | `blockerOk` | Waiting for command status | The player agrees and has the 4 action points; the money moves and the privilege is marked as used. | `taken = 1` | `d2_CheckActionBlocker` `cm_RequestTransferCurrencyNoKill` `cm_RequestModifyHealth` `cm_RequestChangeBits` | `0x005d6dad` |
 | 5 | Waiting for command status | step | `!acked` | Waiting for command status | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `cm_StepCommandQueue` | `0x005d6dfc` |
@@ -92,7 +92,7 @@ stateDiagram-v2
 | `points` | input | int | 4 | 0..30 | Actor action points (+0x194). |
 | `blockerOk` | input | bool | 1 |  | d2_CheckActionBlocker(actor, 4) != 0. |
 | `acked` | input | bool | 1 |  | cm_GetCommandStatus(handle) != 0. |
-| `taken` | output | bool | 0 |  | Money transfer and bit 0x400000 in field 0x1c8 were requested. |
+| `taken` | output | bool | 0 |  | Money transfer to the actor (source -1) and mask 0x400000 in field 0x1c8 were requested. The mask goes to the office holder the request names: the actor for kind 3, the person at request +0x21c for kind 4 (0x005d6d22, 0x005d6dd6). |
 | `result` | output | int | 0 |  | Value returned to the caller. |
 
 ## Sources

@@ -12,7 +12,7 @@ Menu loop inside the Brauerei (brewery). Registers the contact texts allowed by 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 8 | 12 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Brauerei contact menu](../../svg/ui/ui-d2-brauen-menu.svg)
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `ui_flags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Bit 0x200 registers the production contact, bit 0x400 the four owner contacts. |
+| `ui_flags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 registers the production contact, mask 0x400 the four owner contacts. |
 
 ## Sources
 
@@ -100,5 +100,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_OpenContactEinkaufPanel runs every frame before the click test (line 142).
-- A contact that is not registered keeps handle 0, so a click cannot match it.
+- d2_OpenContactEinkaufPanel runs every frame before the click test (line 44).
+- A contact that was never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask later clears; the guards model only the current flags.

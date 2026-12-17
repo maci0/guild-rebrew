@@ -12,7 +12,7 @@ Modal click menu for the social actions of a person. Each frame it registers con
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Social actions HUD loop](../../svg/ui/ui-d2-social-actions-hud.svg)
 
@@ -36,7 +36,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
-| Menu loop |  | normal | The three social action hotspots are offered and the game waits for a click. Frame mask 0x67fff. Status text slot widths are 0x16, 0xc and 0xc. |  |
+| Menu loop |  | normal | The three social action hotspots are offered and the game waits for a click. Frame mask 0x67fff. The third RegisterStatusText arguments are 0x16, 0xc and 0xc. |  |
 | Closed |  | final | The social actions are gone and control returns to the caller. |  |
 
 ## Transitions
@@ -45,7 +45,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Menu loop | The old status texts are cleared and the three hotspots appear. | `opened = 0`<br>`ui_mode_ended = 0` | `d2_ClearStatusTextSlots` | `d2_RunSocialActionsHud.c:22` |
 | 1 | Menu loop | click-festgeben |  | Menu loop | The player invites this person to a feast; the invitation screen opens. | `opened = 1` | `d2_ShowFestInvitation` | `d2_RunSocialActionsHud.c:29` |
-| 2 | Menu loop | click-kampf |  | Menu loop | The player picks a fight with this person; the Talente (talents) dialog opens in its mode 3. | `opened = 2` | `d2_RunTalenteDialog` | `d2_RunSocialActionsHud.c:32` |
+| 2 | Menu loop | click-kampf |  | Menu loop | The Talente (talents) dialog opens on its page 3 for this person, which this menu uses for the Kampf (fight) talents. The click itself starts no fight. | `opened = 2` | `d2_RunTalenteDialog` | `d2_RunSocialActionsHud.c:32` |
 | 3 | Menu loop | click-anschwaerzen |  | Menu loop | The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards. | `opened = 3`<br>`ui_mode_ended = 1` | `d2_ShowAnschwaerzenDialog` `d3_EndCameraAndUiMode` | `d2_RunSocialActionsHud.c:35` |
 | 4 | Menu loop | loop-end |  | Closed | The player leaves the social actions. |  |  | `d2_RunSocialActionsHud.c:23` |
 

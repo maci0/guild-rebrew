@@ -54,7 +54,10 @@
       "event": "update",
       "guard": "clicked != 0",
       "doc": "The hover texts of the market objects are registered, then a clicked object is examined.",
-      "src": "d2_UpdateMarktplatzInteractions.c:45"
+      "src": "d2_UpdateMarktplatzInteractions.c:45",
+      "calls": [
+        "RegisterStatusText"
+      ]
     },
     {
       "from": "idle",
@@ -143,7 +146,7 @@
       "calls": [
         "d2_RunSchwarzesBrettDialog"
       ],
-      "doc": "The player clicked the Schwarzes Brett (notice board): the notice board dialog opens.",
+      "doc": "The player clicked the Schwarzes Brett (notice board), by its object name ob_SCHWARZES_BRETT or contact_ob_SCHWARZES_BRETT: the notice board dialog opens.",
       "src": "d2_UpdateMarktplatzInteractions.c:70"
     },
     {
@@ -174,7 +177,7 @@
     }
   ],
   "notes": [
-    "functions.tsv lists this function for GOLD only; no GOLDTL or GOLDDETL row exists under this file.",
+    "functions.tsv lists this file for GOLD only. The GOLDTL and GOLDDETL twin is d2_HandleMarketSquareObjects (GOLDTL 0x005a3b30, RELOC, d2_HandleMarketSquareObjects.c:22) with the same logic and the Nuernberg spot fields at +0x1fc and +0x204 instead of +0x1f8 and +0x200; machine ui-d2-market-square-objects models that twin.",
     "The three contact_MARKTFLECKEN objects are registered only when the active town is named Nuernberg.",
     "The clicked variable stands for the string compares against sv_ClickedObjekt."
   ]

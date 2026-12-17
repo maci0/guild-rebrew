@@ -12,7 +12,7 @@ Modal confirm dialog that sends the selected Stadtwache (town guard) units to a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stadtwache dispatch dialog](../../svg/ui/ui-d2-stadtwache-dispatch-dialog.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 2 | Prechecks | automatic | `selected == 0` | Rejected | No unit is selected; the player is told so in a message box. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_RunStadtwacheDispatchDialog.c:77` |
 | 3 | Prechecks | automatic |  | Dialog loop | The confirmation question with the target's name appears. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunStadtwacheDispatchDialog.c:81` |
 | 4 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent to the game. | `close_requested = 1` |  | `d2_RunStadtwacheDispatchDialog.c:91` |
-| 5 | Dialog loop | confirm | `selected > 0` | Dialog loop | The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = param+1, x5c = d2_VisitedBuilding+1, ids = first 6 selected entity ids. | `sent = 1`<br>`msgbox = selected > 6 ? 2 : msgbox`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunStadtwacheDispatchDialog.c:106` |
+| 5 | Dialog loop | confirm | `selected > 0` | Dialog loop | The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = the id read at param+1 (the target), x5c = the id read at d2_VisitedBuilding+1, ids = first 6 selected entity ids. | `sent = 1`<br>`msgbox = selected > 6 ? 2 : msgbox`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunStadtwacheDispatchDialog.c:106` |
 | 6 | Dialog loop | confirm |  | Dialog loop | The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2. | `close_requested = 2` |  | `d2_RunStadtwacheDispatchDialog.c:126` |
 | 7 | Dialog loop | cancel |  | Dialog loop | The player cancels the dispatch. | `close_requested = 1` |  | `d2_RunStadtwacheDispatchDialog.c:129` |
 | 8 | Dialog loop | frame | `close_requested != 0` | Closed | The question closes after confirm, cancel or right click. |  | `d2_DestroyForm` | `d2_RunStadtwacheDispatchDialog.c:133` |

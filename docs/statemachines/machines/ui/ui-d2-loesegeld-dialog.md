@@ -12,7 +12,7 @@ Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks nee
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Loesegeld dialog](../../svg/ui/ui-d2-loesegeld-dialog.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The screen is not open. The player has not triggered it yet. |  |
 | Prechecks |  | choice | The game checks that the player may act here and that the prisoner is a kidnap victim without a ransom demand. |  |
-| Dialog loop |  | normal | The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\diebesgilde\diebesgilde_loesegeld, frame mask 0x677c7. The ransom is min(wealth, (rand * 0.5 + 0.75) * 1600000) times the weight. |  |
+| Dialog loop |  | normal | The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\diebesgilde\diebesgilde_loesegeld, frame mask 0x677c7. The ransom base is the victim's wealth unless a first roll (rand * 0.5 + 0.75) * 1600000 is below it; then a second, independent roll of the same formula is the base, which can exceed the wealth. The ransom is the base times the weight. |  |
 | Closed |  | final | The ransom dialog is gone and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm. |  |
 | Rejected |  | final | No ransom can be demanded. At most a message box explained why. No form was loaded. |  |
 
@@ -55,11 +55,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Prechecks | The player clicked the ransom hotspot in the cell. | `msgbox = 0`<br>`outcome = 0`<br>`close_requested = 0`<br>`weight_permille = 0` |  | `d2_RunLoesegeldDialog.c:98` |
-| 1 | Prechecks | automatic | `owner_blocked` | Rejected | The owner check blocks the player from acting in this building. |  | `d2_CheckOwnerBlocked` | `d2_RunLoesegeldDialog.c:99` |
+| 1 | Prechecks | automatic | `owner_blocked` | Rejected | The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns. |  | `d2_CheckOwnerBlocked` | `d2_RunLoesegeldDialog.c:99` |
 | 2 | Prechecks | automatic | `!prisoner_found` | Rejected | The cell holds no known prisoner. A message box says so. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog.c:104` |
 | 3 | Prechecks | automatic | `ransom_pending` | Rejected | A ransom demand (action 0x3e) for this prisoner is already under way. Text 0x19c9 tells the player. | `msgbox = 2` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog.c:111` |
 | 4 | Prechecks | automatic | `!kidnap_action` | Rejected | No kidnapping action (0x3d) exists for this prisoner, so there is no victim to ransom. A message box says so. | `msgbox = 3` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog.c:124` |
-| 5 | Prechecks | automatic |  | Dialog loop | The dialog opens. The asked sum is a share of the victim's wealth that grows with the value in field +0x1b1 (2, 4, 6 or 10 percent). | `weight_permille = cls >= 4 ? 100 : cls == 3 ? 60 : cls == 2 ? 40 : cls == 1 ? 20 : 0` | `gm_CalcPersonWealth` `gm_RandomFloat01` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunLoesegeldDialog.c:127` |
+| 5 | Prechecks | automatic |  | Dialog loop | The dialog opens. The asked sum is a share (2, 4, 6 or 10 percent, 0 when field +0x1b1 is 0) of a base that grows with field +0x1b1, the rounds the victim is still held. The base is the victim's wealth, or a fresh roll between 1200000 and 2000000 when a first roll of that range came out below the wealth. | `weight_permille = cls >= 4 ? 100 : cls == 3 ? 60 : cls == 2 ? 40 : cls == 1 ? 20 : 0` | `gm_CalcPersonWealth` `gm_RandomFloat01` `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunLoesegeldDialog.c:127` |
 | 6 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunLoesegeldDialog.c:166` |
 | 7 | Dialog loop | demand |  | Dialog loop | The kidnapper demands the ransom. A ransom action with the sum is sent and a confirmation (text 0x19c5) is shown. Packet type 0x3e, field +0x36 = 9, amount at +0x60. | `outcome = 1`<br>`msgbox = 4`<br>`close_requested = 1` | `cm_SendCopyEntityData` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog.c:170` |
 | 8 | Dialog loop | release |  | Dialog loop | The kidnapper lets the prisoner go. The cell is emptied, the prisoner is unblocked and text 0x19c6 confirms it. Writes -1 to building field +0x65 and sends cm_SendBlockCharacter with minus field +0x1b1. | `outcome = 2`<br>`msgbox = 5`<br>`close_requested = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_SendBlockCharacter` `d2_ShowModalMessageBox` | `d2_RunLoesegeldDialog.c:184` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `demand` | First button | d2_CurrentElementId is list item v of text 0x19c4. |
 | `release` | Second button | List item v + 1. |
 | `keep` | Third button | List item v + 2. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

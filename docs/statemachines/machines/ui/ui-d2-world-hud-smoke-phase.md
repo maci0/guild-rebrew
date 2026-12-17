@@ -12,7 +12,7 @@ Local phase counter of the town view loop that switches building smoke scripts o
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 3 | `state (local of d2_RunWorldHudLoop)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![World HUD chimney smoke phase](../../svg/ui/ui-d2-world-hud-smoke-phase.svg)
 
@@ -33,16 +33,16 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | 0 Initial | `0` | initial | The town view was just entered; chimneys keep whatever smoke they had. |  |
-| 1 Smoke stopped, waiting for opening | `1` | normal | It is night: workshop chimneys have stopped smoking and wait for the morning. |  |
-| 2 Smoke running, waiting for closing | `2` | normal | It is working time: workshop chimneys smoke. |  |
+| 1 Smoke stopped, waiting for opening | `1` | normal | It is outside opening hours: every building smoke script has been stopped and the loop waits for the opening hour. |  |
+| 2 Smoke running, waiting for closing | `2` | normal | It is within opening hours: buildings smoke. |  |
 | 3 Smoke stopped, final | `3` | normal | No branch handles 3; smoke is not restarted until the HUD loop is entered again. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Initial | frame | `!open` | 1 Smoke stopped, waiting for opening | Closing time has come, so all workshop chimney smoke is switched off. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_RequestScriptExit` | `d2_RunWorldHudLoop.c:127` |
-| 1 | 1 Smoke stopped, waiting for opening | frame | `open` | 2 Smoke running, waiting for closing | Opening time has come, so chimney smoke is started on every workshop that lacks it. | `smoke = 1` | `gm_StartFilteredEntitySearch` `gm_UpdateBuildingSmokeEffect` | `d2_RunWorldHudLoop.c:144` |
+| 0 | 0 Initial | frame | `!open` | 1 Smoke stopped, waiting for opening | The hour is outside opening hours, so the smoke script of every building that has one is ended and its id cleared to -1. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_RequestScriptExit` | `d2_RunWorldHudLoop.c:127` |
+| 1 | 1 Smoke stopped, waiting for opening | frame | `open` | 2 Smoke running, waiting for closing | Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script. | `smoke = 1` | `gm_StartFilteredEntitySearch` `gm_UpdateBuildingSmokeEffect` | `d2_RunWorldHudLoop.c:144` |
 | 2 | 2 Smoke running, waiting for closing | frame | `!open` | 3 Smoke stopped, final | Closing time has come again and the smoke is switched off for good in this visit. | `smoke = 0` | `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_RequestScriptExit` | `d2_RunWorldHudLoop.c:157` |
 
 ## Events
@@ -56,7 +56,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `open` | input | bool | 0 |  | Game hour is at or after gm_BuildingOpenHours[season] and before gm_BuildingCloseHours[season]. The season is read once when the loop starts. |
-| `smoke` | output | bool | 1 |  | Smoke scripts of type 6 buildings are running. |
+| `smoke` | output | bool | 1 |  | Building smoke scripts are running. The searches use gm_StartFilteredEntitySearch(1, 6), filter tag 6 (any record), so every building record is visited, not one building type. |
 
 ## Sources
 

@@ -163,9 +163,10 @@
     "ret = mission_ret"
    ],
    "calls": [
+    "d2_SelectRadioGroup",
     "d2_ChooseMission"
    ],
-   "doc": "The mission was not confirmed, so the list stays.",
+   "doc": "The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission).",
    "src": "d2_RunChooseHistoryLevelDialog.c:102"
   }
  ],
@@ -173,6 +174,7 @@
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "No right click, Esc or cancel handling exists in this loop.",
   "The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (lines 70 and 107).",
-  "The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled."
+  "The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.",
+  "GOLD body GOLD.d2_RunChooseHistoryLevelDialog.c (GOLD 0x004b4280, no match status) was compared with GOLD native code: the same flow, with accept action 0 (test eax, eax at 0x004b43f4), d2_SetElementEnabledVisibility instead of d2_SetElementEnabled, d2_FreeWindowSlot instead of d2_DestroyForm and the loop key 0x4b4040 (d2_RunChooseMissionDialogGold)."
  ]
 }

@@ -12,7 +12,7 @@ Modal dialog Panel_Gebaeude_Raum_Erweitern that lists the rooms a production bui
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Room upgrade dialog](../../svg/ui/ui-d2-room-upgrade-dialog.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 2 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog. | `close_requested = 1` |  | `0x005c2d6b` |
 | 3 | Dialog loop | press-room | `row_available` | Check order | The player asks to build the clicked room. |  |  | `0x005c2d9a` |
 | 4 | Check order | automatic | `at_limit` | Dialog loop | The building already has or is building as many rooms as its type allows. The player is told so. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x005c2dfb` |
-| 5 | Check order | automatic | `!can_pay` | Dialog loop | The player cannot afford the room. Nothing happens. Nothing is sent and no message is shown by this function. |  | `gm_CheckEntityStock` | `0x005c2e3e` |
+| 5 | Check order | automatic | `!can_pay` | Dialog loop | The player cannot afford the room. Nothing is paid or sent and the dialog stays open. gm_CheckEntityStock itself shows the not enough money message (text 0x75). |  | `gm_CheckEntityStock` | `0x005c2e3e` |
 | 6 | Check order | automatic |  | Dialog loop | The player pays the price and the build order for the room goes to the server. Packet: type 0x1f, +8 local player entity id, +0xc and +0x58 building id, game time, +0x36 = 1, +0x5c room type. Credits move from the player to -1. Log tag at 0x6ac618. | `sent++` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c2ef7` |
 | 7 | Dialog loop | frame | `close_requested \|\| building_lost` | Closed | The player closed the dialog, or the building was lost or marked as unusable while the dialog was open. The building test at 0x005c2d49 runs at the top of each loop pass and sets d2_DialogCloseRequested. |  | `gm_SearchTable67` `d2_DestroyForm` | `0x005c30af` |
 | 8 | Dialog loop | frame |  | Dialog loop | The dialog stays open. Progress bars, installed notes and the count of remaining rooms are refreshed. |  | `he_StartHandlungSearch` `he_fn_Handlung` `gm_GetElapsedMinutes` `gm_QueryEntities` `d2_SetLabelText` `io_AppendText` | `0x005c30af` |

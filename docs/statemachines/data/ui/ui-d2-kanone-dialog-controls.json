@@ -53,14 +53,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1)."
+      "doc": "Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:193), while gm_CanFireCannonShot gets the clamped level."
     },
     {
       "name": "busy",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the dword at res + 4."
+      "doc": "Mask 2 of the dword at res + 4."
     },
     {
       "name": "ammo1_enabled",
