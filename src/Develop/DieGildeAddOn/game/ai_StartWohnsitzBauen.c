@@ -103,9 +103,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 								bid = *q;
 								j = 0;
 								if (bid != 7) {
-									while (chain[j] != bid) {
-										j += 1;
-										j += 1;
+									while (chain[++j] != bid) {
 									}
 								}
 								cmd.f1 = chain[j - 1];
