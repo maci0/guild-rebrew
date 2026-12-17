@@ -150,10 +150,7 @@ int d2_RunChooseHistoryDialog(void)
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry) {
-			if (v2) {
-				goto apply_mission_selection;
-			}
+		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry || v2) {
 			if (!v2) {
 				if (d2_CurrentElementId == firstOption) {
 					hst_SetHistoryScrollModeFlag(1);
@@ -179,7 +176,6 @@ int d2_RunChooseHistoryDialog(void)
 				v13 = d2_RunChooseMissionDialog();
 				d2_SetFormVisibility(obj, 1);
 			}
-		apply_mission_selection:
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
 			if (v13 != 0xff || v2) {
@@ -238,7 +234,7 @@ int d2_RunChooseHistoryDialog(void)
 			}
 			d2_SetFormVisibility(obj, 1);
 		}
-		else if (!v2 && d2_DialogButtonAction == 1) {
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		r = main_RunFrameLoop(HISTORY_CALLBACK, 0xc6);
