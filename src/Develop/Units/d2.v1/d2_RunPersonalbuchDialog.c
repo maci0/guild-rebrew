@@ -142,6 +142,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int nSlots;
 	int hD;
 	int hE;
+	int hF;
 	Row gage;
 	char pkt[0xfc];
 	Row rows[12];
@@ -169,7 +170,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	hA = -1;
 	sel = -1;
 	hB = -1;
-	hC = -1;
+	hF = -1;
 	hD = -1;
 
 	win = d2_OpenJournalBook(
@@ -386,7 +387,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 			else if (gage.row_state == 1) {
 				d2_SetForm(gage.window_id, 2);
 				io_AppendText((char*) ((int) str_dollar_C));
-				hB = d2_GetWindowListItem(
+				hF = d2_GetWindowListItem(
 					gage.window_id,
 					2,
 					io_AppendText((char*) 0x1a21, *(unsigned short*) gage.entity_record)
@@ -434,7 +435,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		if (*(int*) ((int) &d2_DialogButtonAction) == -1) {
 			goto after2;
 		}
-		if (*(int*) ((int) &d2_CurrentElementId) != hE) {
+		if (*(int*) ((int) &d2_CurrentElementId) != hF) {
 			goto after2;
 		}
 		if (gage.entity_record == 0) {
@@ -464,7 +465,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 			io_AppendText((char*) ((int) str_dollar_C));
 		}
 		hA = -1;
-		hB = -1;
+		hF = -1;
 		sel = -1;
 
 	after2:
