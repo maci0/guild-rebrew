@@ -2164,9 +2164,6 @@ done:
 #undef vfs_READ_MEMORY_FLAG
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-struct z_stream_s;
-extern int vfs_InflateClientStream(struct z_stream_s* zstrm, int flush);
-
 /* ADDRESS: GOLDTL 0x004306b0 */
 /* ADDRESS: GOLDDE 0x00429ec0 */
 int vfs_ReadData(char* buf, int size, int count, char* stream)
@@ -2212,7 +2209,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		if (flags & 8) {
 			*(char**) (stream + 0x10c) = buf;
 			*(int*) (stream + 0x110) = total;
-			vfs_InflateClientStream((struct z_stream_s*) zstrm, 2);
+			inflate((z_streamp) zstrm, 2);
 			result = total - *(int*) (stream + 0x110);
 			goto done;
 		}
@@ -2275,8 +2272,6 @@ done:
 #endif
 
 #if defined(REBREW_GOLD)
-int vfs_InflateClientStream(z_streamp, int);
-
 /* ADDRESS: GOLD 0x00430bd0 */
 int vfs_ReadData(char* buffer, int size, int count, char* file)
 {
@@ -2311,7 +2306,7 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
 		if (flags & 8) {
 			*(void**) (file + 0x10c) = buffer;
 			*(unsigned int*) (file + 0x110) = bytes;
-			vfs_InflateClientStream((z_streamp) (file + 0x100), 2);
+			inflate((z_streamp) (file + 0x100), 2);
 			result = bytes - *(unsigned int*) (file + 0x110);
 			goto done;
 		}

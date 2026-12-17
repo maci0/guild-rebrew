@@ -59,25 +59,7 @@ provenance; W031: unchecked/stale type bindings).
    `cm_ExProdObjekt`, `gm_ResolveEntityRecord`, `gm_AssignBuildingOwner` and
    `gm_ResolveEntitySlot`. The earlier `gm_ff_Objekt` review was incomplete.
    Check current bindings and whole-TU results first. [Provenance](provenance.md)
-4. Resolve a GoldTL zlib candidate still bound to a loose game source.
-   The vendored `deflateCopy` body compares as `RELOC` at the native address
-   below, but its relocation bindings remain unresolved. The current GoldTL
-   link map contains both the vendored and loose bodies at different
-   addresses. Trace their callers, selected object contributions and
-   placement before replacing a provider; removing a duplicate must preserve
-   the existing linked bytes.
-   The other rows formerly listed here are already bound elsewhere:
-   `deflate_fast` to `references/zlib/deflate.c`, `inflate_set_dictionary`,
-   `zError` and `zcfree` as `LIBRARY`, and `0x0045fd70` / `0x004616e0` as the game bodies `InflateClientBlocks` and
-   `vfs_InflateClientStream` in `src/Develop/Units/vfs/`. The comparison found
-   no vendor match for `fcn_00401000`.
-   [Vendoring](vendoring.md) · [Provenance](provenance.md)
-
-   | GoldTL VA | Vendored candidate | Current loose verdict |
-   | --- | --- | --- |
-   | 0x0045dfd0 | `deflateCopy` | `RELOC` (`CopyClientDeflateStream`) |
-
-5. Review unknown names and source placement as evidence becomes available.
+4. Review unknown names and source placement as evidence becomes available.
    Check shared declarations and data bindings before renaming a file or
    symbol. [Naming conventions](naming_conventions.md) · [Source layout](source-layout.md)
 

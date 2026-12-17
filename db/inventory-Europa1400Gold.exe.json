@@ -8838,8 +8838,17 @@
   },
   {
     "va": 4601952,
-    "size": 3152,
-    "name": "fcn.00463860"
+    "size": 3140,
+    "name": "fcn.00463860",
+    "extent_history": [
+      {
+        "old_size": 3152,
+        "new_size": 3140,
+        "reason": "GOLD inflate_blocks ends at 0x4644a4 like its GOLDTL/GOLDDE twins (3140 bytes, all matching references/zlib/infblock.c); 0x4644a4-0x4644af is NOP padding before inflate_blocks_free 0x4644b0",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T03:11:01.418236+00:00"
+      }
+    ]
   },
   {
     "va": 4605104,
