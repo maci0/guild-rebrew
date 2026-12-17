@@ -236,7 +236,14 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 
 	main_LoadMessageFilterMask((char*) ADDR_7E22C0);
 
-	GetPrivateProfileStringA("Network", "Server", "Server\\Server.dll", (char*) ADDR_7E1BE0, 0x104, (char*) ADDR_7E22C0);
+	GetPrivateProfileStringA(
+		"Network",
+		"Server",
+		"Server\\Server.dll",
+		(char*) ADDR_7E1BE0,
+		0x104,
+		(char*) ADDR_7E22C0
+	);
 #if defined(REBREW_GOLD)
 	n = 0;
 	do {
@@ -278,8 +285,22 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 	}
 
 	GetPrivateProfileStringA("General", "GfxPath", "\\project\\gfx\\", (char*) ADDR_6A3448, 0x104, (char*) ADDR_7E22C0);
-	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", (char*) ADDR_6A3550, 0x104, (char*) ADDR_7E22C0);
-	GetPrivateProfileStringA("General", "MoviePath", "\\project\\movie\\", (char*) ADDR_6A3658, 0x104, (char*) ADDR_7E22C0);
+	GetPrivateProfileStringA(
+		"General",
+		"GamePath",
+		"\\project\\game\\",
+		(char*) ADDR_6A3550,
+		0x104,
+		(char*) ADDR_7E22C0
+	);
+	GetPrivateProfileStringA(
+		"General",
+		"MoviePath",
+		"\\project\\movie\\",
+		(char*) ADDR_6A3658,
+		0x104,
+		(char*) ADDR_7E22C0
+	);
 	GetPrivateProfileStringA("General", "Language", "german", main_IniLanguage, 0x40, (char*) ADDR_7E22C0);
 	main_SetLanguageByName(main_IniLanguage);
 	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, (char*) ADDR_7E22C0);
