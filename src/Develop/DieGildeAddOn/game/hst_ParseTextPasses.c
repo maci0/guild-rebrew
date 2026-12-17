@@ -38,17 +38,63 @@ void d2_ShowHistoryScrollDialog(int arg)
 {
 	int h;
 	int w;
-	int* volatile q;
+	int* q;
 	char name[0x100], text[0x1fb8];
-	volatile char* p;
-	volatile int sz;
 
-	p = name;
-	sz = sizeof(name);
-	memset((void*) p, 0, sz);
-	p = text;
-	sz = sizeof(text);
-	memset((void*) p, 0, sz);
+	{
+		char* p;
+		int len;
+
+		len = sizeof(name);
+		p = name;
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
+		__asm {
+			mov edi, p
+			mov ebx, len
+			xor eax, eax
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short L1
+			rep stosb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep stosd
+		L1:
+			add ecx, ebx
+			rep stosb
+		}
+		/* clang-format on */
+	}
+	{
+		char* p;
+		int len;
+
+		len = sizeof(text);
+		p = text;
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+		/* clang-format off */
+		__asm {
+			mov edi, p
+			mov ebx, len
+			xor eax, eax
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short L2
+			rep stosb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep stosd
+		L2:
+			add ecx, ebx
+			rep stosb
+		}
+		/* clang-format on */
+	}
 	if (hst_ReadNextChronicleEntry((int) name, text, arg) == 1) {
 		h = d2_CreateScrollPerga();
 		d2_SetOverlayAnimation(0, 0);
@@ -67,12 +113,60 @@ void d2_ShowHistoryScrollDialog(int arg)
 		do {
 			d2_UpdateScrollPerga();
 			if (d2_DialogButtonAction == 0) {
-				p = text;
-				sz = sizeof(text);
-				memset((void*) p, 0, sz);
-				p = name;
-				sz = sizeof(name);
-				memset((void*) p, 0, sz);
+				{
+					char* p;
+					int len;
+
+					len = sizeof(text);
+					p = text;
+					/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+					/* clang-format off */
+					__asm {
+						mov edi, p
+						mov ebx, len
+						xor eax, eax
+						lea ecx, [edi+edi*2]
+						and ecx, 3
+						sub ebx, ecx
+						jle short L3
+						rep stosb
+						mov ecx, ebx
+						and ebx, 3
+						shr ecx, 2
+						rep stosd
+					L3:
+						add ecx, ebx
+						rep stosb
+					}
+					/* clang-format on */
+				}
+				{
+					char* p;
+					int len;
+
+					len = sizeof(name);
+					p = name;
+					/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
+					/* clang-format off */
+					__asm {
+						mov edi, p
+						mov ebx, len
+						xor eax, eax
+						lea ecx, [edi+edi*2]
+						and ecx, 3
+						sub ebx, ecx
+						jle short L4
+						rep stosb
+						mov ecx, ebx
+						and ebx, 3
+						shr ecx, 2
+						rep stosd
+					L4:
+						add ecx, ebx
+						rep stosb
+					}
+					/* clang-format on */
+				}
 				if (hst_ReadNextChronicleEntry((int) name, text, arg) != 1) {
 					d2_DialogCloseRequested = 1;
 				}
