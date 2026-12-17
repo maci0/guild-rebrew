@@ -123523,26 +123523,26 @@ name = "he_RegisterCoreActionHandlers"
 similarity = 79.545454
 
 ["GOLD.0x0056d2f0".verification]
-source_hash = "7e93ba95f2d23a3bcad77823e597a7521d5879c3c31c53404f571d3fc1c77ff4"
+source_hash = "9f5d369642da29813094402a5fdde20d1f231abf45446257a7727a3d71e7f33f"
 reference_hash = "fa11aeaa595b5ee04158c53dc2e907182f1ba05c4a5e7e5cd3349e463fcde67a"
 reference_size = "450"
-headers_hash = "1d8a057ca393462bc540361fb20925597e77195758e10333d2557ea49095a607"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "11aa81e2ae2dd49f9cde083c3e9586ddc5e66dc0edd8967f62ef99693ee6c78f"
+compiler_hash = "d0c274b3238388b1e08aff5e699ee1c47a75b955f23809215f743d9d6ff41e08"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x56d2f0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7ec37f5e462468926c0236c58fa74da61302c3a4a40cc727f49c5cdf94c49a62"
+input_hash = "bd583a90c44311bf602fcc47ed70afea749a892383307a040395f588f98571cf"
 aligned_pairs = 105
 target_instructions = 132
 candidate_instructions = 132
 hunks = 16
 similarity = 79.545454
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:37:34+00:00"
 
 [["GOLD.0x0056d2f0".status_history]]
 old_status = "RELOC"
@@ -275068,26 +275068,26 @@ name = "he_RegisterCoreActionHandlers"
 similarity = 79.545454
 
 ["GOLDTL.0x00575710".verification]
-source_hash = "7e93ba95f2d23a3bcad77823e597a7521d5879c3c31c53404f571d3fc1c77ff4"
+source_hash = "9f5d369642da29813094402a5fdde20d1f231abf45446257a7727a3d71e7f33f"
 reference_hash = "55d92245c8309a9ec169bce6ca4fd3c0a3776ac40a55cd49da14507f8ccae187"
 reference_size = "450"
-headers_hash = "1d8a057ca393462bc540361fb20925597e77195758e10333d2557ea49095a607"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "11aa81e2ae2dd49f9cde083c3e9586ddc5e66dc0edd8967f62ef99693ee6c78f"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x575710"
 context_hash = ""
 defines = "(none)"
-input_hash = "ceda662d82f68e9fc15c453eadaf104b11f89a53db62a7e3830247612c22052e"
+input_hash = "4f9ded07f75f9d1f75f708418f9cfa512099056d2e0763caf1e3670e3d9e93b3"
 aligned_pairs = 105
 target_instructions = 132
 candidate_instructions = 132
 hunks = 16
 similarity = 79.545454
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:28+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:37:31+00:00"
 
 [["GOLDTL.0x00575710".status_history]]
 old_status = "RELOC"
@@ -1016590,26 +1016590,26 @@ updated_by = "test"
 updated_at = "2026-12-03T11:32:16+00:00"
 
 ["GOLDDE.0x0055b660".verification]
-source_hash = "7e93ba95f2d23a3bcad77823e597a7521d5879c3c31c53404f571d3fc1c77ff4"
+source_hash = "9f5d369642da29813094402a5fdde20d1f231abf45446257a7727a3d71e7f33f"
 reference_hash = "4a78daa244f0c930d0e81098cf3477aa9b69398daf51033a9332f680672f16ee"
 reference_size = "450"
-headers_hash = "1d8a057ca393462bc540361fb20925597e77195758e10333d2557ea49095a607"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "11aa81e2ae2dd49f9cde083c3e9586ddc5e66dc0edd8967f62ef99693ee6c78f"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x55b660"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "f90623d04988f098b101457e0d120010f214f7865621e18b3509ba8b4e71894d"
+input_hash = "f9c7191f1494ada58f76f47d749e104d9230e0712b9c85bbae96c2a72855c1e5"
 aligned_pairs = 105
 target_instructions = 132
 candidate_instructions = 132
 hunks = 16
 similarity = 79.545454
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:40+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:37:38+00:00"
 
 [["GOLDDE.0x0055b660".status_history]]
 old_status = "RELOC"
@@ -1134873,3 +1134873,217 @@ file = "src/library_libcmt.h"
 symbol = "__allshl"
 name = "_allshl"
 kind = "LIBRARY"
+
+["GOLDTL.0x00572770"]
+size = 1
+updated_by = "test"
+updated_at = "2026-12-17T02:37:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunFreieArbeit.c"
+name = "he_RunFreieArbeit"
+symbol = "_he_RunFreieArbeit"
+kind = "FUNCTION"
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00572770".verification]
+source_hash = "768faa9a7bc9afc6be153dd4673a88ca8d970825288ff3a5ce07f886ec8ebb00"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x572770"
+context_hash = ""
+defines = "(none)"
+input_hash = "0ea6ff1b22693699e28170733d0cbfdc31be7ea098a11b83ad9788e80bbede2f"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:08+00:00"
+
+[["GOLDTL.0x00572770".binding_history]]
+action = "rebind"
+reason = "GOLDTL he_RegisterCoreActionHandlers 0x57577c pushes 0x572770 as the action 5 run handler; native body is a single ret"
+changed_at = "2026-12-17T02:36:49.274011+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00572770".binding_history.previous]
+size = 1
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00572770".binding_history.previous.verification]
+source_hash = "768faa9a7bc9afc6be153dd4673a88ca8d970825288ff3a5ce07f886ec8ebb00"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x572770"
+context_hash = ""
+defines = "(none)"
+input_hash = "0ea6ff1b22693699e28170733d0cbfdc31be7ea098a11b83ad9788e80bbede2f"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:08+00:00"
+
+["GOLDTL.0x00572770".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_RunFreieArbeit.c"
+name = "he_RunFreieArbeit"
+symbol = "_he_RunFreieArbeit"
+kind = "FUNCTION"
+["GOLDTL.0x00575450"]
+size = 1
+updated_by = "test"
+updated_at = "2026-12-17T02:37:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeBauen.c"
+name = "he_StartGebaeudeBauen"
+symbol = "_he_StartGebaeudeBauen"
+kind = "FUNCTION"
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00575450".verification]
+source_hash = "12dd2c48ca2f0a03d594520e6aa59e272b7f2525b718981f559f515491fafc90"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x575450"
+context_hash = ""
+defines = "(none)"
+input_hash = "74be03f775da30f8a559b823224f1c41ffb599415666339bbcc8c1698c39fb8f"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:16+00:00"
+
+[["GOLDTL.0x00575450".binding_history]]
+action = "rebind"
+reason = "GOLDTL he_RegisterCoreActionHandlers 0x575880 pushes 0x575450 as the action 0xe start handler; native body is a single ret"
+changed_at = "2026-12-17T02:36:54.480828+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00575450".binding_history.previous]
+size = 1
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00575450".binding_history.previous.verification]
+source_hash = "12dd2c48ca2f0a03d594520e6aa59e272b7f2525b718981f559f515491fafc90"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x575450"
+context_hash = ""
+defines = "(none)"
+input_hash = "74be03f775da30f8a559b823224f1c41ffb599415666339bbcc8c1698c39fb8f"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:16+00:00"
+
+["GOLDTL.0x00575450".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeBauen.c"
+name = "he_StartGebaeudeBauen"
+symbol = "_he_StartGebaeudeBauen"
+kind = "FUNCTION"
+["GOLDTL.0x00575460"]
+size = 1
+updated_by = "test"
+updated_at = "2026-12-17T02:37:24+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeBauen.c"
+name = "he_RunGebaeudeBauen"
+symbol = "_he_RunGebaeudeBauen"
+kind = "FUNCTION"
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00575460".verification]
+source_hash = "70c71250fe0e9ad95e82096f550c42a755acfa3a315c4f8a3e7effe27875257d"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x575460"
+context_hash = ""
+defines = "(none)"
+input_hash = "fceb4e7511924913b1f57815025dfea6c44388cdc599918aca9a229568d1c4ab"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:24+00:00"
+
+[["GOLDTL.0x00575460".binding_history]]
+action = "rebind"
+reason = "GOLDTL he_RegisterCoreActionHandlers 0x57587b pushes 0x575460 as the action 0xe run handler; native body is a single ret"
+changed_at = "2026-12-17T02:37:00.458365+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00575460".binding_history.previous]
+size = 1
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00575460".binding_history.previous.verification]
+source_hash = "70c71250fe0e9ad95e82096f550c42a755acfa3a315c4f8a3e7effe27875257d"
+reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+reference_size = "1"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c6674c561ea319a29fe08d789ce476e52cb5a149a5d8bd171dad4f82acec6579"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x575460"
+context_hash = ""
+defines = "(none)"
+input_hash = "fceb4e7511924913b1f57815025dfea6c44388cdc599918aca9a229568d1c4ab"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-17T02:36:24+00:00"
+
+["GOLDTL.0x00575460".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeBauen.c"
+name = "he_RunGebaeudeBauen"
+symbol = "_he_RunGebaeudeBauen"
+kind = "FUNCTION"
