@@ -115,7 +115,7 @@ void he_RunAngriff(char* ent)
 		((HE_ACTION_RECORD*) ent)->action_state = 2;
 		return;
 	case 2:
-		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 		if (e2 == 0) {
 			((HE_ACTION_RECORD*) ent)->action_state = -1;
 			return;
