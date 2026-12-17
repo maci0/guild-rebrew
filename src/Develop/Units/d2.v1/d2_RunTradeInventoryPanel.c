@@ -1650,8 +1650,8 @@ l_5bcb82:
 		}
 		cm_SendSellObjekt(
 			*(int*) (((int) (gm_EntitySlotTable + 4)) + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
-			slot_value,
 			h->entity_id.s32,
+			slot_value,
 			i,
 			f.trade_town_index,
 			0
