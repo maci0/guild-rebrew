@@ -92,6 +92,17 @@ def baseline_overlay(sdk_overlay):
     path.write_text(json.dumps(overlay))
     return "--vfsoverlay=" + str(path)
 
+@cache
+def line_filter_argument():
+    # A large commit's filter exceeds the per-argument limit (E2BIG), so pass
+    # it through a response file. Single quotes keep the JSON literal.
+    argument = "--line-filter=" + json.dumps(filters)
+    if "'" in argument:
+        sys.exit("clang-tidy hook: a staged path contains a single quote")
+    path = Path(overlays.name) / "line-filter.rsp"
+    path.write_text("'" + argument + "'\n")
+    return "@" + str(path)
+
 def errors(output):
     return re.findall(r"(?m)^.*\b(?:fatal )?error: .*$", output)
 
@@ -174,7 +185,7 @@ for name in filenames:
             continue
         arguments.append("-ferror-limit=0")
         result = subprocess.run([
-            *command, *overlay_flags, "--line-filter=" + json.dumps(filters), *arguments,
+            *command, *overlay_flags, line_filter_argument(), *arguments,
         ], capture_output=True, text=True)
         output = result.stdout + result.stderr
         # Clang compiler errors ignore the line filter. Discount only errors
