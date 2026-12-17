@@ -701417,27 +701417,33 @@ file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 symbol = "_he_RunEinbruch"
 name = "he_RunEinbruch"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
+updated_by = "test"
+updated_at = "2026-12-17T08:17:24+00:00"
+status = "SIZE_MISMATCH"
 blocker = "float compare and flag-store block not reachable from plain C: native @0x56a84e emits call gm_RandomFloat01; fld; fld; fmul qword [0x665ed0]; fsubp st(1); fst [esp+0x10]; fcompp; fnstsw ax; and eax,0x4100; jne; mov [esp+0x14],1; jmp; mov [esp+0x14],0 (58 bytes). Plain source cannot emit the non-popping fst, because fv is dead after the compare so the compiler fuses the subtraction into the comparison, and the jne polarity needs the negated condition !(fv > rnd). The mov 1/jmp/mov 0 if-else body is never emitted for two simple stores: this compiler merges to one hoisted store plus one conditional store. Only a volatile qualifier forces fst, and it is match-neutral with no native evidence, so it was rejected"
+similarity = 81.354549
 
 ["GOLDTL.0x00569ff0".verification]
-source_hash = "ee14187f51aeeb47b29fe15986e7ba3665bda12df36c1d4ca4b5d05d917594a3"
+source_hash = "7e8faa3b77e41c77c551f6067796463902efc1fbe7b088be27edc33995500cab"
 reference_hash = "9fc3617384c7478cba05636e1f4460a666a2570b80484f6b9bd5e33915cf197f"
 reference_size = "3772"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ee2a7ba71128a7a5f141c89ff77ffafa305188730195a02693d575d0c24e4133"
+headers_hash = "f3ff81dd701da0c1a432af7af209253dee4622519f7057f3e821bb80b9a6e88c"
+compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x569ff0"
 context_hash = ""
-defines = "[]"
-input_hash = "7ced6dcdbfe4578da32adae5cfd7c53a3653f64cb34977e9b859a2b2796c5884"
-status = "STUB"
+defines = "(none)"
+input_hash = "95bdb266aef53b99c7be75f070fa3be210e0c7ef41a205f3e9afaeb6e2154783"
+aligned_pairs = 997
+target_instructions = 1224
+candidate_instructions = 1227
+hunks = 170
+similarity = 81.354549
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-03T07:38:04+00:00"
+measured_at = "2026-12-17T08:17:24+00:00"
 
 [["GOLDTL.0x00569ff0".status_history]]
 old_status = "STUB"
@@ -701450,34 +701456,46 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-02T22:51:13.130662+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x00569ff0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:17:24.438905+00:00"
+updated_by = "test"
 ["GOLDTL.0x0050a7e0"]
 size = 3872
 file = "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c"
 symbol = "_gm_AllocClientSpieler"
 name = "gm_AllocClientSpieler"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T08:27:25+00:00"
-status = "STUB"
-blocker = "Partial reconstruction kept (no STUB): SIZE_MISMATCH 4/3872, obj 107. Recovered: the two 0x7f4ca0/0x7f4ca2 type-table scans (540-byte stride, 0x300 bound, word 0xffff / byte 0x0f sentinels) and the 0x773d70 decrement on a 0x0f hit. Remaining: the action-table dispatch after 0x50a851 (0x64d41a/0x4eef70/0x42e410/0x42e450/0x4fdec0/0x42e470/0x64d228 calls and the 0x773d70/0x773d74 handlers), i.e. nearly the whole 3872-byte body."
+updated_by = "blocker"
+updated_at = "2026-12-17T08:17:51+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Object is 3855 bytes against 3872, 791 of 1102 instructions aligned in 200 hunks. The native slot scans keep the index in esi and mirror it to a stack slot, and later keep the action counter at 0x773d70 in ebx; this C holds the index in edx and the counter in memory, so register allocation diverges from the first scan on and the rest of the body needs statement and variable-lifetime work."
 blocker_delta = 3868
+similarity = 72.204472
 
 ["GOLDTL.0x0050a7e0".verification]
-source_hash = "73c379520d7bbc410ccafdecd960ed475e553db7b083f09f7c87d84d7d4078ac"
+source_hash = "67d285c15d68dff966e8aa6f37238f1f6f5ceff986562dc926fab373d061fd1c"
 reference_hash = "eb5f5d927dfb20803364fe0ad3cd6eee86ea6eee8d269c358a906ee7367a74d3"
 reference_size = "3872"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "92446fa5a7edfb0046a864dba70193f19c7917f7c4c64e30feb1c14855cc447b"
+headers_hash = "85d5c6b5aa15a83a187cbeec660bc554cc590e47d99a3334272be8e96ef29e3e"
+compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50a7e0"
 context_hash = ""
-defines = "[]"
-input_hash = "d49125fff72e7d483b2a935c49b598c28866e8a876727d53187f0bd2c27a4cf5"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:20:00+00:00"
+defines = "(none)"
+input_hash = "477c4a873f64f520e8db28c8db1ce63c407e98e8f19d03f51c23332fc9d28262"
+aligned_pairs = 791
+target_instructions = 1102
+candidate_instructions = 1089
+hunks = 200
+similarity = 72.204472
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:17:30+00:00"
 
 [["GOLDTL.0x0050a7e0".status_history]]
 old_status = "STUB"
@@ -701489,6 +701507,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-02T16:37:37.513479+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0050a7e0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:17:30.048057+00:00"
 updated_by = "test"
 ["GOLDTL.0x00614ede"]
 size = 3892
