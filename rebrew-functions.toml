@@ -685171,14 +685171,14 @@ source_hash = "75a346227db9633550b001f8f76261c3b2ed67310503c8d7ab7be89653cf1ea1"
 reference_hash = "eee82a51e50f76728e773e452ec0c85f74f85db47788724044e8ef206f02dff7"
 reference_size = "5"
 headers_hash = "7fa87fffdadcae2ec5a7b930056946cc526a8dd2f8daca1c37ea3fbd592a0a7a"
-compiler_hash = "11823b8b00ded9efb721e552d6c29d5511beddf00583b5207badab107a7c1a7d"
+compiler_hash = "728cd745ea3000a1889573e46713e06c0645ea3f09ff32502e5531c69b805bc7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x524b40"
 context_hash = ""
 defines = "(none)"
-input_hash = "df0406aa8f55e5f1527f0cb3a9e5ef72b4f95e4f80f9d9f1d44fa6a98ad3e419"
+input_hash = "36ad0da5bdb39a51d87239ccf52db4626428741cf36933e48ace98b23b6589f5"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -685186,7 +685186,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T02:12:14+00:00"
+measured_at = "2026-12-17T02:38:33+00:00"
 
 [["GOLDTL.0x00524b40".status_history]]
 old_status = "STUB"
@@ -850541,37 +850541,37 @@ name = "d3_UpdateViewFrustum"
 symbol = "_d3_UpdateViewFrustum"
 kind = "FUNCTION"
 ["GOLD.0x0051fbb0"]
-size = 1152
+size = 5
 updated_by = "test"
-updated_at = "2026-12-17T02:12:18+00:00"
+updated_at = "2026-12-17T02:38:37+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_ReloadAvatarStatesWrapper.c"
 name = "ls_ReloadAvatarStatesWrapper"
 symbol = "_ls_ReloadAvatarStatesWrapper"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 0.465116
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0051fbb0".verification]
 source_hash = "75a346227db9633550b001f8f76261c3b2ed67310503c8d7ab7be89653cf1ea1"
-reference_hash = "42a112e0c7a1ec0757dad4ce6a4886a8208c95541d73d11d2b25e461ecb1d551"
-reference_size = "1152"
+reference_hash = "46b8353dbef911437959024434100ddec92893109e8ca91cef2da7badc81a0f5"
+reference_size = "5"
 headers_hash = "7fa87fffdadcae2ec5a7b930056946cc526a8dd2f8daca1c37ea3fbd592a0a7a"
-compiler_hash = "e4c740cb4c4673f838eb8e4e8f8ffe3e15d9905a7c07c5039f43dad0701f8e51"
+compiler_hash = "4af94441747d5dab49f6776cd9b1fda98a751ab24a0f6595d974994afbbfd9c0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x51fbb0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a4d41ad0148756b14c21a3830ddbe00b1deb409ab54ac238701a87afa9d12844"
+input_hash = "2a2c0ed947ff8fe5c90a45fbc18f548fd70c83979a7a69a529a5d1260e054fab"
 aligned_pairs = 1
-target_instructions = 429
+target_instructions = 1
 candidate_instructions = 1
-hunks = 1
-similarity = 0.465116
-status = "STUB"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T02:12:18+00:00"
+measured_at = "2026-12-17T02:38:37+00:00"
 
 [["GOLD.0x0051fbb0".binding_history]]
 action = "retire"
@@ -850638,6 +850638,12 @@ file = "src/Develop/DieGildeAddOn/loadsave/ls_ReloadAvatarStatesWrapper.c"
 name = "ls_ReloadAvatarStatesWrapper"
 symbol = "_ls_ReloadAvatarStatesWrapper"
 kind = "FUNCTION"
+
+[["GOLD.0x0051fbb0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T02:38:37.168936+00:00"
+updated_by = "test"
 ["GOLD.0x00519d50"]
 size = 1145
 updated_by = "test"
@@ -1104128,14 +1104134,14 @@ source_hash = "75a346227db9633550b001f8f76261c3b2ed67310503c8d7ab7be89653cf1ea1"
 reference_hash = "2db4e55520a73ffc014c0973a6f1c002d2612f8745122c4d8bc6ad54620760af"
 reference_size = "5"
 headers_hash = "7fa87fffdadcae2ec5a7b930056946cc526a8dd2f8daca1c37ea3fbd592a0a7a"
-compiler_hash = "11823b8b00ded9efb721e552d6c29d5511beddf00583b5207badab107a7c1a7d"
+compiler_hash = "728cd745ea3000a1889573e46713e06c0645ea3f09ff32502e5531c69b805bc7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x50de10"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "be0783dcee751fc3c3bae2ae4801adb9b66f196fcf4cbeca7f71142b32c503c0"
+input_hash = "a0e6f70adcc956f71a74f30c7d74ca2c47a51f1a055b429104d4eba97ff0aa2d"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -1104143,7 +1104149,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T02:12:22+00:00"
+measured_at = "2026-12-17T02:38:40+00:00"
 ["GOLDDE.0x0046b4a0"]
 file = "src/Develop/Units/d2.v1/d2_DestroyQuadVertexBuffer.c"
 name = "d2_DestroyQuadVertexBuffer"

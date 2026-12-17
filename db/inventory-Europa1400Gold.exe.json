@@ -24283,7 +24283,7 @@
   },
   {
     "va": 5372848,
-    "size": 16,
+    "size": 5,
     "name": "fcn.0051fbb0",
     "extent_history": [
       {
@@ -24292,6 +24292,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.304180+00:00"
+      },
+      {
+        "old_size": 16,
+        "new_size": 5,
+        "reason": "Reviewed linker-fill tail: the 5-byte jmp to ls_LoadAvatarStates at 0x51fbb0 is the whole body and 0x51fbb5..0x51fbbf is NOP fill before ls_LoadActionsAndEvents at 0x51fbc0, as at GoldTL 0x524b40 (size 5)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T02:38:14.268205+00:00"
       }
     ]
   },
