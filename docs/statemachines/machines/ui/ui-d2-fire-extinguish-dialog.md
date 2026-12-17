@@ -12,7 +12,7 @@ Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action po
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fire extinguish dialog](../../svg/ui/ui-d2-fire-extinguish-dialog.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Efforts offered | The player clicks a burning building. | `spent = 0`<br>`out = 0` | `d2_LoadForm` `d2_SetOverlayAnimation` `main_RunFrameLoop` | `d2_RunFireExtinguishDialog.c:52` |
 | 1 | Efforts offered | click-effort | `!can_act` | Efforts offered | Not enough action points for this effort. |  |  | `d2_RunFireExtinguishDialog.c:87` |
-| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog.c:90` |
+| 2 | Efforts offered | click-effort | `roll_ok` | Closed | The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown. If no type 0x4f Handlung of this building is found, nothing is ended and no box appears, but the points are spent and the dialog still closes. | `spent += effort`<br>`out = 1` | `gm_ModifyHealth` `gm_RandomFloat01` `he_StartHandlungSearch` `cm_SendSetHE` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog.c:90` |
 | 3 | Efforts offered | click-effort |  | Efforts offered | The attempt fails; text 0x17f8 says so and the player may try again. | `spent += effort` | `gm_ModifyHealth` `d2_ShowModalMessageBox` | `d2_RunFireExtinguishDialog.c:106` |
 | 4 | Efforts offered | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunFireExtinguishDialog.c:111` |
 | 5 | Efforts offered | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFireExtinguishDialog.c:69` |

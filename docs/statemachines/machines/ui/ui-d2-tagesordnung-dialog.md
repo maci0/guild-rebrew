@@ -12,7 +12,7 @@ Read only agenda of an office meeting. It lists pending dismissal votes (slot st
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tagesordnung (council agenda) dialog](../../svg/ui/ui-d2-tagesordnung-dialog.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Count office slots |  | initial | The player asks to see the agenda of the next council meeting. |  |
 | Returned: no slots |  | final | This office level has no seats, so there is no agenda to show. |  |
-| Form special\tagesordnung open |  | normal | Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog. |  |
+| Form special\tagesordnung open |  | normal | The player reads the agenda: window 2 lists the dismissal votes (text 0x139f per vote), window 3 the vacancies or the special office holders; both windows have scroll buttons. Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog. |  |
 | Form destroyed |  | final | The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Count office slots | call | `slots <= 0` | Returned: no slots | No office seats exist for this level. |  |  | `d2_RunTagesordnungDialog.c:37` |
 | 1 | Count office slots | call | `level < 8` | Form special\tagesordnung open | Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id. | `page = 1` | `d2_LoadForm` `io_AppendText` | `d2_RunTagesordnungDialog.c:75` |
-| 2 | Count office slots | call |  | Form special\tagesordnung open | Special office id 0x24 selects flag 0x8000, 0x25 selects 0x10000, any other nonzero id 0x4000 in entity field +0x1cc. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_AppendText` | `d2_RunTagesordnungDialog.c:103` |
+| 2 | Count office slots | call |  | Form special\tagesordnung open | Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d. | `page = 2` | `d2_LoadForm` `amt_GetSpecialOfficeId` `io_AppendText` | `d2_RunTagesordnungDialog.c:103` |
 | 3 | Form special\tagesordnung open | rmb |  | Form destroyed | The player right clicks to put the agenda away. |  | `d2_DestroyForm` | `d2_RunTagesordnungDialog.c:150` |
 
 ## Events

@@ -12,7 +12,7 @@ List of the privileges the local player may use. Mode 2 lists the player's own p
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 14 | `mode (local): 2 or 10` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Privilegien (office privileges) list](../../svg/ui/ui-d2-privilegien-dialog.svg)
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `inJail` | input | bool | 0 |  | Player byte +0x1b1 is nonzero; the privileges are blocked and only a message is shown. The exact meaning of the byte was not established here. |
 | `tutFlag` | input | bool | 1 |  | d2_TutorialAllowsFlag(2) != 0. |
-| `proxy` | input | bool | 0 |  | An action 0x45 targets the local player, giving access to another person's privileges (ptr != 0). |
+| `proxy` | input | bool | 0 |  | An action 0x45 whose field +0xac is the local player's id names another person (field +0xb0) whose privileges the player may use (ptr != 0). The search for that action runs only while mask 0x100 of the player's word +0x1c8 is set or a person was already found on the previous check. |
 | `mode` | internal | int | 2 | 2 = own privileges, 10 = privileges of the other office holder | Which list is shown. |
 | `usedOk` | input | bool | 1 |  | The privilege call returned a value with bit 0x80 (it was carried out). |
 | `ran` | output | int | 0 |  | Number of privileges started from the list. |

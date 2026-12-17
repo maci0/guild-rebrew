@@ -12,7 +12,7 @@ Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a cur
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fortune teller menu](../../svg/ui/ui-d2-fortune-teller-hud.svg)
 
@@ -68,3 +68,4 @@ stateDiagram-v2
 
 - The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.
 - Loop flags 0x67fff.
+- GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function.

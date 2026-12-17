@@ -12,7 +12,7 @@ Shows the seance incantation before a result dialog. Eight formula lines are rol
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance formula playback](../../svg/ui/ui-d2-seance.svg)
 

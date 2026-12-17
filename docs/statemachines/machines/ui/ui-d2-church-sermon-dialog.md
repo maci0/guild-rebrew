@@ -12,7 +12,7 @@ Owner dialog of the Kirche (church) for the Predigt (sermon) object. The dialog 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 9 | 20 | `local state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Church sermon dialog](../../svg/ui/ui-d2-church-sermon-dialog.svg)
 
@@ -109,9 +109,9 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_owner` | input | bool | 1 |  | The building exists and its owner slot is the local player. |
-| `prepared` | input | bool | 0 |  | Sermon object byte +0x22 at open. |
+| `prepared` | input | bool | 0 |  | Sermon object byte +0x22, read at open and at each refresh. |
 | `has_target` | input | bool | 0 |  | Object bytes +0x1c and +0x1d are not -1 and the target entity at +0x1e resolves. |
-| `not_blocked` | input | bool | 1 |  | d2_CheckActionBlocker(player, 1) is nonzero. |
+| `not_blocked` | input | bool | 1 |  | d2_CheckActionBlocker(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0. |
 | `target_picked` | input | bool | 1 |  | d2_OpenTargetPicker returned a person and the sermon object still exists. |
 | `object_ok` | input | bool | 1 |  | At refresh: the sermon object exists and the building is still owned by the local player. |
 | `busy` | input | bool | 0 |  | Field +0x70 of the sermon Handlung is above 0. Disables the choose and withdraw buttons. |

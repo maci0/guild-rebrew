@@ -89,7 +89,7 @@
     {
       "id": "stopped",
       "label": "Stopped",
-      "doc": "The frame index is negative. The slot keeps its animation but is skipped."
+      "doc": "The frame index is negative. The slot keeps its animation but is skipped. In GOLDTL the stop branches reset the shown frame to 0, so the first picture of the strip stays on screen."
     }
   ],
   "transitions": [
@@ -195,6 +195,18 @@
     },
     {
       "from": "playing",
+      "to": "stopped",
+      "event": "tick",
+      "guard": "dir == 1 && frame - 1 < 0",
+      "actions": [
+        "frame = -1",
+        "tick = 0"
+      ],
+      "doc": "Backward with an end mode that has no branch (2 or above 3): the index stays at -1, so from the next call the slot is skipped like a stopped one.",
+      "src": "d2_UpdateAnimations.c:151"
+    },
+    {
+      "from": "playing",
       "to": "playing",
       "event": "tick",
       "actions": [
@@ -215,8 +227,9 @@
   "notes": [
     "tick adds the elapsed animation ticks, at least 1 per call; the model adds 1.",
     "End mode 2 has no branch: a forward animation then runs past its last frame, and only the shown frame is clamped to count minus 1.",
-    "GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop, stop and free rules are the same.",
+    "GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.",
     "An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.",
-    "How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state)."
+    "How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).",
+    "The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations.c:149, 165). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call."
   ]
 }

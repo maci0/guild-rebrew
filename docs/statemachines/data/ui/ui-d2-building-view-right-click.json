@@ -42,14 +42,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Persons are selected, the selection guard flag is set, or a carried item of type 0x1d is selected."
+      "doc": "Persons are selected (sv_SelectedPersonCount), the selection guard flag is set, or a carried item of type 0x1d is selected. Only the guard flag and the item make this handler reset the selection; with only persons selected the click is left alone here."
     },
     {
       "name": "tutorial_allows",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_DispatchTutorialEvent did not return 0 for the leave event (0x1a room, 0x1c building)."
+      "doc": "d2_DispatchTutorialEvent returned nonzero for the per frame tutorial events of the open view (0x1a with d2_VisitedBuilding and the room type, 0x1c with d2_InteriorBuilding). It returns 0 while the game clock is paused (tb_TimerPaused, for example while a tutorial cue waits) or when a lesson filter returns 0."
     },
     {
       "name": "modal_confirm",
@@ -77,7 +77,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The camera position (+0x4c) or rotation (+0x84) differs from the stored transform d3_SavedCameraPos / d3_CameraTargetRotation by more than 0.1 on some axis (CompareVector3WithinTolerance)."
+      "doc": "Both the camera rotation (+0x84) and its position (+0x4c) differ from the stored transform d3_CameraTargetRotation / d3_SavedCameraPos by more than 0.1 on some axis (CompareVector3WithinTolerance returns 0 for both). If either one is at home the leave logic runs."
+    },
+    {
+      "name": "visited_view",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The open building is d2_VisitedBuilding (its current room is stored at building +0x29), not d2_InteriorBuilding."
     }
   ],
   "events": [
@@ -302,14 +309,14 @@
       "event": "door-click",
       "guard": "world_input && !something_selected",
       "actions": [
-        "close_levels = 1"
+        "close_levels = nested_loop ? 2 : 1"
       ],
       "calls": [
         "sb_PlayVoice",
         "d3_SetNodePosition",
         "d3_SetObjectRotation"
       ],
-      "doc": "The player picked a door: the room change sound plays, the target room is stored in the building and one extra loop level is closed so the caller reopens the new room. The camera is put back on its stored spot.",
+      "doc": "The player picked a door: the room change sound plays, the target room is stored at building +0x29, d2_DialogCloseRequested becomes depth - base depth + 1 so the caller reopens the new room, and the camera is put back on its stored spot.",
       "src": "0x00533254"
     },
     {
@@ -318,14 +325,14 @@
       "event": "door-click",
       "guard": "world_input && !something_selected",
       "actions": [
-        "close_levels = 1"
+        "close_levels = nested_loop ? 2 : 1"
       ],
       "calls": [
         "sb_PlayVoice",
         "d3_SetNodePosition",
         "d3_SetObjectRotation"
       ],
-      "doc": "The player picked a door: the room change sound plays, the target room is stored and the current room view is closed so the new one opens.",
+      "doc": "The player picked a door. In a d2_VisitedBuilding view the room change sound plays and the target room is stored at building +0x29; in a d2_InteriorBuilding view with a selected room only the loops are closed (depth - base depth + 1), without sound. The camera is put back on its stored spot.",
       "src": "0x00533254"
     },
     {
@@ -337,7 +344,7 @@
         "sv_ResetSelectionState",
         "io_ClearInputButtonFlags"
       ],
-      "doc": "Something is selected, so the right click only clears the selection.",
+      "doc": "The selection guard flag is set or a type 0x1d item is carried: the selection is reset and the right click is consumed. With only persons selected nothing happens here and the view stays.",
       "src": "0x00533342"
     },
     {
@@ -349,7 +356,7 @@
         "d2_DispatchTutorialEvent",
         "io_ClearMouseAndKeyState"
       ],
-      "doc": "The tutorial does not allow leaving now. The click is swallowed.",
+      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). This runs every frame, not only on a click: mouse and key input are cleared, so the click has no effect.",
       "src": "0x00533390"
     },
     {
@@ -382,18 +389,34 @@
     },
     {
       "from": "room",
-      "to": "building",
+      "to": "town",
       "event": "right-click",
-      "guard": "world_input",
+      "guard": "world_input && visited_view",
       "actions": [
         "close_levels = 1"
       ],
       "calls": [
         "d2_DispatchTutorialEvent",
-        "sv_ResetSelectionState",
-        "d3_AnimateCameraToStoredTransform"
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
       ],
-      "doc": "The player steps back from the room to the building overview. The room view is closed and the camera returns to its stored transform.",
+      "doc": "In a d2_VisitedBuilding view, clearing the room also clears d2_VisitedBuilding, so one right click leaves the room and the building for the town. A room of type 0xf2 instead changes room through gm_ChangeBuildingRoom (not modelled).",
+      "src": "0x00533688"
+    },
+    {
+      "from": "room",
+      "to": "building",
+      "event": "right-click",
+      "guard": "world_input && !visited_view",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "In a d2_InteriorBuilding view the player steps back from the room to the building overview. sv_SelectedBuilding is cleared, one loop level closes and the camera is placed on its stored transform. A room of type 0xf2 instead changes to the room gm_SetupEntityQuery finds (not modelled).",
       "src": "0x00533672"
     },
     {
@@ -405,7 +428,7 @@
         "sv_ResetSelectionState",
         "io_ClearInputButtonFlags"
       ],
-      "doc": "Something is selected, so the right click only clears the selection.",
+      "doc": "The selection guard flag is set or a type 0x1d item is carried: the selection is reset and the right click is consumed. With only persons selected nothing happens here and the view stays.",
       "src": "0x00533342"
     },
     {
@@ -417,7 +440,7 @@
         "d2_DispatchTutorialEvent",
         "io_ClearMouseAndKeyState"
       ],
-      "doc": "The tutorial does not allow leaving the building now. The click is swallowed.",
+      "doc": "The tutorial event for the open view returned 0 (the clock is paused or a lesson filter refused). This runs every frame, not only on a click: mouse and key input are cleared, so the click has no effect.",
       "src": "0x00533390"
     },
     {
@@ -457,7 +480,8 @@
         "close_levels = 1"
       ],
       "calls": [
-        "sv_ResetSelectionState"
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
       ],
       "doc": "The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on the stored transform.",
       "src": "0x0053365b"
@@ -477,9 +501,11 @@
   ],
   "notes": [
     "GOLDTL 0x00533090 (1798 bytes) is SIZE_MISMATCH in all three editions. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.",
-    "Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when position or rotation differ from the stored transform by more than 0.1, the camera only flies back. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.",
+    "Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when both the rotation and the position differ from the stored transform by more than 0.1, the camera only flies back; if either is within 0.1 the leave logic runs. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.",
     "Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).",
     "After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.",
-    "The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD."
+    "The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD.",
+    "The leave logic at 0x00533548 ends by placing the camera on the stored transform and jumps to the panel refresh at 0x005336bf; it does not call sv_ResetSelectionState or d3_AnimateCameraToStoredTransform.",
+    "While an action popup is open the handler returns at 0x00533792 after the popup branch, so the selection panels, edge scrolling and UI flag refresh are skipped in those frames."
   ]
 }

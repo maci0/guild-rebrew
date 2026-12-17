@@ -151,7 +151,8 @@
    "calls": [
     "d2_RestoreHudAfterDialog",
     "d2_DestroyForm",
-    "d3_EndCameraAndUiMode"
+    "d3_EndCameraAndUiMode",
+    "sv_ClearObjectSelection"
    ],
    "src": "0x005c7bf0",
    "doc": "With nobody selected, the right click closes the training dialog."
@@ -352,5 +353,8 @@
   "The message g_14abc44 is shown only when the counter is 0 after the assignment loop.",
   "A disabled row has its control disabled by d2_SetElementEnabled; the click guards model that.",
   "GOLDDETL address is 0x005a9840; GOLD has no entry in functions.tsv."
+ ],
+ "findings": [
+  "d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count."
  ]
 }

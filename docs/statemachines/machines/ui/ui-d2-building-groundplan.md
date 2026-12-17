@@ -12,7 +12,7 @@ The small picture at the top right of the HUD. In the town it shows the city's c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 7 | `d2_GroundplanCachedVisitedBldg, d2_GroundplanCachedSelectedBldg` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building floor plan widget](../../svg/ui/ui-d2-building-groundplan.svg)
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 | `in_building` | input | bool | 0 |  | d2_VisitedBuilding or d2_InteriorBuilding is set. |
 | `changed` | input | bool | 0 |  | The 3D context, the selected room or the visited building differs from the cached values, or the dirty flag is set. |
 | `room_hit` | input | bool | 0 |  | The cursor is over a mask colour that maps to one of up to 15 rooms and a room object was found. |
-| `may_enter` | input | bool | 1 |  | The tutorial allows the room (event 0x19 returns 1), the player is not blocked and the room's UI flags have bit 0x4000. |
+| `may_enter` | input | bool | 1 |  | The room is not the selected room and the tutorial allows it (event 0x19 returns 1), the player is not blocked, and the room's UI flags have mask 0x4000. In an own interior with no selected room (sv_SelectedBuilding is 0) the room compare and the tutorial event are skipped (0x00527e6a). |
 
 ## Sources
 

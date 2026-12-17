@@ -12,7 +12,7 @@ Decision chain run when a ware row button is pressed while workers are selected 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 9 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion dialog order checks](../../svg/ui/ui-d2-produktion-dialog-order.svg)
 

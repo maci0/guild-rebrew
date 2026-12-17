@@ -12,7 +12,7 @@ Modal city statistics panel with five history chart series. The persistent word 
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 5 | 7 | `d2_CityStatsSeriesMask` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stadt statistik dialog](../../svg/ui/ui-d2-stadt-statistik-dialog.svg)
 

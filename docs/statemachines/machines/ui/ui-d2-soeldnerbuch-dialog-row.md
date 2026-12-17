@@ -12,7 +12,7 @@ State byte +0x20 of each of the twelve row records in the Soeldnerbuch dialog. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `rows[i].row_state (row record +0x20)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Soeldnerbuch row state](../../svg/ui/ui-d2-soeldnerbuch-dialog-row.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Empty | refresh | `has_entity` | 1 Staffed | A mercenary took the vacant position and appears in the row. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
 | 1 | 0 Empty | refresh | `hire_pending` | 2 Hire pending | The player ordered a hiring for this position; the row says so. |  | `d2_SetLabelText` | `0x005b8116` |
-| 2 | 2 Hire pending | refresh | `has_entity` | 1 Staffed | The hiring succeeded and the new mercenary appears. | `widgets = 1` |  | `0x005b7fee` |
+| 2 | 2 Hire pending | refresh | `has_entity` | 1 Staffed | The hiring succeeded and the new mercenary appears. | `widgets = 1` | `d2_SetForm` `d2_AddElementToWindow` `gm_FormatEntityTitleAndName` `d2_SetLabelText` `d2_AddWindowValueGauge` `gm_GetEntityRelation` `d2_SetElementValue` | `0x005b7fee` |
 | 3 | 2 Hire pending | refresh | `!hire_pending` | 0 Empty | The hiring ended without a new mercenary; the row is vacant again. |  | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |
 | 4 | 1 Staffed | refresh | `!has_entity && hire_pending` | 2 Hire pending | The mercenary left and a new hiring is already under way. The widgets of a row whose entity changed are destroyed in the diff pass at 0x005b7f29. | `widgets = 0` |  | `0x005b8116` |
 | 5 | 1 Staffed | refresh | `!has_entity` | 0 Empty | The mercenary left or was dismissed; the row is vacant again. | `widgets = 0` | `d2_DestroyElement` `d2_SetLabelText` | `0x005b8182` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_entity` | input | bool | 0 |  | The refill put an entity record into the row: an object slot id that is not 0xffff and whose entity byte +0x164 is 0. |
-| `hire_pending` | input | bool | 0 |  | A type 6 action for the building has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row. |
+| `hire_pending` | input | bool | 0 |  | The first type 6 action that he_StartHandlungSearch(2, 0, 6, 3, building id) returns has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row. Later type 6 actions of the building are not looked at. |
 | `widgets` | output | bool | 0 |  | Portrait element and relation gauge exist for the row. |
 
 ## Sources

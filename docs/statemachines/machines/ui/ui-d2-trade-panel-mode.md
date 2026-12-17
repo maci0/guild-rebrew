@@ -12,7 +12,7 @@ Decides at panel start, and again every frame, what kind of counterpart the stor
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 7 | 10 | `v3c, v40, v4c` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade panel: who may move goods in which direction](../../svg/ui/ui-d2-trade-panel-mode.svg)
 
@@ -61,9 +61,9 @@ stateDiagram-v2
 | 2 | Not yet classified | setup | `own` | Own building | The building is the player's own. | `free = 1` |  | `0x005bada3` |
 | 3 | Not yet classified | setup | `market` | Market | A foreign building of the market kind: priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_StartFilteredEntitySearch` `gm_CalcLevelProductionBonus` `d2_SetSlotVisibility` | `0x005bae4e` |
 | 4 | Not yet classified | setup |  | Foreign building | Any other foreign building accepts deliveries only. | `deliver = 1` | `d2_SetSlotVisibility` | `0x005bae4e` |
-| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. | `free = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
+| 5 | any state | frame | `own` | Own building | The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here. | `free = 1`<br>`deliver = permit ? 1 : deliver` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
 | 6 | any state | frame | `!open` | Foreign building, closed | A foreign building that closed for the night stops all trade while the panel is still up. Only the holder of special object 0x299 keeps the right to deliver. | `priced = 0`<br>`deliver = permit`<br>`free = 0` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
-| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
+| 7 | any state | frame | `market` | Market | The open market keeps priced trade in both directions. | `priced = 1`<br>`deliver = 1` | `gm_IsGebaeudeOpen` `gm_HasActiveSpecialObject` | `0x005bb193` |
 | 8 | Import counter | frame |  | Import counter | The open counter is a foreign building, so the per frame test adds the delivery right to the import setup. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
 | 9 | any state | frame |  | Foreign building | An open foreign building accepts deliveries. | `deliver = 1` | `gm_IsGebaeudeOpen` | `0x005bb193` |
 

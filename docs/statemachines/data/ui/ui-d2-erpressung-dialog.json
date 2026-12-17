@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x200 of the victim's flags at +0x1c8: the person is already being blackmailed."
+      "doc": "Mask 0x200 of the victim's flags at +0x1c8: the person is already being blackmailed."
     },
     {
       "name": "evidence",
@@ -198,7 +198,7 @@
         "gm_AddTime",
         "cm_SendCopyEntityData"
       ],
-      "doc": "Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), starts and lasts 96 hours.",
+      "doc": "Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:65).",
       "src": "d2_RunErpressungDialog.c:128"
     },
     {
@@ -280,6 +280,6 @@
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "Bit 0x200 at +0x1c8 marks a person who is already being blackmailed (set by he_StartDuellChallenge). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
+    "Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:141). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
   ]
 }

@@ -10,9 +10,9 @@ Zigeuner (gypsy camp) action that pays homage to a chosen person. The player pic
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 6 | 9 |  |
+| sequence | 3 (Component) | 6 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ehrerbietung (homage) dialog](../../svg/ui/ui-d2-ehrerbietung-dialog.svg)
 
@@ -26,7 +26,8 @@ stateDiagram-v2
     state "Closed" as s5
     [*] --> s0
     s0 --> s1: open
-    s1 --> s3: [!has_owner || already_done]
+    s1 --> s3: [!has_owner]
+    s1 --> s3: [already_done]
     s1 --> s2
     s2 --> s3: [!target_picked]
     s2 --> s4
@@ -54,14 +55,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Allowed? | The player clicks the homage contact. | `favour = 0` |  | `d2_RunEhrerbietungDialog.c:66` |
-| 1 | Allowed? | automatic | `!has_owner \|\| already_done` | Not opened | The action is not available right now. |  | `d2_ShowGreenMessageBox` | `d2_RunEhrerbietungDialog.c:70` |
-| 2 | Allowed? | automatic |  | Target picked? | The player is asked to pick a person. |  | `d2_OpenTargetPicker` | `d2_RunEhrerbietungDialog.c:81` |
-| 3 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog.c:82` |
-| 4 | Target picked? | automatic |  | Gauge shown | The player picked a person and now sets how many points to spend on the homage. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateButtonRow` | `d2_RunEhrerbietungDialog.c:86` |
-| 5 | Gauge shown | click-ok | `can_pay` | Closed | The player spends the points. The used flag is set and a player controlled target gets message 0x420e. | `favour = amount * 5` | `d2_CheckActionBlocker` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `d2_RunEhrerbietungDialog.c:106` |
-| 6 | Gauge shown | click-ok |  | Gauge shown | The player lacks the points; the dialog stays. |  |  | `d2_RunEhrerbietungDialog.c:106` |
-| 7 | Gauge shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunEhrerbietungDialog.c:136` |
-| 8 | Gauge shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEhrerbietungDialog.c:101` |
+| 1 | Allowed? | automatic | `!has_owner` | Not opened | The building has no owner, so the action ends silently and the camera mode ends. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog.c:66` |
+| 2 | Allowed? | automatic | `already_done` | Not opened | The player has paid homage already; a green message box says so. The camera mode is not ended on this path. |  | `d2_ShowGreenMessageBox` | `d2_RunEhrerbietungDialog.c:70` |
+| 3 | Allowed? | automatic |  | Target picked? | The player is asked to pick a person. |  | `d2_OpenTargetPicker` | `d2_RunEhrerbietungDialog.c:81` |
+| 4 | Target picked? | automatic | `!target_picked` | Not opened | The player picked nobody to pay homage to, so the dialog does not open. |  | `d3_EndCameraAndUiMode` | `d2_RunEhrerbietungDialog.c:82` |
+| 5 | Target picked? | automatic |  | Gauge shown | The player picked a person and now sets how many points to spend on the homage. |  | `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateButtonRow` | `d2_RunEhrerbietungDialog.c:86` |
+| 6 | Gauge shown | click-ok | `can_pay` | Closed | The player spends the points. The used flag is set and a player controlled target gets message 0x420e. | `favour = amount * 5` | `d2_CheckActionBlocker` `cm_RequestChangeBits` `gm_ModifyHealth` `cm_RequestCopyEntityData` `he_PostEntityMessage` | `d2_RunEhrerbietungDialog.c:106` |
+| 7 | Gauge shown | click-ok |  | Gauge shown | The player lacks the points; the dialog stays. |  |  | `d2_RunEhrerbietungDialog.c:106` |
+| 8 | Gauge shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunEhrerbietungDialog.c:136` |
+| 9 | Gauge shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEhrerbietungDialog.c:101` |
 
 ## Events
 
@@ -69,7 +71,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunEhrerbietungDialog(entity) | The game calls this function. |
 | `click-ok` | First row button | The player presses the OK entry. |
-| `click-cancel` | Second row button | The player presses the cancel button. d2_DialogButtonAction is 1. |
+| `click-cancel` | Second row button | The player presses the second button of the row; the code compares d2_CurrentElementId with ids[1], not the action code. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
 ## Variables
@@ -77,7 +79,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_owner` | input | bool | 1 |  | The building owner slot is not 0xffff. |
-| `already_done` | input | bool | 0 |  | Bit 0x20 of the local player's entity flags. |
+| `already_done` | input | bool | 0 |  | Mask 0x20 of the local player's entity flags (+0x1cc): the player has paid homage already. |
 | `target_picked` | input | bool | 1 |  | d2_OpenTargetPicker returned a person. |
 | `amount` | input | int | 2 | 2..8 | Gauge value. |
 | `can_pay` | input | bool | 1 |  | d2_CheckActionBlocker(local player, amount) == 1. |

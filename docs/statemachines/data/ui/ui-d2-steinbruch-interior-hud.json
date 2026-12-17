@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 1536,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+      "doc": "d2_SelectedEntityUiFlags. Only mask 0x200 is tested: while it is set every contact hotspot is registered each frame."
     },
     {
       "name": "hasZielscheibe",
@@ -152,6 +152,8 @@
         "opened = 1"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
@@ -173,6 +175,8 @@
         "opened = 2"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_RunGelageDialog"
       ],
       "doc": "The player clicked contact_GELAGE (feast) while it is offered, so the game opens d2_RunGelageDialog on top of the room view.",
@@ -194,6 +198,8 @@
         "opened = 3"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_RunProductionTradeDialog"
       ],
       "doc": "The player clicked contact_ABBAU (mining) while it is offered, so the game opens d2_RunProductionTradeDialog on top of the room view.",
@@ -215,6 +221,8 @@
         "opened = 4"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_ShowProductionDialog"
       ],
       "doc": "The player clicked contact_SUCHEN_STEIN (search stone) while it is offered, so the game opens d2_ShowProductionDialog on top of the room view.",
@@ -236,6 +244,8 @@
         "opened = 5"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
@@ -257,6 +267,8 @@
         "opened = 6"
       ],
       "calls": [
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_RunMetalProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION while it is offered, so the game opens d2_RunMetalProduktionDialog on top of the room view.",
@@ -278,6 +290,9 @@
         "opened = 7"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "RegisterStatusText",
+        "d3_UpdateBuildingInteriorState",
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",

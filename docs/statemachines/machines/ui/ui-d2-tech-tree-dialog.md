@@ -12,7 +12,7 @@ Dependency diagram of the upgrades of a building. Clicking a node that is not bu
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 23 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tech tree (building upgrade) dialog](../../svg/ui/ui-d2-tech-tree-dialog.svg)
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry checks | call | `visited && !tutFlag` | Returned without a form | The tutorial does not allow upgrades yet. |  | `d2_TutorialAllowsFlag` | `0x0059aa2d` |
-| 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `gm_QueryEntities` | `0x0059aa98` |
+| 1 | Entry checks | call | `!haveRoot` | Returned without a form | The building has no upgrade root object. |  | `d2_DispatchTutorialInput` `gm_QueryEntities` | `0x0059aa98` |
 | 2 | Entry checks | call | `!diagramOk` | Message g_14a5398: diagram could not be opened | The diagram form could not be created. |  | `d2_OpenDependencyDiagram` `d2_ShowModalMessageBox` | `0x0059aace` |
 | 3 | Message g_14a5398: diagram could not be opened | answer |  | Returned without a form | The player closes the error message. |  |  | `0x0059aace` |
 | 4 | Entry checks | call |  | Diagram techtree\TechTree open | The upgrade tree is drawn with the upgrades the building already has. |  | `d2_DispatchTutorialInput` `d2_OpenDependencyDiagram` `gm_CollectGebaeudeUpgrades` | `0x0059ab14` |
@@ -146,4 +146,5 @@ stateDiagram-v2
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.
 - The log markers around a purchase use the string "upgrade".
+- For the visited building, tutorial input 0x11 with phase 0 is sent at 0x0059aa4a before the root query. The exits for a missing root object (0x0059aaa6) and a failed diagram (0x0059aade) return without the phase 1 input and without clearing d2_HudTreasuryCitySlot.
 - GOLD (0x00591cd0) and GOLDDETL (0x0057fd30) were compared instruction by instruction with GOLDTL: all three listings have the same instructions apart from absolute addresses, so the machine holds for every edition.

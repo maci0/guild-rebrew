@@ -12,7 +12,7 @@ Modal dialog with nine check boxes for message types 0x605 to 0x60d. A right cli
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Message filter dialog](../../svg/ui/ui-d2-message-filter-dialog.svg)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | `enter` | d2_RunMessageFilterDialog() | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `key-escape` | Key scancode 1 | The player presses the Escape key. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

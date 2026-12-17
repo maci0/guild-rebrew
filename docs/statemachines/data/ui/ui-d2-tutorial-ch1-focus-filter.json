@@ -5,7 +5,7 @@
   "parent": "ui-d2-tutorial-lesson",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.",
+  "summary": "Event filter of one chapter 1 lesson. It follows the player opening the player ranking dialog (event 10 with flag 0), showing the tooltip of a person whose entity state byte is 5 (event 7) and closing the ranking dialog again (event 10 with flag 1), and writes the lesson state for each.",
   "stateVar": "d2_TutorialState[1]",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 5,
-      "doc": "Byte +2 of the record passed with event 7. Only 5 counts."
+      "doc": "Byte +2 (entity_state) of the person entity slot passed with event 7 by d2_ShowPersonTooltip. Only 5 counts; a null slot pointer is ignored. What entity state 5 stands for is not established here."
     },
     {
       "name": "ret",
@@ -67,7 +67,7 @@
       "id": "done-inside",
       "label": "10 Goal reached",
       "value": "10",
-      "doc": "Lesson state 10: the player did the taught step, the countdown runs."
+      "doc": "Lesson state 10: the player has looked at the required person tooltip, the countdown runs."
     },
     {
       "id": "finished",
@@ -105,7 +105,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "The player performed the step of type 5 inside the view.",
+      "doc": "The player opened the tooltip of a person whose entity state byte is 5. The code does not check that the tooltip belongs to the ranking dialog; any person tooltip counts while the lesson is in state 9.",
       "src": "d2_UpdateTutCh1FocusStep.c:41"
     },
     {

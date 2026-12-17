@@ -12,7 +12,7 @@ Room HUD with a single hotspot that opens the lover list of the residence.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geliebte (lover) room HUD](../../svg/ui/ui-d2-geliebte-hud.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunGeliebteHud.c:14` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. The status text slots are not cleared first. |  |  | `d2_RunGeliebteHud.c:14` |
 | 1 | Menu loop | click-geliebte |  | d2_ShowGeliebteDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowGeliebteDialog` | `d2_RunGeliebteHud.c:21` |
 | 2 | d2_ShowGeliebteDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGeliebteHud.c:14` |
 | 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunGeliebteHud.c:14` |

@@ -12,7 +12,7 @@ What the card game dialog does in each state of the round sequencer. Display sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 12 | 19 | `gm_CardGameState->state (0x7765a0)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Card game dialog: per round state handling](../../svg/ui/ui-d2-card-game-dialog-round.svg)
 
@@ -64,10 +64,10 @@ stateDiagram-v2
 | 5 Second bet | `5` | normal | The player decides on the second bet after the fourth card. |  |
 | 6 Exchange | `6` | normal | The two card toggles become visible. One card may be swapped. | [Card game dialog: exchange toggles](ui-d2-card-game-dialog-swap-select.md) |
 | 7 Host exchange shown | `7` | normal | Shows per opponent whether a card was exchanged (fields +0x5c and +0x90 against -1). |  |
-| 8 Fifth card | `8` | normal | The fifth card is dealt and shown. |  |
+| 8 Fifth card | `8` | normal | The fifth card, dealt by the step that left state 7, is shown and the rows are laid out with 5 cards. |  |
 | 9 Final bet | `9` | normal | The player decides on the last bet with all five cards. |  |
 | 10 Settle | `10` | normal | Steps the round, lays out 5 cards and prints the result text 0x4264 or 0x4265. |  |
-| 11 Round over | `11` | normal | Result stays on screen until the continue button. |  |
+| 11 Round over | `11` | normal | Result stays on screen until the continue button or a right click. The flag word still holds 0 from the state 9 step, because the state 10 step result is discarded, so the continue button is drawn disabled. |  |
 | Close requested |  | final | The dialog was asked to close; the outer loop ends. |  |
 
 ## Transitions
@@ -130,6 +130,7 @@ stateDiagram-v2
 
 - The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x005e6e00 and agree with the C body. The switch is the jump table at 0x005e7b40 over state - 1, eleven entries.
 - The state value belongs to card-game-round (game-rules). This machine shows which input lets the dialog call gm_StepCardGameRound again.
-- The buttons are enabled from the flag word of the last step: bit 0x1 bet, bit 0x8 quit, bit 0x10 continue, bits 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
+- The buttons are enabled from the flag word of the last step: mask 0x1 bet, mask 0x8 quit, mask 0x10 continue, masks 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.
 - In state 6 a swap click with no toggle set still steps the round natively (0x005e75e7 falls through to 0x005e75f2); the button is disabled in that case, so the guard models the reachable path.
 - In states 3, 5, 6 and 9 the quit button closes directly, after the confirmation box of the outer loop and whatever its answer was.
+- State 10 calls gm_StepCardGameRound without storing the returned 0x10 (0x005e7998, C line 348), so in state 11 the flag word is the 0 returned by the state 9 step and d2_SetElementEnabled disables the bet, quit and continue buttons. Whether the click dispatch ignores a disabled button was not traced; the right click of the outer loop closes the dialog in any case.

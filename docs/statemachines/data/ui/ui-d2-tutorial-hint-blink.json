@@ -108,10 +108,21 @@
       ],
       "doc": "The lesson moved on, so a visible hint is hidden first.",
       "src": "0x0057e3c2"
+    },
+    {
+      "from": "hidden",
+      "to": "hidden",
+      "event": "leave",
+      "calls": [
+        "d2_HideTutorialHint"
+      ],
+      "doc": "On entering state 5 the hint is hidden and the timer restarted even when no hint is shown; states 9 to 12 do this only when the hint is visible.",
+      "src": "0x0057e3c2"
     }
   ],
   "notes": [
     "Read from the native body of d2_StepTutorialStateMachine (NEAR_MATCHING). The 0x238 constant is at the add in case 4.",
-    "The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists."
+    "The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists.",
+    "When lesson field +0x40 is 3, state 4 only dispatches tutorial input 0 and returns (0x0057e31f), so the hint timer is neither tested nor restarted in that lesson kind."
   ]
 }

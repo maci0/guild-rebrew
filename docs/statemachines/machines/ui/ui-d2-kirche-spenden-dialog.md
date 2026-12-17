@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kirche-spenden-dialog.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Kirche menu loop](ui-d2-kirche-menu.md)
 
-Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and the owner's side, and closes.
+Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and with every other person of the owner's faith, and closes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kirche-spenden-dialog)
 
@@ -12,7 +12,7 @@ Modal Spenden (donation) dialog in a church owned by another player. Four preche
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kirche donation dialog](../../svg/ui/ui-d2-kirche-spenden-dialog.svg)
 
@@ -69,8 +69,8 @@ stateDiagram-v2
 | 7 | Refusal text shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKircheSpendenDialog.c:222` |
 | 8 | Refusal text shown | frame |  | Refusal text shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog.c:222` |
 | 9 | Amount slider shown | right-click |  | Amount slider shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog.c:177` |
-| 10 | Amount slider shown | donate | `stock_ok` | Amount slider shown | The player donates. The money moves to the church, the owner's opinion of the player rises with the size of the gift, allies of the owner are pleased a little, and a thank you box is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for every other slot on the owner's side. | `donated = 1`<br>`close_requested = 1` | `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `d2_ShowModalMessageBox` | `d2_RunKircheSpendenDialog.c:184` |
-| 11 | Amount slider shown | donate |  | Amount slider shown | The player pressed donate but the chosen amount is not covered. Stock check failed. Nothing is sent and the dialog stays open. |  |  | `d2_RunKircheSpendenDialog.c:184` |
+| 10 | Amount slider shown | donate | `stock_ok` | Amount slider shown | The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner. | `donated = 1`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunKircheSpendenDialog.c:184` |
+| 11 | Amount slider shown | donate |  | Amount slider shown | The player pressed donate but holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` | `d2_RunKircheSpendenDialog.c:184` |
 | 12 | Amount slider shown | cancel |  | Amount slider shown | The player presses cancel and leaves without donating. | `close_requested = 1` |  | `d2_RunKircheSpendenDialog.c:218` |
 | 13 | Amount slider shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKircheSpendenDialog.c:222` |
 | 14 | Amount slider shown | frame |  | Amount slider shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKircheSpendenDialog.c:222` |
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `donate` | Donate button | d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first item of text 0x1989. |
 | `cancel` | Cancel button | d2_CurrentElementId is the second item of text 0x1989. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

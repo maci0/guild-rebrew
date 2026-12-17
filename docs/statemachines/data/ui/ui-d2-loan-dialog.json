@@ -117,8 +117,14 @@
         "textId = 0x18cb"
       ],
       "calls": [
+        "d2_CloseWindow",
+        "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
+        "io_AppendText",
         "d2_CreateButtonRow",
+        "d2_AddElementToWindow",
+        "d2_CreateChildWindow",
+        "d2_ClearRadioGroup",
         "d2_CreateRadioGroup"
       ],
       "src": "0x005a4613",
@@ -135,8 +141,14 @@
         "textId = 0x18cc"
       ],
       "calls": [
+        "d2_CloseWindow",
+        "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
+        "io_AppendText",
         "d2_CreateButtonRow",
+        "d2_AddElementToWindow",
+        "d2_CreateChildWindow",
+        "d2_ClearRadioGroup",
         "d2_CreateRadioGroup"
       ],
       "src": "0x005a462c",
@@ -153,10 +165,13 @@
         "textId = 0x18cd"
       ],
       "calls": [
+        "d2_CloseWindow",
+        "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
+        "io_AppendText",
         "d2_CreateButtonRow"
       ],
-      "src": "0x005a4665",
+      "src": "0x005a464c",
       "doc": "The player owes this lender nothing; the lender greets the player and offers a new loan."
     },
     {
@@ -170,11 +185,17 @@
         "textId = 0x18ca"
       ],
       "calls": [
+        "d2_CloseWindow",
+        "d2_DestroyElement",
         "he_GetActiveKrediteByBorrower",
+        "io_AppendText",
         "d2_CreateButtonRow",
+        "d2_AddElementToWindow",
+        "d2_CreateChildWindow",
+        "d2_ClearRadioGroup",
         "d2_CreateRadioGroup"
       ],
-      "src": "0x005a464c",
+      "src": "0x005a4665",
       "doc": "The player has one or two credits here; they are listed and a further loan is still on offer."
     },
     {
@@ -246,6 +267,7 @@
     "Each row shows text 0x18d6 with the credit fields +0xb4, +0xc0 and the string at +0xc4.",
     "Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.",
     "Both buttons react only to button action 2.",
-    "GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv."
+    "GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv.",
+    "With more than 3 credits no radio group is created and the radio handle is -1, yet the second button's enable test still reads the radio selection at index -1 (0x005a4868) and a press indexes the rows with that value (0x005a48ee). Whether a player can reach 4 or more credits with one lender is not shown here, since this dialog stops offering loans at 3."
   ]
 }

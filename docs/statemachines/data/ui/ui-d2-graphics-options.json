@@ -82,7 +82,7 @@
     {
       "id": "open",
       "label": "Graphics page open",
-      "doc": "The player sees step controls for resolution (hidden when the resolution is locked), scene detail, texture detail, terrain detail, floor mip mapping, level of detail, shadow quality and camera limits, and a fog slider from 50 to 100. Loop flags are main_LoopFlags without bit 0x2000."
+      "doc": "The player sees step controls for resolution (hidden when the resolution is locked), scene detail, texture detail, floor mip mapping, level of detail, shadow quality and camera limits, and a fog slider from 50 to 100. The terrain detail control exists but GOLDTL hides it right after creating it (0x005e2c32); the GOLD C body does not hide it. Loop flags are main_LoopFlags without bit 0x2000."
     },
     {
       "id": "advanced",

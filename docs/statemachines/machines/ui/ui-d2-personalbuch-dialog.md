@@ -10,9 +10,9 @@ Book dialog Personalbuch (staff book) of a workshop. It shows a manager gauge an
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 6 | 57 | `window 2 action button (stack handles at esp+0x20, esp+0x38, esp+0x44) and sel` |
+| fsm | 3 (Component) | 6 | 58 | `window 2 action button (stack handles at esp+0x20, esp+0x38, esp+0x44) and sel` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Personalbuch dialog](../../svg/ui/ui-d2-personalbuch-dialog.svg)
 
@@ -82,6 +82,7 @@ stateDiagram-v2
     s4 --> s1: click-dismiss [confirm]
     s4 --> s4: click-dismiss
     s4 --> s1: frame [!row_occupied]
+    s4 --> s1: frame [manager_left]
     s4 --> s4: frame
     s5 --> [*]
 ```
@@ -157,7 +158,8 @@ stateDiagram-v2
 | 53 | Worker selected | click-dismiss | `confirm` | No action offered | The player dismisses the selected worker after confirming. Confirmation text 0x4140 with the worker's name, then gm_ApplyEntityHealthDelta(worker, -1000), window 2 cleared, sel = -1. | `worker_removed = 1` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `gm_ApplyEntityHealthDelta` | `0x005b9922` |
 | 54 | Worker selected | click-dismiss |  | Worker selected | The player answered no to the dismissal question; the worker stays and remains selected. |  |  | `0x005b98eb` |
 | 55 | Worker selected | frame | `!row_occupied` | No action offered | The selected worker left the building in the meantime, so the dismiss offer is withdrawn. The selected row lost its record: hA = -1, sel = -1, window 2 cleared. |  |  | `0x005b97a3` |
-| 56 | Worker selected | frame |  | Worker selected | An idle frame with a worker selected: the rows are refreshed and the dismiss offer stays. |  |  | `0x005b993e` |
+| 56 | Worker selected | frame | `manager_left` | No action offered | The manager leaves while a worker is selected. Clearing the manager gauge also sets the dismiss handle to -1, so the dismiss text stays on the page but clicking it does nothing until the player selects a worker row again. |  |  | `0x005b8f7e` |
+| 57 | Worker selected | frame |  | Worker selected | An idle frame with a worker selected: the rows are refreshed and the dismiss offer stays. |  |  | `0x005b993e` |
 
 ## Events
 
@@ -187,6 +189,7 @@ stateDiagram-v2
 | `manager_shown` | input | bool | 0 |  | A manager is displayed in the gauge on page 1. The manager gauge holds a record: the record from gm_FindBuildingOwner is not the local player's slot and its byte +8 is nonzero. |
 | `manager_row_state` | input | int | 0 | 0..2 | Display state of the manager place: 0 empty, 1 employed, 2 presumably hire pending (same coding as the worker rows). Byte +0x20 of the gauge row, maintained by d2_UpdateGauge and d2_ClearGauge (not read here). |
 | `hire_pending` | input | bool | 0 |  | A manager hire for this building is already in progress: he_StartHandlungSearch(2, 0, 7, 3, building id) found an action whose byte +0xac is 0. |
+| `manager_left` | input | bool | 0 |  | In this frame the manager gauge held a person and gm_FindBuildingOwner no longer returns an active one, so d2_ClearGauge empties it (0x005b8f63-0x005b8f7e). That path also sets the dismiss button handle to -1. |
 | `row_occupied` | input | bool | 1 |  | The clicked or selected worker place holds an employed worker (record present and row state 1). |
 | `confirm` | input | bool | 1 |  | The player answered yes in the confirmation box. |
 | `close_requested` | internal | bool | 0 |  | The book was asked to close (d2_DialogCloseRequested). |

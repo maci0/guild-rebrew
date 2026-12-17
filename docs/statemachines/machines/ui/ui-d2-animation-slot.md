@@ -10,9 +10,9 @@ Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlay
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 10 | `d2_AnimationSlots[i].frame` |
+| fsm | 3 (Component) | 3 | 11 | `d2_AnimationSlots[i].frame` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![2D animation slot playback](../../svg/ui/ui-d2-animation-slot.svg)
 
@@ -30,6 +30,7 @@ stateDiagram-v2
     s1 --> s1: tick [dir == 1 && frame - 1 ＜ 0 && end_mode == 0]
     s1 --> s2: tick [dir == 1 && frame - 1 ＜ 0 && end_mode == 1]
     s1 --> s0: tick [dir == 1 && frame - 1 ＜ 0 && end_mode == 3]
+    s1 --> s2: tick [dir == 1 && frame - 1 ＜ 0]
     s1 --> s1: tick
     s2 --> s2: tick
 ```
@@ -40,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Slot empty |  | initial | No animation object is bound to the slot. |  |
 | Playing |  | normal | The slot shows frame after frame. |  |
-| Stopped |  | normal | The frame index is negative. The slot keeps its animation but is skipped. |  |
+| Stopped |  | normal | The frame index is negative. The slot keeps its animation but is skipped. In GOLDTL the stop branches reset the shown frame to 0, so the first picture of the strip stays on screen. |  |
 
 ## Transitions
 
@@ -54,8 +55,9 @@ stateDiagram-v2
 | 5 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 0` | Playing | Backward, loop mode: before the first frame the animation jumps to frame count minus 2. | `frame = frame_count - 2`<br>`tick = 0` |  | `d2_UpdateAnimations.c:152` |
 | 6 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 1` | Stopped | Backward, stop mode: before the first frame the slot stops. | `frame = -1`<br>`tick = 0` |  | `d2_UpdateAnimations.c:156` |
 | 7 | Playing | tick | `dir == 1 && frame - 1 < 0 && end_mode == 3` | Slot empty | Backward, play once mode: before the first frame the slot is freed. | `frame = 0`<br>`tick = 0` | `d2_ClearAnimationSlot` | `d2_UpdateAnimations.c:160` |
-| 8 | Playing | tick |  | Playing | The next frame in the slot's direction is shown. | `frame = dir == 0 ? frame + 1 : frame - 1`<br>`tick = 0` |  | `d2_UpdateAnimations.c:125` |
-| 9 | Stopped | tick |  | Stopped | The animation has ended and its picture stands still. Stopped slots are skipped by the update. |  |  | `d2_UpdateAnimations.c:118` |
+| 8 | Playing | tick | `dir == 1 && frame - 1 < 0` | Stopped | Backward with an end mode that has no branch (2 or above 3): the index stays at -1, so from the next call the slot is skipped like a stopped one. | `frame = -1`<br>`tick = 0` |  | `d2_UpdateAnimations.c:151` |
+| 9 | Playing | tick |  | Playing | The next frame in the slot's direction is shown. | `frame = dir == 0 ? frame + 1 : frame - 1`<br>`tick = 0` |  | `d2_UpdateAnimations.c:125` |
+| 10 | Stopped | tick |  | Stopped | The animation has ended and its picture stands still. Stopped slots are skipped by the update. |  |  | `d2_UpdateAnimations.c:118` |
 
 ## Events
 
@@ -84,6 +86,7 @@ stateDiagram-v2
 
 - tick adds the elapsed animation ticks, at least 1 per call; the model adds 1.
 - End mode 2 has no branch: a forward animation then runs past its last frame, and only the shown frame is clamped to count minus 1.
-- GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop, stop and free rules are the same.
+- GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop and free rules are the same; a forward stop shows the last picture there (frames[count * 8 - 8]) where GOLDTL shows frame 0.
 - An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.
 - How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state).
+- The flag that lets a slot copy its new frame index to the shown frame is cleared for the rest of the call once any slot reaches the end of its strip (d2_UpdateAnimations.c:149, 165). Slots later in the 48 slot scan then advance their index but keep their old picture until the next call.

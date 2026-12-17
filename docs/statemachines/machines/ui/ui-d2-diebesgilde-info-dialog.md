@@ -12,7 +12,7 @@ List in the Diebesgilde (thieves' guild) of up to eight linked objects of kind 0
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Diebesgilde info list](../../svg/ui/ui-d2-diebesgilde-info-dialog.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | List needs rebuild |  | normal | The list is out of date: at start and after a removal. The next frame rebuilds it. |  |
-| List shown |  | normal | The player sees one radio row per entry (text 0x19fc) with building, owner and two value figures. |  |
+| List shown |  | normal | The player sees one radio row per entry (text 0x19fc) with the building type and name, the entry name, the two gm_EvalEntityInventoryValue figures and entry bytes +0x37 and +0x36. |  |
 | Closed |  | final | The dialog is gone; the radio group is cleared and the camera mode ends. |  |
 
 ## Transitions
@@ -45,8 +45,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | List needs rebuild | The guild master opens the list; header text 0x19fb. |  | `d2_LoadForm` `d2_ResetSelectionAndInput` `d2_AddWindowScrollButtons` | `d2_RunDiebesgildeInfoDialog.c:86` |
-| 1 | List needs rebuild | frame |  | List shown | The rows are rebuilt from the building's linked objects. An entry whose target no longer exists is freed on the server. |  | `gm_QueryEntities` `gm_StartFilteredEntitySearch` `gm_EvalEntityInventoryValue` `d2_CreateRadioGroup` `cm_RequestFreeEntity` | `d2_RunDiebesgildeInfoDialog.c:99` |
-| 2 | List shown | click-remove | `entries > 0 && selected` | List needs rebuild | The player removes the selected entry. The dialog waits for the server and then rebuilds the list. | `removed++` | `d2_GetRadioGroupSelection` `cm_SendRemoveLinkedObject` `cm_StepCommandQueue` | `d2_RunDiebesgildeInfoDialog.c:165` |
+| 1 | List needs rebuild | frame |  | List shown | The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes. |  | `gm_QueryEntities` `gm_StartFilteredEntitySearch` `gm_EvalEntityInventoryValue` `d2_CreateRadioGroup` `cm_RequestFreeEntity` | `d2_RunDiebesgildeInfoDialog.c:99` |
+| 2 | List shown | click-remove | `entries > 0 && selected` | List needs rebuild | The player removes the selected entry. The dialog waits for the server and then rebuilds the list. | `removed++` | `d2_GetRadioGroupSelection` `cm_SendRemoveLinkedObject` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDiebesgildeInfoDialog.c:165` |
 | 3 | List shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_ClearRadioGroup` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:96` |
 | 4 | List needs rebuild | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:96` |
 

@@ -341,7 +341,7 @@
     {
       "id": "ui-progress-bar-countdown",
       "label": "Countdown progress bar",
-      "doc": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar.",
+      "doc": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog, auction bids, office candidate election). A reset call stores the start tick and the duration and fills the bar.",
       "machine": "ui-progress-bar-countdown"
     },
     {
@@ -383,7 +383,7 @@
     {
       "id": "ui-d2-message-filter-mask",
       "label": "Message filter mask bits",
-      "doc": "Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The message filter dialog writes them and message code tests them to decide whether a message of that type is shown.",
+      "doc": "Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d.",
       "machine": "ui-d2-message-filter-mask"
     },
     {
@@ -407,7 +407,7 @@
     {
       "id": "ui-relation-gauge",
       "label": "Person relation gauge widget",
-      "doc": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player.",
+      "doc": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player. d2_ClearGauge removes the portrait, the bar and the id arrays again.",
       "machine": "ui-relation-gauge"
     },
     {

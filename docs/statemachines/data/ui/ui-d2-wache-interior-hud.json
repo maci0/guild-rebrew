@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 1536,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+      "doc": "d2_SelectedEntityUiFlags. Mask 0x200 gates both contact hotspots registered each frame; mask 0x400 is not tested here."
     },
     {
       "name": "opened",
@@ -88,6 +88,7 @@
         "opened = 1"
       ],
       "calls": [
+        "RegisterStatusText",
         "d2_RunSoeldnerbuchDialog"
       ],
       "doc": "The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view.",
@@ -109,6 +110,7 @@
         "opened = 2"
       ],
       "calls": [
+        "RegisterStatusText",
         "d2_RunEquipmentDialog"
       ],
       "doc": "The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",

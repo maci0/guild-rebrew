@@ -70,7 +70,7 @@
     {
       "id": "open",
       "label": "Form open with three offers",
-      "doc": "Loop flags come from main_LoopFlags."
+      "doc": "The player sees three offers, each with the name of town entry 1 to 3, two text lines and an amount, and a closing line. Loop flags come from main_LoopFlags. A right click and an offer click in the same frame both take effect: the offer is still sent."
     },
     {
       "id": "closed",

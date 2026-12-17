@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Options page with four volume sliders (master, music, effects, voice) and a five step music frequency slider. Dragging a volume slider is heard at once. OK stores the values in the ini file, everything else discards them.",
+  "summary": "Options page with four volume sliders (master, music, effects, voice) and a five step music frequency slider. While any of the four volume sliders is dragged, music and effect volume are reapplied at once (each times master value / 100); the voice level takes effect only after OK. OK stores the values in the ini file, everything else discards them.",
   "sources": [
     {
       "file": "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c",
@@ -68,7 +68,7 @@
     {
       "id": "open",
       "label": "Sliders shown",
-      "doc": "The five sliders show the stored settings. The game runs frames under this dialog with the 0x2000 loop flag cleared."
+      "doc": "The five sliders show the stored settings. The game runs frames under this dialog with mask 0x2000 cleared from the loop flags."
     }
   ],
   "transitions": [
@@ -101,7 +101,7 @@
         "SetMasterVolume",
         "sb_PlayVoice"
       ],
-      "doc": "The mixer volumes follow the sliders and, the first time, a test sample is played so the player hears the music level.",
+      "doc": "The mixer volumes follow the sliders and a test sample is played so the player hears the music level. The flag holds the handle sb_PlayVoice returns, so the sample is retried on later frames only if that handle was 0.",
       "src": "d2_ShowSoundOptions.c:139"
     },
     {
@@ -123,7 +123,7 @@
         "sb_SetMasterVolume",
         "SetMasterVolume"
       ],
-      "doc": "Music and effect volume are recomputed as slider value times master share and applied live.",
+      "doc": "Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here.",
       "src": "d2_ShowSoundOptions.c:134"
     },
     {

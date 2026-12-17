@@ -12,7 +12,7 @@ Modal lender dialog of the Geldleihe (money lender). A dirty flag makes the loop
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 | `first` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kreditgeber dialog](../../svg/ui/ui-d2-kredit-geber-dialog.svg)
 
@@ -65,8 +65,8 @@ stateDiagram-v2
 | `enter` | d2_RunKreditGeberDialog(building) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `click-freigabe` | Bottom button pressed | d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is the button row created with d2_KreditButtonText. |
-| `click-row` | Borrower row pressed | d2_CurrentElementId is one of the listed row items. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `click-row` | Borrower row pressed | d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is one of the listed row items. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

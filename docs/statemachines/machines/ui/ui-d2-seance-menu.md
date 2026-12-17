@@ -12,7 +12,7 @@ Modal loop over the rent a grave form during a seance. A button press on one of 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance menu loop](../../svg/ui/ui-d2-seance-menu.svg)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 2 | Entry list loop | press-entry |  | Ritual selection | The player picks a grave. The list is hidden and the ritual selection opens for that grave. | `selected = entry` | `d2_SetFormVisibility` `d2_OpenSeanceDialog` | `d2_RunSeanceMenu.c:25` |
 | 3 | Ritual selection | ritual-chosen |  | Entry list loop | A ritual was chosen and can be afforded, so the menu will close and report success. | `ret = 1`<br>`close_requested = 1` | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:33` |
 | 4 | Ritual selection | ritual-cancelled |  | Entry list loop | The player cancelled the ritual selection and sees the grave list again. |  | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:29` |
-| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  |  | `d2_RunSeanceMenu.c:39` |
+| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns. |  |  | `d2_RunSeanceMenu.c:39` |
 | 6 | Entry list loop | frame |  | Entry list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceMenu.c:38` |
 
 ## Events

@@ -12,7 +12,7 @@ Storage dialog of a business. It shows the stock grid and offers two upgrades: m
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lageroptionen (storage options) dialog](../../svg/ui/ui-d2-lager-options.svg)
 
@@ -56,8 +56,8 @@ stateDiagram-v2
 | 0 | Entry checks | call | `ownerBlocked \|\| !haveStorage` | Returned without a form | The owner check fails or no storage object exists. |  | `d2_CheckOwnerBlocked` `gm_QueryEntities` | `0x005be151` |
 | 1 | Entry checks | call |  | Storage options open | The storage dialog opens and the tutorial is told so (input 0x1d). |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CreateButtonRow` `d2_ResetBuildingUiSlots` | `0x005be20b` |
 | 2 | Storage options open | btn-slots | `!slotsMax` | In d2_RunRoomSlotDialog | The player wants more storage slots and is shown the room plan with built and pending slots. |  | `d2_RunRoomSlotDialog` | `0x005be4a5` |
-| 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_CheckEntityStock` `cm_RequestMoveCredits` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
-| 4 | In d2_RunRoomSlotDialog | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  |  | `0x005be4cc` |
+| 3 | In d2_RunRoomSlotDialog | returned | `axis != 0 && money8000 && paid` | Storage options open | The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent. | `slotOrders++` | `gm_SumQueryEntryValues` `gm_CheckEntityStock` `cm_RequestMoveCredits` `cm_StepCommandQueue` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be539` |
+| 4 | In d2_RunRoomSlotDialog | returned |  | Storage options open | The player cancelled, lacks 8000 or the payment failed, so nothing is ordered. |  | `gm_SumQueryEntryValues` | `0x005be4cc` |
 | 5 | Storage options open | btn-capacity | `!multi && capLevel < 3 && !capPending && money12800` | Yes/no box 0x113 | The player wants a larger storage and can afford it, so the price is put to a yes/no question. |  | `gm_CheckEntityStock` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x005be82b` |
 | 6 | Yes/no box 0x113 | answer | `yes && paid` | Storage options open | The player pays 0x3200 and the capacity upgrade (building action 0x13) is ordered. The button then shows the in progress text. | `capOrders++`<br>`capPending = 1` | `cm_RequestMoveCredits` `gm_GetEntityTableEntry` `cm_SendCopyEntityData` | `0x005be862` |
 | 7 | Yes/no box 0x113 | answer |  | Storage options open | The player declined or the payment failed. |  |  | `0x005be82b` |

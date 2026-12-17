@@ -24,10 +24,11 @@
       "init": 1,
       "values": {
         "1": "may use the privilege",
-        "-1": "refused with a message",
-        "0": "other refusal"
+        "-1": "privilege already used this round (mask 0x10000000 at entity +0x1c8)",
+        "0": "no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3",
+        "-2": "fewer than 8 points at entity +0x194"
       },
-      "doc": "amt_CheckHighOfficeEligibility for the local player."
+      "doc": "amt_CheckHighOfficeEligibility for the local player (aemter.c:4453, RELOC)."
     },
     {
       "name": "grade",
@@ -124,7 +125,7 @@
       "calls": [
         "d2_CheckActionBlocker"
       ],
-      "doc": "d2_CheckActionBlocker with cost 8 reports the lack of action points.",
+      "doc": "d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box when the player has fewer than 8 points at +0x194 (result -2). For result 0 with 8 or more points nothing is shown and the function returns.",
       "src": "d2_RunHighOfficePrivilegeDialog.c:46"
     },
     {
@@ -169,7 +170,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "Any other grade has no privilege; only the camera mode is ended.",
+      "doc": "Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21.",
       "src": "d2_RunHighOfficePrivilegeDialog.c:63"
     },
     {
@@ -179,7 +180,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog.c:63"
     },
     {
@@ -189,7 +190,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog.c:63"
     },
     {
@@ -199,7 +200,7 @@
       "calls": [
         "d3_EndCameraAndUiMode"
       ],
-      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
       "src": "d2_RunHighOfficePrivilegeDialog.c:63"
     }
   ],

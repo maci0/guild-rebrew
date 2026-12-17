@@ -12,7 +12,7 @@ Flag in the lobby loop that tracks whether the chat edit control is active. Sele
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `flag (ebp-4)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lobby chat input toggle](../../svg/ui/ui-d2-net-lobby-setup-chat-input.svg)
 

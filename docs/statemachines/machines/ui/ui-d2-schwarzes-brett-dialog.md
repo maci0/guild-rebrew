@@ -12,7 +12,7 @@ The player reads the Schwarzes Brett (public notice board) and can take down pam
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schwarzes Brett (notice board) dialog: take down a pamphlet](../../svg/ui/ui-d2-schwarzes-brett-dialog.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | Board loop | refresh-due |  | Board loop | The board is brought up to date, so pamphlets added or ended in the meantime appear or vanish. Clears the handle and id arrays, sets the next refresh to ticks + 500, fills rows (loop 0x5c11e5 to 0x5c12ca) and hides the rest (0x5c12fc to 0x5c1334). | `rows_shown = entries` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` `io_AppendText` `d2_GetWindowListItem` `d2_SetSlotVisibility` | `0x005c1188` |
 | 2 | Board loop | right-click |  | Board loop | The player dismisses the dialog with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `0x005c1340` |
 | 3 | Board loop | accept | `picked < rows_shown && action_exists && points_ok` | Waiting for command status | The player takes down a pamphlet and has the action points for it. Its due time is set to the current game time and state -1 is sent to the server, which ends the campaign. Row match at 0x5c136d, action lookup at 0x5c1390, blocker check at 0x5c13bd, game time copy to action+0x52, send at 0x5c13f5. |  | `he_StartHandlungSearch` `d2_CheckActionBlocker` `cm_SendSetHE` | `0x005c13c7` |
-| 4 | Board loop | accept |  | Board loop | The pamphlet is gone in the meantime or the player lacks action points. Nothing happens. |  |  | `0x005c139c` |
+| 4 | Board loop | accept |  | Board loop | The pamphlet is gone in the meantime, so nothing happens, or the player lacks the 2 action points, in which case d2_CheckActionBlocker shows its message box (text 0x74). Nothing is sent and the board stays open. |  | `he_StartHandlungSearch` `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `0x005c139c` |
 | 5 | Waiting for command status | command-done | `cmd_ok` | Board loop | The server accepted. Taking down the pamphlet costs the player 2 action points, and the board is refreshed at once. gm_ModifyHealth(local entity, -2) at 0x5c1449. The refresh time is set to the current tick, so the list is rebuilt on the next pass. | `accepted++` | `cm_GetCommandStatus` `gm_ModifyHealth` | `0x005c142c` |
 | 6 | Waiting for command status | command-done |  | Board loop | The server refused. The board is refreshed and nothing is charged. |  |  | `0x005c142c` |
 | 7 | Board loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `0x005c146f` |

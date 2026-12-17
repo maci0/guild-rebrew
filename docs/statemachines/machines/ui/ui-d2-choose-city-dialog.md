@@ -12,7 +12,7 @@ First step of the new game setup. Lists the city map files, spawns a marker per 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 10 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New game: choose city](../../svg/ui/ui-d2-choose-city-dialog.svg)
 

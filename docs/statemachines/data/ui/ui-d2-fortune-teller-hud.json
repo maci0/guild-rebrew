@@ -102,6 +102,7 @@
   ],
   "notes": [
     "The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.",
-    "Loop flags 0x67fff."
+    "Loop flags 0x67fff.",
+    "GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function."
   ]
 }

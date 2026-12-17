@@ -112,7 +112,7 @@
       "id": "refused",
       "label": "Not opened",
       "kind": "final",
-      "doc": "Nothing is shown, or only the message that no store exists."
+      "doc": "The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message g_14aba98 says that no store exists."
     },
     {
       "id": "clean",
@@ -205,7 +205,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The worker already carries a weapon; message g_14aba9c.",
+      "doc": "The worker already carries a weapon; message g_14aba9c. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
       "src": "d2_RunEquipmentDialog.c:142"
     },
     {
@@ -233,7 +233,7 @@
         "cm_EndCommandSync",
         "ch_UpdateHeldObjectAttachment"
       ],
-      "doc": "One piece moves from the store to the worker and the ticked count drops by one. The worker model is updated once the server has answered.",
+      "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
       "src": "d2_RunEquipmentDialog.c:148"
     },
     {
@@ -281,6 +281,6 @@
     "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
     "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (lines 174 to 206).",
     "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (lines 118 to 127).",
-    "Loop flags are 0x7d6c6 when bit 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
+    "Loop flags are 0x7d6c6 when mask 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
   ]
 }

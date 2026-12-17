@@ -12,7 +12,7 @@ Builds a shape (sprite) from a rectangle of a surface. The alpha argument and th
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 | `surface->bpp (+0x14), alpha argument` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sprite capture from a surface by pixel format](../../svg/ui/ui-shp-create-sprite-from-surface.svg)
 

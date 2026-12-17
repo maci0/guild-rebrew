@@ -12,7 +12,7 @@ State of one room row in the room upgrade dialog. It is recomputed every frame: 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 4 | `d2_Controls[row button].value_05c and the row label` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Room upgrade row state](../../svg/ui/ui-d2-room-upgrade-dialog-row.svg)
 
@@ -69,3 +69,4 @@ stateDiagram-v2
 
 - Nothing in this function sets the button field +0x5c back to 1 or restores the price label, so a row cannot return to Available while the dialog is open.
 - When the action record disappears before the room is found by the query, the row keeps the in progress label and its gauge is reset to 0 at 0x005c2f5c on the next pass with any running action.
+- Each action record walks the rows from the first one and zeroes the gauge of every row it passes before its match (0x005c2f47 to 0x005c2f78). With two rooms under construction, the gauge of the room listed earlier is zeroed again whenever the record of the later listed room is visited after its own, so that progress bar can show 0 although its room is being built.

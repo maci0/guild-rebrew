@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-contact-menu.json`](../../data/ui/ui-d2-contact-m
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Public places and guild houses](map-ui-places.md)
 
-Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.
+Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-contact-menu)
 
@@ -12,7 +12,7 @@ Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) conta
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 6 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zigeuner contact menu](../../svg/ui/ui-d2-contact-menu.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunContactMenu.c:14` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunContactMenu.c:13` |
 | 1 | Menu loop | click-blutrache | `ui_flags & 0x200` | d2_RunZigeunerBlutracheDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunZigeunerBlutracheDialog` | `d2_RunContactMenu.c:21` |
 | 2 | Menu loop | click-ehrerbietung | `ui_flags & 0x200` | d2_RunEhrerbietungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunEhrerbietungDialog` | `d2_RunContactMenu.c:24` |
 | 3 | d2_RunZigeunerBlutracheDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunContactMenu.c:14` |
@@ -84,3 +84,4 @@ stateDiagram-v2
 ## Notes
 
 - GoldTL and GoldDETL only. Loop flags 0x67fff.
+- The two contact handles (x, y) start at 0 and keep their last value when mask 0x200 is cleared, so a click on a contact registered in an earlier frame still opens its dialog (lines 15 to 25). The ui_flags guard on the click transitions models only the usual case.

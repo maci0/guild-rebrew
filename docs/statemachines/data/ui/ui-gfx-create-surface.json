@@ -312,7 +312,7 @@
         "dd_SetSurfaceStringTag",
         "m_FreeTracked"
       ],
-      "doc": "CreateSurface left the pointer null: free the record and return null. A nonzero HRESULT is logged with file GFX.C line 0x43f.",
+      "doc": "CreateSurface left the pointer null. The code still tags it, stores 0 at +0x20 and loads the vtable through the null pointer for the SetColorKey call at 0x00478f00, which faults before the null test at 0x00478f09. The free and return null branch at 0x00478f0f is therefore reached only if that call does not fault.",
       "src": "0x00478f0f"
     },
     {
@@ -322,9 +322,10 @@
         "storage = 3"
       ],
       "calls": [
+        "d3d_LogResultError",
         "dd_SetSurfaceStringTag"
       ],
-      "doc": "The surface is tagged \"gfx_CreateSurface\", stored at +0x20, and GetSurfaceDesc supplies the real height, width, bit depth and pitch.",
+      "doc": "The surface is tagged \"gfx_CreateSurface\", stored at +0x20, SetColorKey (vtable +0x74) makes colour 0 transparent, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. A nonzero HRESULT from CreateSurface is logged on this path too.",
       "src": "0x00478f25"
     },
     {
@@ -341,6 +342,7 @@
     "The C body is a STUB and only GOLD has an address row. Everything here was read from the GOLD bytes at 0x00478cb0 (target Europa1400Gold.exe).",
     "After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local) at 0x00478f06. Slot +0x74 is method 29 of the IDirectDrawSurface interfaces, SetColorKey; 8 is DDCKEY_SRCBLT, and the local DDCOLORKEY is zeroed at 0x00478cc3, so colour 0 (black) becomes the transparent source colour for blits. The slot +0x58 call is GetSurfaceDesc (method 22), which fits the same layout.",
     "The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.",
-    "The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value."
+    "The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.",
+    "The CreateSurface HRESULT is stored in 0x14661a4 and logged (GFX.C line 0x43f) whenever it is nonzero, independent of whether a surface pointer came back (0x00478ebe..0x00478ed6)."
   ]
 }

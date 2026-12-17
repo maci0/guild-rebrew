@@ -87,7 +87,11 @@
       ],
       "calls": [
         "gs_CollectEvidenceForTarget",
-        "d2_LoadForm"
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText"
       ],
       "doc": "The player's evidence against the victim is collected and the dialog is shown.",
       "src": "gm_HandleErpressung.c:76"
@@ -101,8 +105,13 @@
         "result = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_AddTime",
         "cm_SendCopyEntityData",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue",
+        "cm_GetCommandResult",
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox",
         "d2_DestroyForm"
       ],
@@ -117,8 +126,10 @@
         "result = 0"
       ],
       "calls": [
+        "gm_RandomMod",
         "cm_RequestCopyEntityData",
         "cm_RequestModifyHealth",
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox",
         "d2_DestroyForm"
       ],
@@ -151,7 +162,7 @@
   ],
   "notes": [
     "The roles follow from the packet: sender and +0x58 are the first argument, +0x5c the second, and he_StartDuellChallenge gives the first one the blackmailer's flag 0x100.",
-    "Entities whose kind byte +2 is not 6 or 7 return 0 without a dialog.",
+    "A null argument, or a blackmailer (first argument) whose entity state byte +2 is not 6 or 7, returns 0 without a dialog (lines 70 to 75).",
     "ui-d2-erpressung-dialog is the victim list that opens this dialog (d2_RunErpressungDialog).",
     "GOLD uses button action 0 for the first answer and a literal form name address."
   ]

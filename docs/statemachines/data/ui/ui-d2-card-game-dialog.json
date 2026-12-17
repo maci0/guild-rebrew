@@ -123,7 +123,7 @@
    "id": "c-invite",
    "label": "Host willing?",
    "kind": "choice",
-   "doc": "Decides whether the host is in the mood for a game."
+   "doc": "Decides whether a game takes place: a random roll against the chance stored in the local player's table entry (f_60), the hour and the player's wealth."
   },
   {
    "id": "c-form",
@@ -195,7 +195,7 @@
     "gm_AmountToUnits",
     "gm_RandomFloat01"
    ],
-   "doc": "The player's wealth and the host's mood are looked up.",
+   "doc": "The player's wealth is converted to units and the chance roll is made.",
    "src": "0x005e6e4c"
   },
   {
@@ -206,7 +206,7 @@
     "d2_OpenPokerDialog",
     "gm_InitCardGame"
    ],
-   "doc": "entry->f_60 is scaled by the float at 0x664178 and reduced by 0.1 first.",
+   "doc": "All three checks pass and a game starts. Before the table opens, the chance entry->f_60 is multiplied by the float at 0x664178 and reduced by 0.1, and the key byte 0x14cf71e is cleared.",
    "src": "0x005e6e8f"
   },
   {
@@ -216,7 +216,7 @@
     "d2_LoadForm",
     "d2_CenterDialogWindows"
    ],
-   "doc": "The host refuses: wrong time of day, too poor a guest, or simply no luck.",
+   "doc": "No game: the roll failed, the hour is 11 or earlier, or the player is worth less than 10000 units. If d2_LoadForm fails here the function returns 0 without a box (0x005e7ab7).",
    "src": "0x005e7aa4"
   },
   {

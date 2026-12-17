@@ -12,7 +12,7 @@ Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the ca
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Theater interior HUD](../../svg/ui/ui-d2-theater-interior-hud.svg)
 
@@ -45,9 +45,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-stueck | `(uiFlags & 0x200) != 0` | In d2_ShowBlutracheDialog | The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view. | `opened = 1` | `d2_ShowBlutracheDialog` | `d2_RunTheaterInteriorHud.c:28` |
+| 0 | Frame loop: hotspots registered | click-stueck | `(uiFlags & 0x200) != 0` | In d2_ShowBlutracheDialog | The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_ShowBlutracheDialog` | `d2_RunTheaterInteriorHud.c:28` |
 | 1 | In d2_ShowBlutracheDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:28` |
-| 2 | Frame loop: hotspots registered | click-karten |  | In d2_RunCardGameDialog | The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view. | `opened = 2` | `d2_RunCardGameDialog` | `d2_RunTheaterInteriorHud.c:31` |
+| 2 | Frame loop: hotspots registered | click-karten |  | In d2_RunCardGameDialog | The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunCardGameDialog` | `d2_RunTheaterInteriorHud.c:31` |
 | 3 | In d2_RunCardGameDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:31` |
 | 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTheaterInteriorHud.c:21` |
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame. |
+| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Only mask 0x200 is tested; it gates the stage play hotspot. The card game hotspot is registered every frame. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

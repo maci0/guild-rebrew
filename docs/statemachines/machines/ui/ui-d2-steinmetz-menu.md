@@ -12,7 +12,7 @@ Frame loop of the stonemason workshop. Opens the purchase contact panel every fr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 11 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Steinmetz (stonemason) menu](../../svg/ui/ui-d2-steinmetz-menu.svg)
 
@@ -57,15 +57,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 1` | `d2_RunProduktionDialog` | `d2_RunSteinmetzMenu.c:47` |
+| 0 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_STEINMETZ while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 1` | `d2_OpenContactEinkaufPanel` `RegisterStatusText` `d2_RunProduktionDialog` | `d2_RunSteinmetzMenu.c:47` |
 | 1 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinmetzMenu.c:47` |
-| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenTransportPanel` | `d2_RunSteinmetzMenu.c:50` |
+| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenContactEinkaufPanel` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_RunSteinmetzMenu.c:50` |
 | 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinmetzMenu.c:50` |
-| 4 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 3` | `d2_ShowPersonalbuch` | `d2_RunSteinmetzMenu.c:53` |
+| 4 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 3` | `d2_OpenContactEinkaufPanel` `RegisterStatusText` `d2_ShowPersonalbuch` | `d2_RunSteinmetzMenu.c:53` |
 | 5 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinmetzMenu.c:53` |
-| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `d2_ShowLagerOptions` | `d2_RunSteinmetzMenu.c:56` |
+| 6 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 4` | `d2_OpenContactEinkaufPanel` `RegisterStatusText` `d2_ShowLagerOptions` | `d2_RunSteinmetzMenu.c:56` |
 | 7 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinmetzMenu.c:56` |
-| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSteinmetzMenu.c:59` |
+| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x400) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenContactEinkaufPanel` `RegisterStatusText` `d2_OpenMeisterbriefDialog` | `d2_RunSteinmetzMenu.c:59` |
 | 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunSteinmetzMenu.c:59` |
 | 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunSteinmetzMenu.c:34` |
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame. |
+| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 gates the production hotspot, mask 0x400 the master certificate, storage, transport and staff book hotspots, each frame. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

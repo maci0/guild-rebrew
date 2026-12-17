@@ -12,7 +12,7 @@ Room HUD of the Holzfaeller (woodcutter) hut: store, wood production, Gelage (fe
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 16 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Holzfaeller interior HUD](../../svg/ui/ui-d2-holzfaeller-interior-hud.svg)
 

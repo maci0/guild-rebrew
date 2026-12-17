@@ -12,7 +12,7 @@ Runs the player data wizard and the profession dialog for an existing player rec
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Create player wizard](../../svg/ui/ui-d2-create-player-wizard.svg)
 
@@ -42,9 +42,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Player data wizard | Seeds the name globals from the record and sets the city name to "Eurer Stadt". |  | `d2_RunChoosePlayerDialog` | `d2_RunCreatePlayerWizard.c:20` |
+| 0 | Not called | open |  | Player data wizard | Copies the record's names into the name globals and sets the city name to "Eurer Stadt". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows. |  | `d2_RunChoosePlayerDialog` | `d2_RunCreatePlayerWizard.c:20` |
 | 1 | Player data wizard | player-closed |  | Profession dialog | The player data is entered and the profession choice follows. The result of the wizard is ignored. |  | `d2_ShowChooseProfessionDialog` | `d2_RunCreatePlayerWizard.c:24` |
-| 2 | Profession dialog | profession-closed |  | Returned 1 | The result is ignored; the record is always updated. | `ret = 1` |  | `d2_RunCreatePlayerWizard.c:25` |
+| 2 | Profession dialog | profession-closed |  | Returned 1 | The result is ignored; the record is always updated. Besides the copied fields the short at record +0xa is set to 0x12 (18); its meaning is not established here. | `ret = 1` |  | `d2_RunCreatePlayerWizard.c:25` |
 
 ## Events
 

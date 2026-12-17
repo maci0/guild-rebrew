@@ -29,7 +29,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "The field Tab moves to has bit 1 of +0x28 (text flag) set."
+   "doc": "The field Tab moves to has mask 1 of +0x28 (text flag) set. When Tab finds no other field, the current field is kept and its flag decides."
   }
  ],
  "events": [
@@ -172,7 +172,7 @@
    "calls": [
     "d2_DestroyElement"
    ],
-   "doc": "The next field has no text flag (+0x28 bit 1): the caret is destroyed and not recreated.",
+   "doc": "The field Tab lands on has no text flag (+0x28 mask 1): the caret is destroyed and not recreated.",
    "src": "0x0047458d",
    "guard": "!next_is_text"
   }

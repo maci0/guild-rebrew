@@ -160,8 +160,13 @@
         "inHud = 1"
       ],
       "calls": [
+        "gm_GetSeason",
         "d3_ResetWorldSceneState",
+        "d3_BuildFloorGeometry",
         "d2_ChooseWappen",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "d3_SnapCameraToEntity",
         "snd_PlayMarketAmbient",
         "tb_SetCallbackPaused"
       ],
@@ -315,11 +320,14 @@
       ],
       "calls": [
         "snd_StopMarketAmbient",
+        "d2_SetMouseTooltip",
+        "d2_ShowStatusBanner",
         "sv_ResetSelectionState",
-        "io_SetMouseCursorPos"
+        "io_SetMouseCursorPos",
+        "main_RunFrameLoop"
       ],
       "src": "d2_RunWorldHudLoop.c:235",
-      "doc": "The town view ends, for example on leaving the game or entering a full screen mode."
+      "doc": "The town view frame loop reports that it is finished; this function does not show why."
     }
   ],
   "notes": [

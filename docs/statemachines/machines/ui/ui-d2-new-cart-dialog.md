@@ -12,7 +12,7 @@ Offers three cart types (object types 0x134 to 0x136) as radio options. The conf
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New cart purchase dialog](../../svg/ui/ui-d2-new-cart-dialog.svg)
 
@@ -57,13 +57,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Cart count check | call | `carts >= 3` | Message 0xf1: already 3 carts | The business already owns three carts, so the purchase is refused with a message. |  | `gm_CollectEntityCarts` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog.c:59` |
 | 1 | Message 0xf1: already 3 carts | ok |  | Returned without a form | The player closes the message. |  |  | `d2_ShowNewCartDialog.c:62` |
-| 2 | Cart count check | call |  | Form open | Fewer than three carts exist, so the three cart types are offered. | `choice = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowNewCartDialog.c:64` |
+| 2 | Cart count check | call |  | Form open | Fewer than three carts exist, so the three cart types are offered. | `choice = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_GetWindowListItem` `d2_DrawPanelFrame` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowNewCartDialog.c:64` |
 | 3 | Form open | opt0 |  | Form open | The player selects the first cart type. | `choice = 0` |  | `d2_ShowNewCartDialog.c:82` |
 | 4 | Form open | opt1 |  | Form open | The player selects the second cart type. | `choice = 1` |  | `d2_ShowNewCartDialog.c:82` |
 | 5 | Form open | opt2 |  | Form open | The player selects the third cart type. | `choice = 2` |  | `d2_ShowNewCartDialog.c:82` |
-| 6 | Form open | btn-buy | `fundsOk` | Yes/no box 0xd9 | The player can pay for the chosen cart and is asked to confirm. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog.c:95` |
+| 6 | Form open | btn-buy | `fundsOk` | Yes/no box 0xd9 | The player can pay for the chosen cart and is asked to confirm. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` `main_GetLanguage` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_ShowNewCartDialog.c:95` |
 | 7 | Form open | btn-buy |  | Form open | Not enough money: nothing visible happens in this function. |  | `eval_ObjektPreis2Credits` `gm_CheckEntityStock` | `d2_ShowNewCartDialog.c:96` |
-| 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The price is also added to the player table entry field +0x50. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog.c:110` |
+| 8 | Yes/no box 0xd9 | answer | `yes` | Form destroyed | The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes. | `bought = 0x134 + choice` | `cm_RequestTransferCurrencyNoKill` `gm_GetEntityTableEntry` `cm_SendSellObjekt` `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog.c:110` |
 | 9 | Yes/no box 0xd9 | answer | `!yes` | Form open | The player answers no and returns to the cart selection. |  |  | `d2_ShowNewCartDialog.c:109` |
 | 10 | Form open | rmb |  | Form destroyed | The player right clicks to leave without buying. |  | `d2_DestroyForm` `d2_ClearRadioGroup` | `d2_ShowNewCartDialog.c:138` |
 

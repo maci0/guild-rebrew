@@ -5,7 +5,7 @@
   "parent": "ui-d2-kirche-menu",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and the owner's side, and closes.",
+  "summary": "Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and with every other person of the owner's faith, and closes.",
   "sources": [
     {
       "function": "d2_RunKircheSpendenDialog",
@@ -91,7 +91,7 @@
     {
       "id": "frame",
       "label": "main_RunFrameLoop returns",
-      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
   "initial": "idle",
@@ -238,18 +238,27 @@
       ],
       "src": "d2_RunKircheSpendenDialog.c:184",
       "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
         "cm_RequestMoveCredits",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player donates. The money moves to the church, the owner's opinion of the player rises with the size of the gift, allies of the owner are pleased a little, and a thank you box is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for every other slot on the owner's side."
+      "doc": "The player donates. The money moves to the church object, the owner's opinion of the player rises with the size of the gift, every other person of the owner's faith (byte +0xc, 0 Catholic, 1 Protestant) is pleased a little, and a thank you box (text 0x198a) is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for each of the 0x300 slots with a valid id and the owner's faith, except the player and the owner."
     },
     {
       "from": "open",
       "to": "open",
       "event": "donate",
       "src": "d2_RunKircheSpendenDialog.c:184",
-      "doc": "The player pressed donate but the chosen amount is not covered. Stock check failed. Nothing is sent and the dialog stays open."
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The player pressed donate but holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box; nothing is sent and the dialog stays open."
     },
     {
       "from": "open",

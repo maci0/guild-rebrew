@@ -200,7 +200,12 @@
       "to": "open",
       "event": "accept",
       "src": "0x005c139c",
-      "doc": "The pamphlet is gone in the meantime or the player lacks action points. Nothing happens."
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_CheckActionBlocker",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The pamphlet is gone in the meantime, so nothing happens, or the player lacks the 2 action points, in which case d2_CheckActionBlocker shows its message box (text 0x74). Nothing is sent and the board stays open."
     },
     {
       "from": "sending",

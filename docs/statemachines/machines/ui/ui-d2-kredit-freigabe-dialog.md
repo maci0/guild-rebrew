@@ -12,7 +12,7 @@ Modal credit release dialog of the Geldleihe (money lender). Two controls set th
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kreditfreigabe dialog](../../svg/ui/ui-d2-kredit-freigabe-dialog.svg)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `cancel` | Button action 1 | The player presses the cancel button of the form. |
 | `accept` | Button action 2 | FREIGABE_ACCEPT. GOLD uses action 0. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 

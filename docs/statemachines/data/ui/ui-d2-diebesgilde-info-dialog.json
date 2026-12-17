@@ -78,7 +78,7 @@
   {
    "id": "listed",
    "label": "List shown",
-   "doc": "The player sees one radio row per entry (text 0x19fc) with building, owner and two value figures."
+   "doc": "The player sees one radio row per entry (text 0x19fc) with the building type and name, the entry name, the two gm_EvalEntityInventoryValue figures and entry bytes +0x37 and +0x36."
   },
   {
    "id": "closed",
@@ -111,7 +111,7 @@
     "d2_CreateRadioGroup",
     "cm_RequestFreeEntity"
    ],
-   "doc": "The rows are rebuilt from the building's linked objects. An entry whose target no longer exists is freed on the server.",
+   "doc": "The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes.",
    "src": "d2_RunDiebesgildeInfoDialog.c:99"
   },
   {
@@ -125,6 +125,7 @@
    "calls": [
     "d2_GetRadioGroupSelection",
     "cm_SendRemoveLinkedObject",
+    "cm_GetCommandStatus",
     "cm_StepCommandQueue"
    ],
    "doc": "The player removes the selected entry. The dialog waits for the server and then rebuilds the list.",

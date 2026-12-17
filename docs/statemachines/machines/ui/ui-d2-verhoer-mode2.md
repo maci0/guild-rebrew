@@ -12,7 +12,7 @@ The second version of the Verhoer (interrogation) privilege. It sends action 0x4
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Interrogation privilege, mode 2](../../svg/ui/ui-d2-verhoer-mode2.svg)
 
@@ -51,13 +51,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | invoke |  | Player or computer | A character uses the Verhoer (interrogation) privilege. |  |  | `gm_HandleVerhoerMode2.c:52` |
 | 1 | Player or computer | automatic | `!is_player && (already_busy \|\| !ai_has_points)` | Not running | Computer actor that is already busy or has fewer than 4 action points: it cannot interrogate. | `ret = 0x20` |  | `gm_HandleVerhoerMode2.c:53` |
-| 2 | Player or computer | automatic | `!is_player && !ai_target_ok` | Not running | Computer actor without a usable target. | `ret = 0x60` |  | `gm_HandleVerhoerMode2.c:60` |
-| 3 | Player or computer | automatic | `!is_player` | Not running | Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent for the target at once. | `ret = 0x10` | `amt_SendAction0x45` | `gm_HandleVerhoerMode2.c:66` |
+| 2 | Player or computer | automatic | `!is_player && !ai_target_ok` | Not running | Computer actor without a usable target: the holder of the office (office +0x214) has no record or its byte +0x166 is 0. | `ret = 0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:60` |
+| 3 | Player or computer | automatic | `!is_player` | Not running | Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent at once against the holder of the office. | `ret = 0x10` | `amt_SendAction0x45` `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:66` |
 | 4 | Player or computer | automatic | `already_busy` | Not running | The player already has such an action pending. A message box says so. | `ret = 0x81` | `d2_ShowModalMessageBox` | `gm_HandleVerhoerMode2.c:72` |
 | 5 | Player or computer | automatic |  | Office list open | The office list opens for the player. |  | `d2_RunOfficeListDialog` | `gm_HandleVerhoerMode2.c:78` |
 | 6 | Office list open | target-cancelled |  | Not running | The player chose nobody to interrogate, so the privilege is not used. | `ret = 2` |  | `gm_HandleVerhoerMode2.c:80` |
-| 7 | Office list open | target-picked |  | Confirm dialog | The confirm dialog is loaded for the chosen person. |  | `d2_LoadForm` `io_AppendText` | `gm_HandleVerhoerMode2.c:82` |
-| 8 | Confirm dialog | ok | `allowed` | Not running | The interrogation is sent to the server and the client waits until the command is processed. | `ret = 0x91` | `d2_CheckActionBlocker` `amt_SendAction0x45` `cm_StepCommandQueue` `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:93` |
+| 7 | Office list open | target-picked |  | Confirm dialog | The confirm dialog is loaded for the chosen person. |  | `d2_LoadForm` `io_AppendText` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_GetWindowListItem` | `gm_HandleVerhoerMode2.c:82` |
+| 8 | Confirm dialog | ok | `allowed` | Not running | The interrogation is sent to the server and the client waits until the command is processed. | `ret = 0x91` | `d2_CheckActionBlocker` `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:93` |
 | 9 | Confirm dialog | ok |  | Confirm dialog | The action blocker refused (it shows its own message). The dialog stays open. |  | `d2_CheckActionBlocker` | `gm_HandleVerhoerMode2.c:92` |
 | 10 | Confirm dialog | cancel |  | Not running | The player backs out of the interrogation. | `ret = 2` | `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:100` |
 

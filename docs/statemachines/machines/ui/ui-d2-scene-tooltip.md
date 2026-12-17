@@ -12,7 +12,7 @@ The single hover tooltip form. Called once per frame from main_RunFrameLoop. A l
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 7 | 13 | `d2_SceneTooltipFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene and element tooltip](../../svg/ui/ui-d2-scene-tooltip.svg)
 

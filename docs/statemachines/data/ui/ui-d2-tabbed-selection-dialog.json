@@ -224,6 +224,14 @@
     },
     {
       "from": "s0",
+      "to": "s0",
+      "event": "right-hold-row",
+      "guard": "!row_valid",
+      "doc": "No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference.",
+      "src": "d2_ShowTabbedSelectionDialog.c:233"
+    },
+    {
+      "from": "s0",
       "to": "s4",
       "event": "right-release",
       "doc": "The reference returns to the local player and the bars are recomputed.",

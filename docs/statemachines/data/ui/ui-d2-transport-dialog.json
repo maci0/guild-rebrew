@@ -174,8 +174,16 @@
       "calls": [
         "d2_DestroyForm",
         "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_DrawPanelFrame",
+        "d2_SetBackgroundTexture",
         "d2_CreateButtonRow",
-        "d2_ResetBuildingUiSlots"
+        "d2_SetSlotVisibility",
+        "gm_QueryEntities",
+        "io_AppendText",
+        "d2_ResetBuildingUiSlots",
+        "d2_SyncProduktionSlotGrid",
+        "d2_DrawProduktionSlotGrid"
       ],
       "src": "d2_RunTransportDialog.c:108",
       "doc": "The import page is built: goods this trade post brings in from the partner town."
@@ -192,8 +200,16 @@
       "calls": [
         "d2_DestroyForm",
         "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_DrawPanelFrame",
+        "d2_SetBackgroundTexture",
         "d2_CreateButtonRow",
-        "d2_ResetBuildingUiSlots"
+        "d2_SetSlotVisibility",
+        "gm_QueryEntities",
+        "io_AppendText",
+        "d2_ResetBuildingUiSlots",
+        "d2_SyncProduktionSlotGrid",
+        "d2_DrawProduktionSlotGrid"
       ],
       "src": "d2_RunTransportDialog.c:116",
       "doc": "The export page is built: goods this trade post sends to the partner town."

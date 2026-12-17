@@ -12,7 +12,7 @@ Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `state->f_20` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kanone view pull-back key ramp](../../svg/ui/ui-d2-kanone-shift-ramp.svg)
 
@@ -43,9 +43,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0.0 | frame | `!locked && shift` | Between 0 and 1 | Key down: the ramp starts to rise by dt * 0.8. | `level = 8`<br>`fire_allowed = 0` |  | `0x005875e6` |
-| 1 | Between 0 and 1 | frame | `!locked && shift && level + 8 >= 100` | 1.0 | Clamp to the float 1.0 at 0x6628a0. | `level = 100` |  | `0x00587640` |
+| 1 | Between 0 and 1 | frame | `!locked && shift && level + 8 >= 100` | 1.0 | Clamp to the float 1.0 at 0x6628a0. | `level = 100` |  | `0x00587633` |
 | 2 | Between 0 and 1 | frame | `!locked && shift` | Between 0 and 1 | Key still down: rise by dt * 0.8. | `level += 8` |  | `0x005875e6` |
-| 3 | Between 0 and 1 | frame | `!locked && level - 16 <= 0` | 0.0 | Clamp to the float 0.0 at 0x6628a8. | `level = 0`<br>`fire_allowed = 1` |  | `0x00587633` |
+| 3 | Between 0 and 1 | frame | `!locked && level - 16 <= 0` | 0.0 | Clamp to the float 0.0 at 0x6628a8. | `level = 0`<br>`fire_allowed = 1` |  | `0x00587640` |
 | 4 | Between 0 and 1 | frame | `!locked` | Between 0 and 1 | The player has let go of the key, so the value falls back towards 0, where the cannon may fire again. It falls by dt * 1.6. | `level -= 16` |  | `0x005875f1` |
 | 5 | 1.0 | frame | `!locked && !shift` | Between 0 and 1 | Key released at full ramp: start to fall by dt * 1.6. | `level -= 16` |  | `0x005875f1` |
 

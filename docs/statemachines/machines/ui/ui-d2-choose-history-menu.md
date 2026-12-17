@@ -12,7 +12,7 @@ GoldTL only variant of the history wizard. The radio list selects a mission slot
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 8 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission start menu](../../svg/ui/ui-d2-choose-history-menu.svg)
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `option` | input | int | 0 | 0..4 | Radio item under d2_CurrentElementId: 0 default, 1 to 3 missions, 4 the multiplayer item. |
 | `players` | input | int | 1 | 0..8 | gm_PlayerCount. |
 | `mission_index` | output | int | -1 |  | gm_SelectedMissionIndex, also kept in the global at 0x776700. |
-| `mode_flag8` | output | bool | 0 |  | Bit 8 of gm_ClientModeFlags. |
+| `mode_flag8` | output | bool | 0 |  | Mask 8 of gm_ClientModeFlags, set on acceptance when gm_PlayerCount is at least 1. |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources

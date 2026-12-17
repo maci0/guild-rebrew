@@ -12,7 +12,7 @@ Modal settings dialog of a trade route. A five step gauge edits the route's freq
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Route settings dialog](../../svg/ui/ui-d2-routing-settings-dialog.svg)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Dialog loop | The form is built with the current slider step and the current mode text of the route. | `close_requested = 0`<br>`route_cleared = 0`<br>`toggle_sent = 0`<br>`gauge_sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_CreateButtonRow` `d2_SetElementValue` `d2_SetValueGaugeFlags` `d2_SetValueGaugeStepLabels` | `d2_RunRoutingSettingsDialog.c:60` |
 | 1 | Dialog loop | press-ok |  | Dialog loop | The player is done with the settings. | `close_requested = 1` |  | `d2_RunRoutingSettingsDialog.c:77` |
 | 2 | Dialog loop | right-click |  | Dialog loop | The player leaves the dialog. Slider changes are still committed. | `close_requested = 1` |  | `d2_RunRoutingSettingsDialog.c:77` |
-| 3 | Dialog loop | press-clear |  | Dialog loop | All planned stops of the route are thrown away and the route starts again from its first point. The dialog closes with the special close code 2 so the caller can react. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2. | `route_cleared = 1`<br>`close_requested = 2` | `rt_FreeRoutePoints` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_RunRoutingSettingsDialog.c:83` |
+| 3 | Dialog loop | press-clear |  | Dialog loop | All planned stops of the route are thrown away and the route starts again from its first point. The close count 2 ends this dialog and then the enclosing trade route editor loop (d2_RunTradeRouteEditor), so the player lands back outside the route editor. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2. | `route_cleared = 1`<br>`close_requested = 2` | `rt_FreeRoutePoints` `d2_ClearRoutePointSlot` `d2_ResetRouteRadioGroup` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `d2_RunRoutingSettingsDialog.c:83` |
 | 4 | Dialog loop | press-toggle |  | Dialog loop | The route mode flips between its two values. The change is sent to the server at once. What the two modes mean is not named in the code. | `mode33 = !mode33`<br>`toggle_sent++` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `d2_RunRoutingSettingsDialog.c:101` |
 | 5 | Dialog loop | frame | `close_requested != 0` | Commit gauge | The dialog was asked to close and goes on to commit the slider. |  |  | `d2_RunRoutingSettingsDialog.c:76` |
 | 6 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoutingSettingsDialog.c:76` |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `mode33` | internal | bool | 0 |  | Byte p+0x33: whether the route is active. Selects the mode text 0x42ec + value and the toggle button label g_14b5ed8[value]. The dialog only sends the inverted value. The record changes when the command is applied. |
 | `gauge_changed` | input | bool | 0 |  | d2_GetControlValue(list) differs from the route frequency byte p+0x31 (0 to 4) when the loop ends. |
-| `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. The clear button writes 2. |
+| `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. main_RunFrameLoop treats it as the number of nested frame loops to end, one per call. The clear button writes 2. |
 | `route_cleared` | output | bool | 0 |  | The route point list was freed and rebuilt with one point. |
 | `toggle_sent` | output | int | 0 |  | Number of set attribute commands sent for p+0x33. |
 | `gauge_sent` | output | bool | 0 |  | A set attribute command for p+0x31 was sent on exit. |

@@ -12,7 +12,7 @@ Options panel of a Gebaeude (building). The owner or user gets the management op
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 14 | 32 | `d2_CurrentElementId against the option handles` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gebaeude options panel](../../svg/ui/ui-d2-gebaeude-optionen-dialog.svg)
 
@@ -44,14 +44,14 @@ stateDiagram-v2
     s3 --> s8: click-sale [(owns || runs) && mode != 2 && for_sale && !net…]
     s3 --> s9: click-rooms [(owns || runs) && has_rooms && !net_lock]
     s3 --> s10: click-upgrade [(owns || runs) && mode != 2 && !upgrading && !n…]
-    s3 --> s11: click-fire [(owns || runs) && burning]
+    s3 --> s11: click-fire [runs && burning]
     s3 --> s12: click-effects
     s3 --> s3: click-wohnsitz [runs]
     s3 --> s13: click-demolish [(owns || runs) && mode != 2 && !locked && !net_…]
     s3 --> s3: click-demolish [(owns || runs) && mode != 2 && !locked && !net_…]
-    s3 --> s3: click-buy [!(owns || runs) && sale_offer && !net_lock && !…]
-    s3 --> s3: click-buy [!(owns || runs) && sale_offer && !net_lock && c…]
-    s3 --> s3: click-buy [!(owns || runs) && sale_offer && !net_lock]
+    s3 --> s3: click-buy [!(owns || runs) && mode != 3 && mode != 5 && sa…]
+    s3 --> s3: click-buy [!(owns || runs) && mode != 3 && mode != 5 && sa…]
+    s3 --> s3: click-buy [!(owns || runs) && mode != 3 && mode != 5 && sa…]
     s3 --> s13: click-return [(owns || runs) && mode == 2 && confirm]
     s3 --> s3: click-return [(owns || runs) && mode == 2]
     s3 --> s3: click-take [cheat]
@@ -103,14 +103,14 @@ stateDiagram-v2
 | 7 | Option list | click-sale | `(owns \|\| runs) && mode != 2 && for_sale && !net_lock` | d2_ShowGebaeudeSaleDialog | The owner looks at the running sale. |  | `d2_SetFormVisibility` `d2_ShowGebaeudeSaleDialog` | `0x005c45d2` |
 | 8 | Option list | click-rooms | `(owns \|\| runs) && has_rooms && !net_lock` | d2_RunRoomUpgradeDialog | The owner wants to extend the rooms. Offered when the prototype has more than one room. |  | `d2_SetFormVisibility` `d2_RunRoomUpgradeDialog` | `0x005c45ef` |
 | 9 | Option list | click-upgrade | `(owns \|\| runs) && mode != 2 && !upgrading && !net_lock` | d2_RunBuildingUpgradeDialog | The owner wants to raise the building to its next level. |  | `d2_SetFormVisibility` `d2_RunBuildingUpgradeDialog` | `0x005c464b` |
-| 10 | Option list | click-fire | `(owns \|\| runs) && burning` | d2_RunFireExtinguishDialog | The building burns and the owner tries to put the fire out. |  | `d2_SetFormVisibility` `d2_RunFireExtinguishDialog` | `0x005c493f` |
-| 11 | Option list | click-effects |  | d2_ShowTechTreeEffects | The player opens the overview of the effects that the building's upgrades have. |  | `d2_ShowTechTreeEffects` | `0x005c481b` |
+| 10 | Option list | click-fire | `runs && burning` | d2_RunFireExtinguishDialog | The building burns and the owner tries to put the fire out. |  | `d2_SetFormVisibility` `d2_RunFireExtinguishDialog` | `0x005c493f` |
+| 11 | Option list | click-effects |  | d2_ShowTechTreeEffects | A button action without a current element is meant to open the overview of the building's upgrade effects. The handles are compared in order without a -1 test (0x005c4531 to 0x005c480d), so the action first matches any earlier option whose handle is -1: the tech tree for strangers, else the first unoffered option whose net_lock test passes, else the Wohnsitz request (no net_lock test). This branch is reached only when all of those fail. |  | `d2_ShowTechTreeEffects` | `0x005c481b` |
 | 12 | Option list | click-wohnsitz | `runs` | Option list | The player makes this house the Wohnsitz (residence). Offered for prototype kind 2 when it is not the residence already. |  | `cm_RequestSetWohnsitz` | `0x005c4624` |
 | 13 | Option list | click-demolish | `(owns \|\| runs) && mode != 2 && !locked && !net_lock && confirm` | Closed | After the question 0x17c7 is confirmed, message type 0x20 is sent for the building and the panel closes. The option is hidden while flags 0x18 are set; the text suggests giving the building up, the exact effect is not named in this function. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `cm_SendCopyEntityData` | `0x005c4717` |
 | 14 | Option list | click-demolish | `(owns \|\| runs) && mode != 2 && !locked && !net_lock` | Option list | The player answers no to the question. |  | `d2_ShowModalMessageBox` | `0x005c4695` |
-| 15 | Option list | click-buy | `!(owns \|\| runs) && sale_offer && !net_lock && !can_build` | Option list | The player may not own this type of building; message g_14ab294. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c4759` |
-| 16 | Option list | click-buy | `!(owns \|\| runs) && sale_offer && !net_lock && cash_ok && confirm` | Option list | The player has more cash than the asking price and confirms question 0x17db, so the building is bought. |  | `gm_AccumulateTyped2` `d2_ShowModalMessageBox` `gm_BuyBuilding` | `0x005c47f6` |
-| 17 | Option list | click-buy | `!(owns \|\| runs) && sale_offer && !net_lock` | Option list | Too little cash or the player declined; nothing is bought. |  |  | `0x005c4799` |
+| 15 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && !can_build` | Option list | The player may not own this type of building; message g_14ab294. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c4759` |
+| 16 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && cash_ok && confirm` | Option list | The player has more cash than the asking price and confirms question 0x17db, so the building is bought. |  | `gm_AccumulateTyped2` `d2_ShowModalMessageBox` `gm_BuyBuilding` | `0x005c47f6` |
+| 17 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock` | Option list | Too little cash or the player declined; nothing is bought. |  |  | `0x005c4799` |
 | 18 | Option list | click-return | `(owns \|\| runs) && mode == 2 && confirm` | Closed | The owner hands a category 2 building back to the town for half of the sum of fields +0x65 and +0x69 (question 0x17e3). |  | `d2_ShowModalMessageBox` `cm_RequestMoveCredits` `cm_SendSetGebBesitzer` `cm_RequestChangeAttribute` | `0x005c48d9` |
 | 19 | Option list | click-return | `(owns \|\| runs) && mode == 2` | Option list | The owner declined the question. |  |  | `0x005c48b3` |
 | 20 | Option list | click-take | `cheat` | Option list | Debug: the local player becomes owner and user of the building. |  | `cm_SendSetGebBesitzer` | `0x005c4849` |
@@ -184,5 +184,6 @@ stateDiagram-v2
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.
 - The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.
+- A stranger gets the purchase request item (0x17ad) for a category 2 building only when its prototype kind is 0x10 (0x17aa is offered instead whenever a sale Handlung exists). The fire Handlung is looked up only when the local player is the user (+0x27), so the extinguish item never appears for an owner who is not the user (0x005c40b9).
 - The scan listed this file for a state write; no persistent dialog state exists besides the rebuilt handle set.
 - Loop flags 0x657c7. Tutorial input 0x10 is dispatched on open and close for an own building.

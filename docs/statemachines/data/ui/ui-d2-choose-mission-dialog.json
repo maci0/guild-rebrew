@@ -163,9 +163,10 @@
     "ret = 0xff"
    ],
    "calls": [
+    "d2_SelectRadioGroup",
     "d2_ChooseMission"
    ],
-   "doc": "The mission dialog was left without a choice; the list stays open.",
+   "doc": "The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before d2_ChooseMission.",
    "src": "d2_RunChooseMissionDialog.c:92"
   },
   {

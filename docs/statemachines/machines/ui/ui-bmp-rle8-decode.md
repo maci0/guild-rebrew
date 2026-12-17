@@ -12,7 +12,7 @@ Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed fil
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 12 | `rowIndex, rowOffset, rlePair` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![BMP pixel loader with RLE8 decoder](../../svg/ui/ui-bmp-rle8-decode.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | Idle | load |  | Close and flip | Not RLE8: one fread of biWidth items of biHeight bytes. | `flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:77` |
 | 3 | RLE8 decode loop | pair | `count != 0` | Loop test | Encoded run: count bytes of color code at buffer[width * row + col]. | `col += count` | `memset` | `d2_GetBMPData.c:71` |
 | 4 | RLE8 decode loop | pair | `code == 0` | Loop test | The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line. | `col = 0`<br>`row++` |  | `d2_GetBMPData.c:37` |
-| 5 | RLE8 decode loop | pair | `code == 1` | Loop test | Escape 1, end of bitmap: rowIndex jumps to biHeight. | `row = height` |  | `d2_GetBMPData.c:41` |
+| 5 | RLE8 decode loop | pair | `code == 1` | Loop test | Escape 1, end of bitmap: in d2_GetBMPData rowIndex jumps to the signed biHeight. vfs_LoadBmpBuffer sets the column to 0 and the row to abs(biHeight) instead (0x0040194a). | `row = height` |  | `d2_GetBMPData.c:41` |
 | 6 | RLE8 decode loop | pair | `code == 2` | Loop test | Escape 2, delta: a second pair gives the column and row offsets. | `col += dx`<br>`row += dy` | `fread` | `d2_GetBMPData.c:44` |
 | 7 | RLE8 decode loop | pair |  | Loop test | Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte. | `col += code` | `fread` | `d2_GetBMPData.c:49` |
 | 8 | Loop test | automatic | `row < abs(height)` | RLE8 decode loop | More rows remain: read the next pair. |  |  | `d2_GetBMPData.c:33` |
@@ -97,11 +97,11 @@ stateDiagram-v2
 
 ## Notes
 
-- End of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) the loop would not end on that escape.
+- In d2_GetBMPData end of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) its loop would not end on that escape. vfs_LoadBmpBuffer uses abs(biHeight) there and ends.
 - The decoder does not bound col or row against the buffer size.
 - The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode "rb" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.
 - The function has a GOLDTL address only.
-- vfs_LoadBmpBuffer is SIZE_MISMATCH. The code dispatch was checked in the native code at the addresses cited. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.
+- vfs_LoadBmpBuffer is SIZE_MISMATCH. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.
 - The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.
 - Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_low.c:341 to vfs_low.c:347). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.
 - GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function.

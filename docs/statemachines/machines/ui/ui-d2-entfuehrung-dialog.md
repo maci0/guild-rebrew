@@ -10,9 +10,9 @@ Diebesgilde action that kidnaps a person. After several checks a confirm dialog 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 2 (Feature) | 6 | 7 |  |
+| sequence | 2 (Feature) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Entfuehrung (kidnapping) dialog](../../svg/ui/ui-d2-entfuehrung-dialog.svg)
 
@@ -26,7 +26,9 @@ stateDiagram-v2
     state "Returned 0" as s5
     [*] --> s0
     s0 --> s1: open
-    s1 --> s2: [!allowed || protected || !hideout]
+    s1 --> s2: [!allowed]
+    s1 --> s2: [protected]
+    s1 --> s2: [!hideout]
     s1 --> s3
     s3 --> s4: click-confirm [henchmen ＞ 0]
     s3 --> s3: click-confirm
@@ -53,12 +55,14 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Checks | The player chooses a victim. | `ret = 0` | `d2_CheckActionBlocker` | `d2_RunEntfuehrungDialog.c:60` |
-| 1 | Checks | automatic | `!allowed \|\| protected \|\| !hideout` | Returned 0 without dialog | One of the entry checks failed. |  | `d2_ShowModalMessageBox` `ai_FindEntityInFavorRange` | `d2_RunEntfuehrungDialog.c:66` |
-| 2 | Checks | automatic |  | Confirmation shown | All checks passed, so the player is asked to confirm. |  | `gm_StartFilteredEntitySearch` `d2_LoadForm` | `d2_RunEntfuehrungDialog.c:83` |
-| 3 | Confirmation shown | click-confirm | `henchmen > 0` | Returned 1 | Message 0x3c goes out with the victim, the hideout and the henchmen. Crime type 0x1a is recorded. The close request is 3, which also ends the two enclosing frame loops. | `ret = 1` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` `gm_TryRecordCrime` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `d2_RunEntfuehrungDialog.c:123` |
-| 4 | Confirmation shown | click-confirm |  | Confirmation shown | No henchman is available; a message box says so and the dialog stays. |  | `d2_ShowModalMessageBox` | `d2_RunEntfuehrungDialog.c:119` |
-| 5 | Confirmation shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunEntfuehrungDialog.c:141` |
-| 6 | Confirmation shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEntfuehrungDialog.c:93` |
+| 1 | Checks | automatic | `!allowed` | Returned 0 without dialog | No target, too few action points, or the target is inside a building it owns; the function returns without a message. |  |  | `d2_RunEntfuehrungDialog.c:60` |
+| 2 | Checks | automatic | `protected` | Returned 0 without dialog | The target is protected; message 0x19ba with the target's name says so. |  | `d2_ShowModalMessageBox` | `d2_RunEntfuehrungDialog.c:66` |
+| 3 | Checks | automatic | `!hideout` | Returned 0 without dialog | The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message. |  | `ai_FindEntityInFavorRange` | `d2_RunEntfuehrungDialog.c:71` |
+| 4 | Checks | automatic |  | Confirmation shown | All checks passed, so the player is asked to confirm. |  | `gm_StartFilteredEntitySearch` `d2_LoadForm` | `d2_RunEntfuehrungDialog.c:83` |
+| 5 | Confirmation shown | click-confirm | `henchmen > 0` | Returned 1 | Message 0x3c goes out with the victim, the hideout and the henchmen. Crime type 0x1a is recorded. The close request is 3, which also ends the two enclosing frame loops. | `ret = 1` | `cm_SendCopyEntityData` `cm_RequestModifyHealth` `gm_TryRecordCrime` `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` | `d2_RunEntfuehrungDialog.c:123` |
+| 6 | Confirmation shown | click-confirm |  | Confirmation shown | No henchman is available; a message box says so and the dialog stays. |  | `d2_ShowModalMessageBox` | `d2_RunEntfuehrungDialog.c:119` |
+| 7 | Confirmation shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunEntfuehrungDialog.c:141` |
+| 8 | Confirmation shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunEntfuehrungDialog.c:93` |
 
 ## Events
 
@@ -66,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunEntfuehrungDialog(target) | The game calls this function. |
 | `click-confirm` | First item of text 0x19b9 | The player clicks this control of the dialog. |
-| `click-cancel` | Second item of text 0x19b9 | The player presses the cancel button. d2_DialogButtonAction is 1. |
+| `click-cancel` | Second item of text 0x19b9 | The player presses the cancel entry; the code compares d2_CurrentElementId with the second list item, not the action code. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 
 ## Variables

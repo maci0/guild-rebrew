@@ -40,20 +40,6 @@
       "doc": "For kind 0x41: tp_d2_SelectedControl points to this control's field record."
     },
     {
-      "name": "hasParent",
-      "role": "input",
-      "type": "bool",
-      "init": 1,
-      "doc": "Parent window pointer (control +0x40) is not null."
-    },
-    {
-      "name": "isMaxId",
-      "role": "input",
-      "type": "bool",
-      "init": 0,
-      "doc": "The id equals d2_MaxAllocatedElementId."
-    },
-    {
       "name": "teardown",
       "role": "output",
       "type": "int",
@@ -260,6 +246,7 @@
   ],
   "notes": [
     "The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.",
+    "The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (lines 80 to 88). When the id is found, the memmove copies (n - i) entries, one more than remain after it.",
     "The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.",
     "Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyGuiElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_DestroySurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same."
   ]

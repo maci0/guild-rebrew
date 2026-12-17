@@ -12,7 +12,7 @@ Scrollable Landkarte (city map) used as a target picker. The flags argument sele
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![City scroll map dialog](../../svg/ui/ui-d2-city-scroll-map-dialog.svg)
 
@@ -54,8 +54,8 @@ stateDiagram-v2
 | 4 | Map shown | click-item | `(flags & 1) && value != 0 && !has_cb` | Returned v | The player picks a list entry and the map closes with it. | `ret = value` |  | `d2_RunCityScrollMapDialog.c:127` |
 | 5 | Map shown | click-item | `(flags & 1) && value != 0` | Map shown | With bit 2 also set the callback is skipped (line 130). | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog.c:135` |
 | 6 | Map shown | click-item | `!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb` | Returned v | The nested law dialog produced a target and the map closes with it. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:119` |
-| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:119` |
-| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. |  |  | `d2_RunCityScrollMapDialog.c:73` |
+| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (line 130). | `ret = law_result` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:119` |
+| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click. |  |  | `d2_RunCityScrollMapDialog.c:73` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `flags` | input | int | 1 |  | First argument. Bit 1: queue items return their value. Bit 2: queue items open the law target dialog. Bit 4: the 16 special controls react. Bit 8: map object controls return their object. |
+| `flags` | input | int | 1 |  | First argument. Mask 1: queue items return their value. Mask 2: queue items open the law target dialog. Mask 4: the 16 special controls react. Mask 8: map object controls return their object. |
 | `has_cb` | input | bool | 0 |  | Callback argument is not null. |
 | `has_object` | input | bool | 1 |  | Bit 4 path: the clicked control has an associated object. |
 | `law_result` | input | int | 1 |  | Bit 2 path: d2_DispatchLawTargetDialog result. |
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The queue item loop runs in the same frame as the special and object tests, so one click can match in both.
-- A queue item click with neither bit 1 nor bit 2 set only resets v to 0 (line 109).
+- A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (line 109).
 - Loop flags 0x677c7. GoldTL and GoldDETL only.

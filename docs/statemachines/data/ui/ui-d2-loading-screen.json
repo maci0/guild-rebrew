@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of gm_ClientModeFlags: 1 for a network session (form Misc Loading_net), 0 for a single player session (Loading_game)."
+      "doc": "Mask 4 of gm_ClientModeFlags: 1 for a network session (form Misc Loading_net), 0 for a single player session (Loading_game)."
     },
     {
       "name": "pct",
@@ -114,7 +114,7 @@
       "id": "failed",
       "label": "Load failed",
       "value": "-1",
-      "doc": "d2_LoadForm returned -1; progress reports are ignored."
+      "doc": "d2_LoadForm returned -1; progress reports are ignored. The backdrop, the suppressed overlay and the loading timer are still set up."
     },
     {
       "id": "destroyed",
@@ -155,9 +155,14 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d2_LoadForm"
+        "d3_SetViewport",
+        "d2_LoadForm",
+        "d2_SetForm",
+        "d2_AddWindowValueGauge",
+        "d2_RenderAndPresentFrame",
+        "tb_OpenFunction"
       ],
-      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing.",
+      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
       "src": "d2_ShowLoadingScreen.c:112"
     },
     {
@@ -169,9 +174,13 @@
         "bar = 0"
       ],
       "calls": [
+        "d2_ClearScreen",
         "d2_SetBackdropResource",
+        "d3_SetViewport",
         "d2_LoadForm",
-        "d2_AddWindowValueGauge"
+        "d2_AddWindowValueGauge",
+        "d2_RenderAndPresentFrame",
+        "tb_OpenFunction"
       ],
       "doc": "The next session load builds a fresh loading screen and overwrites the stale handle.",
       "src": "d2_ShowLoadingScreen.c:112",
@@ -188,9 +197,14 @@
       "calls": [
         "d2_ClearScreen",
         "d2_SetBackdropResource",
-        "d2_LoadForm"
+        "d3_SetViewport",
+        "d2_LoadForm",
+        "d2_SetForm",
+        "d2_AddWindowValueGauge",
+        "d2_RenderAndPresentFrame",
+        "tb_OpenFunction"
       ],
-      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing.",
+      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
       "src": "d2_ShowLoadingScreen.c:112"
     },
     {
@@ -252,6 +266,18 @@
       "src": "d2_ShowNetworkLoadStatus.c:12"
     },
     {
+      "from": "*",
+      "to": "*",
+      "event": "status",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_RenderAndPresentFrame"
+      ],
+      "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
+      "src": "d2_ShowNetworkLoadStatus.c:12"
+    },
+    {
       "from": "shown",
       "to": "destroyed",
       "event": "fade-out",
@@ -266,6 +292,34 @@
         "d2_ClearSurface"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
+      "src": "main_FadeOutToBlack.c:67"
+    },
+    {
+      "from": "failed",
+      "to": "failed",
+      "event": "fade-out",
+      "calls": [
+        "tb_CloseFunction",
+        "d2_StartScreenFade",
+        "d2_DestroyForm",
+        "d2_ClearBackdropResource",
+        "d2_ClearSurface"
+      ],
+      "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
+      "src": "main_FadeOutToBlack.c:67"
+    },
+    {
+      "from": "destroyed",
+      "to": "destroyed",
+      "event": "fade-out",
+      "calls": [
+        "tb_CloseFunction",
+        "d2_StartScreenFade",
+        "d2_DestroyForm",
+        "d2_ClearBackdropResource",
+        "d2_ClearSurface"
+      ],
+      "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
       "src": "main_FadeOutToBlack.c:67"
     }
   ],

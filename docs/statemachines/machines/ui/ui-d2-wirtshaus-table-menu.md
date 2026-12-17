@@ -12,7 +12,7 @@ Frame loop of the owner view of the tavern. Before the loop it shows the languag
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 9 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wirtshaus (tavern) table menu](../../svg/ui/ui-d2-wirtshaus-table-menu.svg)
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame. |
+| `uiFlags` | input | int | 1536 |  | d2_SelectedEntityUiFlags. Mask 0x200 gates the registration of all four hotspots; mask 0x400 is not read here. |
 | `opened` | output | int | 0 |  | Index (1-based, in click test order) of the last handler started from a click; 0 before the first click. |
 
 ## Sources

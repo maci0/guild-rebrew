@@ -12,7 +12,7 @@ While the Friedhof action menu or the Friedhof Kapelle menu is open, every frame
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d3_FriedhofChatLastTick` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof bystander chat cooldown](../../svg/ui/ui-friedhof-chat-cooldown.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | 1 | Waiting | frame | `elapsed >= 4500` | Attempt | The cooldown is over; the current tick is stored so the next attempt is 4500 ticks away whatever happens now. | `elapsed = 0` |  | `d3_TriggerFriedhofChatScript.c:38` |
 | 2 | Attempt | automatic | `!all_controllable && roll_skip` | Waiting | The random roll skips this attempt. |  |  | `d3_TriggerFriedhofChatScript.c:39` |
 | 3 | Attempt | automatic | `speakers == 0` | Waiting | No suitable character stands in the scene, so nobody talks. |  |  | `d3_TriggerFriedhofChatScript.c:49` |
-| 4 | Attempt | automatic |  | Waiting | One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. |  | `gm_RandomMod` `evt_LoadGfxScript` `evt_CallScriptFunction(s, 3, object, va, vb)` | `d3_TriggerFriedhofChatScript.c:78` |
+| 4 | Attempt | automatic |  | Waiting | One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. When evt_LoadGfxScript returns 0 the speakers are still drawn but no script function runs. |  | `gm_RandomMod` `evt_LoadGfxScript` `evt_CallScriptFunction(s, 3, object, va, vb)` | `d3_TriggerFriedhofChatScript.c:78` |
 
 ## Events
 

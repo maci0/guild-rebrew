@@ -12,7 +12,7 @@ Click routing for the three action buttons of the selection info panel: the top 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 13 | `d2_CurrentElementId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selection info panel buttons](../../svg/ui/ui-d2-selection-panel-buttons.svg)
 
@@ -75,7 +75,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `frame` | Frame without a button click | A frame passes while a building is selected and the player does not click one of the three buttons. |
-| `click-top` | Click d2_InfoPanelTopButtonId | main_LoopFlags has bit 0x2000, d2_DialogButtonAction != -1 and d2_CurrentElementId is the button. |
+| `click-top` | Click d2_InfoPanelTopButtonId | main_LoopFlags has mask 0x2000, d2_DialogButtonAction != -1 and d2_CurrentElementId is the button. |
 | `click-inventory` | Click d2_InfoPanelInventoryBtnId | Same conditions for the inventory button. |
 | `click-picker` | Click d2_InfoPanelPickerBtnId | Same conditions for the picker button. |
 | `returned` | Handler returns | The player has closed the screen that the button opened. |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `interior` | input | bool | 0 |  | d2_InteriorBuilding != 0. |
 | `sv_building` | input | bool | 0 |  | sv_SelectedBuilding != 0. |
 | `selected` | input | bool | 0 |  | d2_SelectedBuilding != 0. |
-| `flag10` | input | bool | 0 |  | Bit 0x10 of gm_GetEntityUiFlags for the building the branch uses (stored in d2_ScratchEntityUiFlags). |
+| `flag10` | input | bool | 0 |  | Mask 0x10 of gm_GetEntityUiFlags for the building the branch uses (stored in d2_ScratchEntityUiFlags). |
 | `cat` | input | int | 0 | 0..8 | gm_GetBuildingTypeCategory of the selected building's type. |
 | `is_town` | input | bool | 0 |  | Selected building type byte is 0x47. |
 | `proto_special` | input | bool | 0 |  | First byte of the selected building's Gebaeude prototype is 0x10 or 0x1e. |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GOLDTL bytes (0x0052f7d7 to 0x0052fb18); the C body is SIZE_MISMATCH. The native test order is: bit 0x2000 and top button first, then inventory button, then picker button, each also requiring d2_DialogButtonAction != -1.
+- Read from the GOLDTL bytes (0x0052f7d7 to 0x0052fb18); the C body is SIZE_MISMATCH. The native test order is top button, then inventory button, then picker button; each needs mask 0x2000 in main_LoopFlags and d2_DialogButtonAction != -1.
 - flag10 stands for one value per branch. Natively the top button path computes the flags for the visited building, the interior building (or its Objekt record when sv_SelectedBuilding is set) or the selected building, and recomputes them for the selected building before the category test at 0x0052f97d.
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.

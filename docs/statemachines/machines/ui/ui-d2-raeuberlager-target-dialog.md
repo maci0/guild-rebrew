@@ -12,7 +12,7 @@ The player sends a man from the robber camp to demand Schutzgeld (protection mon
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Raeuberlager (robber camp) Schutzgeld order dialog](../../svg/ui/ui-d2-raeuberlager-target-dialog.svg)
 
@@ -56,8 +56,8 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Prechecks | The player picked a building to demand Schutzgeld (protection money) from, action 0x62. The source comment calls it the Jahrmarkt (fair) dialog, which does not fit. | `msgbox = 0`<br>`sent = 0`<br>`close_requested = 0` |  | `d2_RunRaeuberlagerTargetDialog.c:74` |
 | 1 | Prechecks | automatic | `!has_object` | Rejected | No target object was passed, so there is nothing to ask. |  |  | `d2_RunRaeuberlagerTargetDialog.c:75` |
 | 2 | Prechecks | automatic | `already_targeted` | Rejected | Somebody already demands protection money from this building. The player is told so (text 0x1a91) and nothing opens. | `msgbox = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:81` |
-| 3 | Prechecks | automatic | `!any_slot_flag` | Rejected | No entity record in the whole table carries the required marker byte, so the action has nobody to act on. A fixed message is shown. What the marker stands for is unknown. | `msgbox = 2` | `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:92` |
-| 4 | Prechecks | automatic | `!action_free` | Rejected | The target already pays protection money: a running action 0x62 has the answer field +0xb8 at 1. The player is told so (text 0x1a89). | `msgbox = 3` | `he_HasNoActiveAction0x62` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:97` |
+| 3 | Prechecks | automatic | `!any_slot_flag` | Rejected | No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (g_14abd04) is shown. | `msgbox = 2` | `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:92` |
+| 4 | Prechecks | automatic | `!action_free` | Rejected | Meant for a target that already pays protection money (a running action 0x62 with answer field +0xb8 at 1, text 0x1a89). The branch cannot fire: he_HasNoActiveAction0x62 runs the same search as the first check, and any action 0x62 whose +0xb0 is this target already ended the function there with text 0x1a91. | `msgbox = 3` | `he_HasNoActiveAction0x62` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:97` |
 | 5 | Prechecks | automatic |  | Dialog loop | All checks passed. The player sees a two entry dialog: demand the money, or cancel. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunRaeuberlagerTargetDialog.c:100` |
 | 6 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunRaeuberlagerTargetDialog.c:110` |
 | 7 | Dialog loop | click-item1 |  | Dialog loop | The player confirms. A worker voice acknowledges the order and the action request goes to the game. Packet: type 0x62, sender entity id of the local player, building id from d2_VisitedBuilding or d2_InteriorBuilding, time gm_GameTime, byte +0x36 = 2, target object+1, selected building id or -1, and the first context character whose byte +0x188 is set. | `sent = 1`<br>`close_requested = 1` | `d3snd_PlayWorkerOrderVoice` `cm_SendCopyEntityData` `sv_ClearObjectSelection` | `d2_RunRaeuberlagerTargetDialog.c:116` |
@@ -81,8 +81,8 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_object` | input | bool | 1 |  | The object argument is not null. |
 | `already_targeted` | input | bool | 0 |  | A running action of type 0x62 has field +0xb0 equal to object+1 (the target id). |
-| `any_slot_flag` | input | bool | 1 |  | At least one of the 0x300 entity records has a nonzero byte at unk_17c[12]. |
-| `action_free` | input | bool | 1 |  | he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1. |
+| `any_slot_flag` | input | bool | 1 |  | At least one of the 0x300 entity records has a nonzero byte at unk_17c[12], which is entity byte +0x188, the selection mark the building dialogs set on picked workers. |
+| `action_free` | input | bool | 1 |  | he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1. Always true when reached, because the first check already rejected every action 0x62 on this target. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a91, 2 = g_14abd04 text, 3 = text 0x1a89 | Message box shown by a failed precheck. |
 | `sent` | output | bool | 0 |  | The type 0x62 packet was sent with cm_SendCopyEntityData. |

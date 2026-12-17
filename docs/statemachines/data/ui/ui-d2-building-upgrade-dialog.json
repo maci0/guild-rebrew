@@ -73,7 +73,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_SearchTable67(building id) is nonzero and state flag 0x400 is clear."
+      "doc": "gm_SearchTable67(building id) is nonzero and the building state flags (+0x5a) do not have mask 0x400."
     },
     {
       "name": "treasury",
@@ -120,7 +120,7 @@
       "id": "c-site",
       "label": "Site fits?",
       "kind": "choice",
-      "doc": "Checks whether the plot is large enough for the bigger building."
+      "doc": "Checks whether the Bauplatz (building site) suits the next building type: the site node or name must match the Bauplatz prefix of type + 1."
     },
     {
       "id": "c-kind",
@@ -154,15 +154,15 @@
     },
     {
       "id": "bad-site",
-      "label": "Refused: site too small",
+      "label": "Refused: site not suitable",
       "kind": "final",
-      "doc": "Message 0x17d8."
+      "doc": "Message 0x17d8: this building site is not suitable for the next building type."
     },
     {
       "id": "aborted",
       "label": "No request",
       "kind": "final",
-      "doc": "Declined, not affordable or building busy."
+      "doc": "Declined, not affordable, or the building failed the gm_SearchTable67 or state mask 0x400 test."
     },
     {
       "id": "requested",
@@ -237,7 +237,7 @@
         "lc_GetBauplatzPrefix",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The plot does not fit the bigger building.",
+      "doc": "The building site does not suit the next building type.",
       "src": "0x005c3212"
     },
     {
@@ -285,7 +285,7 @@
     {
       "from": "c-own",
       "to": "aborted",
-      "doc": "The player declined, cannot pay, or the building is already being changed.",
+      "doc": "The player declined, cannot pay (gm_CheckEntityStock shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced.",
       "src": "0x005c336e"
     },
     {

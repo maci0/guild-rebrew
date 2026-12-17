@@ -28,6 +28,17 @@
    "doc": "Value of the talent whose button was clicked."
   },
   {
+   "name": "row_min",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "values": {
+    "0": "other talent",
+    "63": "favoured talent"
+   },
+   "doc": "Starting value of the clicked talent, kept in the global table at 0x7e1fd8: 63 for the two favoured talents (126 if both indexes name the same talent), 0 for the others. Minus cannot take a talent below it."
+  },
+  {
    "name": "pool",
    "role": "internal",
    "type": "int",
@@ -128,7 +139,7 @@
     "d2_InitWindowBounds",
     "main_RunFrameLoop"
    ],
-   "doc": "Before the form opens, the two favoured talents (indexes in st[4] and st[5]) get 63 points each and the minimum table is zeroed.",
+   "doc": "Before the form opens, the talent values in the global table at 0x7e1fd8 are zeroed, the two favoured talents (indexes in st[4] and st[5]) get 63 points each, and the result is written back. That written-back table is also the minimum the minus buttons compare with.",
    "src": "0x0053b1b0"
   },
   {
@@ -158,7 +169,7 @@
    "from": "spending",
    "to": "spending",
    "event": "click-minus",
-   "guard": "row_value > 0 && pool < 126",
+   "guard": "row_value > row_min && pool < 126",
    "actions": [
     "pool += 21"
    ],
@@ -169,7 +180,7 @@
    "from": "spent",
    "to": "spending",
    "event": "click-minus",
-   "guard": "row_value > 0",
+   "guard": "row_value > row_min",
    "actions": [
     "pool = 21",
     "accept_enabled = 0"

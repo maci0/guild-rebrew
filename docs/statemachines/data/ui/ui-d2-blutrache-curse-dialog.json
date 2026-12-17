@@ -5,7 +5,7 @@
   "parent": "map-ui-intrigue",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Fortune teller order (form Locations\\zigeuner\\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm. Confirm sets a player bit, pays level * 32000 in a foreign building and sends packet type 0x9d, the Zigeuner service action (actions/action-0x9d-zigeuner-visit).",
+  "summary": "Fortune teller order (form Locations\\zigeuner\\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm. Confirm sets a player flag, pays max(level, 1) * 32000 in a foreign building and sends packet type 0x9d, the Zigeuner service action (actions/action-0x9d-zigeuner-visit).",
   "sources": [
     {
       "function": "d2_RunBlutracheDialog",
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The local player's entity flag byte has bit 0x10 set."
+      "doc": "The local player's entity flags (+0x1cc) have mask 0x10 set. This dialog and ai_RunVerfluchen set it when a curse is ordered."
     },
     {
       "name": "picked",
@@ -45,7 +45,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, level, town) returned nonzero."
+      "doc": "gm_CheckEntityStock(player, level, town) returned nonzero: the player holds at least level units of the town currency. It compares the level (0 to 5), not the price, so any balance of 5 or more passes."
     },
     {
       "name": "foreign",
@@ -109,7 +109,7 @@
       "id": "check",
       "label": "Player flag check",
       "kind": "choice",
-      "doc": "A player may only have one curse running. Flag 0x10 on the player marks an active curse."
+      "doc": "The dialog refuses a player whose flags have mask 0x10, which a confirmed curse sets. What clears the mask again was not traced."
     },
     {
       "id": "pick",
@@ -195,10 +195,23 @@
         "cm_RequestChangeBits",
         "cm_RequestTransferCurrencyNoKill",
         "cm_SendCopyEntityData",
+        "io_FormatTextBuffer",
         "d3snd_PlaySoundEffect",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player confirms and can pay. The player is marked as having a curse running, 32000 per level is paid in a foreign building, the curse is sent and the fortune teller speaks it.",
+      "doc": "The player confirms and the currency check passes. The player gets mask 0x10, a foreign building is paid max(level, 1) * 32000, the curse is sent and the fortune teller speaks it.",
+      "src": "0x005e5cf8"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "!stock_ok",
+      "calls": [
+        "gm_CheckEntityStock",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player holds fewer currency units than the level. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog stays open with nothing ordered.",
       "src": "0x005e5cf8"
     },
     {

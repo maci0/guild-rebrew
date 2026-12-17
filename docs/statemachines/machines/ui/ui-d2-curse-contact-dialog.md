@@ -12,7 +12,7 @@ Menu loop with a single contact that casts a curse on the selected character.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fluch (curse) contact menu](../../svg/ui/ui-d2-curse-contact-dialog.svg)
 
@@ -66,5 +66,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Only the GOLD edition has this function (0x005d9c70). he_ApplyFluchEffect is not a dialog; the loop continues after it returns.
+- GOLD 0x005d9c70 is the GOLD edition of d2_RunFortuneTellerHud (GoldTL 0x005e68e0, machine ui-d2-fortune-teller-hud): same 100 bytes, same contact and loop flags. Its callee, named he_ApplyFluchEffect here, is GOLD 0x005d8de0 (1103 bytes, no source), the GOLD twin of d2_RunBlutracheDialog: it loads the form Locations\zigeuner\blutrache, so it is a dialog. The loop continues after it returns.
 - Loop flags 0x67fff.

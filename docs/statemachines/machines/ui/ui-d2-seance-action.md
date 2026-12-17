@@ -12,7 +12,7 @@ Runs one Seance (spirit summoning at a rented grave) for the local player. It ne
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Seance action flow](../../svg/ui/ui-d2-seance-action.svg)
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 - [Seance formula playback](ui-d2-seance.md): Shows the seance incantation before a result dialog. Eight formula lines are rolled, the crypt script is started, and the lines appear one by one. With sound ready each line follows its voice clip. Without sound a tick timer paces the lines and then closes the form.
 - [Seance menu loop](ui-d2-seance-menu.md): Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.
 - [Seance result dialog: evidence](ui-d2-seance-dialog.md): Result of seance kind 1. After the formula playback it either links up to 4 pieces of evidence against the most wanted crime target, pays a random money gift when no target exists, or reports that the spirit did not come. A right click closes the Friedhof form.
-- [Seance result dialog: item](ui-d2-seance-items-dialog.md): Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the collection is complete or the inventory is full, or reports that the spirit did not come.
+- [Seance result dialog: item](ui-d2-seance-items-dialog.md): Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the player carries 6 objects and none of them is a seance object usable now, or when all 15 seance objects count as blocked, or reports that the spirit did not come.
 - [Seance result dialog: treasure](ui-d2-seance-treasure-dialog.md): Result of seance kind 3. After the formula playback the player either receives a quarter of the own wealth, clamped to 0x27100..0xc3500, together with a type 0x8e event message, or the spirit does not come.
 
 ## Notes

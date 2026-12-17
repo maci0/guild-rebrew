@@ -202,7 +202,13 @@
         "close_requested = 1"
       ],
       "src": "0x005c3744",
-      "doc": "The player cannot pay the bid. The dialog closes without an offer and without a message. Without enough funds the dialog closes and nothing is sent."
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player cannot pay the bid. gm_CheckEntityStock shows its not enough money message (text 0x75), nothing is sent and the dialog closes."
     },
     {
       "from": "open",

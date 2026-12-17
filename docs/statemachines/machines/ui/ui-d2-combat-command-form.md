@@ -12,7 +12,7 @@ The small command form (Cutscenes combat_cmd) that appears next to a combat unit
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_CombatCommandFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat command popup form](../../svg/ui/ui-d2-combat-command-form.svg)
 

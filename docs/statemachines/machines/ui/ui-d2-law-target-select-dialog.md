@@ -12,7 +12,7 @@ Modal picker in the form Gesetze\Auswahl2 that lists up to 16 entity slots tied 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 | `flag (esp+0x14)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Law target select dialog](../../svg/ui/ui-d2-law-target-select-dialog.svg)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `enter` | d2_RunLawTargetSelectDialog(rec, filter, titleText, cb) | The game calls this function to open the screen. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `pick-row` | Row button pressed | d2_DialogButtonAction is not -1 and d2_CurrentElementId equals a row button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -92,9 +92,15 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunLawTargetSelectDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005cff20` | [`d2_RunLawTargetSelectDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_RunLawTargetSelectDialog.c:271 passes the uninitialized register variable chosen as the first callback argument; native GOLDTL 0x005d03dd..0x005d03f3 passes the picked slot pointer (gm_EntitySlotTable + id * 0x21c), the same value it stores as the result.
+
 ## Notes
 
 - The slot pointer is stored at 0x005d03e4 before the callback test, so the function also returns the last picked slot when a callback is used and the dialog is later closed by a right click.
 - Candidate collection read from native: word rec+0x25 (0x005cff5e), word rec+0x27 if different (0x005cff7c), category 1 or 2 slots with field +0x170 equal to rec (0x005cffde), categories 4 to 9, 11 to 14, 16 and 18 to 22 slots with field +0x16c equal to rec (0x005d004d). The row construction between 0x005d0158 and 0x005d036d was checked by its calls and branches, not every operand.
-- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (line 231). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
+- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (d2_RunLawTargetSelectDialog.c:229). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
 - GOLDDETL 0x005b1930 was read: its 413 instructions equal GOLDTL after masking addresses. GOLD has the same dialog at 0x005c3d00 (1357 bytes, no inventory entry; called from d2_DispatchLawTargetDialog at 0x005c4291) with the same call order, using the GOLD counterparts d2_CenterTopLevelWindows, d2_AddWindowSlider, d2_SetElementEnabledVisibility, d2_MoveElement and d2_FreeWindowSlot.

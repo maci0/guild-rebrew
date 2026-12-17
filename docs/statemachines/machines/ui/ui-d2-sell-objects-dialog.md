@@ -12,7 +12,7 @@ Sums the price of up to 32 objects, offers 40 percent of it in a yes/no message 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sell objects confirmation](../../svg/ui/ui-d2-sell-objects-dialog.svg)
 

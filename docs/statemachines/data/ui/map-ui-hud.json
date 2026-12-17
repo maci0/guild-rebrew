@@ -55,7 +55,7 @@
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
-      "basis": "source"
+      "basis": "native"
     },
     {
       "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",

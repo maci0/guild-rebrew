@@ -12,7 +12,7 @@ List form misc\theatre with ten entries that each trigger one cutscene or city e
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Theatre cutscene picker (test menu)](../../svg/ui/ui-d2-theatre-cutscene-picker.svg)
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Form open with ten entries |  | initial | Loop flags 0x657c7. |  |
+| Form open with ten entries |  | initial | The tester sees the ten test entries and can pick one or right click to close. Loop flags 0x657c7. |  |
 | Form destroyed |  | final | The test menu for cutscenes and city events is gone. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran. |  |
 
 ## Transitions
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `pick-hochzeit` | Entry [Hochzeit (wedding)] | Cutscene record type 6 with 2 actors: the player and the id at player +0x658, at the first building from gm_StartFilteredEntitySearch(1, 5, 7). |
 | `pick-tod` | Entry [Tod (death)] | Cutscene record type 8, 1 actor. Clears main_ExitGameLoopFlag afterwards. |
 | `pick-pleite` | Entry [Pleite (bankruptcy)] | Cutscene record type 9, 1 actor. |
-| `pick-hinrichtung` | Entry [Hinrichtung (execution)] | Staged record type 5 with entity slot 5 and the first slots of type 0xd, 0xf and 0xe, due 30 minutes from now. |
+| `pick-hinrichtung` | Entry [Hinrichtung (execution)] | Staged record type 5 with the player, the entity id of slot 5 and the first persons whose office byte +0x166 is 0xd, 0xf and 0xe (scan at slot +0x166, not the type byte), a random value 0 to 4 at +0x7c, due 30 minutes from now. |
 | `pick-pacht` | Entry [Pacht (lease auction)] | Collects up to 8 entities of type 4 to 7 and, if a building of random type 0xb, 0xd or 0xc exists, stages record type 0xa with price 0x3e80. Clears main_ExitGameLoopFlag. |
 | `pick-geburt` | Entry [Geburt (birth)] | Cutscene record type 7, 2 actors (both the player). Clears main_ExitGameLoopFlag. |
 | `pick-pest` | Entry [Pest (plague)] | Command 0x59 on the city with a random value 0, 3 or 6 and a random start time. |

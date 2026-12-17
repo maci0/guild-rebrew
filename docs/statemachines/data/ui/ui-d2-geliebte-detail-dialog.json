@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Card of one lover of the player with two buttons: end the affair, or send the lover to charm a chosen person. The dialog closes by itself when the affair Handlung or the lover no longer exists.",
+  "summary": "Card of one lover of the player with two buttons: end the affair, or use the lover to make a chosen person an enemy (_MN_GELIEBTE_VERFEINDEN, \"Create enmity\"). The dialog closes by itself when the affair Handlung or the lover no longer exists.",
   "sources": [
     {
       "function": "d2_RunGeliebteDetailDialog",
@@ -96,13 +96,13 @@
       "id": "c-end",
       "label": "End affair confirmed?",
       "kind": "choice",
-      "doc": "A yes/no box asked whether to leave the lover. Text 0x1a58 is used when a player flag at offset 0xa9 is set, else 0x1a57; the flag's meaning is not established."
+      "doc": "A yes/no box asked whether to leave the lover. Text 0x1a58 (\"Your lover\") is used when byte +0xa9 of the local player record is set, else 0x1a57 (\"Your mistress\"); the byte only picks the wording."
     },
     {
       "id": "c-send",
       "label": "Target and confirmation?",
       "kind": "choice",
-      "doc": "The player picked a person and was asked with text 0x1a5b whether to send the lover."
+      "doc": "The player picked a person and was asked with text 0x1a5b (\"Create enmity\": use the lover to make the lover and that person enemies) whether to go ahead."
     },
     {
       "id": "closed",
@@ -177,7 +177,7 @@
         "d2_OpenTargetPicker",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player picks whom the lover should approach. Picker texts 0x1a53 and 0x1a54.",
+      "doc": "The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54.",
       "src": "d2_RunGeliebteDetailDialog.c:121"
     },
     {
@@ -189,7 +189,7 @@
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
       ],
-      "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player.",
+      "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33.",
       "src": "d2_RunGeliebteDetailDialog.c:138"
     },
     {

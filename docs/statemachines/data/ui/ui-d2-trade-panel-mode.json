@@ -211,12 +211,14 @@
    "event": "frame",
    "guard": "own",
    "actions": [
-    "free = 1"
+    "free = 1",
+    "deliver = permit ? 1 : deliver"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen"
+    "gm_IsGebaeudeOpen",
+    "gm_HasActiveSpecialObject"
    ],
-   "doc": "The own building is always usable, open or not.",
+   "doc": "The own building is always usable, open or not. The test for special object 0x299 runs after the owner test in every case (0x005bb21d), so its holder also gets the delivery right here.",
    "src": "0x005bb193"
   },
   {
@@ -246,7 +248,8 @@
     "deliver = 1"
    ],
    "calls": [
-    "gm_IsGebaeudeOpen"
+    "gm_IsGebaeudeOpen",
+    "gm_HasActiveSpecialObject"
    ],
    "doc": "The open market keeps priced trade in both directions.",
    "src": "0x005bb193"

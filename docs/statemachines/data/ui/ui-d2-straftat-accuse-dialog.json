@@ -247,7 +247,7 @@
         "d2_ShowModalMessageBox"
       ],
       "src": "d2_RunStraftatAccuseDialog.c:120",
-      "doc": "The player accuses but loses the persuasion roll, so the accusation is rejected. The action points are spent anyway."
+      "doc": "The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway."
     },
     {
       "from": "open",

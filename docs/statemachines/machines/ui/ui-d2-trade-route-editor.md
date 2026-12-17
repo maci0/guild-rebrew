@@ -12,7 +12,7 @@ Map dialog that edits the route of a cart. It works on a clone of the route list
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 18 | `d2_SelectedRoutePointObj` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Trade route editor (cart route map)](../../svg/ui/ui-d2-trade-route-editor.svg)
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Entry | call | `!haveObj` | Returned: no cart | There is no cart to plan a route for. |  |  | `0x004bfe05` |
 | 1 | Entry | call | `hadRoute` | Map open: no free town selected | One marker per existing route point. |  | `rt_CloneRoutePoints` `d2_InitLandkarteDialog` `d2_BuildCityScrollMap` `d2_AddRoutePointMarker` `d2_LayoutCenteredButtonRow` | `0x004bff51` |
-| 2 | Entry | call |  | Map open: no free town selected | No route yet: field +0x33 is set and a first point is created from the cart fields +0x1c (target) and +2 (owner). | `points = 1`<br>`routeFlag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `0x004bfed2` |
+| 2 | Entry | call |  | Map open: no free town selected | No route yet: field +0x33 is set and a first point is created with target cart field +0x1c and the cart id (+2) in its first field. | `points = 1`<br>`routeFlag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `rt_AllocRoutePoint` `d2_AddRoutePointMarker` `d2_SelectRadioGroup` | `0x004bfed2` |
 | 3 | Map open: no free town selected | map-click | `!townOnRoute` | Map open: free town selected | The player clicks a town that is not yet a stop; it becomes the candidate for a new stop. | `townPicked = 1` | `d2_UpdateCityScrollMap` | `0x004c00b3` |
 | 4 | Map open: free town selected | map-click | `!townOnRoute` | Map open: free town selected | The player clicks a different town that is not yet a stop. |  | `d2_UpdateCityScrollMap` | `0x004c00b3` |
 | 5 | Map open: no free town selected | map-click | `townOnRoute` | Map open: no free town selected | The radio slot of that route point is selected instead. |  | `gm_SearchTable67` `d2_SelectRadioGroup` | `0x004c0134` |
@@ -82,8 +82,8 @@ stateDiagram-v2
 | 13 | In d2_RunRoutingSettingsDialog | returned | `townPicked` | Map open: free town selected | The routing options have closed; the candidate town is still selected. |  |  | `0x004c0008` |
 | 14 | Map open: no free town selected | rmb |  | Loop ended | The player right clicks to finish planning. |  |  | `0x004bffca` |
 | 15 | Map open: free town selected | rmb |  | Loop ended | The player right clicks to finish planning. |  |  | `0x004bffca` |
-| 16 | Loop ended | automatic | `points > 1` | Map dialog destroyed | The route has at least two stops, so it is sent to the server and the cart will drive it. | `sentRoute = 1` | `rt_CountRoutePoints` `cm_SendSetObjektRoute` `d2_DestroyMapDialog` `rt_FreeRoutePoints` | `0x004c01be` |
-| 17 | Loop ended | automatic |  | Map dialog destroyed | A route with fewer than 2 points is cleared and field +0x33 reset. | `routeFlag = 0` | `cm_SendClearObjektResources` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyMapDialog` `rt_FreeRoutePoints` | `0x004c01cd` |
+| 16 | Loop ended | automatic | `points > 1` | Map dialog destroyed | The route has at least two stops, so it is sent to the server and the cart will drive it. | `sentRoute = 1` | `rt_CountRoutePoints` `cm_SendSetObjektRoute` `d2_DestroyMapDialog` `d2_ClearRadioGroup` `rt_FreeRoutePoints` | `0x004c01be` |
+| 17 | Loop ended | automatic |  | Map dialog destroyed | A route with fewer than 2 points is cleared and field +0x33 reset. | `routeFlag = 0` | `cm_SendClearObjektResources` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `d2_DestroyMapDialog` `d2_ClearRadioGroup` `rt_FreeRoutePoints` | `0x004c01cd` |
 
 ## Events
 

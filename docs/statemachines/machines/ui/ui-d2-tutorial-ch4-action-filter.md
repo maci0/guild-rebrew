@@ -12,7 +12,7 @@ Event filter used by three chapter 4 lessons. The player must open the panel of 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 4 | `d2_TutorialState[1]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial chapter 4 building action lesson filter](../../svg/ui/ui-d2-tutorial-ch4-action-filter.svg)
 
@@ -25,8 +25,8 @@ stateDiagram-v2
     state "any state" as any_state
     [*] --> s0
     any_state --> s2: action [own_building && action_ok && !started]
-    s0 --> s1: panel-open [own_building && !started]
-    s1 --> s0: panel-close [own_building && !started]
+    any_state --> s1: panel-open [own_building && !started]
+    any_state --> s0: panel-close [own_building && !started]
     any_state --> s3: panel-close [own_building && started]
 ```
 
@@ -36,16 +36,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 4 Waiting | `4` | initial | Lesson state 4: the panel is closed and no listed upgrade was bought. |  |
 | 9 Panel open | `9` | normal | Lesson state 9: the panel is open, prompt and arrow show which upgrade to buy. |  |
-| 10 Action started | `10` | normal | Lesson state 10: the player started a listed action, the countdown runs. |  |
+| 10 Action started | `10` | normal | Lesson state 10: the player bought a listed upgrade, the countdown runs. |  |
 | 11 Lesson finished | `11` | normal | Lesson state 11: the panel was closed after the action was started. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | action | `own_building && action_ok && !started` | 10 Action started | The player started one of the listed actions on an own building of the right category. This is remembered in the flag. | `started = 1`<br>`ret = 3` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:46` |
-| 1 | 4 Waiting | panel-open | `own_building && !started` | 9 Panel open | The player opened the building panel before starting the action. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:55` |
-| 2 | 9 Panel open | panel-close | `own_building && !started` | 4 Waiting | The panel was closed without starting the action, so the lesson waits again. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:62` |
+| 0 | any state | action | `own_building && action_ok && !started` | 10 Action started | The player bought one of the listed upgrades for an own building of the right category. This is remembered in the flag. | `started = 1`<br>`ret = 3` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:46` |
+| 1 | any state | panel-open | `own_building && !started` | 9 Panel open | The player opened the building panel before buying a listed upgrade. An open while the lesson is already in state 9 writes 9 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:55` |
+| 2 | any state | panel-close | `own_building && !started` | 4 Waiting | The panel was closed without buying a listed upgrade, so the lesson waits again. A close in state 4 writes 4 again and restarts the timer. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:62` |
 | 3 | any state | panel-close | `own_building && started` | 11 Lesson finished | The panel was closed after the action was started, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh4Cat02Msg10Step.c:59` |
 
 ## Events

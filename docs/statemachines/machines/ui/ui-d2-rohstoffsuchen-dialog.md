@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-rohstoffsuchen-dialog.json`](../../data/ui/ui-d2-
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (Rohstoff). It offers two or three goods buttons, relabels them every frame with the number of running searches, and on a click sends action 0x8c and waits for the command status before the loop continues.
+Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (Rohstoff). It offers two or three goods buttons, relabels them every frame with the number of workers already out searching for each good, and on a click sends action 0x8c and waits for the command status before the loop continues.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-rohstoffsuchen-dialog)
 
@@ -12,7 +12,7 @@ Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Rohstoffsuchen dialog](../../svg/ui/ui-d2-rohstoffsuchen-dialog.svg)
 
@@ -50,8 +50,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The raw material search dialog is not shown. |  |
 | Owner check |  | choice | The game checks whether the player may give orders in this building. |  |
-| Dialog loop |  | normal | The player sees the building's stock and one button per raw material that workers can be sent to look for. Each button tells how many search parties are already out. Each frame: d2_SyncWareProduktionSlotGrid, d2_RefreshWorkshopInventoryGrids, recount of action 0x8c records per good, button labels from the counts (one, several, none). |  |
-| Build order |  | choice | The player picked a raw material and the game looks for workers to send. Packet: type 0x8c, flag 1, owner entity id, building id, game time, good id, four worker ids padded with -1. |  |
+| Dialog loop |  | normal | The player sees the building's stock and one button per raw material that workers can be sent to look for. Each button tells how many workers are already out searching for that good. Each frame: d2_SyncWareProduktionSlotGrid, d2_RefreshWorkshopInventoryGrids, recount per good of the worker id slots other than -1 in this building's action 0x8c records, button labels from the counts (one, several, none). |  |
+| Build order |  | choice | The player picked a raw material and the game looks for workers to send. Packet: type 0x8c, flag 1, owner entity id, building id, game time, good id, up to four worker ids. The padding loop writes -1 to every second free slot (i += 2), so with one or two workers one free slot stays 0. |  |
 | Wait for command status |  | normal | The order is on its way to the server. The dialog is frozen until the server acknowledges it. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero. |  |
 | Closed |  | final | The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to d3_EndCameraAndUiMode. |  |
 | Rejected |  | final | The player is not allowed to give orders here, so the dialog never opened. Returns before a form is loaded. |  |
@@ -113,3 +113,4 @@ stateDiagram-v2
 - The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.
 - The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.
 - GOLDDETL 0x005732b0 (1510 bytes) has the same instruction sequence as GOLDTL apart from absolute addresses. In GOLD the same dialog (form HANDEL\HANDEL_SUCHEN, string 0x62a634) is d2_OpenTradeSearch at 0x00585030 (RELOC, src/Develop/Units/d2.v1/d2_OpenTradeSearch.c). Its listing has the same calls and conditional branches in the same order; only the GOLD names of the helpers and the control record offsets differ.
+- The label count treats every worker slot other than -1 as a worker (0x0058d907), so a 0 left by the stride 2 padding (0x0058db0c to 0x0058db19) would count too if the action record keeps the packet list as sent. Whether the server copies it unchanged was not checked.

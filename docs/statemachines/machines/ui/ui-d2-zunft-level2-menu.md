@@ -12,7 +12,7 @@ Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanU
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Zunft (guild) level 2 menu](../../svg/ui/ui-d2-zunft-level2-menu.svg)
 

@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal message box. The flags pick one of five forms, an optional 500 tick timeout with a countdown gauge, and a wider frame loop mode. All buttons of the form go into a radio group. The loop ends on a button, Escape, a right click or the timeout, and the call returns the selected button index plus 1 for a confirm and 0 otherwise. A lock byte makes nested calls return 0 at once.",
+  "summary": "Modal message box. The flags pick one of five forms, an optional 500 tick timeout, an optional gauge of the elapsed ticks, and a wider frame loop mode. All buttons of the form go into a radio group. The loop ends on a button, Escape, a right click or the timeout, and the call returns the selected button index plus 1 for a confirm and 0 otherwise. A lock byte makes nested calls return 0 at once.",
   "stateVar": "d2_MessageBoxActiveLock",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Second argument. 0x02 autosize form, 0x10 big form, 0x20 very big form, 0x100 form without parchment, 0x04 close after 500 ticks, 0x08 frame loop mode 0x717c6, 0x40 keep the form in front, 0x80 show the countdown gauge."
+      "doc": "Second argument. 0x02 autosize form, 0x10 big form, 0x20 very big form, 0x100 form without parchment, 0x04 close after 500 ticks, 0x08 frame loop mode 0x717c6, 0x40 keep the form in front, 0x80 show a gauge that fills with the elapsed ticks up to 500 (independent of 0x04)."
     },
     {
       "name": "action",
@@ -86,7 +86,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The countdown gauge (0..500, resource 0x83) exists."
+      "doc": "The elapsed time gauge (0..500, resource 0x83) exists."
     },
     {
       "name": "closeRequested",
@@ -183,7 +183,6 @@
       "event": "show",
       "actions": [
         "result = 0",
-        "closeRequested = 0",
         "gauge = 0"
       ],
       "src": "d2_group.c:83",
@@ -364,7 +363,7 @@
         "closeRequested = 1"
       ],
       "src": "d2_group.c:148",
-      "doc": "The player presses Escape to dismiss the message box. The result is 0 and the box closes."
+      "doc": "The player presses Escape (last scancode 1) to dismiss the message box. The result is 0 and the box closes. The test is skipped in a frame that has a confirm over the box."
     },
     {
       "from": "open",
@@ -386,6 +385,27 @@
       ],
       "src": "d2_group.c:145",
       "doc": "A confirm on a later pass still overwrites the result."
+    },
+    {
+      "from": "closing",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 1 && overBox",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_group.c:148",
+      "doc": "A cancel on a later pass sets the result back to 0."
+    },
+    {
+      "from": "closing",
+      "to": "closing",
+      "event": "key-escape",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_group.c:148",
+      "doc": "Escape on a later pass also sets the result back to 0."
     },
     {
       "from": "closing",

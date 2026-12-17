@@ -12,7 +12,7 @@ Enable and check flags of the Kanone (cannon) dialog controls, recomputed on eve
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kanone dialog control gates](../../svg/ui/ui-d2-kanone-dialog-controls.svg)
 
@@ -57,8 +57,8 @@ stateDiagram-v2
 | `limit` | input | int | 0 | 0..2 | panel->f_dc from gm_GetArtilleryLimits: highest barrel mode the building allows: 2 when it holds object 0x265, 1 when it holds 0x263, else 0 (gm_GetArtilleryLimits, RELOC). |
 | `ramp_zero` | input | bool | 1 |  | panel->f_20 <= 0.01 (see ui-d2-kanone-shift-ramp). |
 | `can_fire` | input | bool | 1 |  | gm_CanFireCannonShot for the local player, the slider level, the percent slider and ammo + 1 returned nonzero. |
-| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). |
-| `busy` | input | bool | 0 |  | Bit 2 of the dword at res + 4. |
+| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:193), while gm_CanFireCannonShot gets the clamped level. |
+| `busy` | input | bool | 0 |  | Mask 2 of the dword at res + 4. |
 | `ammo1_enabled` | output | bool | 0 |  | Second radio button (element f_cc) enabled. |
 | `ammo2_enabled` | output | bool | 0 |  | Third radio button (element f_d0) enabled. |
 | `abort_enabled` | output | bool | 1 |  | Element f_bc enabled. |

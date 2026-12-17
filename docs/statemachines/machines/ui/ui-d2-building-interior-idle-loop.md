@@ -12,7 +12,7 @@ Three identical functions that serve as the screen of a building interior with n
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building interior idle loops](../../svg/ui/ui-d2-building-interior-idle-loop.svg)
 

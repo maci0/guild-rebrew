@@ -12,7 +12,7 @@ Check chain for upgrading a Gebaeude (building) to its next level. Each failed c
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 12 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building upgrade request](../../svg/ui/ui-d2-building-upgrade-dialog.svg)
 
@@ -27,7 +27,7 @@ stateDiagram-v2
     state "Guild or treasury pays" as s6
     state "Refused∶ level limit" as s7
     state "Refused∶ not allowed" as s8
-    state "Refused∶ site too small" as s9
+    state "Refused∶ site not suitable" as s9
     state "No request" as s10
     state "Upgrade requested" as s11
     [*] --> s0
@@ -59,14 +59,14 @@ stateDiagram-v2
 | Not called |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | Level limit? |  | choice | Checks whether the building can grow any further. |  |
 | May build next level? |  | choice | Checks whether the player has the rank or title for the bigger building. |  |
-| Site fits? |  | choice | Checks whether the plot is large enough for the bigger building. |  |
+| Site fits? |  | choice | Checks whether the Bauplatz (building site) suits the next building type: the site node or name must match the Bauplatz prefix of type + 1. |  |
 | Who pays? |  | choice | Cost is gm_GetTypeProductValue(type + 1) * 0.3. |  |
 | Player pays |  | choice | A private building: the player pays out of pocket. |  |
 | Guild or treasury pays |  | choice | A guild house or public building: its own funds pay. |  |
 | Refused: level limit |  | final | Message 0x17d7. |  |
 | Refused: not allowed |  | final | Message 0x17d6 for kinds 1, 4 and 8, otherwise 0x17d9. |  |
-| Refused: site too small |  | final | Message 0x17d8. |  |
-| No request |  | final | Declined, not affordable or building busy. |  |
+| Refused: site not suitable |  | final | Message 0x17d8: this building site is not suitable for the next building type. |  |
+| No request |  | final | Declined, not affordable, or the building failed the gm_SearchTable67 or state mask 0x400 test. |  |
 | Upgrade requested |  | final | The upgrade order went to the server and the money was taken. |  |
 
 ## Transitions
@@ -79,12 +79,12 @@ stateDiagram-v2
 | 3 | Level limit? | automatic |  | May build next level? | The normal case: the permission for the next level is checked. |  | `gm_GetBuildingTypeCategory` | `0x005c314c` |
 | 4 | May build next level? | automatic | `!can_build` | Refused: not allowed | The player may not build the next level yet. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c3182` |
 | 5 | May build next level? | automatic |  | Site fits? | The player is allowed to build the next level. |  |  | `0x005c318d` |
-| 6 | Site fits? | automatic | `!site_ok` | Refused: site too small | The plot does not fit the bigger building. |  | `lc_GetGebaeudeBauplatz` `lc_GetBauplatzPrefix` `d2_ShowModalMessageBox` | `0x005c3212` |
+| 6 | Site fits? | automatic | `!site_ok` | Refused: site not suitable | The building site does not suit the next building type. |  | `lc_GetGebaeudeBauplatz` `lc_GetBauplatzPrefix` `d2_ShowModalMessageBox` | `0x005c3212` |
 | 7 | Site fits? | automatic |  | Who pays? | The plot fits, so the price is worked out and shown. |  | `gm_GetTypeProductValue` `io_FormatTextBuffer` | `0x005c3302` |
 | 8 | Who pays? | automatic | `kind == 3 \|\| kind == 5` | Guild or treasury pays | Guild houses and public buildings are paid from their own funds. |  |  | `0x005c3348` |
 | 9 | Who pays? | automatic |  | Player pays | All other buildings are paid by the player. |  |  | `0x005c3364` |
 | 10 | Player pays | automatic | `confirm && can_pay && slot_ok` | Upgrade requested | Credits move from the local player. A final message box (text 0x17da, style 4) confirms. | `sent = 1` | `d2_ShowModalMessageBox` `gm_CheckEntityStock` `gm_SearchTable67` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c33c0` |
-| 11 | Player pays | automatic |  | No request | The player declined, cannot pay, or the building is already being changed. |  |  | `0x005c336e` |
+| 11 | Player pays | automatic |  | No request | The player declined, cannot pay (gm_CheckEntityStock shows text 0x75), gm_SearchTable67 found nothing for the building, or its state flags have mask 0x400. The meaning of the last two tests was not traced. |  |  | `0x005c336e` |
 | 12 | Guild or treasury pays | automatic | `confirm && can_pay && (kind == 3 \|\| treasury)` | Upgrade requested | Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path. | `sent = 1` | `gm_GetGuildHall` `gm_QueryEntities` `gm_FindBuildingTreasury` `d2_ShowModalMessageBox` `d2_CheckFundsAndNotify` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `0x005c352f` |
 | 13 | Guild or treasury pays | automatic |  | No request | The player declined or the paying fund is missing or too small. |  |  | `0x005c3506` |
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 | `site_ok` | input | bool | 1 |  | The Bauplatz (building site) prefix of type + 1 matches the site of this building. |
 | `confirm` | input | bool | 1 |  | Answer to the cost message box (text 0x17d5, style 0x11). |
 | `can_pay` | input | bool | 1 |  | gm_CheckEntityStock (kinds other than 3 and 5) or d2_CheckFundsAndNotify (kinds 3 and 5). |
-| `slot_ok` | input | bool | 1 |  | gm_SearchTable67(building id) is nonzero and state flag 0x400 is clear. |
+| `slot_ok` | input | bool | 1 |  | gm_SearchTable67(building id) is nonzero and the building state flags (+0x5a) do not have mask 0x400. |
 | `treasury` | input | bool | 1 |  | Kind 5 only: gm_FindBuildingTreasury found an entity. |
 | `sent` | output | bool | 0 |  | The upgrade request (message type 0x1e) was sent. |
 

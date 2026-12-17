@@ -12,7 +12,7 @@ Privilege action that changes one law value. An AI actor validates the requested
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gesetz (law change) dialog](../../svg/ui/ui-d2-gesetz-dialog.svg)
 

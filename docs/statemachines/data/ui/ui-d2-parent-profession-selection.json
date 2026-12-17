@@ -280,6 +280,21 @@
       "doc": "The player clicks a figure that cannot be the mother; it is not accepted. A male figure, or the figure already used as father, only sets the redraw flag."
     },
     {
+      "from": "chain-retry",
+      "to": "chain-retry",
+      "event": "click-figure",
+      "guard": "(figure == 0 || figure == 2 || figure == 4 || figure == 5 || figure == 7)",
+      "actions": [
+        "father_mode = figure < 2 ? 2 : figure < 4 ? 1 : figure == 4 ? 3 : figure < 7 ? 0 : 4"
+      ],
+      "src": "0x0053ca82",
+      "calls": [
+        "d3_FindSceneObject",
+        "ch_QueueWalkToDummyRotate"
+      ],
+      "doc": "After backing out of a later dialog the player clicks a male figure that is still free (+0x23c is -1). With i at 6 the parity test treats it as a father pick: slot 4 is overwritten with its profession and it walks to dummy_VATER, while the old father figure stays there. The chain is skipped for this frame and runs again on the next one."
+    },
+    {
       "from": "pick-father",
       "to": "closing",
       "event": "right-click",
@@ -417,7 +432,7 @@
   "notes": [
     "GOLDTL 0x0053c560 and GOLDDETL 0x00523d60 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing.",
     "Mode values per figure: Nacht und Nebel 2, Handwerkskunst 1, Kampf 3, Verhandeln 0, Rhetorik 4. There is no female Kampf figure.",
-    "The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A pick cannot be undone inside this function.",
+    "The slot index is found by scanning slots 4 and 5 for -1 whenever the redraw flag is set (0x0053c8b0). A female figure is checked only while i is 5, a male figure whenever i is even, so with both slots filled (i = 6) a click on a free male figure replaces the father's profession (0x0053ca36-0x0053ca87). The mother's pick cannot be changed.",
     "In chain-retry no slot is free, so every frame runs the dialog chain again until it succeeds or the talent dialog is cancelled.",
     "Exit condition, from main_RunFrameLoop (GOLDTL 0x005373e0, RELOC; main_RunFrameLoop.c:255-286): when d2_DialogCloseRequested is nonzero and the handler passed in is the one on top of the handler stack, the call decrements d2_DialogCloseRequested, pops the handler and returns 0. So the call after the close request ends the loop. A death cutscene of the local player can also set d2_DialogCloseRequested to the number of nested loops (line 240), which closes this dialog without a button.",
     "The four grandparent dummy names in the local table (slots 0 to 3) are never used by this function."

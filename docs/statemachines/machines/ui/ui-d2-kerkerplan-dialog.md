@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-kerkerplan-dialog.json`](../../data/ui/ui-d2-kerk
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every active entity slot without thieves guild, and closes on a right click.
+Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every person of the entity table who is held (+0x1b1 above 0) and is not kept as hostage in a thieves guild building, and closes on a right click.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-kerkerplan-dialog)
 
@@ -12,7 +12,7 @@ Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kerkerplan dialog](../../svg/ui/ui-d2-kerkerplan-dialog.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Query check | The player asks to see the dungeon roster. | `empty_text = 0`<br>`close_requested = 0` |  | `0x005aceb0` |
 | 1 | Query check | automatic | `!query_hit` | Rejected | No roster object of type 0xba exists in this building. The function returns without a dialog. |  |  | `0x005aceb0` |
-| 2 | Query check | automatic |  | Dialog loop | The roster opens. It lists every active dynasty slot that is not a thieves guild, or a placeholder line (text 0x19af) when there is none. | `empty_text = listed == 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_IsActiveWithoutThievesGuild` | `0x005aceb0` |
+| 2 | Query check | automatic |  | Dialog loop | The roster opens. It lists every held person (byte +0x1b1 nonzero) who is not a hostage in a thieves guild building, numbered from 1 with the person's name index, or a placeholder line (text 0x19af) when there is none. The list is not limited to this building. | `empty_text = listed == 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_IsActiveWithoutThievesGuild` | `0x005aceb0` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `0x005aceb0` |
 | 4 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `0x005aceb0` |
 | 5 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `0x005aceb0` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `query_hit` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 1, 0, 0xba) is nonzero. |
-| `listed` | input | int | 0 | 0..8 | Number of slots that pass gm_IsActiveWithoutThievesGuild. |
+| `listed` | input | int | 0 | 0..767 | Number of entity slots that pass gm_IsActiveWithoutThievesGuild: byte +0x1b1 (rounds still held) is nonzero and no building of category 4 (thieves guild) has the person's id in its hostage field +0x65. The walk covers the whole entity table (0x7f4ca0..0x85a0a0, 767 slots of 0x21c). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `empty_text` | output | bool | 0 |  | Text 0x19af was appended because no slot was listed. |
 

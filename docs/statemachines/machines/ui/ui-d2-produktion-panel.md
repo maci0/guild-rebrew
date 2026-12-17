@@ -12,7 +12,7 @@ Lifetime of one product panel in the Produktion (production) dialog. The refresh
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 | `d2_ProductionPanels[i].element_ids[1]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion panel elements](../../svg/ui/ui-d2-produktion-panel.svg)
 

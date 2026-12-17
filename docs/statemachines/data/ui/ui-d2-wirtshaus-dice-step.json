@@ -101,6 +101,8 @@
       "to": "still",
       "guard": "fast || mode == 3 || mode == 4",
       "calls": [
+        "io_FormatTextBuffer",
+        "d2_SetForm",
         "d2_RenderPlayerDiceIcons"
       ],
       "doc": "Fast display, or mode 3 or 4: the result dice are drawn once.",
@@ -111,14 +113,20 @@
       "to": "rolling-text",
       "guard": "mode == 1",
       "doc": "The game announces who rolls the dice. Mode 1, text 0x1883.",
-      "src": "d2_ShowWirtshausDiceStep.c:33"
+      "src": "d2_ShowWirtshausDiceStep.c:33",
+      "calls": [
+        "io_FormatTextBuffer"
+      ]
     },
     {
       "from": "pick",
       "to": "rolling-dice",
       "guard": "mode == 2",
       "doc": "The dice roll on the table. Mode 2, text 0x1884.",
-      "src": "d2_ShowWirtshausDiceStep.c:50"
+      "src": "d2_ShowWirtshausDiceStep.c:50",
+      "calls": [
+        "io_FormatTextBuffer"
+      ]
     },
     {
       "from": "pick",
@@ -139,6 +147,8 @@
       "to": "rolling-text",
       "event": "frame",
       "calls": [
+        "main_RunFrameLoop",
+        "d2_SetForm",
         "d2_RenderDialogIconsAndText"
       ],
       "doc": "When the current interval has passed the text is redrawn and the interval grows by half.",
@@ -157,6 +167,8 @@
       "to": "rolling-dice",
       "event": "frame",
       "calls": [
+        "main_RunFrameLoop",
+        "d2_SetForm",
         "d2_RenderDiceRollIcons"
       ],
       "doc": "When the current interval has passed the dice are redrawn and the interval grows by half.",
@@ -175,7 +187,10 @@
       "to": "still",
       "event": "frame",
       "doc": "The result stays on screen while frames run.",
-      "src": "d2_ShowWirtshausDiceStep.c:76"
+      "src": "d2_ShowWirtshausDiceStep.c:76",
+      "calls": [
+        "main_RunFrameLoop"
+      ]
     }
   ],
   "notes": [

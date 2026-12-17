@@ -12,7 +12,7 @@ Menu loop of the Kabinett (cabinet) room in the Domizil (residence): poison, rem
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 8 | 13 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Domizil cabinet menu](../../svg/ui/ui-d2-domizil-kabinett-menu.svg)
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `busy` | input | bool | 0 |  | Field +0x1c of the cabinet record is nonzero. |
-| `ui_flags` | input | int | 1024 |  | d2_SelectedEntityUiFlags. Bit 0x400 registers the owner contacts. |
+| `ui_flags` | input | int | 1024 |  | d2_SelectedEntityUiFlags. Mask 0x400 registers the owner contacts. |
 
 ## Sources
 

@@ -12,7 +12,7 @@ main_Menue fades the screen to black, loads the two menu 3D scenes and the MENU_
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 27 | `d2_DialogCloseRequested, gm_ClientModeFlags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Main menu screen](../../svg/ui/ui-main-menu.svg)
 
@@ -72,13 +72,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in the menu | enter |  | Fade to black | The old picture fades to black before the menu is built. | `closeRequested = 0`<br>`quit = 0`<br>`exitGameLoop = 0` | `main_PumpWindowMessages` `io_PopQueuedInputState` `evt_ResetCurrentContextId` `d2_StartScreenFade` | `main_Menue.c:132` |
+| 0 | Not in the menu | enter |  | Fade to black | The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here. |  | `main_PumpWindowMessages` `io_PopQueuedInputState` `evt_ResetCurrentContextId` `d2_StartScreenFade` | `main_Menue.c:132` |
 | 1 | Fade to black | fade-done |  | Pick music | Behind the black screen the city and player scenes, the menu form and its buttons are set up. Seven buttons always exist; slots 5 and 6 are options for players and save tools for developers. | `clientMode = 0`<br>`menuVisible = 1`<br>`restoreBackdrop = 0` | `d3_SelectSceneContext` `d3_ClearSceneState` `d3_LoadScene` `d3_SetViewport` `d2_ClearScreen` `d2_SetBackdropResource` `d2_LoadForm` `d2_CenterForm` `d2_AddMainMenuButton` `d2_CreateRadioGroup` | `main_Menue.c:145` |
 | 2 | Pick music | automatic | `musicEnabled && trackRoll == 0` | Menu loop | The menu appears with the track Rittersleut. | `musicTrack = 1` | `msx_StartTrack` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeDuration` | `main_Menue.c:248` |
 | 3 | Pick music | automatic | `musicEnabled && trackRoll == 1` | Menu loop | The menu appears with the track MauerUndTor. | `musicTrack = 2` | `msx_StartTrack` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeDuration` | `main_Menue.c:251` |
 | 4 | Pick music | automatic | `musicEnabled && trackRoll == 2` | Menu loop | The menu appears with the track KraeuterUndPhiolen. | `musicTrack = 3` | `msx_StartTrack` `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeDuration` | `main_Menue.c:254` |
 | 5 | Pick music | automatic |  | Menu loop | Music is switched off, so the menu appears in silence. With or without music the black cover is replaced by a fade in. |  | `d2_ReleaseOverlaySprite` `d2_StartScreenFade` `msx_SetFadeDuration` | `main_Menue.c:258` |
-| 6 | Menu loop | click-new-game | `subOk` | Close requested | City choice confirmed: set bit 1 of the client mode flags and request the close. The menu stays hidden. | `menuVisible = 0`<br>`clientMode \|= 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `d2_StartSinglePlayerChooseCity` | `main_Menue.c:270` |
+| 6 | Menu loop | click-new-game | `subOk` | Close requested | City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden. | `menuVisible = 0`<br>`clientMode \|= 1`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `d2_StartSinglePlayerChooseCity` | `main_Menue.c:270` |
 | 7 | Menu loop | click-new-game |  | Menu loop | City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ClearBackdropResource` `gm_ResetHistoricalCursors` `d2_StartSinglePlayerChooseCity` | `main_Menue.c:279` |
 | 8 | Menu loop | click-tutorial | `subOk` | Close requested | Player count 1, player name "Tutorial". | `menuVisible = 0`<br>`clientMode = 0x89`<br>`closeRequested = 1` | `d2_SetSlotVisibility` `d2_ChooseTutorial` `d2_InitDefaultMenueProfile` | `main_Menue.c:284` |
 | 9 | Menu loop | click-tutorial |  | Menu loop | Tutorial choice cancelled: show the menu again. | `menuVisible = 1` | `d2_SetSlotVisibility` `d2_ChooseTutorial` | `main_Menue.c:293` |
@@ -134,7 +134,7 @@ stateDiagram-v2
 | `menuVisible` | internal | bool | 0 |  | Visibility of the menu window, switched with d2_SetSlotVisibility around each sub screen. |
 | `restoreBackdrop` | internal | bool | 0 |  | Local flag. Set after the graphics options so the next frame reloads backdrop 0x797. |
 | `musicTrack` | output | int | 0 | 0 = none, 1 = cd1 Rittersleut, 2 = cd1 MauerUndTor, 3 = cd2 KraeuterUndPhiolen | Track started into main_MenuMusicTrack. |
-| `clientMode` | output | int | 0 |  | gm_ClientModeFlags. 0 at menu start, bit 1 for a new single player game, 0x89 for the tutorial. |
+| `clientMode` | output | int | 0 |  | gm_ClientModeFlags. 0 at menu start, mask 1 for a new single player game, 0x89 for the tutorial. |
 | `closeRequested` | output | bool | 0 |  | d2_DialogCloseRequested. |
 | `quit` | output | bool | 0 |  | main_QuitRequested. |
 | `exitGameLoop` | output | bool | 0 |  | main_ExitGameLoopFlag. Set by the Quit button only, not by Escape. |
@@ -150,4 +150,4 @@ stateDiagram-v2
 - The teardown test reads main_MenuMusicTrack, not the local roll. With music disabled the global keeps whatever value it had before the call. The model treats it as 0 in that case.
 - The click tests run in a fixed if/else order: New Game, Tutorial, Create Save with INI, Create Save for Network, Load Game, Network, Graphics Options, Sound Options, Game Options, Quit, Check Textfile, Credits. Button ids that were not created stay -1 and never match because the dispatch requires d2_CurrentElementId != -1.
 - In save tool mode the Game Options button (slot 4) is still created first and the Create Save with INI button is added on the same slot. The radio group then lists New Game, Load Game, Tutorial, Network, Game Options, both Create Save buttons, Credits and Quit, so Check Textfile is clickable but not in the group. d2_AddMainMenuButton (GOLDTL 0x0053a3a0, RELOC) places slot n at x 0x20, y n * 0x2b + 10 with resource 0xbf and width 0x12c, so the two slot 4 buttons occupy exactly the same rectangle. The later Create Save with INI button is on top: d2_AddWindowTextButton (0x00468df0) allocates through d2_AllocateElement (above the highest used z-order entry) and d2_AddWindowChild then calls d2_InsertControlAfterWindow (0x00465efb), which places it right after the window's last child in d2_ZOrderStack. d2_RenderAllElements draws the stack from index 0 upward and d2_HitTestGui tests it from 0x2ff downward, so Create Save with INI hides Game Options and takes the clicks on that rectangle.
-- Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). The function exists in GOLDTL (0x0053a400) and GOLDDETL (0x00521c00) only.
+- Button labels come from text pointers at fixed addresses (GOLDTL 0x14ac4ac and others, GOLDDETL 0x145140c and others). The C body covers GOLDTL (0x0053a400) and GOLDDETL (0x00521c00); functions.tsv also lists GOLD main_Menue at 0x005338c0 as SIZE_MISMATCH under d2_AddStatusTextButton.c, which was not compared here.

@@ -12,7 +12,7 @@ Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMo
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 9 | `d2_HudRectSlotCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![HUD click rectangle slots](../../svg/ui/ui-d2-hud-rect-slots.svg)
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput.c:240 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- d2_ProcessMouseInput.c:245 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
 - The allocator writes the new count into sv_ActiveSceneDialogId (d2_hud_rect_slots.c:43). What that global means at this point is not established.

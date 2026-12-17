@@ -12,7 +12,7 @@ Modal message box. A reentrancy lock makes a nested call return 0 at once. Butto
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 | `d2_ModalMsgBoxActiveLock` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Modal message box](../../svg/ui/ui-d2-modal-message-box.svg)
 
@@ -36,14 +36,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not shown | `0` | initial | No message box of this kind is on screen. |  |
-| Box open | `1` | normal | Loop flags are main_LoopFlags without bits 0x38, or 0x717c6 with flag 8. d2_UpdateRadioGroup runs every frame. |  |
+| Box open | `1` | normal | Loop flags are main_LoopFlags without mask 0x38, or 0x717c6 with flag 8. d2_UpdateRadioGroup runs every frame. |  |
 | Nested call returned 0 |  | final | A second box was requested while one is already open; the request is dropped and reports 0 (no). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not shown | call |  | Box open | A message or question is put in front of the player and the game waits for the answer. | `locked = 1`<br>`result = 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowModalMessageBox.c:84` |
+| 0 | Not shown | call |  | Box open | A message or question is put in front of the player and the game waits for the answer. | `locked = 1`<br>`result = 0` | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_AddToRadioGroup` `d2_SelectRadioGroup` `d2_AddWindowValueGauge` | `d2_ShowModalMessageBox.c:84` |
 | 1 | Box open | call | `locked` | Nested call returned 0 | Only reachable from code that runs inside the box frame loop. |  |  | `d2_ShowModalMessageBox.c:66` |
 | 2 | Box open | btn2 |  | Not shown | The player confirms. The caller gets the chosen button number, so any nonzero value means yes. | `result = sel + 1`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox.c:120` |
 | 3 | Box open | btn1 |  | Not shown | The player cancels with the cancel button or Escape; the caller gets 0, meaning no. | `result = 0`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowModalMessageBox.c:124` |
@@ -78,4 +78,4 @@ stateDiagram-v2
 ## Notes
 
 - Button actions count only while d2_HoveredWindow is the text window of the box; the Escape key works regardless.
-- Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Bit 1 is not tested inside this function; the buttons come from the text markup.
+- Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Mask 1 is not tested inside this function; the buttons come from the text markup.

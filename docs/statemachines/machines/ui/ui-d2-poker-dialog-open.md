@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No poker dialog | open | `load_ok` | Poker dialog loaded | The form Locations\zigeuner\poker is loaded, centered and its id stored. A second global (0x6ad580) is reset to -1, the slot records of sub windows 2, 3 and 6 are reset, a row of five buttons is created in window 6 and the third button (0x6ad574) starts disabled. | `ret = 1` | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_CreateButtonRow` `d2_SetElementEnabled` | `d2_OpenPokerDialog.c:62` |
-| 1 | No poker dialog | open |  | No poker dialog | The form cannot be loaded. The id stays -1 and the card game gets 0. | `ret = 0` | `d2_LoadForm` | `d2_OpenPokerDialog.c:71` |
-| 2 | Poker dialog loaded | open |  | Poker dialog loaded | The dialog is already on screen, so the call is refused with 0. | `ret = 0` |  | `d2_OpenPokerDialog.c:30` |
+| 0 | No poker dialog | open | `load_ok` | Poker dialog loaded | The form Locations\zigeuner\poker is loaded, centered and its id stored. A second global (0x6ad580) is reset to -1, the slot records of sub windows 2, 3 and 6 are reset, a row of five buttons is created in window 6 and the third button (0x6ad574) starts disabled. | `ret = 1` | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_CreateButtonRow` `d2_SetElementEnabled` | `d2_OpenPokerDialog.c:31` |
+| 1 | No poker dialog | open |  | No poker dialog | The form cannot be loaded. The id stays -1 and the card game gets 0. | `ret = 0` | `d2_LoadForm` | `d2_OpenPokerDialog.c:32` |
+| 2 | Poker dialog loaded | open |  | Poker dialog loaded | The dialog is already on screen, so the call is refused with 0. | `ret = 0` |  | `d2_OpenPokerDialog.c:28` |
 
 ## Events
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenPokerDialog` | C source | EXACT | GOLDTL `0x005e6ba0` | [`d2_OpenPokerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPokerDialog.c) |
+| `d2_OpenPokerDialog` | C source | RELOC | GOLDTL `0x005e6ba0` | [`d2_OpenPokerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPokerDialog.c) |
 
 ## Notes
 

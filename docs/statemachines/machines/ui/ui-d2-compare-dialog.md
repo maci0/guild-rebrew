@@ -12,7 +12,7 @@ Read-only ranking of the player houses with one gauge per house. Opens only when
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player ranking dialog](../../svg/ui/ui-d2-compare-dialog.svg)
 

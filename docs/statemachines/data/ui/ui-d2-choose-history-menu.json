@@ -47,7 +47,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 8 of gm_ClientModeFlags."
+      "doc": "Mask 8 of gm_ClientModeFlags, set on acceptance when gm_PlayerCount is at least 1."
     },
     {
       "name": "ret",

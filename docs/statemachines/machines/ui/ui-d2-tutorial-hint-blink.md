@@ -10,9 +10,9 @@ While a lesson waits for the player in state 4, a small hint box appears after t
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 4 | `d2_TutorialState[10]` |
+| fsm | 4 (Micro) | 2 | 5 | `d2_TutorialState[10]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial hint box blink](../../svg/ui/ui-d2-tutorial-hint-blink.svg)
 
@@ -25,6 +25,7 @@ stateDiagram-v2
     s1 --> s0: step [show_elapsed && !delay_elapsed]
     s1 --> s1: step
     s1 --> s0: leave
+    s0 --> s0: leave
 ```
 
 ## States
@@ -42,6 +43,7 @@ stateDiagram-v2
 | 1 | 1 Hint shown | step | `show_elapsed && !delay_elapsed` | 0 Hint hidden | The hint has been visible for 0x238 ticks and is taken away. The delay timer restarts. |  | `d2_HideTutorialHint` | `0x0057e31c` |
 | 2 | 1 Hint shown | step |  | 1 Hint shown | The hint stays and is brought to the front. |  | `d2_BringFormToFront` | `0x0057e31c` |
 | 3 | 1 Hint shown | leave |  | 0 Hint hidden | The lesson moved on, so a visible hint is hidden first. |  | `d2_HideTutorialHint` | `0x0057e3c2` |
+| 4 | 0 Hint hidden | leave |  | 0 Hint hidden | On entering state 5 the hint is hidden and the timer restarted even when no hint is shown; states 9 to 12 do this only when the hint is visible. |  | `d2_HideTutorialHint` | `0x0057e3c2` |
 
 ## Events
 
@@ -68,3 +70,4 @@ stateDiagram-v2
 
 - Read from the native body of d2_StepTutorialStateMachine (NEAR_MATCHING). The 0x238 constant is at the add in case 4.
 - The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists.
+- When lesson field +0x40 is 3, state 4 only dispatches tutorial input 0 and returns (0x0057e31f), so the hint timer is neither tested nor restarted in that lesson kind.

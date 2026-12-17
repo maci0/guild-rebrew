@@ -36,14 +36,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "At least one of the 0x300 entity records has a nonzero byte at unk_17c[12]."
+      "doc": "At least one of the 0x300 entity records has a nonzero byte at unk_17c[12], which is entity byte +0x188, the selection mark the building dialogs set on picked workers."
     },
     {
       "name": "action_free",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1."
+      "doc": "he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1. Always true when reached, because the first check already rejected every action 0x62 on this target."
     },
     {
       "name": "close_requested",
@@ -178,7 +178,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "No entity record in the whole table carries the required marker byte, so the action has nobody to act on. A fixed message is shown. What the marker stands for is unknown."
+      "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (g_14abd04) is shown."
     },
     {
       "from": "precheck",
@@ -193,7 +193,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The target already pays protection money: a running action 0x62 has the answer field +0xb8 at 1. The player is told so (text 0x1a89)."
+      "doc": "Meant for a target that already pays protection money (a running action 0x62 with answer field +0xb8 at 1, text 0x1a89). The branch cannot fire: he_HasNoActiveAction0x62 runs the same search as the first check, and any action 0x62 whose +0xb0 is this target already ended the function there with text 0x1a91."
     },
     {
       "from": "precheck",

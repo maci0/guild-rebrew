@@ -92,6 +92,7 @@
       ],
       "src": "d2_RunStadtkasseMenu.c:30",
       "calls": [
+        "RegisterStatusText",
         "d2_ShowGildenkasseDialog"
       ],
       "doc": "An entitled player opens the Gildenkasse (treasury) dialog of this building."

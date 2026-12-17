@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Field +0x1b1 of the local player's entity slot is above 0. Also selects the frame loop mask 0x677ff instead of 0x67fff."
+      "doc": "Field +0x1b1 of the local player's entity slot is above 0: the rounds the player is still held (jail, kidnapping, ransom), so the player is a prisoner. Also selects the frame loop mask 0x677ff instead of 0x67fff."
     },
     {
       "name": "has_owner",
@@ -67,7 +67,7 @@
       "id": "menu",
       "label": "Menu loop",
       "machine": "ui-d2-kerkermeister-bribe-dialog",
-      "doc": "The player faces the Kerkermeister (jailer). If the player has someone in the dungeon the bribe hotspot is offered. The first main_RunFrameLoop call happens before any text is registered."
+      "doc": "The player faces the Kerkermeister (jailer). While the player is held (+0x1b1 above 0) the bribe hotspot is offered, so a prisoner can try to buy his release. The first main_RunFrameLoop call happens before any text is registered."
     },
     {
       "id": "closed",
@@ -102,7 +102,7 @@
       "calls": [
         "d2_RunKerkermeisterBribeDialog"
       ],
-      "doc": "The player clicks the bribe hotspot. It only works when the local player's field +0x1b1 is above 0 (read as: is imprisoned or has prison time, exact meaning unknown) and the dungeon has an owner."
+      "doc": "The imprisoned player clicks the bribe hotspot and the bribe dialog opens. It only works while the local player's field +0x1b1 (rounds still held) is above 0 and word +0x27 of the building (its owner slot) is not 0xffff."
     },
     {
       "from": "menu",

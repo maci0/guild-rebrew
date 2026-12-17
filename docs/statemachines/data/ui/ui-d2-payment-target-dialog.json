@@ -190,7 +190,7 @@
         "he_PostEntityMessage",
         "gm_TryRecordCrime"
       ],
-      "doc": "The player pays the bribe. The money moves from the player to the recipient, a second command raises the relationship matrix entry payer to recipient by a value that grows with the amount relative to both fortunes, recipients of kind 6 or 7 get a message, and the act is recorded as crime type 0x10 by the player against the recipient."
+      "doc": "The player pays the bribe. The amount is added to field +0x28 of the player's gm_GetEntityTableEntry record (meaning of the field not established), the money moves from the player to the recipient, a second command raises the relationship matrix entry payer to recipient by a value that grows with the amount relative to both fortunes, recipients of kind 6 or 7 get a message, and the act is recorded as crime type 0x10 by the player against the recipient."
     },
     {
       "from": "open",

@@ -237,8 +237,10 @@
     "slotOrders++"
    ],
    "calls": [
+    "gm_SumQueryEntryValues",
     "gm_CheckEntityStock",
     "cm_RequestMoveCredits",
+    "cm_StepCommandQueue",
     "gm_GetEntityTableEntry",
     "cm_SendCopyEntityData"
    ],
@@ -249,6 +251,9 @@
    "from": "room-plan",
    "to": "open",
    "event": "returned",
+   "calls": [
+    "gm_SumQueryEntryValues"
+   ],
    "doc": "The player cancelled, lacks 8000 or the payment failed, so nothing is ordered.",
    "src": "0x005be4cc"
   },

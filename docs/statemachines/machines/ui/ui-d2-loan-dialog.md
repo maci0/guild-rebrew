@@ -12,7 +12,7 @@ Lists the active credits the local player has with this lender, up to three as r
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Geldleihe (money lender) loan dialog](../../svg/ui/ui-d2-loan-dialog.svg)
 
@@ -48,10 +48,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count >= 9` | Form geldleihe_kreditaufnehmen open | The player holds 9 or more credits with this lender; the text says no more are possible and only the second button is offered. | `refresh = 0`<br>`canNew = 0`<br>`textId = 0x18cb` | `he_GetActiveKrediteByBorrower` `d2_CreateButtonRow` `d2_CreateRadioGroup` | `0x005a4613` |
-| 1 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count >= 3` | Form geldleihe_kreditaufnehmen open | The player already has three or more credits here, the limit for new loans, so only the second button is offered. | `refresh = 0`<br>`canNew = 0`<br>`textId = 0x18cc` | `he_GetActiveKrediteByBorrower` `d2_CreateButtonRow` `d2_CreateRadioGroup` | `0x005a462c` |
-| 2 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count == 0` | Form geldleihe_kreditaufnehmen open | The player owes this lender nothing; the lender greets the player and offers a new loan. | `refresh = 0`<br>`canNew = 1`<br>`textId = 0x18cd` | `he_GetActiveKrediteByBorrower` `d2_CreateButtonRow` | `0x005a4665` |
-| 3 | Form geldleihe_kreditaufnehmen open | frame | `refresh` | Form geldleihe_kreditaufnehmen open | The player has one or two credits here; they are listed and a further loan is still on offer. | `refresh = 0`<br>`canNew = 1`<br>`textId = 0x18ca` | `he_GetActiveKrediteByBorrower` `d2_CreateButtonRow` `d2_CreateRadioGroup` | `0x005a464c` |
+| 0 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count >= 9` | Form geldleihe_kreditaufnehmen open | The player holds 9 or more credits with this lender; the text says no more are possible and only the second button is offered. | `refresh = 0`<br>`canNew = 0`<br>`textId = 0x18cb` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `io_AppendText` `d2_CreateButtonRow` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_ClearRadioGroup` `d2_CreateRadioGroup` | `0x005a4613` |
+| 1 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count >= 3` | Form geldleihe_kreditaufnehmen open | The player already has three or more credits here, the limit for new loans, so only the second button is offered. | `refresh = 0`<br>`canNew = 0`<br>`textId = 0x18cc` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `io_AppendText` `d2_CreateButtonRow` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_ClearRadioGroup` `d2_CreateRadioGroup` | `0x005a462c` |
+| 2 | Form geldleihe_kreditaufnehmen open | frame | `refresh && count == 0` | Form geldleihe_kreditaufnehmen open | The player owes this lender nothing; the lender greets the player and offers a new loan. | `refresh = 0`<br>`canNew = 1`<br>`textId = 0x18cd` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `io_AppendText` `d2_CreateButtonRow` | `0x005a464c` |
+| 3 | Form geldleihe_kreditaufnehmen open | frame | `refresh` | Form geldleihe_kreditaufnehmen open | The player has one or two credits here; they are listed and a further loan is still on offer. | `refresh = 0`<br>`canNew = 1`<br>`textId = 0x18ca` | `d2_CloseWindow` `d2_DestroyElement` `he_GetActiveKrediteByBorrower` `io_AppendText` `d2_CreateButtonRow` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_ClearRadioGroup` `d2_CreateRadioGroup` | `0x005a4665` |
 | 4 | Form geldleihe_kreditaufnehmen open | btn-new | `canNew` | In d2_ChooseNewLoan (form hidden) | The player asks for a new loan. |  | `d2_SetFormVisibility` `d2_ChooseNewLoan` | `0x005a48ba` |
 | 5 | In d2_ChooseNewLoan (form hidden) | returned |  | Form geldleihe_kreditaufnehmen open | The new loan dialog is done; the credit list is rebuilt to show the result. | `refresh = 1` | `d2_SetFormVisibility` | `0x005a48c2` |
 | 6 | Form geldleihe_kreditaufnehmen open | btn-row | `count > 0 && radioSel` | In d2_AcceptLoanOffer (form hidden) | The player acts on the credit selected in the list. |  | `d2_SetFormVisibility` `d2_AcceptLoanOffer` | `0x005a4905` |
@@ -92,3 +92,4 @@ stateDiagram-v2
 - Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.
 - Both buttons react only to button action 2.
 - GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv.
+- With more than 3 credits no radio group is created and the radio handle is -1, yet the second button's enable test still reads the radio selection at index -1 (0x005a4868) and a press indexes the rows with that value (0x005a48ee). Whether a player can reach 4 or more credits with one lender is not shown here, since this dialog stops offering loans at 3.

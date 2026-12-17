@@ -30,7 +30,7 @@
       "role": "input",
       "type": "int",
       "init": 1024,
-      "doc": "d2_SelectedEntityUiFlags. Bit 0x400 registers the owner contacts."
+      "doc": "d2_SelectedEntityUiFlags. Mask 0x400 registers the owner contacts."
     }
   ],
   "events": [

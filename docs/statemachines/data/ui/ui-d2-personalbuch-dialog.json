@@ -81,6 +81,13 @@
       "doc": "A manager hire for this building is already in progress: he_StartHandlungSearch(2, 0, 7, 3, building id) found an action whose byte +0xac is 0."
     },
     {
+      "name": "manager_left",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "In this frame the manager gauge held a person and gm_FindBuildingOwner no longer returns an active one, so d2_ClearGauge empties it (0x005b8f63-0x005b8f7e). That path also sets the dismiss button handle to -1."
+    },
+    {
       "name": "row_occupied",
       "role": "input",
       "type": "bool",
@@ -863,6 +870,14 @@
       "guard": "!row_occupied",
       "src": "0x005b97a3",
       "doc": "The selected worker left the building in the meantime, so the dismiss offer is withdrawn. The selected row lost its record: hA = -1, sel = -1, window 2 cleared."
+    },
+    {
+      "from": "worker-selected",
+      "to": "none",
+      "event": "frame",
+      "guard": "manager_left",
+      "src": "0x005b8f7e",
+      "doc": "The manager leaves while a worker is selected. Clearing the manager gauge also sets the dismiss handle to -1, so the dismiss text stays on the page but clicking it does nothing until the player selects a worker row again."
     },
     {
       "from": "worker-selected",

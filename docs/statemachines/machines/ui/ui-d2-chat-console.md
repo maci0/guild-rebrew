@@ -12,7 +12,7 @@ Multiplayer chat input. Shows one receiver checkbox per player house, an edit fi
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Chat console](../../svg/ui/ui-d2-chat-console.svg)
 
@@ -75,3 +75,5 @@ stateDiagram-v2
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (line 106).
 - Loop flags 0x657c7.
+- The receiver array chat.names[8] is a stack local that is never cleared: only entries of ticked checkboxes are written (lines 101 to 105), the others keep whatever the stack held. How the server treats those entries was not traced.
+- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (lines 76 to 84).

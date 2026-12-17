@@ -41,11 +41,18 @@
       "max": 16
     },
     {
-      "name": "turning",
+      "name": "turning_forward",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A page turn animation is still playing on the book model."
+      "doc": "A forward page turn animation (Buch_vorblaettern) is still playing on the book model (its entry lacks flag mask 0x20)."
+    },
+    {
+      "name": "turning_back",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A backward page turn animation (Buch_zurueckblaettern) is still playing on the book model."
     }
   ],
   "events": [
@@ -107,35 +114,37 @@
       "from": "*",
       "to": "*",
       "event": "click-back",
-      "guard": "first - 2 >= 0 && !turning",
+      "guard": "first - 2 >= 0 && !turning_forward",
       "actions": [
         "first -= 2"
       ],
       "calls": [
+        "d3_RemoveObjectAnimation",
         "d2_SetFormTextures",
         "d3_ApplyObjectAnimation",
         "d2_HandleBookPageButton",
         "sb_PlayVoice"
       ],
-      "doc": "The player leafs back: the page turns with its sound and the previous pair is shown.",
-      "src": "d2_TurnBookPages.c:188"
+      "doc": "The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short.",
+      "src": "d2_TurnBookPages.c:158"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-back",
-      "doc": "The book is at its first pair or a page is still turning, so the click does nothing.",
+      "doc": "The book is at its first pair or a forward turn is still playing, so the click does nothing.",
       "src": "d2_TurnBookPages.c:143"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-forward",
-      "guard": "first + 2 < count && !turning",
+      "guard": "first + 2 < count && !turning_forward && !turning_back",
       "actions": [
         "first += 2"
       ],
       "calls": [
+        "d3_RemoveObjectAnimation",
         "d2_SetFormTextures",
         "d3_ApplyObjectAnimation",
         "d2_HandleBookPageButton",
@@ -148,13 +157,13 @@
       "from": "*",
       "to": "*",
       "event": "click-forward",
-      "doc": "The book is at its last pair or a page is still turning, so the click does nothing.",
+      "doc": "The book is at its last pair or a turn in either direction is still playing, so the click does nothing.",
       "src": "d2_TurnBookPages.c:139"
     }
   ],
   "notes": [
     "The page turn clicks are handled inside the same update call and do not change the render toggle.",
     "The toggle is one global byte shared by all paged panels.",
-    "An unfinished animation blocks any turn (d2_TurnBookPages.c:165). While turning, up to five neighbouring pages keep their textures bound."
+    "An unfinished turn animation blocks a forward turn (d2_TurnBookPages.c:150-153, 159-160, 165-168) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (line 158-162) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound."
   ]
 }

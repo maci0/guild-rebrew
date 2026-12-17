@@ -126,7 +126,7 @@
     {
       "id": "frame",
       "label": "main_RunFrameLoop returns",
-      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
     }
   ],
   "initial": "idle",
@@ -145,7 +145,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\\diebesgilde\\diebesgilde_loesegeld, frame mask 0x677c7. The ransom is min(wealth, (rand * 0.5 + 0.75) * 1600000) times the weight."
+      "doc": "The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\\diebesgilde\\diebesgilde_loesegeld, frame mask 0x677c7. The ransom base is the victim's wealth unless a first roll (rand * 0.5 + 0.75) * 1600000 is below it; then a second, independent roll of the same formula is the base, which can exceed the wealth. The ransom is the base times the weight."
     },
     {
       "id": "closed",
@@ -182,7 +182,7 @@
       "calls": [
         "d2_CheckOwnerBlocked"
       ],
-      "doc": "The owner check blocks the player from acting in this building."
+      "doc": "The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns."
     },
     {
       "from": "precheck",
@@ -241,7 +241,7 @@
         "d2_CenterDialogWindows",
         "io_AppendText"
       ],
-      "doc": "The dialog opens. The asked sum is a share of the victim's wealth that grows with the value in field +0x1b1 (2, 4, 6 or 10 percent)."
+      "doc": "The dialog opens. The asked sum is a share (2, 4, 6 or 10 percent, 0 when field +0x1b1 is 0) of a base that grows with field +0x1b1, the rounds the victim is still held. The base is the victim's wealth, or a fresh roll between 1200000 and 2000000 when a first roll of that range came out below the wealth."
     },
     {
       "from": "open",

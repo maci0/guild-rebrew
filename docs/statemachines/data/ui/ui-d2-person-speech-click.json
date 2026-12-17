@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The character object's flag bit 1 is set, or no character object was found."
+      "doc": "The character object's flag byte +4 has mask 1 set, or no character object was found."
     },
     {
       "name": "in_building",
@@ -270,6 +270,7 @@
         "line = 0x124a + variant"
       ],
       "calls": [
+        "gm_SearchTable67",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -284,6 +285,7 @@
         "line = 0x1259 + variant"
       ],
       "calls": [
+        "gm_SearchTable67",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -312,6 +314,7 @@
         "line = 0x1253 + variant"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -326,6 +329,7 @@
         "line = 0x125c + variant"
       ],
       "calls": [
+        "gm_SearchTable67",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -354,6 +358,7 @@
         "line = 0x1262 + variant"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -368,6 +373,7 @@
         "line = 0x1265 + variant"
       ],
       "calls": [
+        "gm_SearchTable67",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -424,6 +430,7 @@
         "line = 0x1271 + variant"
       ],
       "calls": [
+        "gm_SearchTable67",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -452,6 +459,7 @@
         "line = 0x1277 + variant"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -466,6 +474,7 @@
         "line = 0x127a + variant"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
@@ -509,6 +518,7 @@
       ],
       "calls": [
         "gm_SearchTable67",
+        "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
       "doc": "The person is out for an Einbruch (burglary) or a Raubzug (robbery raid) and names the building and its owner.",
@@ -522,6 +532,7 @@
         "line = (workplace_class == 0x20 ? 0x1286 : 0x1256) + variant"
       ],
       "calls": [
+        "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
       "doc": "A herb gatherer (Kraeuter) working for a tailor (class 0x20) talks about raw materials for the new collection; for all other employers about looking for herbs.",
@@ -535,6 +546,7 @@
         "line = (workplace_class == 0x1d ? 0x1283 : 0x1289) + variant"
       ],
       "calls": [
+        "gm_RandomMod",
         "io_FormatTextBuffer"
       ],
       "doc": "Somebody searching raw materials (Rohstoffsuchen) speaks by employer: for a graveyard (class 0x1d) he looks for bones, for a Vagabonds' Camp (class 0x1f) he lies in wait for a hare; others stay silent.",

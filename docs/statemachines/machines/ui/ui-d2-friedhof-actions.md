@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-friedhof-actions.json`](../../data/ui/ui-d2-fried
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Workshop and guard rooms](map-ui-workshops.md)
 
-Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with bit 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.
+Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with mask 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-friedhof-actions)
 
@@ -12,7 +12,7 @@ Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dar
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 13 | 28 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof action menu](../../svg/ui/ui-d2-friedhof-actions.svg)
 
@@ -143,7 +143,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `ui_flags` | input | int | 640 |  | d2_SelectedEntityUiFlags. Bit 0x200 registers the owner contacts, bit 0x80 allows renting a grave. |
+| `ui_flags` | input | int | 640 |  | d2_SelectedEntityUiFlags. Mask 0x200 registers the owner contacts, mask 0x80 allows renting a grave. |
 | `cheat` | input | bool | 0 |  | gm_AllEntitiesControllable: debug mode in which every entity can be controlled. |
 
 ## Sources
@@ -158,6 +158,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs before an owner contact is dispatched (line 63).
+- d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs on every click while mask 0x200 is set, whatever object was clicked, before the owner contacts are compared (line 63).
 - The VERSICHERUNG (insurance) contact opens the death pact dialog.
 - Loop flags 0x67fff.

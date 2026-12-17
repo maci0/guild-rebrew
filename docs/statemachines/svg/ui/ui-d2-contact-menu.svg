@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004 323" width="1004" height="323" role="img" aria-labelledby="t d" data-machine="ui-d2-contact-menu" data-body="0 74 1004 249">
-<title id="t">Zigeuner contact menu</title><desc id="d">Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.</desc>
+<title id="t">Zigeuner contact menu</title><desc id="d">Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

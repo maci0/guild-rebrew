@@ -5,7 +5,7 @@
   "parent": "map-ui-places",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.",
+  "summary": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when mask 0x200 of d2_SelectedEntityUiFlags is set.",
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
@@ -91,7 +91,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunContactMenu.c:14"
+      "src": "d2_RunContactMenu.c:13"
     },
     {
       "from": "menu",
@@ -138,6 +138,7 @@
     }
   ],
   "notes": [
-    "GoldTL and GoldDETL only. Loop flags 0x67fff."
+    "GoldTL and GoldDETL only. Loop flags 0x67fff.",
+    "The two contact handles (x, y) start at 0 and keep their last value when mask 0x200 is cleared, so a click on a contact registered in an earlier frame still opens its dialog (lines 15 to 25). The ui_flags guard on the click transitions models only the usual case."
   ]
 }

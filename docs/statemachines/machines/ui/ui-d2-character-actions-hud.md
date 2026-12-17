@@ -12,7 +12,7 @@ Menu loop for the own character's action contacts. The tutorial state decides wh
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 16 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character actions HUD](../../svg/ui/ui-d2-character-actions-hud.svg)
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_RunCharacterActionsHud() | The menu function is called. |
+| `open` | d2_RunCharacterActionsHud(e, mode) | The menu function is called. |
 | `click-verhandeln` | Click contact_VERHANDELN | The player clicks the room object registered under this contact name. |
 | `click-handwerk` | Click contact_HANDWERKSKUNST | The player clicks the room object registered under this contact name. |
 | `click-beweisbuch` | Click contact_BEWEISBUCH | The player clicks the room object registered under this contact name. |
@@ -117,4 +117,4 @@ stateDiagram-v2
 ## Notes
 
 - The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (lines 64 to 69); either the handle variables or the callee names are swapped in the reconstruction.
-- The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value.
+- The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state.

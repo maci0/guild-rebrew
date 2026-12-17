@@ -85,6 +85,7 @@
         "drawn = 1"
       ],
       "calls": [
+        "d2_SetForm",
         "d2_Plot"
       ],
       "doc": "First frame: every grid cell is plotted. Types 0, 10 and 13 are red tones (13 with blue), 11 and 12 green tones, others grey. The two points are plotted white.",
@@ -95,7 +96,10 @@
       "to": "open",
       "event": "frame",
       "doc": "Later frames plot nothing, because the frame counter only advances inside the plot branch.",
-      "src": "0x005b5465"
+      "src": "0x005b5465",
+      "calls": [
+        "d2_SetForm"
+      ]
     },
     {
       "from": "open",

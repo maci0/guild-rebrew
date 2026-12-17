@@ -12,7 +12,7 @@ Modal dialog (form Handel\Handel_PRODUKTION) that assigns workers of a building 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 19 | `worker table 0x7e30d0, selected field +0x10` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Production trade dialog](../../svg/ui/ui-d2-production-trade-dialog.svg)
 

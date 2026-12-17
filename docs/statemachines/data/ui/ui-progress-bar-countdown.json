@@ -5,7 +5,7 @@
   "parent": "map-ui-widgets",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.",
+  "summary": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog, auction bids, office candidate election). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.",
   "stateVar": "d2_ProgressBarStartTick, d2_ProgressBarTotalDuration",
   "sources": [
     {

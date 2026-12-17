@@ -12,7 +12,7 @@ Menu loop of a Friedhof room with two owner contacts: improve the helpers and th
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 6 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof interior menu](../../svg/ui/ui-d2-friedhof-interior-hud.svg)
 

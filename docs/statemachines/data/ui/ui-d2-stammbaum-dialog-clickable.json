@@ -105,6 +105,6 @@
   ],
   "notes": [
     "Read from the GOLDTL decompile. With mode 0x11 every frame is clickable. With mode 0xa only bottom row records with word +0xa above 10 are clickable.",
-    "The GOLDTL listing has only three +0x5c writes, all in the bottom row loops (0x005d13c4, 0x005d1484, 0x005d157d). The frames of the person and the partner (frame image 0x5db, created at 0x005d0907 and after) keep the value set at creation: d2_DestroyElement (RELOC) clears a freed record to 0, and d2_CreateElementCore sets +0x5c to 1 only for element kind 8 (0x00469a98). Which kind the frame image's resource has is set by the resource table, which was not read."
+    "The GOLDTL listing has three +0x5c writes, one in each name text loop at the end of the rebuild: 0x005d13c4 for the six middle row entries, 0x005d1484 for the two top row entries, 0x005d157d for the five bottom row entries. Each write goes to the frame handle stored beside every non-empty entry. The person is middle entry 2 (id stored at 0x005d07a7, frame handle at 0x005d0acf) and the partner middle entry 3 (0x005d07dd, 0x005d0b8b), so their frames follow middle_row as well."
   ]
 }

@@ -12,7 +12,7 @@ Office privilege "change seats" (form privillegien\sessel_vertauschen): the hold
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sessel vertauschen (change seats) privilege](../../svg/ui/ui-d2-gegenspionage-dialog.svg)
 

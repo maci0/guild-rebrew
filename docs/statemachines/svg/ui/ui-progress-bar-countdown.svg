@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 493 622" width="493" height="622" role="img" aria-labelledby="t d" data-machine="ui-progress-bar-countdown" data-body="0 74 493 548">
-<title id="t">Countdown progress bar</title><desc id="d">One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.</desc>
+<title id="t">Countdown progress bar</title><desc id="d">One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog, auction bids, office candidate election). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -24,7 +24,7 @@
       "init": 0,
       "min": 0,
       "max": 20,
-      "doc": "State code of the inspected person. 10 or above means no sheet is shown; 0x14 hides the age line. The meaning of the individual codes is not established in this file."
+      "doc": "State code of the inspected person. 10 or above means no sheet is shown. The age line is skipped for 0x14, but that value never gets past the >= 10 test, so the age is always shown. The meaning of the individual codes is not established in this file."
     },
     {
       "name": "spouse_alive",
@@ -65,7 +65,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The age line (text 0x2b) is part of the sheet."
+      "doc": "The age line (text 0x2b) is part of the sheet. Always 1: the code skips it for state 0x14, which the entry check already rejected."
     }
   ],
   "events": [
@@ -140,7 +140,7 @@
       "from": "precheck",
       "to": "open",
       "actions": [
-        "age_shown = entity_state != 0x14",
+        "age_shown = 1",
         "partner_text = spouse_alive ? 0x30 : (engaged ? 0x31 : 0x32)"
       ],
       "src": "d2_RunPersonDialog.c:44",
@@ -156,7 +156,7 @@
         "d2_ShowTxt",
         "d2_DrawSkillBar"
       ],
-      "doc": "The sheet is built once from the person's record. The partner line names a living spouse, else the partner from a running type 0x41 action, else says there is none."
+      "doc": "The sheet is built once from the person's record, always with the age line (the 0x14 test at line 55 cannot be true here). The partner line names a living spouse, else the partner from a running type 0x41 action, else says there is none."
     },
     {
       "from": "open",

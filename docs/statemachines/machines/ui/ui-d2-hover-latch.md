@@ -12,7 +12,7 @@ Holding the right mouse button over a control asks for information about it. The
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 6 | `d2_HoverLatchedFlag` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Held right button hover latch](../../svg/ui/ui-d2-hover-latch.svg)
 

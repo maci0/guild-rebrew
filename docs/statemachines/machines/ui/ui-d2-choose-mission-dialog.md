@@ -12,7 +12,7 @@ Radio list of the free game and the missions. Accept on a mission calls d2_Choos
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![New game: mission list](../../svg/ui/ui-d2-choose-mission-dialog.svg)
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 1 | List shown | click-accept |  | Which item? | The player confirms the highlighted entry. |  |  | `d2_RunChooseMissionDialog.c:64` |
 | 2 | Which item? | automatic | `option == 0` | Returned a mission result | The player chose the free game without a mission. | `mission_index = -1`<br>`ret = 0` |  | `d2_RunChooseMissionDialog.c:66` |
 | 3 | Which item? | automatic | `mission_ret != 0xff` | Returned a mission result | The player chose a mission and confirmed its description. | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseMissionDialog.c:90` |
-| 4 | Which item? | automatic |  | List shown | The mission dialog was left without a choice; the list stays open. | `mission_index = option - 1`<br>`ret = 0xff` | `d2_ChooseMission` | `d2_RunChooseMissionDialog.c:92` |
+| 4 | Which item? | automatic |  | List shown | The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before d2_ChooseMission. | `mission_index = option - 1`<br>`ret = 0xff` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseMissionDialog.c:92` |
 | 5 | List shown | click-cancel |  | Returned 0xff | The player presses the cancel button. | `ret = 0xff` |  | `d2_RunChooseMissionDialog.c:60` |
 | 6 | List shown | key-esc |  | Returned 0xff | The player presses Esc to leave the dialog. | `ret = 0xff` |  | `d2_RunChooseMissionDialog.c:60` |
 | 7 | List shown | right-click |  | Returned 0xff | The player right clicks, which dismisses the dialog. | `ret = 0xff` |  | `d2_RunChooseMissionDialog.c:60` |

@@ -171,7 +171,7 @@
       "event": "frame",
       "guard": "close_requested",
       "src": "d2_RunSeanceMenu.c:39",
-      "doc": "The close request takes effect: the form is removed and the caller continues."
+      "doc": "The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns."
     },
     {
       "from": "menu",

@@ -12,7 +12,7 @@ Slider dialog "Pay bonus" of the alchemist's contract: the player pays the alche
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist bonus payment dialog](../../svg/ui/ui-d2-domizil-skill-dialog.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `open` | d2_RunDomizilSkillDialog(e, unused) | The game calls this function. |
 | `click-ok` | First item of text 0x403b | The player presses the OK entry. |
-| `click-cancel` | Second item of text 0x403b | The player presses the cancel button. d2_DialogButtonAction is 1. |
+| `click-cancel` | Second item of text 0x403b | The player presses the cancel entry; the code compares d2_CurrentElementId with the second list item, not the action code. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. |
 | `owner-lost` | ahm_GetWorkshopOwner returns null | The workshop loses its owner while the dialog is open. |
 

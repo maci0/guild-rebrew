@@ -63,7 +63,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The clicked cart is occupied (cart byte +0x20 bit 1)."
+      "doc": "The clicked cart is occupied (cart byte +0x20, mask 1)."
     },
     {
       "name": "accepted",
@@ -214,7 +214,7 @@
         "gm_eval_SlotVoll",
         "cm_SendSellObjekt"
       ],
-      "doc": "The picked inventory goods are loaded on the cart. Native requires v3c != -1 and a held left button.",
+      "doc": "The picked inventory goods are loaded on the cart, which also becomes marked. Native requires d2_DialogButtonAction != -1 (esi, loaded at 0x005bc182) and a held left button; see findings.",
       "src": "0x005bc700"
     },
     {
@@ -311,6 +311,7 @@
         "gm_eval_SlotVoll",
         "gm_ConvertUnitsToAmount",
         "d2_DispatchTutorialEvent",
+        "d2_DispatchTutorialInput",
         "cm_SendSellObjekt",
         "d2_ShowStatusBanner",
         "sb_PlayVoice"
@@ -396,5 +397,8 @@
     "cm_SendSellObjekt is called as (target, source, good, amount, town, price) in the other three calls of the C mirror. The native cart to inventory call (0x005bcc4b to 0x005bcc71) passes (local player entity, id of the cart's entity of type 0x1dd from gm_QueryEntities(cart +0x14, 1, 0, 0x1dd), good, amount after gm_CheckInventoryCapacity, town, 0), and so does the C mirror.",
     "In cart to storage, a refused good shows its message and the loop continues with the next cargo place, so one click can both move and refuse.",
     "Each cargo control stands for the good given by its image id (control +8) minus 0xdf: the cart list sets the image to good + 0xdf (0x005bba82, 0x005bbb57, 0x005bbd5e) and the transfers subtract 0xdf again (0x005bc2c0, 0x005bcbf1, 0x005bcf2b)."
+  ],
+  "findings": [
+    "d2_RunTradeInventoryPanel.c:1452 skips the inventory to cart transfer when f.v3c (the deliver flag, only ever 0 or 1) is -1; native GOLDTL 0x005bc700 compares esi, which holds d2_DialogButtonAction loaded at 0x005bc182, with -1, so the transfer needs a dialog button action on the cart. The function is SIZE_MISMATCH."
   ]
 }

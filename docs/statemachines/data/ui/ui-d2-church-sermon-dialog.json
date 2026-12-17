@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Sermon object byte +0x22 at open."
+      "doc": "Sermon object byte +0x22, read at open and at each refresh."
     },
     {
       "name": "has_target",
@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CheckActionBlocker(player, 1) is nonzero."
+      "doc": "d2_CheckActionBlocker(player, 1) is nonzero: the player has at least 1 action point (field +0x194). Otherwise it shows text 0x74 and the state stays 0."
     },
     {
       "name": "target_picked",

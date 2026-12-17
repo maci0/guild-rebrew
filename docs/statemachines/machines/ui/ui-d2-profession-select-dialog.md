@@ -12,7 +12,7 @@ Modal dialog that lets a character of type 6 pick one of 15 profession buttons (
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Profession select dialog](../../svg/ui/ui-d2-profession-select-dialog.svg)
 

@@ -12,7 +12,7 @@ Modal click menu in the Wache (guard house) that offers the Razzia (raid). All s
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Razzia Wache menu loop](../../svg/ui/ui-d2-razzia-wache-menu.svg)
 

@@ -12,7 +12,7 @@ Modal confirmation for winning the favour of an office group (Amt). The function
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office feud dialog](../../svg/ui/ui-d2-office-feud-dialog.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Dialog loop |  | normal | The player sees a yes or no confirmation before trying to win over all holders of an office group (Amt). Form s_6aaf90 (GOLD: string at 0x62be50), frame mask 0x677c7. Page 1 shows text 0x1674, page 2 text 0x1677 with the local player's title (grade + 0x253 for gender 0, grade + 0x27b otherwise). |  |
-| Closed |  | final | The confirmation is gone. The caller can read d2_DialogCloseRequested to see whether the player accepted. d2_DestroyForm. |  |
+| Closed |  | final | The confirmation is gone (d2_DestroyForm). After an accept d2_DialogCloseRequested is still 1, so the chamber menu (d2_RunAmtChamberMenu) that opened it closes on its next frame; after a cancel the player is back in that menu. |  |
 
 ## Transitions
 
@@ -45,9 +45,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeFeudDialog.c:52` |
 | 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:68` |
-| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_HandleOfficeAction rolls for success and then raises the relation to the holders. | `sent = 1`<br>`close_requested = 2` | `amt_HandleOfficeAction` | `d2_RunOfficeFeudDialog.c:71` |
+| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_HandleOfficeAction rolls for success (random value above 0.3) and then raises the relation to the holders. The player loses 8 health either way. Close code 2 also closes the chamber menu. | `sent = 1`<br>`close_requested = 2` | `amt_HandleOfficeAction` | `d2_RunOfficeFeudDialog.c:71` |
 | 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:77` |
-| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given, so the dialog window is removed. |  | `d2_DestroyForm` | `d2_RunOfficeFeudDialog.c:80` |
+| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeFeudDialog.c:80` |
 | 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeFeudDialog.c:80` |
 
 ## Events
@@ -65,7 +65,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `accept_code` | input | int | 2 | 0 = GOLD, 2 = GOLDTL, GOLDDETL | d2_DialogButtonAction value of the accept button. 2 in GOLDTL and GOLDDETL, 0 in GOLD. |
-| `close_requested` | internal | int | 0 | 0 = keep open, 1 = cancelled, 2 = accepted | d2_DialogCloseRequested. |
+| `close_requested` | internal | int | 0 | 0 = keep open, 1 = close this dialog, 2 = close this dialog and d2_RunAmtChamberMenu below it | d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 2 also ends the chamber menu that opened this dialog. |
 | `sent` | output | bool | 0 |  | The office action request with x0 = 4 was executed.  |
 
 ## Sources

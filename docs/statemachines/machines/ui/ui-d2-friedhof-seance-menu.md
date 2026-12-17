@@ -12,7 +12,7 @@ Menu loop with the single contact SEANCE, which starts the seance action.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Friedhof seance menu](../../svg/ui/ui-d2-friedhof-seance-menu.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofSeanceMenu.c:15` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. The status text slots are not cleared first. |  |  | `d2_RunFriedhofSeanceMenu.c:15` |
 | 1 | Menu loop | click-seance |  | d2_RunSeanceAction | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSeanceAction` | `d2_RunFriedhofSeanceMenu.c:18` |
 | 2 | d2_RunSeanceAction | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofSeanceMenu.c:15` |
 | 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofSeanceMenu.c:15` |

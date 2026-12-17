@@ -12,7 +12,7 @@ Draws one shape of a shape bank scaled down by an integer factor. The call check
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 11 | `entry->type (shape +0x0c), shp_SuppressDraw` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scaled shape draw from a shape bank](../../svg/ui/ui-shp-scaled-shape-draw.svg)
 

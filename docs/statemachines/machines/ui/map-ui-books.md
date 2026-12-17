@@ -45,7 +45,7 @@ stateDiagram-v2
 | 3D book open sequence |  | normal | Creates the state record for a 3D book whose pages are GUI forms rendered to textures. | [3D book open sequence](ui-journal-book-open.md) |
 | Book style paged panel |  | normal | A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating. | [Book style paged panel](ui-d2-paged-panel.md) |
 | Dependency diagram node state |  | normal | Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. | [Dependency diagram node state](ui-d2-dependency-node-state.md) |
-| Meisterliste form builder |  | normal | Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. | [Meisterliste form builder](ui-d2-meister-liste-dialog.md) |
+| Meisterliste form builder |  | normal | Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player that has a manager other than the player. | [Meisterliste form builder](ui-d2-meister-liste-dialog.md) |
 
 ## Transitions
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 - [3D book open sequence](ui-journal-book-open.md): Creates the state record for a 3D book whose pages are GUI forms rendered to textures. The function finds the book scene object, optionally swaps it for a model instance, then for each page form creates a renderable form, binds its two textures to the book materials named Buch_Seite_<n>_oben and Buch_Seite_<n>_unten, and renders it. It ends by switching fog off when the W buffer is active and playing the opening sound.
 - [Book style paged panel](ui-d2-paged-panel.md): A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating.
 - [Dependency diagram node state](ui-d2-dependency-node-state.md): Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. A changed state closes the node's windows and rebuilds them with another frame.
-- [Meisterliste form builder](ui-d2-meister-liste-dialog.md): Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.
+- [Meisterliste form builder](ui-d2-meister-liste-dialog.md): Builds the Meisterliste (list of masters) panel: one row with a budget slider (building field +0x39, ai_budget_allowance, the purchase budget) per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.
 
 ## Notes
 

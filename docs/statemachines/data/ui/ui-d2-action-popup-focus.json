@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The popup's record is of type 0x11 with bit 0x40 at +0xf0, or of type 0x87 (tutorial page), and gm_ClientModeFlags bit 4 is clear."
+      "doc": "The popup's record is of type 0x11 with mask 0x40 of byte +0xf0 set, or of type 0x87 (tutorial page), and mask 4 of gm_ClientModeFlags is clear."
     },
     {
       "name": "timer_paused",
@@ -142,7 +142,8 @@
   ],
   "notes": [
     "d2_UpdateHoverSlotDialogs is the GOLD build of the same function (control size 0x2ec, selected flag at +0x28, active slot at 0x6f262c).",
-    "Record type 0x11 with bit 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.",
-    "The unpause on closing only happens for pausing kinds; timer_paused = 0 in the model is exact only then."
+    "Record type 0x11 with mask 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.",
+    "The unpause on closing only happens for pausing kinds; timer_paused = 0 in the model is exact only then.",
+    "The 16 slots are scanned in one pass. If several other buttons are selected in the same frame, each one in turn becomes the open popup, deselecting the one before, so the highest selected slot ends up open and the clock follows its kind."
   ]
 }

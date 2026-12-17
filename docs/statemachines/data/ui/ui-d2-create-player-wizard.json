@@ -75,7 +75,7 @@
       "calls": [
         "d2_RunChoosePlayerDialog"
       ],
-      "doc": "Seeds the name globals from the record and sets the city name to \"Eurer Stadt\".",
+      "doc": "Copies the record's names into the name globals and sets the city name to \"Eurer Stadt\". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows.",
       "src": "d2_RunCreatePlayerWizard.c:20"
     },
     {
@@ -95,7 +95,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "The result is ignored; the record is always updated.",
+      "doc": "The result is ignored; the record is always updated. Besides the copied fields the short at record +0xa is set to 0x12 (18); its meaning is not established here.",
       "src": "d2_RunCreatePlayerWizard.c:25"
     }
   ],

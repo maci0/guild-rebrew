@@ -201,6 +201,9 @@
         "mode = 0"
       ],
       "src": "d2_RunProdSettingsDialog.c:91",
+      "calls": [
+        "d2_InitProdSettingControls"
+      ],
       "doc": "The building has no settings record, so only the general page can be shown and the page buttons are left out."
     },
     {

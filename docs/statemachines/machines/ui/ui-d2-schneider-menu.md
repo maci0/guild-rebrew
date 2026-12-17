@@ -12,7 +12,7 @@ Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEnt
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Schneider menu loop](../../svg/ui/ui-d2-schneider-menu.svg)
 

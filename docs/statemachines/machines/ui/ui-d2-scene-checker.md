@@ -12,7 +12,7 @@ Developer dialog misc\scenechecker. Seven buttons open diagnostic views. Every 1
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene checker debug dialog](../../svg/ui/ui-d2-scene-checker.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
-| Dialog loop |  | normal | The debug window is on screen with its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 11 and 12 green, others grey from the height byte. |  |
+| Dialog loop |  | normal | The debug window is on screen with its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 12 green, 11 green with red 0x60, others grey from the per cell data byte (its meaning is not named here). |  |
 | Closed |  | final | The debug window is removed. |  |
 
 ## Transitions
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker.c:106` |
 | 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker.c:160` |
 | 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSceneChecker.c:164` |
-| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, so walkable and blocked cell types show up as colours; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker.c:113` |
+| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker.c:113` |
 
 ## Events
 

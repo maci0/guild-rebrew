@@ -12,7 +12,7 @@ Releases one GUI control slot. The control kind selects a kind specific teardown
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 11 | `d2_Controls[id].kind (control +0x20), d2_Controls[id].value_004 (in use)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GUI element destroy by control kind](../../svg/ui/ui-element-destroy.svg)
 
@@ -75,8 +75,6 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 9 | 4 = 4 animation, 9 = 9 text button, 64 = 0x40 window, 65 = 0x41 field, 67 = 0x43 text, 71 = 0x47 bitmap element | Control kind at +0x20. |
 | `isSelectedField` | input | bool | 0 |  | For kind 0x41: tp_d2_SelectedControl points to this control's field record. |
-| `hasParent` | input | bool | 1 |  | Parent window pointer (control +0x40) is not null. |
-| `isMaxId` | input | bool | 0 |  | The id equals d2_MaxAllocatedElementId. |
 | `teardown` | output | int | 0 | 0 = none, 1 = free text buffer, 2 = clear animation slot, 3 = destroy window, 4 = release field record, 5 = clear parent button link, 6 = release surface | Kind specific step taken. |
 | `resourceReleased` | output | bool | 0 |  | d2_SubRefcount was called on the control's resource (+0x08). |
 | `selectionCleared` | output | bool | 0 |  | tp_d2_SelectedControl was reset to 0. |
@@ -91,5 +89,6 @@ stateDiagram-v2
 ## Notes
 
 - The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.
+- The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (lines 80 to 88). When the id is found, the memmove copies (n - i) entries, one more than remain after it.
 - The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.
 - Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyGuiElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_DestroySurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same.

@@ -12,7 +12,7 @@ Modal dialog for the Meisterpruefung (master examination) at the residence. On e
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterpruefung dialog](../../svg/ui/ui-d2-meisterpruefung-dialog.svg)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | `right-click` | Right mouse button released | The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero. |
 | `confirm` | Button action 2 | MEISTER_CONFIRM_ACTION. GOLD uses action 0. |
 | `cancel` | Button action 1 | The player presses the decline button. |
-| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop. |
+| `frame` | main_RunFrameLoop returns | One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. |
 
 ## Variables
 
@@ -97,5 +97,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26.
+- The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26; the same holds on the top rank page (rank 7 or more) when the grade is at least 1.0.
 - GOLD 0x005970d0 was read (the function ends at 0x0059745f, 912 bytes; the 1296 byte inventory extent runs past it). Its 36 calls come in the same order as GOLDTL 0x005a02b0, with the GOLD counterparts d2_CenterTopLevelWindows, d2_UpdateWindowSpriteBounds, d2_ResetScreenInputState, gm_EstimateActionCompletion, d2_AddWindowSlider and d2_FreeWindowSlot. The confirm test is action 0 in GOLD (test ecx, ecx at 0x0059734d) and 2 in GOLDTL (0x005a052b), as MEISTER_CONFIRM_ACTION says. The machine holds for all three editions.

@@ -29,7 +29,7 @@
    "role": "output",
    "type": "bool",
    "init": 1,
-   "doc": "Smoke scripts of type 6 buildings are running."
+   "doc": "Building smoke scripts are running. The searches use gm_StartFilteredEntitySearch(1, 6), filter tag 6 (any record), so every building record is visited, not one building type."
   }
  ],
  "events": [
@@ -51,13 +51,13 @@
    "id": "s1",
    "label": "1 Smoke stopped, waiting for opening",
    "value": "1",
-   "doc": "It is night: workshop chimneys have stopped smoking and wait for the morning."
+   "doc": "It is outside opening hours: every building smoke script has been stopped and the loop waits for the opening hour."
   },
   {
    "id": "s2",
    "label": "2 Smoke running, waiting for closing",
    "value": "2",
-   "doc": "It is working time: workshop chimneys smoke."
+   "doc": "It is within opening hours: buildings smoke."
   },
   {
    "id": "s3",
@@ -81,7 +81,7 @@
     "evt_RequestScriptExit"
    ],
    "src": "d2_RunWorldHudLoop.c:127",
-   "doc": "Closing time has come, so all workshop chimney smoke is switched off."
+   "doc": "The hour is outside opening hours, so the smoke script of every building that has one is ended and its id cleared to -1."
   },
   {
    "from": "s1",
@@ -96,7 +96,7 @@
     "gm_UpdateBuildingSmokeEffect"
    ],
    "src": "d2_RunWorldHudLoop.c:144",
-   "doc": "Opening time has come, so chimney smoke is started on every workshop that lacks it."
+   "doc": "Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script."
   },
   {
    "from": "s2",

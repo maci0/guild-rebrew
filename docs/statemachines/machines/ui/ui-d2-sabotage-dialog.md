@@ -12,7 +12,7 @@ Modal confirmation for sabotaging a building. It computes the price, runs seven 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sabotage order dialog](../../svg/ui/ui-d2-sabotage-dialog.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Prechecks | The request starts with no message shown and no order placed. | `msgbox = 0`<br>`result = 0`<br>`close_requested = 0` |  | `d2_RunSabotageDialog.c:51` |
 | 1 | Prechecks | automatic | `!target_ok` | Rejected | There is no valid target or the building has no owner, so there is nobody to sabotage. |  |  | `d2_RunSabotageDialog.c:52` |
-| 2 | Prechecks | automatic | `!can_pay` | Rejected | The player cannot afford the price. The dialog does not open and no message is shown here. |  | `gm_CalcPersonWealth` `gm_CalculateGebaeudeValue` `gm_CheckPrivilege` `gm_CheckEntityStock` | `d2_RunSabotageDialog.c:69` |
+| 2 | Prechecks | automatic | `!can_pay` | Rejected | The player cannot afford the price. The dialog does not open. gm_CheckEntityStock itself shows the not enough money message (text 0x75). |  | `gm_CalcPersonWealth` `gm_CalculateGebaeudeValue` `gm_CheckPrivilege` `gm_CheckEntityStock` | `d2_RunSabotageDialog.c:69` |
 | 3 | Prechecks | automatic | `already_ordered` | Rejected | The player already has a sabotage running against this building and is told so. | `msgbox = 0x1702` | `he_StartHandlungSearch` `he_fn_Handlung` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog.c:78` |
 | 4 | Prechecks | automatic | `blocked_4b` | Rejected | A running event of type 0x4b blocks the sabotage and the player is told so. What that event is, is not named beyond its number. | `msgbox = 0x1703` | `he_HasNoActiveEvent04b` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog.c:85` |
 | 5 | Prechecks | automatic | `blocked_2e` | Rejected | A running action of type 0x2e blocks the sabotage and the player is told so. What that action is, is not named beyond its number. | `msgbox = 0x1704` | `he_HasNoActiveAction0x2e` `d2_ShowModalMessageBox` | `d2_RunSabotageDialog.c:93` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `target_ok` | input | bool | 1 |  | record is not null and word record+0x27 is not 0xffff. |
 | `can_pay` | input | bool | 1 |  | gm_CheckEntityStock accepts the price for the local player. |
-| `discount` | input | bool | 0 |  | gm_CheckPrivilege(0x1b, local slot) has bit 2. The price is halved. |
+| `discount` | input | bool | 0 |  | gm_CheckPrivilege(0x1b, local slot) has mask 2 set. The price is halved. |
 | `already_ordered` | input | bool | 0 |  | An action of type 0x19 by the local player already has field +0xac equal to the building id. |
 | `blocked_4b` | input | bool | 0 |  | he_HasNoActiveEvent04b returns 0. |
 | `blocked_2e` | input | bool | 0 |  | he_HasNoActiveAction0x2e returns 0. |

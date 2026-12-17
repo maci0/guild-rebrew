@@ -12,7 +12,7 @@ One line of announcement text near the bottom of the screen. Any code can set it
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_StatusBannerText[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Status banner text](../../svg/ui/ui-d2-status-banner.svg)
 
@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No banner |  | initial | The text buffer is empty and the player sees no announcement. |  |
-| Banner shown |  | normal | The announcement is drawn centred in a 0x258 wide box, higher up when loop flag 0x8000 is set. |  |
+| Banner shown |  | normal | The announcement is drawn centred in a 0x258 wide box, higher up when mask 0x8000 of main_LoopFlags is set. |  |
 
 ## Transitions
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | show | `text_empty` | No banner | An empty text replaces the announcement, so the banner disappears at once. |  |  | `d2_ShowStatusBanner.c:26` |
 | 1 | any state | show |  | Banner shown | The new announcement replaces any older one and its display time starts again. |  |  | `d2_ShowStatusBanner.c:26` |
-| 2 | Banner shown | frame | `expired` | No banner | The announcement is drawn one last time and then removed because its display time is over. |  | `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText.c:34` |
+| 2 | Banner shown | frame | `expired` | No banner | The announcement is drawn one last time and then removed because its display time is over. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText.c:34` |
 | 3 | Banner shown | frame |  | Banner shown | The player can read the announcement. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText.c:30` |
 
 ## Events

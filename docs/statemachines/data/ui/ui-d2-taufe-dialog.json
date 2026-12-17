@@ -125,12 +125,12 @@
     {
       "id": "open-own",
       "label": "Own church: offer to flip confession",
-      "doc": "Text 0x1976, entries 0x1977. Price is wealth * 0.01 * 15."
+      "doc": "Text 0x1976, entries 0x1977. Price is (int)(wealth * 0.01) * 15, so the 1 percent is truncated before it is multiplied."
     },
     {
       "id": "open-other",
       "label": "Foreign church: offer to convert",
-      "doc": "Text 0x1971, entries 0x1972. Price is wealth * 0.01."
+      "doc": "Text 0x1971, entries 0x1972. Price is (int)(wealth * 0.01)."
     },
     {
       "id": "msg-done",
@@ -216,7 +216,7 @@
         "he_PostEntityMessage",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7.",
+      "doc": "The price is paid to nobody (transfer target -1). Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7.",
       "src": "d2_RunTaufeDialog.c:115"
     },
     {

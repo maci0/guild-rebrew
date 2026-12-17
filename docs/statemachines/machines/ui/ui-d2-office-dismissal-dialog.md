@@ -12,7 +12,7 @@ Modal confirmation for dismissing an office holder. Accept sends office action 1
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office dismissal dialog](../../svg/ui/ui-d2-office-dismissal-dialog.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
 | Dialog loop |  | normal | The player sees a yes or no confirmation before dismissing a person from office (Amt). Form s_6aaf90 (GOLD: string at 0x62be50), frame mask 0x677c7. Page 1 shows text 0x167c, page 2 text 0x167f with the local player's title (grade + 0x253 for gender 0, grade + 0x27b otherwise). |  |
-| Closed |  | final | The confirmation is gone. The caller can read d2_DialogCloseRequested to see whether the player accepted. d2_DestroyForm. |  |
+| Closed |  | final | The confirmation is gone (d2_DestroyForm) and the function returns sent. After an accept d2_DialogCloseRequested is still 2, so the two dialog loops below close as well; after a cancel the player is back in the target picker. |  |
 
 ## Transitions
 
@@ -45,9 +45,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeDismissalDialog.c:58` |
 | 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog.c:74` |
-| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success. The caller only learns that the player confirmed. | `sent = 1`<br>`close_requested = 3` | `amt_HandleOfficeAction` | `d2_RunOfficeDismissalDialog.c:77` |
+| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too. | `sent = 1`<br>`close_requested = 3` | `amt_HandleOfficeAction` | `d2_RunOfficeDismissalDialog.c:77` |
 | 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog.c:84` |
-| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given, so the dialog window is removed. |  | `d2_DestroyForm` | `d2_RunOfficeDismissalDialog.c:87` |
+| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeDismissalDialog.c:87` |
 | 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeDismissalDialog.c:87` |
 
 ## Events
@@ -65,7 +65,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `accept_code` | input | int | 2 | 0 = GOLD, 2 = GOLDTL, GOLDDETL | d2_DialogButtonAction value of the accept button. 2 in GOLDTL and GOLDDETL, 0 in GOLD. |
-| `close_requested` | internal | int | 0 | 0 = keep open, 1 = cancelled, 3 = accepted | d2_DialogCloseRequested. |
+| `close_requested` | internal | int | 0 | 0 = keep open, 1 = close this dialog, 3 = close this dialog and the two frame-loop levels below it | d2_DialogCloseRequested: number of frame-loop levels still to close. main_RunFrameLoop pops one level per call and decrements it, so 3 also ends the two dialog loops under this one (the target picker opened by d2_RunHighOfficePrivilegeDialog and the level below it). |
 | `sent` | output | bool | 0 |  | The office action request with x0 = 1 was executed. Also the return value. |
 
 ## Sources

@@ -12,7 +12,7 @@ Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tavern dice game display step](../../svg/ui/ui-d2-wirtshaus-dice-step.svg)
 
@@ -53,16 +53,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not displaying | show |  | Pick display | A step is requested with a duration in game ticks. |  |  | `d2_ShowWirtshausDiceStep.c:29` |
-| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep.c:66` |
-| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  |  | `d2_ShowWirtshausDiceStep.c:33` |
-| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  |  | `d2_ShowWirtshausDiceStep.c:50` |
+| 1 | Pick display | automatic | `fast \|\| mode == 3 \|\| mode == 4` | Still dice | Fast display, or mode 3 or 4: the result dice are drawn once. |  | `io_FormatTextBuffer` `d2_SetForm` `d2_RenderPlayerDiceIcons` | `d2_ShowWirtshausDiceStep.c:66` |
+| 2 | Pick display | automatic | `mode == 1` | Mode 1 text animation | The game announces who rolls the dice. Mode 1, text 0x1883. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep.c:33` |
+| 3 | Pick display | automatic | `mode == 2` | Mode 2 dice animation | The dice roll on the table. Mode 2, text 0x1884. |  | `io_FormatTextBuffer` | `d2_ShowWirtshausDiceStep.c:50` |
 | 4 | Pick display | automatic |  | Not displaying | Any other mode shows nothing. |  |  | `d2_ShowWirtshausDiceStep.c:31` |
 | 5 | Mode 1 text animation | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep.c:36` |
-| 6 | Mode 1 text animation | frame |  | Mode 1 text animation | When the current interval has passed the text is redrawn and the interval grows by half. |  | `d2_RenderDialogIconsAndText` | `d2_ShowWirtshausDiceStep.c:41` |
+| 6 | Mode 1 text animation | frame |  | Mode 1 text animation | When the current interval has passed the text is redrawn and the interval grows by half. |  | `main_RunFrameLoop` `d2_SetForm` `d2_RenderDialogIconsAndText` | `d2_ShowWirtshausDiceStep.c:41` |
 | 7 | Mode 2 dice animation | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep.c:53` |
-| 8 | Mode 2 dice animation | frame |  | Mode 2 dice animation | When the current interval has passed the dice are redrawn and the interval grows by half. |  | `d2_RenderDiceRollIcons` | `d2_ShowWirtshausDiceStep.c:58` |
+| 8 | Mode 2 dice animation | frame |  | Mode 2 dice animation | When the current interval has passed the dice are redrawn and the interval grows by half. |  | `main_RunFrameLoop` `d2_SetForm` `d2_RenderDiceRollIcons` | `d2_ShowWirtshausDiceStep.c:58` |
 | 9 | Still dice | frame | `time_up \|\| player_gone` | Not displaying | The time is over or the player left the game. |  |  | `d2_ShowWirtshausDiceStep.c:72` |
-| 10 | Still dice | frame |  | Still dice | The result stays on screen while frames run. |  |  | `d2_ShowWirtshausDiceStep.c:76` |
+| 10 | Still dice | frame |  | Still dice | The result stays on screen while frames run. |  | `main_RunFrameLoop` | `d2_ShowWirtshausDiceStep.c:76` |
 
 ## Events
 

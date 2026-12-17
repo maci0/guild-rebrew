@@ -492,10 +492,10 @@ Game functions cited as the source of a machine.
 | `ch_Update` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | RELOC |
 | `ch_UpdateAttachedModelPosition` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | RELOC |
 | `ch_UpdateCharacterObjectPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | RELOC |
-| `ch_UpdateContextCharacters` | [Characters overview](machines/characters/characters-overview.md) | native | STUB |
-| `ch_UpdateContextCharacters` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | STUB |
-| `ch_UpdateContextCharacters` | [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md) | native | STUB |
-| `ch_UpdateContextCharacters` | [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md) | native | STUB |
+| `ch_UpdateContextCharacters` | [Characters overview](machines/characters/characters-overview.md) | native | SIZE_MISMATCH |
+| `ch_UpdateContextCharacters` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | SIZE_MISMATCH |
+| `ch_UpdateContextCharacters` | [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md) | native | SIZE_MISMATCH |
+| `ch_UpdateContextCharacters` | [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md) | native | SIZE_MISMATCH |
 | `ch_UpdateFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
 | `ch_UpdateFade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | RELOC |
 | `ch_UpdateFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
@@ -816,6 +816,7 @@ Game functions cited as the source of a machine.
 | `d2_ChoosePlayerCount` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | RELOC |
 | `d2_ChoosePlayerCount` | [Player count dialog](machines/ui/ui-d2-choose-player-count.md) | source | RELOC |
 | `d2_ClearBackdropResource` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | RELOC |
+| `d2_ClearGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | RELOC |
 | `d2_ClearHoverTooltipSlot` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | source | RELOC |
 | `d2_ClearScreen` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | RELOC |
 | `d2_ClearSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
@@ -897,6 +898,8 @@ Game functions cited as the source of a machine.
 | `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | RELOC |
 | `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
+| `d2_InitWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | RELOC |
+| `d2_IsPrivilegeMessageEnabled` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `d2_LayoutEntityList` | [Goods list row](machines/ui/ui-d2-goods-list-row.md) | source | SIZE_MISMATCH |
 | `d2_LayoutProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | RELOC |
 | `d2_LoadForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | native | SIZE_MISMATCH |
@@ -938,7 +941,7 @@ Game functions cited as the source of a machine.
 | `d2_OpenPlayerBar` | [Player bar open (GOLD)](machines/ui/ui-d2-player-bar-open.md) | source | RELOC |
 | `d2_OpenPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_OpenPlayerStats` | [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md) | source | RELOC |
-| `d2_OpenPokerDialog` | [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md) | source | EXACT |
+| `d2_OpenPokerDialog` | [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md) | source | RELOC |
 | `d2_OpenRathausGebInfo` | [Rathaus (town hall) building sale list](machines/ui/ui-d2-rathaus-geb-info.md) | source | RELOC |
 | `d2_OpenRaubzugDialog` | [Raubzug (raid) order dialog](machines/ui/ui-d2-raubzug-dialog.md) | source | RELOC |
 | `d2_OpenRazziaDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | RELOC |
@@ -978,14 +981,14 @@ Game functions cited as the source of a machine.
 | `d2_QueueClippedTexturedQuad` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_RefreshNetLobbyChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | RELOC |
 | `d2_RefreshRentAGraveOptions` | [Grave choice dialog](machines/ui/ui-d2-rent-grave-dialog.md) | source | RELOC |
-| `d2_RefreshTownView` | [Event bar expand toggle](machines/ui/ui-d2-event-bar-toggle.md) | source | SIZE_MISMATCH |
-| `d2_RefreshTownView` | [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md) | source | SIZE_MISMATCH |
-| `d2_RefreshTownView` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | SIZE_MISMATCH |
-| `d2_RefreshTownView` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | SIZE_MISMATCH |
+| `d2_RefreshTownView` | [Event bar expand toggle](machines/ui/ui-d2-event-bar-toggle.md) | native | SIZE_MISMATCH |
+| `d2_RefreshTownView` | [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md) | native | SIZE_MISMATCH |
+| `d2_RefreshTownView` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | SIZE_MISMATCH |
+| `d2_RefreshTownView` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
 | `d2_RefreshWorkshopInventoryGrids` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | SIZE_MISMATCH |
 | `d2_ReleaseOverlaySprite` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ReleaseSurfaceGroup` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | RELOC |
-| `d2_RenderAllElements` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | SIZE_MISMATCH |
+| `d2_RenderAllElements` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | native | SIZE_MISMATCH |
 | `d2_RenderAllElements` | [Label first draw mode](machines/ui/ui-d2-label-redraw-mode.md) | native | SIZE_MISMATCH |
 | `d2_RenderAllElements` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | SIZE_MISMATCH |
 | `d2_RenderAllElements` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | SIZE_MISMATCH |
@@ -1921,8 +1924,8 @@ Game functions cited as the source of a machine.
 | `dd_BeginLines` | [All systems of the game](machines/app/game-systems.md) | source | RELOC |
 | `dd_BeginLines` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
 | `dd_EndLines` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | RELOC |
-| `dd_EnumDevicesCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | STUB |
-| `dd_EnumDevicesCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | STUB |
+| `dd_EnumDevicesCallback` | [GOLD Direct3D device list callback](machines/runtime/runtime-dd-device-enum.md) | native | SIZE_MISMATCH |
+| `dd_EnumDevicesCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | SIZE_MISMATCH |
 | `dd_EnumDriversCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | SIZE_MISMATCH |
 | `dd_EnumerateDisplayModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
 | `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | EXACT |
@@ -2944,8 +2947,10 @@ Game functions cited as the source of a machine.
 | `io_PopQueuedInputState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_PopQueuedInputState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | RELOC |
 | `io_ResetInputToCursor` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
+| `io_SetMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `io_SetMouseCursorPos` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_SwapMouseButtons` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | RELOC |
+| `io_TestMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
 | `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | native | RELOC |
 | `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | native | RELOC |
 | `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | native | RELOC |
@@ -3041,6 +3046,7 @@ Game functions cited as the source of a machine.
 | `main_InitGraphicsAndUi` | [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md) | native | SIZE_MISMATCH |
 | `main_InitRuntime` | [Engine runtime bring-up and teardown](machines/runtime/runtime-engine-lifecycle.md) | source | RELOC |
 | `main_InitRuntime` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
+| `main_LoadMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `main_Menue` | [Main menu screen](machines/ui/ui-main-menu.md) | source | RELOC |
 | `main_OpenEngine` | [Engine open sequence (main_OpenEngine)](machines/app/app-engine-open.md) | source | RELOC |
 | `main_ProcessGameHotkeys` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | RELOC |

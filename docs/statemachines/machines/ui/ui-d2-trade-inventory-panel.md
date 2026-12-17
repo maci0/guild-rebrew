@@ -12,7 +12,7 @@ The trade and transport panel: the storage of a building or market on one side, 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 9 | 24 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Handel/Transport panel (carts, storage and trade)](../../svg/ui/ui-d2-trade-inventory-panel.svg)
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | In d2_RunTradeRouteEditor |  | normal | The panel is hidden while the player plans a standing trade route for one cart. | [Trade route editor (cart route map)](ui-d2-trade-route-editor.md) |
 | Yes/no box: discard goods |  | normal | The player is asked (text at 0x14a5704, box flags 0x101) to confirm throwing away the picked up amounts. |  |
 | In d2_RunCityScrollMapDialog |  | normal | The panel is hidden and the town map is shown with text 0xce so the player can pick the destination building for the marked carts. |  |
-| Yes/no box: repair price |  | normal | Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the time is 4 units per point of wear of the worst cart. |  |
+| Yes/no box: repair price |  | normal | Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the finishing time is now plus 4 minutes per point of wear of the worst cart (gm_AddTime(time, 0, worst * 4, 0) at 0x005bd375). |  |
 | In d2_ShowNewCartDialog |  | normal | The panel is hidden while the player chooses a cart to buy. | [New cart purchase dialog](ui-d2-new-cart-dialog.md) |
 | In d2_SellObjectsDialog |  | normal | The marked carts are offered for sale in their own dialog. | [Sell objects confirmation](ui-d2-sell-objects-dialog.md) |
 | Panel closed |  | final | The inventory panel and the form are destroyed, the pending cart cost display is cleared and the tutorial is told the panel closed (input 0x23, phase 1). |  |
@@ -128,7 +128,7 @@ stateDiagram-v2
 | `listMode` | internal | bool | 0 |  | The option control (image 0x528) is switched on, which swaps the storage view for the inventory window. |
 | `tutClose` | input | bool | 1 |  | d2_CanCloseWindowDuringTutorial() == 1, the tutorial allows closing the panel now. |
 | `cartsSelected` | input | int | 1 | 0..16 | Number of carts the player has marked. |
-| `cartBusy` | input | bool | 0 |  | Bit 1 of cart byte +0x20: the cart is on the road or otherwise occupied. |
+| `cartBusy` | input | bool | 0 |  | Mask 1 of cart byte +0x20: the cart is on the road or otherwise occupied. |
 | `yes` | input | bool | 1 |  | The yes/no box returned nonzero. |
 | `canPay` | input | bool | 1 |  | gm_CheckEntityStock finds enough money for the repair. |
 | `multi` | input | bool | 0 |  | Sign bit of gm_ClientModeFlags is set. Repair, new cart and sell cart are ignored then; the meaning of the bit is not established (network client is likely). |

@@ -12,7 +12,7 @@ Lifetime of the GUI elements of one stock tile in the Produktion (production) an
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `r->item_type_id, r->icon, r->title` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion slot tile elements](../../svg/ui/ui-d2-produktion-slot-tile.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `item` | input | bool | 0 |  | r->item_type_id != 0 (see ui-d2-produktion-stock-slot). |
 | `make_icon` | input | bool | 0 |  | Argument 4: build the icon as an input field (amount selector) instead of a plain image. |
-| `mode` | input | int | 3 | 0..3 | Argument 5. Bit 1 adds the 0x747 badge and the second price, bit 2 the 0x746 badge and the first price. |
+| `mode` | input | int | 3 | 0..3 | Argument 5 (flag byte). Mask 1 adds the 0x747 badge and the second price, mask 2 the first price and, when mask 1 is clear, the 0x746 badge. |
 | `gauge` | output | bool | 0 |  | Fill gauge r->title exists (resource 0x6a, range 0 to 100 at creation). |
 | `icon` | output | int | 0 | 0 = none, 1 = image, 2 = input field | Item icon r->icon. |
 | `badge` | output | int | 0 |  | Resource of the badge r->icon2, 0 when absent. |
@@ -69,6 +69,6 @@ stateDiagram-v2
 ## Notes
 
 - The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (lines 220 to 249).
-- First price (mode bit 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode bit 1): season price times 0.9, or the same town price for type 0x47.
-- Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has bit 0x200. Control field +0x60 is 1 when the quantity is 0.
+- First price (mode mask 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode mask 1): season price times 0.9, or the same town price for type 0x47.
+- Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has mask 0x200. For both icon kinds, control field +0x60 is 1 when the quantity is 0.
 - GOLD uses d2_AddWindowSlider, d2_DestroyGuiElement and the 0x3c4 window stride for the same steps. GOLD has no row in functions.tsv; GOLDTL and GOLDDETL are RELOC.

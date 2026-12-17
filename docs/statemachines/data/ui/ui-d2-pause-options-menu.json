@@ -187,7 +187,7 @@
       "id": "left-game",
       "label": "Left the game loop",
       "kind": "final",
-      "doc": "The player loaded another game or quit. main_ExitToFrameHandler(main_RunGameLoop) was called from inside the loop, so the normal menu cleanup is not reached on this path as written."
+      "doc": "The player loaded another game or quit. main_ExitToFrameHandler(main_RunGameLoop) only sets d2_DialogCloseRequested to the number of loops above the game loop, so the next frame call returns 0 and the usual cleanup runs (HUD restored, clock resumed in single player, ambient sound back), except that tutorial updates stay paused because main_ExitGameLoopFlag is set. The loops below the menu then close down to main_RunGameLoop."
     },
     {
       "id": "closed",
@@ -410,7 +410,7 @@
   ],
   "notes": [
     "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (lines 175 to 186) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
-    "GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv.",
+    "GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv, but GOLD.d2_RunPauseOptionsMenu.c holds the GOLD body: the same control flow, buttons, flag tests and exits, with GOLD names for the helpers (d2_AddDialogChoiceButton, d2_SetElementEnabledVisibility, d2_ClearFlag0x6f2660 and d2_SetFlag0x6f2660 for the tutorial pause, main_ExitToFrameHandler(0x53bd80)). Its status is not recorded, so it is unproven.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
     "Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup (GOLD name d2_HostNetworkGame, RELOC), which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host."
   ]

@@ -12,7 +12,7 @@ Dialog HANDEL\HANDEL_SUCHEN of a trading building with three buttons, one per go
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Handel suchen (search for trade) dialog](../../svg/ui/ui-d2-handel-suchen-dialog.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | Owner blocked? | The player opens the trade search in the building. |  | `gm_QueryEntities` `d2_CheckOwnerBlocked` | `0x0059ecfc` |
-| 1 | Owner blocked? | automatic | `owner_blocked` | Closed | The owner of the trading building is blocked at the moment, so no search for trade can be ordered. |  |  | `0x0059ed06` |
+| 1 | Owner blocked? | automatic | `owner_blocked` | Closed | The building owner has mask 1 set in field +0x1b4, so d2_CheckOwnerBlocked shows text 0x78 in a message box and the function returns before any form is loaded. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x0059ed06` |
 | 2 | Owner blocked? | automatic |  | Three goods shown | The form opens with title text 0x1806 and the three good buttons. | `sent = 0` | `he_StartHandlungSearch` `d2_LoadForm` `d2_AddElementToWindow` `d2_SyncWareProduktionSlotGrid` `d2_RefreshWorkshopInventoryGrids` | `0x0059ed6d` |
 | 3 | Three goods shown | click-good |  | Anyone to send? | A request of kind 0x15 for the clicked good is filled in. |  |  | `0x0059f013` |
 | 4 | Anyone to send? | automatic | `marked > 0` | Waiting for command | The marked people acknowledge with a voice line and the order is sent. | `sent++` | `d3snd_PlayWorkerOrderVoice` `sv_ClearObjectSelection` `cm_SendCopyEntityData` | `0x0059f0e7` |

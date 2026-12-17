@@ -12,7 +12,7 @@ Shown by d2_FinishHistoryMissionDialog after a mission. Lists the free game, fiv
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Next mission level dialog](../../svg/ui/ui-d2-choose-history-level-dialog.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 | 2 | Which item? | automatic | `option == 6` | Returned | The player chose to go back. | `mission_index = -1`<br>`ret = 0xff` |  | `d2_RunChooseHistoryLevelDialog.c:74` |
 | 3 | Which item? | automatic | `option == 0` | Returned | The player continues as a free game. | `mission_index = -1`<br>`ret = 0` |  | `d2_RunChooseHistoryLevelDialog.c:79` |
 | 4 | Which item? | automatic | `mission_ret != 0 && mission_ret != 0xff` | Returned | The player chose a mission level and confirmed it. | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:101` |
-| 5 | Which item? | automatic |  | Levels shown | The mission was not confirmed, so the list stays. | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:102` |
+| 5 | Which item? | automatic |  | Levels shown | The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission). | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:102` |
 
 ## Events
 
@@ -81,3 +81,4 @@ stateDiagram-v2
 - No right click, Esc or cancel handling exists in this loop.
 - The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (lines 70 and 107).
 - The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled.
+- GOLD body GOLD.d2_RunChooseHistoryLevelDialog.c (GOLD 0x004b4280, no match status) was compared with GOLD native code: the same flow, with accept action 0 (test eax, eax at 0x004b43f4), d2_SetElementEnabledVisibility instead of d2_SetElementEnabled, d2_FreeWindowSlot instead of d2_DestroyForm and the loop key 0x4b4040 (d2_RunChooseMissionDialogGold).

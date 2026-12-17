@@ -12,7 +12,7 @@ Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission turn end dialog routing](../../svg/ui/ui-d2-mission-turn-end-dialogs.svg)
 
@@ -102,5 +102,5 @@ stateDiagram-v2
 ## Notes
 
 - The frame loop condition is main_RunFrameLoop.c:592: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
-- d2_WaitHistoryMissionDialog clears bits 0 and 3 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).
+- d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).
 - In GOLD the dispatch functions exist (0x004b5ef0, 0x004b60f0, 0x004b62a0) but d2_WaitHistoryMissionDialog has no GOLD address in the source; which GOLD function the briefing dispatch reaches for index 5 is not checked here.

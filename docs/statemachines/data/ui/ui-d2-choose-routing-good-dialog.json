@@ -81,7 +81,7 @@
   {
    "id": "picked",
    "label": "Good picked",
-   "doc": "result is nonzero; the close is requested in the next frame."
+   "doc": "result is nonzero; the close is requested in the next frame. A click in that frame is still matched after the close request and overwrites result, so a click on the empty entry then returns 0."
   },
   {
    "id": "closed",
@@ -149,7 +149,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "At most 10 entry ids fit the local array; the code does not bound the count (lines 52 and 82).",
+  "At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (lines 52 and 82).",
   "GOLD loads the form from an absolute address and uses other control field offsets (lines 15 to 29).",
   "Loop flags 0x657c7."
  ]

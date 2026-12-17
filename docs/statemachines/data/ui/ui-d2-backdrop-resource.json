@@ -34,7 +34,7 @@
       "function": "d2_RenderAllElements",
       "module": "GOLDTL",
       "va": "0x0046a110",
-      "basis": "source"
+      "basis": "native"
     }
   ],
   "variables": [
@@ -154,14 +154,14 @@
         "d2_DrawSpriteFromSet"
       ],
       "doc": "The frame starts by drawing the backdrop over the full screen.",
-      "src": "d2_RenderAllElements.c:595"
+      "src": "0x0046a1f2"
     },
     {
       "from": "none",
       "to": "none",
       "event": "render",
       "doc": "The frame is drawn without a backdrop.",
-      "src": "d2_RenderAllElements.c:595"
+      "src": "0x0046a1f2"
     }
   ],
   "notes": [

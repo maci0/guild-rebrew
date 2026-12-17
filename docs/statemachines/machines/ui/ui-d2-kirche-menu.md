@@ -12,7 +12,7 @@ Modal click menu in the Kirche (church). The entries depend on d2_SelectedEntity
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Kirche menu loop](../../svg/ui/ui-d2-kirche-menu.svg)
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Kirche donation dialog](ui-d2-kirche-spenden-dialog.md): Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and the owner's side, and closes.
+- [Kirche donation dialog](ui-d2-kirche-spenden-dialog.md): Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and with every other person of the owner's faith, and closes.
 
 ## Notes
 

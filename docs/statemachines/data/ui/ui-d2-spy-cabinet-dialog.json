@@ -217,7 +217,7 @@
         "main_RunFrameLoop",
         "d3snd_PlaySoundEffect"
       ],
-      "doc": "The player pays the price and the spy order is sent; the game waits for the server's answer and plays a comment sound. gm_ModifyHealth(local entity id, -price) at 0x0058a4ec. Packet kind 0x99, code 2, owner = id of the building owner slot, target and +0x5c = building id, +0x60 = picked person id, +0x64 = -1, +0x68 = 1, +0x6c = gauge, +0x58 = id of the person's current building (+0x170), else home building (+0x16c), else the result of ai_FindEntityInFavorRange. After the send at 0x0058a620 it pumps main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero, then plays sound -7 from KOMMENTARE."
+      "doc": "The player pays the price and the spy order is sent; the game waits for the server's answer and plays a comment sound. gm_ModifyHealth(local entity id, -price) at 0x0058a4ec. Packet kind 0x99, code 2, owner = id of the building owner slot, target and +0x5c = building id, +0x60 = picked person id, +0x64 = -1, +0x68 = 1, +0x6c = gauge, +0x58 = id of the person's current building (+0x170), else home building (+0x16c), else the result of ai_FindEntityInFavorRange. After the send at 0x0058a620 it pumps main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero (skipped when the send returns -1), then plays sound -7 from KOMMENTARE in both cases."
     },
     {
       "from": "open",

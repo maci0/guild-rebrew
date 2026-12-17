@@ -12,7 +12,7 @@ Formats the status banner for one fighter from the state field +4 of its combat 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 6 | 6 | `rec->f_4` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Combat slot status banner](../../svg/ui/ui-d2-combat-slot-status.svg)
 
