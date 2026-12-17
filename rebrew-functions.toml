@@ -691516,14 +691516,14 @@ source_hash = "094792d7d5d8d4b70f85d260b7eeef065fda00c2408e7f1a4804885b96f36617"
 reference_hash = "7be0af124b1d42ce02942ddc0b60be1917fa8063d930abea86a72be360417907"
 reference_size = "1388"
 headers_hash = "ee9e02f7fe0ffc52c1be2ebbfb86866260d1096f78b15fed561b1e595afac59a"
-compiler_hash = "19ebdccf2639e352bab319dd1952a061230bba9807f20fe704541b8829a3ae57"
+compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x564460"
 context_hash = ""
 defines = "(none)"
-input_hash = "afdc4aa4fe391fa568b43a41eb4ae990d2c657debe40255fddffb77d1446174a"
+input_hash = "887eff9fc01c4c5a873d3881c19a399540bf7a8c3530da9e138f4fe509508604"
 aligned_pairs = 454
 target_instructions = 464
 candidate_instructions = 464
@@ -691531,7 +691531,7 @@ hunks = 3
 similarity = 97.844827
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T08:06:59+00:00"
+measured_at = "2026-12-17T11:34:11+00:00"
 
 [["GOLDTL.0x00564460".status_history]]
 old_status = "STUB"
@@ -886557,33 +886557,33 @@ file = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 name = "he_RunChildBirth"
 symbol = "_he_RunChildBirth"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-08T17:52:21+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-17T11:35:15+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 97.11286
+similarity = 97.368421
 
 ["GOLDTL.0x005513d0".verification]
-source_hash = "93b681c4520c03be629c07d429471b32958c4d6c1b40b9cd20d54798ab562319"
+source_hash = "390e79f9d5a390e8775ad3401dc0cdd043dae9d5dd87fea162ac86196c5b6cfd"
 reference_hash = "78fc6f53da9d8ace0796b914a407189a58e3e633b56754f5532e0939eab4dbc4"
 reference_size = "639"
-headers_hash = "eea227ca77e44be1eed08a6a8c9af768964bab2c0b3c409cdd11db2e583fe151"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "ab4a7e76c5f8e12f77ddc2c0fdd001c823f82e67673a9e241e321021ff18be46"
+compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5513d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d6eeb44ad06802fe28f99976f58d3674b0fd9df4a806616892beeef9986e0f67"
+input_hash = "7026423d19170e7f79ae6b2a4ef6e801c9c23284e4e1fc947ddc9e8fa73a6816"
 aligned_pairs = 185
 target_instructions = 190
-candidate_instructions = 191
-hunks = 4
-similarity = 97.11286
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:28+00:00"
+candidate_instructions = 190
+hunks = 5
+similarity = 97.368421
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T11:36:14+00:00"
 
 [["GOLDTL.0x005513d0".status_history]]
 old_status = "STUB"
@@ -886608,6 +886608,12 @@ old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-08T17:52:21.101942+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x005513d0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T11:35:15.220744+00:00"
+updated_by = "test"
 ["GOLDTL.0x00551650"]
 size = 135
 file = "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c"
@@ -1022744,38 +1022750,44 @@ name = "he_RunChildBirth"
 kind = "FUNCTION"
 symbol = "_he_RunChildBirth"
 size = 639
-status = "SIZE_MISMATCH"
-similarity = 97.11286
-updated_by = "verify"
-updated_at = "2026-12-08T17:54:41+00:00"
+status = "NEAR_MATCHING"
+similarity = 97.368421
+updated_by = "test"
+updated_at = "2026-12-17T11:38:33+00:00"
 
 ["GOLDDETL.0x00537780".verification]
-source_hash = "93b681c4520c03be629c07d429471b32958c4d6c1b40b9cd20d54798ab562319"
+source_hash = "390e79f9d5a390e8775ad3401dc0cdd043dae9d5dd87fea162ac86196c5b6cfd"
 reference_hash = "a6affb8f276983685356e74d491f503c6dafdfd4db9ef71728565f2f1a85c68b"
 reference_size = "639"
-headers_hash = "eea227ca77e44be1eed08a6a8c9af768964bab2c0b3c409cdd11db2e583fe151"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "ab4a7e76c5f8e12f77ddc2c0fdd001c823f82e67673a9e241e321021ff18be46"
+compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x537780"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b6b3b7f49434e8b4b14bb8001bef7454adbf79ab3213d99f868711b18c47f91f"
+input_hash = "da67284b76547354ca825af3941a512fd43287a2f56eb52f176a48b41f631e2d"
 aligned_pairs = 185
 target_instructions = 190
-candidate_instructions = 191
-hunks = 4
-similarity = 97.11286
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+candidate_instructions = 190
+hunks = 5
+similarity = 97.368421
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T11:38:33+00:00"
 
 [["GOLDDETL.0x00537780".status_history]]
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-08T17:54:41.776208+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x00537780".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T11:38:33.955468+00:00"
+updated_by = "test"
 ["GOLDDETL.0x0053c520"]
 file = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
 name = "he_RunCityPopulationEvent"
