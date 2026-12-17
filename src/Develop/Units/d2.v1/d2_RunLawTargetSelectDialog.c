@@ -267,7 +267,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (!(d2_DialogButtonAction != -1)) {
+		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < n; i++) {
 				if (d2_CurrentElementId == slots[i].btn) {
 					if (i > -1) {
