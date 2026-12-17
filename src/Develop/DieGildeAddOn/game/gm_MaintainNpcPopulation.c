@@ -25,41 +25,33 @@ extern unsigned char g_entity_base[];
 /* ADDRESS: GOLDDETL 0x004eb300 */
 void gm_MaintainNpcPopulation(void)
 {
-	unsigned short _mk_97 = 0xffff;
 	ENTITY_SLOT* q;
-	BOOL tmp;
 	unsigned char* s;
 	ENTITY_SLOT* p;
-	unsigned char _mk_4;
 	unsigned char* e;
-	unsigned char fifteen;
 	int active;
 	int count;
 	int top;
 	int passes;
-	int rnd2;
 	DWORD handle;
 	int val;
 	int syncVal;
 	int initFlag;
-	_mk_4 = -1;
 
-	count ^= count;
-	top = 8;
+	count = 0;
+	top = 0;
 	active = 0;
 	s = g_slot_table;
 	while ((int) s < ADDR_85A0A0) {
-		if (*(short*) s != -1 && s[8]) {
+		if (*(unsigned short*) s != 0xffff && s[8]) {
 			active++;
 		}
 		s += 0x21c;
 	}
-	while ((int) s < ADDR_85A0A0)
-		;
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
-		if (*(short*) e == -1 || !e[8] || e[2] != 3) {
+		if (*(unsigned short*) e == 0xffff || !e[8] || e[2] != 3) {
 			goto cont2;
 		}
 		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 652.8f) {
@@ -75,17 +67,16 @@ void gm_MaintainNpcPopulation(void)
 			s += 0x21c;
 		}
 	} while ((int) s < ADDR_85A0A2);
-	fifteen = 0x0f;
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
-		if (*(short*) e == _mk_4 || e[8] <= 1) {
+		if (*(unsigned short*) e == 0xffff || e[8] <= 1) {
 			goto cont3;
 		}
 		if ((float) active > 652.8f && e[2] == 8) {
 			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((!p || p->entity_state.u8 == fifteen) && (!q || (*q).entity_state.u8 == fifteen)) {
+			if ((!p || p->entity_state.u8 == 0x0f) && (!q || (*q).entity_state.u8 == 0x0f)) {
 				if (gm_IsEntityOrphaned(e)) {
 					val = (-(*(float*) (0x1c + e) + 1.0f));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
@@ -97,7 +88,7 @@ void gm_MaintainNpcPopulation(void)
 		if (e[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) e)) {
 			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p->entity_state.u8 != fifteen) || (q && q->entity_state.u8 != fifteen)) {
+			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f)) {
 				goto cont3;
 			}
 			syncVal = 3;

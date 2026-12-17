@@ -68,7 +68,6 @@ void sv_UpdateSceneHover(void)
 	char* text;
 	unsigned short* rec;
 	unsigned int v;
-	int n;
 	char c;
 	unsigned short w;
 	unsigned int idx;
@@ -131,8 +130,6 @@ void sv_UpdateSceneHover(void)
 	sv_HoveredCharacter = 0;
 	sv_HoveredInteriorItem = 0;
 	c = d2_HoveredSceneObject[0x4b];
-	n = 8;
-	eleven = 0xb;
 	switch (c) {
 	case 1:
 		sv_HoveredObjekt = *(char**) (d2_HoveredSceneObject + 0x204);
@@ -154,7 +151,7 @@ void sv_UpdateSceneHover(void)
 					d2_ObjektNameTable[v * 2],
 					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
 				);
-				d2_CursorStateId = (short) eleven;
+				d2_CursorStateId = 0xb;
 			}
 			else {
 				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
@@ -210,7 +207,7 @@ void sv_UpdateSceneHover(void)
 	}
 	if (d2_SelectedBuilding && sv_HoveredBuilding == d2_SelectedBuilding && (sv_HoverCategoryFlag & 1) &&
 		!(sv_HoveredBuilding[0x5a] & 1)) {
-		d2_CursorStateId = (short) eleven;
+		d2_CursorStateId = 0xb;
 	}
 	target = d2_InteriorBuilding;
 	if (target || (target = d2_VisitedBuilding)) {
@@ -243,7 +240,7 @@ void sv_UpdateSceneHover(void)
 				if (rec) {
 					d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, rec, 0);
 					if (d2_ScratchEntityUiFlags & 1) {
-						d2_CursorStateId = (short) eleven;
+						d2_CursorStateId = 0xb;
 						if (*sv_HoveredInteriorItem == 0xfd) {
 							if (sv_SelectedBuilding) {
 								sprintf(
@@ -279,9 +276,9 @@ void sv_UpdateSceneHover(void)
 			}
 		}
 	}
-	if (memcmp(d2_HoveredSceneObject, s_6a3004, n) == 0 && (target = *(char**) (d2_HoveredSceneObject + 0x204)) != 0) {
+	if (memcmp(d2_HoveredSceneObject, s_6a3004, 8) == 0 && (target = *(char**) (d2_HoveredSceneObject + 0x204)) != 0) {
 		if (d2_ScratchEntityUiFlags & 1) {
-			d2_CursorStateId = (short) eleven;
+			d2_CursorStateId = 0xb;
 			if (target[5]) {
 				idx = *(unsigned char*) target;
 				sprintf(

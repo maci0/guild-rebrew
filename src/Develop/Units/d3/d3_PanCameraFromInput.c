@@ -52,7 +52,7 @@ int d3_PanCameraFromInput(void)
 	short typ;
 	int ret;
 	int skipx;
-	double f;
+	float f;
 	float step;
 	float v[4];
 	float q[4];
@@ -68,11 +68,11 @@ int d3_PanCameraFromInput(void)
 	if (d3_ActiveCameraAnimation != 0 || d3_CameraAnimating != 0) {
 		return 0;
 	}
-	if (d3_CameraPanLastTick == 0) {
-		f = 1.0f;
+	if (d3_CameraPanLastTick != 0) {
+		f = (double) (unsigned int) (gm_GameTicks - d3_CameraPanLastTick) * 0.4;
 	}
 	else {
-		f = (double) (unsigned int) (gm_GameTicks - d3_CameraPanLastTick) * 0.4;
+		f = 1.0f;
 	}
 	if (!(f < 4.0)) {
 		f = 4.0;
